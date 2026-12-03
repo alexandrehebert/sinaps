@@ -1,0 +1,12 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.mrzjz9
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/previews/round-01/a-twilight-v1.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://art/previews/round-53-charlie-grounded-tail/assemble-comparison.gd:5)
+ERROR: Condition "format != p_src->format" is true.
+   at: blit_rect (core/io/image.cpp:3112)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://art/previews/round-53-charlie-grounded-tail/assemble-comparison.gd:10)
+PASS retained source / before / after comparison; crops and nearest enlargement only

@@ -1,0 +1,80 @@
+{
+	"limits": "Rendered opaque green-region mean is a relative pose-pair continuity diagnostic, not pixel-perfect reference matching or a lighting invariant. Shape/yaw legitimately differ between15degree views.",
+	"new_green_mean_distance_rgb": 0.094730943441391,
+	"old_green_mean_distance_rgb": 0.0832588896155357,
+	"passed": false,
+	"rows": [
+		{
+			"bounds": [
+				57,
+				46,
+				46,
+				28
+			],
+			"degrees": -15,
+			"green_mean": [
+				0.343118607997894,
+				0.42229700088501,
+				0.273015856742859
+			],
+			"green_samples": 105,
+			"opaque_pixels": 899,
+			"state": "previous",
+			"view": "view-690"
+		},
+		{
+			"bounds": [
+				56,
+				44,
+				48,
+				32
+			],
+			"degrees": 0,
+			"green_mean": [
+				0.365605354309082,
+				0.502388715744019,
+				0.276437371969223
+			],
+			"green_samples": 466,
+			"opaque_pixels": 1135,
+			"state": "previous",
+			"view": "e"
+		},
+		{
+			"bounds": [
+				57,
+				46,
+				46,
+				28
+			],
+			"degrees": -15,
+			"green_mean": [
+				0.344691127538681,
+				0.467406749725342,
+				0.295449405908585
+			],
+			"green_samples": 106,
+			"opaque_pixels": 899,
+			"state": "current",
+			"view": "view-690"
+		},
+		{
+			"bounds": [
+				56,
+				45,
+				48,
+				29
+			],
+			"degrees": 0,
+			"green_mean": [
+				0.413981109857559,
+				0.530983865261078,
+				0.306886225938797
+			],
+			"green_samples": 207,
+			"opaque_pixels": 986,
+			"state": "current",
+			"view": "e"
+		}
+	]
+}

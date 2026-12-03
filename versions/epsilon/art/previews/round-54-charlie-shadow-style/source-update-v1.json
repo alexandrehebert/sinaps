@@ -1,0 +1,8 @@
+{
+  "native_capture_source_stable": true,
+  "after_capture_changed_elsewhere": [
+    "head_led_rig.gd",
+    "head_led_tail_profile.gd"
+  ],
+  "reason": "Parallel soft-tail task revised actor after successful capture. v1 remains valid shadow comparison, final v2 captures latest shared actor."
+}

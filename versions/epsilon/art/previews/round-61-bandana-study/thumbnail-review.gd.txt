@@ -1,0 +1,31 @@
+extends SceneTree
+
+# Authoring-only nearest-neighbor readability thumbnail; not a game capture.
+const ROOT = "/Users/axoune/Projects/axoon/sinaps/epsilon/art/"
+
+func _initialize() -> void:
+	var source := Image.load_from_file(ROOT + "source/round-61-bandana-study/assembled-cloth-v2.png")
+	assert(source != null)
+	var original_size := source.get_size()
+	source.resize(192, 96, Image.INTERPOLATE_NEAREST)
+	var destination := ROOT + "previews/round-61-bandana-study/"
+	assert(source.save_png(destination + "readability-thumbnail-v2.png") == OK)
+	var decoded := Image.load_from_file(destination + "readability-thumbnail-v2.png")
+	assert(decoded.get_size() == Vector2i(192, 96))
+	assert(decoded.get_data() == source.get_data())
+	source.resize(768, 384, Image.INTERPOLATE_NEAREST)
+	assert(source.save_png(destination + "readability-nearest4x-v2.png") == OK)
+	var enlarged := Image.load_from_file(destination + "readability-nearest4x-v2.png")
+	assert(enlarged.get_data() == source.get_data())
+	var report := {
+		"status": "pass",
+		"original_dimensions": [original_size.x, original_size.y],
+		"thumbnail_dimensions": [192, 96],
+		"enlarged_dimensions": [768, 384],
+		"method": "Nearest-neighbor whole-board resizing, with exact decoded PNG readback.",
+		"limits": "Approximate small-size concept readability only. Not registered game art, a native engine capture, exact pixel identity or motion evidence."
+	}
+	var file := FileAccess.open(destination + "thumbnail-checks-v2.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(report, "\t") + "\n")
+	print(JSON.stringify(report))
+	quit()

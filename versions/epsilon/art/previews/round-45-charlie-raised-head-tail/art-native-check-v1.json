@@ -1,0 +1,11 @@
+{
+	"failures": [],
+	"head_pixel_quantization": false,
+	"native_original_exact_views": 32,
+	"optional_tint_alpha_errors": 0,
+	"optional_tint_protected_opaque_samples": 1272,
+	"original_rgba_unchanged": true,
+	"passed": true,
+	"platform": "Godot4.6.3 native macOS Compatibility / M1 Pro",
+	"tint_strength": 0.12
+}

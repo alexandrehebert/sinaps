@@ -1,0 +1,10 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.xc9CP6
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1028)
+FAIL grounded-tail: 12330709 checks / 7566 poses / 3126858 triangles / 8 reversed / 0 degenerate; heights[0.0, 6.0, 12.0] ground0.00000000px attachment0.00000000px
+ERROR: final local projected ribbon has no reversed or degenerate triangles
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_grounded_tail.gd:122)

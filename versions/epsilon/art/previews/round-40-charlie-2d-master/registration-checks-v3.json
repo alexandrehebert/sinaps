@@ -1,0 +1,325 @@
+{
+  "checks" : [
+    {
+      "canvas_edge_opaque_pixels" : 0,
+      "cut_rgba_absolute_error" : 1666,
+      "index" : 0,
+      "north_upper_cream_candidates" : 0,
+      "north_upper_green_pixels" : 0,
+      "posterior_cut_x" : 180,
+      "posterior_source_tip_x" : 25,
+      "tail_target_x" : 38,
+      "unchanged_front_pixels" : 2954
+    },
+    {
+      "canvas_edge_opaque_pixels" : 0,
+      "cut_rgba_absolute_error" : 1585,
+      "index" : 1,
+      "north_upper_cream_candidates" : 0,
+      "north_upper_green_pixels" : 0,
+      "posterior_cut_x" : 173,
+      "posterior_source_tip_x" : 25,
+      "tail_target_x" : 51,
+      "unchanged_front_pixels" : 3664
+    },
+    {
+      "canvas_edge_opaque_pixels" : 0,
+      "cut_rgba_absolute_error" : 1485,
+      "index" : 2,
+      "north_upper_cream_candidates" : 0,
+      "north_upper_green_pixels" : 0,
+      "posterior_cut_x" : 187,
+      "posterior_source_tip_x" : 25,
+      "tail_target_x" : 64,
+      "unchanged_front_pixels" : 3577
+    },
+    {
+      "canvas_edge_opaque_pixels" : 0,
+      "cut_rgba_absolute_error" : 1007,
+      "index" : 3,
+      "north_upper_cream_candidates" : 0,
+      "north_upper_green_pixels" : 0,
+      "posterior_cut_x" : 172,
+      "posterior_source_tip_x" : 25,
+      "tail_target_x" : 77,
+      "unchanged_front_pixels" : 3950
+    },
+    {
+      "canvas_edge_opaque_pixels" : 0,
+      "cut_rgba_absolute_error" : 3419,
+      "index" : 4,
+      "north_upper_cream_candidates" : 0,
+      "north_upper_green_pixels" : 0,
+      "posterior_cut_x" : 175,
+      "posterior_source_tip_x" : 25,
+      "tail_target_x" : 90,
+      "unchanged_front_pixels" : 4352
+    },
+    {
+      "canvas_edge_opaque_pixels" : 0,
+      "cut_rgba_absolute_error" : 3954,
+      "index" : 5,
+      "north_upper_cream_candidates" : 0,
+      "north_upper_green_pixels" : 0,
+      "posterior_cut_x" : 177,
+      "posterior_source_tip_x" : 25,
+      "tail_target_x" : 103,
+      "unchanged_front_pixels" : 4926
+    },
+    {
+      "canvas_edge_opaque_pixels" : 0,
+      "cut_rgba_absolute_error" : 3218,
+      "index" : 6,
+      "north_upper_cream_candidates" : 0,
+      "north_upper_green_pixels" : 0,
+      "posterior_cut_x" : 186,
+      "posterior_source_tip_x" : 25,
+      "tail_target_x" : 116,
+      "unchanged_front_pixels" : 5373
+    },
+    {
+      "canvas_edge_opaque_pixels" : 0,
+      "cut_rgba_absolute_error" : 3736,
+      "index" : 7,
+      "north_upper_cream_candidates" : 49,
+      "north_upper_green_pixels" : 2728,
+      "posterior_cut_x" : 177,
+      "posterior_source_tip_x" : 25,
+      "tail_target_x" : 129,
+      "unchanged_front_pixels" : 6420
+    }
+  ],
+  "foreground_alpha_threshold" : 220,
+  "note" : "Masks extract source foreground only. Upper-North cream counts are diagnostics, not a semantic anatomical guarantee. Shared posterior fixes tail progression, not exact full centerline length.",
+  "registration" : [
+    {
+      "common_scale" : 0.58931860036832417,
+      "component" : 3,
+      "index" : 0,
+      "intended_head_anchor" : [
+        208,
+        132
+      ],
+      "intended_tail_tip" : [
+        38,
+        132
+      ],
+      "source_bounds" : [
+        33,
+        220,
+        419,
+        72
+      ],
+      "source_seat" : [
+        345,
+        262
+      ],
+      "uncertainty_native_px" : 3,
+      "whole_front_translation" : [
+        4.6850828729281488,
+        -24.169429097605899
+      ]
+    },
+    {
+      "common_scale" : 0.58931860036832417,
+      "component" : 2,
+      "index" : 1,
+      "intended_head_anchor" : [
+        220.99992766360685,
+        131.98958371008808
+      ],
+      "intended_tail_tip" : [
+        51,
+        132
+      ],
+      "source_bounds" : [
+        586,
+        215,
+        432,
+        77
+      ],
+      "source_seat" : [
+        909,
+        260
+      ],
+      "uncertainty_native_px" : 3,
+      "whole_front_translation" : [
+        5.3093199288001927,
+        -24.169429097605899
+      ]
+    },
+    {
+      "common_scale" : 0.58931860036832417,
+      "component" : 1,
+      "index" : 2,
+      "intended_head_anchor" : [
+        233.80234721610535,
+        129.97276597428163
+      ],
+      "intended_tail_tip" : [
+        64,
+        132
+      ],
+      "source_bounds" : [
+        1150,
+        199,
+        407,
+        93
+      ],
+      "source_seat" : [
+        1456,
+        243
+      ],
+      "uncertainty_native_px" : 3,
+      "whole_front_translation" : [
+        15.754465079825394,
+        -24.169429097605899
+      ]
+    },
+    {
+      "common_scale" : 0.58931860036832417,
+      "component" : 0,
+      "index" : 3,
+      "intended_head_anchor" : [
+        245.59852832972896,
+        124.60437596309123
+      ],
+      "intended_tail_tip" : [
+        77,
+        132
+      ],
+      "source_bounds" : [
+        1705,
+        170,
+        405,
+        122
+      ],
+      "source_seat" : [
+        2044,
+        225
+      ],
+      "uncertainty_native_px" : 3,
+      "whole_front_translation" : [
+        1.03130917687443,
+        -24.169429097605899
+      ]
+    },
+    {
+      "common_scale" : 0.58931860036832417,
+      "component" : 7,
+      "index" : 4,
+      "intended_head_anchor" : [
+        255.52848895340978,
+        116.27578771598672
+      ],
+      "intended_tail_tip" : [
+        90,
+        132
+      ],
+      "source_bounds" : [
+        79,
+        519,
+        373,
+        136
+      ],
+      "source_seat" : [
+        382,
+        588
+      ],
+      "uncertainty_native_px" : 3,
+      "whole_front_translation" : [
+        30.408783612709954,
+        -24.169429097605899
+      ]
+    },
+    {
+      "common_scale" : 0.58931860036832417,
+      "component" : 6,
+      "index" : 5,
+      "intended_head_anchor" : [
+        262.86830090887372,
+        105.59418387404949
+      ],
+      "intended_tail_tip" : [
+        103,
+        132
+      ],
+      "source_bounds" : [
+        629,
+        485,
+        359,
+        170
+      ],
+      "source_seat" : [
+        937,
+        561
+      ],
+      "uncertainty_native_px" : 3,
+      "whole_front_translation" : [
+        30.676772363753997,
+        -24.169429097605899
+      ]
+    },
+    {
+      "common_scale" : 0.58931860036832417,
+      "component" : 5,
+      "index" : 6,
+      "intended_head_anchor" : [
+        267.08286673711149,
+        93.338289983471384
+      ],
+      "intended_tail_tip" : [
+        116,
+        132
+      ],
+      "source_bounds" : [
+        1198,
+        458,
+        328,
+        197
+      ],
+      "source_seat" : [
+        1482,
+        551
+      ],
+      "uncertainty_native_px" : 3,
+      "whole_front_translation" : [
+        33.712700991255105,
+        -24.169429097605899
+      ]
+    },
+    {
+      "common_scale" : 0.58931860036832417,
+      "component" : 4,
+      "index" : 7,
+      "intended_head_anchor" : [
+        268,
+        80.398223686155035
+      ],
+      "intended_tail_tip" : [
+        129,
+        132
+      ],
+      "source_bounds" : [
+        1764,
+        429,
+        330,
+        226
+      ],
+      "source_seat" : [
+        2056,
+        535
+      ],
+      "uncertainty_native_px" : 3,
+      "whole_front_translation" : [
+        16.360957642725566,
+        -24.169429097605899
+      ]
+    }
+  ],
+  "source_sha256" : "a5d6e16a766debe86c65287c463d73b5e1ff9ed51f25d6c13d4a59ca5a136a5e",
+  "source_size" : [
+    2172,
+    724
+  ]
+}

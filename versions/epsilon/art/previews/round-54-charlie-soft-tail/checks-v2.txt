@@ -1,0 +1,12 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.iGoPqc
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FAIL soft-tail: 12086854 checks / 7566 poses / 3062862 triangles / 3 reversed / 0 degenerate; heights[0.0, 6.0, 12.0] ground0.00000000px attachment0.00000000px
+ERROR: ground ribbon has no reversed or degenerate triangles
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_soft_tail.gd:122)
+ERROR: final local projected ribbon has no reversed or degenerate triangles
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_soft_tail.gd:122)

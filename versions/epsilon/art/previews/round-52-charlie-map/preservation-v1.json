@@ -1,0 +1,451 @@
+{
+  "passed": true,
+  "count": 89,
+  "files": [
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/e-closed.png",
+      "baseline": "f428ef2a66f6fdee21fb70a0507ad4e3fc8097480f0dda378727fedbb8f12dce",
+      "current": "f428ef2a66f6fdee21fb70a0507ad4e3fc8097480f0dda378727fedbb8f12dce"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/e-open.png",
+      "baseline": "4172e12914fc9c486f8f558bf2a08101db42231d5a56f69caaeb7279e311d354",
+      "current": "4172e12914fc9c486f8f558bf2a08101db42231d5a56f69caaeb7279e311d354"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/manifest.json",
+      "baseline": "67bc46c1502515398aa3dc4546178ce486a3d95962d657fa0a65cb73bb96b7c1",
+      "current": "67bc46c1502515398aa3dc4546178ce486a3d95962d657fa0a65cb73bb96b7c1"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-030-closed.png",
+      "baseline": "08960069a82e79150914d45d311279bbab0805363f692598cba3a700da0687ca",
+      "current": "08960069a82e79150914d45d311279bbab0805363f692598cba3a700da0687ca"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-030-open.png",
+      "baseline": "d42ad7167de8640ade992634c1222f0330ebec080341e40de151073dddc59188",
+      "current": "d42ad7167de8640ade992634c1222f0330ebec080341e40de151073dddc59188"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-060-closed.png",
+      "baseline": "9065217db1f969c18b5291e74bf9ca703bc2a290a7ab1ea10466df1a6cae3617",
+      "current": "9065217db1f969c18b5291e74bf9ca703bc2a290a7ab1ea10466df1a6cae3617"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-060-open.png",
+      "baseline": "b42f092ae7cd6426ed7396837a18b410795f31965c57d4f21c180c5f4432c303",
+      "current": "b42f092ae7cd6426ed7396837a18b410795f31965c57d4f21c180c5f4432c303"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-090-closed.png",
+      "baseline": "cb5cdbae5304991e55cf9e7ea495db604501d4864e57e3c972e3ef3459136e39",
+      "current": "cb5cdbae5304991e55cf9e7ea495db604501d4864e57e3c972e3ef3459136e39"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-090-open.png",
+      "baseline": "682112d96b9bf6fc8f6cfe8d8b4d757549ebe542628287f5aff6bc38518a1388",
+      "current": "682112d96b9bf6fc8f6cfe8d8b4d757549ebe542628287f5aff6bc38518a1388"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-105-closed.png",
+      "baseline": "2475c682ee046c274b529340ff97fd181b8c8d51a1780b432cf526d483e17494",
+      "current": "2475c682ee046c274b529340ff97fd181b8c8d51a1780b432cf526d483e17494"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-105-open.png",
+      "baseline": "4d7e32f9dfa523d8d02c98666d155caed79d56776bd48ce66714b134c084b714",
+      "current": "4d7e32f9dfa523d8d02c98666d155caed79d56776bd48ce66714b134c084b714"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-120-closed.png",
+      "baseline": "d6d6d6374081b863103dd5417af8d1042ecd06e0799e18461acc039b5eebe259",
+      "current": "d6d6d6374081b863103dd5417af8d1042ecd06e0799e18461acc039b5eebe259"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-120-open.png",
+      "baseline": "9578f63e3beba161f783d87a2659c321ef7e92d037a43b0291728c1452619c6c",
+      "current": "9578f63e3beba161f783d87a2659c321ef7e92d037a43b0291728c1452619c6c"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-135-closed.png",
+      "baseline": "8ade181770b6ef1d9f330fbfb836f953077b04e14fb6caacc4e039f9d2a502e8",
+      "current": "8ade181770b6ef1d9f330fbfb836f953077b04e14fb6caacc4e039f9d2a502e8"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-135-open.png",
+      "baseline": "78e9994992ad0d721ff71ffdb84e88cf0aba8000fd5d3f83074abd56e8593eae",
+      "current": "78e9994992ad0d721ff71ffdb84e88cf0aba8000fd5d3f83074abd56e8593eae"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-150-closed.png",
+      "baseline": "4ff8d2bad733aba470777b4cea67720fe0e5316a270ae3740d6265eec0feb07f",
+      "current": "4ff8d2bad733aba470777b4cea67720fe0e5316a270ae3740d6265eec0feb07f"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-150-open.png",
+      "baseline": "9883671d7cf5d93e5144ffc328ef7774c7025c2802a9e5f700d89351fcdcfca6",
+      "current": "9883671d7cf5d93e5144ffc328ef7774c7025c2802a9e5f700d89351fcdcfca6"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-180-closed.png",
+      "baseline": "a800db5cc035672ca60af1c1ed5d3466211d4bfddc4de26d3c42435bbf69a177",
+      "current": "a800db5cc035672ca60af1c1ed5d3466211d4bfddc4de26d3c42435bbf69a177"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-180-open.png",
+      "baseline": "843ed50e9ce4298fe4c4e86c98e9c10fd7f8b5c911b564dab09ef3f06f681405",
+      "current": "843ed50e9ce4298fe4c4e86c98e9c10fd7f8b5c911b564dab09ef3f06f681405"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-195-closed.png",
+      "baseline": "4728e42e2c408158f290431c1c2ecc0373476b1280164ae4ac16fe9b022bea49",
+      "current": "4728e42e2c408158f290431c1c2ecc0373476b1280164ae4ac16fe9b022bea49"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-195-open.png",
+      "baseline": "7b880dc8e6e6f960246dab6fdb833519466b95b2a879e913c823ec2fe422671c",
+      "current": "7b880dc8e6e6f960246dab6fdb833519466b95b2a879e913c823ec2fe422671c"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-210-closed.png",
+      "baseline": "649b5b76a53230dee162a0dbf57e66f6d721f26afd214cdaa54a8d50ecb055dd",
+      "current": "649b5b76a53230dee162a0dbf57e66f6d721f26afd214cdaa54a8d50ecb055dd"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-210-open.png",
+      "baseline": "215f71c6b8f6d745b9ab05784efaca938a474c2ecee0b18c90ca1e2202de7f9f",
+      "current": "215f71c6b8f6d745b9ab05784efaca938a474c2ecee0b18c90ca1e2202de7f9f"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-240-closed.png",
+      "baseline": "54aeb075c5d890401be7074f93c79cd4e6c6054fc8bf2a33479f641fa068e812",
+      "current": "54aeb075c5d890401be7074f93c79cd4e6c6054fc8bf2a33479f641fa068e812"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-240-open.png",
+      "baseline": "f87b6f4e56b1812c055ec35322862446e5847ddabe425ba2569d2d41cfbf236a",
+      "current": "f87b6f4e56b1812c055ec35322862446e5847ddabe425ba2569d2d41cfbf236a"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-255-closed.png",
+      "baseline": "8873b4d17562b07a0b5e3c4da2d8113f868c0b3ac376ec3a3e4787dd0885f448",
+      "current": "8873b4d17562b07a0b5e3c4da2d8113f868c0b3ac376ec3a3e4787dd0885f448"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-255-open.png",
+      "baseline": "efbbd76bac0650723b5bedcb06927d417df948cfeaa306831441823617ddef36",
+      "current": "efbbd76bac0650723b5bedcb06927d417df948cfeaa306831441823617ddef36"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-270-closed.png",
+      "baseline": "264bf6c9f90d547642d3d2b02d4fed7d835aa03043a79bc6284ae2f5c4d4f068",
+      "current": "264bf6c9f90d547642d3d2b02d4fed7d835aa03043a79bc6284ae2f5c4d4f068"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-270-open.png",
+      "baseline": "3ec82bd549f7361f2adfc146b9a1143489edc3572d89cac55c1a12b435db76d2",
+      "current": "3ec82bd549f7361f2adfc146b9a1143489edc3572d89cac55c1a12b435db76d2"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-300-closed.png",
+      "baseline": "09bcb605b70fe595707eab463a397a8d72489e210a1ac710c46970ab68f071ca",
+      "current": "09bcb605b70fe595707eab463a397a8d72489e210a1ac710c46970ab68f071ca"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-300-open.png",
+      "baseline": "82c4e1925ccd77453d916a3673527988b81da81bcad2ecc45a6512e2ccffab41",
+      "current": "82c4e1925ccd77453d916a3673527988b81da81bcad2ecc45a6512e2ccffab41"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-330-closed.png",
+      "baseline": "c0f552d189356f79f3ddd6fe94c84002135fa65f3b0d83306cb8dac08878763d",
+      "current": "c0f552d189356f79f3ddd6fe94c84002135fa65f3b0d83306cb8dac08878763d"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-330-open.png",
+      "baseline": "b9422f269415f5b6c3374b5883ae0d1d0d0d8bcb9b84f147e89d4b6c9f8bcd63",
+      "current": "b9422f269415f5b6c3374b5883ae0d1d0d0d8bcb9b84f147e89d4b6c9f8bcd63"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-360-closed.png",
+      "baseline": "136c120c09e2342229aa063837202fb38de462e1a43c8199b9aafc0c3359e8c2",
+      "current": "136c120c09e2342229aa063837202fb38de462e1a43c8199b9aafc0c3359e8c2"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-360-open.png",
+      "baseline": "859f334d49d1fa9a9135d1cf9d23789f6dea553ad6f48969be082491f5255209",
+      "current": "859f334d49d1fa9a9135d1cf9d23789f6dea553ad6f48969be082491f5255209"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-390-closed.png",
+      "baseline": "bee4e16ff105d94c705b1c9b328e4f4e6e8040b37cf936372cec10c7625b2c6b",
+      "current": "bee4e16ff105d94c705b1c9b328e4f4e6e8040b37cf936372cec10c7625b2c6b"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-390-open.png",
+      "baseline": "92c52b52096b11c93e8b007f203379192e698fa57f8f47bd489c19ac328a6455",
+      "current": "92c52b52096b11c93e8b007f203379192e698fa57f8f47bd489c19ac328a6455"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-420-closed.png",
+      "baseline": "c0fc0f42af16343eaf1c1408e89435c6c28e75db0e67eb280e0a6eb576501bb3",
+      "current": "c0fc0f42af16343eaf1c1408e89435c6c28e75db0e67eb280e0a6eb576501bb3"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-420-open.png",
+      "baseline": "1b60153b715dcf206c313e0440c6acadbc788e85dfa9af600a858d26f0f6be03",
+      "current": "1b60153b715dcf206c313e0440c6acadbc788e85dfa9af600a858d26f0f6be03"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-450-closed.png",
+      "baseline": "916bb5d422cf992fdc5d3f727f435793ba8bbcba08b0d45ba283dc5cc7abf0ee",
+      "current": "916bb5d422cf992fdc5d3f727f435793ba8bbcba08b0d45ba283dc5cc7abf0ee"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-450-open.png",
+      "baseline": "515a2af41b76c4690f5d519f054d2bd01e8fb4660254af1591562bcdfdc84565",
+      "current": "515a2af41b76c4690f5d519f054d2bd01e8fb4660254af1591562bcdfdc84565"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-465-closed.png",
+      "baseline": "5f0eaebb44505e40692f5749abd3d9fafb32a70f982d8d5688b4865e7d49edb8",
+      "current": "5f0eaebb44505e40692f5749abd3d9fafb32a70f982d8d5688b4865e7d49edb8"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-465-open.png",
+      "baseline": "5f0eaebb44505e40692f5749abd3d9fafb32a70f982d8d5688b4865e7d49edb8",
+      "current": "5f0eaebb44505e40692f5749abd3d9fafb32a70f982d8d5688b4865e7d49edb8"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-480-closed.png",
+      "baseline": "efd5bc1c010f933a8ad602898968f077a87838ac153f1dd4a0ccfe400819084e",
+      "current": "efd5bc1c010f933a8ad602898968f077a87838ac153f1dd4a0ccfe400819084e"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-480-open.png",
+      "baseline": "efd5bc1c010f933a8ad602898968f077a87838ac153f1dd4a0ccfe400819084e",
+      "current": "efd5bc1c010f933a8ad602898968f077a87838ac153f1dd4a0ccfe400819084e"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-495-closed.png",
+      "baseline": "57d027f2d58cf3df88c3f86c213193a15e656ed128836d97fe4bf8c5cfc28dcb",
+      "current": "57d027f2d58cf3df88c3f86c213193a15e656ed128836d97fe4bf8c5cfc28dcb"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-495-open.png",
+      "baseline": "57d027f2d58cf3df88c3f86c213193a15e656ed128836d97fe4bf8c5cfc28dcb",
+      "current": "57d027f2d58cf3df88c3f86c213193a15e656ed128836d97fe4bf8c5cfc28dcb"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-510-closed.png",
+      "baseline": "d75ddad1ce84919c5cd40b705583e4ba3e7b6aefd32f0fa885c895c58903a55e",
+      "current": "d75ddad1ce84919c5cd40b705583e4ba3e7b6aefd32f0fa885c895c58903a55e"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-510-open.png",
+      "baseline": "d75ddad1ce84919c5cd40b705583e4ba3e7b6aefd32f0fa885c895c58903a55e",
+      "current": "d75ddad1ce84919c5cd40b705583e4ba3e7b6aefd32f0fa885c895c58903a55e"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-540-closed.png",
+      "baseline": "9ae0e425510155c514fb91fa6e3ff7b158f180d1d5507367046d89b7b73d14db",
+      "current": "9ae0e425510155c514fb91fa6e3ff7b158f180d1d5507367046d89b7b73d14db"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-540-open.png",
+      "baseline": "9ae0e425510155c514fb91fa6e3ff7b158f180d1d5507367046d89b7b73d14db",
+      "current": "9ae0e425510155c514fb91fa6e3ff7b158f180d1d5507367046d89b7b73d14db"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-570-closed.png",
+      "baseline": "26da70f309585395eedf01270129159a10884c80702180e0d4ab0daccfd381cd",
+      "current": "26da70f309585395eedf01270129159a10884c80702180e0d4ab0daccfd381cd"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-570-open.png",
+      "baseline": "26da70f309585395eedf01270129159a10884c80702180e0d4ab0daccfd381cd",
+      "current": "26da70f309585395eedf01270129159a10884c80702180e0d4ab0daccfd381cd"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-585-closed.png",
+      "baseline": "f157fdfac1c3ed9e5413a462cf486de867179017626291944b6c07cbd27c46f4",
+      "current": "f157fdfac1c3ed9e5413a462cf486de867179017626291944b6c07cbd27c46f4"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-585-open.png",
+      "baseline": "f157fdfac1c3ed9e5413a462cf486de867179017626291944b6c07cbd27c46f4",
+      "current": "f157fdfac1c3ed9e5413a462cf486de867179017626291944b6c07cbd27c46f4"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-600-closed.png",
+      "baseline": "59eec3ecdf71df7dc297320056106085ba3e1bdbc09efd164172072e9833e0d6",
+      "current": "59eec3ecdf71df7dc297320056106085ba3e1bdbc09efd164172072e9833e0d6"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-600-open.png",
+      "baseline": "59eec3ecdf71df7dc297320056106085ba3e1bdbc09efd164172072e9833e0d6",
+      "current": "59eec3ecdf71df7dc297320056106085ba3e1bdbc09efd164172072e9833e0d6"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-615-closed.png",
+      "baseline": "f85a19629cdc9b63530091cb5ab782806c45fcf34083021d918f232b70f9a46b",
+      "current": "f85a19629cdc9b63530091cb5ab782806c45fcf34083021d918f232b70f9a46b"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-615-open.png",
+      "baseline": "f85a19629cdc9b63530091cb5ab782806c45fcf34083021d918f232b70f9a46b",
+      "current": "f85a19629cdc9b63530091cb5ab782806c45fcf34083021d918f232b70f9a46b"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-630-closed.png",
+      "baseline": "20c476b731b384a783d3934b42493dcaea56819118e3ad31ddf2213a68a45dae",
+      "current": "20c476b731b384a783d3934b42493dcaea56819118e3ad31ddf2213a68a45dae"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-630-open.png",
+      "baseline": "b4e9d8f5eff6c2577bcc78c3b83f6831bea84e0fb7c0334d46b7f6f8354c3550",
+      "current": "b4e9d8f5eff6c2577bcc78c3b83f6831bea84e0fb7c0334d46b7f6f8354c3550"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-660-closed.png",
+      "baseline": "f21dcd2f128549e9cb545b8ceaca218cf465ac5651a716a5f6faa57ee124c968",
+      "current": "f21dcd2f128549e9cb545b8ceaca218cf465ac5651a716a5f6faa57ee124c968"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-660-open.png",
+      "baseline": "d110eea0a9808b9a6c3d9cc26f7155bd765eabc1a8f1713b1ec9a6ea215e8ab1",
+      "current": "d110eea0a9808b9a6c3d9cc26f7155bd765eabc1a8f1713b1ec9a6ea215e8ab1"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-690-closed.png",
+      "baseline": "126369cc04d9b9c4f4e0a4b4183bbdfd78790c2be5db02ffcaf7276b91970a3c",
+      "current": "126369cc04d9b9c4f4e0a4b4183bbdfd78790c2be5db02ffcaf7276b91970a3c"
+    },
+    {
+      "path": "versions/epsilon/art/exports/snake-rig-v7/view-690-open.png",
+      "baseline": "ec06fa83f91ad9997e18846ee8300dfd2d4cdce963a9ec290671448a37d7b686",
+      "current": "ec06fa83f91ad9997e18846ee8300dfd2d4cdce963a9ec290671448a37d7b686"
+    },
+    {
+      "path": "versions/epsilon/art/previews/round-01/a-twilight-v1.png",
+      "baseline": "13ea6033583156e4d2b97cab6efbfc752c7ca1fb31840b5f005def7e02923fc1",
+      "current": "13ea6033583156e4d2b97cab6efbfc752c7ca1fb31840b5f005def7e02923fc1"
+    },
+    {
+      "path": "versions/epsilon/art/source/round-26-snake-heads/turnaround-24-v1.png",
+      "baseline": "fcdfff0082f4877141a36b3683606ee4752a5f9845a1eca27c7b210c8ce0f1b8",
+      "current": "fcdfff0082f4877141a36b3683606ee4752a5f9845a1eca27c7b210c8ce0f1b8"
+    },
+    {
+      "path": "versions/epsilon/presentation/arena_review.gd",
+      "baseline": "77f40e691dac9d1819320fac253a477ca47ecdc042192a1445733f08ce62a5fd",
+      "current": "77f40e691dac9d1819320fac253a477ca47ecdc042192a1445733f08ce62a5fd"
+    },
+    {
+      "path": "versions/epsilon/presentation/arena_review.tscn",
+      "baseline": "48a2ac4e8699a77920fa3522962d381fe0fdb8be5e621d8a35c00ad24aeb566d",
+      "current": "48a2ac4e8699a77920fa3522962d381fe0fdb8be5e621d8a35c00ad24aeb566d"
+    },
+    {
+      "path": "versions/epsilon/presentation/arena_review_v2.gd",
+      "baseline": "bdf55924d4f342cbd389d7b95f5c44d1046f872929ba3c83239a8cdfff504648",
+      "current": "bdf55924d4f342cbd389d7b95f5c44d1046f872929ba3c83239a8cdfff504648"
+    },
+    {
+      "path": "versions/epsilon/presentation/arena_review_v2.tscn",
+      "baseline": "a6fd31a854b3b36ae6be2801c6d98a9f22844e026780842996f1707d94b1fc07",
+      "current": "a6fd31a854b3b36ae6be2801c6d98a9f22844e026780842996f1707d94b1fc07"
+    },
+    {
+      "path": "versions/epsilon/presentation/arena_review_v3.gd",
+      "baseline": "9f76c301e9f16588dd763196e77891a26af07767b6dfd06fec325e97e3726a3b",
+      "current": "9f76c301e9f16588dd763196e77891a26af07767b6dfd06fec325e97e3726a3b"
+    },
+    {
+      "path": "versions/epsilon/presentation/arena_review_v3.tscn",
+      "baseline": "751d8af110ae8480560f77bc6657fb4c65e3c3f5763df0930dd8105c0f097e67",
+      "current": "751d8af110ae8480560f77bc6657fb4c65e3c3f5763df0930dd8105c0f097e67"
+    },
+    {
+      "path": "versions/epsilon/presentation/arena_review_v4.gd",
+      "baseline": "4831fc5b173538f76cdc04faa2a245094a842055b74e121428fa6e3fe243def1",
+      "current": "4831fc5b173538f76cdc04faa2a245094a842055b74e121428fa6e3fe243def1"
+    },
+    {
+      "path": "versions/epsilon/presentation/arena_review_v4.tscn",
+      "baseline": "9142607a0451d54f9a1be7a2058b4128c75b15cbbb5c5e1ab2871bb91c25119d",
+      "current": "9142607a0451d54f9a1be7a2058b4128c75b15cbbb5c5e1ab2871bb91c25119d"
+    },
+    {
+      "path": "versions/epsilon/presentation/web_review.gd",
+      "baseline": "15092513ee59d00e3be8a67f4d2472c4d9f803ca8a90ba908c83125d8c23ed98",
+      "current": "15092513ee59d00e3be8a67f4d2472c4d9f803ca8a90ba908c83125d8c23ed98"
+    },
+    {
+      "path": "versions/epsilon/presentation/web_review.tscn",
+      "baseline": "aee40ea032eac751df0f9fcd6ffcbf9f2b350ffbe108f16d8c9a2413e4af1ade",
+      "current": "aee40ea032eac751df0f9fcd6ffcbf9f2b350ffbe108f16d8c9a2413e4af1ade"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_heading_views.gd",
+      "baseline": "5692433145e995df566492e854d3b06638caa0d449b432148989661fa1020486",
+      "current": "5692433145e995df566492e854d3b06638caa0d449b432148989661fa1020486"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_height_profile.gd",
+      "baseline": "aea186f6588dd8ba1f754ae1092e7ae0127b01f969ddd0f7bf5edc08145cc25e",
+      "current": "aea186f6588dd8ba1f754ae1092e7ae0127b01f969ddd0f7bf5edc08145cc25e"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_organic_motion.gd",
+      "baseline": "22e435b5c7ba42398e0caf0ee0f1b8a1858ade173660618bc1fd20e44986f8b2",
+      "current": "22e435b5c7ba42398e0caf0ee0f1b8a1858ade173660618bc1fd20e44986f8b2"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_palette.gd",
+      "baseline": "794dee464e30dbb4207c9caa3e54bebeb355c75865043c75b95502b66f22f44a",
+      "current": "794dee464e30dbb4207c9caa3e54bebeb355c75865043c75b95502b66f22f44a"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_palette.gdshader",
+      "baseline": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+      "current": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_path.gd",
+      "baseline": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e",
+      "current": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_rig.gd",
+      "baseline": "e9c9c85002080d8ca59e3edc9a3c1c51d052b3b1cd27b0bb3c5c1d180382aaa1",
+      "current": "e9c9c85002080d8ca59e3edc9a3c1c51d052b3b1cd27b0bb3c5c1d180382aaa1"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_skin.gdshader",
+      "baseline": "c9b1a095febbe4c30d9447d8359487cb2bfef172cf35cc66465b953c80767147",
+      "current": "c9b1a095febbe4c30d9447d8359487cb2bfef172cf35cc66465b953c80767147"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_tail_profile.gd",
+      "baseline": "0fe6881c1fe5465e04e3f8d21abad5950493a6bcfaed716e4dff54de354fe502",
+      "current": "0fe6881c1fe5465e04e3f8d21abad5950493a6bcfaed716e4dff54de354fe502"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_view_finish.gd",
+      "baseline": "251ed5f34d2bc3f126a7142654313dcdedec8ffbfc23c376bfefd3d57090fdaf",
+      "current": "251ed5f34d2bc3f126a7142654313dcdedec8ffbfc23c376bfefd3d57090fdaf"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_workshop.gd",
+      "baseline": "943b8a317f8265632b91dee5e84fb638846162898fee80200eb7e02029cc3125",
+      "current": "943b8a317f8265632b91dee5e84fb638846162898fee80200eb7e02029cc3125"
+    },
+    {
+      "path": "versions/epsilon/presentation/charlie2d/head_led_workshop.tscn",
+      "baseline": "745b9a51b50f05e1d613a9694cbf3a2f85e431aba21f8be99e4a57cacd2dbdfc",
+      "current": "745b9a51b50f05e1d613a9694cbf3a2f85e431aba21f8be99e4a57cacd2dbdfc"
+    }
+  ]
+}

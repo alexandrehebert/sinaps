@@ -1,0 +1,8 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.RAxlVf
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FAIL pixel-cohesion material: 254 checks / 56 poses / six exact body pigments / eight ordered turns
+ERROR: every palette pigment is an exact eligible body pixel
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_pixel_cohesion.gd:93)

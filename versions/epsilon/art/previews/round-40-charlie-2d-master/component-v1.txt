@@ -1,0 +1,84 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.bFFD8C
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-000.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-001.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-002.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-003.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-004.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-005.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-006.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-007.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-008.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-009.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-010.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-011.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-012.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-013.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-014.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/charlie-2d-master-v1/frame-015.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_art_and_frames (res://tests/test_charlie2d.gd:46)
+         [1] _run (res://tests/test_charlie2d.gd:27)
+PASS Charlie 2D master · 96 checks · 16 assembled frames · distance clock, exact paint, pause, speed, clamp and repeat

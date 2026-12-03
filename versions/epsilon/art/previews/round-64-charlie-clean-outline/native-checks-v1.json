@@ -1,0 +1,19 @@
+{
+	"counts": {
+		"body_inner_pixels": 8972,
+		"cleared_fringe_pixels": 4967,
+		"exact_deep_pixels": 214494,
+		"head_inner_pixels": 3090,
+		"inner_pixels": 20508,
+		"native_headings": 64,
+		"outer_pixels": 20782,
+		"tail_inner_pixels": 1352,
+		"tight_turns": 3
+	},
+	"failures": [],
+	"gpu": "Apple M1 Pro",
+	"grid_cell_px": 48,
+	"maximum_alpha_error": 0.0,
+	"maximum_rgb_error": 0.00196078419685364,
+	"passed": true
+}

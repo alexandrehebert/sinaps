@@ -1,0 +1,51 @@
+{
+	"failures": [],
+	"guide_pixels_changed": true,
+	"limits": "Native macOS integrated-map rendering; artistic approval, continuous cream alignment, playable steering/feeding and Web/phone acceptance remain open.",
+	"movie": {
+		"fps": 24,
+		"frames": 192,
+		"height": 764,
+		"layout": "Full approved Twilight Forest map, native744×764; newheadledCharlie, actualfood/shadows, bothturnsenses.",
+		"seconds": 8,
+		"segments": [
+			{
+				"route": 0,
+				"seconds": 4,
+				"simulation_rate": 0.65,
+				"start": 1.88333333333333
+			},
+			{
+				"route": 1,
+				"seconds": 4,
+				"simulation_rate": 0.65,
+				"start": 1.88333333333333
+			}
+		],
+		"width": 744
+	},
+	"passed": true,
+	"paused_pixels_equal": true,
+	"shadow_pixels_changed": true,
+	"source_sha256": {
+		"res://art/previews/round-01/a-twilight-v1.png": "13ea6033583156e4d2b97cab6efbfc752c7ca1fb31840b5f005def7e02923fc1",
+		"res://presentation/charlie2d/head_led_heading_views.gd": "5692433145e995df566492e854d3b06638caa0d449b432148989661fa1020486",
+		"res://presentation/charlie2d/head_led_height_profile.gd": "aea186f6588dd8ba1f754ae1092e7ae0127b01f969ddd0f7bf5edc08145cc25e",
+		"res://presentation/charlie2d/head_led_organic_motion.gd": "22e435b5c7ba42398e0caf0ee0f1b8a1858ade173660618bc1fd20e44986f8b2",
+		"res://presentation/charlie2d/head_led_palette.gd": "794dee464e30dbb4207c9caa3e54bebeb355c75865043c75b95502b66f22f44a",
+		"res://presentation/charlie2d/head_led_palette.gdshader": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+		"res://presentation/charlie2d/head_led_path.gd": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e",
+		"res://presentation/charlie2d/head_led_rig.gd": "e9c9c85002080d8ca59e3edc9a3c1c51d052b3b1cd27b0bb3c5c1d180382aaa1",
+		"res://presentation/charlie2d/head_led_skin.gdshader": "c9b1a095febbe4c30d9447d8359487cb2bfef172cf35cc66465b953c80767147",
+		"res://presentation/charlie2d/head_led_tail_profile.gd": "0fe6881c1fe5465e04e3f8d21abad5950493a6bcfaed716e4dff54de354fe502",
+		"res://presentation/charlie2d/head_led_view_finish.gd": "251ed5f34d2bc3f126a7142654313dcdedec8ffbfc23c376bfefd3d57090fdaf",
+		"res://presentation/charlie2d/head_led_workshop.gd": "943b8a317f8265632b91dee5e84fb638846162898fee80200eb7e02029cc3125",
+		"res://presentation/charlie2d/head_led_workshop.tscn": "745b9a51b50f05e1d613a9694cbf3a2f85e431aba21f8be99e4a57cacd2dbdfc",
+		"res://presentation/charlie2d/map_shadow.gd": "6225c64635518f7c212a5a650d25d52ce4058481117e691e1fefd82e03b839ad",
+		"res://presentation/charlie2d/map_shadow.gdshader": "1658b77923aa3ea59458529dbb91e3bcf9b569e7d5a329999a357a9d09cc7d73",
+		"res://presentation/charlie_map_arena.gd": "0d93fbe4f74cf8463c82462017a2f3ce453de359a88ef4e640532527bbe49b4c",
+		"res://presentation/charlie_map_arena.tscn": "c5b8f3e605b10f0e10763bbd0d48ae96e28e81cc3938edb451a9b9fe8b0d199f",
+		"res://presentation/charlie_map_review.gd": "aa571635f97ce0d76838ad24f6069f11a29f4b4ebad94822dff660e37cd72c71",
+		"res://presentation/charlie_map_review.tscn": "0aa677fb28b2607d789cccb3eb8ba20ba7e3530f0644547122d72217beab0629"
+	}
+}

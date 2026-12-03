@@ -1,0 +1,20 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.W6w32w
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FAIL neck-seam: 14110027 checks / 7566 poses / 3134424 triangles / 0 reversed / 0 degenerate; heights[6.0, 10.0, 12.0] ground0.00000000px attachment0.00000000px
+ERROR: jaw band is bounded and never erases normal ventral exposure
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_neck_seam.gd:126)
+ERROR: jaw material correction is confined to last44px
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_neck_seam.gd:126)
+ERROR: vertical head adds no jaw cream to the ribbon
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_neck_seam.gd:126)
+ERROR: jaw boundary adds at most0.08 of body width
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_neck_seam.gd:126)

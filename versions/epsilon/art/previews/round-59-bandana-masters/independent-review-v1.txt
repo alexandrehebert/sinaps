@@ -1,0 +1,147 @@
+Independent concept review — assembled bandana masters v1
+Reviewed: assembled-overview-v1.png and assembled-masters-01-v1.png through
+assembled-masters-04-v1.png in art/source/round-59-bandana-masters/.
+Slot numbers below are zero-based, left-to-right top row then bottom row.
+Angles identify the requested reference slots; their exact reproduction is not
+measured or established by this review.
+
+Overall result
+The assembled drawings communicate the requested design substantially better
+than the previous runtime garment: a broad coral, gold-tipped triangle below
+the throat, a small tied bow above/dorsal to the neck, and a fitted connecting
+wrap. East and West profiles preserve that arrangement without turning the
+whole scarf upside down. The cream jaw remains visually separate from cloth;
+no obvious cloth crossing of eyes, muzzle or mouth was found in these sheets.
+Rear-facing views naturally conceal the ventral bib rather than painting it
+over the green back. The original matte coral/gold identity is recognizable.
+
+Overview
+All eight full short-snake concepts are readable, with fitted garments and
+generous spacing. This is a suitable first concept preview for user review.
+The generated image repaints head shapes, eye/cream details and body scale
+clusters. It is not an unchanged-source edit or a registered sprite sheet.
+Cloth edges and shading also look smoother than the native nearest-enlarged
+reference. Game-scale previews can inform grain review but cannot establish
+original pixel identity.
+
+Sheet 01 — East toward South
+Slot 0 /   0deg: clear upper bow, narrow wrap and broad lower gold triangle.
+Slot 1 /  15deg: bib remains below jaw; bow seated above rear neck contour.
+Slot 2 /  30deg: readable fitted wrap; front face and cream jaw remain clear.
+Slot 3 /  45deg: coherent neck assembly; pointed bib exposed below throat.
+Slot 4 /52.5deg: upper bow/lower triangle maintained through the frontward view.
+Slot 5 /  60deg: no obvious floating cloth; lower triangle remains readable.
+Slot 6 /67.5deg: near-front fit keeps eyes free and gold point below the jaw.
+Slot 7 /  75deg: nearly frontal composition; bow behind skull, bib below chin.
+Limit: the small requested yaw increments are not independently measured.
+
+Sheet 02 — South toward West
+Slot 0 /  90deg: frontal bow above neck and centered triangular bib below jaw.
+Slot 1 /97.5deg: same sound hierarchy; appears very close to slot 0 in yaw.
+Slot 2 / 105deg: asymmetric front fit retains a clear lower gold triangle.
+Slot 3 / 120deg: diagonal-left fit has a clear jaw/cloth boundary and upper bow.
+Slot 4 /127.5deg: garment fit is readable, but head reads more frontal than the
+                  preceding slot. This is the retained view-255 occlusion-study
+                  slot that the current runtime intentionally omits; it is not
+                  evidence that a monotonic head turnaround has been restored.
+Slot 5 / 135deg: diagonal-left bib and upper bow remain anatomically readable.
+Slot 6 / 150deg: near-profile cloth hugs rear neck; face and cream jaw stay clear.
+Slot 7 / 165deg: profile-left hierarchy is intact; no inverted triangle.
+Limit: cloth fit in isolated drawings does not resolve the retained head-view
+selection issue or prove fine heading accuracy.
+
+Sheet 03 — West toward the rear
+Slot 0 / 180deg: West profile correctly keeps bow above and broad bib below.
+Slot 1 / 195deg: lower triangle follows the raised-left jaw without covering it.
+Slot 2 / 210deg: upper knot and lower gold point remain separate and legible.
+Slot 3 / 225deg: large bib still visible beside/below the up-left throat.
+Slot 4 /232.5deg: lower triangle retained; mostly crown view but side throat clear.
+Slot 5 / 240deg: substantial gold triangle remains visible, with side-oriented bow.
+Slot 6 /247.5deg: bib disappears and bow becomes a broad centered rear assembly.
+Slot 7 / 255deg: rear-oriented bow and hidden bib form a coherent isolated pose.
+Concern: slot 5 to slot 6 changes visible bib area and bow arrangement sharply
+over a requested 7.5deg. Natural occlusion is plausible, but these two drawings
+need a softer intermediate relationship and registered motion review before
+claiming stable attachment or freedom from a knot jump. Keep this v1 intact
+when making a new iteration.
+
+Sheet 04 — Rear toward East
+Slot 0 / 270deg: rear bow sits on the visible back of the neck; bib concealed.
+Slot 1 / 285deg: left-side bow/neck wrap is readable; underside remains hidden.
+Slot 2 /292.5deg: small cream edge emerges while front bib stays occluded.
+Slot 3 / 300deg: rear-side wrap remains coherent; no gold triangle on back scales.
+Slot 4 /307.5deg: a narrow partial bib/gold point appears below the throat.
+Slot 5 / 315deg: more of the triangular bib is revealed beneath the cream jaw.
+Slot 6 / 330deg: broad front triangle and upper bow return clearly in profile.
+Slot 7 / 345deg: right-profile hierarchy approaches the original East concept.
+Limit: the centered rear bow changes to a side bow between slots 0 and 1.
+Its attachment landmark and projected path have not been registered or measured.
+The bib reveal across slots 3 through 6 is visually more gradual than the
+sheet-03 slot-5/6 disappearance, but temporal continuity remains unverified.
+
+Scope and limits
+This was visual inspection of generated assembled concept PNGs and their
+reference-slot manifest. No runtime changes, extraction, registration, sprite
+replacement, collision checks or animation tests were performed for this review.
+There is no claim of original pixel preservation, exact headings, constant
+cloth landmarks, continuous knot motion, final art approval, or Web/phone
+verification. The user should assess the assembled design before any garment
+is split into production layers. Future integration needs common head/neck/
+cloth canvases and pivots, plus visible-edge and landmark checks in motion.
+
+Follow-up — sheet 03 v2 and density previews
+Also visually inspected assembled-masters-03-v2.png,
+masters-03-nearest2x-v2.png and all32-concepts-native-density-v2.png.
+The targeted v2 keeps slots 0 through 4 visually close to the prior concept.
+At slot 5 / 240deg, the exposed gold bib is now shorter and more tucked beneath
+the throat. At slot 6 / 247.5deg, a very small coral ventral edge remains beside
+the rear wrap. This softens the large-bib-to-no-bib change noted in v1. The
+triangle stays below the throat rather than moving onto the green back.
+
+The bow relationship still changes noticeably between slots 5 and 6: the
+side-oriented tied ends become a broader, more centered rear bow. Its root
+has not been registered to a shared anatomical landmark. V2 is a better
+occlusion concept, not evidence of stable animation or a closed knot-jump fix.
+The v1 transition finding remains applicable to v1 and is retained above.
+
+At the calibrated density, the coral silhouette, lower point and tiny gold
+accent remain readable in profile/front views, while the rear bib edge is
+appropriately subtle. Nearest enlargement makes pixel-scale review easier,
+but it does not reverse generated repainting or prove matching source grain,
+original head pixels, exact headings, sprite registration or temporal motion.
+These added observations are visual concept review only; no new runtime
+verification was performed by this reviewer.
+
+New direction — supported upper-back or fixed-flank placement
+Visually inspected placement-options-v1.png after the user questioned the
+naturalness of the hanging bib and proposed placing the triangle above the
+body or on one side. The previous 32 hanging-bib concepts remain an exploration
+of the earlier brief; this review does not identify them as the final solution.
+
+Top row, upper-back triangle: the triangle consistently points toward the tail
+in East, South, West and North. It visibly rests over the body instead of
+extending unsupported below the throat, stays clear of the face, and preserves
+the gold accent in every cardinal view. This is the stronger concept to develop:
+a compact cloth panel supported on the upper back reads as part of the snake
+and gives customization a clear silhouette. In the South view, keep folds and
+contact shading explicit so the upright-on-screen triangle reads as cloth laid
+along the body rather than a pointed hat. This is a refinement concern, not an
+assertion that the concept is physically detached.
+
+Bottom row, fixed anatomical right flank: East exposes the triangle on the
+screen-lower/near flank; West largely conceals it rather than moving it to the
+other visible flank. North exposes it on screen-right. These observations are
+compatible with the stated fixed-side design. South hides the triangle, so its
+side/root cannot be established from that drawing. No obvious opposite-side
+substitution is visible, but the four images do not prove one continuous 3D
+attachment. The reduced visibility is a practical disadvantage for reading the
+cloth and gold motif through all views.
+
+The knot still needs a single explicit anatomical landmark in either option.
+In the top-row North view, visible ends on both sides of the wrap can read as
+two separate ties; East, South and West do not establish their matching root.
+Retain one knot with clearly related short ends before fitting intermediate
+drawings. Neither the supported triangle nor the fixed-flank option establishes
+registered knot continuity, exact source pixels, animation stability or user
+artistic approval. These remain concept-only placement alternatives; runtime
+was not changed or verified by this review.

@@ -1,0 +1,5 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.fHkvWo
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+{ "passed": true, "geometry_identical": true, "changed_texture_pixels": 851, "alpha_changes": 0, "travel_phase_samples_px": [24, 66], "limits": "FrozenGeometry subclass removes lateral/width geometry wave only. Shader receives normal travelphase; changed native pixels demonstrate texture-only scale motion independently of geometry. Artistic approval remains separate." }

@@ -1,0 +1,8 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.YFbDrd
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FAIL driven-tail:1882 checks lag-4.9173 recoil1.3111 straight0.2847 maxstep0.8800 derivative0.0000150
+ERROR: no frame-sized snaps
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _initialize (res://art/previews/round-57-charlie-driven-tail/check-drive.gd:77)

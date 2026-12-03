@@ -1,0 +1,475 @@
+{
+	"actual_triangle_examinations": 1705870,
+	"checks": 10249253,
+	"degenerate_triangles": 0,
+	"failures": [
+		"actual body terminal is covered inside the authored front at quantized intermediate headings · yaw-045",
+		"actual body terminal is covered inside the authored front at quantized intermediate headings · yaw-075",
+		"actual body terminal is covered inside the authored front at quantized intermediate headings · yaw-105"
+	],
+	"largest_rendered_port_to_rail_error_px": 0.0,
+	"largest_section_center_to_rail_error_px": 0.0,
+	"limits": "Port, mesh, direction selection, clock and source-pixel coverage checks are independent of the renderer report. Color counts and source moments are diagnostics; they do not prove true yaw, likeness, eye visibility, continuous scale flow, collision clearance or artistic approval.",
+	"poses": 5820,
+	"quantized_terminal_coverage": {
+		"yaw-000": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 29
+		},
+		"yaw-015": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-030": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-045": {
+			"failed_angles_degrees": [
+				37.5,
+				52.5
+			],
+			"minimum_covered_of_55": 54,
+			"samples": 31
+		},
+		"yaw-060": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 29
+		},
+		"yaw-075": {
+			"failed_angles_degrees": [
+				67.5,
+				68.0
+			],
+			"minimum_covered_of_55": 53,
+			"samples": 31
+		},
+		"yaw-090": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 29
+		},
+		"yaw-105": {
+			"failed_angles_degrees": [
+				111.0,
+				111.5,
+				112.0,
+				112.5
+			],
+			"minimum_covered_of_55": 54,
+			"samples": 31
+		},
+		"yaw-120": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 29
+		},
+		"yaw-135": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 31
+		},
+		"yaw-150": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-165": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 29
+		},
+		"yaw-180": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-195": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-210": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-225": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 31
+		},
+		"yaw-240": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-255": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-270": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 29
+		},
+		"yaw-285": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-300": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-315": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-330": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 30
+		},
+		"yaw-345": {
+			"failed_angles_degrees": [],
+			"minimum_covered_of_55": 55,
+			"samples": 31
+		}
+	},
+	"reversed_triangles": 0,
+	"seen_authored_views": [
+		"yaw-000",
+		"yaw-045",
+		"yaw-090",
+		"yaw-120",
+		"yaw-165",
+		"yaw-180",
+		"yaw-225",
+		"yaw-270",
+		"yaw-315",
+		"yaw-105",
+		"yaw-150",
+		"yaw-285",
+		"yaw-330",
+		"yaw-015",
+		"yaw-060",
+		"yaw-135",
+		"yaw-300",
+		"yaw-345",
+		"yaw-195",
+		"yaw-240",
+		"yaw-210",
+		"yaw-255",
+		"yaw-075",
+		"yaw-030"
+	],
+	"seen_ordered_cardinal_turns": [
+		"1,0>0,1",
+		"0,1>-1,0",
+		"-1,0>0,-1",
+		"0,-1>1,0",
+		"1,0>0,-1",
+		"0,-1>-1,0",
+		"-1,0>0,1",
+		"0,1>1,0"
+	],
+	"smallest_signed_double_area": 1.81596636772156,
+	"source_paint_diagnostics": [
+		{
+			"actual_mesh_port_half_width": 16.2000122070312,
+			"amber_candidate_pixels": 73,
+			"angle_degrees": 0.0,
+			"cream_candidate_pixels": 560,
+			"id": "yaw-000",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 3049,
+			"source_centroid_from_port_along": 38.6082305908203,
+			"source_centroid_from_port_transverse": -4.21433258056641,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 14.8512945175171,
+			"amber_candidate_pixels": 63,
+			"angle_degrees": 15.0,
+			"cream_candidate_pixels": 442,
+			"id": "yaw-015",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2895,
+			"source_centroid_from_port_along": 37.0298347473145,
+			"source_centroid_from_port_transverse": -6.40736293792725,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 12.3932590484619,
+			"amber_candidate_pixels": 54,
+			"angle_degrees": 30.0,
+			"cream_candidate_pixels": 373,
+			"id": "yaw-030",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2976,
+			"source_centroid_from_port_along": 37.6149024963379,
+			"source_centroid_from_port_transverse": -8.47206401824951,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 13.452205657959,
+			"amber_candidate_pixels": 51,
+			"angle_degrees": 45.0,
+			"cream_candidate_pixels": 316,
+			"id": "yaw-045",
+			"near_cap_one_px_coverage_diagnostic": 53,
+			"opaque_paint_pixels": 2928,
+			"source_centroid_from_port_along": 35.6243667602539,
+			"source_centroid_from_port_transverse": -9.32328796386719,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 13.0628671646118,
+			"amber_candidate_pixels": 48,
+			"angle_degrees": 60.0,
+			"cream_candidate_pixels": 228,
+			"id": "yaw-060",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 3028,
+			"source_centroid_from_port_along": 34.7838020324707,
+			"source_centroid_from_port_transverse": -10.8351755142212,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 16.7452621459961,
+			"amber_candidate_pixels": 79,
+			"angle_degrees": 75.0,
+			"cream_candidate_pixels": 135,
+			"id": "yaw-075",
+			"near_cap_one_px_coverage_diagnostic": 54,
+			"opaque_paint_pixels": 2601,
+			"source_centroid_from_port_along": 29.5185928344727,
+			"source_centroid_from_port_transverse": -1.54074335098267,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 17.1000061035156,
+			"amber_candidate_pixels": 68,
+			"angle_degrees": 90.0,
+			"cream_candidate_pixels": 124,
+			"id": "yaw-090",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2448,
+			"source_centroid_from_port_along": 27.5310516357422,
+			"source_centroid_from_port_transverse": 0.866827726364136,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 17.324821472168,
+			"amber_candidate_pixels": 58,
+			"angle_degrees": 105.0,
+			"cream_candidate_pixels": 132,
+			"id": "yaw-105",
+			"near_cap_one_px_coverage_diagnostic": 54,
+			"opaque_paint_pixels": 2654,
+			"source_centroid_from_port_along": 28.6582412719727,
+			"source_centroid_from_port_transverse": 3.60649156570435,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 14.8119144439697,
+			"amber_candidate_pixels": 36,
+			"angle_degrees": 120.0,
+			"cream_candidate_pixels": 235,
+			"id": "yaw-120",
+			"near_cap_one_px_coverage_diagnostic": 54,
+			"opaque_paint_pixels": 2903,
+			"source_centroid_from_port_along": 32.1640281677246,
+			"source_centroid_from_port_transverse": 8.91160297393799,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 15.9977731704712,
+			"amber_candidate_pixels": 38,
+			"angle_degrees": 135.0,
+			"cream_candidate_pixels": 307,
+			"id": "yaw-135",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2921,
+			"source_centroid_from_port_along": 33.6811332702637,
+			"source_centroid_from_port_transverse": 6.78082275390625,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 15.2217311859131,
+			"amber_candidate_pixels": 57,
+			"angle_degrees": 150.0,
+			"cream_candidate_pixels": 409,
+			"id": "yaw-150",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2794,
+			"source_centroid_from_port_along": 34.2858352661133,
+			"source_centroid_from_port_transverse": 5.99887752532959,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 15.7982931137085,
+			"amber_candidate_pixels": 63,
+			"angle_degrees": 165.0,
+			"cream_candidate_pixels": 459,
+			"id": "yaw-165",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2700,
+			"source_centroid_from_port_along": 34.0579681396484,
+			"source_centroid_from_port_transverse": 3.92642641067505,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 15.8999938964844,
+			"amber_candidate_pixels": 60,
+			"angle_degrees": 180.0,
+			"cream_candidate_pixels": 483,
+			"id": "yaw-180",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2803,
+			"source_centroid_from_port_along": 35.6580429077148,
+			"source_centroid_from_port_transverse": 1.9966094493866,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 16.4554843902588,
+			"amber_candidate_pixels": 62,
+			"angle_degrees": 195.0,
+			"cream_candidate_pixels": 435,
+			"id": "yaw-195",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 3042,
+			"source_centroid_from_port_along": 36.6995124816895,
+			"source_centroid_from_port_transverse": 0.00492191314697266,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 15.891339302063,
+			"amber_candidate_pixels": 37,
+			"angle_degrees": 210.0,
+			"cream_candidate_pixels": 360,
+			"id": "yaw-210",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2956,
+			"source_centroid_from_port_along": 35.9775314331055,
+			"source_centroid_from_port_transverse": 1.63291072845459,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 16.2098960876465,
+			"amber_candidate_pixels": 35,
+			"angle_degrees": 225.0,
+			"cream_candidate_pixels": 274,
+			"id": "yaw-225",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2971,
+			"source_centroid_from_port_along": 34.9995231628418,
+			"source_centroid_from_port_transverse": -0.624040603637695,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 17.2305812835693,
+			"amber_candidate_pixels": 11,
+			"angle_degrees": 240.0,
+			"cream_candidate_pixels": 138,
+			"id": "yaw-240",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2806,
+			"source_centroid_from_port_along": 31.9209594726562,
+			"source_centroid_from_port_transverse": -1.29086589813232,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 14.9289484024048,
+			"amber_candidate_pixels": 0,
+			"angle_degrees": 255.0,
+			"cream_candidate_pixels": 41,
+			"id": "yaw-255",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2854,
+			"source_centroid_from_port_along": 33.2825012207031,
+			"source_centroid_from_port_transverse": 0.393131732940674,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 18.0,
+			"amber_candidate_pixels": 0,
+			"angle_degrees": 270.0,
+			"cream_candidate_pixels": 0,
+			"id": "yaw-270",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2856,
+			"source_centroid_from_port_along": 30.5854339599609,
+			"source_centroid_from_port_transverse": 0.0224147960543633,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 17.9999961853027,
+			"amber_candidate_pixels": 8,
+			"angle_degrees": 285.0,
+			"cream_candidate_pixels": 80,
+			"id": "yaw-285",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2805,
+			"source_centroid_from_port_along": 30.7239646911621,
+			"source_centroid_from_port_transverse": 1.9197096824646,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 16.6707782745361,
+			"amber_candidate_pixels": 9,
+			"angle_degrees": 300.0,
+			"cream_candidate_pixels": 132,
+			"id": "yaw-300",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2893,
+			"source_centroid_from_port_along": 33.3647918701172,
+			"source_centroid_from_port_transverse": 2.2129487991333,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 14.7249898910522,
+			"amber_candidate_pixels": 47,
+			"angle_degrees": 315.0,
+			"cream_candidate_pixels": 336,
+			"id": "yaw-315",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2761,
+			"source_centroid_from_port_along": 35.4557304382324,
+			"source_centroid_from_port_transverse": 2.84968185424805,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 14.2923059463501,
+			"amber_candidate_pixels": 71,
+			"angle_degrees": 330.0,
+			"cream_candidate_pixels": 381,
+			"id": "yaw-330",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2764,
+			"source_centroid_from_port_along": 35.718692779541,
+			"source_centroid_from_port_transverse": 3.40404605865479,
+			"terminal_coverage_samples": 55
+		},
+		{
+			"actual_mesh_port_half_width": 14.8512945175171,
+			"amber_candidate_pixels": 72,
+			"angle_degrees": 345.0,
+			"cream_candidate_pixels": 455,
+			"id": "yaw-345",
+			"near_cap_one_px_coverage_diagnostic": 55,
+			"opaque_paint_pixels": 2864,
+			"source_centroid_from_port_along": 37.946590423584,
+			"source_centroid_from_port_transverse": 1.46116065979004,
+			"terminal_coverage_samples": 55
+		}
+	]
+}

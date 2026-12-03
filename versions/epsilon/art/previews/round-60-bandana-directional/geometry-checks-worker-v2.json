@@ -1,0 +1,23 @@
+{
+	"actual_triangles": 417960,
+	"atlas_head_ids": 32,
+	"checks": 993414,
+	"coverage": "32head×3part actualsourceassets/rootpaint/singleknotassembly;360degree×2lengths×3lifts;31frameboundaries including allactualmeshvertices;495fullmapposes and denseactualgarmentarc/boundarysamples across3routes×5lengths×3lifts;pause/seek/toggle.",
+	"degenerate_triangles": 0,
+	"direct_garment_poses": 11052,
+	"duration_seconds": 12.522,
+	"failures": [],
+	"folded_triangles": 0,
+	"full_rig_poses": 563,
+	"head_frame_boundaries": 31,
+	"limits": "Geometry and source-alpha checks, including continuous canonical mesh vertices across texture/UV switches. Actual painted landmark continuity, finalvisibility and visual fit require separate native raster checks. No artistic or Web/phone approval inferred.",
+	"maximum_boundary_mesh_vertex_step_px": 0.00013647876039613,
+	"maximum_boundary_root_step_px": 0.000096505056717433,
+	"maximum_center_error_px": 0.0,
+	"maximum_mesh_vertex_step_px": 2.93567061424255,
+	"maximum_root_error_px": 0.0,
+	"minimum_absolute_double_area_px2": 0.350090026855469,
+	"native_cell_px": 48,
+	"passed": true,
+	"poses": 11610
+}

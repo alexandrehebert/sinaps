@@ -1,0 +1,25 @@
+{
+	"checks": 34972,
+	"failures": [],
+	"limits": "Profile math only; actual projected ribbon mesh and native appearance need separate checks.",
+	"maximum_finite_derivative_error": 0.00000195311143663672,
+	"maximum_slope": 0.1875,
+	"passed": true,
+	"profiles": [
+		{
+			"effective_lift": 6.0,
+			"length": 48,
+			"rise": 48.0
+		},
+		{
+			"effective_lift": 12.0,
+			"length": 96,
+			"rise": 96.0
+		},
+		{
+			"effective_lift": 12.0,
+			"length": 144,
+			"rise": 96.0
+		}
+	]
+}

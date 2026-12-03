@@ -1,0 +1,46 @@
+{
+  "review_type": "Independent static-source and native-readback visual review, not artistic approval",
+  "final_manifest_version": "fixed-camera-yaw-v6",
+  "art_bytes_version": "front-v4 PNGs unchanged; v6 refines only physical port metadata",
+  "inspected_sha256": {
+    "versions/epsilon/art/exports/charlie-2d-perspective-v2/front-v4-000.png": "c9507f3f062e25d20639314035f3dc60420b643dc62b7b03b9576033bbe21011",
+    "versions/epsilon/art/exports/charlie-2d-perspective-v2/front-v4-270.png": "00b9688b7c374600ca726a1885de1a9b55e55158b9fcd74d96934b41be880f75",
+    "versions/epsilon/art/exports/charlie-2d-perspective-v2/front-v4-285.png": "45e2d08f229a184bf0879141d9c83f2bbb918760b6a59f83b1045b2816158b0b",
+    "versions/epsilon/art/exports/charlie-2d-perspective-v2/front-v4-300.png": "3d665f7a010f9027a9bebca4217671be2a26cc3bcafc1ee24543fe56f7d2873e",
+    "versions/epsilon/art/exports/charlie-2d-perspective-v2/front-v4-315.png": "21458774e39ac405a079c1dd6597982541b8517d2fac4bdca10af21cc86e52ed",
+    "versions/epsilon/art/exports/charlie-2d-perspective-v2/front-v4-330.png": "f74a0d41c0772ff5ad5c8fd3344c57fe080ece6bb460ef0e5a4c0d175a9d43e0"
+  },
+  "native_readbacks": [
+    "independent-native-body-v4.png",
+    "independent-native-front-crop-v4.png",
+    "independent-native-body-v6.png"
+  ],
+  "findings": [
+    "The previously verified board-plane yaw is retained. North shows green crown/back, not a right-facing head lifted upward; the near eye and cream rim progressively emerge through285/300/315 toward East.",
+    "The retouched posterior neck has lighter yellow-green grouped scales that sit substantially closer to the original body palette. It no longer reads as the former dark blue collar between two unrelated paintings.",
+    "The pale posterior band now connects into the white lower jaw. In a3x nearest native crop, that band still narrows markedly and the pattern/cross-section treatment changes at the body/front boundary; this remains an artistic review item, not a claim of perfect surface continuity.",
+    "The long native body is now textured throughout instead of becoming flat stripes after one249px repeat. Independent RGB proof verifies the corrected shader against the exact expected original source texels.",
+    "The source remains one whole painted head-and-neck assembly with no separate geometric eye, jaw or bandana."
+  ],
+  "actual_checks": {
+    "route_length_combinations": 60,
+    "poses": 5820,
+    "triangles": 1705870,
+    "reversed": 0,
+    "degenerate": 0,
+    "maximum_port_error_px": 0,
+    "quantized_heading_samples": 720,
+    "terminal_source_alpha_samples_per_heading": 55,
+    "all_terminal_samples_pass": true,
+    "native_body_rgb_samples": 417,
+    "native_samples_beyond_first_repeat": 228,
+    "native_rgb_mismatches": 0,
+    "native_maximum_rgb_error": 0,
+    "source_states_unchanged_during_checks": 33
+  },
+  "limits": [
+    "These checks do not certify artistic likeness, all-view scale-pattern consistency, continuous scale advection, unnoticeable frame changes, collision clearance, gameplay input, packagedWeb/phone performance or production readiness.",
+    "The remaining pale-band narrowing/source-pattern step should be reviewed in the final normal/slow native movies before artistic approval.",
+    "The visible muzzle projects ahead of the posterior artwork port used by the presentation rail; logical gameplay occupancy has not been validated from that lead."
+  ]
+}

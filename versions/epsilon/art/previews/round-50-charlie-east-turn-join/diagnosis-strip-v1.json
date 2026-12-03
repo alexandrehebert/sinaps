@@ -1,0 +1,77 @@
+{
+	"layout": "Upper2x actual baseline rig;lower1.5x original160pxsource. Negativeangles on actualtight_sNorth→East;positiveanglesstraightpose to isolate nextview.",
+	"states": [
+		{
+			"drawn_head": "(278.8156, 355.8269)",
+			"heading_degrees": -22.5,
+			"selected_id": "view-660",
+			"skull_center": "(85.0, 79.0)",
+			"turn_entry_distance": 205.699111843078,
+			"turn_exit_distance": 243.398223686155,
+			"world_head": "(278.8156, 361.8269)"
+		},
+		{
+			"drawn_head": "(281.7883, 354.8178)",
+			"heading_degrees": -15.0,
+			"selected_id": "view-690",
+			"skull_center": "(83.0, 75.5)",
+			"turn_entry_distance": 205.699111843078,
+			"turn_exit_distance": 243.398223686155,
+			"world_head": "(281.7883, 360.8178)"
+		},
+		{
+			"drawn_head": "(284.8258, 354.2108)",
+			"heading_degrees": -7.6,
+			"selected_id": "view-690",
+			"skull_center": "(83.0, 75.5)",
+			"turn_entry_distance": 205.699111843078,
+			"turn_exit_distance": 243.398223686155,
+			"world_head": "(284.8258, 360.2108)"
+		},
+		{
+			"drawn_head": "(284.8674, 354.2053)",
+			"heading_degrees": -7.5,
+			"selected_id": "view-690",
+			"skull_center": "(83.0, 75.5)",
+			"turn_entry_distance": 205.699111843078,
+			"turn_exit_distance": 243.398223686155,
+			"world_head": "(284.8674, 360.2053)"
+		},
+		{
+			"drawn_head": "(284.9089, 354.1999)",
+			"heading_degrees": -7.4,
+			"selected_id": "e",
+			"skull_center": "(83.0, 74.5)",
+			"turn_entry_distance": 205.699111843078,
+			"turn_exit_distance": 243.398223686155,
+			"world_head": "(284.9089, 360.1999)"
+		},
+		{
+			"drawn_head": "(288.0, 354.0)",
+			"heading_degrees": 0.0,
+			"selected_id": "e",
+			"skull_center": "(83.0, 74.5)",
+			"turn_entry_distance": 205.699111843078,
+			"turn_exit_distance": 243.398223686155,
+			"world_head": "(288.0, 360.0)"
+		},
+		{
+			"drawn_head": "(600.0, 186.0)",
+			"heading_degrees": 7.4,
+			"selected_id": "e",
+			"skull_center": "(83.0, 74.5)",
+			"turn_entry_distance": 205.699111843078,
+			"turn_exit_distance": 243.398223686155,
+			"world_head": "(600.0, 192.0)"
+		},
+		{
+			"drawn_head": "(600.0, 186.0)",
+			"heading_degrees": 7.6,
+			"selected_id": "view-030",
+			"skull_center": "(83.0, 69.0)",
+			"turn_entry_distance": 205.699111843078,
+			"turn_exit_distance": 243.398223686155,
+			"world_head": "(600.0, 192.0)"
+		}
+	]
+}

@@ -1,0 +1,17 @@
+PASS · atlas, anchors, connection ports and 10 calibration paths
+PASS · 9 biomes, 72 current and original foods, alpha, anchors, atlases and two scenes
+PASS · reference, 3 poses and 24 phases, path, silhouette, anchors, walls, food and assets
+PASS · head, neck and bandana share a canvas, 181 rigid states, 61 curved constraints, pause, reset and master recomposition
+PASS · coordination, matching pixels at both joins, 900 states, collar, neck and loose ends, contact to digestion, pause and 30/60/120 Hz
+PASS · directional review, four distinct cardinal paintings, grid anchors, native scale, no exact rotation or mirror of East, and pause
+PASS arena review · 14 × 12 grid at 48 px, 16 connections, 8 PNG pieces, 3 outlines, 4 directions, ground-aligned shadows, guides and gallery
+PASS arena review v2 · 14 × 12 grid, 8 tiles, continuous border, 24 brick PNGs, 3 opaque outlines and 4 head shadows distinct from the body
+PASS arena review v3 · 8 tiles, 2 painted wall runs across 9 cells, 3 centered 49 px foods with overflow and complete outlines, generic gallery and shadows
+PASS arena review v4 · tiles, walls, foreground, centered main food volume and stepped shadows
+PASS arena motion path · grid-centered rail and rounded turns, single ingestion, 48 px growth, board-fixed bulge, stopped hold, tail clearance, pause/reset and 30/60/120 Hz
+PASS arena motion review · fitted head/collar, shared cut, moving surfaces, pause/reset and shadows
+PASS Web grid arena · centered food/head/tail, rendered grid path, frozen/moving shared pose, responsive locales and focus pause
+PASS directional snake motion path · cardinal and rounded routes, short lengths, contact, queued growth, concurrent fixed bulges, revisited cells, stopped hold, pause/reset/seek and 30/60/120 Hz
+PASS directional snake rig · 1081 mesh states, authored skull-only views, short lengths, registered jaw/cloth, shared sockets, held materials, food contact, pause/reduced motion and stopped pose
+PASS continuous snake skin and cloth · 752 view-boundary states, 408 naked/dressed states, 183 shared skin joins; largest cloth/socket step 0.00125/0.00061 px; held material, exact cloth roots (max error 0.00000 px), pause and stopped meshes
+PASS approved snake head · 2018 byte-exact reference pixels, native 64 x 43 face, 363 rigid GPU samples (max error 0.000034 px), short-body head preservation and closer collar

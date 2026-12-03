@@ -1,0 +1,175 @@
+{
+	"directions": [
+		{
+			"direction": "e",
+			"head": "(256.0, 256.0)",
+			"socket": "(219.0, 257.0)",
+			"ventral_alignment": {
+				"body_cream": "(56, 74)",
+				"direction": "e",
+				"throat_cream": "(64, 77)"
+			}
+		},
+		{
+			"direction": "view-030",
+			"head": "(256.0, 256.0)",
+			"socket": "(223.0, 246.0)"
+		},
+		{
+			"direction": "view-060",
+			"head": "(256.0, 256.0)",
+			"socket": "(226.9999, 238.0)"
+		},
+		{
+			"direction": "view-090",
+			"head": "(256.0, 256.0)",
+			"socket": "(232.0001, 231.0001)"
+		},
+		{
+			"direction": "view-105",
+			"head": "(256.0, 256.0)",
+			"socket": "(235.0, 228.0)"
+		},
+		{
+			"direction": "view-120",
+			"head": "(256.0, 256.0)",
+			"socket": "(238.9999, 225.9999)"
+		},
+		{
+			"direction": "view-135",
+			"head": "(256.0, 256.0)",
+			"socket": "(243.0, 224.0001)"
+		},
+		{
+			"direction": "view-150",
+			"head": "(256.0, 256.0)",
+			"socket": "(247.0, 222.0)"
+		},
+		{
+			"direction": "view-180",
+			"head": "(256.0, 256.0)",
+			"socket": "(256.0, 221.0)"
+		},
+		{
+			"direction": "view-195",
+			"head": "(256.0, 256.0)",
+			"socket": "(260.0, 221.0)"
+		},
+		{
+			"direction": "view-210",
+			"head": "(256.0, 256.0)",
+			"socket": "(265.0, 222.0)"
+		},
+		{
+			"direction": "view-240",
+			"head": "(256.0, 256.0)",
+			"socket": "(273.0, 225.9999)"
+		},
+		{
+			"direction": "view-255",
+			"head": "(256.0, 256.0)",
+			"socket": "(277.0, 228.0)"
+		},
+		{
+			"direction": "view-270",
+			"head": "(256.0, 256.0)",
+			"socket": "(280.0, 231.0)"
+		},
+		{
+			"direction": "view-300",
+			"head": "(256.0, 256.0)",
+			"socket": "(284.9999, 238.0)"
+		},
+		{
+			"direction": "view-330",
+			"head": "(256.0, 256.0)",
+			"socket": "(289.0, 246.0)"
+		},
+		{
+			"direction": "view-360",
+			"head": "(256.0, 256.0)",
+			"socket": "(290.0, 255.0)",
+			"ventral_alignment": {
+				"body_cream": "(128, -1)",
+				"direction": "view-360",
+				"throat_cream": "(68, 73)"
+			}
+		},
+		{
+			"direction": "view-390",
+			"head": "(256.0, 256.0)",
+			"socket": "(289.0, 264.0)"
+		},
+		{
+			"direction": "view-420",
+			"head": "(256.0, 256.0)",
+			"socket": "(284.9999, 272.0)"
+		},
+		{
+			"direction": "view-450",
+			"head": "(256.0, 256.0)",
+			"socket": "(280.0, 279.0)"
+		},
+		{
+			"direction": "view-465",
+			"head": "(256.0, 256.0)",
+			"socket": "(277.0, 282.0)"
+		},
+		{
+			"direction": "view-480",
+			"head": "(256.0, 256.0)",
+			"socket": "(273.0001, 284.0001)"
+		},
+		{
+			"direction": "view-495",
+			"head": "(256.0, 256.0)",
+			"socket": "(269.0, 285.9999)"
+		},
+		{
+			"direction": "view-510",
+			"head": "(256.0, 256.0)",
+			"socket": "(265.0, 285.9999)"
+		},
+		{
+			"direction": "view-540",
+			"head": "(256.0, 256.0)",
+			"socket": "(256.0, 287.0)"
+		},
+		{
+			"direction": "view-570",
+			"head": "(256.0, 256.0)",
+			"socket": "(248.0, 287.0)"
+		},
+		{
+			"direction": "view-585",
+			"head": "(256.0, 256.0)",
+			"socket": "(243.0, 286.0)"
+		},
+		{
+			"direction": "view-600",
+			"head": "(256.0, 256.0)",
+			"socket": "(239.0, 284.0)"
+		},
+		{
+			"direction": "view-615",
+			"head": "(256.0, 256.0)",
+			"socket": "(235.0, 281.0)"
+		},
+		{
+			"direction": "view-630",
+			"head": "(256.0, 256.0)",
+			"socket": "(233.0, 277.0)"
+		},
+		{
+			"direction": "view-660",
+			"head": "(256.0, 256.0)",
+			"socket": "(227.0, 271.0)"
+		},
+		{
+			"direction": "view-690",
+			"head": "(256.0, 256.0)",
+			"socket": "(223.0, 264.0)"
+		}
+	],
+	"failures": []
+}

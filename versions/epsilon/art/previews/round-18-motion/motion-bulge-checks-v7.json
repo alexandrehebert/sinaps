@@ -1,0 +1,32 @@
+{
+	"states": [
+		{
+			"elapsed": 2.29166666666667,
+			"food_x": 504.0,
+			"food_y": 312.0,
+			"mesh_peak_x": 503.328979492188,
+			"mesh_peak_y": 312.0,
+			"travel": 165.0,
+			"width_scale": 1.15980037807266
+		},
+		{
+			"elapsed": 2.79166666666667,
+			"food_x": 504.0,
+			"food_y": 312.0,
+			"mesh_peak_x": 503.328979492188,
+			"mesh_peak_y": 312.0,
+			"travel": 183.0,
+			"width_scale": 1.15980037807266
+		},
+		{
+			"elapsed": 4.29166666666667,
+			"food_x": 504.0,
+			"food_y": 312.0,
+			"mesh_peak_x": 503.328979492188,
+			"mesh_peak_y": 312.0,
+			"travel": 183.0,
+			"width_scale": 1.15980037807266
+		}
+	],
+	"stopped_pixels_identical": true
+}

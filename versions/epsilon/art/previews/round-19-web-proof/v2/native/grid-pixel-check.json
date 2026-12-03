@@ -1,0 +1,11 @@
+{
+  "method": "Full decoded RGBA comparison of native Arena and paused zero-time Motion study, captured at 744x764 with 48px logical cells",
+  "arena": "arena-panel.png",
+  "motion_start": "motion-start-panel.png",
+  "dimensions": [
+    744,
+    764
+  ],
+  "changed_rgba_pixels": 0,
+  "outcome": "PASS; both modes display the same grid-centered initial pose. Original illustration placements are not used."
+}

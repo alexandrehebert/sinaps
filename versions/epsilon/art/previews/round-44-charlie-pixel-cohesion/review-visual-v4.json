@@ -1,0 +1,26 @@
+{
+  "reviewer": "independent visual/material review",
+  "revision": "v4 contrast refinement",
+  "inspected_native_images": [
+    "detail-4x-v3.png",
+    "detail-4x-v4.png",
+    "directions-v4.png"
+  ],
+  "observations": [
+    "V4 has brighter, more separated olive-green highlight patches than V3, especially around the East brow and upward-diagonal crown. This gives the simplified head more volume than the flatter V3 rendering.",
+    "The comparison still uses broad two-native-pixel pigment groups rather than restoring fine green shading. The body-derived six-color family visibly connects the skull to the yellow-green body highlights and teal shadows.",
+    "Amber eyes, cream jaw and dark mouth/outline remain readable in the inspected side and diagonal views; the North-facing view retains crown/back occlusion.",
+    "The 32-heading native sheet retains the head-only silhouette and flexible body connection. No rigid neck or bandana was introduced."
+  ],
+  "checks": {
+    "material": "review-material-checks-v4.json; 260 checks across 56 poses; all32 source views and8 ordered turns; six exact bodyRGB pigments; geometry/UV/head/nose/transforms unchanged by palette toggle",
+    "native": "native-checks-v4.json reports geometry equality and native alpha maximum error0 over eight headings",
+    "preservation": "review-preservation-v1.json verifies path/body/map/source files and five rig movement/geometry functions unchanged"
+  },
+  "remaining_limits": [
+    "A contrast-expanded pigment grid is still a rendering approximation, not newly authored larger anatomical scale shapes. Some flat or squared highlight patches and protected fine outlines remain.",
+    "Eyes, cream jaw and ink retain original fine feature pixels deliberately; the green pigment grid is not a uniform whole-sprite pixel-grid replacement.",
+    "Static image review does not establish temporal smoothness or exact original-art/Octopath likeness. Moving artistic approval remains pending."
+  ],
+  "acceptance": "V4 is a clearer visual direction than V3 for this constrained palette/detail-density pass, while retaining its coarse green pigment grouping. This supports review, not final artistic approval."
+}

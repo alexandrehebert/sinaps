@@ -1,0 +1,4476 @@
+{
+	"failures": [],
+	"frames": 144,
+	"limits": "CPU inspection of already recorded native PNG pixels at expected opposite attachment neighborhoods, not a new render. Coral/gold paint classification excludes green/cream/plum; complete part masks and protectedface tests are in the native capture report. This validates recorded fixtures, not arbitrary gameplay or artistic approval.",
+	"maximum_actual_cloth_root_distance_px": 0.67333596944809,
+	"maximum_consecutive_raster_residual_step_px": 1.01388394832611,
+	"native_cell_px": 48,
+	"observations": [
+		{
+			"frame": 0,
+			"knot": {
+				"actual_world_pixel": [
+					366.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					366.849548339844,
+					398.329010009766
+				],
+				"raster_residual_step_px": 0.0,
+				"root_distance_px": 0.389129281044006
+			},
+			"route": 0.0,
+			"source_sha256": "23907ff49173712b9a49ddc3b07c2f29a76312ac1b2c1fc89e951a7294c3ba0d",
+			"triangle": {
+				"actual_world_pixel": [
+					366.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					366.849548339844,
+					417.840423583984
+				],
+				"raster_residual_step_px": 0.0,
+				"root_distance_px": 0.487926483154297
+			}
+		},
+		{
+			"frame": 1,
+			"knot": {
+				"actual_world_pixel": [
+					368.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					368.949554443359,
+					398.339996337891
+				],
+				"raster_residual_step_px": 0.100607752799988,
+				"root_distance_px": 0.477179616689682
+			},
+			"route": 0.0,
+			"source_sha256": "6a788e2c33d8401a5147aed2d40d7fd86468ef05620a8181bd3ec1261310f57a",
+			"triangle": {
+				"actual_world_pixel": [
+					368.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					368.949554443359,
+					417.851348876953
+				],
+				"raster_residual_step_px": 0.100601106882095,
+				"root_distance_px": 0.570565700531006
+			}
+		},
+		{
+			"frame": 2,
+			"knot": {
+				"actual_world_pixel": [
+					371.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					371.049560546875,
+					398.348419189453
+				],
+				"raster_residual_step_px": 0.900033295154572,
+				"root_distance_px": 0.475260406732559
+			},
+			"route": 0.0,
+			"source_sha256": "4df50623b55b1f1c2fa17db4a448bcbfedaeb2a91fdfbeeabc8184508aa6b942",
+			"triangle": {
+				"actual_world_pixel": [
+					371.5,
+					417.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					371.049560546875,
+					417.859527587891
+				],
+				"raster_residual_step_px": 0.900031089782715,
+				"root_distance_px": 0.576329588890076
+			}
+		},
+		{
+			"frame": 3,
+			"knot": {
+				"actual_world_pixel": [
+					373.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					373.149536132812,
+					398.354095458984
+				],
+				"raster_residual_step_px": 0.1001365929842,
+				"root_distance_px": 0.379622250795364
+			},
+			"route": 0.0,
+			"source_sha256": "65d5165dd02c28b0881076d9c82cfda0f55aa39953aade82af32d05418bee326",
+			"triangle": {
+				"actual_world_pixel": [
+					373.5,
+					417.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					373.149536132812,
+					417.864776611328
+				],
+				"raster_residual_step_px": 0.100113287568092,
+				"root_distance_px": 0.50585263967514
+			}
+		},
+		{
+			"frame": 4,
+			"knot": {
+				"actual_world_pixel": [
+					375.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					375.249572753906,
+					398.356903076172
+				],
+				"raster_residual_step_px": 0.100076012313366,
+				"root_distance_px": 0.28842768073082
+			},
+			"route": 0.0,
+			"source_sha256": "bb832972f2ca19e17181fddb8bba66d90fe3b3e81fe66444d53fa53eb81590d5",
+			"triangle": {
+				"actual_world_pixel": [
+					375.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					375.249572753906,
+					417.866973876953
+				],
+				"raster_residual_step_px": 0.100060746073723,
+				"root_distance_px": 0.44427877664566
+			}
+		},
+		{
+			"frame": 5,
+			"knot": {
+				"actual_world_pixel": [
+					377.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					377.349548339844,
+					398.356750488281
+				],
+				"raster_residual_step_px": 0.0999757051467896,
+				"root_distance_px": 0.207740515470505
+			},
+			"route": 0.0,
+			"source_sha256": "8cfddae48e730b6edf025f5c7fc9e2aef8a2b8be3ff56be5f5685625d20c00a0",
+			"triangle": {
+				"actual_world_pixel": [
+					377.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					377.349548339844,
+					417.866149902344
+				],
+				"raster_residual_step_px": 0.0999789834022522,
+				"root_distance_px": 0.395855337381363
+			}
+		},
+		{
+			"frame": 6,
+			"knot": {
+				"actual_world_pixel": [
+					379.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					379.449554443359,
+					398.353637695312
+				],
+				"raster_residual_step_px": 0.100054539740086,
+				"root_distance_px": 0.154811754822731
+			},
+			"route": 0.0,
+			"source_sha256": "b4f1436a263bd120d0581cf56610af609472e06f53606ebabbd440943c2cb51e",
+			"triangle": {
+				"actual_world_pixel": [
+					379.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					379.449554443359,
+					417.862121582031
+				],
+				"raster_residual_step_px": 0.100087203085423,
+				"root_distance_px": 0.365618377923965
+			}
+		},
+		{
+			"frame": 7,
+			"knot": {
+				"actual_world_pixel": [
+					381.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					381.549560546875,
+					398.347534179688
+				],
+				"raster_residual_step_px": 0.100192181766033,
+				"root_distance_px": 0.160318657755852
+			},
+			"route": 0.0,
+			"source_sha256": "d94c277ab1d591b1d2bb05d12531086cb89e18e6e54c3d13b32a9c1c42cefabc",
+			"triangle": {
+				"actual_world_pixel": [
+					381.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					381.549560546875,
+					417.855041503906
+				],
+				"raster_residual_step_px": 0.100256413221359,
+				"root_distance_px": 0.358483910560608
+			}
+		},
+		{
+			"frame": 8,
+			"knot": {
+				"actual_world_pixel": [
+					383.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					383.649566650391,
+					398.338531494141
+				],
+				"raster_residual_step_px": 0.100410506129265,
+				"root_distance_px": 0.22009602189064
+			},
+			"route": 0.0,
+			"source_sha256": "a9ede5f75a22223e5975983dcf8c0feb0e688a65d1f7b1bc098298232252fd0f",
+			"triangle": {
+				"actual_world_pixel": [
+					383.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					383.649566650391,
+					417.844940185547
+				],
+				"raster_residual_step_px": 0.100514963269234,
+				"root_distance_px": 0.375970631837845
+			}
+		},
+		{
+			"frame": 9,
+			"knot": {
+				"actual_world_pixel": [
+					385.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					385.749542236328,
+					398.326751708984
+				],
+				"raster_residual_step_px": 0.100667178630829,
+				"root_distance_px": 0.303786605596542
+			},
+			"route": 0.0,
+			"source_sha256": "f0011c5b0b5c6087c2b69691df821eb68c3007519cd10cf4f04ed9325ebf0561",
+			"triangle": {
+				"actual_world_pixel": [
+					385.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					385.749542236328,
+					417.831939697266
+				],
+				"raster_residual_step_px": 0.100817315280437,
+				"root_distance_px": 0.415277361869812
+			}
+		},
+		{
+			"frame": 10,
+			"knot": {
+				"actual_world_pixel": [
+					387.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					387.849548339844,
+					398.312316894531
+				],
+				"raster_residual_step_px": 0.101042486727238,
+				"root_distance_px": 0.396748006343842
+			},
+			"route": 0.0,
+			"source_sha256": "b28a8bc14676f95c23eddea0a41918f1ab11767c18b3c4ce7602b482a51bb9f1",
+			"triangle": {
+				"actual_world_pixel": [
+					387.5,
+					417.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					387.849548339844,
+					417.816223144531
+				],
+				"raster_residual_step_px": 0.101233541965485,
+				"root_distance_px": 0.471360921859741
+			}
+		},
+		{
+			"frame": 11,
+			"knot": {
+				"actual_world_pixel": [
+					389.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					389.949554443359,
+					398.295501708984
+				],
+				"raster_residual_step_px": 0.101409919559956,
+				"root_distance_px": 0.493881314992905
+			},
+			"route": 0.0,
+			"source_sha256": "2f68426c7dfce82ace906e445c40ea3d2f4e5b5dba2ae748862378b4eb3a12d6",
+			"triangle": {
+				"actual_world_pixel": [
+					389.5,
+					417.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					389.949554443359,
+					417.798004150391
+				],
+				"raster_residual_step_px": 0.10165211558342,
+				"root_distance_px": 0.539356708526611
+			}
+		},
+		{
+			"frame": 12,
+			"knot": {
+				"actual_world_pixel": [
+					392.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					392.049560546875,
+					398.276397705078
+				],
+				"raster_residual_step_px": 0.900196671485901,
+				"root_distance_px": 0.502885341644287
+			},
+			"route": 0.0,
+			"source_sha256": "16aaf762ee8243a3e97c438db5d1ad30765fea88706790566fd8641ceed25220",
+			"triangle": {
+				"actual_world_pixel": [
+					392.5,
+					417.5
+				],
+				"coral_pixels_near_root": 67,
+				"expected_root": [
+					392.049560546875,
+					417.777496337891
+				],
+				"raster_residual_step_px": 0.900227546691895,
+				"root_distance_px": 0.529055714607239
+			}
+		},
+		{
+			"frame": 13,
+			"knot": {
+				"actual_world_pixel": [
+					394.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					394.149566650391,
+					398.255340576172
+				],
+				"raster_residual_step_px": 0.10219894349575,
+				"root_distance_px": 0.427389472723007
+			},
+			"route": 0.0,
+			"source_sha256": "0167b03658d58a6f274ff6ec8841431b340ebc648fea8eef2320167986af813a",
+			"triangle": {
+				"actual_world_pixel": [
+					394.5,
+					417.5
+				],
+				"coral_pixels_near_root": 67,
+				"expected_root": [
+					394.149566650391,
+					417.754974365234
+				],
+				"raster_residual_step_px": 0.102510780096054,
+				"root_distance_px": 0.43337681889534
+			}
+		},
+		{
+			"frame": 14,
+			"knot": {
+				"actual_world_pixel": [
+					396.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					396.249542236328,
+					398.232666015625
+				],
+				"raster_residual_step_px": 0.102514646947384,
+				"root_distance_px": 0.366328477859497
+			},
+			"route": 0.0,
+			"source_sha256": "0fe0a192060fa90369be55f92ca5166610602eb690502b51cbe664885f7b6dfa",
+			"triangle": {
+				"actual_world_pixel": [
+					396.5,
+					417.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					396.249542236328,
+					417.730834960938
+				],
+				"raster_residual_step_px": 0.102848574519157,
+				"root_distance_px": 0.340608090162277
+			}
+		},
+		{
+			"frame": 15,
+			"knot": {
+				"actual_world_pixel": [
+					398.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					398.349548339844,
+					398.208618164062
+				],
+				"raster_residual_step_px": 0.102856792509556,
+				"root_distance_px": 0.327931493520737
+			},
+			"route": 0.0,
+			"source_sha256": "376bc59f44d16ca02ed5cc3a1f7162f04201b02f6ee497856713b5aebb5c030d",
+			"triangle": {
+				"actual_world_pixel": [
+					398.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					398.349548339844,
+					417.705383300781
+				],
+				"raster_residual_step_px": 0.103194028139114,
+				"root_distance_px": 0.254593789577484
+			}
+		},
+		{
+			"frame": 16,
+			"knot": {
+				"actual_world_pixel": [
+					400.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					400.449554443359,
+					398.183563232422
+				],
+				"raster_residual_step_px": 0.103096894919872,
+				"root_distance_px": 0.320432484149933
+			},
+			"route": 0.0,
+			"source_sha256": "db3e6e44e3ba0bc75aa79998fddb6f3645a15b475b7106fb8559f704ae051470",
+			"triangle": {
+				"actual_world_pixel": [
+					400.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					400.449554443359,
+					417.678924560547
+				],
+				"raster_residual_step_px": 0.103447020053864,
+				"root_distance_px": 0.185899838805199
+			}
+		},
+		{
+			"frame": 17,
+			"knot": {
+				"actual_world_pixel": [
+					402.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					402.549560546875,
+					398.157958984375
+				],
+				"raster_residual_step_px": 0.103231772780418,
+				"root_distance_px": 0.345612943172455
+			},
+			"route": 0.0,
+			"source_sha256": "2d5a01fc16b74cfb852a2f0346cf4346fea0b4b289a9539317c498ae225792bc",
+			"triangle": {
+				"actual_world_pixel": [
+					402.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					402.549560546875,
+					417.651916503906
+				],
+				"raster_residual_step_px": 0.103588879108429,
+				"root_distance_px": 0.159796342253685
+			}
+		},
+		{
+			"frame": 18,
+			"knot": {
+				"actual_world_pixel": [
+					404.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					404.649566650391,
+					398.132019042969
+				],
+				"raster_residual_step_px": 0.10331553965807,
+				"root_distance_px": 0.397215515375137
+			},
+			"route": 0.0,
+			"source_sha256": "43ad289ce74bc8b9bee527b0b1138bf8a5a212fb52b77f964529610d9d10ebe4",
+			"triangle": {
+				"actual_world_pixel": [
+					404.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					404.649566650391,
+					417.624694824219
+				],
+				"raster_residual_step_px": 0.103644780814648,
+				"root_distance_px": 0.194727972149849
+			}
+		},
+		{
+			"frame": 19,
+			"knot": {
+				"actual_world_pixel": [
+					406.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					406.749542236328,
+					398.106170654297
+				],
+				"raster_residual_step_px": 0.103263050317764,
+				"root_distance_px": 0.466232657432556
+			},
+			"route": 0.0,
+			"source_sha256": "fb96e9fb4a6dc147226d6b1baba1e07f314497b31a914716879c0e4b1f0dd031",
+			"triangle": {
+				"actual_world_pixel": [
+					406.5,
+					417.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					406.749542236328,
+					417.597686767578
+				],
+				"raster_residual_step_px": 0.103559419512749,
+				"root_distance_px": 0.26798141002655
+			}
+		},
+		{
+			"frame": 20,
+			"knot": {
+				"actual_world_pixel": [
+					408.5,
+					398.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					408.849548339844,
+					398.080810546875
+				],
+				"raster_residual_step_px": 0.103171490132809,
+				"root_distance_px": 0.545805692672729
+			},
+			"route": 0.0,
+			"source_sha256": "8daa9eb6fa9d045303955a32f4e8ccb16ee5bdadb0854ff39921523090df4377",
+			"triangle": {
+				"actual_world_pixel": [
+					408.5,
+					417.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					408.849548339844,
+					417.571228027344
+				],
+				"raster_residual_step_px": 0.103447020053864,
+				"root_distance_px": 0.356731653213501
+			}
+		},
+		{
+			"frame": 21,
+			"knot": {
+				"actual_world_pixel": [
+					410.5,
+					398.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					410.949554443359,
+					398.056274414062
+				],
+				"raster_residual_step_px": 0.10297204554081,
+				"root_distance_px": 0.631657779216766
+			},
+			"route": 0.0,
+			"source_sha256": "7f485fe7c484adc6f90fb58878047b62f011d58282a5ecb3db578792306ccb0d",
+			"triangle": {
+				"actual_world_pixel": [
+					410.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					410.949554443359,
+					417.545776367188
+				],
+				"raster_residual_step_px": 0.103194028139114,
+				"root_distance_px": 0.451879054307938
+			}
+		},
+		{
+			"frame": 22,
+			"knot": {
+				"actual_world_pixel": [
+					413.5,
+					398.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					413.049560546875,
+					398.032958984375
+				],
+				"raster_residual_step_px": 0.900295853614807,
+				"root_distance_px": 0.648862838745117
+			},
+			"route": 0.0,
+			"source_sha256": "4ae77b398639585e843d84b4c8afcfe1d02647aa0379377df395f78054cdf891",
+			"triangle": {
+				"actual_world_pixel": [
+					413.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					413.049560546875,
+					417.521606445312
+				],
+				"raster_residual_step_px": 0.900318384170532,
+				"root_distance_px": 0.450957357883453
+			}
+		},
+		{
+			"frame": 23,
+			"knot": {
+				"actual_world_pixel": [
+					415.5,
+					398.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					415.149566650391,
+					398.011138916016
+				],
+				"raster_residual_step_px": 0.102358862757683,
+				"root_distance_px": 0.601488709449768
+			},
+			"route": 0.0,
+			"source_sha256": "3bc221bb51ba723bdfdc6fa6d2913b98c6b4fbe6c8e2f27ecb95a965685efbaf",
+			"triangle": {
+				"actual_world_pixel": [
+					415.5,
+					417.5
+				],
+				"coral_pixels_near_root": 70,
+				"expected_root": [
+					415.149566650391,
+					417.499176025391
+				],
+				"raster_residual_step_px": 0.102490700781345,
+				"root_distance_px": 0.350434303283691
+			}
+		},
+		{
+			"frame": 24,
+			"knot": {
+				"actual_world_pixel": [
+					417.5,
+					397.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					417.249542236328,
+					397.991180419922
+				],
+				"raster_residual_step_px": 0.985127627849579,
+				"root_distance_px": 0.55135041475296
+			},
+			"route": 0.0,
+			"source_sha256": "bdffe6a2d889c5d7359eb332a1c5847cbacdd2ac416727f67f43b0245427e122",
+			"triangle": {
+				"actual_world_pixel": [
+					417.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					417.249542236328,
+					417.478668212891
+				],
+				"raster_residual_step_px": 0.102057278156281,
+				"root_distance_px": 0.251364558935165
+			}
+		},
+		{
+			"frame": 25,
+			"knot": {
+				"actual_world_pixel": [
+					419.5,
+					397.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					419.349548339844,
+					397.973327636719
+				],
+				"raster_residual_step_px": 0.101587116718292,
+				"root_distance_px": 0.496663600206375
+			},
+			"route": 0.0,
+			"source_sha256": "453beacd6f2660fbc41eeec43215529eb1ccfd44531ea9b4cb9ea4ce3d562efa",
+			"triangle": {
+				"actual_world_pixel": [
+					419.5,
+					417.5
+				],
+				"coral_pixels_near_root": 68,
+				"expected_root": [
+					419.349548339844,
+					417.460510253906
+				],
+				"raster_residual_step_px": 0.101641193032265,
+				"root_distance_px": 0.155547872185707
+			}
+		},
+		{
+			"frame": 26,
+			"knot": {
+				"actual_world_pixel": [
+					421.5,
+					397.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					421.449554443359,
+					397.958862304688
+				],
+				"raster_residual_step_px": 0.101046852767467,
+				"root_distance_px": 0.461626887321472
+			},
+			"route": 0.0,
+			"source_sha256": "7eef61faf36bb27f7f7331182f39f51aa5d839c898d89a63626fd390ef4690c2",
+			"triangle": {
+				"actual_world_pixel": [
+					421.5,
+					417.5
+				],
+				"coral_pixels_near_root": 70,
+				"expected_root": [
+					421.449554443359,
+					417.445922851562
+				],
+				"raster_residual_step_px": 0.101064398884773,
+				"root_distance_px": 0.0739533081650734
+			}
+		},
+		{
+			"frame": 27,
+			"knot": {
+				"actual_world_pixel": [
+					423.5,
+					397.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					423.549560546875,
+					397.951232910156
+				],
+				"raster_residual_step_px": 0.100296698510647,
+				"root_distance_px": 0.453946441411972
+			},
+			"route": 0.0,
+			"source_sha256": "0cb68691e7d3fe54d84f790272e1bdef893b1a9f8063e55b921f5668d6186da0",
+			"triangle": {
+				"actual_world_pixel": [
+					423.5,
+					417.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					423.549560546875,
+					417.438659667969
+				],
+				"raster_residual_step_px": 0.100269511342049,
+				"root_distance_px": 0.0788599029183388
+			}
+		},
+		{
+			"frame": 28,
+			"knot": {
+				"actual_world_pixel": [
+					425.5,
+					397.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					425.649566650391,
+					397.950927734375
+				],
+				"raster_residual_step_px": 0.100006565451622,
+				"root_distance_px": 0.475085258483887
+			},
+			"route": 0.0,
+			"source_sha256": "f86de845cc7b0682bdfced1815876053c3ce869e750005a4212360e147f8d3ae",
+			"triangle": {
+				"actual_world_pixel": [
+					425.5,
+					417.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					425.649566650391,
+					417.439147949219
+				],
+				"raster_residual_step_px": 0.100007295608521,
+				"root_distance_px": 0.161471843719482
+			}
+		},
+		{
+			"frame": 29,
+			"knot": {
+				"actual_world_pixel": [
+					427.5,
+					397.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					427.749542236328,
+					397.957214355469
+				],
+				"raster_residual_step_px": 0.10017304867506,
+				"root_distance_px": 0.520880281925201
+			},
+			"route": 0.0,
+			"source_sha256": "cad6a8447fb3aa87e777e70d51bfd3b9928a9dd0e38d575736c45fe08589cab4",
+			"triangle": {
+				"actual_world_pixel": [
+					427.5,
+					417.5
+				],
+				"coral_pixels_near_root": 70,
+				"expected_root": [
+					427.749542236328,
+					417.446533203125
+				],
+				"raster_residual_step_px": 0.100247994065285,
+				"root_distance_px": 0.25520583987236
+			}
+		},
+		{
+			"frame": 30,
+			"knot": {
+				"actual_world_pixel": [
+					429.5,
+					397.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					429.849548339844,
+					397.96875
+				],
+				"raster_residual_step_px": 0.100669220089912,
+				"root_distance_px": 0.584731221199036
+			},
+			"route": 0.0,
+			"source_sha256": "54041994c7ad7ba84b5a18b704989ba43f2eac170efea718e211a1806f3c01d2",
+			"triangle": {
+				"actual_world_pixel": [
+					429.5,
+					417.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					429.849548339844,
+					417.459289550781
+				],
+				"raster_residual_step_px": 0.100816391408443,
+				"root_distance_px": 0.351911038160324
+			}
+		},
+		{
+			"frame": 31,
+			"knot": {
+				"actual_world_pixel": [
+					431.5,
+					397.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					431.949554443359,
+					397.983978271484
+				],
+				"raster_residual_step_px": 0.101158887147903,
+				"root_distance_px": 0.660555958747864
+			},
+			"route": 0.0,
+			"source_sha256": "e694ee7c49972a8533779d315954697c15967a74df3de427759e9dc16d0369e8",
+			"triangle": {
+				"actual_world_pixel": [
+					431.5,
+					417.5
+				],
+				"coral_pixels_near_root": 70,
+				"expected_root": [
+					431.949554443359,
+					417.475860595703
+				],
+				"raster_residual_step_px": 0.101369723677635,
+				"root_distance_px": 0.450202077627182
+			}
+		},
+		{
+			"frame": 32,
+			"knot": {
+				"actual_world_pixel": [
+					433.5,
+					397.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					433.203094482422,
+					397.921569824219
+				],
+				"raster_residual_step_px": 0.749064266681671,
+				"root_distance_px": 0.515629708766937
+			},
+			"route": 0.0,
+			"source_sha256": "f163266c20e6b971b4af6536cb3eaa1afb7b21a4d7b8ca1a6ddd59abb42421ab",
+			"triangle": {
+				"actual_world_pixel": [
+					434.5,
+					417.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					434.865753173828,
+					417.400573730469
+				],
+				"raster_residual_step_px": 0.112653292715549,
+				"root_distance_px": 0.3790263235569
+			}
+		},
+		{
+			"frame": 33,
+			"knot": {
+				"actual_world_pixel": [
+					434.5,
+					397.5
+				],
+				"coral_pixels_near_root": 73,
+				"expected_root": [
+					434.429412841797,
+					397.692932128906
+				],
+				"raster_residual_step_px": 0.321706682443619,
+				"root_distance_px": 0.205439418554306
+			},
+			"route": 0.0,
+			"source_sha256": "7765049f9fcd873fc9a4b987c605474f339841dd409586b2a045930443af9e9c",
+			"triangle": {
+				"actual_world_pixel": [
+					437.5,
+					417.5
+				],
+				"coral_pixels_near_root": 70,
+				"expected_root": [
+					437.783172607422,
+					417.129272460938
+				],
+				"raster_residual_step_px": 0.283591121435165,
+				"root_distance_px": 0.466503620147705
+			}
+		},
+		{
+			"frame": 34,
+			"knot": {
+				"actual_world_pixel": [
+					435.5,
+					397.5
+				],
+				"coral_pixels_near_root": 73,
+				"expected_root": [
+					435.639923095703,
+					397.298614501953
+				],
+				"raster_residual_step_px": 0.446990996599197,
+				"root_distance_px": 0.245223551988602
+			},
+			"route": 0.0,
+			"source_sha256": "3859e055c12812911ea3bdb7c83fb4d5c75e586da66a0c4aca2c80517b9428f7",
+			"triangle": {
+				"actual_world_pixel": [
+					440.5,
+					416.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					440.659332275391,
+					416.662750244141
+				],
+				"raster_residual_step_px": 0.54766321182251,
+				"root_distance_px": 0.227759554982185
+			}
+		},
+		{
+			"frame": 35,
+			"knot": {
+				"actual_world_pixel": [
+					436.5,
+					396.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					436.825042724609,
+					396.740844726562
+				],
+				"raster_residual_step_px": 0.479413032531738,
+				"root_distance_px": 0.404547840356827
+			},
+			"route": 0.0,
+			"source_sha256": "a0f3a683d3eeffaa764fc8b28f911cc856bb9de381437635375ed389746f1923",
+			"triangle": {
+				"actual_world_pixel": [
+					443.5,
+					416.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					443.471893310547,
+					416.003845214844
+				],
+				"raster_residual_step_px": 0.685046851634979,
+				"root_distance_px": 0.4969502389431
+			}
+		},
+		{
+			"frame": 36,
+			"knot": {
+				"actual_world_pixel": [
+					437.5,
+					396.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					437.975494384766,
+					396.023254394531
+				],
+				"raster_residual_step_px": 0.73319274187088,
+				"root_distance_px": 0.67333596944809
+			},
+			"route": 0.0,
+			"source_sha256": "4561d60d80cbc780cb15b6bbdf4f5c015b78b0d9ef2fddda5e82174f80fcc403",
+			"triangle": {
+				"actual_world_pixel": [
+					446.5,
+					415.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					446.199005126953,
+					415.156921386719
+				],
+				"raster_residual_step_px": 0.312890201807022,
+				"root_distance_px": 0.456399857997894
+			}
+		},
+		{
+			"frame": 37,
+			"knot": {
+				"actual_world_pixel": [
+					439.5,
+					395.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					439.081024169922,
+					395.149353027344
+				],
+				"raster_residual_step_px": 0.903314888477325,
+				"root_distance_px": 0.546346068382263
+			},
+			"route": 0.0,
+			"source_sha256": "65c758a36a3431f9b0697c59a3a43f9ba137deba6fd6a7be4eddeffa97131e66",
+			"triangle": {
+				"actual_world_pixel": [
+					448.5,
+					414.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					448.818267822266,
+					414.12646484375
+				],
+				"raster_residual_step_px": 0.620011210441589,
+				"root_distance_px": 0.490737110376358
+			}
+		},
+		{
+			"frame": 38,
+			"knot": {
+				"actual_world_pixel": [
+					440.5,
+					394.5
+				],
+				"coral_pixels_near_root": 70,
+				"expected_root": [
+					440.130981445312,
+					394.124206542969
+				],
+				"raster_residual_step_px": 0.0559291951358318,
+				"root_distance_px": 0.526683449745178
+			},
+			"route": 0.0,
+			"source_sha256": "b8bd05e4edd6ab11a2c71a2548d03cad658a2b7bbb8630691f343b0d47cd38d5",
+			"triangle": {
+				"actual_world_pixel": [
+					451.5,
+					412.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					451.307556152344,
+					412.918762207031
+				],
+				"raster_residual_step_px": 0.942635416984558,
+				"root_distance_px": 0.460864841938019
+			}
+		},
+		{
+			"frame": 39,
+			"knot": {
+				"actual_world_pixel": [
+					441.5,
+					392.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					441.120178222656,
+					392.961059570312
+				],
+				"raster_residual_step_px": 0.836922764778137,
+				"root_distance_px": 0.597361266613007
+			},
+			"route": 0.0,
+			"source_sha256": "d0edbb7c7f6ee46cfae1014e7d58cacd49767e9c21bc9e9da056d7ae717ed867",
+			"triangle": {
+				"actual_world_pixel": [
+					453.5,
+					411.5
+				],
+				"coral_pixels_near_root": 70,
+				"expected_root": [
+					453.650573730469,
+					411.548522949219
+				],
+				"raster_residual_step_px": 0.504715919494629,
+				"root_distance_px": 0.158198997378349
+			}
+		},
+		{
+			"frame": 40,
+			"knot": {
+				"actual_world_pixel": [
+					442.5,
+					391.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					442.041015625,
+					391.668395996094
+				],
+				"raster_residual_step_px": 0.303180932998657,
+				"root_distance_px": 0.488900661468506
+			},
+			"route": 0.0,
+			"source_sha256": "b00bc1585c9d05cf1b04e319a3f0c2c11d910b2f905753b6d957dc6a9a0f6628",
+			"triangle": {
+				"actual_world_pixel": [
+					455.5,
+					410.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					455.829467773438,
+					410.026000976562
+				],
+				"raster_residual_step_px": 0.552297294139862,
+				"root_distance_px": 0.577255666255951
+			}
+		},
+		{
+			"frame": 41,
+			"knot": {
+				"actual_world_pixel": [
+					442.5,
+					390.5
+				],
+				"coral_pixels_near_root": 73,
+				"expected_root": [
+					442.886444091797,
+					390.255950927734
+				],
+				"raster_residual_step_px": 0.940670073032379,
+				"root_distance_px": 0.457054704427719
+			},
+			"route": 0.0,
+			"source_sha256": "b30bd6e178570a2367486b39b6068c19ddb5c14df4672a7c4e63c48bd5d9aaf6",
+			"triangle": {
+				"actual_world_pixel": [
+					457.5,
+					408.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					457.827545166016,
+					408.362518310547
+				],
+				"raster_residual_step_px": 0.336522817611694,
+				"root_distance_px": 0.355228185653687
+			}
+		},
+		{
+			"frame": 42,
+			"knot": {
+				"actual_world_pixel": [
+					443.5,
+					388.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					443.64990234375,
+					388.734161376953
+				],
+				"raster_residual_step_px": 0.533514022827148,
+				"root_distance_px": 0.278032839298248
+			},
+			"route": 0.0,
+			"source_sha256": "e899abb1cc03be3cb4ffee74b889322e08d10564f5de87d2ed057885170442e2",
+			"triangle": {
+				"actual_world_pixel": [
+					459.5,
+					406.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					459.629333496094,
+					406.570465087891
+				],
+				"raster_residual_step_px": 0.28727987408638,
+				"root_distance_px": 0.147283673286438
+			}
+		},
+		{
+			"frame": 43,
+			"knot": {
+				"actual_world_pixel": [
+					444.5,
+					387.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					444.325347900391,
+					387.114501953125
+				],
+				"raster_residual_step_px": 0.699509382247925,
+				"root_distance_px": 0.423216372728348
+			},
+			"route": 0.0,
+			"source_sha256": "ff8062cffbac09541a4943523a055ce3a6050685ba9dab03c0588cf9a24e83c2",
+			"triangle": {
+				"actual_world_pixel": [
+					461.5,
+					404.5
+				],
+				"coral_pixels_near_root": 68,
+				"expected_root": [
+					461.220916748047,
+					404.663452148438
+				],
+				"raster_residual_step_px": 0.418868511915207,
+				"root_distance_px": 0.323425531387329
+			}
+		},
+		{
+			"frame": 44,
+			"knot": {
+				"actual_world_pixel": [
+					444.5,
+					385.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					444.906402587891,
+					385.408569335938
+				],
+				"raster_residual_step_px": 0.651229739189148,
+				"root_distance_px": 0.416560471057892
+			},
+			"route": 0.0,
+			"source_sha256": "051cb8872e826c32c45358418d90f0f9bcd53ef5eb015a37087cc850cdc4fadd",
+			"triangle": {
+				"actual_world_pixel": [
+					462.5,
+					402.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					462.589019775391,
+					402.655334472656
+				],
+				"raster_residual_step_px": 0.36819252371788,
+				"root_distance_px": 0.179034397006035
+			}
+		},
+		{
+			"frame": 45,
+			"knot": {
+				"actual_world_pixel": [
+					445.5,
+					383.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					445.390625,
+					383.630340576172
+				],
+				"raster_residual_step_px": 0.561434745788574,
+				"root_distance_px": 0.170151561498642
+			},
+			"route": 0.0,
+			"source_sha256": "caa971436d400339c1e211f5de2a3f327424c0fb720e1f8456880fd978c23515",
+			"triangle": {
+				"actual_world_pixel": [
+					463.5,
+					400.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					463.725158691406,
+					400.562469482422
+				],
+				"raster_residual_step_px": 0.164795964956284,
+				"root_distance_px": 0.233664020895958
+			}
+		},
+		{
+			"frame": 46,
+			"knot": {
+				"actual_world_pixel": [
+					445.5,
+					381.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					445.775146484375,
+					381.793365478516
+				],
+				"raster_residual_step_px": 0.41765284538269,
+				"root_distance_px": 0.402205020189285
+			},
+			"route": 0.0,
+			"source_sha256": "a67d84088c87d68abc80bd8959f199213621f7962a8e324b5fbe878dcbeb8626",
+			"triangle": {
+				"actual_world_pixel": [
+					464.5,
+					398.5
+				],
+				"coral_pixels_near_root": 68,
+				"expected_root": [
+					464.621398925781,
+					398.400726318359
+				],
+				"raster_residual_step_px": 0.192163839936256,
+				"root_distance_px": 0.156821429729462
+			}
+		},
+		{
+			"frame": 47,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					379.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.057250976562,
+					379.911041259766
+				],
+				"raster_residual_step_px": 0.727476119995117,
+				"root_distance_px": 0.604137063026428
+			},
+			"route": 0.0,
+			"source_sha256": "7729fcb53282d8b1a6de0560972618438c93d3723a7a9783ce082158d88767d3",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					396.5
+				],
+				"coral_pixels_near_root": 67,
+				"expected_root": [
+					465.271240234375,
+					396.186004638672
+				],
+				"raster_residual_step_px": 0.410751134157181,
+				"root_distance_px": 0.388489544391632
+			}
+		},
+		{
+			"frame": 48,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					377.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.234710693359,
+					377.997161865234
+				],
+				"raster_residual_step_px": 0.19725289940834,
+				"root_distance_px": 0.563514292240143
+			},
+			"route": 0.0,
+			"source_sha256": "7c74b7bae4e0ba2db6506aaca7adc5de26dcb05a2cc19c69e56b03b508a7cd0d",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					393.5
+				],
+				"coral_pixels_near_root": 69,
+				"expected_root": [
+					465.669464111328,
+					393.934600830078
+				],
+				"raster_residual_step_px": 0.847926020622253,
+				"root_distance_px": 0.466471821069717
+			}
+		},
+		{
+			"frame": 49,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					376.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.305908203125,
+					376.061706542969
+				],
+				"raster_residual_step_px": 0.938160836696625,
+				"root_distance_px": 0.479346185922623
+			},
+			"route": 0.0,
+			"source_sha256": "0a22a7beddde8d99cc13a2d6e5fc35fe8771a0351aa7947b36b3e5950a25b1c7",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					391.5
+				],
+				"coral_pixels_near_root": 67,
+				"expected_root": [
+					465.812866210938,
+					391.667236328125
+				],
+				"raster_residual_step_px": 0.303394019603729,
+				"root_distance_px": 0.354758024215698
+			}
+		},
+		{
+			"frame": 50,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					373.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.326934814453,
+					373.960540771484
+				],
+				"raster_residual_step_px": 0.899080157279968,
+				"root_distance_px": 0.491985142230988
+			},
+			"route": 0.0,
+			"source_sha256": "9633487aa2b0dccd94f3d66c88c4d301fc8df26bd1c32916f8b1194f729717ef",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					389.5
+				],
+				"coral_pixels_near_root": 65,
+				"expected_root": [
+					465.834991455078,
+					389.566986083984
+				],
+				"raster_residual_step_px": 0.102662742137909,
+				"root_distance_px": 0.341623187065125
+			}
+		},
+		{
+			"frame": 51,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					371.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.348876953125,
+					371.859283447266
+				],
+				"raster_residual_step_px": 0.103607445955276,
+				"root_distance_px": 0.389772713184357
+			},
+			"route": 0.0,
+			"source_sha256": "1f90ed65386b62340e42db5ae8e88606bdd8ada00541f29e21dc9e180386730c",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					387.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					465.85791015625,
+					387.466522216797
+				],
+				"raster_residual_step_px": 0.103044919669628,
+				"root_distance_px": 0.359472453594208
+			}
+		},
+		{
+			"frame": 52,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					369.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.370361328125,
+					369.757995605469
+				],
+				"raster_residual_step_px": 0.103541322052479,
+				"root_distance_px": 0.288735032081604
+			},
+			"route": 0.0,
+			"source_sha256": "607f5874b5ecbe65ee0d51fedf6ce3acb21e1d534eb6e16315fe57b258c9f829",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					385.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					465.880187988281,
+					385.365905761719
+				],
+				"raster_residual_step_px": 0.103053249418736,
+				"root_distance_px": 0.403142869472504
+			}
+		},
+		{
+			"frame": 53,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					367.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					446.389556884766,
+					367.656707763672
+				],
+				"raster_residual_step_px": 0.103090718388557,
+				"root_distance_px": 0.191715940833092
+			},
+			"route": 0.0,
+			"source_sha256": "10ab6ef2c84decf44cffd6cb94f993e6b87c6d8ed6afae0f30d58fe84e331b49",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					383.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					465.899932861328,
+					383.265045166016
+				],
+				"raster_residual_step_px": 0.102775096893311,
+				"root_distance_px": 0.46384271979332
+			}
+		},
+		{
+			"frame": 54,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					365.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					446.404541015625,
+					365.555480957031
+				],
+				"raster_residual_step_px": 0.102329812943935,
+				"root_distance_px": 0.11041084676981
+			},
+			"route": 0.0,
+			"source_sha256": "bca4caed02ef4f414a9701784df0ab585528b90eeb984ed89d40a9148ff96402",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					381.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					465.915100097656,
+					381.163940429688
+				],
+				"raster_residual_step_px": 0.102236062288284,
+				"root_distance_px": 0.534082472324371
+			}
+		},
+		{
+			"frame": 55,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					363.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					446.414031982422,
+					363.454345703125
+				],
+				"raster_residual_step_px": 0.101579613983631,
+				"root_distance_px": 0.0973386615514755
+			},
+			"route": 0.0,
+			"source_sha256": "b9783cda99748702ae00b670d0662baf32b088e943e8da9cbc6f14a901d88912",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					379.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					465.924346923828,
+					379.062622070312
+				],
+				"raster_residual_step_px": 0.101739443838596,
+				"root_distance_px": 0.609401166439056
+			}
+		},
+		{
+			"frame": 56,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					361.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.419921875,
+					361.353271484375
+				],
+				"raster_residual_step_px": 0.101245686411858,
+				"root_distance_px": 0.167157903313637
+			},
+			"route": 0.0,
+			"source_sha256": "3e2e7a08220e985a5263c164e2f90c980bdad1cab0d6803ca5f9d015167fd334",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					376.5
+				],
+				"coral_pixels_near_root": 59,
+				"expected_root": [
+					465.929870605469,
+					376.961181640625
+				],
+				"raster_residual_step_px": 0.898576557636261,
+				"root_distance_px": 0.630457937717438
+			}
+		},
+		{
+			"frame": 57,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					359.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.423156738281,
+					359.252258300781
+				],
+				"raster_residual_step_px": 0.101064965128899,
+				"root_distance_px": 0.259385496377945
+			},
+			"route": 0.0,
+			"source_sha256": "f0f72e6084818a1c20b499a0731f77f25c20ac4452726b9f750c04328a1ef85b",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					374.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					465.932495117188,
+					374.859741210938
+				],
+				"raster_residual_step_px": 0.1014743745327,
+				"root_distance_px": 0.562552928924561
+			}
+		},
+		{
+			"frame": 58,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					357.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.423645019531,
+					357.151275634766
+				],
+				"raster_residual_step_px": 0.100983843207359,
+				"root_distance_px": 0.356985658407211
+			},
+			"route": 0.0,
+			"source_sha256": "ab3666d764974ee2a4f27f64663c6f4a58c9285fe3497ad726c31453f9042e72",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					372.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					465.932312011719,
+					372.758209228516
+				],
+				"raster_residual_step_px": 0.101532146334648,
+				"root_distance_px": 0.503553032875061
+			}
+		},
+		{
+			"frame": 59,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					355.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.421478271484,
+					355.050384521484
+				],
+				"raster_residual_step_px": 0.100914373993874,
+				"root_distance_px": 0.456420600414276
+			},
+			"route": 0.0,
+			"source_sha256": "1bc1227c3daa534e5c6752b98c240e7a3823a5c3cf7bcb37171fa38723db53c2",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					370.5
+				],
+				"coral_pixels_near_root": 52,
+				"expected_root": [
+					465.929351806641,
+					370.656646728516
+				],
+				"raster_residual_step_px": 0.101605631411076,
+				"root_distance_px": 0.457035183906555
+			}
+		},
+		{
+			"frame": 60,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					352.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.416687011719,
+					352.949554443359
+				],
+				"raster_residual_step_px": 0.899182677268982,
+				"root_distance_px": 0.457209199666977
+			},
+			"route": 0.0,
+			"source_sha256": "30f02cf5a9083f4f24a40c088f37e5764e9b959905e541fba829c2f0308e8bc9",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					368.5
+				],
+				"coral_pixels_near_root": 55,
+				"expected_root": [
+					465.923645019531,
+					368.555084228516
+				],
+				"raster_residual_step_px": 0.101722702383995,
+				"root_distance_px": 0.427211165428162
+			}
+		},
+		{
+			"frame": 61,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					350.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.409454345703,
+					350.848785400391
+				],
+				"raster_residual_step_px": 0.101028271019459,
+				"root_distance_px": 0.360346734523773
+			},
+			"route": 0.0,
+			"source_sha256": "3f1b89239df3496d7c58bf6df3403814d1b16f7962b4316dbe6835c0dc3de923",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					366.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					465.915374755859,
+					366.453521728516
+				],
+				"raster_residual_step_px": 0.101898670196533,
+				"root_distance_px": 0.417967021465302
+			}
+		},
+		{
+			"frame": 62,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					348.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.399841308594,
+					348.748168945312
+				],
+				"raster_residual_step_px": 0.101074635982513,
+				"root_distance_px": 0.267618358135223
+			},
+			"route": 0.0,
+			"source_sha256": "8cffc721f6610f795dfd5236f5fa0d803685142e2ef02057bbf52cc1c07a5b2f",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					364.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					465.904724121094,
+					364.35205078125
+				],
+				"raster_residual_step_px": 0.102028377354145,
+				"root_distance_px": 0.430918306112289
+			}
+		},
+		{
+			"frame": 63,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					346.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					446.388061523438,
+					346.647583007812
+				],
+				"raster_residual_step_px": 0.101273365318775,
+				"root_distance_px": 0.185232192277908
+			},
+			"route": 0.0,
+			"source_sha256": "520fb206bc073b8579e2af7fffd3b415f9cce17a5a6524c682f57fccd6c056fc",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					362.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					465.891845703125,
+					362.250610351562
+				],
+				"raster_residual_step_px": 0.102254651486874,
+				"root_distance_px": 0.464476317167282
+			}
+		},
+		{
+			"frame": 64,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					344.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					446.374389648438,
+					344.547119140625
+				],
+				"raster_residual_step_px": 0.10138988494873,
+				"root_distance_px": 0.1341572701931
+			},
+			"route": 0.0,
+			"source_sha256": "9c858b5cc20891f6660f711477851498a571155cb30892b29f5dc5df338cf727",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					360.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					465.877014160156,
+					360.149230957031
+				],
+				"raster_residual_step_px": 0.10245855897665,
+				"root_distance_px": 0.514954924583435
+			}
+		},
+		{
+			"frame": 65,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					342.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					446.359069824219,
+					342.446716308594
+				],
+				"raster_residual_step_px": 0.101564884185791,
+				"root_distance_px": 0.150666743516922
+			},
+			"route": 0.0,
+			"source_sha256": "f67256394e659d34ce3cf7c8dbecb6844f634b817365095c134f80de9940006e",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					358.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					465.860534667969,
+					358.047912597656
+				],
+				"raster_residual_step_px": 0.102649807929993,
+				"root_distance_px": 0.57824581861496
+			}
+		},
+		{
+			"frame": 66,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					340.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.342315673828,
+					340.346405029297
+				],
+				"raster_residual_step_px": 0.101700805127621,
+				"root_distance_px": 0.220126688480377
+			},
+			"route": 0.0,
+			"source_sha256": "45a31730ce0ec4e4721296e2446f9a967eba5ca8afe3d78070140c0d5ce37ea2",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					355.5
+				],
+				"coral_pixels_near_root": 59,
+				"expected_root": [
+					465.842620849609,
+					355.946685791016
+				],
+				"raster_residual_step_px": 0.898951709270477,
+				"root_distance_px": 0.562954008579254
+			}
+		},
+		{
+			"frame": 67,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					338.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.324432373047,
+					338.246154785156
+				],
+				"raster_residual_step_px": 0.101832821965218,
+				"root_distance_px": 0.308644413948059
+			},
+			"route": 0.0,
+			"source_sha256": "9e2e766938a67ac100464453c5f22d8c8da084e76e9051972defc86a5020b19a",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					353.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					465.823638916016,
+					353.845520019531
+				],
+				"raster_residual_step_px": 0.102931179106236,
+				"root_distance_px": 0.473419696092606
+			}
+		},
+		{
+			"frame": 68,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					336.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.305786132812,
+					336.145904541016
+				],
+				"raster_residual_step_px": 0.101969569921494,
+				"root_distance_px": 0.403859674930573
+			},
+			"route": 0.0,
+			"source_sha256": "ba811e461f94243138a6e466b1a41b3c68550ac34f9372b71a0f3921af2092ed",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					351.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					465.803894042969,
+					351.744415283203
+				],
+				"raster_residual_step_px": 0.103014700114727,
+				"root_distance_px": 0.389987707138062
+			}
+		},
+		{
+			"frame": 69,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					334.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					446.286682128906,
+					334.045745849609
+				],
+				"raster_residual_step_px": 0.101964339613914,
+				"root_distance_px": 0.501847922801971
+			},
+			"route": 0.0,
+			"source_sha256": "48600f9daf5defd3a0e2342b57ef989b70d42775780e294dc1159e2c89340aa2",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					349.5
+				],
+				"coral_pixels_near_root": 52,
+				"expected_root": [
+					465.783752441406,
+					349.643402099609
+				],
+				"raster_residual_step_px": 0.103001683950424,
+				"root_distance_px": 0.317930191755295
+			}
+		},
+		{
+			"frame": 70,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					331.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.267395019531,
+					331.945556640625
+				],
+				"raster_residual_step_px": 0.900017499923706,
+				"root_distance_px": 0.502618908882141
+			},
+			"route": 0.0,
+			"source_sha256": "f5bd9b3fc51b63d86231ba3e85ef76d29ed57c7569437c5fb41ff78c63060b57",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					347.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					465.763549804688,
+					347.54248046875
+				],
+				"raster_residual_step_px": 0.102923862636089,
+				"root_distance_px": 0.266951471567154
+			}
+		},
+		{
+			"frame": 71,
+			"knot": {
+				"actual_world_pixel": [
+					446.5,
+					329.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					446.248321533203,
+					329.845397949219
+				],
+				"raster_residual_step_px": 0.101958625018597,
+				"root_distance_px": 0.427366107702255
+			},
+			"route": 0.0,
+			"source_sha256": "b5b17577b47d0439faf60aa25d56a6bf1c58f7f7fcf887f273dc395e12e0ff7b",
+			"triangle": {
+				"actual_world_pixel": [
+					465.5,
+					345.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					465.743621826172,
+					345.441650390625
+				],
+				"raster_residual_step_px": 0.102780491113663,
+				"root_distance_px": 0.250512003898621
+			}
+		},
+		{
+			"frame": 72,
+			"knot": {
+				"actual_world_pixel": [
+					209.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					209.150451660156,
+					401.876190185547
+				],
+				"raster_residual_step_px": 0.0,
+				"root_distance_px": 0.513520300388336
+			},
+			"route": 1.0,
+			"source_sha256": "610e9fe0fd533d78c9a7ffba97be84629f91e8b7e48a320be13c1f7a00821228",
+			"triangle": {
+				"actual_world_pixel": [
+					209.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					209.150451660156,
+					413.583038330078
+				],
+				"raster_residual_step_px": 0.0,
+				"root_distance_px": 0.359276205301285
+			}
+		},
+		{
+			"frame": 73,
+			"knot": {
+				"actual_world_pixel": [
+					207.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					207.050445556641,
+					401.862396240234
+				],
+				"raster_residual_step_px": 0.100952930748463,
+				"root_distance_px": 0.577434182167053
+			},
+			"route": 1.0,
+			"source_sha256": "05bec17a46c80ea22a57575da47f9ac15e43fcaed1daf9fad1fde698e8363e2f",
+			"triangle": {
+				"actual_world_pixel": [
+					207.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					207.050445556641,
+					413.569183349609
+				],
+				"raster_residual_step_px": 0.100961282849312,
+				"root_distance_px": 0.454846739768982
+			}
+		},
+		{
+			"frame": 74,
+			"knot": {
+				"actual_world_pixel": [
+					204.5,
+					401.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					204.950439453125,
+					401.851043701172
+				],
+				"raster_residual_step_px": 0.90006548166275,
+				"root_distance_px": 0.571075618267059
+			},
+			"route": 1.0,
+			"source_sha256": "f3c01b4b21120c3f136811ffdb364e43b0206c4949cd32dbb5087ab0f2c68b12",
+			"triangle": {
+				"actual_world_pixel": [
+					204.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					204.950439453125,
+					413.557708740234
+				],
+				"raster_residual_step_px": 0.900067031383514,
+				"root_distance_px": 0.454121142625809
+			}
+		},
+		{
+			"frame": 75,
+			"knot": {
+				"actual_world_pixel": [
+					202.5,
+					401.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					202.850448608398,
+					401.84228515625
+				],
+				"raster_residual_step_px": 0.100373707711697,
+				"root_distance_px": 0.489870756864548
+			},
+			"route": 1.0,
+			"source_sha256": "e370474a66ea025d1d2ba9ac4e4c7b6a46490dbcb597ed2ecba31a40c3339f99",
+			"triangle": {
+				"actual_world_pixel": [
+					202.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					202.850448608398,
+					413.548706054688
+				],
+				"raster_residual_step_px": 0.100395306944847,
+				"root_distance_px": 0.353817045688629
+			}
+		},
+		{
+			"frame": 76,
+			"knot": {
+				"actual_world_pixel": [
+					200.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					200.750442504883,
+					401.836242675781
+				],
+				"raster_residual_step_px": 0.100188486278057,
+				"root_distance_px": 0.419261932373047
+			},
+			"route": 1.0,
+			"source_sha256": "5e04d01b5ba5477fbbda2b552dd0c31da2db2d35e7e440767fab46a9ca6f765a",
+			"triangle": {
+				"actual_world_pixel": [
+					200.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					200.750442504883,
+					413.542297363281
+				],
+				"raster_residual_step_px": 0.1002112403512,
+				"root_distance_px": 0.253989189863205
+			}
+		},
+		{
+			"frame": 77,
+			"knot": {
+				"actual_world_pixel": [
+					198.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					198.650451660156,
+					401.833099365234
+				],
+				"raster_residual_step_px": 0.10004023462534,
+				"root_distance_px": 0.365500867366791
+			},
+			"route": 1.0,
+			"source_sha256": "e41bd070491177add58380845d627d0fc99c5d39f83492f593f2262e52a143f1",
+			"triangle": {
+				"actual_world_pixel": [
+					198.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					198.650451660156,
+					413.538726806641
+				],
+				"raster_residual_step_px": 0.100054576992989,
+				"root_distance_px": 0.155355930328369
+			}
+		},
+		{
+			"frame": 78,
+			"knot": {
+				"actual_world_pixel": [
+					196.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					196.550445556641,
+					401.832916259766
+				],
+				"raster_residual_step_px": 0.100006267428398,
+				"root_distance_px": 0.33671647310257
+			},
+			"route": 1.0,
+			"source_sha256": "ed54420a297fccccaf72b91fd57230003264dbd807117e7bcc48fa648a1a82be",
+			"triangle": {
+				"actual_world_pixel": [
+					196.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					196.550445556641,
+					413.537994384766
+				],
+				"raster_residual_step_px": 0.10000878572464,
+				"root_distance_px": 0.0631532073020935
+			}
+		},
+		{
+			"frame": 79,
+			"knot": {
+				"actual_world_pixel": [
+					194.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					194.450439453125,
+					401.835693359375
+				],
+				"raster_residual_step_px": 0.100044652819633,
+				"root_distance_px": 0.339332103729248
+			},
+			"route": 1.0,
+			"source_sha256": "314181e3673e0b0bb5cc7353adc470ef15d7eab654ed19829cc77ea41bfc924b",
+			"triangle": {
+				"actual_world_pixel": [
+					194.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					194.450439453125,
+					413.540222167969
+				],
+				"raster_residual_step_px": 0.100030913949013,
+				"root_distance_px": 0.0638284459710121
+			}
+		},
+		{
+			"frame": 80,
+			"knot": {
+				"actual_world_pixel": [
+					192.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					192.350433349609,
+					401.841430664062
+				],
+				"raster_residual_step_px": 0.10017054527998,
+				"root_distance_px": 0.372753381729126
+			},
+			"route": 1.0,
+			"source_sha256": "62ef2da81f84dd71aa4ca6ad8b229370cecab3690cc32a73f6edd707a5c41a4c",
+			"triangle": {
+				"actual_world_pixel": [
+					192.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					192.350433349609,
+					413.545288085938
+				],
+				"raster_residual_step_px": 0.100134328007698,
+				"root_distance_px": 0.156272813677788
+			}
+		},
+		{
+			"frame": 81,
+			"knot": {
+				"actual_world_pixel": [
+					190.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					190.250457763672,
+					401.85009765625
+				],
+				"raster_residual_step_px": 0.100350558757782,
+				"root_distance_px": 0.429929882287979
+			},
+			"route": 1.0,
+			"source_sha256": "5361f1abaed6ad859b93b53bf92dd41df752c9ef02a001a5f6895dad87c33477",
+			"triangle": {
+				"actual_world_pixel": [
+					190.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					190.250457763672,
+					413.55322265625
+				],
+				"raster_residual_step_px": 0.100289955735207,
+				"root_distance_px": 0.255154818296432
+			}
+		},
+		{
+			"frame": 82,
+			"knot": {
+				"actual_world_pixel": [
+					188.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					188.150451660156,
+					401.861541748047
+				],
+				"raster_residual_step_px": 0.100658766925335,
+				"root_distance_px": 0.502888143062592
+			},
+			"route": 1.0,
+			"source_sha256": "cb2a1db0f09877583e8a7f36a8afc10c14fb77cf41de15512cd8f60741dabed6",
+			"triangle": {
+				"actual_world_pixel": [
+					188.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					188.150451660156,
+					413.563873291016
+				],
+				"raster_residual_step_px": 0.100571647286415,
+				"root_distance_px": 0.355336248874664
+			}
+		},
+		{
+			"frame": 83,
+			"knot": {
+				"actual_world_pixel": [
+					186.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					186.050445556641,
+					401.875701904297
+				],
+				"raster_residual_step_px": 0.101003617048264,
+				"root_distance_px": 0.58587634563446
+			},
+			"route": 1.0,
+			"source_sha256": "4bfd9d38d0aef0f0e35d48afc6de58c962d2377fd370b97dafca08870c51de1a",
+			"triangle": {
+				"actual_world_pixel": [
+					186.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					186.050445556641,
+					413.577178955078
+				],
+				"raster_residual_step_px": 0.10088737308979,
+				"root_distance_px": 0.456131339073181
+			}
+		},
+		{
+			"frame": 84,
+			"knot": {
+				"actual_world_pixel": [
+					183.5,
+					401.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					183.950439453125,
+					401.892303466797
+				],
+				"raster_residual_step_px": 0.900147020816803,
+				"root_distance_px": 0.597325444221497
+			},
+			"route": 1.0,
+			"source_sha256": "fd98da657cb6b2df4f785d9915fee352001d06a9ba4a2a2e59bca70217ba8e03",
+			"triangle": {
+				"actual_world_pixel": [
+					183.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					183.950439453125,
+					413.592987060547
+				],
+				"raster_residual_step_px": 0.900132715702057,
+				"root_distance_px": 0.459937274456024
+			}
+		},
+		{
+			"frame": 85,
+			"knot": {
+				"actual_world_pixel": [
+					181.5,
+					401.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					181.850433349609,
+					401.911193847656
+				],
+				"raster_residual_step_px": 0.101774588227272,
+				"root_distance_px": 0.540262818336487
+			},
+			"route": 1.0,
+			"source_sha256": "fa7ce8df8c9efaafafb55e27cbe618b96f8c54e5577eb00325224fddc16ef8fb",
+			"triangle": {
+				"actual_world_pixel": [
+					181.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					181.850433349609,
+					413.610961914062
+				],
+				"raster_residual_step_px": 0.101608641445637,
+				"root_distance_px": 0.367581367492676
+			}
+		},
+		{
+			"frame": 86,
+			"knot": {
+				"actual_world_pixel": [
+					179.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					179.750457763672,
+					401.932098388672
+				],
+				"raster_residual_step_px": 0.102137736976147,
+				"root_distance_px": 0.499437779188156
+			},
+			"route": 1.0,
+			"source_sha256": "5205a5f2553550125bc946dd9b73ca391ee47f1fd7cb4b0b60582079373a16d2",
+			"triangle": {
+				"actual_world_pixel": [
+					179.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					179.750457763672,
+					413.631011962891
+				],
+				"raster_residual_step_px": 0.10196627676487,
+				"root_distance_px": 0.282653898000717
+			}
+		},
+		{
+			"frame": 87,
+			"knot": {
+				"actual_world_pixel": [
+					177.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					177.650451660156,
+					401.954711914062
+				],
+				"raster_residual_step_px": 0.102530933916569,
+				"root_distance_px": 0.478955775499344
+			},
+			"route": 1.0,
+			"source_sha256": "3c0796011f5aa512fbb0e89a78742807fa5eb3ad8b84e9cf2d78c0c3bb271550",
+			"triangle": {
+				"actual_world_pixel": [
+					177.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					177.650451660156,
+					413.652770996094
+				],
+				"raster_residual_step_px": 0.102345868945122,
+				"root_distance_px": 0.214417070150375
+			}
+		},
+		{
+			"frame": 88,
+			"knot": {
+				"actual_world_pixel": [
+					175.5,
+					401.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					175.550445556641,
+					401.978759765625
+				],
+				"raster_residual_step_px": 0.102856792509556,
+				"root_distance_px": 0.481410086154938
+			},
+			"route": 1.0,
+			"source_sha256": "d937a2d2ae4cf2bd600b03e477957ccc54ad99e9a2a66a7cadc5efc1f361b7b2",
+			"triangle": {
+				"actual_world_pixel": [
+					175.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					175.550445556641,
+					413.675964355469
+				],
+				"raster_residual_step_px": 0.102660372853279,
+				"root_distance_px": 0.183052465319633
+			}
+		},
+		{
+			"frame": 89,
+			"knot": {
+				"actual_world_pixel": [
+					173.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					173.450439453125,
+					402.003875732422
+				],
+				"raster_residual_step_px": 0.980000078678131,
+				"root_distance_px": 0.49859356880188
+			},
+			"route": 1.0,
+			"source_sha256": "c54b38a95ff2eb980be2e98a9236bdbc6d4c2111c514c9eab5f5aac12a466c34",
+			"triangle": {
+				"actual_world_pixel": [
+					173.5,
+					413.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					173.450439453125,
+					413.700286865234
+				],
+				"raster_residual_step_px": 0.102921351790428,
+				"root_distance_px": 0.206327587366104
+			}
+		},
+		{
+			"frame": 90,
+			"knot": {
+				"actual_world_pixel": [
+					171.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					171.350433349609,
+					402.029754638672
+				],
+				"raster_residual_step_px": 0.103300236165524,
+				"root_distance_px": 0.493458092212677
+			},
+			"route": 1.0,
+			"source_sha256": "19100e01d505a6f57f7b5b0e31d2105dcfe4cd2637c2af60b5c92f91b1164893",
+			"triangle": {
+				"actual_world_pixel": [
+					171.5,
+					413.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					171.350433349609,
+					413.725372314453
+				],
+				"raster_residual_step_px": 0.103104315698147,
+				"root_distance_px": 0.270486354827881
+			}
+		},
+		{
+			"frame": 91,
+			"knot": {
+				"actual_world_pixel": [
+					169.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					169.250457763672,
+					402.055999755859
+				],
+				"raster_residual_step_px": 0.103363066911697,
+				"root_distance_px": 0.509320676326752
+			},
+			"route": 1.0,
+			"source_sha256": "5b8724198f12dddb8de54e452532f8eb985b44713702f758528308c570ee614c",
+			"triangle": {
+				"actual_world_pixel": [
+					169.5,
+					413.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					169.250457763672,
+					413.750885009766
+				],
+				"raster_residual_step_px": 0.103179529309273,
+				"root_distance_px": 0.353856772184372
+			}
+		},
+		{
+			"frame": 92,
+			"knot": {
+				"actual_world_pixel": [
+					167.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					167.150451660156,
+					402.082214355469
+				],
+				"raster_residual_step_px": 0.103384844958782,
+				"root_distance_px": 0.54472827911377
+			},
+			"route": 1.0,
+			"source_sha256": "9b024f732ae2824dddf517e9d8192de01796a305d7c4cc2939197dacc81f64b7",
+			"triangle": {
+				"actual_world_pixel": [
+					167.5,
+					413.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					167.150451660156,
+					413.776489257812
+				],
+				"raster_residual_step_px": 0.103231772780418,
+				"root_distance_px": 0.445679634809494
+			}
+		},
+		{
+			"frame": 93,
+			"knot": {
+				"actual_world_pixel": [
+					165.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					165.050445556641,
+					402.108123779297
+				],
+				"raster_residual_step_px": 0.103307887911797,
+				"root_distance_px": 0.596377551555634
+			},
+			"route": 1.0,
+			"source_sha256": "5f50ae28c1a93c95232a4d1f6255fd282c5ac029c0f81a742019082f98806609",
+			"triangle": {
+				"actual_world_pixel": [
+					165.5,
+					413.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					165.050445556641,
+					413.801788330078
+				],
+				"raster_residual_step_px": 0.103156499564648,
+				"root_distance_px": 0.541456758975983
+			}
+		},
+		{
+			"frame": 94,
+			"knot": {
+				"actual_world_pixel": [
+					162.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					162.950439453125,
+					402.133270263672
+				],
+				"raster_residual_step_px": 0.900345146656036,
+				"root_distance_px": 0.580849707126617
+			},
+			"route": 1.0,
+			"source_sha256": "f6812ac78865580c18cc98f43c0183a8cdf4a83475557a0ffd6038ec06835a66",
+			"triangle": {
+				"actual_world_pixel": [
+					162.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					162.950439453125,
+					413.826446533203
+				],
+				"raster_residual_step_px": 0.900331616401672,
+				"root_distance_px": 0.556294023990631
+			}
+		},
+		{
+			"frame": 95,
+			"knot": {
+				"actual_world_pixel": [
+					160.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					160.850433349609,
+					402.157287597656
+				],
+				"raster_residual_step_px": 0.102849662303925,
+				"root_distance_px": 0.490158468484879
+			},
+			"route": 1.0,
+			"source_sha256": "2df75d6e8fc17770f8fa2458b30b37ce46f06c13b462bc33c6c948333d81669a",
+			"triangle": {
+				"actual_world_pixel": [
+					160.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					160.850433349609,
+					413.85009765625
+				],
+				"raster_residual_step_px": 0.102764762938023,
+				"root_distance_px": 0.495350301265717
+			}
+		},
+		{
+			"frame": 96,
+			"knot": {
+				"actual_world_pixel": [
+					158.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					158.750457763672,
+					402.179870605469
+				],
+				"raster_residual_step_px": 0.102494440972805,
+				"root_distance_px": 0.406462699174881
+			},
+			"route": 1.0,
+			"source_sha256": "b1c542d28a124c79ef518d63313ae051f1a3b473190135059d68fcc359ecfbe1",
+			"triangle": {
+				"actual_world_pixel": [
+					158.5,
+					413.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					158.750457763672,
+					413.872375488281
+				],
+				"raster_residual_step_px": 0.102427631616592,
+				"root_distance_px": 0.448767870664597
+			}
+		},
+		{
+			"frame": 97,
+			"knot": {
+				"actual_world_pixel": [
+					156.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					156.650451660156,
+					402.200714111328
+				],
+				"raster_residual_step_px": 0.102155141532421,
+				"root_distance_px": 0.334974229335785
+			},
+			"route": 1.0,
+			"source_sha256": "e26e389b7310045bdc91ae6908cb76fd22461dc71c1845ed3bf1b885a92f4bd3",
+			"triangle": {
+				"actual_world_pixel": [
+					156.5,
+					413.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					156.650451660156,
+					413.893035888672
+				],
+				"raster_residual_step_px": 0.10211793333292,
+				"root_distance_px": 0.420847833156586
+			}
+		},
+		{
+			"frame": 98,
+			"knot": {
+				"actual_world_pixel": [
+					154.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					154.550445556641,
+					402.218444824219
+				],
+				"raster_residual_step_px": 0.101565733551979,
+				"root_distance_px": 0.28603857755661
+			},
+			"route": 1.0,
+			"source_sha256": "a499b387a7c4bf10c56ba420c8e7993e3e31f3955102958f0962dc2a6ba79012",
+			"triangle": {
+				"actual_world_pixel": [
+					154.5,
+					413.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					154.550445556641,
+					413.910705566406
+				],
+				"raster_residual_step_px": 0.101555101573467,
+				"root_distance_px": 0.413792014122009
+			}
+		},
+		{
+			"frame": 99,
+			"knot": {
+				"actual_world_pixel": [
+					152.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					152.450439453125,
+					402.229339599609
+				],
+				"raster_residual_step_px": 0.10059779882431,
+				"root_distance_px": 0.275160491466522
+			},
+			"route": 1.0,
+			"source_sha256": "a97bf15e11c48dc9746213c27d6813e2317865832613c5d566e2cb49d4874752",
+			"triangle": {
+				"actual_world_pixel": [
+					152.5,
+					413.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					152.450439453125,
+					413.921783447266
+				],
+				"raster_residual_step_px": 0.100617796182632,
+				"root_distance_px": 0.424685209989548
+			}
+		},
+		{
+			"frame": 100,
+			"knot": {
+				"actual_world_pixel": [
+					150.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					150.350433349609,
+					402.23291015625
+				],
+				"raster_residual_step_px": 0.10006982088089,
+				"root_distance_px": 0.306116253137589
+			},
+			"route": 1.0,
+			"source_sha256": "c1d7efea682f37ca8908fbebf216d28a95be1b38d958bf072ed29c37d8b44c62",
+			"triangle": {
+				"actual_world_pixel": [
+					150.5,
+					413.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					150.350433349609,
+					413.925842285156
+				],
+				"raster_residual_step_px": 0.100088432431221,
+				"root_distance_px": 0.45134449005127
+			}
+		},
+		{
+			"frame": 101,
+			"knot": {
+				"actual_world_pixel": [
+					148.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					148.250457763672,
+					402.229949951172
+				],
+				"raster_residual_step_px": 0.100019402801991,
+				"root_distance_px": 0.367693275213242
+			},
+			"route": 1.0,
+			"source_sha256": "cc6a870c6456f9a379fd640b515ec1980e76b7f97e519acd8bf83607b4335a39",
+			"triangle": {
+				"actual_world_pixel": [
+					148.5,
+					413.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					148.250457763672,
+					413.923553466797
+				],
+				"raster_residual_step_px": 0.100001782178879,
+				"root_distance_px": 0.491598278284073
+			}
+		},
+		{
+			"frame": 102,
+			"knot": {
+				"actual_world_pixel": [
+					146.5,
+					402.5
+				],
+				"coral_pixels_near_root": 81,
+				"expected_root": [
+					146.150451660156,
+					402.221832275391
+				],
+				"raster_residual_step_px": 0.100335024297237,
+				"root_distance_px": 0.446722865104675
+			},
+			"route": 1.0,
+			"source_sha256": "1cecc11b933685b0529b5698f68eb6822e061199e5dac3b83a184a759cfd9186",
+			"triangle": {
+				"actual_world_pixel": [
+					146.5,
+					413.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					146.150451660156,
+					413.916168212891
+				],
+				"raster_residual_step_px": 0.100278429687023,
+				"root_distance_px": 0.543488740921021
+			}
+		},
+		{
+			"frame": 103,
+			"knot": {
+				"actual_world_pixel": [
+					144.5,
+					402.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					144.050445556641,
+					402.210113525391
+				],
+				"raster_residual_step_px": 0.100690364837646,
+				"root_distance_px": 0.534914374351501
+			},
+			"route": 1.0,
+			"source_sha256": "4d2a5dd513eb746631e2c2078554523e973d42debb47cf161b81189926c87755",
+			"triangle": {
+				"actual_world_pixel": [
+					144.5,
+					413.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					144.050445556641,
+					413.905242919922
+				],
+				"raster_residual_step_px": 0.100601106882095,
+				"root_distance_px": 0.605244576931
+			}
+		},
+		{
+			"frame": 104,
+			"knot": {
+				"actual_world_pixel": [
+					141.5,
+					402.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					141.108963012695,
+					402.101165771484
+				],
+				"raster_residual_step_px": 0.123668529093266,
+				"root_distance_px": 0.558550477027893
+			},
+			"route": 1.0,
+			"source_sha256": "9e7ec7f6c71313c5c7ec39b12addfcba7375ff38adf9a3ac6ee94904723eab18",
+			"triangle": {
+				"actual_world_pixel": [
+					142.5,
+					413.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					142.771621704102,
+					413.811309814453
+				],
+				"raster_residual_step_px": 0.727267861366272,
+				"root_distance_px": 0.413149058818817
+			}
+		},
+		{
+			"frame": 105,
+			"knot": {
+				"actual_world_pixel": [
+					138.5,
+					401.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					138.171585083008,
+					401.792663574219
+				],
+				"raster_residual_step_px": 0.694327533245087,
+				"root_distance_px": 0.439895808696747
+			},
+			"route": 1.0,
+			"source_sha256": "1ae92a1f80142e71f1bf9a01bedb6bba6d2f1216cbf5217950337b47704aae28",
+			"triangle": {
+				"actual_world_pixel": [
+					141.5,
+					413.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					141.525375366211,
+					413.547485351562
+				],
+				"raster_residual_step_px": 0.360888630151749,
+				"root_distance_px": 0.0538402050733566
+			}
+		},
+		{
+			"frame": 106,
+			"knot": {
+				"actual_world_pixel": [
+					135.5,
+					401.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					135.281555175781,
+					401.2880859375
+				],
+				"raster_residual_step_px": 0.51642233133316,
+				"root_distance_px": 0.304344713687897
+			},
+			"route": 1.0,
+			"source_sha256": "6cf78fde9618a4a30bb39bd5a871565756fd975bd14f49532c58ff1c0ab106ae",
+			"triangle": {
+				"actual_world_pixel": [
+					140.5,
+					413.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					140.300994873047,
+					413.116882324219
+				],
+				"raster_residual_step_px": 0.485556989908218,
+				"root_distance_px": 0.431720048189163
+			}
+		},
+		{
+			"frame": 107,
+			"knot": {
+				"actual_world_pixel": [
+					132.5,
+					400.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					132.460800170898,
+					400.592102050781
+				],
+				"raster_residual_step_px": 0.352922886610031,
+				"root_distance_px": 0.100097022950649
+			},
+			"route": 1.0,
+			"source_sha256": "b61828a3d6aa8ad1f74b479b3c41d7c6327be14755c3b44224b868d9b2f421d9",
+			"triangle": {
+				"actual_world_pixel": [
+					139.5,
+					412.5
+				],
+				"coral_pixels_near_root": 79,
+				"expected_root": [
+					139.107620239258,
+					412.523681640625
+				],
+				"raster_residual_step_px": 0.450421392917633,
+				"root_distance_px": 0.393093764781952
+			}
+		},
+		{
+			"frame": 108,
+			"knot": {
+				"actual_world_pixel": [
+					129.5,
+					399.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					129.730484008789,
+					399.710540771484
+				],
+				"raster_residual_step_px": 0.294545590877533,
+				"root_distance_px": 0.312170296907425
+			},
+			"route": 1.0,
+			"source_sha256": "773fb3bd872f953d99d91fea0e08886891d00481eed658d3ec44c7511cca2f3e",
+			"triangle": {
+				"actual_world_pixel": [
+					137.5,
+					411.5
+				],
+				"coral_pixels_near_root": 80,
+				"expected_root": [
+					137.953964233398,
+					411.772857666016
+				],
+				"raster_residual_step_px": 0.882262349128723,
+				"root_distance_px": 0.529655396938324
+			}
+		},
+		{
+			"frame": 109,
+			"knot": {
+				"actual_world_pixel": [
+					127.5,
+					398.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					127.110137939453,
+					398.652099609375
+				],
+				"raster_residual_step_px": 0.623092770576477,
+				"root_distance_px": 0.418481439352036
+			},
+			"route": 1.0,
+			"source_sha256": "d3bfd2dddc3013cbd5851af83fbc56258ec4bd48fe4c9bd62e2d9a0cf9d6a584",
+			"triangle": {
+				"actual_world_pixel": [
+					136.5,
+					410.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					136.847412109375,
+					410.872131347656
+				],
+				"raster_residual_step_px": 0.145631790161133,
+				"root_distance_px": 0.509094178676605
+			}
+		},
+		{
+			"frame": 110,
+			"knot": {
+				"actual_world_pixel": [
+					124.5,
+					397.5
+				],
+				"coral_pixels_near_root": 73,
+				"expected_root": [
+					124.617683410645,
+					397.426635742188
+				],
+				"raster_residual_step_px": 0.555370450019836,
+				"root_distance_px": 0.138678401708603
+			},
+			"route": 1.0,
+			"source_sha256": "d6fe975b790a0386af00ec245a18543d44c5579b136e96ca950259e0f9116eac",
+			"triangle": {
+				"actual_world_pixel": [
+					135.5,
+					409.5
+				],
+				"coral_pixels_near_root": 67,
+				"expected_root": [
+					135.794250488281,
+					409.830078125
+				],
+				"raster_residual_step_px": 0.0677837133407593,
+				"root_distance_px": 0.442193299531937
+			}
+		},
+		{
+			"frame": 111,
+			"knot": {
+				"actual_world_pixel": [
+					122.5,
+					396.5
+				],
+				"coral_pixels_near_root": 72,
+				"expected_root": [
+					122.274963378906,
+					396.037841796875
+				],
+				"raster_residual_step_px": 0.518283486366272,
+				"root_distance_px": 0.514034688472748
+			},
+			"route": 1.0,
+			"source_sha256": "dcd61c1fb2cb5f71daefebf34e345a5ed2511f1163e67553dbd269236c29b874",
+			"triangle": {
+				"actual_world_pixel": [
+					134.5,
+					408.5
+				],
+				"coral_pixels_near_root": 56,
+				"expected_root": [
+					134.805389404297,
+					408.649230957031
+				],
+				"raster_residual_step_px": 0.181189879775047,
+				"root_distance_px": 0.339900821447372
+			}
+		},
+		{
+			"frame": 112,
+			"knot": {
+				"actual_world_pixel": [
+					120.5,
+					394.5
+				],
+				"coral_pixels_near_root": 71,
+				"expected_root": [
+					120.099891662598,
+					394.496734619141
+				],
+				"raster_residual_step_px": 0.491154491901398,
+				"root_distance_px": 0.400121659040451
+			},
+			"route": 1.0,
+			"source_sha256": "2ef5b9e44e9fa17c51e7646c77f0117b287d5ed90c89d474c6ff0c74bf661bb3",
+			"triangle": {
+				"actual_world_pixel": [
+					133.5,
+					407.5
+				],
+				"coral_pixels_near_root": 55,
+				"expected_root": [
+					133.888366699219,
+					407.338897705078
+				],
+				"raster_residual_step_px": 0.321235060691833,
+				"root_distance_px": 0.420455276966095
+			}
+		},
+		{
+			"frame": 113,
+			"knot": {
+				"actual_world_pixel": [
+					118.5,
+					392.5
+				],
+				"coral_pixels_near_root": 73,
+				"expected_root": [
+					118.109107971191,
+					392.815277099609
+				],
+				"raster_residual_step_px": 0.318675756454468,
+				"root_distance_px": 0.502191424369812
+			},
+			"route": 1.0,
+			"source_sha256": "a541f9a3907f5d90912f76912b434301a15eb02990ae32a8ecb65c30403c04a7",
+			"triangle": {
+				"actual_world_pixel": [
+					133.5,
+					405.5
+				],
+				"coral_pixels_near_root": 54,
+				"expected_root": [
+					133.050216674805,
+					405.909393310547
+				],
+				"raster_residual_step_px": 1.01388394832611,
+				"root_distance_px": 0.608200550079346
+			}
+		},
+		{
+			"frame": 114,
+			"knot": {
+				"actual_world_pixel": [
+					116.5,
+					391.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					116.317733764648,
+					391.006774902344
+				],
+				"raster_residual_step_px": 0.834985375404358,
+				"root_distance_px": 0.525825023651123
+			},
+			"route": 1.0,
+			"source_sha256": "91eb4dda775e968d4d50ba1d6c1a6da786c53bc1cc57e970a09a381c65b0d2e7",
+			"triangle": {
+				"actual_world_pixel": [
+					132.5,
+					404.5
+				],
+				"coral_pixels_near_root": 54,
+				"expected_root": [
+					132.29719543457,
+					404.371948242188
+				],
+				"raster_residual_step_px": 0.591477572917938,
+				"root_distance_px": 0.239847749471664
+			}
+		},
+		{
+			"frame": 115,
+			"knot": {
+				"actual_world_pixel": [
+					114.5,
+					389.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					114.739326477051,
+					389.085174560547
+				],
+				"raster_residual_step_px": 0.428820371627808,
+				"root_distance_px": 0.478912621736526
+			},
+			"route": 1.0,
+			"source_sha256": "a31ba44e5340662cdfff526ae02f32305be48e3a5d7b410fac0bab09f644c0b2",
+			"triangle": {
+				"actual_world_pixel": [
+					131.5,
+					402.5
+				],
+				"coral_pixels_near_root": 51,
+				"expected_root": [
+					131.634918212891,
+					402.738555908203
+				],
+				"raster_residual_step_px": 0.498455464839935,
+				"root_distance_px": 0.274065405130386
+			}
+		},
+		{
+			"frame": 116,
+			"knot": {
+				"actual_world_pixel": [
+					113.5,
+					387.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					113.384712219238,
+					387.065826416016
+				],
+				"raster_residual_step_px": 0.355141699314117,
+				"root_distance_px": 0.449219286441803
+			},
+			"route": 1.0,
+			"source_sha256": "1adc592b4eb197e787d5382bd2fc6dbf334fdae0e7e1cd01e961ce8e730d8928",
+			"triangle": {
+				"actual_world_pixel": [
+					131.5,
+					401.5
+				],
+				"coral_pixels_near_root": 56,
+				"expected_root": [
+					131.067321777344,
+					401.022430419922
+				],
+				"raster_residual_step_px": 0.913784146308899,
+				"root_distance_px": 0.644424676895142
+			}
+		},
+		{
+			"frame": 117,
+			"knot": {
+				"actual_world_pixel": [
+					112.5,
+					384.5
+				],
+				"coral_pixels_near_root": 74,
+				"expected_root": [
+					112.266242980957,
+					384.963256835938
+				],
+				"raster_residual_step_px": 0.905216157436371,
+				"root_distance_px": 0.518892288208008
+			},
+			"route": 1.0,
+			"source_sha256": "ea4b7546cb217505c46b093095842b1ae410c4647b6579e73e5f9b4741b5f83a",
+			"triangle": {
+				"actual_world_pixel": [
+					130.5,
+					399.5
+				],
+				"coral_pixels_near_root": 51,
+				"expected_root": [
+					130.60075378418,
+					399.235778808594
+				],
+				"raster_residual_step_px": 0.574514806270599,
+				"root_distance_px": 0.282779335975647
+			}
+		},
+		{
+			"frame": 118,
+			"knot": {
+				"actual_world_pixel": [
+					111.5,
+					382.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					111.393356323242,
+					382.793701171875
+				],
+				"raster_residual_step_px": 0.211912542581558,
+				"root_distance_px": 0.312463194131851
+			},
+			"route": 1.0,
+			"source_sha256": "3e47c6cfd785337e51df55822c95f45f7fa267964f0bfd60e39c15e24dedd056",
+			"triangle": {
+				"actual_world_pixel": [
+					130.5,
+					397.5
+				],
+				"coral_pixels_near_root": 51,
+				"expected_root": [
+					130.239624023438,
+					397.392456054688
+				],
+				"raster_residual_step_px": 0.393652707338333,
+				"root_distance_px": 0.281711459159851
+			}
+		},
+		{
+			"frame": 119,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					380.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.772911071777,
+					380.574462890625
+				],
+				"raster_residual_step_px": 0.438323199748993,
+				"root_distance_px": 0.28288722038269
+			},
+			"route": 1.0,
+			"source_sha256": "c37b06cb16f0ee5a31b06a94a209596b4057216016ca902797288755dd5c1153",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					395.5
+				],
+				"coral_pixels_near_root": 52,
+				"expected_root": [
+					129.986877441406,
+					395.507202148438
+				],
+				"raster_residual_step_px": 0.756012141704559,
+				"root_distance_px": 0.486930698156357
+			}
+		},
+		{
+			"frame": 120,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					378.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.409645080566,
+					378.323150634766
+				],
+				"raster_residual_step_px": 0.441723942756653,
+				"root_distance_px": 0.198594331741333
+			},
+			"route": 1.0,
+			"source_sha256": "4c6160febe3f2388f86cb9de52ce1d0f93b30cb75aae1d4e8736e1dc2fbd18ca",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					393.5
+				],
+				"coral_pixels_near_root": 50,
+				"expected_root": [
+					129.84440612793,
+					393.595062255859
+				],
+				"raster_residual_step_px": 0.167384207248688,
+				"root_distance_px": 0.357284784317017
+			}
+		},
+		{
+			"frame": 121,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					376.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.305931091309,
+					376.061706542969
+				],
+				"raster_residual_step_px": 0.281264305114746,
+				"root_distance_px": 0.479336947202682
+			},
+			"route": 1.0,
+			"source_sha256": "7b17575457a93ad1a602542fbc95cc4db3dd4f416d1b05821cf2ee7b5a5a7c3a",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					391.5
+				],
+				"coral_pixels_near_root": 46,
+				"expected_root": [
+					129.812866210938,
+					391.667236328125
+				],
+				"raster_residual_step_px": 0.0787646025419235,
+				"root_distance_px": 0.354758024215698
+			}
+		},
+		{
+			"frame": 122,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					373.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.326942443848,
+					373.960540771484
+				],
+				"raster_residual_step_px": 0.8990797996521,
+				"root_distance_px": 0.491982460021973
+			},
+			"route": 1.0,
+			"source_sha256": "dae185ee3dbc2feddb5aaf46d53e9cdc08186d997fb3f25df429b05958f05e4a",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					389.5
+				],
+				"coral_pixels_near_root": 56,
+				"expected_root": [
+					129.834976196289,
+					389.566986083984
+				],
+				"raster_residual_step_px": 0.102659448981285,
+				"root_distance_px": 0.341608226299286
+			}
+		},
+		{
+			"frame": 123,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					371.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.348892211914,
+					371.859283447266
+				],
+				"raster_residual_step_px": 0.103609062731266,
+				"root_distance_px": 0.389766812324524
+			},
+			"route": 1.0,
+			"source_sha256": "42272cb322b1310abd19aeae490d1fdc3a238c6c1d20b9b1612e1f6f72f463cd",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					387.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					129.857925415039,
+					387.466522216797
+				],
+				"raster_residual_step_px": 0.103051714599133,
+				"root_distance_px": 0.359487652778625
+			}
+		},
+		{
+			"frame": 124,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					369.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.370361328125,
+					369.757995605469
+				],
+				"raster_residual_step_px": 0.103538155555725,
+				"root_distance_px": 0.288735032081604
+			},
+			"route": 1.0,
+			"source_sha256": "1e21fe94cdfe71a33c366138958fadb2a34d5ef553d30b9b6505c8a82b37d20b",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					385.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					129.88020324707,
+					385.365905761719
+				],
+				"raster_residual_step_px": 0.103053249418736,
+				"root_distance_px": 0.403157263994217
+			}
+		},
+		{
+			"frame": 125,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					367.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					110.389541625977,
+					367.656707763672
+				],
+				"raster_residual_step_px": 0.10308787971735,
+				"root_distance_px": 0.191724732518196
+			},
+			"route": 1.0,
+			"source_sha256": "2b9325bf15c4b62e02e24df4edfbf0a188e6ba6056dac4eda8e5d4c150bc34f3",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					383.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					129.899932861328,
+					383.265045166016
+				],
+				"raster_residual_step_px": 0.102772161364555,
+				"root_distance_px": 0.46384271979332
+			}
+		},
+		{
+			"frame": 126,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					365.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					110.404556274414,
+					365.555480957031
+				],
+				"raster_residual_step_px": 0.102334283292294,
+				"root_distance_px": 0.110397651791573
+			},
+			"route": 1.0,
+			"source_sha256": "3b8206dca0ae52b7d827a93ac38d0b2536163459cb3de2e56a1ea382adc282bb",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					381.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					129.915115356445,
+					381.163940429688
+				],
+				"raster_residual_step_px": 0.102238327264786,
+				"root_distance_px": 0.534094393253326
+			}
+		},
+		{
+			"frame": 127,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					363.5
+				],
+				"coral_pixels_near_root": 77,
+				"expected_root": [
+					110.414001464844,
+					363.454345703125
+				],
+				"raster_residual_step_px": 0.101575344800949,
+				"root_distance_px": 0.0973656177520752
+			},
+			"route": 1.0,
+			"source_sha256": "c08e02c39ed1ffa78c8ead5ea55b077234fda77b22e279c641f8574bc209e28e",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					379.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					129.924346923828,
+					379.062622070312
+				],
+				"raster_residual_step_px": 0.101738050580025,
+				"root_distance_px": 0.609401166439056
+			}
+		},
+		{
+			"frame": 128,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					361.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.419921875,
+					361.353271484375
+				],
+				"raster_residual_step_px": 0.10124746710062,
+				"root_distance_px": 0.167157903313637
+			},
+			"route": 1.0,
+			"source_sha256": "166ba56261f5423ba97b059eb9da912c9354524dbb77e0e9e9c29685137a26a5",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					376.5
+				],
+				"coral_pixels_near_root": 59,
+				"expected_root": [
+					129.929840087891,
+					376.961181640625
+				],
+				"raster_residual_step_px": 0.898576319217682,
+				"root_distance_px": 0.630437135696411
+			}
+		},
+		{
+			"frame": 129,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					359.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.423141479492,
+					359.252258300781
+				],
+				"raster_residual_step_px": 0.10106448084116,
+				"root_distance_px": 0.259390026330948
+			},
+			"route": 1.0,
+			"source_sha256": "3736b1d6d95b2af2badf300785b1922625622db346575c3d77a93a2aac30022f",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					374.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					129.932495117188,
+					374.859741210938
+				],
+				"raster_residual_step_px": 0.101475171744823,
+				"root_distance_px": 0.562552928924561
+			}
+		},
+		{
+			"frame": 130,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					357.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.423645019531,
+					357.151275634766
+				],
+				"raster_residual_step_px": 0.100983917713165,
+				"root_distance_px": 0.356985658407211
+			},
+			"route": 1.0,
+			"source_sha256": "e4b748ac765c047c1bf2e530f571d657df00c1f44e4fad558113f7d94de98d18",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					372.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					129.932312011719,
+					372.758209228516
+				],
+				"raster_residual_step_px": 0.101532146334648,
+				"root_distance_px": 0.503553032875061
+			}
+		},
+		{
+			"frame": 131,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					355.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.42147064209,
+					355.050384521484
+				],
+				"raster_residual_step_px": 0.100914545357227,
+				"root_distance_px": 0.456421881914139
+			},
+			"route": 1.0,
+			"source_sha256": "acfbeda25be4555df19bf1a5ddf40afe5f292be2c7657109f3dfe1301aa8e492",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					370.5
+				],
+				"coral_pixels_near_root": 52,
+				"expected_root": [
+					129.929321289062,
+					370.656646728516
+				],
+				"raster_residual_step_px": 0.101606525480747,
+				"root_distance_px": 0.457006543874741
+			}
+		},
+		{
+			"frame": 132,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					352.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.416702270508,
+					352.949554443359
+				],
+				"raster_residual_step_px": 0.899182558059692,
+				"root_distance_px": 0.457206428050995
+			},
+			"route": 1.0,
+			"source_sha256": "cfe9aa54eddf74e612ad04a5ed32eaa4c93fceb9973e7164d7d0cef08e0c9f03",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					368.5
+				],
+				"coral_pixels_near_root": 55,
+				"expected_root": [
+					129.923645019531,
+					368.555084228516
+				],
+				"raster_residual_step_px": 0.101720996201038,
+				"root_distance_px": 0.427211165428162
+			}
+		},
+		{
+			"frame": 133,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					350.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.40943145752,
+					350.848785400391
+				],
+				"raster_residual_step_px": 0.101031005382538,
+				"root_distance_px": 0.360352486371994
+			},
+			"route": 1.0,
+			"source_sha256": "dafc0390780d48e83a551405f0fe523d32df65df4cb79f0a0095fc7e6bc56639",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					366.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					129.915374755859,
+					366.453521728516
+				],
+				"raster_residual_step_px": 0.101898670196533,
+				"root_distance_px": 0.417967021465302
+			}
+		},
+		{
+			"frame": 134,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					348.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.399833679199,
+					348.748168945312
+				],
+				"raster_residual_step_px": 0.101073183119297,
+				"root_distance_px": 0.267621219158173
+			},
+			"route": 1.0,
+			"source_sha256": "8cffc721f6610f795dfd5236f5fa0d803685142e2ef02057bbf52cc1c07a5b2f",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					364.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					129.904724121094,
+					364.35205078125
+				],
+				"raster_residual_step_px": 0.102028377354145,
+				"root_distance_px": 0.430918306112289
+			}
+		},
+		{
+			"frame": 135,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					346.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					110.388084411621,
+					346.647583007812
+				],
+				"raster_residual_step_px": 0.101269818842411,
+				"root_distance_px": 0.18521836400032
+			},
+			"route": 1.0,
+			"source_sha256": "520fb206bc073b8579e2af7fffd3b415f9cce17a5a6524c682f57fccd6c056fc",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					362.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					129.891860961914,
+					362.250610351562
+				],
+				"raster_residual_step_px": 0.10225273668766,
+				"root_distance_px": 0.464489191770554
+			}
+		},
+		{
+			"frame": 136,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					344.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					110.374404907227,
+					344.547119140625
+				],
+				"raster_residual_step_px": 0.101390913128853,
+				"root_distance_px": 0.134142979979515
+			},
+			"route": 1.0,
+			"source_sha256": "9c858b5cc20891f6660f711477851498a571155cb30892b29f5dc5df338cf727",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					360.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					129.877029418945,
+					360.149230957031
+				],
+				"raster_residual_step_px": 0.10245855897665,
+				"root_distance_px": 0.514966130256653
+			}
+		},
+		{
+			"frame": 137,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					342.5
+				],
+				"coral_pixels_near_root": 75,
+				"expected_root": [
+					110.35905456543,
+					342.446716308594
+				],
+				"raster_residual_step_px": 0.1015694886446,
+				"root_distance_px": 0.150681003928185
+			},
+			"route": 1.0,
+			"source_sha256": "f67256394e659d34ce3cf7c8dbecb6844f634b817365095c134f80de9940006e",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					358.5
+				],
+				"coral_pixels_near_root": 60,
+				"expected_root": [
+					129.86051940918,
+					358.047912597656
+				],
+				"raster_residual_step_px": 0.102654717862606,
+				"root_distance_px": 0.57823634147644
+			}
+		},
+		{
+			"frame": 138,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					340.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.342300415039,
+					340.346405029297
+				],
+				"raster_residual_step_px": 0.101700805127621,
+				"root_distance_px": 0.220137625932693
+			},
+			"route": 1.0,
+			"source_sha256": "45a31730ce0ec4e4721296e2446f9a967eba5ca8afe3d78070140c0d5ce37ea2",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					355.5
+				],
+				"coral_pixels_near_root": 59,
+				"expected_root": [
+					129.842620849609,
+					355.946685791016
+				],
+				"raster_residual_step_px": 0.898951411247253,
+				"root_distance_px": 0.562954008579254
+			}
+		},
+		{
+			"frame": 139,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					338.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.324447631836,
+					338.246154785156
+				],
+				"raster_residual_step_px": 0.101827464997768,
+				"root_distance_px": 0.308635741472244
+			},
+			"route": 1.0,
+			"source_sha256": "9e2e766938a67ac100464453c5f22d8c8da084e76e9051972defc86a5020b19a",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					353.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					129.823638916016,
+					353.845520019531
+				],
+				"raster_residual_step_px": 0.102931179106236,
+				"root_distance_px": 0.473419696092606
+			}
+		},
+		{
+			"frame": 140,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					336.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.305801391602,
+					336.145904541016
+				],
+				"raster_residual_step_px": 0.101969569921494,
+				"root_distance_px": 0.403852313756943
+			},
+			"route": 1.0,
+			"source_sha256": "ba811e461f94243138a6e466b1a41b3c68550ac34f9372b71a0f3921af2092ed",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					351.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					129.803909301758,
+					351.744415283203
+				],
+				"raster_residual_step_px": 0.103011772036552,
+				"root_distance_px": 0.389999628067017
+			}
+		},
+		{
+			"frame": 141,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					334.5
+				],
+				"coral_pixels_near_root": 78,
+				"expected_root": [
+					110.286682128906,
+					334.045745849609
+				],
+				"raster_residual_step_px": 0.101967200636864,
+				"root_distance_px": 0.501847922801971
+			},
+			"route": 1.0,
+			"source_sha256": "48600f9daf5defd3a0e2342b57ef989b70d42775780e294dc1159e2c89340aa2",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					349.5
+				],
+				"coral_pixels_near_root": 52,
+				"expected_root": [
+					129.783767700195,
+					349.643402099609
+				],
+				"raster_residual_step_px": 0.103001683950424,
+				"root_distance_px": 0.317943811416626
+			}
+		},
+		{
+			"frame": 142,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					331.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.267417907715,
+					331.945556640625
+				],
+				"raster_residual_step_px": 0.900016963481903,
+				"root_distance_px": 0.502608358860016
+			},
+			"route": 1.0,
+			"source_sha256": "f5bd9b3fc51b63d86231ba3e85ef76d29ed57c7569437c5fb41ff78c63060b57",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					347.5
+				],
+				"coral_pixels_near_root": 58,
+				"expected_root": [
+					129.763565063477,
+					347.54248046875
+				],
+				"raster_residual_step_px": 0.102923862636089,
+				"root_distance_px": 0.266966551542282
+			}
+		},
+		{
+			"frame": 143,
+			"knot": {
+				"actual_world_pixel": [
+					110.5,
+					329.5
+				],
+				"coral_pixels_near_root": 76,
+				"expected_root": [
+					110.248321533203,
+					329.845397949219
+				],
+				"raster_residual_step_px": 0.10196290910244,
+				"root_distance_px": 0.427366107702255
+			},
+			"route": 1.0,
+			"source_sha256": "b5b17577b47d0439faf60aa25d56a6bf1c58f7f7fcf887f273dc395e12e0ff7b",
+			"triangle": {
+				"actual_world_pixel": [
+					129.5,
+					345.5
+				],
+				"coral_pixels_near_root": 62,
+				"expected_root": [
+					129.743621826172,
+					345.441650390625
+				],
+				"raster_residual_step_px": 0.10278344899416,
+				"root_distance_px": 0.250512003898621
+			}
+		}
+	],
+	"passed": true,
+	"tracked_actual_raster_roots": 288
+}

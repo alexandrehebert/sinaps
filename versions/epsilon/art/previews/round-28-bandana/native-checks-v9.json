@@ -1,0 +1,599 @@
+{
+	"authored_directions": [
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.00000000000390072622643946,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 628
+			},
+			"cloth_pixels": 848
+		},
+		{
+			"angle_degrees": 22.5,
+			"blend": 0.00000000000151590731921008,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 622
+			},
+			"cloth_pixels": 809
+		},
+		{
+			"angle_degrees": 45.0,
+			"blend": 0.00000000000131784332285068,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 656
+			},
+			"cloth_pixels": 859
+		},
+		{
+			"angle_degrees": 67.4999999999999,
+			"blend": 0.999999999972493,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 654
+			},
+			"cloth_pixels": 836
+		},
+		{
+			"angle_degrees": 90.0000000000002,
+			"blend": 0.999999999998083,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 683
+			},
+			"cloth_pixels": 827
+		},
+		{
+			"angle_degrees": 112.5,
+			"blend": 0.00000000000612855688524275,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 631
+			},
+			"cloth_pixels": 574
+		},
+		{
+			"angle_degrees": 135.0,
+			"blend": 0.000000000000000691592509051641,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 647
+			},
+			"cloth_pixels": 690
+		},
+		{
+			"angle_degrees": 157.5,
+			"blend": 0.999999999994129,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 631
+			},
+			"cloth_pixels": 668
+		},
+		{
+			"angle_degrees": 180.0,
+			"blend": 0.99999999999705,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 671
+			},
+			"cloth_pixels": 867
+		},
+		{
+			"angle_degrees": 202.5,
+			"blend": 0.00000000000188079382277584,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 651
+			},
+			"cloth_pixels": 783
+		},
+		{
+			"angle_degrees": 225.0,
+			"blend": 0.999999999982085,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 672
+			},
+			"cloth_pixels": 762
+		},
+		{
+			"angle_degrees": 247.5,
+			"blend": 0.999999999983574,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 642
+			},
+			"cloth_pixels": 773
+		},
+		{
+			"angle_degrees": 270.0,
+			"blend": 0.00000000000877304553943565,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 632
+			},
+			"cloth_pixels": 692
+		},
+		{
+			"angle_degrees": 292.5,
+			"blend": 0.000000000013449572049682,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 676
+			},
+			"cloth_pixels": 824
+		},
+		{
+			"angle_degrees": 315.0,
+			"blend": 0.0000000000168913190389155,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 663
+			},
+			"cloth_pixels": 867
+		},
+		{
+			"angle_degrees": 337.5,
+			"blend": 0.999999999995372,
+			"boundary": {
+				"changed_pixels": 0,
+				"visible_pixels": 652
+			},
+			"cloth_pixels": 866
+		}
+	],
+	"failures": [],
+	"route_turn_samples": [
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 848,
+			"route": 0,
+			"seconds": 0.0
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 858,
+			"route": 0,
+			"seconds": 0.522259237091174
+		},
+		{
+			"angle_degrees": 359.999987171827,
+			"blend": 0.999999999999025,
+			"cloth_pixels": 844,
+			"route": 0,
+			"seconds": 1.04451847418235
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 858,
+			"route": 0,
+			"seconds": 1.56677771127352
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 843,
+			"route": 0,
+			"seconds": 2.0890369483647
+		},
+		{
+			"angle_degrees": 4.37703879091711,
+			"blend": 0.0988077395829161,
+			"cloth_pixels": 871,
+			"route": 0,
+			"seconds": 2.61129618545587
+		},
+		{
+			"angle_degrees": 53.2137613518538,
+			"blend": 0.302498712498843,
+			"cloth_pixels": 682,
+			"route": 0,
+			"seconds": 3.13355542254704
+		},
+		{
+			"angle_degrees": 90.0000025044782,
+			"blend": 0.0000000000000371698335126135,
+			"cloth_pixels": 823,
+			"route": 0,
+			"seconds": 3.65581465963822
+		},
+		{
+			"angle_degrees": 90.0000025044782,
+			"blend": 0.0000000000000371698335126135,
+			"cloth_pixels": 827,
+			"route": 0,
+			"seconds": 4.17807389672939
+		},
+		{
+			"angle_degrees": 90.0000025044782,
+			"blend": 0.0000000000000371698335126135,
+			"cloth_pixels": 826,
+			"route": 0,
+			"seconds": 4.70033313382056
+		},
+		{
+			"angle_degrees": 90.0000025044782,
+			"blend": 0.0000000000000371698335126135,
+			"cloth_pixels": 823,
+			"route": 0,
+			"seconds": 5.22259237091174
+		},
+		{
+			"angle_degrees": 91.7662825936543,
+			"blend": 0.0175199054890677,
+			"cloth_pixels": 717,
+			"route": 0,
+			"seconds": 5.74485160800291
+		},
+		{
+			"angle_degrees": 128.39808975405,
+			"blend": 0.792240472401291,
+			"cloth_pixels": 841,
+			"route": 0,
+			"seconds": 6.26711084509409
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 813,
+			"route": 0,
+			"seconds": 6.78937008218526
+		},
+		{
+			"angle_degrees": 179.9999776882,
+			"blend": 0.99999999999705,
+			"cloth_pixels": 876,
+			"route": 0,
+			"seconds": 7.31162931927643
+		},
+		{
+			"angle_degrees": 180.000049632557,
+			"blend": 0.0000000000145978495521681,
+			"cloth_pixels": 833,
+			"route": 0,
+			"seconds": 7.83388855636761
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 866,
+			"route": 0,
+			"seconds": 8.35614779345878
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 833,
+			"route": 0,
+			"seconds": 8.87840703054996
+		},
+		{
+			"angle_degrees": 179.9999776882,
+			"blend": 0.99999999999705,
+			"cloth_pixels": 868,
+			"route": 0,
+			"seconds": 9.40066626764113
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 868,
+			"route": 0,
+			"seconds": 9.9229255047323
+		},
+		{
+			"angle_degrees": 186.700342264934,
+			"blend": 0.213225033410706,
+			"cloth_pixels": 932,
+			"route": 0,
+			"seconds": 10.4451847418235
+		},
+		{
+			"angle_degrees": 260.019759231245,
+			"blend": 0.58429115872048,
+			"cloth_pixels": 836,
+			"route": 0,
+			"seconds": 10.9674439789147
+		},
+		{
+			"angle_degrees": 269.999997495522,
+			"blend": 0.999999999999963,
+			"cloth_pixels": 686,
+			"route": 0,
+			"seconds": 11.4897032160058
+		},
+		{
+			"angle_degrees": 269.999983835143,
+			"blend": 0.999999999998452,
+			"cloth_pixels": 692,
+			"route": 0,
+			"seconds": 12.011962453097
+		},
+		{
+			"angle_degrees": 269.999997495522,
+			"blend": 0.999999999999963,
+			"cloth_pixels": 686,
+			"route": 0,
+			"seconds": 12.5342216901882
+		},
+		{
+			"angle_degrees": 269.999983835143,
+			"blend": 0.999999999998452,
+			"cloth_pixels": 692,
+			"route": 0,
+			"seconds": 13.0564809272793
+		},
+		{
+			"angle_degrees": 276.98139339338,
+			"blend": 0.229082771158055,
+			"cloth_pixels": 880,
+			"route": 0,
+			"seconds": 13.5787401643705
+		},
+		{
+			"angle_degrees": 339.014394039298,
+			"blend": 0.0129806387254601,
+			"cloth_pixels": 904,
+			"route": 0,
+			"seconds": 14.1009994014617
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 841,
+			"route": 0,
+			"seconds": 14.6232586385529
+		},
+		{
+			"angle_degrees": 0.0000128283835037886,
+			"blend": 0.00000000000097521398973722,
+			"cloth_pixels": 848,
+			"route": 0,
+			"seconds": 15.145517875644
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 847,
+			"route": 0,
+			"seconds": 15.6677771127352
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 848,
+			"route": 0,
+			"seconds": 16.1900363498264
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 848,
+			"route": 1,
+			"seconds": 0.0
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 858,
+			"route": 1,
+			"seconds": 0.522259237091174
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 844,
+			"route": 1,
+			"seconds": 1.04451847418235
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 858,
+			"route": 1,
+			"seconds": 1.56677771127352
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 842,
+			"route": 1,
+			"seconds": 2.0890369483647
+		},
+		{
+			"angle_degrees": 355.783113350307,
+			"blend": 0.907790529495562,
+			"cloth_pixels": 916,
+			"route": 1,
+			"seconds": 2.61129618545587
+		},
+		{
+			"angle_degrees": 290.557487199048,
+			"blend": 0.978926358809893,
+			"cloth_pixels": 1051,
+			"route": 1,
+			"seconds": 3.13355542254704
+		},
+		{
+			"angle_degrees": 269.999997495522,
+			"blend": 0.999999999999963,
+			"cloth_pixels": 741,
+			"route": 1,
+			"seconds": 3.65581465963822
+		},
+		{
+			"angle_degrees": 269.999997495522,
+			"blend": 0.999999999999963,
+			"cloth_pixels": 692,
+			"route": 1,
+			"seconds": 4.17807389672939
+		},
+		{
+			"angle_degrees": 269.999997495522,
+			"blend": 0.999999999999963,
+			"cloth_pixels": 695,
+			"route": 1,
+			"seconds": 4.70033313382056
+		},
+		{
+			"angle_degrees": 269.999997495522,
+			"blend": 0.999999999999963,
+			"cloth_pixels": 686,
+			"route": 1,
+			"seconds": 5.22259237091174
+		},
+		{
+			"angle_degrees": 267.02891301789,
+			"blend": 0.952294719630421,
+			"cloth_pixels": 872,
+			"route": 1,
+			"seconds": 5.74485160800291
+		},
+		{
+			"angle_degrees": 202.530043326869,
+			"blend": 0.00000534398825608146,
+			"cloth_pixels": 906,
+			"route": 1,
+			"seconds": 6.26711084509409
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 782,
+			"route": 1,
+			"seconds": 6.78937008218526
+		},
+		{
+			"angle_degrees": 180.000008651422,
+			"blend": 0.000000000000443538291038775,
+			"cloth_pixels": 876,
+			"route": 1,
+			"seconds": 7.31162931927643
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 835,
+			"route": 1,
+			"seconds": 7.83388855636761
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 866,
+			"route": 1,
+			"seconds": 8.35614779345878
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 835,
+			"route": 1,
+			"seconds": 8.87840703054996
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 868,
+			"route": 1,
+			"seconds": 9.40066626764113
+		},
+		{
+			"angle_degrees": 179.999991348578,
+			"blend": 0.999999999999556,
+			"cloth_pixels": 867,
+			"route": 1,
+			"seconds": 9.9229255047323
+		},
+		{
+			"angle_degrees": 172.929338538646,
+			"blend": 0.765805016995617,
+			"cloth_pixels": 845,
+			"route": 1,
+			"seconds": 10.4451847418235
+		},
+		{
+			"angle_degrees": 116.292112204958,
+			"blend": 0.0756407784297276,
+			"cloth_pixels": 644,
+			"route": 1,
+			"seconds": 10.9674439789147
+		},
+		{
+			"angle_degrees": 90.0000025044782,
+			"blend": 0.0000000000000371698335126135,
+			"cloth_pixels": 814,
+			"route": 1,
+			"seconds": 11.4897032160058
+		},
+		{
+			"angle_degrees": 90.0000093346673,
+			"blend": 0.000000000000516361400871635,
+			"cloth_pixels": 827,
+			"route": 1,
+			"seconds": 12.011962453097
+		},
+		{
+			"angle_degrees": 90.0000025044782,
+			"blend": 0.0000000000000371698335126135,
+			"cloth_pixels": 824,
+			"route": 1,
+			"seconds": 12.5342216901882
+		},
+		{
+			"angle_degrees": 90.0000093346673,
+			"blend": 0.000000000000516361400871635,
+			"cloth_pixels": 827,
+			"route": 1,
+			"seconds": 13.0564809272793
+		},
+		{
+			"angle_degrees": 86.0006467076797,
+			"blend": 0.916447703266165,
+			"cloth_pixels": 764,
+			"route": 1,
+			"seconds": 13.5787401643705
+		},
+		{
+			"angle_degrees": 38.0267845059117,
+			"blend": 0.77138378104527,
+			"cloth_pixels": 932,
+			"route": 1,
+			"seconds": 14.1009994014617
+		},
+		{
+			"angle_degrees": 359.999974343562,
+			"blend": 0.999999999996099,
+			"cloth_pixels": 827,
+			"route": 1,
+			"seconds": 14.6232586385529
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 848,
+			"route": 1,
+			"seconds": 15.145517875644
+		},
+		{
+			"angle_degrees": 0.0000256565504245256,
+			"blend": 0.00000000000390078861796707,
+			"cloth_pixels": 848,
+			"route": 1,
+			"seconds": 15.6677771127352
+		},
+		{
+			"angle_degrees": 0.0,
+			"blend": 0.0,
+			"cloth_pixels": 848,
+			"route": 1,
+			"seconds": 16.1900363498264
+		}
+	]
+}

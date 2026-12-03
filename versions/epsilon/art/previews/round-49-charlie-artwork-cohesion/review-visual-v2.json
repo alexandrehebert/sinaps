@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "reference": "Only the snake inside the right-hand gameplay board in round-01/a-twilight-v1.png. The comparison retains the source crop1:1 rather than the previous0.85resize; original and prototype heads have similar native width. Historical reference bandana is excluded from runtime.",
+  "visual_review": [
+    "Native East baseline/current4x detail shows the body increase from22.5px to26px maximum diameter. The head stays48px at its widest East dimension; body-to-head proportion is closer to the gameplay-board reference, whose nearby body is approximately25px thick.",
+    "The v1 thicker-body trial still had long stripe-like painted scales. V2 samples a patch of the actual gameplay-board body instead and visibly restores rounder diamond-like scale groupings. The body and rear-skull material are more coherent than baseline.",
+    "The rear-skull green-only feather reduces the hard pigment break. The continuous flexible body still reaches under the skull without a rigid head-attached neck. All32 heading tiles and9tight-bend captures inspected; no visible gap or triangular fold was seen.",
+    "Inspected native movieframe0144, fullworkshop, reference and detail sheets. Both old/new movie columns follow the identical timed path; oldleft is a genuinely frozen round48 renderer, newright is finalcohesion. The default6px local32pxrise remains.",
+    "The exact original head drawing still has somewhat darker, finer scales than the brighter sampled body in some yaws. Feathering improves the join but does not establish exact continuous authored all-angle scale topology. The48px bodytile repeat is discernible in4x detail, less obvious atnative size.",
+    "Texture-only native probe holds every body vertex fixed and changes only travelled-distance shader phase;851pixels change pigment with0alpha changes, independently demonstrating added UVwobble. Geometry/body/tail wave is separately bounded by its own math and integrated sweep."
+  ],
+  "geometry": {
+    "checks": 7685533,
+    "poses": 7566,
+    "triangles": 3134424,
+    "projected_reversed_overlap": 0,
+    "projected_degenerate_overlap": 0,
+    "ground_reversed": 0,
+    "ground_degenerate": 0,
+    "minimum_signed_double_area": 0.663301825523376,
+    "minimum_ground_signed_double_area": 1.14981341362,
+    "max_ground_error_px": 0.0,
+    "max_attachment_error_px": 0.0,
+    "max_tail_height_error_px": 0.0,
+    "max_effective_height_error_px": 0.0
+  },
+  "geometry_provenance": "Geometry v1 sweeps final halfwidth13 and stronger organic displacement. Subsequent v2 changes replace body texture/sampler uniforms only; mesh/path/height/organic implementation is unchanged.",
+  "native": {
+    "passed": true,
+    "heading_states": 32,
+    "tight_bend_states": 9,
+    "paused_native_pixels_equal": true,
+    "protected_face_samples": 8671,
+    "protected_face_errors": 0,
+    "alpha_errors": 0
+  },
+  "protection_method": "A GPU predicate mask samples the exact original head texture, marks alpha>0.85 and (!green || luma<=0.13), then compares corresponding original-render and final-render pixels. This tests protected amber/cream/ink samples before transparency compositing. All8671 samples match exactly across32 headings; every native alpha sample also matches.",
+  "diagnostic_provenance": [
+    "Nativev1 initially classified protection from already blended screenshotRGB and reported55differences among8779samples; its actualalpha check passed. This is retained as a failed diagnostic, not final acceptance.",
+    "Featureprobev2 confirms fullyopaque746protectedpixels unchanged. Featureprobev3 CPUsource-coordinate classification was also unreliable atnearest-filteredges and reported27differences. GPUpredicate probev4 correctly classifies source pixels before compositing,8671protected and0differences; finalnativev2 uses that method."
+  ],
+  "files": [
+    "review-original-reference-v2.png",
+    "review-before-after-detail-4x-v2.png",
+    "review-directions-v2.png",
+    "review-tight-bends-v2.png",
+    "review-workshop-v2.png",
+    "review-native-v2.json",
+    "review-checks-v1.json",
+    "review-texture-only-v1.json"
+  ],
+  "limits": "Independent implementation/native review is not Alexandre artistic approval. Exact all-angle artwork likeness, unique authored scale topology, head/body pigment/phase perfection, wall/self/feeding clearance, production arena lighting and Web/phone acceptance remain open."
+}

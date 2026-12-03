@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "reason": "Native shader compile failed: TEXTURE cannot be referenced inside coverage() helper without passing sampler. Quick script saved static images and source hashes but did not test shader alpha; its PASS is limited and not accepted as native appearance evidence.",
+  "log": "review-quick-trial1.txt",
+  "images": "*-trial1.png",
+  "next": "Fix sampler access; use a new capture revision."
+}

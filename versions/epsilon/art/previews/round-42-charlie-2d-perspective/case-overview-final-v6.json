@@ -1,0 +1,21 @@
+{
+  "artistic_modifications" : false,
+  "codec" : "H.264",
+  "color_input" : "sRGB BGRA",
+  "compression" : "lossy H.264; native source PNGs retained",
+  "container" : "MP4",
+  "expected_duration_seconds" : 28,
+  "first_source" : "frame-0000.png",
+  "fps" : 24,
+  "frame_count" : 672,
+  "height" : 640,
+  "last_source" : "frame-0671.png",
+  "proof_image" : "case-overview-final-v6.proof.png",
+  "proof_method" : "First frame independently decoded from completed MP4 by AVAssetImageGenerator",
+  "readback_duration_seconds" : 28,
+  "readback_fps" : 24,
+  "resized" : false,
+  "source_directory" : "\/tmp\/sinaps-charlie2d-perspective-final-v6-overview",
+  "status" : "encoded_and_read_back",
+  "width" : 744
+}

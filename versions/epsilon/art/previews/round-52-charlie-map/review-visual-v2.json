@@ -1,0 +1,46 @@
+{
+  "status": "review-ready",
+  "native_checks_passed": true,
+  "integration_checks_passed": true,
+  "reviewed": [
+    "review-map-clean-v2.png",
+    "review-map-guides-v2.png",
+    "review-desktop-detail-v2.png",
+    "review-route-1-v2.png",
+    "review-route-2-v2.png",
+    "review-length-1-v2.png",
+    "review-length-2-v2.png",
+    "review-length-10-v2.png",
+    "review-layout-390x844-v1.png",
+    "review-layout-844x390-v1.png"
+  ],
+  "observations": [
+    "Charlie uses the same painted head-led rig at48px cell scale on the original approved Twilight Forest map. It appears seated on the ground rather than over a separate test floor.",
+    "Food main volumes remain centered and visible; canopy, floor and stone shadows remain the existing arena layers. The chosen replay rails avoid food and wall cells and do not pretend to consume food.",
+    "Native guides carry through to the map: grid, skull bounds/groundhead/nose/trail, turn entry and exit, and food volume/cell markers. The optional2\u00d7detail is a crop of the same actual map viewport, not a second simulated snake.",
+    "Head shadow follows its ground reference, body cast follows ground mesh sections and the3px stepped style fits the existing environment. There is no duplicate standalone footprint.",
+    "The final detail screenshot shows actual3cell state and matching length picker. Short and10cell fixtures remain visible without replacing their geometry.",
+    "Native windows resized390\u00d7844,844\u00d7390 and1200\u00d7900 enclose all checked controls and retain a positive map viewport; this is desktop layout evidence only."
+  ],
+  "checks": {
+    "assertions": 231540,
+    "poses": 495,
+    "triangles": 209088,
+    "max_attachment_error_px": 0.0,
+    "native_source_hashes": 19,
+    "native_pause_exact": true,
+    "guide_pixels_change": true,
+    "shadow_pixels_change": true,
+    "authoritative_movie_frames": 192,
+    "all_frame_png_headers_match_744x764": true,
+    "final_headless_log_contains_errors": false,
+    "final_native_log_contains_errors": false
+  },
+  "retained_intermediate": "v1 checks/native assertions passed but clean-exit logs exposed an unparented status label resource leak. Parent-owned v2 runtime fixes ownership and synchronizes the length picker. v1media/reports remain distinct; finalv2 logs are clean.",
+  "limits": [
+    "The jaw and cream belly are one continuous anatomical element; the current fade still crosses green and its two painted boundaries need future surface registration/stretch/compression. This integration does not solve or approve that pending artwork defect.",
+    "Only deterministic contextual replays are integrated. Dynamic steering, food ingestion/growth feedback, collision envelopes and full gameplay remain separate.",
+    "Residual directional paint changes, cream pigment shading and production artwork likeness remain for artistic review.",
+    "Native macOSGodot4.6.3Compatibility/M1Pro checked; packagedbrowserexecution and actualphone performance/input are not established by these captures."
+  ]
+}

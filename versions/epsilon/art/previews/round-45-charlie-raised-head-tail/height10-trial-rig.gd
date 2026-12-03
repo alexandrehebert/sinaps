@@ -1,0 +1,233 @@
+extends Node2D
+## Skull center leads; the complete flexible ribbon follows its actual trail.
+## Uses retained head-ONLY artwork: no painted or articulated rigid neck.
+const SkinShader := preload("res://presentation/charlie2d/perspective_skin.gdshader")
+const HeadShader := preload("res://presentation/charlie2d/head_led_palette.gdshader")
+const Palette := preload("res://presentation/charlie2d/head_led_palette.gd")
+const TailProfile := preload("res://presentation/charlie2d/head_led_tail_profile.gd")
+const SOURCE := "res://art/exports/snake-rig-v7/"
+const BODY_SOURCE := "res://art/exports/arena-review-v4/charlie-east-finish-v1.png"
+const HEAD_SCALE := 0.75
+const HALF_WIDTH := 11.25
+const SAMPLE_STEP := 1.0
+var motion
+var issues := PackedStringArray()
+var views: Array[Dictionary] = []
+var body_sections: Array[Dictionary] = []
+var vertices := PackedVector2Array()
+var uvs := PackedVector2Array()
+var indices := PackedInt32Array()
+var body_strip := MeshInstance2D.new()
+var front_sprite := Sprite2D.new()
+var guide_overlay := Node2D.new()
+var body_material := ShaderMaterial.new()
+var front_material := ShaderMaterial.new()
+var body_length := 0.0
+var head_position := Vector2.ZERO
+var drawn_head_position := Vector2.ZERO
+var ground_nose_position := Vector2.ZERO
+var head_lift_px := 6.0
+var long_tail := true
+var show_ground_shadow := true
+var nose_position := Vector2.ZERO
+var muzzle_position := Vector2.ZERO
+var heading := Vector2.RIGHT
+var skull_bounds := Rect2()
+var selected_view: Dictionary = {}
+var view_key := ""
+var match_body := false
+var native_pixel_step := 0.0
+var green_ramp := PackedColorArray()
+var plain_mode := false
+var show_guides := true
+var _override := false
+var _override_angle := 0.0
+var _override_length := 144.0
+var _override_anchor := Vector2(336,288)
+
+func configure(path) -> void:
+	motion = path
+	issues.clear()
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	if body_strip.get_parent() == null:
+		body_strip.name = "FlexibleBodyIncludingNeck"
+		add_child(body_strip)
+		front_sprite.name = "HeadOnly"
+		front_sprite.centered = false
+		add_child(front_sprite)
+		guide_overlay.name = "GroundAndRaisedHeadGuides"
+		guide_overlay.draw.connect(_draw_guides)
+		add_child(guide_overlay)
+		body_material.shader = SkinShader
+		body_strip.material = body_material
+		front_material.shader = HeadShader
+		front_material.set_shader_parameter("head_scale",HEAD_SCALE)
+		front_sprite.material = front_material
+		var body := _image(BODY_SOURCE)
+		if body != null:
+			green_ramp = Palette.from_body(body)
+			front_material.set_shader_parameter("green_ramp",green_ramp)
+			var texture := ImageTexture.create_from_image(body.get_region(Rect2i(66,0,249,56)))
+			body_strip.texture = texture
+			body_material.set_shader_parameter("body_image",texture)
+		_load_views()
+	refresh()
+
+func _image(path: String) -> Image:
+	var image := Image.new()
+	if image.load_png_from_buffer(FileAccess.get_file_as_bytes(path)) != OK:
+		issues.append("Cannot load " + path)
+		return null
+	return image
+
+func _load_views() -> void:
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SOURCE+"manifest.json"))
+	for source: Dictionary in manifest.views:
+		var image := _image(SOURCE+str(source.closed))
+		if image == null: continue
+		var bounds := image.get_used_rect()
+		# Register the visible skull center, not the old canvas anchor/socket.
+		var center := Vector2(bounds.position)+Vector2(bounds.size)*0.5
+		var axis := Vector2.from_angle(float(source.angle))
+		var nose := center
+		var lead := -INF
+		for y in range(bounds.position.y,bounds.end.y):
+			for x in range(bounds.position.x,bounds.end.x):
+				if image.get_pixel(x,y).a < 0.85: continue
+				var p := Vector2(x+0.5,y+0.5)
+				var projection := (p-center).dot(axis)
+				if projection > lead:
+					lead = projection
+					nose = p
+		var entry := source.duplicate(true)
+		entry["center"] = center
+		entry["bounds"] = bounds
+		entry["nose"] = nose
+		entry["texture"] = ImageTexture.create_from_image(image)
+		views.append(entry)
+
+func set_pose_override(angle_rad: float,length_px: float,anchor: Vector2=Vector2(336,288)) -> void:
+	_override = true
+	_override_angle = fposmod(angle_rad,TAU)
+	_override_length = maxf(length_px,1.0)
+	_override_anchor = anchor
+	refresh()
+
+func clear_pose_override() -> void:
+	_override = false
+	refresh()
+
+func _sample(along: float) -> Dictionary:
+	if _override:
+		var axis := Vector2.from_angle(_override_angle)
+		return {"position":_override_anchor-axis*(body_length-along),"tangent":axis,"width_scale":1.0}
+	return motion.sample(along)
+
+func refresh() -> void:
+	if motion == null and not _override: return
+	body_length = _override_length if _override else motion.body_length
+	var state := _sample(body_length)
+	head_position = state.position
+	drawn_head_position = head_position-Vector2(0,head_lift_px)
+	heading = state.tangent
+	var error := INF
+	for view: Dictionary in views:
+		var difference := absf(wrapf(heading.angle()-float(view.angle),-PI,PI))
+		if difference < error:
+			error = difference
+			selected_view = view
+	_rebuild_body()
+	if not selected_view.is_empty():
+		view_key = str(selected_view.id)
+		front_sprite.texture = selected_view.texture
+		front_material.set_shader_parameter("skull_center",selected_view.center)
+		front_sprite.position = drawn_head_position-Vector2(selected_view.center)*HEAD_SCALE
+		front_sprite.scale = Vector2.ONE*HEAD_SCALE
+		front_sprite.rotation = 0.0
+		var bounds: Rect2i = selected_view.bounds
+		skull_bounds = Rect2(drawn_head_position-Vector2(bounds.size)*HEAD_SCALE*0.5,Vector2(bounds.size)*HEAD_SCALE)
+		ground_nose_position = head_position+(Vector2(selected_view.nose)-Vector2(selected_view.center))*HEAD_SCALE
+		nose_position = ground_nose_position-Vector2(0,head_lift_px)
+		muzzle_position = nose_position
+	body_material.set_shader_parameter("plain_mode",plain_mode)
+	front_material.set_shader_parameter("plain_mode",plain_mode)
+	front_material.set_shader_parameter("match_body",match_body)
+	front_material.set_shader_parameter("native_pixel_step",native_pixel_step)
+	guide_overlay.queue_redraw()
+	queue_redraw()
+
+func _rebuild_body() -> void:
+	vertices.clear()
+	uvs.clear()
+	indices.clear()
+	body_sections.clear()
+	var colors := PackedColorArray()
+	var steps := maxi(1,ceili(body_length/SAMPLE_STEP))
+	for index in range(steps+1):
+		var along := body_length*float(index)/float(steps)
+		var state := _sample(along)
+		var ground_axis: Vector2 = state.tangent
+		var ground_center: Vector2 = state.position
+		var rise_length := minf(48.0,body_length*0.6)
+		var u := clampf((along-(body_length-rise_length))/rise_length,0.0,1.0)
+		var height := head_lift_px*u*u*(3.0-2.0*u)
+		var height_derivative := head_lift_px*6.0*u*(1.0-u)/rise_length
+		var axis := (ground_axis-Vector2(0,height_derivative)).normalized()
+		var normal := Vector2(-axis.y,axis.x)
+		var center := ground_center-Vector2(0,height)
+		var taper_scale := TailProfile.width_scale(along,body_length) if long_tail else smoothstep(0.0,minf(27.0,body_length*0.6),along)
+		var width := maxf(0.6,HALF_WIDTH*taper_scale)
+		width *= float(state.get("width_scale",1.0))
+		# The height is a presentation projection of the same flexible trail.
+		# Ground samples and heading remain authoritative for movement.
+		var left := center-normal*width
+		var right := center+normal*width
+		body_sections.append({"along":along,"position":center,"ground_position":ground_center,"ground_tangent":ground_axis,"height_px":height,"tangent":axis,"half_width":width,"left":left,"right":right})
+		vertices.append_array(PackedVector2Array([left,right]))
+		var material := along/(249.0*HEAD_SCALE)
+		uvs.append_array(PackedVector2Array([Vector2(material,0),Vector2(material,1)]))
+		var color := Color(pow(absf(ground_axis.x),1.6),1.0 if ground_axis.x>=0 else 0.0,0,1)
+		colors.append_array(PackedColorArray([color,color]))
+		if index>0:
+			var p := (index-1)*2
+			indices.append_array(PackedInt32Array([p,p+2,p+1,p+1,p+2,p+3]))
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_TEX_UV] = uvs
+	arrays[Mesh.ARRAY_COLOR] = colors
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
+	body_strip.mesh = mesh
+
+func geometry_report() -> Dictionary:
+	return {"head_position":head_position,"heading":heading,"body_length":body_length,"view":view_key,"sections":body_sections.size(),"triangles":indices.size()/3,"rigid_neck":false,"head_scale":HEAD_SCALE,"skull_bounds":skull_bounds,"head_lift_px":head_lift_px,"drawn_head_position":drawn_head_position,"tail_taper_px":TailProfile.taper_length(body_length) if long_tail else minf(27.0,body_length*0.6)}
+
+func _draw() -> void:
+	if show_ground_shadow and head_lift_px>0.0:
+		# Stepped plum footprint on the floor; it never changes logical occupancy.
+		var shadow_center := head_position+Vector2(1,5)
+		for layer in range(3):
+			var outline := PackedVector2Array()
+			var size := Vector2(maxf(8.0,skull_bounds.size.x*0.42-layer*3.0),8.0-layer*1.5)
+			for i in range(16):
+				var p := shadow_center+Vector2(cos(TAU*i/16.0)*size.x,sin(TAU*i/16.0)*size.y)
+				outline.append((p/2.0).round()*2.0)
+			draw_colored_polygon(outline,Color(0.12,0.07,0.16,0.11))
+
+func _draw_guides() -> void:
+	if not show_guides: return
+	var cell := (head_position/48.0).floor()*48.0
+	guide_overlay.draw_rect(Rect2(cell,Vector2(48,48)),Color(0.2,0.9,1,0.65),false,1)
+	guide_overlay.draw_rect(skull_bounds,Color(0.75,0.8,0.9,0.5),false,1)
+	for index in range(0,body_sections.size(),12):
+		guide_overlay.draw_circle(body_sections[index].position,1.8,Color(0.4,0.8,1,0.9))
+	guide_overlay.draw_line(head_position,drawn_head_position,Color("f9b5dc"),1.0)
+	guide_overlay.draw_circle(drawn_head_position,2,Color("f9b5dc"))
+	guide_overlay.draw_circle(head_position,3,Color("55e7ff"))
+	guide_overlay.draw_circle(nose_position,2.5,Color("ffd366"))
+	var tip := head_position+heading*36
+	guide_overlay.draw_line(head_position,tip,Color("55e7ff"),1.5)
+	guide_overlay.draw_line(tip,tip-heading.rotated(0.5)*7,Color("55e7ff"),1.5)
+	guide_overlay.draw_line(tip,tip-heading.rotated(-0.5)*7,Color("55e7ff"),1.5)

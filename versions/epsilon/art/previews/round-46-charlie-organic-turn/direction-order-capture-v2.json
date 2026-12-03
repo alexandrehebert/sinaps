@@ -1,0 +1,111 @@
+{
+	"limits": "Visual source-pose diagnosis, not artistic approval of all frames.",
+	"passed": true,
+	"rows": [
+		{
+			"authored_degrees": 90.0000000000002,
+			"requested_degrees": 90.0,
+			"row": 0,
+			"view_id": "view-180"
+		},
+		{
+			"authored_degrees": 105.0,
+			"requested_degrees": 105.0,
+			"row": 0,
+			"view_id": "view-210"
+		},
+		{
+			"authored_degrees": 120.0,
+			"requested_degrees": 120.0,
+			"row": 0,
+			"view_id": "view-240"
+		},
+		{
+			"authored_degrees": 127.5,
+			"requested_degrees": 127.5,
+			"row": 0,
+			"view_id": "view-255"
+		},
+		{
+			"authored_degrees": 135.0,
+			"requested_degrees": 135.0,
+			"row": 0,
+			"view_id": "view-270"
+		},
+		{
+			"authored_degrees": 150.0,
+			"requested_degrees": 150.0,
+			"row": 0,
+			"view_id": "view-300"
+		},
+		{
+			"authored_degrees": 165.0,
+			"requested_degrees": 165.0,
+			"row": 0,
+			"view_id": "view-330"
+		},
+		{
+			"authored_degrees": 180.0,
+			"requested_degrees": 180.0,
+			"row": 0,
+			"view_id": "view-360"
+		},
+		{
+			"authored_degrees": 90.0000000000002,
+			"requested_degrees": 90.0,
+			"row": 1,
+			"view_id": "view-180"
+		},
+		{
+			"authored_degrees": 105.0,
+			"requested_degrees": 105.0,
+			"row": 1,
+			"view_id": "view-210"
+		},
+		{
+			"authored_degrees": 120.0,
+			"requested_degrees": 120.0,
+			"row": 1,
+			"view_id": "view-240"
+		},
+		{
+			"authored_degrees": 120.0,
+			"requested_degrees": 127.5,
+			"row": 1,
+			"view_id": "view-240"
+		},
+		{
+			"authored_degrees": 135.0,
+			"requested_degrees": 135.0,
+			"row": 1,
+			"view_id": "view-270"
+		},
+		{
+			"authored_degrees": 150.0,
+			"requested_degrees": 150.0,
+			"row": 1,
+			"view_id": "view-300"
+		},
+		{
+			"authored_degrees": 165.0,
+			"requested_degrees": 165.0,
+			"row": 1,
+			"view_id": "view-330"
+		},
+		{
+			"authored_degrees": 180.0,
+			"requested_degrees": 180.0,
+			"row": 1,
+			"view_id": "view-360"
+		}
+	],
+	"selection": {
+		"face_crossfade": false,
+		"omitted_view_ids": [
+			"view-255"
+		],
+		"reason": "The inserted127.5degree occlusion painting points less left than120degrees, causing visible yaw reversal. Original drawings remain unmodified; nearest selection bridges120to135directly.",
+		"rotation": false
+	},
+	"source_sha256": "67bc46c1502515398aa3dc4546178ce486a3d95962d657fa0a65cb73bb96b7c1"
+}
