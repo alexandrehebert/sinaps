@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://archive/turn_studies/sluice_two_turns.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-east-grid-registered-v1.png" id="2"]
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-west-twelve-poses-v1.png" id="3"]
+[ext_resource type="Resource" path="res://archive/art/runtime/sluice-b-east-grid-registered-v1.landmarks.tres" id="4"]
+[ext_resource type="Resource" path="res://archive/art/runtime/sluice-b-west-twelve-poses-v2.landmarks.tres" id="5"]
+
+[node name="SluiceTwelvePoseTurns" instance=ExtResource("1")]
+
+[node name="Head" parent="Panel" index="1"]
+turn_sheet = ExtResource("3")
+yaw_landmarks = ExtResource("5")
+yaw_steps_override = 15
+knot_cover_degrees = 18.0
+preserve_morph_detail = true
+
+[node name="EastHead" parent="Panel" index="2"]
+turn_sheet = ExtResource("2")
+yaw_landmarks = ExtResource("4")
+yaw_steps_override = 15
+preserve_morph_detail = true
+
+[node name="Caption" parent="." index="1"]
+text = "East → South → West · Twelve artwork poses"

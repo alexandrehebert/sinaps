@@ -1,0 +1,32 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://archive/turn_studies/live_sluice_turn.tscn" id="1"]
+[ext_resource type="Script" path="res://archive/turn_studies/natural_sluice_turn.gd" id="2"]
+[ext_resource type="Script" path="res://game/sluice/presentation/body/curved_turn_body.gd" id="3"]
+
+[ext_resource type="Script" path="res://game/sluice/presentation/turn_guides.gd" id="4"]
+
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-coherent-head-turn-v2.png" id="5"]
+
+[node name="NaturalSluiceTurn" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Body" parent="Panel" index="0"]
+script = ExtResource("3")
+fit_bends = true
+
+[node name="Head" parent="Panel" index="1"]
+turn_sheet = ExtResource("5")
+fine_yaw = true
+
+[node name="Caption" parent="." index="1"]
+text = "East → South · Natural turn"
+
+
+[node name="Controls" parent="." index="2"]
+text = "← →  Step    Space  Pause    R  Replay    G  Guides"
+
+[node name="Guides" type="Node2D" parent="." index="3"]
+position = Vector2(16, 38)
+z_index = 1
+script = ExtResource("4")

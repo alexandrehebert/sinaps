@@ -7,5 +7,5 @@
 
 The packages retain their original files and layouts. They were delivered
 separately from the Godot project. Godot skips this archive on import.
-Foxtrot uses [runtime art](../runtime/) and keeps its native comparisons
+Foxtrot uses [runtime art](../../archive/art/runtime) and keeps its native comparisons
 and recordings in [art review](../review/).

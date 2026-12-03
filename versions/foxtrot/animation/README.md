@@ -93,7 +93,7 @@ drawings exact. `omit_poses` sets the drawings used for playback.
 
 ## Held-cel v2
 
-The [held v2 scene](../sluice_twelve_pose_turns_held_v2.tscn) introduced the held artwork. The [v2 review](east-to-south-held-v2-review.md)
+The [held v2 scene](../archive/turn_studies/sluice_twelve_pose_turns_held_v2.tscn) introduced the held artwork. The [v2 review](east-to-south-held-v2-review.md)
 has the native comparison, cadence measurements, and west pose 11 finding.
 For a fresh held capture, use [east-to-south-held-v2.json](east-to-south-held-v2.json)
 with the commands below.
@@ -101,7 +101,7 @@ with the commands below.
 After capturing two revisions, compare their native PNG timelines.
 
 ```sh
-python3 versions/foxtrot/tools/animation_factory.py compare "$manifest" "$output"   --previous-capture /tmp/foxtrot-east-to-south-v1   --focus-frame 198 --focus-frame 200 --focus-frame 205
+python3 versions/foxtrot/tools/animation/animation_factory.py compare "$manifest" "$output"   --previous-capture /tmp/foxtrot-east-to-south-v1   --focus-frame 198 --focus-frame 200 --focus-frame 205
 ```
 
 The comparison records socket deltas and pairs frames by timestamp. Held
@@ -123,7 +123,7 @@ Godot editor to import textures, or run
 python3 -m pip install 'Pillow>=10.1' imageio-ffmpeg
 manifest=versions/foxtrot/animation/east-to-south-v1.json
 output=/tmp/foxtrot-east-to-south-v1
-python3 versions/foxtrot/tools/animation_factory.py run "$manifest" "$output" \
+python3 versions/foxtrot/tools/animation/animation_factory.py run "$manifest" "$output" \
   --previous versions/foxtrot/animation/east-to-south-previous.json
 ```
 
@@ -136,9 +136,9 @@ launched directly, create the directories, capture, and assemble in two steps.
 ```sh
 mkdir -p "$output"/native "$output"/runtime "$output"/frames/clean "$output"/frames/guided
 versions/foxtrot/tools/Launch-foxtrot.command --resolution 528x568 --max-fps 120 \
-  --script res://tools/capture_animation_factory.gd -- capture "$PWD/$manifest" "$output"
-python3 versions/foxtrot/tools/animation_factory.py capture "$manifest" "$output" --native-ready
-python3 versions/foxtrot/tools/animation_factory.py validate "$manifest" "$output"
+  --script res://tools/animation/capture_animation_factory.gd -- capture "$PWD/$manifest" "$output"
+python3 versions/foxtrot/tools/animation/animation_factory.py capture "$manifest" "$output" --native-ready
+python3 versions/foxtrot/tools/animation/animation_factory.py validate "$manifest" "$output"
 ```
 
 Use `--fail-on-findings` for a nonzero exit when a metric flags a defect. The
@@ -168,7 +168,7 @@ FFmpeg decodes the files back to verify frame counts. The PNGs retain the
 source pixels for the flipbook and selected native evidence.
 
 The original twelve-pose launch setup is reviewable in
-[the archived scene](../sluice_twelve_pose_turns_before_factory.tscn). The [morphed v1 scene](../sluice_twelve_pose_turns_morphed_v1.tscn) uses the
+[the archived scene](../archive/turn_studies/sluice_twelve_pose_turns_before_factory.tscn). The [morphed v1 scene](../archive/turn_studies/sluice_twelve_pose_turns_morphed_v1.tscn) uses the
 registered east atlas and the existing west strip. It eases into the first turn so the opening
 frame draws the exact east cel.
 
@@ -250,7 +250,7 @@ frame draws the exact east cel.
 Run the regression tests from the repository root.
 
 ```sh
-python3 -m unittest discover -s versions/foxtrot/tools -p 'test_animation_*.py'
+python3 -m unittest discover -s versions/foxtrot/tools/animation -p 'test_animation_*.py'
 ```
 
 For the reproduced opposite-sense example, pass

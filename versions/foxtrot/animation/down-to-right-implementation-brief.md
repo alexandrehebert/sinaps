@@ -2,7 +2,7 @@
 
 Implement one new native Godot turn using Alexandre's 1536 × 1024 six-panel
 snake painting as the visual source. Open
-`res://sluice_source_milestone.tscn` and read
+`res://game/sluice/routes/down_to_left.tscn` and read
 [the Down → Left postmortem](source-turn-refinement.md). For this run, build
 **Down → Right**, the other steering option from the same approach. Preserve
 Down → Left as a regression case. Use Foxtrot's actual movement, palette,

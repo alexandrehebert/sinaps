@@ -4,7 +4,7 @@
 [Native transparent atlas](head-atlas-native.png) ·
 [Ink-free source fills](head-fills-no-outline.png)
 
-The [contour generator](../../../tools/clean_head_contours.py) cleans
+The [contour generator](../../../tools/art_pipeline/clean_head_contours.py) cleans
 single-pixel edge steps and uses a shared 80 × 62 face silhouette in
 the straight front and rear views. Each uses symmetrical paint around
 its own neck socket. Left and Right use registered mirror images.

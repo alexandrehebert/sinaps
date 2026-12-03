@@ -9,7 +9,7 @@ routes never face up-right. The final up-right drawing has its own cel.
 
 ImageGen painted the [eight heads](generated-head-grid.png) and a
 [revised Down-left knot](revised-head-grid.png). The
-[registration tool](../../../tools/register_current_heads.py) uniformly
+[registration tool](../../../tools/art_pipeline/register_current_heads.py) uniformly
 scales each drawing to the existing eye line or rear neck landmark. It
 uses the [measured collar coverage](registration.json) to seat the fabric
 on the moving body and writes a separate dye mask. Godot draws the outline,
@@ -32,7 +32,7 @@ artwork with current live pixels.
 
 [ImageGen prompts](prompts.md) · [Frame checks](verification.json)
 
-The registered [food-attack face set](../../runtime/sluice-current-food-attack-v1/README.md)
+The registered [food-attack face set](../../../archive/art/runtime/sluice-current-food-attack-v1/README.md)
 keeps the same sockets and head dimensions for all eight headings. The three
 rear-facing views intentionally retain the back-of-head artwork; the five
 visible muzzle views have open-bite variants.

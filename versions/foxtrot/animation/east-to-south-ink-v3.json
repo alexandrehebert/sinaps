@@ -19,7 +19,7 @@
           "pose": 1,
           "gaze_degrees": 0.0,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [0, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -68,7 +68,7 @@
           "pose": 2,
           "gaze_degrees": 8.18181818,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [144, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -118,7 +118,7 @@
           "pose": 3,
           "gaze_degrees": 16.36363636,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [288, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -168,7 +168,7 @@
           "pose": 4,
           "gaze_degrees": 24.54545455,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [432, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -218,7 +218,7 @@
           "pose": 5,
           "gaze_degrees": 32.72727273,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [576, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -268,7 +268,7 @@
           "pose": 6,
           "gaze_degrees": 40.90909091,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [720, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -318,7 +318,7 @@
           "pose": 7,
           "gaze_degrees": 49.09090909,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [864, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -368,7 +368,7 @@
           "pose": 8,
           "gaze_degrees": 57.27272727,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [1008, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -418,7 +418,7 @@
           "pose": 9,
           "gaze_degrees": 65.45454545,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [1152, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -468,7 +468,7 @@
           "pose": 10,
           "gaze_degrees": 73.63636364,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [1296, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -518,7 +518,7 @@
           "pose": 11,
           "gaze_degrees": 81.81818182,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [1440, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -568,7 +568,7 @@
           "pose": 12,
           "gaze_degrees": 90.0,
           "raster": {
-            "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+            "image": "archive/art/runtime/sluice-b-east-exit-order-v1.png",
             "crop": [1584, 0, 144, 152],
             "socket": [54, 83]
           },
@@ -615,8 +615,8 @@
         }
       ],
       "runtime": {
-        "atlas": "art/runtime/sluice-b-factory-east-ink-v3.png",
-        "landmarks": "art/runtime/sluice-b-factory-east-to-south-v1.landmarks.tres"
+        "atlas": "archive/art/runtime/sluice-b-factory-east-ink-v3.png",
+        "landmarks": "archive/art/runtime/sluice-b-factory-east-to-south-v1.landmarks.tres"
       },
       "gaze_check": {
         "poses": [9, 12],
@@ -628,8 +628,8 @@
     {
       "id": "south-to-west",
       "runtime": {
-        "atlas": "art/runtime/sluice-b-factory-west-ink-v3.png",
-        "landmarks": "art/runtime/sluice-b-west-twelve-poses-v2.landmarks.tres"
+        "atlas": "archive/art/runtime/sluice-b-factory-west-ink-v3.png",
+        "landmarks": "archive/art/runtime/sluice-b-west-twelve-poses-v2.landmarks.tres"
       },
       "playback": "held",
       "interior_edge_luma_cap": 20,
@@ -640,7 +640,7 @@
           "pose": 1,
           "gaze_degrees": 90.0,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [0, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -676,7 +676,7 @@
             "knot": "visible"
           },
           "underlay": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [1728, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -692,7 +692,7 @@
           "pose": 2,
           "gaze_degrees": 98.18181818,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [144, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -740,7 +740,7 @@
           "pose": 3,
           "gaze_degrees": 106.36363636,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [288, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -788,7 +788,7 @@
           "pose": 4,
           "gaze_degrees": 114.54545455,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [432, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -836,7 +836,7 @@
           "pose": 5,
           "gaze_degrees": 122.72727273,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [576, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -884,7 +884,7 @@
           "pose": 6,
           "gaze_degrees": 130.90909091,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [720, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -932,7 +932,7 @@
           "pose": 7,
           "gaze_degrees": 139.09090909,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [864, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -980,7 +980,7 @@
           "pose": 8,
           "gaze_degrees": 147.27272727,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [1008, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -1028,7 +1028,7 @@
           "pose": 9,
           "gaze_degrees": 155.45454545,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [1152, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -1076,7 +1076,7 @@
           "pose": 10,
           "gaze_degrees": 163.63636364,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [1296, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -1124,7 +1124,7 @@
           "pose": 11,
           "gaze_degrees": 171.81818182,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [1440, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -1172,7 +1172,7 @@
           "pose": 12,
           "gaze_degrees": 180.0,
           "raster": {
-            "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+            "image": "archive/art/runtime/sluice-b-west-twelve-poses-v1.png",
             "crop": [1584, 0, 144, 152],
             "socket": [82, 83]
           },
@@ -1226,7 +1226,7 @@
     }
   ],
   "native": {
-    "scene": "res://sluice_twelve_pose_turns_ink_v3.tscn",
+    "scene": "res://archive/turn_studies/sluice_twelve_pose_turns_ink_v3.tscn",
     "viewport": [528, 568],
     "tile_pitch": 64,
     "grid_origin": [27, 35],
@@ -1274,5 +1274,5 @@
     "native_slow_clean": "native-clean-quarter-speed.mp4",
     "native_slow_guided": "native-guided-quarter-speed.mp4"
   },
-  "capture_command": "python3 versions/foxtrot/tools/animation_factory.py capture versions/foxtrot/animation/east-to-south-ink-v3.json versions/foxtrot/art/review/animation-factory-east-to-south-ink-v3"
+  "capture_command": "python3 versions/foxtrot/tools/animation/animation_factory.py capture versions/foxtrot/animation/east-to-south-ink-v3.json versions/foxtrot/art/review/animation-factory-east-to-south-ink-v3"
 }

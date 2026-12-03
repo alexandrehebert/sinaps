@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://archive/turn_studies/natural_sluice_turn.tscn" id="1"]
+[ext_resource type="Script" path="res://archive/turn_studies/sluice_south_west_turn.gd" id="2"]
+[ext_resource type="Script" path="res://archive/turn_studies/sluice_south_west_head.gd" id="3"]
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-south-west-turn-v2.png" id="4"]
+
+[node name="SluiceSouthWestTurn" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Body" parent="Panel" index="0"]
+south_west = true
+
+[node name="Head" parent="Panel" index="1"]
+script = ExtResource("3")
+turn_sheet = ExtResource("4")
+
+[node name="Caption" parent="." index="1"]
+text = "South → West · Natural turn"

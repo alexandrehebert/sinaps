@@ -26,6 +26,6 @@ existing painted skin. The gallery stages the body as it passes through
 the corner. The default scene still uses its live body and slide timing.
 
 To reproduce the artwork, supply an existing output directory to the
-[Godot capture script](../../../tools/capture_full_snake_art.gd) after
+[Godot capture script](../../../tools/capture/capture_full_snake_art.gd) after
 `--`. Give that directory and the gallery destination to the
-[assembly script](../../../tools/assemble_full_snake_art.py).
+[assembly script](../../../tools/art_pipeline/assemble_full_snake_art.py).

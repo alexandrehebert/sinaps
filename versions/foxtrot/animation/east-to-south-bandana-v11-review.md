@@ -16,5 +16,5 @@ eye and the outline. Both turn strips use the same front-facing drawing.
 
 The native comparison uses the default five-pose mode. Both pose counts
 retain their selected cels, timing and sockets across 313 samples.
-The earlier [cadence scene](../sluice_twelve_pose_turns_cadence_v10.tscn)
+The earlier [cadence scene](../archive/turn_studies/sluice_twelve_pose_turns_cadence_v10.tscn)
 keeps the previous artwork available.

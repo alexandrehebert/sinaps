@@ -20,5 +20,5 @@ The replay uses the same sockets, timing and held cels as v19. Godot
 also verified the five- and three-pose cadence and the raster preview
 switch. The source sheet is scaled during registration to fit the route.
 Godot draws the body along the live mesh.
-The [v19 scene](../sluice_twelve_pose_turns_full_turn_art_v19.tscn)
+The [v19 scene](../archive/turn_studies/sluice_twelve_pose_turns_full_turn_art_v19.tscn)
 keeps the earlier raster and shared stroke available.

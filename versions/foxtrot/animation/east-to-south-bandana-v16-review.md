@@ -15,5 +15,5 @@ measures 6 × 7 pixels on the half-resolution grid before occlusion.
 
 The rail, pacing, head socket and selected cels match the earlier
 version across 313 samples in both cadence modes. The
-[v15 scene](../sluice_twelve_pose_turns_compact_knot_v15.tscn)
+[v15 scene](../archive/turn_studies/sluice_twelve_pose_turns_compact_knot_v15.tscn)
 keeps the earlier cloth artwork and west neck available for comparison.

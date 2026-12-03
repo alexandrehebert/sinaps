@@ -2,7 +2,7 @@
 
 The [horizontal attachment](../sluice-source-left-up-art-v1/source/up-left-imagegen.png)
 supplies the cream colors and divider paint. The
-[extractor](../../../tools/prepare_source_back_paint.py) samples five
+[extractor](../../../tools/art_pipeline/prepare_source_back_paint.py) samples five
 rows between the green and the lower ink. The olive and gold still use
 the preferred Up artwork. The shader shifts the green texture across
 the body to center the gold in the visible green band. As the body

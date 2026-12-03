@@ -7,7 +7,7 @@
 The original painting supplies the head and cloth palette. The seven
 existing cels supply the facial features, shading shapes, silhouette
 and neck registration. The
-[turnaround generator](../../../tools/prepare_head_turnaround.py)
+[turnaround generator](../../../tools/art_pipeline/prepare_head_turnaround.py)
 maps their olive, cream and gold paint to shared ramps and matches the
 rear crown accents. It calibrates each cloth’s shadow, midtone and
 highlight values to the same ramp. Godot applies the same bandana tint
@@ -19,7 +19,7 @@ It was registered at native scale and run through the same palette
 pipeline. [Generation prompt](source/up-right-prompt.md) ·
 [Raw up-right image](source/up-right-imagegen.png)
 
-The [eight runtime cels and neck sockets](../../runtime/sluice-head-turnaround-v1/poses.json)
+The [eight runtime cels and neck sockets](../../../archive/art/runtime/sluice-head-turnaround-v1/poses.json)
 cover all eight headings. The remaining Right → Up, Up → Right and
 Up → Left routes have the needed head art. This review integrates the
 new palette into the five existing routes.

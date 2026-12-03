@@ -9,5 +9,5 @@ increase its visible width as the head approaches the full profile.
 - [West turn before and after at 60 fps](../art/review/sluice-b-knot-v14/motion-before-after-60fps.mp4)
 
 Both pose-count modes retain their previous 313 playback states. The
-[earlier small knot reveal](../sluice_twelve_pose_turns_knot_reveal_v13.tscn)
+[earlier small knot reveal](../archive/turn_studies/sluice_twelve_pose_turns_knot_reveal_v13.tscn)
 is available for comparison.

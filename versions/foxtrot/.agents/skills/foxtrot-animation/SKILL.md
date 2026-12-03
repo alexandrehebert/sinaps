@@ -24,11 +24,11 @@ From the repository root, use the same versioned manifest and output directory f
 ```sh
 manifest=versions/foxtrot/animation/east-to-south-ink-v3.json
 output=/tmp/foxtrot-east-to-south-review
-python3 versions/foxtrot/tools/animation_factory.py plan "$manifest" "$output"
-python3 versions/foxtrot/tools/animation_factory.py register "$manifest" "$output"
-python3 versions/foxtrot/tools/animation_factory.py review "$manifest" "$output"
-python3 versions/foxtrot/tools/animation_factory.py capture "$manifest" "$output"
-python3 versions/foxtrot/tools/animation_factory.py validate "$manifest" "$output"
+python3 versions/foxtrot/tools/animation/animation_factory.py plan "$manifest" "$output"
+python3 versions/foxtrot/tools/animation/animation_factory.py register "$manifest" "$output"
+python3 versions/foxtrot/tools/animation/animation_factory.py review "$manifest" "$output"
+python3 versions/foxtrot/tools/animation/animation_factory.py capture "$manifest" "$output"
+python3 versions/foxtrot/tools/animation/animation_factory.py validate "$manifest" "$output"
 ```
 
 Use `run` to execute the sequence in one command. Use `compare` with

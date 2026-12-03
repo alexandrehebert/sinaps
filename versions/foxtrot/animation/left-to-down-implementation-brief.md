@@ -10,21 +10,21 @@ and the repository’s outside-sandbox requirement for Godot.
 
 ## Starting assets
 
-- Reuse the native [Left](../art/runtime/sluice-source-milestone-v1/left-head-fill.png),
-  [down-left diagonal](../art/runtime/sluice-source-milestone-v1/diagonal-head-fill.png)
-  and [Down](../art/runtime/sluice-source-milestone-v1/down-head-fill.png) cels
+- Reuse the native [Left](../archive/art/runtime/sluice-source-milestone-v1/left-head-fill.png),
+  [down-left diagonal](../archive/art/runtime/sluice-source-milestone-v1/diagonal-head-fill.png)
+  and [Down](../archive/art/runtime/sluice-source-milestone-v1/down-head-fill.png) cels
   with their existing bandana masks. Preserve the original head-to-body scale,
   eyes, rounded muzzle, gold face marks, and omitted mouth. Use the shared
   3 px outline and the diagonal’s darker inner edge.
-- Use the registered original [Left](../art/runtime/sluice-source-milestone-v1/left-reference.png)
-  and [Down](../art/runtime/sluice-source-milestone-v1/down-reference.png)
+- Use the registered original [Left](../debug/sluice/art/left-reference.png)
+  and [Down](../debug/sluice/art/down-reference.png)
   comparison plates. Build an independent full-snake 45° derivative with
   the tail on the horizontal incoming lane to the right and the head
   looking down-left. Use the source-derived Left flank and down-left cel.
   The existing down-left diagonal reference trails vertically. Record the
   new plate’s sources and use the same floor pixels.
-- Reuse the [shared live renderer](../sluice_source_milestone.gd),
-  the [body mesh](../live_sluice_body.gd) and the [cream-layer shader](../sluice_full_body_art.gdshader).
+- Reuse the [shared live renderer](../game/sluice/sluice_turn_demo.gd),
+  the [body mesh](../game/sluice/presentation/body/snake_body_mesh.gd) and the [cream-layer shader](../game/sluice/presentation/materials/sluice_full_body_art.gdshader).
   Review the [shadow correction](../art/review/sluice-source-right-down-shadow-v2/README.md)
   and [latest guided captures](../art/review/sluice-source-cream-v1/README.md)
   before changing any shared behavior.

@@ -28,5 +28,5 @@ cel. The Foxtrot animation suite passed all 15 tests.
 
 The [capture binding](east-to-south-half-resolution-v1.json) works with
 `tools/capture_animation_factory.gd` for its `plan` and `capture` stages.
-The [full-resolution scene](../sluice_twelve_pose_turns_crown_rim_v6.tscn)
+The [full-resolution scene](../archive/turn_studies/sluice_twelve_pose_turns_crown_rim_v6.tscn)
 is available for direct playback. Artistic approval is pending.

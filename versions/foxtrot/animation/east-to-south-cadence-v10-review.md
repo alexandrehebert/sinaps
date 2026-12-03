@@ -12,7 +12,7 @@ The five-pose trial uses the entry, three intermediate drawings and the
 exit. The three-pose trial uses the entry, diagonal and exit. Both share
 the same playback time, slide and scale. **3** and **5** switch at the
 current playback time. **R** replays the selected version. The
-[previous seven-pose scene](../sluice_twelve_pose_turns_original_pixels_v9.tscn)
+[previous seven-pose scene](../archive/turn_studies/sluice_twelve_pose_turns_original_pixels_v9.tscn)
 is available separately.
 
 Godot captured both modes at 60 fps with and without guides. The two

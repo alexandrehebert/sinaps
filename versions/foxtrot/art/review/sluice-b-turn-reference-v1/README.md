@@ -21,5 +21,5 @@ on B's left flank. The nearer artwork can cover the far cloth.
 The three pictured head angles and the gold cloth paint were sampled from
 the [approved screenshot](../../source/sluice-b-grid-reference-v1.png)
 at Godot's 24-pixel tile pitch. The remaining head angles and transitions
-are derived views. Open the [Godot reference scene](../../../turn_reference.tscn)
+are derived views. Open the [Godot reference scene](../../../archive/turn_gallery/turn_reference.tscn)
 to step through every image or toggle the grid and attachment marks.

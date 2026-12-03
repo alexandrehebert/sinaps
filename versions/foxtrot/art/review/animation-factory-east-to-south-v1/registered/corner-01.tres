@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="SluiceYawLandmarks" load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://sluice_yaw_landmarks.gd" id="1"]
+[ext_resource type="Script" path="res://archive/turn_studies/sluice_yaw_landmarks.gd" id="1"]
 
 [resource]
 script = ExtResource("1")

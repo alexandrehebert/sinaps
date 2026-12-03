@@ -5,7 +5,7 @@
 [Transparent fills without the outline](head-fills-no-outline.png) ·
 [Blue bandana test](head-turnaround-blue.png)
 
-The [sprite generator](../../../tools/prepare_head_turnaround.py)
+The [sprite generator](../../../tools/art_pipeline/prepare_head_turnaround.py)
 builds a new set from the original head art. It fits the widest rear
 crowns and the tallest front crown around their existing sockets.
 One olive, cream and gold palette carries across the views. The crown

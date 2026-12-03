@@ -10,5 +10,5 @@ is along the straight west lane.
 
 Only the knot region in the last four authored west cels changes.
 Both cadence modes retain the same 313 matched playback states. The
-[previous outlined-wrap scene](../sluice_twelve_pose_turns_outlined_wrap_v12.tscn)
+[previous outlined-wrap scene](../archive/turn_studies/sluice_twelve_pose_turns_outlined_wrap_v12.tscn)
 keeps the earlier artwork available.

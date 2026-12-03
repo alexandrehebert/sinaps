@@ -12,8 +12,8 @@ follow the same travel timing.
 - [Native validation](../art/review/animation-factory-east-to-south-outline-v4/validation.json)
 
 The v3 outline is on the left. The heavier outline is on the right. The
-[previous seven-pose scene](../sluice_twelve_pose_turns_ink_v3.tscn) and the
-[five-pose trial](../sluice_five_held_poses_review.tscn) retain the v3 art
+[previous seven-pose scene](../archive/turn_studies/sluice_twelve_pose_turns_ink_v3.tscn) and the
+[five-pose trial](../archive/turn_studies/sluice_five_held_poses_review.tscn) retain the v3 art
 for comparison. The [v4 manifest](east-to-south-outline-v4.json) records the
 registration recipe. Artistic approval is pending.
 

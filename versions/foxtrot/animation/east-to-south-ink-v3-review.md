@@ -28,6 +28,6 @@ relationship between movement and pose changes.
 - [Clean seven-pose playback](../art/review/animation-factory-east-to-south-ink-v3/native-clean-60fps.mp4)
 - [Native validation and cel holds](../art/review/animation-factory-east-to-south-ink-v3/validation.json)
 
-The [held v2 scene](../sluice_twelve_pose_turns_held_v2.tscn) remains available
+The [held v2 scene](../archive/turn_studies/sluice_twelve_pose_turns_held_v2.tscn) remains available
 for direct comparison. The [v3 manifest](east-to-south-ink-v3.json) records
 the outline treatment and active cels. Artistic approval is pending.

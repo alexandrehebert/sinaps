@@ -1,6 +1,6 @@
 # Foxtrot Right → Down at native 1×
 
-Open [Sluice Source Right Down](../../../sluice_source_right_down.tscn) in
+Open [Sluice Source Right Down](../../../game/sluice/routes/right_to_down.tscn) in
 Godot with **F6**. **→** approaches the bend, **↓** queues the turn or
 resumes from the slider, and **R** resets. **1** and **2** show the
 registered cardinal references. **3** switches between their static and
@@ -18,10 +18,10 @@ live renderings. **P** returns to playback.
 Each pane uses the same 495 × 495 board at native scale. The cardinal source
 panes use the [original six-panel artwork](../sluice-b-bandana-turn-concepts-v17/full-turn.png)
 with whole-pixel grid registration. They show the original painted body poses.
-The [full-snake diagonal plate](../../runtime/sluice-source-milestone-v1/diagonal-right-down-reference.png)
+The [full-snake diagonal plate](../../../debug/sluice/art/diagonal-right-down-reference.png)
 uses the existing 45° head and cloth cutouts, source-derived flank strip, an
 independently drawn quarter-circle section, and a new contact shadow. The
-[plate builder](../../../tools/prepare_right_down_reference.py) runs outside
+[plate builder](../../../tools/art_pipeline/prepare_right_down_reference.py) runs outside
 the Godot renderer. Cyan shows the rail tangent and gold shows the gaze.
 The display diff amplifies the RGB differences before adding identical guides.
 

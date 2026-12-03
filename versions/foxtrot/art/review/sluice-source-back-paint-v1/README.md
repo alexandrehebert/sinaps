@@ -2,7 +2,7 @@
 
 The [preferred straight-Up artwork](../sluice-source-left-up-art-v1/source/up-imagegen.png)
 matches the user attachment byte for byte. The
-[extractor](../../../tools/prepare_source_back_paint.py) samples its olive
+[extractor](../../../tools/art_pipeline/prepare_source_back_paint.py) samples its olive
 and gold interior into one 368 × 32 native paint strip. The live milestone
 shader uses the strip along the body on straights, bends and tapers. The
 cream keeps its own mask and source colors. The existing mesh, head cels,

@@ -2,8 +2,9 @@
 
 ## Current launch scene
 
-**F5** opens the [eight-turn steering build](sluice_source_milestone.tscn).
-Use its native Godot captures and [current comparison procedure](README.md)
+**F5** opens [Foxtrot Debug](debug/sluice/sluice_debug.tscn). **Game** opens the
+selected route in the [eight-route steering demo](game/sluice/routes/down_to_left.tscn).
+**F1** returns to Debug on that route. Use the native Godot captures and [current comparison procedure](README.md)
 for snake artwork and body changes. All eight routes share the
 milestone body paint and renderer. The twelve-pose replay, Moonwell and the
 generated head studies are archived.
@@ -301,23 +302,23 @@ The narrow throat hem uses muted colors across the top of the neck. The folded t
 
 ## Original-art steering milestones
 
-- The standalone [Down → Left](sluice_source_milestone.tscn) and
-  [Down → Right](sluice_source_down_right.tscn) scenes use source-pixel
+- The standalone [Down → Left](game/sluice/routes/down_to_left.tscn) and
+  [Down → Right](game/sluice/routes/down_to_right.tscn) scenes use source-pixel
   face and cloth plates, a continuous native-pixel body and three discrete
   gaze drawings. Scrubbing and live play share the same rendering path.
 - The [refinement record](animation/source-turn-refinement.md) documents the
   collar, outline, shadow and cream-layer changes. The [latest native evidence](art/review/sluice-source-cream-v1/README.md)
   includes guided replays and four-pane comparisons for all three implemented turns.
-- [Right → Down](sluice_source_right_down.tscn) now uses the same runtime cels
+- [Right → Down](game/sluice/routes/right_to_down.tscn) now uses the same runtime cels
   in reverse gaze order on a new board-space rail. It has a separately
   composed full-snake 45° artwork plate. The [native review](art/review/sluice-source-right-down-shadow-v2/README.md)
   records the guided replay, registration checks, and visual differences
   for review.
-- [Left → Down](sluice_source_left_down.tscn) completes the four-turn
+- [Left → Down](game/sluice/routes/left_to_down.tscn) completes the four-turn
   original-art milestone. It uses the measured left-side lane, fitted
   collar overlap, and the separate cream mask. The [native replay and
   Down-outline refinement](art/review/sluice-source-front-edge-v1/README.md)
   record the current result.
-- [Left → Up](sluice_source_left_up.tscn) implements the first upward route
+- [Left → Up](game/sluice/routes/left_to_up.tscn) implements the first upward route
   using the approved Up and up-left artwork. The [native review](art/review/sluice-source-left-up-live-v1/README.md)
   records the lower-lane shadow and rear collar checks.

@@ -11,5 +11,5 @@ pixels on the drawing grid before the wrap and jaw cover part of it.
 - [Full before-and-after at 60 fps](../art/review/sluice-b-knot-v15/motion-before-after-60fps.mp4)
 
 The neck fit, flap dimensions, outline color, and pose timing carry
-through the revision. The [previous matching-knots scene](../sluice_twelve_pose_turns_matching_knots_v14.tscn)
+through the revision. The [previous matching-knots scene](../archive/turn_studies/sluice_twelve_pose_turns_matching_knots_v14.tscn)
 keeps the earlier proportions available.

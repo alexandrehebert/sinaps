@@ -22,7 +22,7 @@ trace the body through the bend. The gold arrow indicates intended head
 gaze and the gold dot marks the neck socket.
 
 [Original ImageGen sheets, exact prompts and placement guides](../../source/sluice-b-full-snake-turns-v22) ·
-[Registered head, body and full-snake PNGs](../../runtime/sluice-b-full-snake-v22)
+[Registered head, body and full-snake PNGs](../../../archive/art/runtime/sluice-b-full-snake-v22)
 
 Foxtrot's F5 scene opens on the existing east → south → west replay.
 It slides the new head, cloth and body paint along the original rail.

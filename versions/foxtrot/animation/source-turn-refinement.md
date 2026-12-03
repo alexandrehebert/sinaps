@@ -28,7 +28,7 @@ The painting is 1536 × 1024. Each review board is cropped to 495 × 495 at nati
 
 ## What the first milestone established
 
-The [standalone scene](../sluice_source_milestone.tscn) starts in guided Play
+The [standalone scene](../game/sluice/routes/down_to_left.tscn) starts in guided Play
 with a frame slider, steering, reset and a bandana color picker. Its native
 capture checks matched reference positions, static reconstruction, frame
 scrubbing, speed and the whole tail clearing the arc. Down → Left ran at

@@ -2,7 +2,7 @@
 
 This revision advances the body and head socket every
 rendered frame and switches the head between authored drawings. The
-earlier [morphed scene](../sluice_twelve_pose_turns_morphed_v1.tscn) is playable
+earlier [morphed scene](../archive/turn_studies/sluice_twelve_pose_turns_morphed_v1.tscn) is playable
 for comparison.
 
 - [Native before-and-after at 60 fps](../art/review/animation-factory-east-to-south-held-v2/motion-before-after-60fps.mp4)

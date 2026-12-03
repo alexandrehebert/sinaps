@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://archive/turn_studies/sluice_two_turns.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-factory-east-compact-knot-v15.png" id="2"]
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-factory-west-compact-knot-v15.png" id="3"]
+[ext_resource type="Resource" path="res://archive/art/runtime/sluice-b-factory-east-to-south-v1.landmarks.tres" id="4"]
+[ext_resource type="Resource" path="res://archive/art/runtime/sluice-b-west-twelve-poses-v2.landmarks.tres" id="5"]
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-body-original-pixels-v9.png" id="6"]
+
+[node name="SluiceTwelvePoseTurns" instance=ExtResource("1")]
+opening_gaze_ease = 0.16
+unified_outline = true
+start_at_half_resolution = true
+start_pose_count = 5
+
+[node name="Body" parent="Panel" index="0"]
+scale_strip = ExtResource("6")
+
+[node name="Head" parent="Panel" index="1"]
+turn_sheet = ExtResource("3")
+yaw_landmarks = ExtResource("5")
+hold_authored_cels = true
+
+[node name="EastHead" parent="Panel" index="2"]
+turn_sheet = ExtResource("2")
+yaw_landmarks = ExtResource("4")
+hold_authored_cels = true
+
+[node name="Caption" parent="." index="1"]
+text = "East → South → West · Half-resolution snake · 2×"
+
+[node name="Controls" parent="." index="2"]
+text = "3 / 5  Poses    ← →  Step    Space  Pause    R  Replay    G  Guides    P  Scale"

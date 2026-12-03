@@ -12,7 +12,7 @@ Use the explicit milestone scene and the [Foxtrot launcher](../tools/Launch-foxt
 
 | Pose | Required source and review plate |
 | --- | --- |
-| Left entry | Reuse the exact [registered Left plate](../art/runtime/sluice-source-milestone-v1/left-reference.png), its [live head](../art/runtime/sluice-source-milestone-v1/left-head-fill.png), and the existing cloth mask. |
+| Left entry | Reuse the exact [registered Left plate](../debug/sluice/art/left-reference.png), its [live head](../archive/art/runtime/sluice-source-milestone-v1/left-head-fill.png), and the existing cloth mask. |
 | Up-left midpoint | Author one new rear three-quarter head and bandana at −135°. Build a full-snake board plate with the tail trailing to the right on the incoming horizontal lane. Keep the 45° head aimed up-left and fit the neck where it meets the head or cloth. |
 | Up exit | Author one new rear-facing head and bandana, then make a full-snake straight Up plate at the finish landmarks below. It is the reusable Up artwork for future turns. The natural rear view should read as the same character from the crown, silhouette, pattern and cloth attachment. Show facial features only where the artwork’s camera angle would reveal them. |
 

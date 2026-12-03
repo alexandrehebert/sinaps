@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageOps
 
 SCRIPT_ROOT = Path(__file__).resolve().parents[1]
-ART = SCRIPT_ROOT / "art/runtime/sluice-source-milestone-v1"
+ART = SCRIPT_ROOT / "debug/sluice/art"
 PANEL = (495, 495)
 
 

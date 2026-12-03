@@ -13,11 +13,11 @@ use a stepped ramp, with a broad diagonal fold on the scarf flap.
 New color clusters are drawn on the half-resolution grid and written into
 the registered textures. The masks, cloth occlusion, head size, and
 shared south-facing cel match across the turn strips. The body retains
-its UV mapping, mesh and belly stripe. The [preparation script](../tools/prepare_sluice_pixel_clusters.py)
+its UV mapping, mesh and belly stripe. The [preparation script](../tools/art_pipeline/prepare_sluice_pixel_clusters.py)
 regenerates the revised artwork from Foxtrot's original assets and pose
 landmarks.
 
 Godot's 313 matched playback samples and 24 key samples retain their
 timing, head socket, gaze and cel selection. All 15 Foxtrot animation
-tests passed. The [previous half-resolution artwork](../sluice_twelve_pose_turns_chin_rim_v7.tscn)
+tests passed. The [previous half-resolution artwork](../archive/turn_studies/sluice_twelve_pose_turns_chin_rim_v7.tscn)
 is available as a separate scene.

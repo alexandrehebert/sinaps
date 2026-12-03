@@ -11,7 +11,7 @@ highlights and shape of the larger color clusters.
 - [East, south and west at matched camera scale](../art/review/sluice-b-original-pixels-v9/pose-comparison.png)
 - [Before and after in motion at 60 fps](../art/review/sluice-b-original-pixels-v9/motion-before-after-60fps.mp4)
 
-The [sprite drawing source](../tools/paint_sluice_original_pixels.py)
+The [sprite drawing source](../tools/art_pipeline/paint_sluice_original_pixels.py)
 contains the paths, palette and pose placements. The displayed scale
 stays at 2× and the redrawn contours differ between the two versions.
 Godot uses the same body mesh, sliding path and seven held drawings
@@ -19,5 +19,5 @@ per turn. All 313 sampled frames and 24 keys match the earlier replay
 for timing, logical socket, gaze, and pose selection. All 15 Foxtrot
 animation tests passed.
 
-The [earlier pixel-cluster study](../sluice_twelve_pose_turns_pixel_clusters_v8.tscn)
+The [earlier pixel-cluster study](../archive/turn_studies/sluice_twelve_pose_turns_pixel_clusters_v8.tscn)
 is available for direct playback. Artistic approval is pending.

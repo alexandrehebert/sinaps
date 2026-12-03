@@ -13,5 +13,5 @@ guided the broader attachment under the jaw and the fold toward the flank.
 On the affected authored drawing, the same scanline across the flap
 goes from three to sixteen opaque pixels on the half-resolution grid.
 Both pose modes retain all 313 playback states. The
-[previous scene](../sluice_twelve_pose_turns_broad_flap_v16.tscn)
+[previous scene](../archive/turn_studies/sluice_twelve_pose_turns_broad_flap_v16.tscn)
 keeps the earlier artwork available.

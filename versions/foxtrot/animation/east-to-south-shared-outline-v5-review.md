@@ -15,7 +15,7 @@ inside the rim. [Godot CanvasGroup documentation](https://docs.godotengine.org/e
 - [Native side-by-side at quarter speed](../art/review/animation-factory-east-to-south-shared-outline-v5/motion-before-after-quarter-speed.mp4)
 - [Native validation](../art/review/animation-factory-east-to-south-shared-outline-v5/validation.json)
 
-The left view is the previous [v4 scene](../sluice_twelve_pose_turns_outline_v4.tscn).
+The left view is the previous [v4 scene](../archive/turn_studies/sluice_twelve_pose_turns_outline_v4.tscn).
 The right view is the current default. The
 [v5 manifest](east-to-south-shared-outline-v5.json) binds the shared-outline
 scene and the same seven held poses per turn. Artistic approval is pending.

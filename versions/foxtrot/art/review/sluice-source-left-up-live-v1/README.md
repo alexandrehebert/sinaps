@@ -1,6 +1,6 @@
 # Left → Up native Godot review
 
-Open [Left → Up](../../../sluice_source_left_up.tscn) with **F6** or press
+Open [Left → Up](../../../game/sluice/routes/left_to_up.tscn) with **F6** or press
 **6** in any original-art milestone. **←** approaches, **↑** queues the
 turn or resumes from the slider, **R** resets, and **1** and **2** show
 the registered Left and Up references. **3** toggles their live and static

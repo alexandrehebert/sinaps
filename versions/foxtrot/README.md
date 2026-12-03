@@ -10,8 +10,11 @@ packages are preserved in the [art archive](art/archive/README.md).
 ## Current Godot build
 
 Open `versions/foxtrot/project.godot` and press **F5**, or run
-`versions/foxtrot/tools/Launch-foxtrot.command`. Foxtrot starts on
-[Down → Left](sluice_source_milestone.tscn) in guided Play.
+`versions/foxtrot/tools/Launch-foxtrot.command`. Foxtrot starts in the full
+[Debug interface](debug/sluice/sluice_debug.tscn), with route selection, playback,
+layer controls, export, and artwork comparisons. The default route is
+[Down → Left](game/sluice/routes/down_to_left.tscn). Use **Game** to open the
+eight-route steering demo; **F1** returns to Debug on that route.
 
 | Key | Turn | Steer around the bend |
 | --- | --- | --- |
@@ -29,12 +32,12 @@ the frame slider to scrub until the tail clears. Press **B** to toggle the
 bandana. The color picker applies one fabric color to all three head drawings
 for the selected turn.
 
-## Foxtrot Debug
+## Debug controls
 
-Press **F1** from any route to open the debug interface on that turn. The
-**Game** button or **F1** returns to the selected route. To launch the
-interface directly, run
-`versions/foxtrot/tools/Launch-foxtrot.command res://tools/sluice_debug.tscn`.
+Debug is the default F5 scene. Press **F1** from any game route to open it on
+that turn. The **Game** button returns to the selected route. To launch a game
+route directly, run `versions/foxtrot/tools/Launch-foxtrot.command` with its
+scene path, such as `res://game/sluice/routes/down_to_left.tscn`.
 
 - Playback supports all eight turns, pause, frame stepping, scrubbing,
   looping, and speeds from **⅛×** to **4×**. Use **Space**, **[**, **]** and
@@ -69,21 +72,23 @@ argument. With no route argument, Godot captures Down → Left. The earlier
 `python3 versions/foxtrot/tools/compose_source_turn_review.py /absolute/output/directory --route down-left`
 with the same route name.
 
-[The route catalog](sluice_turn_routes.gd) defines the scene shortcuts and
-head facings. The live scene and Godot capture tool share it.
-[The turn body](sluice_turn_body.gd) owns the gameplay rail and the
-artwork-specific neck contours. [The scene controller](sluice_source_milestone.gd)
-handles input, sprite registration, shadows, and the comparison views.
+[The route catalog](game/sluice/sluice_turn_routes.gd) defines stable route IDs,
+CLI names, and head facings. [Scene navigation](game/sluice/sluice_scene_flow.gd)
+maps those routes to scenes and shortcuts. [Turn playback](game/sluice/sluice_turn_playback.gd)
+owns the clock, steering queue, and head-cel timing. The [pose renderer](game/sluice/presentation/sluice_pose_renderer.gd)
+owns the head registration, face animation, and shadow. [The turn body](game/sluice/presentation/body/route_body.gd)
+supplies the rail geometry and artwork-specific neck contours. Debug and capture
+use the same [steering scene](game/sluice/sluice_turn_demo.tscn).
 
 Right → Up reuses the current Right, Up-right and Up head layers. Its
-[diagonal](art/runtime/sluice-source-milestone-v1/up-right-artwork.png) and
-[straight Up](art/runtime/sluice-source-milestone-v1/up-east-lane-artwork.png)
+[diagonal](debug/sluice/art/up-right-artwork.png) and
+[straight Up](debug/sluice/art/up-east-lane-artwork.png)
 reference plates were composed at 1× using the current body paint and head
 layers, with the upward exit on the right lane.
 
 Up → Left and Up → Right use the same registered Up and profile heads.
-Their [Up → Left diagonal plate](art/runtime/sluice-source-milestone-v1/from-up-left-artwork.png)
-and [Up → Right diagonal plate](art/runtime/sluice-source-milestone-v1/from-up-right-artwork.png)
+Their [Up → Left diagonal plate](debug/sluice/art/from-up-left-artwork.png)
+and [Up → Right diagonal plate](debug/sluice/art/from-up-right-artwork.png)
 show the incoming vertical body at 1×. Each approach reaches the upper row
 through the same quarter-turn geometry used in the other routes.
 
@@ -92,15 +97,58 @@ The [downward collar check](art/review/sluice-turn-collar-v1/README.md)
 shows the original raised approach and the updated transition through the bend.
 The [previous head grid](art/review/sluice-current-heads-v1/README.md)
 records the generation and head placement baseline.
-The same eight registered heads have [food-attack sprite variants](art/runtime/sluice-current-food-attack-v1/README.md).
+The same eight registered heads have [food-attack sprite variants](archive/art/runtime/sluice-current-food-attack-v1/README.md).
 The [Right and Down-right knot retouch](art/review/sluice-current-knots-v1/README.md)
 documents the ties carried forward into this build.
 The [same five turns before the head update](art/review/sluice-current-five-turns-v1/README.md)
 record the body and motion baseline.
 
+## Code layout and verification
+
+- `game/sluice/` contains the live steering scene, route scenes, playback, and presentation.
+- `debug/sluice/` contains the F5 workspace, viewport preview, comparisons, and PNG export.
+- `archive/` contains runnable Moonwell scenes, earlier turn experiments, and the turn gallery.
+- `tools/` contains the launcher, capture scripts, art preparation, and the archived animation factory.
+- `tests/` contains the current route flow check and archived gameplay and rig checks.
+
+From the repository root, run the graphical check for all eight routes:
+
+```sh
+versions/foxtrot/tools/Launch-foxtrot.command --script res://tests/check_sluice_flow.gd
+```
+
+It checks the configured Debug launch, stepping and comparison exports,
+steering and scrubbing in Game, and the F1 return on the same route. Use
+the native capture command above to check artwork registration, body shape,
+shadow and cream layers, and tail clearance frame by frame.
+
+## Artwork and player package
+
+- `game/sluice/art/` contains the live board, body paint, and registered head layers.
+- `debug/sluice/art/` contains the source, static, and diagonal comparison plates.
+- `archive/art/runtime/` contains the assets for historical scenes and their preparation tools.
+- `art/source/` and `art/review/` retain original inputs, prompts, and review evidence.
+
+The live board is the clean 495 × 495 floor from the accepted Down → Left baseline.
+The historical source sheet stays with its archive scene.
+
+F5 starts Debug in development. The **Foxtrot Player** export opens Down → Left and
+includes all eight route scenes and their live artwork. It hides motion guides and
+excludes Debug, archive, and art-production content. Build a PCK from the repository root with Godot 4.6.
+
+```sh
+versions/foxtrot/tools/Launch-foxtrot.command --headless --editor --import --quit
+versions/foxtrot/tools/Launch-foxtrot.command --headless --export-pack "Foxtrot Player" /tmp/foxtrot-player.pck
+```
+
+Run the PCK with a compatible Godot runtime. For an isolated smoke check, pass
+`--main-pack /tmp/foxtrot-player.pck` and the absolute path to
+`tests/check_player_pack.gd` with `--script`. A standalone platform application
+requires the matching Godot export templates and platform packaging.
+
 ## Archive
 
-The [twelve-pose East → South → West replay](sluice_twelve_pose_turns.tscn),
+The [twelve-pose East → South → West replay](archive/turn_studies/sluice_twelve_pose_turns.tscn),
 the [original eight-direction head experiments](art/review/sluice-initial-heads-live-v2/four-panel-comparison.png),
 and Moonwell are archived studies. Open an archived scene explicitly with
 **F6** or pass its scene path to the launcher.
@@ -132,7 +180,7 @@ covers east → south and the shared south → west handoff.
 
 ## Earlier textured east-to-south turn
 
-Open [live_sluice_turn.tscn](live_sluice_turn.tscn) and press **F6**. The
+Open [archive/turn_studies/live_sluice_turn.tscn](archive/turn_studies/live_sluice_turn.tscn) and press **F6**. The
 source-painted board is fixed. A 312-pixel body
 follows the rounded grid lane with the scales attached to the skin.
 The head and bandana use five key drawings, including distinct 22.5° and
@@ -152,8 +200,8 @@ Space pauses, and R replays.
 
 ## Alternate turn with eased motion
 
-Open [natural_sluice_turn.tscn](natural_sluice_turn.tscn) and press **F6**,
-or run `versions/foxtrot/tools/Launch-foxtrot.command res://natural_sluice_turn.tscn`.
+Open [archive/turn_studies/natural_sluice_turn.tscn](archive/turn_studies/natural_sluice_turn.tscn) and press **F6**,
+or run `versions/foxtrot/tools/Launch-foxtrot.command res://archive/turn_studies/natural_sluice_turn.tscn`.
 It uses the same art and tile lanes. The snake starts gently, slows as the
 bend tightens, and settles as it reaches the exit. The head starts looking
 around the corner while the neck is still on the straight lane. The body
@@ -169,8 +217,8 @@ registered to one neck socket at the same scale.
 
 ## South-to-west corner
 
-Open [sluice_south_west_turn.tscn](sluice_south_west_turn.tscn) and press **F6**,
-or run `versions/foxtrot/tools/Launch-foxtrot.command res://sluice_south_west_turn.tscn`.
+Open [archive/turn_studies/sluice_south_west_turn.tscn](archive/turn_studies/sluice_south_west_turn.tscn) and press **F6**,
+or run `versions/foxtrot/tools/Launch-foxtrot.command res://archive/turn_studies/sluice_south_west_turn.tscn`.
 This standalone preview uses the same board, body texture, pixel scale, and
 guide controls. The opening head pose uses the approved south-facing sprite.
 Four new drawings carry the head to west at 22.5° intervals, with 61 yaw cels
@@ -184,13 +232,13 @@ the lower edge. The rail guides still show the ground path.
 - [West-facing neck without guides](art/review/sluice-b-south-west-v2/west-neck-clean.png)
 - [First guided capture](art/review/sluice-b-south-west-v1/live-turn-guides.mp4)
 - [Source drawing](art/source/sluice-b-south-west-head-turn-v1.png) and [generation prompts](art/source/sluice-b-south-west-head-turn-v1-prompt.txt)
-- [Palette-matched runtime sheet](art/runtime/sluice-b-south-west-turn-v2.png) and [registration tool](tools/prepare_sluice_south_west_turn.gd)
+- [Palette-matched runtime sheet](archive/art/runtime/sluice-b-south-west-turn-v2.png) and [registration tool](tools/art_pipeline/prepare_sluice_south_west_turn.gd)
 - [West-facing palette before and after in Godot](art/review/sluice-b-west-palette-v1/palette-before-after.png)
 
 ## Two continuous turns
 
-Open [sluice_two_turns.tscn](sluice_two_turns.tscn) and press **F6**, or run
-`versions/foxtrot/tools/Launch-foxtrot.command res://sluice_two_turns.tscn`.
+Open [archive/turn_studies/sluice_two_turns.tscn](archive/turn_studies/sluice_two_turns.tscn) and press **F6**, or run
+`versions/foxtrot/tools/Launch-foxtrot.command res://archive/turn_studies/sluice_two_turns.tscn`.
 The route plays east → south → west in one run on the same grid. The two
 head strips meet at the same south-facing cel. The guides are on by default.
 The body rounds upward into each side-profile bandana. The scale texture
@@ -215,7 +263,7 @@ paint between source pixels and retain a hard outline at game resolution.
 
 ## Six artwork poses per turn
 
-Open [sluice_six_pose_turns.tscn](sluice_six_pose_turns.tscn) and press **F6**.
+Open [archive/turn_studies/sluice_six_pose_turns.tscn](archive/turn_studies/sluice_six_pose_turns.tscn) and press **F6**.
 Each quarter turn registers six drawings at 0°, 18°, 36°, 54°, 72°, and 90°
 relative to its entry direction. Four new drawings sit between each pair of
 approved endpoints, and both turns share one south-facing sprite. The body
@@ -230,7 +278,7 @@ uses the same continuous grid route as the preceding preview.
 
 [Even-outline held artwork](animation/east-to-south-crown-rim-v6-review.md) is the
 full-resolution comparison. The description and captures below document the
-[morphed v1 scene](sluice_twelve_pose_turns_morphed_v1.tscn).
+[morphed v1 scene](archive/turn_studies/sluice_twelve_pose_turns_morphed_v1.tscn).
 Each turn has ten new intermediate drawings, the two approved endpoints,
 and 166 total runtime sprites. Both turns share the south-facing drawing.
 The eye landmarks align to the painted irises. The east-to-south face shifts
@@ -259,7 +307,7 @@ cyan marks travel, and the white dot marks the neck socket.
 - [Exact pose, angle, and socket index](art/review/sluice-b-pose-check-v1/pose-index.json)
 
 To regenerate the sheets, launch Godot graphically with
-`versions/foxtrot/tools/Launch-foxtrot.command --script res://tools/capture_sluice_pose_review.gd -- "/absolute/output/directory"`.
+`versions/foxtrot/tools/Launch-foxtrot.command --script res://tools/capture/capture_sluice_pose_review.gd -- "/absolute/output/directory"`.
 
 ### East-to-south poses 9–11 redraw
 
@@ -284,7 +332,7 @@ The far eye comes into view and the nose moves toward the center in order.
 
 ### East-to-south exit order
 
-Open [sluice_east_redraw_review.tscn](sluice_east_redraw_review.tscn) and press
+Open [archive/turn_studies/sluice_east_redraw_review.tscn](archive/turn_studies/sluice_east_redraw_review.tscn) and press
 **F6**. The two near-south drawings are ordered by their nose offset and
 positioned at the neck socket with whole-pixel translations.
 The flipbook displays one original artwork cel per video frame on a fixed
@@ -296,10 +344,10 @@ grid, with the earlier order on the left and the corrected order on the right.
 ## Moonwell gameplay archive
 
 Foxtrot's original Moonwell prototype is a playable 12 × 9 Snake board with
-a deterministic replay. Open [moonwell_original.tscn](moonwell_original.tscn)
+a deterministic replay. Open [archive/moonwell/moonwell_original.tscn](archive/moonwell/moonwell_original.tscn)
 and press F6, or run
-`versions/foxtrot/tools/Launch-foxtrot.command --resolution 960x600 res://moonwell_original.tscn`.
-The painted variant is available in [main.tscn](main.tscn).
+`versions/foxtrot/tools/Launch-foxtrot.command --resolution 960x600 res://archive/moonwell/moonwell_original.tscn`.
+The painted variant is available in [archive/moonwell/moonwell_painted.tscn](archive/moonwell/moonwell_painted.tscn).
 See the [architecture decision](../../docs/decisions/0005-foxtrot-snake.md) and the
 [throat wrap decision](../../docs/decisions/0007-foxtrot-throat-wrap.md).
 
@@ -327,13 +375,13 @@ Swipe steering is implemented. Physical touch devices are still to be checked.
 - [Dressed and bare sprite preparation](art/review/charlie-painted-source-v1.png) and [runtime bandana comparison](art/review/bandana-fit-v5.png).
 - [Original Moonwell concept](art/source/charlie-moonwell-concept-v1.png) and [prompt](art/source/charlie-moonwell-concept-v1.txt).
 - [Original turnaround](art/source/charlie-turnaround-guide-v1.png) and [prompt](art/source/charlie-turnaround-guide-v1.txt). The eight runtime heads and their cloth layers are cut from this image. The moving body uses scale and scute paint from the original Moonwell concept.
-- [Original clearing plate](art/source/moonwell-plate-v1.png), [prompt](art/source/moonwell-plate-v1.txt), and [registered runtime plate](art/runtime/moonwell-plate-v1.png).
+- [Original clearing plate](art/source/moonwell-plate-v1.png), [prompt](art/source/moonwell-plate-v1.txt), and [registered runtime plate](archive/art/runtime/moonwell-plate-v1.png).
 - [Prototype plan](PLAN.md) and [painted revision delivery record](../../history/changes/foxtrot-02-painted-plunge.md).
 
 ## Neutral B chronological turn reference
 
-Open [turn_reference.tscn](turn_reference.tscn) in Godot and press F6, or run
-`versions/foxtrot/tools/Launch-foxtrot.command res://turn_reference.tscn`. Every turn
+Open [archive/turn_gallery/turn_reference.tscn](archive/turn_gallery/turn_reference.tscn) in Godot and press F6, or run
+`versions/foxtrot/tools/Launch-foxtrot.command res://archive/turn_gallery/turn_reference.tscn`. Every turn
 has 97 poses at one native pixel of rail travel per step. The left and right
 arrows step through frames. Up and down select a turn. Space pauses, R
 replays, B toggles the cloth, G marks the five cells, and A marks the
@@ -344,7 +392,7 @@ right-hand triangle anchor in amber and the left-hand knot anchor in cyan.
 ## Exact source pose archive
 
 The [reference pose playback](art/review/sluice-b-exact-poses-v2/reference-pose-playback.mp4)
-was recorded by rendering Godot’s [exact pose scene](exact_pose_review.tscn)
+was recorded by rendering Godot’s [exact pose scene](archive/exact_pose/exact_pose_review.tscn)
 and stepping through its poses for capture. The [source comparison](art/review/sluice-b-exact-poses-v2/pixel-verification.json)
 covers all six panel interiors. Open the exact pose scene directly to review its original plates.
 
@@ -353,8 +401,8 @@ covers all six panel interiors. Open the exact pose scene directly to review its
 The turn gallery is a Godot rehearsal scene for the raised green snake in the
 [approved six-pose reference](art/source/sluice-b-grid-reference-v1.png). It
 plays all eight quarter turns with five occupied cells. Open
-[turn_gallery.tscn](turn_gallery.tscn) in Godot and press F6, or run
-`versions/foxtrot/tools/Launch-foxtrot.command res://turn_gallery.tscn` from the repository root.
+[archive/turn_gallery/turn_gallery.tscn](archive/turn_gallery/turn_gallery.tscn) in Godot and press F6, or run
+`versions/foxtrot/tools/Launch-foxtrot.command res://archive/turn_gallery/turn_gallery.tscn` from the repository root.
 
 The left and right arrows choose a turn, Space pauses, and R replays the current
 turn. B toggles the bandana and G highlights the five occupied cells.

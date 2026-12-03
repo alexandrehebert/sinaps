@@ -11,10 +11,10 @@ turns. The slider pauses and scrubs the selected turn.
 | Down → Right | [Replay](down-right/native.mp4) | [Entry](down-right/down-four-panel-comparison.png) · [45°](down-right/diagonal-four-panel-comparison.png) · [Exit](down-right/right-four-panel-comparison.png) | [Entry](down-right/down-pixel-diff.png) · [45°](down-right/diagonal-pixel-diff.png) · [Exit](down-right/right-pixel-diff.png) |
 | Right → Down | [Replay](right-down/native.mp4) | [Entry](right-down/right-four-panel-comparison.png) · [45°](right-down/diagonal-four-panel-comparison.png) · [Exit](right-down/down-four-panel-comparison.png) | [Entry](right-down/right-pixel-diff.png) · [45°](right-down/diagonal-pixel-diff.png) · [Exit](right-down/down-pixel-diff.png) |
 
-The [source extractor](../../../tools/prepare_source_milestone.py) writes
+The [source extractor](../../../tools/art_pipeline/prepare_source_milestone.py) writes
 green and gold base paint and an RGBA cream texture with an explicit alpha
 mask. Recompositing the two produces the existing painted strip pixel for
-pixel for both flanks. The [live shader](../../../sluice_full_body_art.gdshader)
+pixel for both flanks. The [live shader](../../../game/sluice/presentation/materials/sluice_full_body_art.gdshader)
 uses the mask and the local section angle to select which cream texels
 remain visible. The two layers share the mesh and body-length sampling,
 keeping the existing spacing of the scutes. The green transition to the

@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://archive/turn_studies/sluice_two_turns.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-factory-east-ink-v3.png" id="2"]
+[ext_resource type="Texture2D" path="res://archive/art/runtime/sluice-b-factory-west-ink-v3.png" id="3"]
+[ext_resource type="Resource" path="res://archive/art/runtime/sluice-b-factory-east-to-south-v1.landmarks.tres" id="4"]
+[ext_resource type="Resource" path="res://archive/art/runtime/sluice-b-west-twelve-poses-v2.landmarks.tres" id="5"]
+
+[node name="SluiceTwelvePoseTurns" instance=ExtResource("1")]
+opening_gaze_ease = 0.16
+unified_outline = true
+
+[node name="Head" parent="Panel" index="1"]
+turn_sheet = ExtResource("3")
+yaw_landmarks = ExtResource("5")
+hold_authored_cels = true
+omit_held_poses = PackedInt32Array(2, 4, 6, 10, 11)
+
+[node name="EastHead" parent="Panel" index="2"]
+turn_sheet = ExtResource("2")
+yaw_landmarks = ExtResource("4")
+hold_authored_cels = true
+omit_held_poses = PackedInt32Array(2, 4, 6, 8, 10)
+
+[node name="Caption" parent="." index="1"]
+text = "East → South → West · Seven drawn poses · Shared outline"

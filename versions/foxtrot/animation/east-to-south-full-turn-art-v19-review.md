@@ -14,16 +14,16 @@ flank, with two gold markings and the cream scutes in the repeat.
 - [Exact east-to-south prompt](../art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt) and [exact south-to-west prompt](../art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt)
 
 The [manifest](east-to-south-full-turn-art-v19.json) records the full
-source panel of every sprite. The [head preparation](../tools/prepare_sluice_full_turn_heads.py)
+source panel of every sprite. The [head preparation](../tools/animation/prepare_sluice_full_turn_heads.py)
 cuts the approved and generated heads from their panels. The factory
 registers those cutouts at the existing sockets. The
-[body preparation](../tools/prepare_sluice_full_turn_body.py) builds
+[body preparation](../tools/art_pipeline/prepare_sluice_full_turn_body.py) builds
 the repeat from the approved board image.
 
 ```sh
-python3 versions/foxtrot/tools/prepare_sluice_full_turn_heads.py
-python3 versions/foxtrot/tools/prepare_sluice_full_turn_body.py
-python3 versions/foxtrot/tools/animation_factory.py register \
+python3 versions/foxtrot/tools/animation/prepare_sluice_full_turn_heads.py
+python3 versions/foxtrot/tools/art_pipeline/prepare_sluice_full_turn_body.py
+python3 versions/foxtrot/tools/animation/animation_factory.py register \
   versions/foxtrot/animation/east-to-south-full-turn-art-v19.json /tmp/foxtrot-v19
 ```
 
@@ -32,5 +32,5 @@ The angles on generated panels are visual approximations to the planned
 gaze keys. Both cadence modes match the earlier timing, sockets and
 cel selections across 313 samples. The [native factory validation](../art/review/sluice-b-full-turn-art-v19/validation.json)
 reported zero findings. All 16 animation tests passed. The
-[v18 scene](../sluice_twelve_pose_turns_stable_flap_v18.tscn) keeps the
+[v18 scene](../archive/turn_studies/sluice_twelve_pose_turns_stable_flap_v18.tscn) keeps the
 previous art available.

@@ -1,6 +1,6 @@
 # Left → Down in native Foxtrot
 
-Open [Left → Down](../../../sluice_source_left_down.tscn) with **F6**, or
+Open [Left → Down](../../../game/sluice/routes/left_to_down.tscn) with **F6**, or
 press **0** in any original-art milestone. **←** approaches the corner,
 **↓** queues or resumes the turn, **R** resets, and the frame slider scrubs
 through tail clearance. **1** and **2** review the original Left and Down
@@ -20,10 +20,10 @@ Each comparison places the artwork and Godot static reconstruction above
 the live Godot render and the artwork-to-live pixel diff. All panes use the
 same 495 × 495 native crop. Cyan marks travel, gold marks gaze. The diff
 uses the render before guides. The [original painting](../sluice-b-bandana-turn-concepts-v17/full-turn.png)
-supplies the cardinal plates. The [derived diagonal](../../runtime/sluice-source-milestone-v1/diagonal-left-down-reference.png)
+supplies the cardinal plates. The [derived diagonal](../../../debug/sluice/art/diagonal-left-down-reference.png)
 uses the existing diagonal head, cloth mask, source-derived Left flank and
 a separately composed elbow, taper and board-space shadow.
-[Diagonal plate builder](../../../tools/prepare_right_down_reference.py)
+[Diagonal plate builder](../../../tools/art_pipeline/prepare_right_down_reference.py)
 
 At the diagonal, both straight-body silhouettes span rows 74–113, and
 the cream uses rows 104–108 at the four sampled columns. The body shadow

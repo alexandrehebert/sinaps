@@ -29,7 +29,7 @@ The six other turns use paint from their whole-snake artwork registered
 to the same board rails. They share the four canonical straight-facing
 drawings where the snake enters or exits.
 
-The [registered textures](../../runtime/sluice-b-full-snake-v23) include
+The [registered textures](../../../archive/art/runtime/sluice-b-full-snake-v23) include
 28 head/bandana sprites, 28 tail-to-neck body strips and 40 fixed-board
 gallery textures. The runtime draws the painted rim once and derives
 a contact shadow beneath the pose. During the replay the body paint

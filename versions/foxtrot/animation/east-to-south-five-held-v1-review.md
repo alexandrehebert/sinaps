@@ -1,8 +1,8 @@
 # Five held poses versus seven
 
-The [trial scene](../sluice_five_held_poses_review.tscn) uses the same re-inked
+The [trial scene](../archive/turn_studies/sluice_five_held_poses_review.tscn) uses the same re-inked
 drawings, socket placement, body path, camera, and playback timing as the
-[seven-pose v3 scene](../sluice_twelve_pose_turns_ink_v3.tscn). Both versions hold the head drawings as the snake travels.
+[seven-pose v3 scene](../archive/turn_studies/sluice_twelve_pose_turns_ink_v3.tscn). Both versions hold the head drawings as the snake travels.
 
 | Turn | Seven-pose default | Five-pose trial |
 | --- | --- | --- |

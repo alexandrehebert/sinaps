@@ -11,24 +11,24 @@ and native launches.
 
 - Use [Alexandre's original six-panel painting](../art/review/sluice-b-bandana-turn-concepts-v17/full-turn.png)
   as the art authority. The top-left panel supplies Right and the top-right
-  panel supplies Down. Both native plates are already cut. [Right](../art/runtime/sluice-source-milestone-v1/right-reference.png) ·
-  [Down](../art/runtime/sluice-source-milestone-v1/down-reference.png)
+  panel supplies Down. Both native plates are already cut. [Right](../debug/sluice/art/right-reference.png) ·
+  [Down](../debug/sluice/art/down-reference.png)
 - Read the [refinement record](source-turn-refinement.md#what-down--right-added)
   and review the [latest face pass](../art/review/sluice-source-face-refinement-v14/README.md).
-  Use the existing [milestone renderer](../sluice_source_milestone.gd),
-  [body mesh](../live_sluice_body.gd), [rail](../natural_sluice_body.gd),
-  [body paint shader](../sluice_full_body_art.gdshader),
-  [head palette shader](../sluice_head_palette.gdshader),
-  [body outline shader](../sluice_outline.gdshader),
-  [asset extractor](../tools/prepare_source_milestone.py) and
+  Use the existing [milestone renderer](../game/sluice/sluice_turn_demo.gd),
+  [body mesh](../game/sluice/presentation/body/snake_body_mesh.gd), [rail](../game/sluice/presentation/body/curved_turn_body.gd),
+  [body paint shader](../game/sluice/presentation/materials/sluice_full_body_art.gdshader),
+  [head palette shader](../game/sluice/presentation/materials/sluice_head_palette.gdshader),
+  [body outline shader](../game/sluice/presentation/materials/sluice_outline.gdshader),
+  [asset extractor](../tools/art_pipeline/prepare_source_milestone.py) and
   [native capture harness](../tools/capture_source_milestone.gd).
 - Reuse the retouched Right, 45° down-right and Down cels and their matching
   bandana shade masks. Keep eye positions, native scale, the rounded
   profile nose, continuous cream muzzle and gold forehead marks. Leave out
   mouth marks. The unedited source plates remain the comparison baselines.
-  [Right cel](../art/runtime/sluice-source-milestone-v1/right-head-fill.png) ·
-  [45° cel](../art/runtime/sluice-source-milestone-v1/diagonal-right-head-fill.png) ·
-  [Down cel](../art/runtime/sluice-source-milestone-v1/down-head-fill.png)
+  [Right cel](../archive/art/runtime/sluice-source-milestone-v1/right-head-fill.png) ·
+  [45° cel](../archive/art/runtime/sluice-source-milestone-v1/diagonal-right-head-fill.png) ·
+  [Down cel](../archive/art/runtime/sluice-source-milestone-v1/down-head-fill.png)
 - Prepare a full-snake 45° reference on the same board for Right → Down.
   At that instant the trailing body is on the incoming horizontal lane.
   Reuse the 45° head if its join fits. The existing Down → Right reference
