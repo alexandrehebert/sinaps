@@ -24,7 +24,7 @@ jobs:
       - name: Check out the verified playtest bundle from gh-pages
         uses: actions/checkout@v6
         with:
-          ref: 21f14de822c47af5b9831ec62d9656ed293d9751
+          ref: acabd9f6f99eba8fc15c09d02cf8ee9e72cddfb3
           path: published
           sparse-checkout: foxtrot-playtest
           persist-credentials: false
