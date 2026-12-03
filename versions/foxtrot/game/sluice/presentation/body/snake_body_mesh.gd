@@ -38,6 +38,7 @@ const SHADOW_DROP := 8.0
 @export var neck_rise := NECK_RISE
 
 var sample_count := SAMPLE_COUNT
+var repeat_body_paint := false
 var _skin: MeshInstance2D
 var _indices := PackedInt32Array()
 
@@ -113,6 +114,7 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 	var shadow_left := PackedVector2Array()
 	var shadow_right := PackedVector2Array()
 	var centerline := PackedVector2Array()
+	var paint_length := 0.0
 	for index in range(sample_count + 1):
 		var from_tail := length * float(index) / sample_count
 		var station := tail_cursor + from_tail
@@ -156,8 +158,10 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		var west_facing := 1.0 if direction.x < 0.0 else 0.0
 		var orientation := Color(vertical, west_facing, 0.0, 1.0)
 		if use_full_body_paint:
-			# Register the complete painted body from tail to neck exactly once.
-			var paint_u := from_tail / length
+			if repeat_body_paint and not centerline.is_empty():
+				# Measure along the rendered trail so a bend keeps the same paint spacing.
+				paint_length += centerline[-1].distance_to(center)
+			var paint_u := paint_length if repeat_body_paint else from_tail / length
 			vertices_uv.append(Vector2(paint_u, 0.0))
 			vertices_uv.append(Vector2(paint_u, 1.0))
 		else:
@@ -211,6 +215,7 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		"length": length,
 		"travel": cursor - START_DISTANCE,
 		"centerline": centerline,
+		"paint_length": paint_length,
 		"shadow": shadow_left,
 	}
 

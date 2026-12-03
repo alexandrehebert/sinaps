@@ -39,6 +39,9 @@ func _run() -> void:
 	_press(KEY_7)
 	await process_frame
 	_check(current_scene == game and session.phase == Session.Phase.READY, "Dev keys must leave the game alone.")
+	var short_pattern := await _body_diamonds(game)
+	_check(short_pattern.size() == 2 and short_pattern[-1] - short_pattern[0] == 49,
+		"The straight body must repeat its painted diamonds every 49 native pixels.")
 
 	_press(KEY_D)
 	game.step(STEP)
@@ -49,6 +52,8 @@ func _run() -> void:
 	_check(session.cells.size() == initial_cells.size() + 1 and is_equal_approx(session.tail_station(), tail_before_food),
 		"The tail must stay put during growth.")
 	_check(not session.cells.has(session.fruit), "New fruit must spawn in a free cell.")
+	var grown_pattern := await _body_diamonds(game)
+	_check(grown_pattern == short_pattern, "Growing must preserve the rendered diamond spacing and phase.")
 
 	# Fix the next fruit away from the test path after checking random placement.
 	session.fruit = Vector2i(6, 2)
@@ -104,8 +109,27 @@ func _run() -> void:
 	_check(session.head_station() > 0.0 and session.phase == Session.Phase.RUNNING,
 		"Normal physics processing must advance the game after a steering key.")
 	if not _failed:
-		print("PASS: player pack chained turns on the same board, growth, pause, restart, tail and wall collisions.")
+		print("PASS: player pack verified chained turns, repeating body paint through growth, restart, and collisions.")
 	quit(int(_failed))
+
+
+func _body_diamonds(game: Game) -> Array[int]:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var image := root.get_texture().get_image()
+	var board := game.get_node("Board") as Control
+	var tail: Vector2 = board.position + game.snake.pose.tail
+	var y := floori(tail.y) - 3
+	var starts: Array[int] = []
+	var was_gold := false
+	# Sample the middle of the straight flank, beyond the tail taper and before the collar.
+	for offset in range(55, 141):
+		var pixel := image.get_pixel(floori(tail.x) + offset, y)
+		var is_gold := pixel.r8 >= 135 and pixel.r8 > pixel.g8 + 13 and pixel.r8 > pixel.b8 + 40
+		if is_gold and not was_gold:
+			starts.append(offset)
+		was_gold = is_gold
+	return starts
 
 
 func _press(code: Key) -> void:

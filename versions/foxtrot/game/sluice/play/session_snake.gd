@@ -36,11 +36,13 @@ func setup(session: Session) -> void:
 	_body.shadow_offset = Vector2(0.0, 13.0)
 	_body.horizontal_shadow_outset = 2.0
 	_body.use_full_body_paint = true
+	_body.repeat_body_paint = true
 	_body.configure(null, Art.BODY_SHADER)
 	_paint = _body._skin.material as ShaderMaterial
 	_paint.set_shader_parameter("source_back_paint", Art.BODY_BACK)
 	_paint.set_shader_parameter("source_cream", Art.BODY_CREAM)
 	_paint.set_shader_parameter("use_local_body_orientation", true)
+	_paint.set_shader_parameter("repeat_body_paint", true)
 
 	var outline := ShaderMaterial.new()
 	outline.shader = Art.INK_SHADER
@@ -70,6 +72,7 @@ func render_pose() -> void:
 	_paint.set_shader_parameter("profile_jaw", profile)
 	pose = _body.set_travel(0.0, Rect2(_head.position + skin_seat.position, skin_seat.size),
 		is_equal_approx(profile, 1.0))
+	_paint.set_shader_parameter("body_paint_length", pose.paint_length)
 	_draw_shadow(ground, forward)
 
 

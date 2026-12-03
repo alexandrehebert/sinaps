@@ -3,6 +3,8 @@ render_mode unshaded;
 
 uniform bool flip_source_body_paint = false;
 uniform bool use_local_body_orientation = false;
+uniform bool repeat_body_paint = false;
+uniform float body_paint_length = 0.0;
 uniform float source_body_span : hint_range(1.0, 512.0) = 312.0;
 uniform vec2 source_scute_limits = vec2(0.97, 0.77);
 uniform float source_flank_width = 36.0;
@@ -10,6 +12,10 @@ uniform float profile_jaw = 0.0;
 uniform bool show_source_cream = true;
 uniform sampler2D source_cream : source_color, filter_nearest, repeat_disable;
 uniform sampler2D source_back_paint : source_color, filter_nearest, repeat_disable;
+
+// A complete 49-pixel diamond interval between matching green edges.
+const float REPEAT_START = 81.0;
+const float REPEAT_WIDTH = 49.0;
 
 varying float vertical_view;
 varying float west_facing;
@@ -20,15 +26,19 @@ void vertex() {
 }
 
 vec4 layered_source_paint(vec2 uv) {
-	float station = uv.x * source_body_span;
-	float column = (station + 0.5) / float(textureSize(source_back_paint, 0).x);
+	float station = repeat_body_paint ? uv.x : uv.x * source_body_span;
+	float paint_x = repeat_body_paint ? REPEAT_START + mod(max(0.0, station), REPEAT_WIDTH) : station;
+	float column = (paint_x + 0.5) / float(textureSize(source_back_paint, 0).x);
 	bool flip_flank = use_local_body_orientation ? west_facing > 0.5 : flip_source_body_paint;
 	float row = flip_flank ? 1.0 - uv.y : uv.y;
 	float cream_top = 1.0 - 8.0 / source_flank_width;
 	float cream_bottom = 1.0 - 3.0 / source_flank_width;
 	// The belly paint fans out inside the cheek overlap, into the jaw.
 	// The five-pixel flank stripe is unchanged before the final collar.
-	float jaw = profile_jaw * smoothstep(0.89, 0.99, uv.x);
+	float collar = repeat_body_paint
+		? 1.0 - smoothstep(3.0, 34.0, body_paint_length - station)
+		: smoothstep(0.89, 0.99, uv.x);
+	float jaw = profile_jaw * collar;
 	float jaw_cream_top = cream_top - jaw * 0.15;
 	float depth = clamp((1.0 - row) * 4.0, 0.0, 1.0);
 	float limit = mix(source_scute_limits.x, source_scute_limits.y, depth);
