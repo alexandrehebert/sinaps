@@ -1,0 +1,119 @@
+{
+  "fps" : 12,
+  "frame_size" : [
+    320,
+    176
+  ],
+  "frame_spacing_px" : 13,
+  "frames" : [
+    {
+      "file" : "assembled-v3-000.png",
+      "head_anchor" : [
+        208,
+        132
+      ],
+      "index" : 0,
+      "tail_tip" : [
+        38,
+        132
+      ],
+      "travel_px" : 0
+    },
+    {
+      "file" : "assembled-v3-001.png",
+      "head_anchor" : [
+        220.99992766360685,
+        131.98958371008808
+      ],
+      "index" : 1,
+      "tail_tip" : [
+        51,
+        132
+      ],
+      "travel_px" : 13
+    },
+    {
+      "file" : "assembled-v3-002.png",
+      "head_anchor" : [
+        233.80234721610535,
+        129.97276597428163
+      ],
+      "index" : 2,
+      "tail_tip" : [
+        64,
+        132
+      ],
+      "travel_px" : 26
+    },
+    {
+      "file" : "assembled-v3-003.png",
+      "head_anchor" : [
+        245.59852832972896,
+        124.60437596309123
+      ],
+      "index" : 3,
+      "tail_tip" : [
+        77,
+        132
+      ],
+      "travel_px" : 39
+    },
+    {
+      "file" : "assembled-v3-004.png",
+      "head_anchor" : [
+        255.52848895340978,
+        116.27578771598672
+      ],
+      "index" : 4,
+      "tail_tip" : [
+        90,
+        132
+      ],
+      "travel_px" : 52
+    },
+    {
+      "file" : "assembled-v3-005.png",
+      "head_anchor" : [
+        262.86830090887372,
+        105.59418387404949
+      ],
+      "index" : 5,
+      "tail_tip" : [
+        103,
+        132
+      ],
+      "travel_px" : 65
+    },
+    {
+      "file" : "assembled-v3-006.png",
+      "head_anchor" : [
+        267.08286673711149,
+        93.338289983471384
+      ],
+      "index" : 6,
+      "tail_tip" : [
+        116,
+        132
+      ],
+      "travel_px" : 78
+    },
+    {
+      "file" : "assembled-v3-007.png",
+      "head_anchor" : [
+        268,
+        80.398223686155035
+      ],
+      "index" : 7,
+      "tail_tip" : [
+        129,
+        132
+      ],
+      "travel_px" : 91
+    }
+  ],
+  "limitations" : "Authored local turn with manually registered whole fronts and common straight posterior. Exact physical rail\/collision alignment, scale-flow continuity around painted bends and artistic approval are not established. No general renderer, steering or growth.",
+  "reference" : "res:\/\/art\/exports\/arena-review-v4\/charlie-east-finish-v1.png",
+  "source" : "epsilon\/art\/sources\/charlie-2d-master-v1\/master-sheet-v3.png",
+  "source_sha256" : "a5d6e16a766debe86c65287c463d73b5e1ff9ed51f25d6c13d4a59ca5a136a5e",
+  "version" : "2d-assembled-v3"
+}

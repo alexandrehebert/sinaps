@@ -1,0 +1,64 @@
+# Representative Web proof v1
+
+The fixed Twilight Forest arena and East motion study now run in a single-threaded Godot Web build. The browser wrapper keeps the existing art panel at **744 × 764**, including its **48 px grid**, and scales only its displayed texture. English and French controls adapt to desktop, portrait and landscape viewports. The native project still opens its existing arena scene.
+
+[Download the retained Web package](v1/sinaps-web-proof-v1.zip). Extract it and serve its complete directory through HTTP on localhost or HTTPS on a host; opening `index.html` directly as a file does not run the engine. This is an art-review build. The solo rules, joystick and progression remain upcoming work.
+
+![Desktop French review](v1/browser-v5/desktop-fr.png)
+
+## Build and run
+
+Use the exact engine and template hashes in [web-toolchain.json](../../../tools/web-toolchain.json). The editor is Godot `4.6.3.stable.official.7d41c59c4`. Obtain the official [4.6.3 export-template archive](https://github.com/godotengine/godot-builds/releases/download/4.6.3-stable/Godot_v4.6.3-stable_export_templates.tpz), verify its SHA-256 against the toolchain file, then extract only `templates/web_nothreads_release.zip` into `epsilon/.tools/web-templates/4.6.3.stable/`. The full upstream archive is approximately 1.26 GB; the required inner template is approximately 9.6 MB. The exporter checks the inner file's exact SHA-256 before building.
+
+Run from the repository root:
+
+```sh
+python3 epsilon/tools/export_web.py
+python3 -m http.server 8765 --bind 127.0.0.1 --directory epsilon/.tools/web-proof-v1
+```
+
+Open [the local proof](http://127.0.0.1:8765/), choose **Open review**, then switch between the fixed reference and motion study. Motion has Pause/Resume and Restart; guides and shadows are independent. Leaving the browser window or hiding the document pauses the study, and returning requires Resume. Language choice applies immediately to the review and remains session-only.
+
+The lightweight HTML loader is visible before the engine download starts. It uses measured progress when available and an indeterminate bar otherwise. Engine-script and package download failures show a localized Retry action. The loader remains visible until Godot confirms the first rendered review frame. The proof has no audio content, offline cache or PWA installation behavior.
+
+The preset explicitly includes the three review scenes, their script/shader dependencies, dynamically loaded art and JSON, and the French catalogue. The Compatibility renderer and single-threaded template require WebGL 2.0 and WebAssembly. This build does not require cross-origin isolation headers. [Godot Web export documentation](https://docs.godotengine.org/en/4.6/tutorials/export/exporting_for_web.html)
+
+Godot's default alpha-border repair changes some faint edge colors. The project disables it for new texture imports, and the exporter normalizes that setting in existing generated export-PNG recipes before reimporting. The PNG artwork is preserved. Builds use empty output staging and reject engine errors even when the engine returns exit code zero.
+
+## Recorded verification
+
+- The current **15 Godot suites** pass, including the new wrapper's scene replacement, translation, pause/reset, focus-loss signal and control bounds at 320 × 700, 390 × 844, 844 × 390 and 1200 × 900. Two suites cover directional work developed separately in the shared checkout. [Suite reports](../../exports/engine-validation/web-proof-v1/)
+- All **11 exporter unit tests** pass, covering the version/template pins, import normalization, error handling, fresh output staging and artifact reports.
+- Desktop headless **Chromium 158.0.8127.18** passes seven browser checks for the normal export and the cache-free rebuild. They exercise actual compiled rendering, packaged French text, pointer controls, paused pixel stability, explicit resume, browser blur, guides, shadows, interrupted engine/package downloads, touch-emulated retry and resized viewports. [Normal report](v1/browser-v5/browser-report.json) · [Clean rebuild report](v1/browser-clean-final/browser-report.json)
+- Native clean and guide panels match the retained current [wall-shadow-v11 reference](../round-17-arena/wall-shadow-v11/after/) in every decoded RGBA pixel. This checks rendering fidelity to that current capture; it does not grant artistic approval to the pending corrections. [Pixel comparison](v1/pixel-comparison.json) · [Native captures](v1/native-v4/)
+- A separate export succeeds from **156 selected source files**, without copying `.godot`, PNG import metadata, source artwork or previews. All 293 packed resource paths match. Artwork, scripts, shaders, JSON and French translation entries have matching recorded sizes and MD5 metadata; serialized scenes and generated UID/import metadata differ. Five of seven exported files are byte-identical. This is a cache-free source-copy proof, **not a clean Git checkout or a bit-reproducible build**. [Rebuild report](v1/clean-rebuild-report.json) · [Pack comparison and its limits](v1/pack-comparison.json)
+
+The normal payload is **39,386,655 bytes**, with a deterministic gzip estimate of **10,398,624 bytes**; the retained ZIP is approximately 10.4 MB. Hosting must enable compression to achieve the gzip estimate. Local startup reached the ready scene in approximately 2.2 seconds on this machine. These are local desktop measurements, not phone or network performance targets. [Build hashes and sizes](v1/build-report.json)
+
+![Portrait French review](v1/browser-v5/portrait-fr.png)
+
+![Landscape French review](v1/browser-v5/landscape-fr.png)
+
+## Repeat the checks
+
+```sh
+SINAPS_CHECK_REPORT_DIR=epsilon/.tools/web-check-reports epsilon/tools/check_godot.sh
+python3 -m unittest discover -s epsilon/tools -p 'test_export_web.py'
+python3 epsilon/tools/check_clean_web.py
+```
+
+The [browser check](../../../tools/check_web.cjs) uses Playwright. Install it in an ignored tools folder if it is not already available, then install its Chromium binary:
+
+```sh
+npm install --prefix epsilon/.tools/browser-check playwright@1.62.1
+epsilon/.tools/browser-check/node_modules/.bin/playwright install chromium
+node epsilon/tools/check_web.cjs http://127.0.0.1:8765/ epsilon/.tools/browser-check-results
+```
+
+`SINAPS_PLAYWRIGHT_MODULE` can select an existing Playwright module, and `SINAPS_CHROMIUM` can select an installed Chromium executable. On Codex/macOS, use the documented outside-sandbox launcher path for Godot and browser verification. Capture native panels with `epsilon/tools/godot.sh --path epsilon --script res://tests/capture_web_review.gd --audio-driver Dummy`; choose a new output version before repeating retained captures.
+
+## Remaining acceptance
+
+Review the build on actual iPhone Safari and Android Chrome for cold/cached and slow startup, safe areas, text, touch, rotation and focus behavior. Verify audio activation when sound is introduced. Reduced-motion review, throttled-network measurements, real clean-checkout reconstruction, browser storage behavior and byte reproducibility remain open. The motion artwork and the later wall/canopy corrections keep their separate review status. The playable solo milestone still needs the simulation, joystick, selection/result flow and selected-arena loading.
+
+Earlier native layouts and failed browser-test captures are retained in `v1/native-initial`, `v1/native`, `v1/native-v2`, `v1/native-v3`, and `v1/browser` through `v1/browser-v4`. They document corrected startup, input-test, focus and layout issues. Use `native-v4`, `browser-v5` and `browser-clean-final` for the final evidence.

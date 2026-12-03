@@ -1,0 +1,20 @@
+{
+  "recordings": [
+    {
+      "revision": "master-v1",
+      "frames": 96,
+      "archive": "versions/epsilon/art/previews/round-40-charlie-2d-master/native-frames-master-v1.zip",
+      "archive_sha256": "2901635dc31678e57ea9da5e2b2466e53c31597eb04ef868af3c28c8c6b49ff5",
+      "crc_verified": true,
+      "every_frame_sha256_matches_native_source": true
+    },
+    {
+      "revision": "final-master-v3",
+      "frames": 144,
+      "archive": "versions/epsilon/art/previews/round-40-charlie-2d-master/native-frames-final-master-v3.zip",
+      "archive_sha256": "4a954ff0d3590266f0c9320ad00f1fa9a7ed919f7dd0aab9fd10b0396b75a61e",
+      "crc_verified": true,
+      "every_frame_sha256_matches_native_source": true
+    }
+  ]
+}

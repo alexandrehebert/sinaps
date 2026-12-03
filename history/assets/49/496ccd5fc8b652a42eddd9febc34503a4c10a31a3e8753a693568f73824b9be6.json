@@ -1,0 +1,566 @@
+{
+  "version": 1,
+  "status": "prototype-art",
+  "rotations": "Clockwise in screen coordinates; source rectangles are in each sheet JSON.",
+  "heads": {
+    "idle": {
+      "E": {
+        "frame": "head-idle",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-idle",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-idle",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-idle",
+        "rotate": 270
+      }
+    },
+    "tongue-short": {
+      "E": {
+        "frame": "head-tongue-short",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-tongue-short",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-tongue-short",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-tongue-short",
+        "rotate": 270
+      }
+    },
+    "tongue-extended": {
+      "E": {
+        "frame": "head-tongue-extended",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-tongue-extended",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-tongue-extended",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-tongue-extended",
+        "rotate": 270
+      }
+    },
+    "tongue-retract": {
+      "E": {
+        "frame": "head-tongue-retract",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-tongue-retract",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-tongue-retract",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-tongue-retract",
+        "rotate": 270
+      }
+    },
+    "blink": {
+      "E": {
+        "frame": "head-blink",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-blink",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-blink",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-blink",
+        "rotate": 270
+      }
+    },
+    "bite-open": {
+      "E": {
+        "frame": "head-bite-open",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-bite-open",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-bite-open",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-bite-open",
+        "rotate": 270
+      }
+    },
+    "bite-close": {
+      "E": {
+        "frame": "head-bite-close",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-bite-close",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-bite-close",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-bite-close",
+        "rotate": 270
+      }
+    },
+    "swallow": {
+      "E": {
+        "frame": "head-swallow",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-swallow",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-swallow",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-swallow",
+        "rotate": 270
+      }
+    },
+    "dead": {
+      "E": {
+        "frame": "head-dead",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-dead",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-dead",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-dead",
+        "rotate": 270
+      }
+    },
+    "hurt": {
+      "E": {
+        "frame": "head-hurt",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-hurt",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-hurt",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-hurt",
+        "rotate": 270
+      }
+    },
+    "stunned": {
+      "E": {
+        "frame": "head-stunned",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "head-stunned",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "head-stunned",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "head-stunned",
+        "rotate": 270
+      }
+    }
+  },
+  "body": {
+    "normal": {
+      "EW": {
+        "frame": "body-straight",
+        "rotate": 0
+      },
+      "NS": {
+        "frame": "body-straight",
+        "rotate": 90
+      },
+      "WS": {
+        "frame": "body-corner-WS",
+        "rotate": 0
+      },
+      "WN": {
+        "frame": "body-corner-WS",
+        "rotate": 90
+      },
+      "NE": {
+        "frame": "body-corner-WS",
+        "rotate": 180
+      },
+      "ES": {
+        "frame": "body-corner-WS",
+        "rotate": 270
+      }
+    },
+    "digest": {
+      "EW": {
+        "frame": "body-digest-straight",
+        "rotate": 0
+      },
+      "NS": {
+        "frame": "body-digest-straight",
+        "rotate": 90
+      },
+      "WS": {
+        "frame": "body-digest-corner-WS",
+        "rotate": 0
+      },
+      "WN": {
+        "frame": "body-digest-corner-WS",
+        "rotate": 90
+      },
+      "NE": {
+        "frame": "body-digest-corner-WS",
+        "rotate": 180
+      },
+      "ES": {
+        "frame": "body-digest-corner-WS",
+        "rotate": 270
+      }
+    },
+    "dead": {
+      "EW": {
+        "frame": "body-dead-straight",
+        "rotate": 0
+      },
+      "NS": {
+        "frame": "body-dead-straight",
+        "rotate": 90
+      },
+      "WS": {
+        "frame": "body-dead-corner-WS",
+        "rotate": 0
+      },
+      "WN": {
+        "frame": "body-dead-corner-WS",
+        "rotate": 90
+      },
+      "NE": {
+        "frame": "body-dead-corner-WS",
+        "rotate": 180
+      },
+      "ES": {
+        "frame": "body-dead-corner-WS",
+        "rotate": 270
+      }
+    }
+  },
+  "tails": {
+    "normal": {
+      "W": {
+        "frame": "tail-W",
+        "rotate": 0
+      },
+      "N": {
+        "frame": "tail-W",
+        "rotate": 90
+      },
+      "E": {
+        "frame": "tail-W",
+        "rotate": 180
+      },
+      "S": {
+        "frame": "tail-W",
+        "rotate": 270
+      }
+    },
+    "digest": {
+      "W": {
+        "frame": "tail-digest-W",
+        "rotate": 0
+      },
+      "N": {
+        "frame": "tail-digest-W",
+        "rotate": 90
+      },
+      "E": {
+        "frame": "tail-digest-W",
+        "rotate": 180
+      },
+      "S": {
+        "frame": "tail-digest-W",
+        "rotate": 270
+      }
+    },
+    "dead": {
+      "W": {
+        "frame": "tail-dead-W",
+        "rotate": 0
+      },
+      "N": {
+        "frame": "tail-dead-W",
+        "rotate": 90
+      },
+      "E": {
+        "frame": "tail-dead-W",
+        "rotate": 180
+      },
+      "S": {
+        "frame": "tail-dead-W",
+        "rotate": 270
+      }
+    }
+  },
+  "necks": {
+    "normal": {
+      "NS": {
+        "frame": "neck-NS",
+        "rotate": 0
+      },
+      "EW": {
+        "frame": "neck-NS",
+        "rotate": 90
+      }
+    },
+    "digest": {
+      "NS": {
+        "frame": "neck-digest-NS",
+        "rotate": 0
+      },
+      "EW": {
+        "frame": "neck-digest-NS",
+        "rotate": 90
+      }
+    },
+    "dead": {
+      "NS": {
+        "frame": "neck-dead-NS",
+        "rotate": 0
+      },
+      "EW": {
+        "frame": "neck-dead-NS",
+        "rotate": 90
+      }
+    }
+  },
+  "shortSnakes": {
+    "singleton": {
+      "E": {
+        "frame": "whole-singleton",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "whole-singleton",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "whole-singleton",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "whole-singleton",
+        "rotate": 270
+      }
+    },
+    "singleton-eat": {
+      "E": {
+        "frame": "whole-singleton-eat",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "whole-singleton-eat",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "whole-singleton-eat",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "whole-singleton-eat",
+        "rotate": 270
+      }
+    },
+    "singleton-dead": {
+      "E": {
+        "frame": "whole-singleton-dead",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "whole-singleton-dead",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "whole-singleton-dead",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "whole-singleton-dead",
+        "rotate": 270
+      }
+    },
+    "two": {
+      "E": {
+        "frame": "whole-two",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "whole-two",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "whole-two",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "whole-two",
+        "rotate": 270
+      }
+    },
+    "two-eat": {
+      "E": {
+        "frame": "whole-two-eat",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "whole-two-eat",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "whole-two-eat",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "whole-two-eat",
+        "rotate": 270
+      }
+    },
+    "two-dead": {
+      "E": {
+        "frame": "whole-two-dead",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "whole-two-dead",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "whole-two-dead",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "whole-two-dead",
+        "rotate": 270
+      }
+    },
+    "three": {
+      "E": {
+        "frame": "whole-three",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "whole-three",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "whole-three",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "whole-three",
+        "rotate": 270
+      }
+    },
+    "three-digest": {
+      "E": {
+        "frame": "whole-three-digest",
+        "rotate": 0
+      },
+      "S": {
+        "frame": "whole-three-digest",
+        "rotate": 90
+      },
+      "W": {
+        "frame": "whole-three-digest",
+        "rotate": 180
+      },
+      "N": {
+        "frame": "whole-three-digest",
+        "rotate": 270
+      }
+    }
+  },
+  "renderCases": [
+    {
+      "case": "length-one",
+      "method": "Draw integrated singleton once; no separate tail."
+    },
+    {
+      "case": "length-two",
+      "method": "Join head directly to tail; whole-two pose is also available for avatars."
+    },
+    {
+      "case": "corner-digestion",
+      "method": "Use digest corner with matching ports; move swelling along path."
+    },
+    {
+      "case": "tail-digestion",
+      "method": "Use digest tail, preserving its tip orientation."
+    },
+    {
+      "case": "dead-digestion",
+      "method": "Preserve digest geometry, apply dead shading and dead head."
+    },
+    {
+      "case": "adjacent-head-tail",
+      "method": "Choose topology from path predecessors and successors; ignore unrelated adjacent cells."
+    },
+    {
+      "case": "wrapping",
+      "method": "Clip and draw translated copies; handle horizontal, vertical and corner wrap independently."
+    },
+    {
+      "case": "portal-any-part",
+      "method": "Clip any normal/digest/dead piece with portal mask and draw lip in foreground, for any direction."
+    },
+    {
+      "case": "multiple-or-reverse-portals",
+      "method": "Apply each portal clip independently."
+    },
+    {
+      "case": "collision",
+      "method": "Freeze last valid path, change head to hurt, then dead; never create a branched body tile."
+    }
+  ],
+  "limitations": [
+    "Source pivots and attachment ports need final pixel cleanup before seamless production tiling.",
+    "No diagonal movement, three-way body, or crossing-body frame is needed for a cardinal grid snake.",
+    "Whole-snake poses are state references and avatars, not arbitrary-length modular tiles."
+  ]
+}

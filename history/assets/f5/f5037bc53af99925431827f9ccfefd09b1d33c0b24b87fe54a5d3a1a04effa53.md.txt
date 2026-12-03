@@ -1,0 +1,27 @@
+# SINAPS Foxtrot
+
+Foxtrot is a separate Godot 4.6 prototype of Charlie in Moonwell Clearing. The first slice is a playable 12 × 9 Snake board with an original moonlit art direction and a deterministic replay. See the [architecture decision](../docs/decisions/0005-foxtrot-snake.md).
+
+## Play
+
+From the repository root, run `foxtrot/tools/Launch-foxtrot.command`, or open `foxtrot/project.godot` in Godot 4.6 and press F5. The macOS launcher uses `GODOT_BIN`, the Godot installation bundled locally under Epsilon, or `godot` on `PATH`.
+
+| Control | Action |
+| --- | --- |
+| Arrows or WASD | Steer and take over from the replay |
+| R | Start or restart a player round |
+| T | Restart the replay |
+| Space | Pause or resume |
+| B | Toggle Charlie’s bandana |
+
+Swipe steering is implemented. Physical touch devices are still to be checked.
+
+## Review
+
+- [Gameplay replay](art/review/moonwell-replay-v3.mp4) and [gameplay still](art/review/moonwell-gameplay-v3.png).
+- [Eight runtime headings](art/review/charlie-runtime-directions-v3.png), clockwise from East, with East at the top left.
+- [Bandana fit comparison](art/review/bandana-fit-v3.png). Left to right, the first wrap, the broader wrap, and the bare neck at the same playback time.
+- [Original Moonwell concept](art/source/charlie-moonwell-concept-v1.png) and [prompt](art/source/charlie-moonwell-concept-v1.txt).
+- [Directional artwork guide](art/source/charlie-turnaround-guide-v1.png) and [prompt](art/source/charlie-turnaround-guide-v1.txt). The guide shows finish and expression targets. The playable render has its own original pixel drawing and continuous geometry.
+- [Original clearing plate](art/source/moonwell-plate-v1.png), [prompt](art/source/moonwell-plate-v1.txt), and [registered runtime plate](art/runtime/moonwell-plate-v1.png).
+- [Prototype plan](PLAN.md) and [delivery record](../history/changes/foxtrot-01-first-slice.md).

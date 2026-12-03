@@ -1,0 +1,5 @@
+Source composition: 8217 changed pixels inside x=314..<409, y=244..<337. Original pixels outside the patch match exactly.
+Native board: 672 × 576 pixels, 48 px per tile, using source grid origin (27, 70).
+Viewport: 1200 × 900 pixels. Its registered board equals the native mockup pixel for pixel.
+Native playfield: 14604 changed pixels; all outside the local head, neck and shadow region match the original.
+Approximate amber eye center: original y 300.5, v2 y 284.0, lift 16.6 native pixels.

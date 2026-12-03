@@ -1,0 +1,51 @@
+{
+  "browser": "158.0.8127.18",
+  "url": "http://127.0.0.1:8765/",
+  "checks": [
+    "Pause preserves rendered board pixels",
+    "Explicit resume advances the rendered board"
+  ],
+  "console": [
+    {
+      "type": "log",
+      "text": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "type": "log",
+      "text": "Web review ready · locale=en"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x1240084bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x1240084bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x1240084bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x1240084bc00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "desktop-en.png",
+    "desktop-fr.png",
+    "motion-paused-fr.png"
+  ],
+  "start_to_ready_ms": 2230,
+  "outcome": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: blur freezes motion\n+ actual - expected\n\n+ '4cc8277611622360e2b7772e5e48b3c56479c5c287e384aaa8c28f531c91bbb6'\n- '9f448313c8a1f346e5865b264688283ad378892a638e600c9560de76dfe943fb'\n\n    at /Users/axoune/Projects/axoon/sinaps/epsilon/tools/check_web.cjs:65:12"
+}

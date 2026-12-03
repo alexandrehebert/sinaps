@@ -1,0 +1,24 @@
+{
+  "artistic_approval" : "pending",
+  "body_head_overlap_exact" : true,
+  "body_head_shared_columns" : 8,
+  "cloth_pixels" : 555,
+  "end_pixels" : 297,
+  "engine_review" : "not_run_by_exporter",
+  "head_canvas" : [
+    95,
+    46
+  ],
+  "head_recomposition_exact" : true,
+  "head_recomposition_mismatched_pixels" : 0,
+  "master_size" : [
+    421,
+    46
+  ],
+  "restored_hidden_skin_pixels" : 482,
+  "source_body_column" : 1000,
+  "source_body_diameter" : 118,
+  "tail_body_overlap_exact" : true,
+  "tail_body_shared_columns" : 8,
+  "uniform_scale" : 0.22033898305084745
+}

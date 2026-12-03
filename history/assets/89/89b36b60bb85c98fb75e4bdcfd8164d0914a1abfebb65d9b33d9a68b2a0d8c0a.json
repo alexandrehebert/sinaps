@@ -1,0 +1,145 @@
+{
+  "animations" : "not_delivered",
+  "cell_size" : 48,
+  "checks" : [
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        12,
+        28,
+        23
+      ],
+      "id" : "moth_ivory",
+      "source_rect" : [
+        129,
+        162,
+        209,
+        175
+      ],
+      "visible_pixels" : 430
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        22
+      ],
+      "id" : "cockchafer_bronze",
+      "source_rect" : [
+        535,
+        124,
+        278,
+        222
+      ],
+      "visible_pixels" : 394
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        16,
+        28,
+        16
+      ],
+      "id" : "woodlouse_slate",
+      "source_rect" : [
+        963,
+        168,
+        273,
+        155
+      ],
+      "visible_pixels" : 343
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        15,
+        28,
+        17
+      ],
+      "id" : "slug_amber",
+      "source_rect" : [
+        1383,
+        156,
+        273,
+        166
+      ],
+      "visible_pixels" : 296
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        17,
+        28,
+        14
+      ],
+      "id" : "shrew_russet",
+      "source_rect" : [
+        110,
+        612,
+        269,
+        139
+      ],
+      "visible_pixels" : 305
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        21
+      ],
+      "id" : "mouse_chestnut",
+      "source_rect" : [
+        540,
+        564,
+        277,
+        209
+      ],
+      "visible_pixels" : 444
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        27,
+        28
+      ],
+      "id" : "blueberry",
+      "source_rect" : [
+        1015,
+        569,
+        192,
+        201
+      ],
+      "visible_pixels" : 574
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        12,
+        28,
+        24
+      ],
+      "id" : "rosehip",
+      "source_rect" : [
+        1428,
+        576,
+        211,
+        182
+      ],
+      "visible_pixels" : 440
+    }
+  ],
+  "engine_review" : "not_run",
+  "frame_count" : 8,
+  "max_envelope" : 28
+}

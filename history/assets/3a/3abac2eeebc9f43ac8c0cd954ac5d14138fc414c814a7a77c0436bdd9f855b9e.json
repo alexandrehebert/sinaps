@@ -1,0 +1,77 @@
+{
+	"parts": {
+		"end-long": {
+			"alpha_bounds": [
+				35,
+				26,
+				279,
+				538
+			],
+			"size": [
+				9,
+				19
+			],
+			"source_region": [
+				180,
+				650,
+				315,
+				580
+			]
+		},
+		"end-short": {
+			"alpha_bounds": [
+				32,
+				35,
+				193,
+				382
+			],
+			"size": [
+				8,
+				15
+			],
+			"source_region": [
+				810,
+				705,
+				260,
+				445
+			]
+		},
+		"knot": {
+			"alpha_bounds": [
+				34,
+				21,
+				275,
+				270
+			],
+			"size": [
+				9,
+				9
+			],
+			"source_region": [
+				805,
+				170,
+				340,
+				310
+			]
+		},
+		"wrap": {
+			"alpha_bounds": [
+				20,
+				29,
+				629,
+				271
+			],
+			"size": [
+				32,
+				10
+			],
+			"source_region": [
+				40,
+				175,
+				665,
+				300
+			]
+		}
+	},
+	"source": "res://art/source/round-57-bandana/cloth-components-v1.png"
+}

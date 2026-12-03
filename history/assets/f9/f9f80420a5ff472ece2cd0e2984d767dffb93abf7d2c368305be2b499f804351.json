@@ -1,0 +1,25 @@
+{
+	"checks": 3844,
+	"failures": [],
+	"headings": 32,
+	"lengths": [
+		1,
+		2,
+		3,
+		10
+	],
+	"lifts": [
+		0,
+		6,
+		12
+	],
+	"limits": "Shadow metadata/geometry invariants only. Native alpha/appearance/pause require graphical capture; artistic approval remains separate.",
+	"passed": true,
+	"poses": 384,
+	"source_sha256": {
+		"res://presentation/charlie2d/head_led_palette.gdshader": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+		"res://presentation/charlie2d/head_led_path.gd": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e",
+		"res://presentation/charlie2d/head_led_rig.gd": "3c13bbee88d73daf8a8ce4f63d856165d1d8a018b19681838bf97e0132ba3a9f",
+		"res://presentation/charlie2d/head_led_skin.gdshader": "c9b1a095febbe4c30d9447d8359487cb2bfef172cf35cc66465b953c80767147"
+	}
+}

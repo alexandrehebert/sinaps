@@ -1,0 +1,87 @@
+{
+	"failures": [],
+	"renderer": "Apple M1 Pro",
+	"samples": [
+		{
+			"actual_rgba": [
+				0.501960813999176,
+				0.0,
+				0.501960813999176,
+				1.0
+			],
+			"case": "assemble_before_neighbor_blend",
+			"error": 0.00277300970628858,
+			"expected_rgba": [
+				0.5,
+				0.0,
+				0.5,
+				1.0
+			]
+		},
+		{
+			"actual_rgba": [
+				0.0,
+				0.501960813999176,
+				0.501960813999176,
+				1.0
+			],
+			"case": "bare_head_toggle",
+			"error": 0.00277300970628858,
+			"expected_rgba": [
+				0.0,
+				0.5,
+				0.5,
+				1.0
+			]
+		},
+		{
+			"actual_rgba": [
+				0.501960813999176,
+				0.0,
+				0.501960813999176,
+				1.0
+			],
+			"case": "swapped_primary_neighbor",
+			"error": 0.00277300970628858,
+			"expected_rgba": [
+				0.5,
+				0.0,
+				0.5,
+				1.0
+			]
+		},
+		{
+			"actual_rgba": [
+				0.498039215803146,
+				0.501960813999176,
+				0.0,
+				1.0
+			],
+			"case": "partial_cloth_alpha",
+			"error": 0.00277298875153065,
+			"expected_rgba": [
+				0.5,
+				0.5,
+				0.0,
+				1.0
+			]
+		},
+		{
+			"actual_rgba": [
+				1.0,
+				0.0,
+				0.0,
+				1.0
+			],
+			"case": "rear_skin_shading_cannot_recolor_cloth",
+			"error": 0.0,
+			"expected_rgba": [
+				1.0,
+				0.0,
+				0.0,
+				1.0
+			]
+		}
+	],
+	"tolerance_rgba_vector": 0.02
+}

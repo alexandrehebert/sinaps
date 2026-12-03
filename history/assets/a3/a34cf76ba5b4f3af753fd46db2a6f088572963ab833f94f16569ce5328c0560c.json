@@ -1,0 +1,41 @@
+{
+  "id": "r21-14-snake-bandana-head-lock-v13",
+  "order": "21.14",
+  "title": "Snake v13: keep the bandana attached to the head through turns",
+  "summary": "Use the skull socket, heading and width for the collar in every direction, and draw its near rim over the body join.",
+  "details": [
+    "The previous collar followed the local body-path tangent in profile and blended onto the skull in rear views. Those competing frames could disagree during a turn even though geometry stayed continuous at infinitesimal view changes. The collar now remains entirely in the interpolated head frame; its existing 16 paintings use the skull heading. Only trailing fabric receives secondary motion.",
+    "The center projects 4 px behind the skull socket in profile and 8 px into the visible shoulder in rear views. The near fabric rim draws after the head, with the original painted opening revealing the skull. This covers the skin/skull join while preserving face pixels, the continuous body, growth and bandana visibility behavior. No source artwork or prompts were modified.",
+    "The original 64-heading capture and trial A are retained. Trial A put every collar 8 px into the skull and pushed the front wrap too far onto the crown; the final head-local profile/rear projection corrects that placement. Final sheets show 64 headings and 96 curved dressed/bare poses; the 36.5-second replay shows both turn orders with feeding.",
+    "All 17 Godot suites pass, including 1,944 all-heading attachment states, 752 view-boundary states, 408 dressed/bare states and 183 skin joins. Native checks find at least 357 opaque fabric/skin overlap pixels per pose and zero changes across 117,375 protected face/muzzle samples. Visual inspection of direction/route sheets, representative replay frames and the decoded movie proof found no obvious collar detachment. These checks do not grant artistic approval or real-phone acceptance. Independent read-only review checked the attachment contract and native sheets.",
+    "Restricted execution hit the documented macOS system certificate error and unavailable H.264 encoder. The repository launchers and video encoder succeeded outside the sandbox. Temporary PNG recording frames are encoding intermediates; the retained native sheets, encoded replay, decoded proof and reports are the review artifacts. No commit, push or deployment was requested or performed.",
+    "Alexandre subsequently rejected this visual result on November 29, 2026: the supplied screenshots show the bandana crossing the skull and wrapping poorly around the neck despite the passing attachment metrics. The v14 revision replaces the separate fitting with cloth derived from assembled head/neck masters and also addresses the bare neck join."
+  ],
+  "status": "rejected",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/tests/test_snake_skin_cloth.gd",
+    "epsilon/tests/capture_snake_bandana_lock.gd",
+    "epsilon/COORDINATION.md",
+    "epsilon/PLAN.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/art/previews/round-32-head-locked-bandana",
+    "epsilon/art/previews/round-32-head-locked-bandana/README.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_bandana_lock.gd --audio-driver Dummy -- --baseline",
+      "epsilon/tools/godot.sh --headless --path epsilon --quit-after 600 --script res://tests/test_snake_skin_cloth.gd",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-32-head-locked-bandana/engine-checks epsilon/tools/check_godot.sh > /tmp/sinaps-bandana-suite-v13.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_bandana_lock.gd --audio-driver Dummy -- --record",
+      "SWIFT_MODULECACHE_PATH=/tmp/sinaps-bandana-swift-cache swift -module-cache-path /tmp/sinaps-bandana-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-bandana-lock-v13 epsilon/art/previews/round-32-head-locked-bandana/bandana-turns-v13.mp4 24",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py' > epsilon/art/previews/round-32-head-locked-bandana/history-tool-tests.txt 2>&1",
+      "python3 -m unittest discover -s tools -p 'test_*.py' > epsilon/art/previews/round-32-head-locked-bandana/factory-tool-tests.txt 2>&1",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session bandana-head-lock-v13"
+    ],
+    "outcome": "All 17 Godot suites, 160 native pixel poses and 27 history/factory tooling tests passed. The H.264 replay was encoded from 876 frames at 640 x 320, 24 fps, 36.5 seconds; dimensions, duration and a decoded proof were verified. Native checks run on macOS Godot 4.6.3 at the approved 48 px cell scale. Head-space attachment and cloth/skin overlap pass the measured checks; artistic approval, live steering/collision integration, packaged Web and real-phone validation remain open. History build and the scoped delivery gate passed."
+  }
+}

@@ -1,0 +1,29 @@
+# Working in SINAPS
+
+## Project boundaries
+
+- **Epsilon is the current version of SINAPS.** Unless Alexandre explicitly names another version, use [Epsilon's README](epsilon/README.md) and [plan](epsilon/PLAN.md) for project work, status, and next steps.
+- Epsilon is the current Godot project and contains the approved visual reference. Zeta is a separate Phaser and TypeScript browser prototype, with its own [instructions](zeta/AGENTS.md). Its presence does not change the current version or the default plan.
+- Preserve earlier versions, source artwork, exact generation prompts, and changes from other tasks. Version new visual iterations. Commit, push, or deploy only when requested.
+- Delegate independent lots such as biome art. Assign distinct files to each implementer. The coordinator owns shared indexes and manifests and records the checks actually run.
+
+## Development history
+
+- Keep [the main changelog](CHANGELOG.md) and [one page per change](history/README.md) current as part of completing project work, including documentation changes. The history is in English.
+- Save each new artwork or capture iteration under a new version name. Record all generated images and movies, exact prompts, relevant edited sources, and the checks actually run. Keep concepts, artistic approval and implementation checks distinct.
+- Add a new `history/entries/` record with `python3 history/tools/history.py add`, or create the metadata and run `build`. Historical pages display immutable snapshots; never replace an earlier snapshot or silently refresh its files from the current export. Dates and retrospective descriptions must follow evidence.
+- Run `python3 history/tools/history.py check` after recording a change. See the history guide for the complete workflow. Older versions remain preserved inputs, and Epsilon remains the current project.
+
+## Epsilon conventions
+
+- The approved fixed scene is **Twilight Forest v10**. Use its camera, pose, and grid scale for visual comparisons. Treat game rules, fixed sprites, animated studies, artistic approval, and platform verification as separate milestones. [Approved reference](epsilon/art/previews/round-17-arena/reference-pose/README.md)
+- The world is 2D, with a grid and a dynamic joystick. The player customizes the bandana. Clearing and Twilight Forest are separate biomes. [Game design](epsilon/GAME-DESIGN.md)
+- Follow the first game illustration for Charlie's anatomy and the approved Godot scene for rendering. Keep fitted head, neck, bandana, body, and tail on a shared master before separating layers. Check joins in motion, including midway through a turn. [Coordination](epsilon/COORDINATION.md)
+- Center food by the bounding rectangle of its main volume. Leaves, feelers, outlines, and shadows sit outside that measurement. Allow visual overflow. Keep ordinary food at one tile, one point, and one segment of growth, with eight appearances per produced biome. [Food and biomes](epsilon/FOOD-AND-BIOMES.md)
+- Use the project image-generation workflow for new bitmap art or art retouching. Keep original prompts and outputs traceable. Use export scripts for cropping, calibration, packing, and comparison. [Art direction](epsilon/ART-DIRECTION.md) · [Art archive](epsilon/art/README.md)
+
+## Verification
+
+- Run `epsilon/tools/check_godot.sh` after changing Epsilon scripts or exports. Record native captures when work changes the rendering. Run Zeta's checks for Zeta changes.
+- For graphical Godot launches from Codex on macOS, use the repository launcher outside the restricted sandbox. A prior sandboxed launch aborted during macOS application initialization. Check the live process and log before reporting success or opening a duplicate.
+- Keep Godot logs in the project's launcher log directory. If headless verification hits the macOS system CA access error in the restricted sandbox, rerun using the permitted outside-sandbox launcher. [Epsilon verification and launch notes](epsilon/PRODUCTION.md#verification)

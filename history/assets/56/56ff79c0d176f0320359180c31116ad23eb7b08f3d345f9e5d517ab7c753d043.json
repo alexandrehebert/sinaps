@@ -1,0 +1,25 @@
+{
+	"failures": [],
+	"kind": "static visual trial only",
+	"passed": true,
+	"source_sha256": {
+		"res://presentation/charlie2d/head_led_heading_views.gd": "5692433145e995df566492e854d3b06638caa0d449b432148989661fa1020486",
+		"res://presentation/charlie2d/head_led_height_profile.gd": "aea186f6588dd8ba1f754ae1092e7ae0127b01f969ddd0f7bf5edc08145cc25e",
+		"res://presentation/charlie2d/head_led_organic_motion.gd": "4b4b62e6921347f44b54dead6c048947a21ee5ad576da7983080ab1c00738c31",
+		"res://presentation/charlie2d/head_led_palette.gd": "794dee464e30dbb4207c9caa3e54bebeb355c75865043c75b95502b66f22f44a",
+		"res://presentation/charlie2d/head_led_palette.gdshader": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+		"res://presentation/charlie2d/head_led_path.gd": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e",
+		"res://presentation/charlie2d/head_led_rig.gd": "ac3980994625ca3835a2a37db81ed0c7f51d6b3f146075dec5abd4be5d1646e0",
+		"res://presentation/charlie2d/head_led_skin.gdshader": "a8a9d3b8e44d323cf4accc2b970c4976b4f6c6030dd6737295be4d6c7fc38e9c",
+		"res://presentation/charlie2d/head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+		"res://presentation/charlie2d/head_led_view_finish.gd": "811c58b44162eb57644caa854592e7e7de84d5803054df41a635dbbcbffb3726",
+		"res://presentation/charlie2d/head_led_workshop.gd": "943b8a317f8265632b91dee5e84fb638846162898fee80200eb7e02029cc3125",
+		"res://presentation/charlie2d/head_led_workshop.tscn": "745b9a51b50f05e1d613a9694cbf3a2f85e431aba21f8be99e4a57cacd2dbdfc",
+		"res://presentation/charlie2d/map_shadow.gd": "45a776337178ff145898dc99b1cf9a37a39a046804f81074a28b033928d7fb4a",
+		"res://presentation/charlie2d/map_shadow.gdshader": "b093ab81261b805da2094da9c6c941d9d8f7ee9d42855c84f9c7661b5d806bff",
+		"res://presentation/charlie_map_arena.gd": "0d93fbe4f74cf8463c82462017a2f3ce453de359a88ef4e640532527bbe49b4c",
+		"res://presentation/charlie_map_arena.tscn": "c5b8f3e605b10f0e10763bbd0d48ae96e28e81cc3938edb451a9b9fe8b0d199f",
+		"res://presentation/charlie_map_review.gd": "aa571635f97ce0d76838ad24f6069f11a29f4b4ebad94822dff660e37cd72c71",
+		"res://presentation/charlie_map_review.tscn": "0aa677fb28b2607d789cccb3eb8ba20ba7e3530f0644547122d72217beab0629"
+	}
+}

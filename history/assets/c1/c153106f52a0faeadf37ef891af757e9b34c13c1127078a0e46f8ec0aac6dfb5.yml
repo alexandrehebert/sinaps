@@ -1,0 +1,56 @@
+name: SINAPS quality
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+  merge_group:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  delivery-gate:
+    name: delivery-gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the revision being verified
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+
+      - name: Test immutable history tooling
+        run: python3 -m unittest discover -s history/tools -p 'test_*.py'
+
+      - name: Test delivery enforcement
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+
+      - name: Verify significant changes against their history
+        env:
+          QUALITY_EVENT: ${{ github.event_name }}
+          QUALITY_BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || github.event.before }}
+          QUALITY_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$QUALITY_EVENT" == "workflow_dispatch" ]]; then
+            python3 tools/factory.py verify --archive-only
+          else
+            if [[ -z "$QUALITY_BASE" || "$QUALITY_BASE" =~ ^0+$ ]]; then
+              QUALITY_BASE="$(git rev-parse --verify "${QUALITY_HEAD}^")"
+            fi
+            python3 tools/factory.py verify --base "$QUALITY_BASE" --head "$QUALITY_HEAD"
+          fi

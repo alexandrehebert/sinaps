@@ -1,0 +1,153 @@
+{
+  "animation" : "prepared_separate_layer_not_implemented",
+  "base_manifest" : "art\/exports\/mechanisms-v1\/manifest.json",
+  "entries" : {
+    "portal_blue_active" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : {
+        "fixed_registration" : true,
+        "frames" : [
+          "portal_blue_active-energy.png"
+        ],
+        "reduced_motion" : "freeze_energy_phase",
+        "status" : "static_key_pose_animation_later"
+      },
+      "aperture_bounds" : [
+        35,
+        42,
+        72,
+        69
+      ],
+      "aperture_mask" : "portal_blue_active-aperture.png",
+      "energy_image" : "portal_blue_active-energy.png",
+      "fitted_energy_rect" : [
+        46,
+        42,
+        53,
+        69
+      ],
+      "layer_order" : [
+        "rear_stone",
+        "energy_field",
+        "masked_charlie_cloth_bulge_and_shadow",
+        "front_stone"
+      ],
+      "review_composite" : "portal_blue_active-composite.png",
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source_rect" : [
+        174,
+        94,
+        536,
+        701
+      ],
+      "stone_image" : "art\/exports\/mechanisms-v1\/portal_blue_active-v3.png",
+      "stone_pixels" : "exact_from_mechanisms_v1",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "portal_orange_active" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : {
+        "fixed_registration" : true,
+        "frames" : [
+          "portal_orange_active-energy.png"
+        ],
+        "reduced_motion" : "freeze_energy_phase",
+        "status" : "static_key_pose_animation_later"
+      },
+      "aperture_bounds" : [
+        35,
+        42,
+        72,
+        69
+      ],
+      "aperture_mask" : "portal_orange_active-aperture.png",
+      "energy_image" : "portal_orange_active-energy.png",
+      "fitted_energy_rect" : [
+        46,
+        42,
+        53,
+        69
+      ],
+      "layer_order" : [
+        "rear_stone",
+        "energy_field",
+        "masked_charlie_cloth_bulge_and_shadow",
+        "front_stone"
+      ],
+      "review_composite" : "portal_orange_active-composite.png",
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source_rect" : [
+        1060,
+        95,
+        538,
+        700
+      ],
+      "stone_image" : "art\/exports\/mechanisms-v1\/portal_orange_active-v3.png",
+      "stone_pixels" : "exact_from_mechanisms_v1",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    }
+  },
+  "inactive_state" : "unchanged_empty_opening_no_active_energy",
+  "prompt" : "art\/source\/round-23-portal-warp\/prompt-v1.txt",
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "source" : "art\/source\/round-23-portal-warp\/source-v1.png",
+  "status" : "static_warp_centers_art_review_pending",
+  "transit" : "existing_threshold_and_masks_unchanged_full_body_transit_pending"
+}

@@ -1,0 +1,23 @@
+# Charlie neck-registered bandana — v1
+
+The current map adds a warm red bandana with a wrap, knot and two sewn cloth ends. **Bandana · B** toggles it on/off; **D** shows the neck center-to-knot attachment guide. The choice survives Arena/replay mode changes, restart, route/length changes and seeking. It starts enabled on the map; historical standalone workshops retain their bare defaults.
+
+[Native six-second turn movie](bandana-turns-v1.mp4) · [16-heading dressed/bare atlas](headings-dressed-above-bare-v2.png) · [Map controls](desktop-bandana-control-v2.png) · [One-cell stress pose](map-tight-length-1-v2.png) · [Reverse turn](map-route-1-dressed-v2.png).
+
+Each atlas tile shows a dressed 160×112 native crop above the same bare crop, four columns and four paired rows. The film has two three-second opposite-sense turn segments, at 0.7× simulation speed, 24fps and the unchanged native 744×764 map crop / 48px grid. No camera or artwork scaling is introduced. All 144 source PNGs are retained in [a CRC/SHA256-checked archive](native-frames-v1.zip); [codec/readback verification](bandana-turns-v1.json) establishes duration, dimensions and one decoded proof.
+
+## Attachment and rendering
+
+The collar samples the same flexible neck used by the body, 25px behind the leading skull. Eleven cross sections fit a 9px-long cloth wrap to the local curve, lift, taper and width modulation, with 0.5px thickness. The knot stays on the **negative local normal**, one fixed anatomical side. East projects it above the neck, South to the right, West below and North to the left; it travels continuously between those positions. It never switches root, mirrors or changes drawing order based on head yaw or the selected head image.
+
+The two ends share the knot root. Their screen-down gravity/rear-tangent directions stay bounded away from zero; full-angle knot rotation is periodic across the ±π seam. No cloth timer or random motion is added. The existing body remains the flexible neck, and the actual head alpha occludes the cloth. The whole-snake outline group includes the garment. Cloth visibility changes neither body/head geometry nor logical path/occupancy.
+
+The built-in image-generation tool produced [the original transparent component sheet](../../source/round-57-bandana/cloth-components-v1.png) from [this exact prompt](../../source/round-57-bandana/prompt-v1.txt). The retained exporter only crops measured gutters and calibrates with nearest sampling. [Runtime parts and crop manifest](../../exports/charlie-bandana-v1/manifest.json) preserve the derivation. Existing artwork, old garments and all historical masters remain intact.
+
+## Verification and review limits
+
+Native macOS Godot 4.6.3 Compatibility / Apple M1 Pro passes 16 paired heading checks, three paired map turns, one/two/six/ten-cell poses, exact paused pixels and exact on/off restoration. An independent visual/source review found no visible wrap gap, skull/face crossing or side-switch construction; Alexandre’s artistic approval remains open.
+
+All 18 required Godot suites and the current 495-pose map regression pass (226,887 checks / 204,435 triangles). The isolated exported resourcepack loads all cloth textures, moves the garment, toggles it and remembers the setting across mode changes. The initial pack lacked the existing whole-snake outline shader; the final explicit include contract adds it and the four new PNGs. Earlier failed probe logs are retained. Native loader comparison has a byte-identical 16-heading atlas and zero changed garment-region pixels in all three map turns. Whole-map before/after images differ in the tail because another task was updating its motion concurrently; that work is preserved and is not attributed to this garment.
+
+The [attachment sweep](attachment-checks-worker-v2.json) passes **1,611,398 checks / 24,052 poses**, including all 31 actual head-frame boundaries. The collar center and knot have zero measured error against the actual neck frame. Maximum cloth-vertex movement across a ±0.000001 rad head-frame boundary is 0.00013648 px. Coverage includes 0.5° heading sweeps, all three map routes, all five lengths, 0/6/12px lift, 0.25px turn-transition neighborhoods, scripted growth, pause/seek/toggle and actual wrapper signals/mode recreation. This sweep was run before the loader-only change; the final native and isolated-package checks cover that change. This is native desktop presentation evidence, not artistic acceptance, arbitrary playable steering/collision, feeding, browser/WebGL or real-phone verification. The deferred continuous jaw/belly seam remains a separate open item, including with the garment off.

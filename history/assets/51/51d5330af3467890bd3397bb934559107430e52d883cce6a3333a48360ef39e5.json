@@ -1,0 +1,24 @@
+{
+	"cell_size_px": 48,
+	"crop_px": [
+		400,
+		256
+	],
+	"failures": [],
+	"frames": 144,
+	"frames_per_second": 24,
+	"passed": true,
+	"paused_pixels_exact": true,
+	"renderer": "macOS",
+	"seek_pixels_exact": true,
+	"source_sha256": {
+		"res://presentation/charlie2d/head_led_organic_motion.gd": "bda19de578adad2c582a7583ce11af5004c4a9a4548096741d89268f97eac1ae",
+		"res://presentation/charlie2d/head_led_path.gd": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e",
+		"res://presentation/charlie2d/head_led_rig.gd": "bc7f8357dc08128011d01ab4550a10eef29ef009f42ed06ded629db6df9d3c8e",
+		"res://presentation/charlie2d/head_led_skin.gdshader": "a8a9d3b8e44d323cf4accc2b970c4976b4f6c6030dd6737295be4d6c7fc38e9c",
+		"res://presentation/charlie2d/head_led_tail_dynamics.gd": "6304ae372ee57c1eaae0d23a945eb904f0d95e20643b638e64a3f420d85e4bf6",
+		"res://presentation/charlie2d/head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+		"res://presentation/charlie2d/map_shadow.gd": "45a776337178ff145898dc99b1cf9a37a39a046804f81074a28b033928d7fb4a",
+		"res://presentation/charlie2d/map_shadow.gdshader": "b093ab81261b805da2094da9c6c941d9d8f7ee9d42855c84f9c7661b5d806bff"
+	}
+}

@@ -1,0 +1,36 @@
+{
+	"failures": 228,
+	"maximum_rgb_error": 0.81176470220089,
+	"native_canvas": [
+		744,
+		256
+	],
+	"samples": 417,
+	"samples_beyond_first_texture_repeat": 228,
+	"scope": "Actual long horizontal body shader RGB compared to approved source texels, with independently interpolated UVs; source-repeat check, not art approval.",
+	"tolerance": 0.00784313725490196,
+	"worst_sample": {
+		"actual_rgb": [
+			0.176470592617989,
+			0.309803932905197,
+			0.23137255012989
+		],
+		"screen": [
+			563,
+			122
+		],
+		"source_rgb": [
+			0.988235294818878,
+			0.941176474094391,
+			0.772549033164978
+		],
+		"source_texel": [
+			276,
+			21
+		],
+		"uv": [
+			1.84538173675537,
+			0.316666662693024
+		]
+	}
+}

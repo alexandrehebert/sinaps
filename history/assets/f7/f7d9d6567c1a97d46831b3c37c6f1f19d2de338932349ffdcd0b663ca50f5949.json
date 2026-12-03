@@ -1,0 +1,17 @@
+{
+	"exported_pack": "/tmp/sinaps-charlie-map-web-v1/index.pck",
+	"failures": [
+		"raw runtime file res://art/previews/round-01/a-twilight-v1.png",
+		"raw runtime file res://art/source/round-26-snake-heads/turnaround-24-v1.png",
+		"packaged map all resources load",
+		"head view family loaded frompack"
+	],
+	"isolated_project": true,
+	"limit": "Native resourcepack load, not a browser/WebGL or phone run.",
+	"passed": false,
+	"raw_runtime_sha256": {
+		"res://art/exports/snake-rig-v7/manifest.json": "67bc46c1502515398aa3dc4546178ce486a3d95962d657fa0a65cb73bb96b7c1",
+		"res://art/previews/round-01/a-twilight-v1.png": "",
+		"res://art/source/round-26-snake-heads/turnaround-24-v1.png": ""
+	}
+}

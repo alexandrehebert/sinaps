@@ -1,0 +1,145 @@
+{
+  "animations" : "not_delivered",
+  "cell_size" : 48,
+  "checks" : [
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        11,
+        28,
+        26
+      ],
+      "id" : "banana",
+      "source_rect" : [
+        133,
+        157,
+        224,
+        206
+      ],
+      "visible_pixels" : 406
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        27,
+        28
+      ],
+      "id" : "mango",
+      "source_rect" : [
+        562,
+        152,
+        211,
+        217
+      ],
+      "visible_pixels" : 644
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        28,
+        28
+      ],
+      "id" : "papaya",
+      "source_rect" : [
+        983,
+        138,
+        230,
+        233
+      ],
+      "visible_pixels" : 631
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        15,
+        10,
+        18,
+        28
+      ],
+      "id" : "pineapple",
+      "source_rect" : [
+        1437,
+        113,
+        180,
+        277
+      ],
+      "visible_pixels" : 435
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        28,
+        28
+      ],
+      "id" : "passion_fruit",
+      "source_rect" : [
+        136,
+        554,
+        214,
+        217
+      ],
+      "visible_pixels" : 666
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        28,
+        27
+      ],
+      "id" : "coconut",
+      "source_rect" : [
+        547,
+        536,
+        246,
+        235
+      ],
+      "visible_pixels" : 622
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        28,
+        28
+      ],
+      "id" : "beetle_tropical",
+      "source_rect" : [
+        969,
+        534,
+        238,
+        241
+      ],
+      "visible_pixels" : 523
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        21
+      ],
+      "id" : "katydid_tropical",
+      "source_rect" : [
+        1412,
+        575,
+        244,
+        180
+      ],
+      "visible_pixels" : 478
+    }
+  ],
+  "engine_review" : "not_run",
+  "frame_count" : 8,
+  "max_envelope" : 28
+}

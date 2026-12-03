@@ -1,0 +1,75 @@
+{
+  "body_diameter_proposal" : 26,
+  "cell_size" : 48,
+  "direction_scope" : [
+    "east"
+  ],
+  "frames" : {
+    "bandana_e" : {
+      "animation" : "static_only",
+      "collar_anchor_estimate" : [
+        17,
+        6
+      ],
+      "content_rect" : [
+        0,
+        0,
+        26,
+        20
+      ],
+      "image" : "bandana-e.png",
+      "sampling" : "nearest_uniform_no_redraw",
+      "scale" : 0.044905008635578586,
+      "size" : [
+        26,
+        20
+      ],
+      "source_rect" : [
+        1022,
+        220,
+        579,
+        450
+      ]
+    },
+    "head_e" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "content_rect" : [
+        2,
+        11,
+        44,
+        25
+      ],
+      "image" : "head-e.png",
+      "neck_attach_estimate" : [
+        5,
+        25
+      ],
+      "sampling" : "nearest_uniform_no_redraw",
+      "scale" : 0.060773480662983423,
+      "size" : [
+        48,
+        48
+      ],
+      "source_rect" : [
+        145,
+        202,
+        724,
+        414
+      ]
+    }
+  },
+  "limitations" : [
+    "Two replacement components only; body and tail remain in reference-charlie-v1.",
+    "Generated head 44x25 and cloth 26x20 do not exactly reach requested 44x30 and 26x24; aspect ratio preserved.",
+    "One idle East head and coral cloth; no four-direction animation library.",
+    "Neck and collar anchors are estimates requiring native overlap review."
+  ],
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "source" : "art\/source\/round-11-reference\/charlie\/source-v2.png",
+  "status" : "reference_static_art_review_pending"
+}

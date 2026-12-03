@@ -1,0 +1,151 @@
+{
+  "fps" : 12,
+  "frame_size" : [
+    320,
+    176
+  ],
+  "frame_spacing_px" : 13,
+  "frames" : [
+    {
+      "head_anchor" : [
+        208,
+        132
+      ],
+      "head_rail_distance" : 184,
+      "heading_degrees" : -0,
+      "index" : 0,
+      "tail_rail_distance" : 14,
+      "tail_tip" : [
+        38,
+        132
+      ],
+      "travel_px" : 0
+    },
+    {
+      "head_anchor" : [
+        220.99992766360685,
+        131.98958371008808
+      ],
+      "head_rail_distance" : 197,
+      "heading_degrees" : -1.1936620731892151,
+      "index" : 1,
+      "tail_rail_distance" : 27,
+      "tail_tip" : [
+        51,
+        132
+      ],
+      "travel_px" : 13
+    },
+    {
+      "head_anchor" : [
+        233.80234721610535,
+        129.97276597428163
+      ],
+      "head_rail_distance" : 210,
+      "heading_degrees" : -16.71126902464901,
+      "index" : 2,
+      "tail_rail_distance" : 40,
+      "tail_tip" : [
+        64,
+        132
+      ],
+      "travel_px" : 26
+    },
+    {
+      "head_anchor" : [
+        245.59852832972896,
+        124.60437596309123
+      ],
+      "head_rail_distance" : 223,
+      "heading_degrees" : -32.22887597610881,
+      "index" : 3,
+      "tail_rail_distance" : 53,
+      "tail_tip" : [
+        77,
+        132
+      ],
+      "travel_px" : 39
+    },
+    {
+      "head_anchor" : [
+        255.52848895340978,
+        116.27578771598672
+      ],
+      "head_rail_distance" : 236,
+      "heading_degrees" : -47.7464829275686,
+      "index" : 4,
+      "tail_rail_distance" : 66,
+      "tail_tip" : [
+        90,
+        132
+      ],
+      "travel_px" : 52
+    },
+    {
+      "head_anchor" : [
+        262.86830090887372,
+        105.59418387404949
+      ],
+      "head_rail_distance" : 249,
+      "heading_degrees" : -63.264089879028397,
+      "index" : 5,
+      "tail_rail_distance" : 79,
+      "tail_tip" : [
+        103,
+        132
+      ],
+      "travel_px" : 65
+    },
+    {
+      "head_anchor" : [
+        267.08286673711149,
+        93.338289983471384
+      ],
+      "head_rail_distance" : 262,
+      "heading_degrees" : -78.781696830488201,
+      "index" : 6,
+      "tail_rail_distance" : 92,
+      "tail_tip" : [
+        116,
+        132
+      ],
+      "travel_px" : 78
+    },
+    {
+      "head_anchor" : [
+        268,
+        80.398223686155035
+      ],
+      "head_rail_distance" : 275,
+      "heading_degrees" : -90,
+      "index" : 7,
+      "tail_rail_distance" : 105,
+      "tail_tip" : [
+        129,
+        132
+      ],
+      "travel_px" : 91
+    }
+  ],
+  "grid" : [
+    4,
+    2
+  ],
+  "note" : "Schematic guide only; gray ellipses do not prescribe final head silhouette or camera projection.",
+  "rail" : {
+    "body_length_px" : 170,
+    "corner_end" : [
+      268,
+      84
+    ],
+    "corner_start" : [
+      220,
+      132
+    ],
+    "radius" : 48,
+    "start" : [
+      24,
+      132
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "baseline_file_count": 220,
+  "unchanged_count": 215,
+  "outside_task_scope_concurrent_changes": [
+    "versions/epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "versions/epsilon/presentation/charlie2d/head_led_rig.gd",
+    "versions/epsilon/presentation/charlie2d/head_led_skin.gdshader",
+    "versions/epsilon/presentation/charlie2d/map_shadow.gd",
+    "versions/epsilon/presentation/charlie2d/whole_snake_outline.gdshader"
+  ],
+  "meaning": "Preserve these changes from other tasks. Bandana task did not edit or restore these paths. See worker-source-fingerprints-v1.json and current-map-checks-v3.json for loaded/source revision limits."
+}

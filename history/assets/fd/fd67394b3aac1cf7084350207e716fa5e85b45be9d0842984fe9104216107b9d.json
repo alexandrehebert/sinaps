@@ -1,0 +1,12 @@
+{
+  "test": "review-checks-lift10-v3.json",
+  "tested_matrix_lift_px": 10,
+  "passed": false,
+  "reversed_triangles": 601,
+  "degenerate_triangles": 0,
+  "ground_reference_error_px": 0.0,
+  "projected_attachment_error_px": 0.0,
+  "default6_reference": "review-checks-v2.json",
+  "recommendation": "Retain tested 6px subtle lift and remove the 10px choice unless projected-width curvature is corrected and independently revalidated. Static10px artwork capture alone is not evidence of safe moving mesh geometry.",
+  "runtime_changed_by_reviewer": false
+}

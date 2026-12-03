@@ -1,0 +1,4 @@
+{
+  "valid": false,
+  "reason": "Uniform array defaults unsupported. Initial headless geometry assertions passed but shader compilation failed; corrected before native capture. review-checks-v1.json is not clean engine acceptance. Final component revision v2 and native v1 are authoritative."
+}

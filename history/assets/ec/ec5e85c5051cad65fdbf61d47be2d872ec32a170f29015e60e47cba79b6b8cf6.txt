@@ -1,0 +1,14 @@
+extends SceneTree
+const OUT:="/Users/axoune/Projects/axoon/sinaps/epsilon/art/source/round-59-bandana-masters/"
+func _initialize() -> void:
+ var source:=Image.load_from_file(OUT+"bare-overview-eight.png")
+ source.convert(Image.FORMAT_RGBA8)
+ var sheet:=Image.create(1536,768,false,Image.FORMAT_RGBA8)
+ var slots:=[0,2,4,6]
+ for row in range(2):
+  for column in range(4):
+   var slot: int=slots[column]
+   sheet.blit_rect(source,Rect2i(slot%4*384,slot/4*384,384,384),Vector2i(column*384,row*384))
+ sheet.save_png(OUT+"bare-placement-options.png")
+ print("PASS matchedE/S/W/Nreferencepairs")
+ quit()

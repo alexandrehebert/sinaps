@@ -1,0 +1,9 @@
+{
+	"body_lengths": 901,
+	"checks": 637908,
+	"limits": "Profile continuity/monotonicity and visible first-pixel opening; native appearance checked separately.",
+	"maximum_floor_rounding_px": 0.994391751308666,
+	"maximum_join_derivative_error": 0.00000219478164347614,
+	"minimum_first_px_half_width": 0.954685686739499,
+	"passed": true
+}

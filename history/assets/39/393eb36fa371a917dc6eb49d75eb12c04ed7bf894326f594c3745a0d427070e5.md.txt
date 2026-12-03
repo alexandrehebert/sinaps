@@ -1,0 +1,30 @@
+# SINAPS Foxtrot
+
+Foxtrot is a separate Godot 4.6 prototype of Charlie in Moonwell Clearing. The first slice is a playable 12 × 9 Snake board with an original moonlit art direction and a deterministic replay. See the [architecture decision](../docs/decisions/0005-foxtrot-snake.md).
+
+The painted revision uses the original Foxtrot turnaround and concept as runtime art. Charlie travels with his head raised and dips toward fruit as he eats. See the [painted rig and plunge decision](../docs/decisions/0006-foxtrot-painted-head.md).
+
+## Play
+
+From the repository root, run `foxtrot/tools/Launch-foxtrot.command`, or open `foxtrot/project.godot` in Godot 4.6 and press F5. The macOS launcher uses `GODOT_BIN`, the Godot installation bundled locally under Epsilon, or `godot` on `PATH`.
+
+| Control | Action |
+| --- | --- |
+| Arrows or WASD | Steer and take over from the replay |
+| R | Start or restart a player round |
+| T | Restart the replay |
+| Space | Pause or resume |
+| B | Toggle Charlie’s bandana |
+
+Swipe steering is implemented. Physical touch devices are still to be checked.
+
+## Review
+
+- [Gameplay replay](art/review/moonwell-replay-v5.mp4) and [gameplay still](art/review/moonwell-gameplay-v5.png).
+- [Raised approach, dip, contact and recovery](art/review/charlie-plunge-v5.png), captured from one fruit pickup.
+- [Eight runtime headings](art/review/charlie-runtime-directions-v5.png), clockwise from East, with East at the top left.
+- [Dressed and bare sprite preparation](art/review/charlie-painted-source-v1.png) and [runtime bandana comparison](art/review/bandana-fit-v5.png).
+- [Original Moonwell concept](art/source/charlie-moonwell-concept-v1.png) and [prompt](art/source/charlie-moonwell-concept-v1.txt).
+- [Original turnaround](art/source/charlie-turnaround-guide-v1.png) and [prompt](art/source/charlie-turnaround-guide-v1.txt). The eight runtime heads and their cloth layers are cut from this image. The moving body uses scale and scute paint from the original Moonwell concept.
+- [Original clearing plate](art/source/moonwell-plate-v1.png), [prompt](art/source/moonwell-plate-v1.txt), and [registered runtime plate](art/runtime/moonwell-plate-v1.png).
+- [Prototype plan](PLAN.md) and [painted revision delivery record](../history/changes/foxtrot-02-painted-plunge.md).

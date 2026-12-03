@@ -1,0 +1,192 @@
+{
+	"added_outer_pixels": 9985,
+	"comparison_states": 19,
+	"failures": [],
+	"head_outer_pixels": 1609,
+	"headings": [
+		{
+			"head_outer_pixels": 48,
+			"heading": 0,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 49,
+			"heading": 1,
+			"tail_tip_outer_pixels": 24
+		},
+		{
+			"head_outer_pixels": 49,
+			"heading": 2,
+			"tail_tip_outer_pixels": 24
+		},
+		{
+			"head_outer_pixels": 53,
+			"heading": 3,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 54,
+			"heading": 4,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 54,
+			"heading": 5,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 50,
+			"heading": 6,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 44,
+			"heading": 7,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 44,
+			"heading": 8,
+			"tail_tip_outer_pixels": 24
+		},
+		{
+			"head_outer_pixels": 43,
+			"heading": 9,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 48,
+			"heading": 10,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 54,
+			"heading": 11,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 54,
+			"heading": 12,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 48,
+			"heading": 13,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 48,
+			"heading": 14,
+			"tail_tip_outer_pixels": 24
+		},
+		{
+			"head_outer_pixels": 46,
+			"heading": 15,
+			"tail_tip_outer_pixels": 24
+		},
+		{
+			"head_outer_pixels": 49,
+			"heading": 16,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 49,
+			"heading": 17,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 52,
+			"heading": 18,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 53,
+			"heading": 19,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 59,
+			"heading": 20,
+			"tail_tip_outer_pixels": 21
+		},
+		{
+			"head_outer_pixels": 59,
+			"heading": 21,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 49,
+			"heading": 22,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 51,
+			"heading": 23,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 48,
+			"heading": 24,
+			"tail_tip_outer_pixels": 24
+		},
+		{
+			"head_outer_pixels": 49,
+			"heading": 25,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 56,
+			"heading": 26,
+			"tail_tip_outer_pixels": 23
+		},
+		{
+			"head_outer_pixels": 56,
+			"heading": 27,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 51,
+			"heading": 28,
+			"tail_tip_outer_pixels": 21
+		},
+		{
+			"head_outer_pixels": 47,
+			"heading": 29,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 47,
+			"heading": 30,
+			"tail_tip_outer_pixels": 22
+		},
+		{
+			"head_outer_pixels": 48,
+			"heading": 31,
+			"tail_tip_outer_pixels": 23
+		}
+	],
+	"headings_checked": 32,
+	"interior_changes": 0,
+	"limits": "Native macOS food-recipe comparison; art approval, Web/phone acceptance remain separate. Tail geometry, source artwork and inner head paint stay unchanged; outer alpha intentionally grows by the food border.",
+	"maximum_alpha_error": 0.00266051495331032,
+	"maximum_rgb_error": 0.00205133110284805,
+	"native_tile_px": 48,
+	"passed": true,
+	"recipe": {
+		"alpha_cutoff": 0.55,
+		"lower_opacity": 0.84,
+		"side_opacity": 0.6,
+		"tint": "#211426"
+	},
+	"renderer": "Apple M1 Pro",
+	"source_sha256": {
+		"arena_raster.gd": "cdacf63bad5c07d533de8acef45a2c7460dbad5a6d3136a7e2aa313918e5d063",
+		"head_led_palette.gdshader": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+		"head_led_rig.gd": "ac3980994625ca3835a2a37db81ed0c7f51d6b3f146075dec5abd4be5d1646e0",
+		"head_led_skin.gdshader": "a8a9d3b8e44d323cf4accc2b970c4976b4f6c6030dd6737295be4d6c7fc38e9c",
+		"head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+		"whole_snake_outline.gdshader": "97fa8a4eb9d700bc2378f32fd38285caf84cf5ec3eace8c124af8801e744bab3"
+	},
+	"tail_tip_outer_pixels": 728,
+	"unexpected_pixels": 0
+}

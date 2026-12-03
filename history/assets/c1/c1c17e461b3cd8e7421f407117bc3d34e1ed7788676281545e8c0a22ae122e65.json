@@ -1,0 +1,145 @@
+{
+  "animations" : "not_delivered",
+  "cell_size" : 48,
+  "checks" : [
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        12,
+        28,
+        23
+      ],
+      "id" : "beetle_copper",
+      "source_rect" : [
+        111,
+        146,
+        255,
+        205
+      ],
+      "visible_pixels" : 475
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        20
+      ],
+      "id" : "locust_pale",
+      "source_rect" : [
+        523,
+        138,
+        273,
+        195
+      ],
+      "visible_pixels" : 387
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        19
+      ],
+      "id" : "mealworm_sand",
+      "source_rect" : [
+        995,
+        164,
+        226,
+        157
+      ],
+      "visible_pixels" : 336
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        21
+      ],
+      "id" : "mouse_sand",
+      "source_rect" : [
+        1399,
+        131,
+        282,
+        215
+      ],
+      "visible_pixels" : 430
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        22
+      ],
+      "id" : "gecko_dune",
+      "source_rect" : [
+        119,
+        581,
+        238,
+        184
+      ],
+      "visible_pixels" : 439
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        12,
+        28,
+        24
+      ],
+      "id" : "date",
+      "source_rect" : [
+        558,
+        577,
+        217,
+        188
+      ],
+      "visible_pixels" : 511
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        12,
+        10,
+        23,
+        28
+      ],
+      "id" : "prickly_pear",
+      "source_rect" : [
+        1017,
+        559,
+        177,
+        214
+      ],
+      "visible_pixels" : 508
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        12,
+        10,
+        23,
+        28
+      ],
+      "id" : "fig_desert",
+      "source_rect" : [
+        1448,
+        556,
+        179,
+        218
+      ],
+      "visible_pixels" : 464
+    }
+  ],
+  "engine_review" : "not_run",
+  "frame_count" : 8,
+  "max_envelope" : 28
+}

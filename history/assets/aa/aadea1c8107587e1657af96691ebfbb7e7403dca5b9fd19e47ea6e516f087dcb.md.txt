@@ -1,0 +1,34 @@
+# Working in SINAPS
+
+## Project boundaries
+
+- **Epsilon is the current version.** Use [its README](epsilon/README.md), [plan](epsilon/PLAN.md) and [scoped instructions](epsilon/AGENTS.md) unless Alexandre names another version. Zeta is a separate Phaser prototype with its own [instructions](zeta/AGENTS.md).
+- Preserve previous versions, exact source artwork and prompts, immutable history, and changes from other tasks. Commit, push, deploy and send external messages only when requested.
+- User instructions take precedence. Apply the nearest scoped `AGENTS.md` in addition to these repository rules.
+
+## Start substantive work
+
+1. Use the [SINAPS delivery skill](.agents/skills/sinaps-delivery/SKILL.md) for changes to code, artwork, tools, configuration or documentation. Read-only questions and status reports do not create a change record.
+2. Before edits, run `python3 tools/factory.py start <task-id>`. When tasks share a checkout, declare owned paths with repeated `--scope` globs, covering related code, docs and generated media. Keep the original starting hashes in `.factory/work/`; do not reset a baseline after editing. Local scopes separate concurrent work, while CI always checks the full commit.
+3. Identify the intended result, acceptance checks and affected files from the current plan. Keep the work within the user's request. Create a short architecture decision record only when a lasting cross-cutting choice needs its rationale preserved.
+
+## Completion contract
+
+- A significant change requires a **new** English [history entry](history/entries/) and its generated page in [the main changelog](CHANGELOG.md). The first gate conservatively treats maintained file changes as significant. Group related small fixes in the same coherent task entry.
+- Snapshot all changed maintained sources and generated images, movies, prompts and useful reports in that new entry. Record deleted paths in `removed`, and the actual checks and limits in `verification.commands` and `verification.outcome`. Keep concepts, passing tests, artistic approval and platform verification separate.
+- Update the affected design documentation and plan status. Use new version names for visual iterations. Never rewrite an older snapshot or reassign its recorded asset bytes to a newer state.
+- Run appropriate component checks, then `python3 history/tools/history.py build` and `python3 tools/factory.py verify --session <task-id>`. A failing gate means delivery is incomplete. Fix the issue or report the concrete remaining blocker; do not claim completion.
+- Include the result, checks actually run, any material limitation and the new change-page link in the final response. Do not wait for extra permission to complete these routine steps.
+
+## Delegation and integration
+
+- Delegate independent lots with distinct file ownership. Workers report changed files, actual checks and unresolved issues. They do not regenerate shared history or edit shared manifests unless assigned that ownership.
+- The coordinator integrates the result, reviews shared contracts, owns indexes/manifests and records the complete change. A worker's successful check does not replace integration checks or visual review.
+- Use an independent review for cross-cutting contracts or complex changes when it adds confidence. Routine small edits do not require a fixed number of agents or repeated test runs.
+
+## Verification and workflow
+
+- [Epsilon instructions](epsilon/AGENTS.md) define Godot checks, native captures and the macOS launcher rule. [Zeta instructions](zeta/AGENTS.md) define its asset, test and build commands.
+- Run `python3 -m unittest discover -s history/tools -p 'test_*.py'` for history tooling and `python3 -m unittest discover -s tools -p 'test_*.py'` for factory tooling.
+- The [factory guide](docs/engineering/FACTORY.md) is the canonical delivery workflow and phased roadmap. The [history guide](history/README.md) explains recording and rebuilding pages.
+- Pull-request CI runs the delivery gate. Remote merge blocking additionally needs the named check required in repository rules; do not claim those settings are active without checking them.

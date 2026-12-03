@@ -1,0 +1,14 @@
+{
+	"checks": 18537,
+	"cycle_samples": 2400,
+	"different_successive_cycle_samples": 2308,
+	"failures": [],
+	"limits": "Deterministic distance-driven presentation checks; derivatives hold supplied curvature fixed. No art approval or gameplay collision acceptance.",
+	"maximum_half_px_travel_step_px": 0.13042202291929,
+	"maximum_spatial_derivative_error": 0.0000802561254516013,
+	"middle_body_rms_px": 0.407944290649727,
+	"normal_length_tail_rms_px": 2.46440201559455,
+	"passed": true,
+	"sampled_maximum_offset_px": 2.95113073437208,
+	"tail_to_body_rms_ratio": 6.0410258755418
+}

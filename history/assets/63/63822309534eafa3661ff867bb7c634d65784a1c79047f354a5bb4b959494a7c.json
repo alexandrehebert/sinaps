@@ -1,0 +1,39 @@
+{
+	"method": "Nearest-only pixel-density preview. Each generated4x2sheet is calibrated to768x384(192px percell), matching the source reference tile density. This is not sprite registration or source-pixel identity.",
+	"passed": true,
+	"pose_slots": 32,
+	"sheets": [
+		{
+			"original_size": [
+				1774,
+				887
+			],
+			"source": "assembled-masters-01-v1.png",
+			"source_sha256": "6302f8a9f1458bf5531f61748e39517ee89aff66d185e10e173df829f2738b00"
+		},
+		{
+			"original_size": [
+				1774,
+				887
+			],
+			"source": "assembled-masters-02-v1.png",
+			"source_sha256": "056713fa75f43194bd211f813853510399c448fec3287803de5b01d9128255ed"
+		},
+		{
+			"original_size": [
+				1774,
+				887
+			],
+			"source": "assembled-masters-03-v2.png",
+			"source_sha256": "251a30b811355fefdbfb11c1a2febec4cc30469ba3450dba217365a0a3ae8f60"
+		},
+		{
+			"original_size": [
+				1774,
+				887
+			],
+			"source": "assembled-masters-04-v1.png",
+			"source_sha256": "fe491dded340a597197b061f4f6e7cfff8ee6741b67a3d99c15d19b07bc9ab86"
+		}
+	]
+}

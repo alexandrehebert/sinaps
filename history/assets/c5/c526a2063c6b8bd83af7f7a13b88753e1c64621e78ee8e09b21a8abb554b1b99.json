@@ -1,0 +1,841 @@
+{
+  "passed": true,
+  "count": 167,
+  "files": [
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-000.png",
+      "sha256": "1da804b5c468e692a77e4b19978173c631ae7634f219daf0e3fc5baa17f1634a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-015.png",
+      "sha256": "3b255782091d30d7d7b851a56674d42a4364c642890320de2c7e6d032877847f",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-030.png",
+      "sha256": "0314fbb4c94755974eed756a85064e37f969a21849944ea9b04876dd0783db9c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-045.png",
+      "sha256": "b568f68b3dd33619cb7b9bd455997cbb9bc514f3e732891ae26757e5437edae6",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-060.png",
+      "sha256": "b62bb40340280d427f701e6d49c890450681cf55565749cfab0b47be177ad072",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-075.png",
+      "sha256": "aff5defa36a6c30e636a7efa902959fca2d7e6ef1ee7cab9a802706ac6f32003",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-090.png",
+      "sha256": "dd34195bcfc024bc983f4b2d9b0521b808afee188397a2d7d60df00aa84c67d4",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-105.png",
+      "sha256": "954defb4161d07684d95a63a05204e153d779b225fcf9117de61d5dd00213520",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-120.png",
+      "sha256": "8f241f42dcf03a4d5036151e429aa5f42616f3df22294da6ef2ec432aa32d7fe",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-135.png",
+      "sha256": "b350861a7bccea3fc635ca9317dae500277a52b6cff2b1e25a0ae6cd9955190c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-150.png",
+      "sha256": "04fe5fe982f1534a49d21f5618c9934742918f8cbaaff6dc196bba3f8e51812e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-165.png",
+      "sha256": "87e153f2747d70da7673f2a8f5af70832ca9d216632eb6edaa092372eb16bf24",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-180.png",
+      "sha256": "01c575ab0015f6be427c75441bd2dd9763f767534e174b809c5268d4911e6a42",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-195.png",
+      "sha256": "8fe92701febc83b73aa768c47200bf832722ea198fbc10283470af627adba50a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-210.png",
+      "sha256": "489bb4775b014f1a7eff6692d98530c2e3306d2b461a51fe888991aab539afdc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-225.png",
+      "sha256": "ec28d7bcb11211c8f8d5178648e65e22e743d996dd5811f6645fe95fdc227e1b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-240.png",
+      "sha256": "62a8d90d860ff29e42936efc74ab9497d0bb44c885706c4a6ecfd40936448c26",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-255.png",
+      "sha256": "afa53682f3476546d69adf8be64a5bffdb2c40499834d8ac42303796ca67c300",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-270.png",
+      "sha256": "24453d707d5955c15ce4d22664c80b056014a11334a6937ac14d341d2b531a9e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-285.png",
+      "sha256": "f8fc0ed1f1359a756f7849a18454e730b9a1dd627535c3ac5139cd2c28d20584",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-300.png",
+      "sha256": "ee4a8c70c21c6e077a7bbe56a54551e3d9665f1d14f0e91c4d4f5bc5a4e2b2c3",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-315.png",
+      "sha256": "b2dbd5841451d0fd76719bc7f821a38821af8121465c1110a5da2f1d3cd6607d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-330.png",
+      "sha256": "536e9c401834552577865c5f2f3cb0523dbddd6ee71b128f8ab1630c92190470",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v1-345.png",
+      "sha256": "59ca17b672c9f15548d4bab8b0f13bc6579cd2d490b89e092279c9a3def48536",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-000.png",
+      "sha256": "ef080d1c0c8bab58ac11bb7b4305d2e4df603bc206cc320a370c3ab5dda13324",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-015.png",
+      "sha256": "5aad9cc71d9d729d85cc48f05114a0eeb17f9ad3c3b953612207483af25bc4c0",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-030.png",
+      "sha256": "b8b62350c51e43800f2b94a7838e1c6c32c782d7d1a32fa7b19a74fa3e032c89",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-045.png",
+      "sha256": "be5c8928be0ada249bb7ae411bf23eb59ff97ca3a45cd7705c7bc9e74d6d68a2",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-060.png",
+      "sha256": "42c2a40f208d4e269a320ed8d56c8aacec68aa6e7a5fe345d3d225fbf8deee2d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-075.png",
+      "sha256": "db708e9c1f5890acdb74aa5635abfd4b1ae65cf49876edb6330538859dd59bdc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-090.png",
+      "sha256": "3aa117e31703b1f14e5bf1b98ff6b373e62f4d60ade1afc2ede0a059aa570669",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-105.png",
+      "sha256": "6b307421e9eb57e5964e72ff87cb481732e7d3ea1ed1b40617456c11f05c453e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-120.png",
+      "sha256": "715ac4616289e79460cc56382cd1720227576d6a4bc9562ee59b949dd3e05d24",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-135.png",
+      "sha256": "3882ec5535ee45fe5b1bcead4ed56f9a95d9d48d939edd793b99ed0c38cb3d49",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-150.png",
+      "sha256": "cda7080ce5f0d83f17de15af1411ba33a7326e068b2fc879a2399054bfd3cc24",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-165.png",
+      "sha256": "aaed0fbe967d27b6b851dd977feb30346c12a6ecbdf727922446e6fa46781350",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-180.png",
+      "sha256": "c742e218b84194ec7eda66e5fd22d495db9fc35c363935be735685fd238c449b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-195.png",
+      "sha256": "02cb22801e5e26ddb70c953243062fdbecec22cd1194f5ad85ec23c32c970365",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-210.png",
+      "sha256": "01133f6d2957f1f6b5f09817d88f2aae9e4a5242a55b1d20e42f5510e9b4590c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-225.png",
+      "sha256": "01eece047921b0e7159499a14565cd2314db0fc67be42f8454784bb5869cd94c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-240.png",
+      "sha256": "c756834e52701e32df0879c6e00ff99411cd43b02ab862f3bba60102c55b49ff",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-255.png",
+      "sha256": "dbdb4515e151a8e22af94cee8c4abcad63b48b543ebcd3160897e2941416e29a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-270.png",
+      "sha256": "d767b366ace0d4eeee949d908875a9e1ea1fd793ae867fd1e857e137e46f75ac",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-285.png",
+      "sha256": "a89c45b789e6efdffd5c8c465e22279d482da41e5d5ed1a29bcf778ef38c577c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-300.png",
+      "sha256": "60aa416b1b44e4fbc88e02e3d90321e65e281d3118b0713c17f31f8edf407e02",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-315.png",
+      "sha256": "9dd0fe855046c29ea54eed38aeed6f9a76d45d9a1f4db8ef12573c8deb1ef62e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-330.png",
+      "sha256": "1f315a0afeb4aba5aaaca12268f4ab7dc102ccda00d39f1221fb24d2ac995b14",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-345.png",
+      "sha256": "7aef8f3d17cbb13fc92a1146a7151b9224e05cfe1179ab6cce7507ce5997baa6",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v3-000.png",
+      "sha256": "1ea5a71541400b099fbd8460748a80e48867b776551b6b2b433c70ec21098dcf",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-000.png",
+      "sha256": "c9507f3f062e25d20639314035f3dc60420b643dc62b7b03b9576033bbe21011",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-015.png",
+      "sha256": "b94b56cae0111d557c84f27eb6cd31092fa73ba844b5f35189387a36aed0f169",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-030.png",
+      "sha256": "eca65c2be2d5a77a6adc14a799c6efb10bdfb58d9f62ce1b9c88e93d15cd396a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-045.png",
+      "sha256": "b0c9aa40448bc919a0f07ca95751a7d730301e5a8005d3e5b9d19787308ea2cb",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-060.png",
+      "sha256": "2fa15cf5addf697da914ab65bc7ce4031f6141ee37d061c5361b035fa9f0325d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-075.png",
+      "sha256": "456b261102bef61d8af3b04bf99fd071f9003434cb25efbadc01eb493e2340e4",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-090.png",
+      "sha256": "f6cbf9df3f441346da44084e8b8cc12250afb4ebc9a61e91b80650400ee51d94",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-105.png",
+      "sha256": "a099183af50150d8813c97110e0dafc96ebe529e86aee637fb52cf886bddfd21",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-120.png",
+      "sha256": "e758d07c85abcfce2f64cef7753e62357a154eff3c71b22fcd75ea5805037567",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-135.png",
+      "sha256": "170141b6eb60c58d74e92fe86504a56d4ad390d86291b3e7d65926d230227eee",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-150.png",
+      "sha256": "8fa21ab6b84681d8c203868f1e7df7fab59352244c72d7758a77085fb698357b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-165.png",
+      "sha256": "665a10d67510f8bf4d332d8ab0b2f4ba5bd7efc294d8d337468bd31c27b80281",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-180.png",
+      "sha256": "545cf1d099f6a7e228dfd927e17d254a91c11225740f0da5457439995cbde34a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-195.png",
+      "sha256": "f1900c30147315d4fe01833b713399997ff15b703032ff31f8fc256171bbee17",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-210.png",
+      "sha256": "2a5e9a6b4ca63bc3e3a6ff8d789f3651304b085f2dffb2ead3484b57edcfe4ad",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-225.png",
+      "sha256": "e46a8cd4719eff238d48835fffe3a2580cf6363b5015ec1f5e5b156816324faf",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-240.png",
+      "sha256": "07b0893cafac1e5a78f0e9299e4c6772e6908556371f2b088ccfd50ef3d9953a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-255.png",
+      "sha256": "f34dae26b8b517777725c5e799316050a59dd76e069c5b2af910363bd3628524",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-270.png",
+      "sha256": "00b9688b7c374600ca726a1885de1a9b55e55158b9fcd74d96934b41be880f75",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-285.png",
+      "sha256": "45e2d08f229a184bf0879141d9c83f2bbb918760b6a59f83b1045b2816158b0b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-300.png",
+      "sha256": "3d665f7a010f9027a9bebca4217671be2a26cc3bcafc1ee24543fe56f7d2873e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-315.png",
+      "sha256": "21458774e39ac405a079c1dd6597982541b8517d2fac4bdca10af21cc86e52ed",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-330.png",
+      "sha256": "f74a0d41c0772ff5ad5c8fd3344c57fe080ece6bb460ef0e5a4c0d175a9d43e0",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/front-v4-345.png",
+      "sha256": "4cf4f8cbac17610171267e7c9191f224251ebceb2e38033724762b4e708fff7d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/manifest-v1.json",
+      "sha256": "2d3686365f5eda6d4bf2452c446b4de75c2a4a22d2745d6216e45b67d342da36",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/manifest-v2.json",
+      "sha256": "69419c0749d14b66a3d7c30d93302d9d21ce24c7c7971f575172edfcefaf6ca5",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/manifest-v4.json",
+      "sha256": "7e709898cd59372e44d86074c35a991e3ec810f470fa8a3d48722031ece839f3",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/manifest-v5.json",
+      "sha256": "4df70a083b96cadcd1a02e24c28724da6c09d35e302f36153c19c687975398e2",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/manifest-v6.json",
+      "sha256": "fc3f48aa2a6ece7b315b25a439cec2c1d0c0197f202f8527c2d0d7a13e16cf6b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/charlie-2d-perspective-v2/manifest.json",
+      "sha256": "fc3f48aa2a6ece7b315b25a439cec2c1d0c0197f202f8527c2d0d7a13e16cf6b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/e-closed.png",
+      "sha256": "f428ef2a66f6fdee21fb70a0507ad4e3fc8097480f0dda378727fedbb8f12dce",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/e-open.png",
+      "sha256": "4172e12914fc9c486f8f558bf2a08101db42231d5a56f69caaeb7279e311d354",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/manifest.json",
+      "sha256": "67bc46c1502515398aa3dc4546178ce486a3d95962d657fa0a65cb73bb96b7c1",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-030-closed.png",
+      "sha256": "08960069a82e79150914d45d311279bbab0805363f692598cba3a700da0687ca",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-030-open.png",
+      "sha256": "d42ad7167de8640ade992634c1222f0330ebec080341e40de151073dddc59188",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-060-closed.png",
+      "sha256": "9065217db1f969c18b5291e74bf9ca703bc2a290a7ab1ea10466df1a6cae3617",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-060-open.png",
+      "sha256": "b42f092ae7cd6426ed7396837a18b410795f31965c57d4f21c180c5f4432c303",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-090-closed.png",
+      "sha256": "cb5cdbae5304991e55cf9e7ea495db604501d4864e57e3c972e3ef3459136e39",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-090-open.png",
+      "sha256": "682112d96b9bf6fc8f6cfe8d8b4d757549ebe542628287f5aff6bc38518a1388",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-105-closed.png",
+      "sha256": "2475c682ee046c274b529340ff97fd181b8c8d51a1780b432cf526d483e17494",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-105-open.png",
+      "sha256": "4d7e32f9dfa523d8d02c98666d155caed79d56776bd48ce66714b134c084b714",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-120-closed.png",
+      "sha256": "d6d6d6374081b863103dd5417af8d1042ecd06e0799e18461acc039b5eebe259",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-120-open.png",
+      "sha256": "9578f63e3beba161f783d87a2659c321ef7e92d037a43b0291728c1452619c6c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-135-closed.png",
+      "sha256": "8ade181770b6ef1d9f330fbfb836f953077b04e14fb6caacc4e039f9d2a502e8",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-135-open.png",
+      "sha256": "78e9994992ad0d721ff71ffdb84e88cf0aba8000fd5d3f83074abd56e8593eae",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-150-closed.png",
+      "sha256": "4ff8d2bad733aba470777b4cea67720fe0e5316a270ae3740d6265eec0feb07f",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-150-open.png",
+      "sha256": "9883671d7cf5d93e5144ffc328ef7774c7025c2802a9e5f700d89351fcdcfca6",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-180-closed.png",
+      "sha256": "a800db5cc035672ca60af1c1ed5d3466211d4bfddc4de26d3c42435bbf69a177",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-180-open.png",
+      "sha256": "843ed50e9ce4298fe4c4e86c98e9c10fd7f8b5c911b564dab09ef3f06f681405",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-195-closed.png",
+      "sha256": "4728e42e2c408158f290431c1c2ecc0373476b1280164ae4ac16fe9b022bea49",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-195-open.png",
+      "sha256": "7b880dc8e6e6f960246dab6fdb833519466b95b2a879e913c823ec2fe422671c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-210-closed.png",
+      "sha256": "649b5b76a53230dee162a0dbf57e66f6d721f26afd214cdaa54a8d50ecb055dd",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-210-open.png",
+      "sha256": "215f71c6b8f6d745b9ab05784efaca938a474c2ecee0b18c90ca1e2202de7f9f",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-240-closed.png",
+      "sha256": "54aeb075c5d890401be7074f93c79cd4e6c6054fc8bf2a33479f641fa068e812",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-240-open.png",
+      "sha256": "f87b6f4e56b1812c055ec35322862446e5847ddabe425ba2569d2d41cfbf236a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-255-closed.png",
+      "sha256": "8873b4d17562b07a0b5e3c4da2d8113f868c0b3ac376ec3a3e4787dd0885f448",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-255-open.png",
+      "sha256": "efbbd76bac0650723b5bedcb06927d417df948cfeaa306831441823617ddef36",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-270-closed.png",
+      "sha256": "264bf6c9f90d547642d3d2b02d4fed7d835aa03043a79bc6284ae2f5c4d4f068",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-270-open.png",
+      "sha256": "3ec82bd549f7361f2adfc146b9a1143489edc3572d89cac55c1a12b435db76d2",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-300-closed.png",
+      "sha256": "09bcb605b70fe595707eab463a397a8d72489e210a1ac710c46970ab68f071ca",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-300-open.png",
+      "sha256": "82c4e1925ccd77453d916a3673527988b81da81bcad2ecc45a6512e2ccffab41",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-330-closed.png",
+      "sha256": "c0f552d189356f79f3ddd6fe94c84002135fa65f3b0d83306cb8dac08878763d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-330-open.png",
+      "sha256": "b9422f269415f5b6c3374b5883ae0d1d0d0d8bcb9b84f147e89d4b6c9f8bcd63",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-360-closed.png",
+      "sha256": "136c120c09e2342229aa063837202fb38de462e1a43c8199b9aafc0c3359e8c2",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-360-open.png",
+      "sha256": "859f334d49d1fa9a9135d1cf9d23789f6dea553ad6f48969be082491f5255209",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-390-closed.png",
+      "sha256": "bee4e16ff105d94c705b1c9b328e4f4e6e8040b37cf936372cec10c7625b2c6b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-390-open.png",
+      "sha256": "92c52b52096b11c93e8b007f203379192e698fa57f8f47bd489c19ac328a6455",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-420-closed.png",
+      "sha256": "c0fc0f42af16343eaf1c1408e89435c6c28e75db0e67eb280e0a6eb576501bb3",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-420-open.png",
+      "sha256": "1b60153b715dcf206c313e0440c6acadbc788e85dfa9af600a858d26f0f6be03",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-450-closed.png",
+      "sha256": "916bb5d422cf992fdc5d3f727f435793ba8bbcba08b0d45ba283dc5cc7abf0ee",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-450-open.png",
+      "sha256": "515a2af41b76c4690f5d519f054d2bd01e8fb4660254af1591562bcdfdc84565",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-465-closed.png",
+      "sha256": "5f0eaebb44505e40692f5749abd3d9fafb32a70f982d8d5688b4865e7d49edb8",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-465-open.png",
+      "sha256": "5f0eaebb44505e40692f5749abd3d9fafb32a70f982d8d5688b4865e7d49edb8",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-480-closed.png",
+      "sha256": "efd5bc1c010f933a8ad602898968f077a87838ac153f1dd4a0ccfe400819084e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-480-open.png",
+      "sha256": "efd5bc1c010f933a8ad602898968f077a87838ac153f1dd4a0ccfe400819084e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-495-closed.png",
+      "sha256": "57d027f2d58cf3df88c3f86c213193a15e656ed128836d97fe4bf8c5cfc28dcb",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-495-open.png",
+      "sha256": "57d027f2d58cf3df88c3f86c213193a15e656ed128836d97fe4bf8c5cfc28dcb",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-510-closed.png",
+      "sha256": "d75ddad1ce84919c5cd40b705583e4ba3e7b6aefd32f0fa885c895c58903a55e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-510-open.png",
+      "sha256": "d75ddad1ce84919c5cd40b705583e4ba3e7b6aefd32f0fa885c895c58903a55e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-540-closed.png",
+      "sha256": "9ae0e425510155c514fb91fa6e3ff7b158f180d1d5507367046d89b7b73d14db",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-540-open.png",
+      "sha256": "9ae0e425510155c514fb91fa6e3ff7b158f180d1d5507367046d89b7b73d14db",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-570-closed.png",
+      "sha256": "26da70f309585395eedf01270129159a10884c80702180e0d4ab0daccfd381cd",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-570-open.png",
+      "sha256": "26da70f309585395eedf01270129159a10884c80702180e0d4ab0daccfd381cd",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-585-closed.png",
+      "sha256": "f157fdfac1c3ed9e5413a462cf486de867179017626291944b6c07cbd27c46f4",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-585-open.png",
+      "sha256": "f157fdfac1c3ed9e5413a462cf486de867179017626291944b6c07cbd27c46f4",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-600-closed.png",
+      "sha256": "59eec3ecdf71df7dc297320056106085ba3e1bdbc09efd164172072e9833e0d6",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-600-open.png",
+      "sha256": "59eec3ecdf71df7dc297320056106085ba3e1bdbc09efd164172072e9833e0d6",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-615-closed.png",
+      "sha256": "f85a19629cdc9b63530091cb5ab782806c45fcf34083021d918f232b70f9a46b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-615-open.png",
+      "sha256": "f85a19629cdc9b63530091cb5ab782806c45fcf34083021d918f232b70f9a46b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-630-closed.png",
+      "sha256": "20c476b731b384a783d3934b42493dcaea56819118e3ad31ddf2213a68a45dae",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-630-open.png",
+      "sha256": "b4e9d8f5eff6c2577bcc78c3b83f6831bea84e0fb7c0334d46b7f6f8354c3550",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-660-closed.png",
+      "sha256": "f21dcd2f128549e9cb545b8ceaca218cf465ac5651a716a5f6faa57ee124c968",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-660-open.png",
+      "sha256": "d110eea0a9808b9a6c3d9cc26f7155bd765eabc1a8f1713b1ec9a6ea215e8ab1",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-690-closed.png",
+      "sha256": "126369cc04d9b9c4f4e0a4b4183bbdfd78790c2be5db02ffcaf7276b91970a3c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/snake-rig-v7/view-690-open.png",
+      "sha256": "ec06fa83f91ad9997e18846ee8300dfd2d4cdce963a9ec290671448a37d7b686",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/approved-profile-v1.png",
+      "sha256": "9367a009087550ab4dcf6d3ca98874bfbb9765ef460d1d4535afeeefe1fce897",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/attitude-profile-only-v1.png",
+      "sha256": "3e6cc0f02923d5cfb5b2c56227448d3512bbf6f792434ce3bd278eb2abc47a79",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/body-style-reference-v1.png",
+      "sha256": "812fa1587fffa22e99b7613171b24019989690b18639fe0e25aba905ea56673c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/fixed-camera-guide-v1.json",
+      "sha256": "e0e275575351008fc7fa765fd2c7be07cc8b88253cb27d4cc4cb9b8a462c0d53",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/fixed-camera-guide-v1.png",
+      "sha256": "3403ce3a20a4baaf5d419d7d900424abea53b14515ba4276d69cd43299823019",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/turnaround-v1.png",
+      "sha256": "4ae62f3383238a27012813c8cfd298c9f02076de5de52a3faba828838561b70a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/turnaround-v1.prompt.txt",
+      "sha256": "a130919d40d108dd2b8f0419b5ce7b7af5a4b7e68180cdce3423ce5b55e21335",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/turnaround-v2.png",
+      "sha256": "d3d3fedceffd6b4d1a91117873f1076b75068598ff1637d3901037cc6bb7525d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/turnaround-v2.prompt.txt",
+      "sha256": "077b53e3baabc29bfb21fb57a5f275ebcbda3d1e25c8211a3ad061c49c880036",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/turnaround-v3.png",
+      "sha256": "bf278cadd2e9499df109168cfac7a701fc147ebf99d93b4386b0188957fd6bc3",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/sources/charlie-2d-perspective-v2/turnaround-v3.prompt.txt",
+      "sha256": "288726ce46946bd12610db967206e76fd9194c0efcf199579f9568407b65af7b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/charlie2d/charlie_2d.gd",
+      "sha256": "79d4b625c08bf2a440aba276bddf134ff2a4d491eac546edcabf4a6e6573dd5e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/charlie2d/charlie_2d.tscn",
+      "sha256": "e4ad01c645c2bedb30647b51a7772cfa69410b0903fe1bd3294c4fcef8ecb8cb",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/charlie2d/perspective_rig_2d.gd",
+      "sha256": "95de27d609c945bae57584e36f32af81082fa88b49d79a01bcf03bccacec0c97",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/charlie2d/perspective_routes.gd",
+      "sha256": "da92ddc2ac652027b29c60a57bfa7627f80f19f71c2acc92805594ec0c678395",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/charlie2d/perspective_skin.gdshader",
+      "sha256": "e599ae82afe940918c6eedfdcc02af793949273a651bafb9e0307ada3da9864b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/charlie2d/perspective_workshop.gd",
+      "sha256": "d7cd5fb6e21da9f86a6c1c14db812668bc635aaa7e8f0dd84c9529b7c7218d6a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/charlie2d/perspective_workshop.tscn",
+      "sha256": "c4fb665c7e7712d42b029944be3782b78feb892bf2a3aba02648847b2b517b2b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/motion/east_study_art.gd",
+      "sha256": "00a7f79f9d89498cbfc23b7ce9b65112115c456ed7c07f538f207728f9055f74",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/motion/grid_study_route.gd",
+      "sha256": "6e15840e70d8b961a5f3622838201403f96ad7cac4f221cd4445b7b48988ccf4",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/motion/ribbon_mesh.gd",
+      "sha256": "e4537c24ae7389caf6e417a49718c4ccee6a1deba39e30031aeec4819468109d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/motion/snake_motion_path.gd",
+      "sha256": "b50e550bba238164a5fcaa30152b875e39bdbea0151986ffb6deb7008d93f096",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/presentation/motion/snake_review_routes.gd",
+      "sha256": "376ce6774ac4df624bf1ea57478a76c5ed15cbbc65ee5e14a49d28db609d38fb",
+      "unchanged": true
+    }
+  ]
+}

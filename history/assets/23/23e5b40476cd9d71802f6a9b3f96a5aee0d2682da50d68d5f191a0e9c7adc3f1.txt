@@ -1,0 +1,292 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.IPaObi
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/clearing/blackberry.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/clearing/caterpillar_cream.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/clearing/chafer_green.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/clearing/cricket_gold.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/clearing/earthworm.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/clearing/mouse_brown.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/clearing/snail_hazel.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/clearing/wild_strawberry.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/twilight_forest/blueberry.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/twilight_forest/cockchafer_bronze.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/twilight_forest/moth_ivory.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/twilight_forest/mouse_chestnut.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/twilight_forest/rosehip.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/twilight_forest/shrew_russet.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/twilight_forest/slug_amber.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/twilight_forest/woodlouse_slate.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/desert/beetle_copper.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/desert/date.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/desert/fig_desert.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/desert/gecko_dune.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/desert/locust_pale.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/desert/mealworm_sand.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/desert/mouse_sand.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/desert/prickly_pear.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/ice/cloudberry.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/ice/crab_frost.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/ice/fish_silver.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/ice/grub_white.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/ice/lingonberry.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/ice/moth_frost.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/ice/shrimp_pink.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/ice/vole_tundra.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/marsh/crayfish_ochre.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/marsh/cricket_olive.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/marsh/dragonfly_copper.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/marsh/leech_plum.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/marsh/marsh_berry.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/marsh/slug_reed.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/marsh/snail_pond.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/marsh/water_beetle.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/crystal_cave/beetle_amber.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/crystal_cave/cricket_cave.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/crystal_cave/crystal_berry.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/crystal_cave/larva_cave.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/crystal_cave/moth_cave.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/crystal_cave/mushroom_moon.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/crystal_cave/snail_pearl.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/crystal_cave/worm_pale.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/volcano/beetle_basalt.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/volcano/cricket_ash.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/volcano/ember_berry.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/volcano/gecko_ash.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/volcano/larva_amber.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/volcano/moth_obsidian.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/volcano/smoke_fig.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/volcano/snail_rock.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/sunken_ruins/cockle_cream.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/sunken_ruins/crab_ochre.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/sunken_ruins/eel_ribbon.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/sunken_ruins/fish_turquoise.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/sunken_ruins/hermit_crab.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/sunken_ruins/sea_grapes.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/sunken_ruins/sea_slug.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/sunken_ruins/shrimp_coral.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/tropical/banana.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/tropical/beetle_tropical.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/tropical/coconut.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/tropical/katydid_tropical.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/tropical/mango.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/tropical/papaya.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/tropical/passion_fruit.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/food-production-v1/tropical/pineapple.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _initialize (res://tests/test_preproduction_shadows.gd:15)
+PASS · 72 separate food shadows exported with approved five-step plum / 3 px lattice recipe

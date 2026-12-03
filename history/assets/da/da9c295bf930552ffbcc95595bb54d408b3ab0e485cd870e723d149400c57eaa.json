@@ -1,0 +1,19 @@
+{
+  "generator": "built-in image_gen",
+  "sources": {
+    "v1": {
+      "source": "source-v1.png",
+      "prompt": "prompt-v1.txt",
+      "original_tool_output": "/Users/axoune/.codex/generated_images/01a22591-9b6b-79a3-bf59-6f106d49956e/exec-288bd52e-de70-4381-9b65-aafe4261a4bd.png",
+      "sha256": "c03f993e1d09d86aebe638f6e7720ff1a2e58d94a2181cee743f6b4ef0a009a5"
+    },
+    "v2": {
+      "source": "source-v2.png",
+      "prompt": "prompt-v2.txt",
+      "original_tool_output": "/Users/axoune/.codex/generated_images/01a22591-9b6b-79a3-bf59-6f106d49956e/exec-65dce706-6e51-4fd2-8a20-cc49f5f4ead2.png",
+      "sha256": "2b4fe0be61dd00f5b3019990573d3d91a32c83fc13bd487d31622772fc650fea"
+    }
+  },
+  "selected_source": "v2",
+  "body_bounds": "layout-v1.json; manual pixel rectangles reviewed on 4\u00d7 nearest-neighbour contact sheets; artistic approval pending"
+}

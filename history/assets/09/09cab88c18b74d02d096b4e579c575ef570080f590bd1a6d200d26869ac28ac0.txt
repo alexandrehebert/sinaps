@@ -1,0 +1,4 @@
+Use case: precise-object-edit
+Edit target: transparent food sprite sheet.
+Fix only top-left dragonfly's wing count. It mistakenly has FIVE wings. Remove the nearly horizontal wing projecting directly left from its thorax. Keep precisely FOUR visible separate wings in an X: upper-left, upper-right, lower-left, lower-right, no fifth middle wing. Preserve the slender copper abdomen, head, antennae, palette and rendering.
+All other seven food drawings and positions MUST remain unchanged. Keep exactly 4 columns x 2 rows, alpha transparency, same natural detailed pixel-art style, no text, no backdrop, no halo.

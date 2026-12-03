@@ -1,0 +1,120 @@
+{
+  "artistic_approval" : "pending",
+  "biome" : "sunken_ruins",
+  "checks" : [
+    {
+      "anchor" : [
+        28.5,
+        22.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "crab_ochre",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        33
+      ]
+    },
+    {
+      "anchor" : [
+        21,
+        29.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "shrimp_coral",
+      "paint_bounds" : [
+        3,
+        4,
+        49,
+        48
+      ]
+    },
+    {
+      "anchor" : [
+        23.5,
+        28.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "fish_turquoise",
+      "paint_bounds" : [
+        3,
+        13,
+        49,
+        30
+      ]
+    },
+    {
+      "anchor" : [
+        26.5,
+        29.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "eel_ribbon",
+      "paint_bounds" : [
+        3,
+        11,
+        49,
+        35
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        27.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "cockle_cream",
+      "paint_bounds" : [
+        3,
+        8,
+        49,
+        41
+      ]
+    },
+    {
+      "anchor" : [
+        26,
+        24
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "hermit_crab",
+      "paint_bounds" : [
+        3,
+        7,
+        49,
+        43
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        30
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "sea_slug",
+      "paint_bounds" : [
+        3,
+        13,
+        49,
+        30
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        33
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "sea_grapes",
+      "paint_bounds" : [
+        8,
+        4,
+        39,
+        49
+      ]
+    }
+  ],
+  "idle_animation" : "not_delivered",
+  "native_biome_floor_review" : "pending"
+}

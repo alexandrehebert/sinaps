@@ -1,0 +1,17 @@
+{
+	"body_samples_beyond_cap_exact": true,
+	"detail_enlargement": 4,
+	"head_and_neck_pixels_exact": true,
+	"limits": "Native geometry comparison; outline task paint used identically in both rows. Art approval and Web/phone not established.",
+	"native_tile_px": 48,
+	"organic_enabled": false,
+	"passed": true,
+	"same_current_paint": true,
+	"source_sha256": {
+		"res://art/previews/round-54-charlie-soft-tail/comparison-baseline-rig.gd": "8fd7b3ec596e0555270f514cd9115c29b8e638e73e2c2e3f92c264e31520f50c",
+		"res://art/previews/round-54-charlie-soft-tail/comparison-baseline-tail.gd": "a27dfccbc94a32602fb3c2e1ea6cd39430caa937e11eaa844d01ad4662a8c008",
+		"res://presentation/charlie2d/head_led_rig.gd": "2d7b6bdfd49d59f24a53ae1d02a46175991909de449d71be4e359eeeea2e977b",
+		"res://presentation/charlie2d/head_led_skin.gdshader": "10f0a615f4736dd6a2a15c8e5221f8d718ad3379c18676720a5a29fdbbd4a5d4",
+		"res://presentation/charlie2d/head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e"
+	}
+}

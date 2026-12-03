@@ -1,0 +1,15 @@
+{
+	"boundary_pairs": 31,
+	"checks": 1611398,
+	"coverage": "0.5degree circles at48/144px and lifts0/6/12; all3maproutes×5lengths×3lifts,6px route samples and0.25px transition neighborhoods; scripted growth; pause/seek/toggle and actual map signal/recreation.",
+	"failures": [],
+	"limits": "Geometry and UI integration checks; appearance, native rendering and Web/phone acceptance are separate.",
+	"maximum_boundary_vertex_step_px": 0.00013647876039613,
+	"maximum_center_error_px": 0.0,
+	"maximum_knot_error_px": 0.0,
+	"maximum_route_vertex_step_px": 11.5110635757446,
+	"native_cell_px": 48,
+	"passed": true,
+	"poses": 24052,
+	"route_poses": 19659
+}

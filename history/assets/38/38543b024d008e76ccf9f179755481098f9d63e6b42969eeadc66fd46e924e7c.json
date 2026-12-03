@@ -1,0 +1,40 @@
+{
+  "reviewer": "Independent organic-turn reviewer",
+  "native_images_inspected": [
+    "review-southwest-sequence-v1.png",
+    "review-wrap-both-senses-v1.png",
+    "review-workshop-v1.png"
+  ],
+  "observations": [
+    "The previous SW sequence contains a visible facing regression: after the more turned120degree pose, the127.5degree source image returns toward a more frontal/rounder presentation before the135degree pose turns farther again.",
+    "The corrected sequence omits that anomalous source pose and holds the preceding direction until the next appropriate drawing. In the inspected strip the painted facing progresses toward West without the prior return toward front. The change retains discrete authored frames; it does not manufacture an inbetween by rotating or blending the face.",
+    "The wrap strip retains cardinal facing and consistent nearest-authored selection across180 and360degrees in both inspected sweep senses. Metadata angle monotonicity alone would not establish this; the painted frames were inspected.",
+    "The workshop shows the unchanged six-pixel raised head and continuous long tail, with the new Subtle motion toggle fitting the1360x920 layout. Ground/cell, raised-skull and nose guides remain visible.",
+    "Native alpha readback reports zero differences with the subtle crown motion toggled. All1050opaque protected eye/jaw/ink samples remain exact. The source PNGs themselves are untouched.",
+    "The organic body surface shift remains below half a native pixel, with the measured maximum0.420014px. Its tail tip and skull attachment remain anchored, and pause/seek geometry/native pixels are deterministic."
+  ],
+  "checks": {
+    "report": "review-checks-v1.json",
+    "checks": 980023,
+    "poses": 2272,
+    "triangles": 959944,
+    "reversed": 0,
+    "degenerate": 0,
+    "ground_error_px": 0,
+    "attachment_error_px": 0,
+    "tail_endpoint_displacement_px": 0,
+    "max_body_surface_shift_px": 0.420013427734375,
+    "native_report": "review-native-v1.json",
+    "head_alpha_errors": 0,
+    "protected_opaque_samples": 1050,
+    "protected_feature_errors": 0,
+    "preserved_source_count": 70
+  },
+  "remaining_limits": [
+    "Only the demonstrated misoriented127.5degree frame is excluded; other authored head paintings retain their original silhouette/scale-volume variation and discrete frame changes.",
+    "The body wobble and crown texture shift are deliberately tiny. Static sheets alone cannot establish subjective temporal smoothness or artistic approval at gameplay speed.",
+    "Nearest-filtered pixel art may show occasional single-pixel texture changes under subpixel deformation. No fine-head texture redraw or full skin material advection is established.",
+    "Configured presentation fixtures do not prove arbitrary steering, head/self/wall collision clearance, feeding, arena lighting integration or Web/phone behavior."
+  ],
+  "acceptance": "Independent geometry and native feature checks pass; inspected source/corrected direction strips support removal of the reported facing reversal. Moving artistic approval remains open."
+}

@@ -1,0 +1,28 @@
+{
+  "review_type": "Independent visual inspection of actual supplied PNGs, not an artistic approval",
+  "source": "epsilon/art/sources/charlie-2d-perspective-v2/turnaround-v1.png",
+  "reviewed_reference": [
+    "epsilon/art/previews/round-26-snake-heads/head-directions-v7.png",
+    "epsilon/art/previews/round-41-charlie-head-attitude/comparison-v2.png"
+  ],
+  "reviewed_packed_sha256": {
+    "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-000.png": "ef080d1c0c8bab58ac11bb7b4305d2e4df603bc206cc320a370c3ab5dda13324",
+    "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-270.png": "d767b366ace0d4eeee949d908875a9e1ea1fd793ae867fd1e857e137e46f75ac",
+    "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-285.png": "a89c45b789e6efdffd5c8c465e22279d482da41e5d5ed1a29bcf778ef38c577c",
+    "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-300.png": "60aa416b1b44e4fbc88e02e3d90321e65e281d3118b0713c17f31f8edf407e02",
+    "epsilon/art/exports/charlie-2d-perspective-v2/front-v2-315.png": "9dd0fe855046c29ea54eed38aeed6f9a76d45d9a1f4db8ef12573c8deb1ef62e"
+  },
+  "findings": [
+    "The new turnaround shows board-plane yaw under one elevated camera: South presents paired eyes/front; North presents crown/back. It no longer exposes an increasingly large cream chin by pitching a right-facing profile upward.",
+    "North at270degrees shows green crown and neck with no visible profile eye or cream side stripe.",
+    "285and300degree away views retain only a small receding jaw rim and little or no visible eye.315degrees reveals the side eye and jaw again. This is the correct qualitative occlusion order between East and North.",
+    "The head and short bare neck are one painted assembly with a substantial posterior cap. Geometric opaque-port coverage is a separate measured check.",
+    "The fuller brow/wedge remains recognizably Charlie, though scale layout, apparent volume and source view precision vary. Exact source-pixel likeness and all-angle artistic consistency are not established.",
+    "No bandana or separate geometric eyes/jaw are present in these inspected source images."
+  ],
+  "limits": [
+    "Static art alone does not establish smooth transitions, body/front seam quality, exact measured yaw, material flow, shared-clock behavior or collision clearance.",
+    "Actual source-color candidate counts in the component regression are diagnostics rather than semantic proof of eye/jaw visibility.",
+    "The rig treats its rail front as the posterior artwork port; visible muzzle lead is presentation-fixture geometry, not a validated gameplay head occupancy."
+  ]
+}

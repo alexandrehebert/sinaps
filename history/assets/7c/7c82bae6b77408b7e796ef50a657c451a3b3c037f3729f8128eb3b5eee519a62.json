@@ -1,0 +1,233 @@
+{
+  "artistic_approval" : "pending",
+  "checks" : [
+    {
+      "binary_alpha" : true,
+      "id" : "spikes_idle",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "spikes_warning",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "spikes_active",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "spikes_retreat",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "switch_off",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "switch_on",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "door_closed",
+      "size" : [
+        144,
+        128
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "pass",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "door_open",
+      "size" : [
+        144,
+        128
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "pass",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "portal_blue_inactive",
+      "size" : [
+        144,
+        128
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "pass",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "portal_blue_active",
+      "size" : [
+        144,
+        128
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "pass",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "portal_orange_inactive",
+      "size" : [
+        144,
+        128
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "pass",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "portal_orange_active",
+      "size" : [
+        144,
+        128
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "pass",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "exit_locked",
+      "size" : [
+        144,
+        128
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "pass",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "exit_open",
+      "size" : [
+        144,
+        128
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "pass",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "plate_released",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "plate_held",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "bridge_retracted",
+      "size" : [
+        56,
+        104
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "bridge_deployed",
+      "size" : [
+        56,
+        104
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "rolling_boulder",
+      "size" : [
+        56,
+        56
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    },
+    {
+      "binary_alpha" : true,
+      "id" : "groove_crossing",
+      "size" : [
+        104,
+        104
+      ],
+      "source_transparent" : true,
+      "split_recomposition" : "not_applicable",
+      "transparent_margin" : true
+    }
+  ],
+  "frame_count" : 20,
+  "gameplay" : "not_implemented",
+  "limits" : [
+    "independently_painted_keyposes_have_minor_stone_contour_variation",
+    "south_authored_only",
+    "no_collision_or_cycle_timing_validation"
+  ],
+  "source_generation" : "built_in_image_gen"
+}

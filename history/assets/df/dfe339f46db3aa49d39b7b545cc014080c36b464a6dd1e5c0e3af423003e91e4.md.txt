@@ -1,0 +1,15 @@
+# SINAPS project versions
+
+Each retained version lives in its own folder here. Shared project artwork, history, documentation, and repository tooling stay at the repository root.
+
+| Version | Status | Start here |
+| --- | --- | --- |
+| Alpha | Original 2013 game | [Browser client and Java server](alpha/) |
+| Beta | Intermediate prototype | [Project files](beta/) |
+| Charlie | Intermediate prototype | [Project files](charlie/) |
+| Delta | Earlier sprite kit | [Asset guide](delta/assets/README.md) |
+| Epsilon | Current Godot project | [Overview](epsilon/README.md) · [Plan](epsilon/PLAN.md) |
+| Foxtrot | Separate Godot prototype | [Overview](foxtrot/README.md) · [Plan](foxtrot/PLAN.md) |
+| Zeta | Separate Phaser prototype | [Overview](zeta/README.md) · [Plan](zeta/PLAN.md) |
+
+The project folders were moved without changing their contents. The root-level `foxtrot` symlink remains as a compatibility path for the installed delivery skill. See the [repository overview](../README.md) for project status and the [development history](../history/README.md) for the archive.

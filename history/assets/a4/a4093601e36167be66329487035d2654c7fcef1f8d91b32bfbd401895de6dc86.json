@@ -1,0 +1,322 @@
+{
+  "biome_id": "twilight_forest",
+  "cell_size": 48.0,
+  "frame_size": 56.0,
+  "frames": {
+    "blueberry": {
+      "anchor": [
+        24.5,
+        33.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": true,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        5.0,
+        15.0,
+        39.0,
+        36.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "blueberry.png",
+      "paint_bounds": [
+        3.0,
+        4.0,
+        49.0,
+        49.0
+      ],
+      "rect": [
+        112.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "blueberry-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": []
+    },
+    "cockchafer_bronze": {
+      "anchor": [
+        28.0,
+        31.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        16.0,
+        16.0,
+        24.0,
+        30.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "cockchafer_bronze.png",
+      "paint_bounds": [
+        5.0,
+        4.0,
+        46.0,
+        48.0
+      ],
+      "rect": [
+        56.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "cockchafer_bronze-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        519.0,
+        77.0,
+        289.0,
+        305.0
+      ]
+    },
+    "moth_ivory": {
+      "anchor": [
+        27.5,
+        32.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        5.0,
+        18.0,
+        45.0,
+        28.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "moth_ivory.png",
+      "paint_bounds": [
+        3.0,
+        7.0,
+        49.0,
+        42.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "moth_ivory-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        74.0,
+        113.0,
+        300.0,
+        260.0
+      ]
+    },
+    "mouse_chestnut": {
+      "anchor": [
+        25.5,
+        32.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        10.0,
+        21.0,
+        31.0,
+        23.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "mouse_chestnut.png",
+      "paint_bounds": [
+        3.0,
+        7.0,
+        49.0,
+        43.0
+      ],
+      "rect": [
+        56.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "mouse_chestnut-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        504.0,
+        512.0,
+        328.0,
+        291.0
+      ]
+    },
+    "rosehip": {
+      "anchor": [
+        26.0,
+        30.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": true,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        10.0,
+        16.0,
+        32.0,
+        28.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "rosehip.png",
+      "paint_bounds": [
+        3.0,
+        7.0,
+        49.0,
+        42.0
+      ],
+      "rect": [
+        168.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "rosehip-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": []
+    },
+    "shrew_russet": {
+      "anchor": [
+        26.0,
+        27.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        7.0,
+        15.0,
+        38.0,
+        24.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "shrew_russet.png",
+      "paint_bounds": [
+        3.0,
+        12.0,
+        49.0,
+        33.0
+      ],
+      "rect": [
+        0.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "shrew_russet-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        57.0,
+        565.0,
+        338.0,
+        231.0
+      ]
+    },
+    "slug_amber": {
+      "anchor": [
+        26.0,
+        32.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": true,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        5.0,
+        22.0,
+        42.0,
+        20.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "slug_amber.png",
+      "paint_bounds": [
+        3.0,
+        13.0,
+        49.0,
+        30.0
+      ],
+      "rect": [
+        168.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "slug_amber-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": []
+    },
+    "woodlouse_slate": {
+      "anchor": [
+        28.0,
+        31.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        16.0,
+        13.0,
+        24.0,
+        36.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "woodlouse_slate.png",
+      "paint_bounds": [
+        6.0,
+        4.0,
+        43.0,
+        49.0
+      ],
+      "rect": [
+        112.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "woodlouse_slate-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        988.0,
+        96.0,
+        241.0,
+        277.0
+      ]
+    }
+  },
+  "image": "food-atlas.png",
+  "max_silhouette": 49.0,
+  "pivot_rule": "center_of_main_edible_body_rectangle",
+  "runtime_ready": false,
+  "schema_version": 1.0,
+  "shadow": "separate_runtime_layer_not_baked",
+  "shadow_palette_status": "forest_reference_plum_pending_each_biome_light_review",
+  "shadow_recipe": "presentation/arena/arena_raster.gd: food_ground_shadow + shadow_texture",
+  "source": "art/source/round-19-preproduction/twilight_forest/source-v1.png",
+  "status": "production_finish_static_review_pending"
+}

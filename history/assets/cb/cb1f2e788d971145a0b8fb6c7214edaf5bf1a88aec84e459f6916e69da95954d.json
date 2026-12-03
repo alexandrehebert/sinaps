@@ -1,0 +1,13 @@
+{
+  "method": "Crop retained coral/gold cloth, then affine nearest-sample each registered per-head sprite at3rasterpixels/nativepixel. Original paint reused; wrap receives existing native plum hem. No generative artwork or new prompt used.",
+  "sources": {
+    "epsilon/art/exports/snake-rig-v2/bandana-master.png": "faf81df6cef17eebb9a523922affd9e540b44fda5c3b6e80a629610b029c3ff0",
+    "epsilon/art/exports/snake-rig-v2/bandana-tip-1.png": "4b255ee0f66da4e409752db56f50eccad55266cfcd9c0421de6f6d476fe72db4",
+    "epsilon/art/exports/snake-rig-v2/bandana-collar.png": "c0d787d03f395a2dd64f9df65ec8c2e2b3ed52814c861a5906a34ed2dfd363cc"
+  },
+  "templates": {
+    "epsilon/art/source/round-60-bandana-directional/wrap-template-v1.png": "af46c7d697a90a5099c116018e10b6d162e36aba5c3fa5597c898a8ab6dfa568",
+    "epsilon/art/source/round-60-bandana-directional/triangle-template-v1.png": "ea0004ff3ac3e7c7f1e8b563c33305dafbfedab706693ae463a041d5bdef308b",
+    "epsilon/art/source/round-60-bandana-directional/knot-template-v1.png": "93d284e93cfb131ded2b35ad4ad67d40ac1a726db46ebe515f523064b59d24dc"
+  }
+}

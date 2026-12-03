@@ -1,0 +1,23 @@
+extends SceneTree
+const OUT:='res://art/previews/round-49-charlie-artwork-cohesion/'
+func _initialize() -> void:
+	var source:=Image.new()
+	assert(source.load_png_from_buffer(FileAccess.get_file_as_bytes('res://art/previews/round-01/a-twilight-v1.png'))==OK)
+	source.convert(Image.FORMAT_RGBA8)
+	var horizontal:=source.get_region(Rect2i(1290,419,48,28))
+	var vertical:=source.get_region(Rect2i(1155,376,26,48))
+	assert(not FileAccess.file_exists(OUT+'motion-tile-horizontal-v1.png'))
+	horizontal.save_png(OUT+'motion-tile-horizontal-v1.png')
+	vertical.save_png(OUT+'motion-tile-vertical-v1.png')
+	horizontal.resize(384,224,Image.INTERPOLATE_NEAREST)
+	vertical.resize(208,384,Image.INTERPOLATE_NEAREST)
+	var context:=source.get_region(Rect2i(1095,335,350,210))
+	context.resize(700,420,Image.INTERPOLATE_NEAREST)
+	var sheet:=Image.create(1000,700,false,Image.FORMAT_RGBA8)
+	sheet.fill(Color('28232e'))
+	sheet.blit_rect(context,Rect2i(0,0,700,420),Vector2i(10,10))
+	sheet.blit_rect(horizontal,Rect2i(0,0,384,224),Vector2i(10,450))
+	sheet.blit_rect(vertical,Rect2i(0,0,208,384),Vector2i(750,10))
+	sheet.save_png(OUT+'motion-tile-study-v1.png')
+	print('PASS exact gameplay crops horizontal48x28,vertical26x48; sheet native PNGnearest8x')
+	quit()

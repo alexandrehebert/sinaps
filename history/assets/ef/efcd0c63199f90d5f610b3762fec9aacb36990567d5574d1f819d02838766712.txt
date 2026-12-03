@@ -1,0 +1,55 @@
+Independent review — opposed directional bandana v4
+
+Reviewed the native 32-pose dressed/bare atlas, isolated triangle/knot atlas,
+directions-trial-v1.png, both-turn contact strip, encoded-video proof image,
+and representative original comparison frames 36/108. The complete 144 native
+motion frames were additionally checked for actual cloth paint near both roots.
+
+Observed fit
+The compact triangle occupies the lower/cream flank in East and West profiles.
+North/South place it off the neck centerline rather than on the skull crown.
+One visible tied assembly remains opposite the triangle. No duplicate knot,
+whole-garment side flip, eye/muzzle crossing or disappearing garment was found
+in these captures. The original coral folds, dark edges and gold paint fit the
+current pixel rendering more closely than the earlier generated red strips.
+
+The two turn strips show cloth staying with the flexible neck while the head
+changes its drawn direction. The triangle remains compact rather than becoming
+the earlier large unsupported bib. Both components remain readable when the
+neck and head face different directions. No blocking attachment defect was
+identified in the tested native views. This is independent visual assessment,
+not the user's final artistic approval.
+
+Actual checks
+- Source/geometry: 32 head IDs, each with wrap/triangle/knot raster sprites;
+  actual opaque source paint near registered roots; one substantial connected
+  knot assembly per frame. 11,610 poses, 993,414 checks, 563 full-rig updates and
+  11,052 direct garment updates across 3 routes, 5 lengths and lifts 0/6/12.
+- Actual mesh surfaces: 417,960 triangles; zero degenerate/folded triangles.
+  Center/root error 0 px. Across 31 head-frame switches, maximum actual mesh
+  vertex step 0.00013648 px and maximum root step 0.00009651 px.
+- Native GPU: 32 retained head poses, 31 actual painted-frame boundary pairs,
+  and 18 curved short/normal/long poses. Largest actual painted centroid step
+  at a frame switch 0.27344 px; nearest actual root-paint distance 0.68299 px.
+  Knot masks retain one substantial connected assembly; actual painted root
+  neighborhoods remain opposite. Final occluded triangle/knot contributions
+  are at least 96/95 native pixels in the tested poses, respectively.
+- Actual cream overlap: the East triangle replaces 62 cream pixels and West 87.
+  Protected front-face/iris/muzzle comparisons: 34,589; zero changed pixels.
+  Paused snake/garment pixels remain exact.
+- Recorded motion: 144 original 192x128 PNG frames, two opposite-turn routes,
+  24 fps/6 seconds. A CPU postcheck tracks 288 actual coral/gold root neighborhoods
+  in those recorded pixels: maximum root distance 0.67334 px; maximum consecutive
+  raster residual change 1.01388 px. All roots stay on their opposite neck sides.
+  This is inspection of recorded pixels, not another graphical render.
+
+Limits
+The atlas includes all 32 retained drawings; the production selector still skips
+the previously rejected view-255 yaw drawing. Native reviewed poses and replay
+routes do not establish arbitrary playable steering, every possible neck shape,
+Web/phone behavior or artistic approval. The film postcheck identifies actual
+coral/gold paint near expected roots; full isolated-part alpha and connectedness
+checks come from the separate native capture. Raster tolerances allow native
+pixel quantization; source RGB/alpha edge sampling is not continuously redrawn.
+The world is still the existing 2D projection, with fixed opposed ventrolateral
+coordinates rather than a newly introduced 3D cloth simulation.

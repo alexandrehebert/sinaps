@@ -1,0 +1,145 @@
+{
+  "animations" : "not_delivered",
+  "cell_size" : 48,
+  "checks" : [
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        19
+      ],
+      "id" : "cricket_gold",
+      "source_rect" : [
+        91,
+        158,
+        268,
+        185
+      ],
+      "visible_pixels" : 339
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        12,
+        28,
+        23
+      ],
+      "id" : "chafer_green",
+      "source_rect" : [
+        535,
+        141,
+        268,
+        218
+      ],
+      "visible_pixels" : 465
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        15,
+        28,
+        18
+      ],
+      "id" : "earthworm",
+      "source_rect" : [
+        983,
+        160,
+        257,
+        162
+      ],
+      "visible_pixels" : 273
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        16,
+        28,
+        15
+      ],
+      "id" : "caterpillar_cream",
+      "source_rect" : [
+        1403,
+        178,
+        273,
+        148
+      ],
+      "visible_pixels" : 310
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        19
+      ],
+      "id" : "snail_hazel",
+      "source_rect" : [
+        112,
+        592,
+        252,
+        174
+      ],
+      "visible_pixels" : 399
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        20
+      ],
+      "id" : "mouse_brown",
+      "source_rect" : [
+        547,
+        584,
+        262,
+        185
+      ],
+      "visible_pixels" : 426
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        13,
+        10,
+        22,
+        28
+      ],
+      "id" : "wild_strawberry",
+      "source_rect" : [
+        1030,
+        562,
+        163,
+        207
+      ],
+      "visible_pixels" : 496
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        12,
+        10,
+        24,
+        28
+      ],
+      "id" : "blackberry",
+      "source_rect" : [
+        1460,
+        561,
+        175,
+        208
+      ],
+      "visible_pixels" : 543
+    }
+  ],
+  "engine_review" : "not_run",
+  "frame_count" : 8,
+  "max_envelope" : 28
+}

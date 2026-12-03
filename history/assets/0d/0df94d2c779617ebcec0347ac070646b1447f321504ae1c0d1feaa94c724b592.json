@@ -1,0 +1,19 @@
+{
+	"body_and_map_unchanged": true,
+	"directions": 32,
+	"geometry_equal": true,
+	"movie_fps": 24,
+	"movie_frames": 144,
+	"native_alpha_max_error": 0.0,
+	"native_pixel_step": 2.0,
+	"palette_hex": [
+		"1a372e",
+		"29503d",
+		"3b6d51",
+		"568b58",
+		"7d9d4a",
+		"aaba4f"
+	],
+	"passed": true,
+	"simulation_rate": 0.5
+}

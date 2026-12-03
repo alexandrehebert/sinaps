@@ -1,0 +1,120 @@
+{
+  "artistic_approval" : "pending",
+  "biome" : "volcano",
+  "checks" : [
+    {
+      "anchor" : [
+        27,
+        27.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "beetle_basalt",
+      "paint_bounds" : [
+        3,
+        6,
+        49,
+        44
+      ]
+    },
+    {
+      "anchor" : [
+        28,
+        28.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "cricket_ash",
+      "paint_bounds" : [
+        3,
+        9,
+        49,
+        38
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        28.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "larva_amber",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        33
+      ]
+    },
+    {
+      "anchor" : [
+        28,
+        27
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "moth_obsidian",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        33
+      ]
+    },
+    {
+      "anchor" : [
+        25,
+        28
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "snail_rock",
+      "paint_bounds" : [
+        3,
+        10,
+        49,
+        37
+      ]
+    },
+    {
+      "anchor" : [
+        35.5,
+        26
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "gecko_ash",
+      "paint_bounds" : [
+        3,
+        19,
+        49,
+        19
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        37
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "ember_berry",
+      "paint_bounds" : [
+        5,
+        4,
+        45,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        32.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "smoke_fig",
+      "paint_bounds" : [
+        4,
+        4,
+        47,
+        49
+      ]
+    }
+  ],
+  "idle_animation" : "not_delivered",
+  "native_biome_floor_review" : "pending"
+}

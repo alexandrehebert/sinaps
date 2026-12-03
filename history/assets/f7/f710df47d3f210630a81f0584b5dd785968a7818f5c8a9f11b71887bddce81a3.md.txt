@@ -1,0 +1,82 @@
+# Epsilon roadmap
+
+**Epsilon is the current version of SINAPS, and this is the current project plan.** Work continues in Godot. Zeta's separate browser roadmap applies only when work on Zeta is explicitly requested.
+
+Alexandre approved [Twilight Forest v10](art/previews/round-17-arena/reference-pose/comparison-v10.png) as the fixed visual reference on November 28, 2026. Godot runs the arena, sprite lab, and coordination studies. The first playable loop and platform validation are still ahead. [Production status](PRODUCTION.md)
+
+## Next work
+
+Independent art preparation is delivered for review in [production-finish v1](art/previews/round-19-preproduction/README.md): 72 food appearances across all nine biomes, measured edible-body pivots and separate stepped shadows; 20 mechanism key poses with portal/exit lips and masks. The three approved forest foods are copied exactly. A dedicated Godot gallery keeps this work independent of the moving snake. Static alpha, atlas, pivot and native scale checks are evidence for preparation; artistic approval, actual biome floors and bandanas, idle animation, mechanism gameplay and full-body portal transit remain open.
+
+The [portal warp-center v1 revision](art/previews/round-23-portal-warp/README.md) adds visible blue/orange magical depth inside the active stone portals. Energy fields are separate registered layers, preserving the original stone artwork and transit geometry. Review this static appearance now; animate inner ripples and edge flicker during game development, with a frozen reduced-motion phase. Full-body transit remains a later gameplay check.
+
+The [wall-shadow v11 correction](art/previews/round-17-arena/wall-shadow-v11/README.md) removes the extra painted darkness beneath the bottom-left wall while retaining the top-right shadow settings. Native comparisons, motion captures and the twelve Godot suites pass; visual review is pending.
+
+The first approved-art motion study is implemented. It presents the East head and fitted bandana, a moving continuous body and tail, one contact event, 48 px growth, digestion, pause and restart. V7 uses a grid-centered route with rounded corner cells and anchors the swallowed bulge at the original food cell, so Charlie moves over it and stopping leaves it still. It keeps existing scales anchored during the one-step growth hold, carries their texture flow through the exposed neck up to the bandana, and shows two and a half further cells of resumed tail movement followed by a two-second stationary hold. The twelve Godot suites, dense route alignment checks and native body coverage, held-scale and protected head/cloth pixel checks pass. This East-only study remains the comparison baseline for the new directional rig. [Video and evidence](art/previews/round-18-motion/README.md)
+
+The [directional snake and feeding v1 review](art/previews/round-21-snake/README.md) now implements eight painted views, seven visible opening-jaw pairs and an occluded North feeding pose, a deforming neck, separate rooted cloth tips, one tail and short bodies. Three deterministic routes cover both turn orders. Accepted scripted meals drive contact, queued one-cell growth and concurrent fixed bulges. Fifteen Godot suites pass, including 1,081 mesh states; native checks cover 27 rendered states with actual one-, two-, three- and six-cell bodies, all turn midpoints, feeding, stopped and paused pixels. This is a reviewable animation implementation; new art approval and playable-solo integration remain open.
+
+The [skin and bandana v2 correction](art/previews/round-21-snake-v2/README.md) replaces view-dependent cloth and neck lengths with a fixed skull join, continuous visible skin ribbon and one path-fitted collar with two rooted tips. A Bandana toggle exposes the same skin underneath. Sixteen Godot suites pass; independent boundary checks reduce the old 11–15 px root jumps to less than 0.001 px of cloth movement. Native captures cover 42 dressed/bare and short-length states, 16 view changes and exact held-growth neck pixels. Visual approval remains pending.
+
+The [approved-head v3 correction](art/previews/round-21-snake-v3/README.md) restores the exact neutral East face: 2,018 original RGBA pixels at 64 × 43 px, protected from skull clipping and deformation. The collar now meets the rear skull at a 56 px path offset. Other views retain their existing pixel scale and are re-anchored without resampling. Seventeen Godot suites and 42 native capture states pass, including 462 rigid GPU samples, native face comparisons and unchanged neck-flow checks. The animated composition, other directions and feeding insert still await visual review.
+
+The [v4 turn fit](art/previews/round-22-snake-turn-fit/README.md) reduces the runtime skull to 85%, aligns its axis from the neck to the head, and tapers the continuous skin ribbon into it. The collar follows the same neck surface. Visual review remains pending.
+
+The [v5 continuity pass](art/previews/round-24-snake-continuity/README.md) blends adjacent head paintings through turns and carries one body texture phase across the tail join. Native comparative readback covers both turn orders and three tail lengths. Visual review remains pending.
+
+The [v6 head turn study](art/previews/round-25-snake-head-turn/README.md) registers the muzzle, eyes, jaw and crown across all eight views and redraws each intermediate pose on the moving skull axis. Review both turn orders for scale and eye motion, including the transitions into the face-on and back-of-head views.
+
+The [v7 head-only turnaround](art/previews/round-26-snake-heads/README.md) provides 32 directions, including extra poses near face-on and rear eye-visibility changes. The approved East head returns to 64 × 43 px at arena scale. The body ribbon owns the exposed neck and the collar sits 5 px closer to the skull. Review the dressed and bare captures before the next feeding pass.
+
+The [v8 neck and collar fit](art/previews/round-27-snake-collar/README.md) keeps the visible neck at body width and curves the bandana around it in overhead views. The paired rear view shows the revised fit with and without fabric.
+
+1. Review dressed and bare turns and short silhouettes. Extend feeding with a progressive head lift and jaw opening on approach, followed by a pounce. Blend smoothly back to neutral if prey disappears before contact. Then connect the rig to collision-validated steering and accepted gameplay events, and check wall clearance, impact poses and bandana customization. Preserve the texture, growth and digestive-bulge behavior. [Coordination](COORDINATION.md)
+2. The [canopy v2 correction](art/previews/round-17-arena/canopy-v2/README.md) removes the ghosted duplicate green leaf clump from the arena and motion study; native checks pass and visual review is pending. Try subtle ambient movement in Twilight Forest. Stagger leaf-tip movement across clumps, let an occasional loose leaf drift near the perimeter, and move cast shadows with their foliage. Test two to four idle frames for the blueberry leaf, rosehip glint, and amber slug feelers at different phases. Keep the food's main pivot fixed and provide a still or reduced-motion state. [Food and biomes](FOOD-AND-BIOMES.md)
+3. The [representative Web proof](art/previews/round-19-web-proof/README.md) now opens a grid-centered Arena and exports with pinned Godot 4.6.3 templates, localized startup progress and retry, and responsive arena/motion controls. The frozen Arena and moving study share one path and renderer; illustration-derived placements are historical only. Review it on iPhone Safari and Android Chrome before building and tuning the solo loop with the dynamic joystick, including loading the selected arena before play. [Loading screen](#loading-screen) · [Technical stack](STACK.md) · [Game design](GAME-DESIGN.md)
+
+## Loading screen
+
+The representative Web proof implements a lightweight English/French startup screen with measured or indeterminate progress, failure/retry and a handoff after the first rendered review frame. Desktop browser verification is recorded with the proof; phone acceptance and visual approval remain pending. Carry this behavior into the playable solo flow for arena and biome changes. The Web startup screen must appear while the engine and initial package download, before Godot can draw its interface.
+
+The [loading-screen concept v1](art/previews/round-22-player-journey/loading-screen-v1.png) explores the composition and palette. It is a flattened proposal, not a working loader; its percentage is illustrative. Review it alongside the [player journey](USER-JOURNEY.md).
+
+- Show SINAPS identity, a readable localized status and actual progress when measurable. Use an indeterminate indicator when the total is unknown; never invent a percentage. Match the game's art direction and honor reduced motion.
+- Load the selected arena's required assets before entering play. Keep simulation and gameplay input inactive until loading succeeds, then preserve the explicit start action. Cached replay should proceed without an artificial delay.
+- Provide a clear failure state and retry action. Explain offline or cached-version availability accurately; the installable Web milestone adds the full cache and update flow.
+- Accept the first implementation after checking cold and cached starts, slow and interrupted downloads, failed asset loading and retry on desktop, iPhone Safari and Android Chrome. Record startup timings, check English and French text, safe areas and reduced motion, and verify that no blank gap or premature gameplay appears between the Web loader and Godot. [Screen behavior](GAME-DESIGN.md#loading-and-offline)
+
+## Player journey
+
+The [screen flow and concept boards](USER-JOURNEY.md) now map first launch, Home, bandana choice, arena selection, Ready, Play, Pause, Results, Settings, controls and loading recovery. Solo journey v2 removes the extra reference food from the first board. Visual review, final UI assets and interactive implementation remain pending.
+
+Review the screen hierarchy and transitions before building the playable-solo interface. Implement and check first and return visits, saved choices, Back navigation, one-action replay, settings from Home and Pause, explicit resume after focus loss, loading retry and storage fallback. Review English and French on desktop and phone. Campaign, duel and install/update screens extend this journey at their existing milestones.
+
+## Languages
+
+The game will support multiple languages, starting with English and French. The arena and motion controls exercise Godot’s gettext support through the [French catalogue](localization/fr.po). English source messages provide the fallback.
+
+- Put player-facing text in translation messages, including menus, prompts, accessibility labels, results and names shown from game data. Keep gameplay IDs, saved data keys and developer diagnostics independent of language.
+- Translate complete messages before substituting values. Use Godot plural messages for count-dependent sentences. Keep a shared glossary for Charlie, bandanas, biomes and mechanisms.
+- In the first playable build, default to the detected supported locale, allow an explicit language choice in Settings, and persist it. Rebuild or refresh visible controls when the language changes.
+- Check catalogue coverage and format placeholders. Review English and French on phone and desktop for clipping, font coverage, input hints and missing text. Verify the catalogues in the packaged Web build.
+
+## Milestones
+
+| Stage | Deliverable and review |
+| --- | --- |
+| Design and visual reference | The initial biome studies, portrait and screen proposals, and the approved fixed Godot arena establish the direction. Review dependent art against the approved layout before expanding production. |
+| Art library | The directional review implements head and bandana layers, eight views, opening jaws, continuous corners, one tail and short/long bodies. Review the resulting art and view changes, then complete impact poses, customization and gameplay clearance. Deliver editable sources, transparent exports and anchors, and previews. The 72 production-finish foods, separate shadows and 20 mechanism key poses are available in their dedicated review gallery. Art approval, food idle loops, actual-floor checks, state animation and in-game checks are pending. |
+| Godot and Web proof | The pinned single-threaded Web proof, localized startup loader and cache-free source rebuild are delivered with desktop Chromium evidence. Real iPhone Safari and Android Chrome checks remain open for cold/cached and slow loading, readability, safe areas and audio activation when sound is introduced. A clean Git checkout build and byte reproducibility remain unverified. |
+| Playable solo | Implement the reviewed player journey: selection, arena loading, explicit start, play, score, local record, result, replay, settings and controls. Test Back and settings return paths, saved preferences, loading failure and retry, the two-turn buffer, held-stick intent, reversal rejection, entry into a vacating tail cell, a full board, and explicit resume after focus loss. |
+| Arena and portal rollout | Review the 13 legacy Charlie levels for conversion and target three polished arenas across forest, desert, and ice. Validate both portal directions, blocked exits, long bodies, and multiple transit breaks. |
+| Campaign pilot | Start with one irregular Clearing route, camera follow, placements, and an exit. Add a linked switch and door, a portal pair, and one warned hazard in separate passes. Add other mechanisms after the first route is playable end to end. |
+| Local duel | Two players on one screen, distinct bandanas, controllers or a shared keyboard, simultaneous movement and collision resolution, and rematch. |
+| Installable Web release | Reproducible export, PWA install and cache/update checks, settings, records and progression. Verify on real phones and desktop before release. |
+
+Native stores, online multiplayer, gameplay variants such as cannibalism, and a Switch 2 release are separate decisions. The campaign and other biomes can expand after the pilot checks. [Game design](GAME-DESIGN.md) · [Technical stack](STACK.md)
+
+## Review workflow
+
+Name the deliverable and its acceptance checks before a new goal. Show recorded engine output for runtime changes and use the original illustration for a matched visual comparison. Capture a clean frame and a guide frame when placement matters. Keep approved choices here and save actual evidence with the assets or in the production guide. Parallelize independent art lots by biome or asset group and integrate the shared index centrally. [Production and verification](PRODUCTION.md)
+
+Record each completed change in the [main changelog](../CHANGELOG.md), with its own history page, all generated media and immutable snapshots. Keep the description, actual checks and review status with that entry. Run the [history check](../history/README.md#record-the-next-change) before reporting completion.

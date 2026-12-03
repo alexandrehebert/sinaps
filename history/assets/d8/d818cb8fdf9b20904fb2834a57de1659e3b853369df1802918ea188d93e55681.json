@@ -1,0 +1,19 @@
+{
+	"failures": [],
+	"growth_hold_states": [
+		{
+			"height": 0.0,
+			"offset": 0.18914864852789,
+			"tail_distance": 96.0,
+			"travel": 97.0
+		},
+		{
+			"height": 0.0,
+			"offset": 0.105257432486996,
+			"tail_distance": 96.0,
+			"travel": 116.0
+		}
+	],
+	"limits": "Scripted fixture growth and presentation toggle only; no accepted gameplay feeding/collision behavior.",
+	"passed": true
+}

@@ -1,0 +1,150 @@
+{
+  "anchor" : [
+    96,
+    80
+  ],
+  "approved_face_pixels_exact" : 2018,
+  "approved_source_mapping" : {
+    "canvas_anchor" : [
+      96,
+      80
+    ],
+    "face_bounds" : [
+      348,
+      3,
+      64,
+      43
+    ],
+    "opaque_pixels" : 2018,
+    "source" : "res:\/\/art\/exports\/arena-review-v4\/charlie-east-finish-v1.png",
+    "source_anchor" : [
+      393,
+      30
+    ],
+    "translation" : [
+      -297,
+      50
+    ]
+  },
+  "checks" : [
+    {
+      "direction" : "e",
+      "dropped_rear_only_pixels" : 0,
+      "flow_pixels" : 617,
+      "jaw_changed_pixels" : 525,
+      "neutral_reference_pixels_exact" : true,
+      "reference_pixels" : 2018,
+      "section_width" : 30,
+      "translation_from_v2" : [
+        13,
+        8
+      ]
+    },
+    {
+      "direction" : "ne",
+      "dropped_rear_only_pixels" : 0,
+      "flow_pixels" : 127,
+      "jaw_changed_pixels" : 951,
+      "neutral_reference_pixels_exact" : false,
+      "reference_pixels" : 0,
+      "section_width" : 20.5,
+      "translation_from_v2" : [
+        19,
+        13
+      ]
+    },
+    {
+      "direction" : "n",
+      "dropped_rear_only_pixels" : 0,
+      "flow_pixels" : 236,
+      "jaw_changed_pixels" : 0,
+      "neutral_reference_pixels_exact" : false,
+      "reference_pixels" : 0,
+      "section_width" : 26,
+      "translation_from_v2" : [
+        24,
+        11
+      ]
+    },
+    {
+      "direction" : "nw",
+      "dropped_rear_only_pixels" : 73,
+      "flow_pixels" : 335,
+      "jaw_changed_pixels" : 531,
+      "neutral_reference_pixels_exact" : false,
+      "reference_pixels" : 0,
+      "section_width" : 29.75,
+      "translation_from_v2" : [
+        31,
+        15
+      ]
+    },
+    {
+      "direction" : "w",
+      "dropped_rear_only_pixels" : 341,
+      "flow_pixels" : 428,
+      "jaw_changed_pixels" : 745,
+      "neutral_reference_pixels_exact" : false,
+      "reference_pixels" : 0,
+      "section_width" : 34,
+      "translation_from_v2" : [
+        37,
+        8
+      ]
+    },
+    {
+      "direction" : "sw",
+      "dropped_rear_only_pixels" : 0,
+      "flow_pixels" : 368,
+      "jaw_changed_pixels" : 775,
+      "neutral_reference_pixels_exact" : false,
+      "reference_pixels" : 0,
+      "section_width" : 24.75,
+      "translation_from_v2" : [
+        30,
+        2
+      ]
+    },
+    {
+      "direction" : "s",
+      "dropped_rear_only_pixels" : 0,
+      "flow_pixels" : 486,
+      "jaw_changed_pixels" : 738,
+      "neutral_reference_pixels_exact" : false,
+      "reference_pixels" : 0,
+      "section_width" : 29,
+      "translation_from_v2" : [
+        24,
+        -4
+      ]
+    },
+    {
+      "direction" : "se",
+      "dropped_rear_only_pixels" : 0,
+      "flow_pixels" : 190,
+      "jaw_changed_pixels" : 623,
+      "neutral_reference_pixels_exact" : false,
+      "reference_pixels" : 0,
+      "section_width" : 24.25,
+      "translation_from_v2" : [
+        19,
+        3
+      ]
+    }
+  ],
+  "checks_executed" : [
+    "Direct unassociated RGBA retains alpha253 without premultiplication rounding",
+    "All2018approvedneutralEastfacepixels exact and excluded from flow mask",
+    "Persisted PNG RGBA byte equality",
+    "Jaw changes restricted to explicit mouth mask",
+    "Other7views integer-translated without scaling or rotation",
+    "Only rear stubs beyond52px clipped",
+    "Canonical fabric PNG bytes unchanged"
+  ],
+  "no_new_generated_artwork" : true,
+  "output_size" : [
+    160,
+    160
+  ],
+  "status" : "export_checks_passed"
+}

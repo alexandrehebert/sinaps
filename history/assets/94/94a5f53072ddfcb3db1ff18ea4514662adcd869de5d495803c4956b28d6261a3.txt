@@ -1,0 +1,11 @@
+ENCODE 1/720
+ENCODE 120/720
+ENCODE 240/720
+ENCODE 360/720
+ENCODE 480/720
+ENCODE 600/720
+ENCODE 720/720
+PASS: 720 PNG → MP4 H.264 744×640, 24 fps, 30.000 s; duration/dimensions/decoded proof verified.
+OUTPUT /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-39-charlie-artwork/turns-artwork-v3-final2.mp4
+REPORT /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-39-charlie-artwork/turns-artwork-v3-final2.json
+PROOF /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-39-charlie-artwork/turns-artwork-v3-final2.proof.png

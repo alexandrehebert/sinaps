@@ -1,0 +1,2169 @@
+{
+  "schemaVersion": 1,
+  "project": "SINAPS Epsilon",
+  "updatedAt": "2026-11-28",
+  "generationMethod": "Built-in image_gen for artwork; Godot for native captures; Swift for calculated review sheets",
+  "currentRound": "round-17-arena",
+  "reviewStatus": "twilight_forest_v10_fixed_arena_approved",
+  "motionStudy": {
+    "gallery": "previews/round-18-motion/README.md",
+    "scene": "../presentation/arena_motion_review.tscn",
+    "launcher": "../Launch-motion-study.command",
+    "video": "previews/round-18-motion/motion-v6.mp4",
+    "encoding_report": "previews/round-18-motion/motion-v6.json",
+    "neck_transition": "tail_anchored_skin_texture_through_measured_cloth_mask_preserving_master_head_and_bandana",
+    "neck_pixel_checks": "previews/round-18-motion/motion-neck-checks-v6.json",
+    "route": "cell_center_axes_with_20px_rounding_inside_corner_cells",
+    "growth_presentation": "tail_and_existing_scales_hold_for_one_cell_then_resume_for_two_cells",
+    "source_painting": "exports/arena-review-v4/charlie-east-finish-v1.png",
+    "artistic_approval": "pending_motion_review",
+    "scope": "east_profile_on_grid_centered_rail_with_single_ingestion_growth_and_digestion",
+    "short_bodies": "pending",
+    "opening_jaw": "pending",
+    "other_head_directions": "pending",
+    "gameplay": "not_implemented"
+  },
+  "assets": [
+    {
+      "id": "concept-board-a-twilight-v1",
+      "role": "art-direction-review",
+      "inventoryCoverage": [
+        "REF-02",
+        "POR-01",
+        "MOCK-01"
+      ],
+      "file": "previews/round-01/a-twilight-v1.png",
+      "width": 1586,
+      "height": 992,
+      "prompt": "source/round-01/prompt-a-twilight-v1.txt",
+      "reference": null,
+      "contents": [
+        "character-portrait",
+        "pixel-character-preview",
+        "bandana-selection-mobile",
+        "gameplay-mobile"
+      ],
+      "status": "direction_approved_grid_layout_to_correct",
+      "runtimeReady": false
+    },
+    {
+      "id": "concept-board-b-clearing-v1",
+      "role": "art-direction-review",
+      "inventoryCoverage": [
+        "REF-02",
+        "POR-01",
+        "MOCK-01"
+      ],
+      "file": "previews/round-01/b-clearing-v1.png",
+      "width": 1585,
+      "height": 992,
+      "prompt": "source/round-01/prompt-b-clearing-v1.txt",
+      "reference": "concept-board-a-twilight-v1",
+      "contents": [
+        "character-portrait",
+        "pixel-character-preview",
+        "bandana-selection-mobile",
+        "gameplay-mobile"
+      ],
+      "status": "direction_approved_grid_layout_to_correct",
+      "runtimeReady": false
+    },
+    {
+      "id": "ingame-undulation-digestion-v1",
+      "role": "gameplay-art-review",
+      "inventoryCoverage": [
+        "REF-02",
+        "SNK-04",
+        "SNK-06",
+        "FRT-01",
+        "MOCK-01"
+      ],
+      "file": "previews/round-02/ingame-undulation-digestion-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "source/round-02/prompt-ingame-undulation-digestion-v1.txt",
+      "reference": "concept-board-b-clearing-v1",
+      "contents": [
+        "two-themes",
+        "grid-centered-fruit",
+        "subtle-body-wave",
+        "internal-digestion-bulge",
+        "dynamic-joystick"
+      ],
+      "status": "superseded_by_v2",
+      "runtimeReady": false
+    },
+    {
+      "id": "ingame-undulation-digestion-v2",
+      "role": "gameplay-art-review",
+      "inventoryCoverage": [
+        "REF-02",
+        "SNK-04",
+        "SNK-06",
+        "FRT-01",
+        "MOCK-01"
+      ],
+      "file": "previews/round-02/ingame-undulation-digestion-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "source/round-02/prompt-ingame-undulation-digestion-v2.txt",
+      "reference": "ingame-undulation-digestion-v1",
+      "contents": [
+        "two-themes",
+        "grid-centered-fruit",
+        "subtle-body-wave",
+        "internal-digestion-bulge",
+        "dynamic-joystick"
+      ],
+      "status": "proposed",
+      "runtimeReady": false
+    },
+    {
+      "id": "biome-forest-v1",
+      "role": "biome-art-review",
+      "inventoryCoverage": [
+        "BIO-01",
+        "BIO-02",
+        "MOCK-01"
+      ],
+      "file": "previews/round-03-biomes/forest-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "source/round-03-biomes/prompt-forest-v1.txt",
+      "reference": "ingame-undulation-digestion-v2",
+      "contents": [
+        "forest",
+        "mobile-gameplay",
+        "subtle-body-wave",
+        "internal-digestion-bulge",
+        "dynamic-joystick"
+      ],
+      "status": "proposed",
+      "runtimeReady": false
+    },
+    {
+      "id": "biome-desert-v1",
+      "role": "biome-art-review",
+      "inventoryCoverage": [
+        "BIO-01",
+        "BIO-02",
+        "MOCK-01"
+      ],
+      "file": "previews/round-03-biomes/desert-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "source/round-03-biomes/prompt-desert-v1.txt",
+      "reference": "ingame-undulation-digestion-v2",
+      "contents": [
+        "desert",
+        "mobile-gameplay",
+        "subtle-body-wave",
+        "internal-digestion-bulge",
+        "dynamic-joystick"
+      ],
+      "status": "proposed",
+      "runtimeReady": false
+    },
+    {
+      "id": "biome-ice-v1",
+      "role": "biome-art-review",
+      "inventoryCoverage": [
+        "BIO-01",
+        "BIO-02",
+        "MOCK-01"
+      ],
+      "file": "previews/round-03-biomes/ice-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "source/round-03-biomes/prompt-ice-v1.txt",
+      "reference": "ingame-undulation-digestion-v2",
+      "contents": [
+        "glace",
+        "mobile-gameplay",
+        "subtle-body-wave",
+        "internal-digestion-bulge",
+        "dynamic-joystick"
+      ],
+      "status": "proposed",
+      "runtimeReady": false
+    },
+    {
+      "id": "campaign-forest-path-v1",
+      "role": "campaign-layout-review",
+      "inventoryCoverage": [
+        "CAM-01",
+        "CAM-02"
+      ],
+      "file": "previews/round-04-campagne/forest-route-v1.png",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "source/round-04-campagne/prompt-forest-route-v1.txt",
+      "reference": "biome-forest-v1",
+      "status": "proposed",
+      "runtimeReady": false
+    },
+    {
+      "id": "additional-biomes-v1",
+      "role": "biome-exploration",
+      "inventoryCoverage": [
+        "BIO-01",
+        "BIO-02"
+      ],
+      "file": "previews/round-05-biomes/additional-biomes-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "prompt": "source/round-05-biomes/prompt-additional-biomes-v1.txt",
+      "reference": "campaign-forest-path-v1",
+      "status": "proposed",
+      "runtimeReady": false
+    },
+    {
+      "id": "campaign-mechanisms-v1",
+      "role": "mechanism-art-review",
+      "inventoryCoverage": [
+        "MEC-01",
+        "MEC-02",
+        "MEC-03",
+        "MEC-04"
+      ],
+      "file": "previews/round-06-mecanismes/mechanisms-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "source/round-06-mecanismes/prompt-mechanisms-v1.txt",
+      "reference": "campaign-forest-path-v1",
+      "status": "revision_requested_crossing_and_portal_tail",
+      "runtimeReady": false
+    },
+    {
+      "id": "scale-poses-food-v1",
+      "role": "correction-review",
+      "inventoryCoverage": [
+        "SNK-10",
+        "FRT-01"
+      ],
+      "file": "previews/round-07-corrections/pose-scale-v1.png",
+      "width": 1448,
+      "height": 1086,
+      "prompt": "source/round-07-corrections/prompt-pose-scale-v1.txt",
+      "reference": "biome-forest-v1",
+      "status": "visual_proposal_geometry_not_validated",
+      "runtimeReady": false
+    },
+    {
+      "id": "crossing-portals-exit-v1",
+      "role": "correction-review",
+      "inventoryCoverage": [
+        "MEC-01",
+        "MEC-02",
+        "MEC-04",
+        "CAM-02"
+      ],
+      "file": "previews/round-07-corrections/groove-portals-exit-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-07-corrections/prompt-groove-portals-exit-v1.txt",
+      "reference": "campaign-mechanisms-v1",
+      "status": "proposed_animation_to_validate",
+      "runtimeReady": false
+    },
+    {
+      "id": "charlie-source-v1",
+      "file": "source/pilot/charlie-pilot-draft-v1.png",
+      "width": 1586,
+      "height": 992,
+      "prompt": "source/pilot/prompt-charlie-pilot-v1.txt",
+      "status": "style_rejected",
+      "reference": "concept-board-a-twilight-v1",
+      "runtimeReady": false
+    },
+    {
+      "id": "charlie-source-v2",
+      "file": "source/pilot/charlie-pilot-source-v2.png",
+      "width": 1585,
+      "height": 992,
+      "prompt": "source/pilot/prompt-charlie-pilot-v2.txt",
+      "status": "proposed_first_board_identity",
+      "reference": "concept-board-a-twilight-v1",
+      "runtimeReady": false
+    },
+    {
+      "id": "charlie-pilot-atlas",
+      "file": "exports/pilot/charlie-atlas.png",
+      "width": 384,
+      "height": 240,
+      "prompt": "source/pilot/prompt-charlie-pilot-v2.txt",
+      "status": "geometry_checked_engine_review_pending",
+      "reference": "concept-board-a-twilight-v1",
+      "runtimeReady": false
+    },
+    {
+      "id": "clearing-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-08-nourriture/clearing-food-source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-08-nourriture/prompt-clearing-food-v1.txt",
+      "reference": "concept-board-a-twilight-v1",
+      "additionalReferences": [
+        "concept-board-b-clearing-v1"
+      ],
+      "status": "static_art_proposed",
+      "runtimeReady": false
+    },
+    {
+      "id": "clearing-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/clearing-food-v1/clearing-food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-08-nourriture/prompt-clearing-food-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "geometry_checked_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "clearing-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-08-nourriture/clearing-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "reference": "clearing-food-atlas-v1",
+      "generationMethod": "Swift contact sheet from exported textures; no generated grid",
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "twilight_forest-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-09-biome-food/twilight_forest/source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/twilight_forest/prompt-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "twilight_forest"
+    },
+    {
+      "id": "twilight_forest-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/twilight_forest-food-v1/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/twilight_forest/prompt-v1.txt",
+      "reference": "twilight_forest-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "twilight_forest"
+    },
+    {
+      "id": "twilight_forest-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-09-biome-food/twilight_forest/food-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/twilight_forest/prompt-v1.txt",
+      "reference": "twilight_forest-food-atlas-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "twilight_forest",
+      "generationMethod": "Swift contact sheet from exported textures; calculated grid"
+    },
+    {
+      "id": "desert-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-09-biome-food/desert/source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/desert/prompt-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "desert"
+    },
+    {
+      "id": "desert-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/desert-food-v1/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/desert/prompt-v1.txt",
+      "reference": "desert-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "desert"
+    },
+    {
+      "id": "desert-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-09-biome-food/desert/food-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/desert/prompt-v1.txt",
+      "reference": "desert-food-atlas-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "desert",
+      "generationMethod": "Swift contact sheet from exported textures; calculated grid"
+    },
+    {
+      "id": "ice-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-09-biome-food/ice/source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/ice/prompt-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "ice"
+    },
+    {
+      "id": "ice-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/ice-food-v1/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/ice/prompt-v1.txt",
+      "reference": "ice-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "ice"
+    },
+    {
+      "id": "ice-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-09-biome-food/ice/food-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/ice/prompt-v1.txt",
+      "reference": "ice-food-atlas-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "ice",
+      "generationMethod": "Swift contact sheet from exported textures; calculated grid"
+    },
+    {
+      "id": "marsh-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-09-biome-food/marsh/source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/marsh/prompt-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "marsh"
+    },
+    {
+      "id": "marsh-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/marsh-food-v1/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/marsh/prompt-v1.txt",
+      "reference": "marsh-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "marsh"
+    },
+    {
+      "id": "marsh-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-09-biome-food/marsh/food-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/marsh/prompt-v1.txt",
+      "reference": "marsh-food-atlas-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "marsh",
+      "generationMethod": "Swift contact sheet from exported textures; calculated grid"
+    },
+    {
+      "id": "crystal_cave-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-09-biome-food/crystal_cave/source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/crystal_cave/prompt-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "crystal_cave"
+    },
+    {
+      "id": "crystal_cave-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/crystal_cave-food-v1/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/crystal_cave/prompt-v1.txt",
+      "reference": "crystal_cave-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "crystal_cave"
+    },
+    {
+      "id": "crystal_cave-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-09-biome-food/crystal_cave/food-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/crystal_cave/prompt-v1.txt",
+      "reference": "crystal_cave-food-atlas-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "crystal_cave",
+      "generationMethod": "Swift contact sheet from exported textures; calculated grid"
+    },
+    {
+      "id": "volcano-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-09-biome-food/volcano/source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/volcano/prompt-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "volcano"
+    },
+    {
+      "id": "volcano-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/volcano-food-v1/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/volcano/prompt-v1.txt",
+      "reference": "volcano-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "volcano"
+    },
+    {
+      "id": "volcano-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-09-biome-food/volcano/food-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/volcano/prompt-v1.txt",
+      "reference": "volcano-food-atlas-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "volcano",
+      "generationMethod": "Swift contact sheet from exported textures; calculated grid"
+    },
+    {
+      "id": "sunken_ruins-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-09-biome-food/sunken_ruins/source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/sunken_ruins/prompt-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "sunken_ruins"
+    },
+    {
+      "id": "sunken_ruins-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/sunken_ruins-food-v1/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/sunken_ruins/prompt-v1.txt",
+      "reference": "sunken_ruins-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "sunken_ruins"
+    },
+    {
+      "id": "sunken_ruins-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-09-biome-food/sunken_ruins/food-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/sunken_ruins/prompt-v1.txt",
+      "reference": "sunken_ruins-food-atlas-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "sunken_ruins",
+      "generationMethod": "Swift contact sheet from exported textures; calculated grid"
+    },
+    {
+      "id": "tropical-food-source-v1",
+      "role": "food-art-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "source/round-09-biome-food/tropical/source-v1.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/tropical/prompt-v1.txt",
+      "reference": "clearing-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "tropical"
+    },
+    {
+      "id": "tropical-food-atlas-v1",
+      "role": "food-static-export",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "exports/tropical-food-v1/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/tropical/prompt-v1.txt",
+      "reference": "tropical-food-source-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "tropical"
+    },
+    {
+      "id": "tropical-food-review-v1",
+      "role": "calculated-food-scale-review",
+      "inventoryCoverage": [
+        "FRT-01"
+      ],
+      "file": "previews/round-09-biome-food/tropical/food-check-v1.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/tropical/prompt-v1.txt",
+      "reference": "tropical-food-atlas-v1",
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false,
+      "biome_id": "tropical",
+      "generationMethod": "Swift contact sheet from exported textures; calculated grid"
+    },
+    {
+      "id": "all-biomes-food-overview-v1",
+      "role": "food-overview-review",
+      "file": "previews/round-09-biome-food/ensemble-biomes-v1.png",
+      "width": 1488,
+      "height": 1000,
+      "generationMethod": "Swift contact sheet from nine actual exported atlases",
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-ice-source-v2",
+      "role": "generated-food-source",
+      "file": "source/round-09-biome-food/ice/source-v2.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/ice/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/ice/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-ice-atlas-v2",
+      "role": "food-static-atlas",
+      "file": "exports/ice-food-v2/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/ice/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/ice/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-ice-review-v2",
+      "role": "calculated-food-review",
+      "file": "previews/round-09-biome-food/ice/food-check-v2.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/ice/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/ice/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-volcano-source-v2",
+      "role": "generated-food-source",
+      "file": "source/round-09-biome-food/volcano/source-v2.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/volcano/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/volcano/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-volcano-atlas-v2",
+      "role": "food-static-atlas",
+      "file": "exports/volcano-food-v2/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/volcano/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/volcano/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-volcano-review-v2",
+      "role": "calculated-food-review",
+      "file": "previews/round-09-biome-food/volcano/food-check-v2.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/volcano/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/volcano/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-marsh-source-v2",
+      "role": "generated-food-source",
+      "file": "source/round-09-biome-food/marsh/source-v2.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/marsh/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/marsh/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-marsh-atlas-v2",
+      "role": "food-static-atlas",
+      "file": "exports/marsh-food-v2/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/marsh/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/marsh/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-marsh-review-v2",
+      "role": "calculated-food-review",
+      "file": "previews/round-09-biome-food/marsh/food-check-v2.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/marsh/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/marsh/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-crystal_cave-source-v2",
+      "role": "generated-food-source",
+      "file": "source/round-09-biome-food/crystal_cave/source-v2.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/crystal_cave/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/crystal_cave/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-crystal_cave-atlas-v2",
+      "role": "food-static-atlas",
+      "file": "exports/crystal_cave-food-v2/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/crystal_cave/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/crystal_cave/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-crystal_cave-review-v2",
+      "role": "calculated-food-review",
+      "file": "previews/round-09-biome-food/crystal_cave/food-check-v2.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/crystal_cave/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/crystal_cave/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-twilight_forest-source-v2",
+      "role": "generated-food-source",
+      "file": "source/round-09-biome-food/twilight_forest/source-v2.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/twilight_forest/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/twilight_forest/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-twilight_forest-atlas-v2",
+      "role": "food-static-atlas",
+      "file": "exports/twilight_forest-food-v2/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/twilight_forest/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/twilight_forest/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-twilight_forest-review-v2",
+      "role": "calculated-food-review",
+      "file": "previews/round-09-biome-food/twilight_forest/food-check-v2.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/twilight_forest/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/twilight_forest/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-sunken_ruins-source-v2",
+      "role": "generated-food-source",
+      "file": "source/round-09-biome-food/sunken_ruins/source-v2.png",
+      "width": 1774,
+      "height": 887,
+      "prompt": "source/round-09-biome-food/sunken_ruins/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/sunken_ruins/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-sunken_ruins-atlas-v2",
+      "role": "food-static-atlas",
+      "file": "exports/sunken_ruins-food-v2/food-atlas.png",
+      "width": 192,
+      "height": 96,
+      "prompt": "source/round-09-biome-food/sunken_ruins/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/sunken_ruins/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-sunken_ruins-review-v2",
+      "role": "calculated-food-review",
+      "file": "previews/round-09-biome-food/sunken_ruins/food-check-v2.png",
+      "width": 1200,
+      "height": 940,
+      "prompt": "source/round-09-biome-food/sunken_ruins/prompt-v2.txt",
+      "reference": "source/round-09-biome-food/sunken_ruins/source-v1.png",
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "interface-portrait-v1",
+      "role": "ui-concept-review",
+      "inventoryCoverage": [
+        "POR-01",
+        "POR-03"
+      ],
+      "file": "previews/round-10-interface/portrait/charlie-bandanas-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "source/round-10-interface/portrait/prompt-v1.txt",
+      "reference": "concept-board-a-twilight-v1",
+      "status": "concept_artistique_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "interface-mobile-v1",
+      "role": "ui-concept-review",
+      "inventoryCoverage": [
+        "MOCK-01",
+        "POR-03"
+      ],
+      "file": "previews/round-10-interface/mobile/ecrans-mobile-v1.png",
+      "width": 1752,
+      "height": 897,
+      "prompt": "source/round-10-interface/mobile/prompt-v1.txt",
+      "reference": "concept-board-a-twilight-v1",
+      "status": "concept_artistique_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "interface-desktop-v1",
+      "role": "ui-concept-review",
+      "inventoryCoverage": [
+        "MOCK-01",
+        "POR-03"
+      ],
+      "file": "previews/round-10-interface/desktop/ecrans-desktop-v1.png",
+      "width": 1672,
+      "height": 941,
+      "prompt": "source/round-10-interface/desktop/prompt-v1.txt",
+      "reference": "concept-board-a-twilight-v1",
+      "status": "concept_artistique_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "engine-marsh-food-review-v1",
+      "role": "native-godot-review-capture",
+      "file": "previews/round-10-interface/engine/marsh-food-review-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "engine-charlie-ice-review-v1",
+      "role": "native-godot-review-capture",
+      "file": "previews/round-10-interface/engine/charlie-ice-review-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "food-overview-v2",
+      "role": "calculated-food-overview",
+      "file": "previews/round-09-biome-food/ensemble-biomes-v2.png",
+      "width": 1488,
+      "height": 1000,
+      "status": "retouched_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-charlie-source-v1",
+      "role": "character-source",
+      "file": "source/round-11-reference/charlie/source-v1.png",
+      "width": 1261,
+      "height": 1247,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "prompt": "source/round-11-reference/charlie/prompt-v1.txt"
+    },
+    {
+      "id": "reference-charlie-bandana_e-v1",
+      "role": "character-reference-texture",
+      "file": "exports/reference-charlie-v1/bandana-e.png",
+      "width": 26,
+      "height": 15,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "reference": "reference-charlie-source-v1"
+    },
+    {
+      "id": "reference-charlie-body_ribbon-v1",
+      "role": "character-reference-texture",
+      "file": "exports/reference-charlie-v1/body-ribbon.png",
+      "width": 140,
+      "height": 26,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "reference": "reference-charlie-source-v1"
+    },
+    {
+      "id": "reference-charlie-head_e-v1",
+      "role": "character-reference-texture",
+      "file": "exports/reference-charlie-v1/head-e.png",
+      "width": 48,
+      "height": 48,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "reference": "reference-charlie-source-v1"
+    },
+    {
+      "id": "reference-charlie-tail_e-v1",
+      "role": "character-reference-texture",
+      "file": "exports/reference-charlie-v1/tail-e.png",
+      "width": 124,
+      "height": 28,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "reference": "reference-charlie-source-v1"
+    },
+    {
+      "id": "reference-charlie-review-v1",
+      "role": "calculated-asset-review",
+      "file": "previews/round-11-reference/charlie/food-check-v1.png",
+      "width": 1200,
+      "height": 770,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-charlie-source-v2",
+      "role": "character-source",
+      "file": "source/round-11-reference/charlie/source-v2.png",
+      "width": 1774,
+      "height": 887,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "prompt": "source/round-11-reference/charlie/prompt-v2.txt"
+    },
+    {
+      "id": "reference-charlie-bandana_e-v2",
+      "role": "character-reference-texture",
+      "file": "exports/reference-charlie-v2/bandana-e.png",
+      "width": 26,
+      "height": 20,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "reference": "reference-charlie-source-v2"
+    },
+    {
+      "id": "reference-charlie-head_e-v2",
+      "role": "character-reference-texture",
+      "file": "exports/reference-charlie-v2/head-e.png",
+      "width": 48,
+      "height": 48,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "reference": "reference-charlie-source-v2"
+    },
+    {
+      "id": "reference-charlie-review-v2",
+      "role": "calculated-asset-review",
+      "file": "previews/round-11-reference/charlie/food-check-v2.png",
+      "width": 1200,
+      "height": 480,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-source-floor-v1",
+      "role": "terrain-source",
+      "file": "source/round-11-reference/terrain/floor-source-v1.png",
+      "width": 1254,
+      "height": 1254,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "prompt": "source/round-11-reference/terrain/prompt-floor-v1.txt"
+    },
+    {
+      "id": "reference-terrain-source-decor-v1",
+      "role": "terrain-source",
+      "file": "source/round-11-reference/terrain/decor-source-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "status": "superseded_by_v2",
+      "runtimeReady": false,
+      "prompt": "source/round-11-reference/terrain/prompt-decor-v1.txt"
+    },
+    {
+      "id": "reference-terrain-source-decor-v2",
+      "role": "terrain-source",
+      "file": "source/round-11-reference/terrain/decor-source-v2.png",
+      "width": 1536,
+      "height": 1024,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "prompt": "source/round-11-reference/terrain/prompt-decor-v2.txt"
+    },
+    {
+      "id": "reference-terrain-floor_0-v1",
+      "role": "terrain-reference-texture",
+      "file": "exports/reference-terrain-v1/floor_0.png",
+      "width": 48,
+      "height": 48,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-floor_1-v1",
+      "role": "terrain-reference-texture",
+      "file": "exports/reference-terrain-v1/floor_1.png",
+      "width": 48,
+      "height": 48,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-floor_2-v1",
+      "role": "terrain-reference-texture",
+      "file": "exports/reference-terrain-v1/floor_2.png",
+      "width": 48,
+      "height": 48,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-floor_3-v1",
+      "role": "terrain-reference-texture",
+      "file": "exports/reference-terrain-v1/floor_3.png",
+      "width": 48,
+      "height": 48,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-foliage-v1",
+      "role": "terrain-reference-texture",
+      "file": "exports/reference-terrain-v1/foliage.png",
+      "width": 96,
+      "height": 96,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-lantern-v1",
+      "role": "terrain-reference-texture",
+      "file": "exports/reference-terrain-v1/lantern.png",
+      "width": 48,
+      "height": 96,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-rock_flowers-v1",
+      "role": "terrain-reference-texture",
+      "file": "exports/reference-terrain-v1/rock_flowers.png",
+      "width": 96,
+      "height": 96,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-wall-v1",
+      "role": "terrain-reference-texture",
+      "file": "exports/reference-terrain-v1/wall.png",
+      "width": 96,
+      "height": 48,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "reference-terrain-review-v1",
+      "role": "calculated-asset-review",
+      "file": "previews/round-11-reference/terrain/terrain-review-v1.png",
+      "width": 1100,
+      "height": 1020,
+      "status": "art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "native-reference-scene-v1",
+      "role": "native-godot-review-capture",
+      "file": "previews/round-11-reference/engine/reference-scene-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot 4.6.3 Compatibility native"
+    },
+    {
+      "id": "native-reference-grid-v1",
+      "role": "native-godot-review-capture",
+      "file": "previews/round-11-reference/engine/reference-grid-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot 4.6.3 Compatibility native"
+    },
+    {
+      "id": "native-reference-pose-s-v1",
+      "role": "native-godot-review-capture",
+      "file": "previews/round-11-reference/engine/reference-pose-s-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot 4.6.3 Compatibility native"
+    },
+    {
+      "id": "native-reference-scene-v2",
+      "role": "native-godot-review-capture",
+      "file": "previews/round-11-reference/engine/reference-scene-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot 4.6.3 Compatibility native"
+    },
+    {
+      "id": "native-reference-grid-v2",
+      "role": "native-godot-review-capture",
+      "file": "previews/round-11-reference/engine/reference-grid-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot 4.6.3 Compatibility native"
+    },
+    {
+      "id": "native-reference-pose-s-v2",
+      "role": "native-godot-review-capture",
+      "file": "previews/round-11-reference/engine/reference-pose-s-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot 4.6.3 Compatibility native"
+    },
+    {
+      "id": "comparison-avant-reference-v1",
+      "role": "calculated-image-comparison",
+      "file": "previews/round-11-reference/comparison/avant-reference-v1.png",
+      "width": 960,
+      "height": 445,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Swift crop and uniform scaling"
+    },
+    {
+      "id": "comparison-reference-comparison-v1",
+      "role": "calculated-image-comparison",
+      "file": "previews/round-11-reference/comparison/reference-comparison-v1.png",
+      "width": 1424,
+      "height": 445,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Swift crop and uniform scaling"
+    },
+    {
+      "id": "comparison-reference-comparison-v2",
+      "role": "calculated-image-comparison",
+      "file": "previews/round-11-reference/comparison/reference-comparison-v2.png",
+      "width": 1424,
+      "height": 445,
+      "status": "art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Swift crop and uniform scaling"
+    },
+    {
+      "id": "coordinated-master-dressed-v1",
+      "role": "coordinated-master-source",
+      "file": "source/round-12-coordination/charlie/master-dressed-v1.png",
+      "width": 2172,
+      "height": 724,
+      "status": "superseded_by_v2",
+      "runtimeReady": false,
+      "prompt": "source/round-12-coordination/charlie/prompt-master-v1.txt"
+    },
+    {
+      "id": "coordinated-master-dressed-v2",
+      "role": "coordinated-master-source",
+      "file": "source/round-12-coordination/charlie/master-dressed-v2.png",
+      "width": 2172,
+      "height": 724,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false,
+      "prompt": "source/round-12-coordination/charlie/prompt-master-v2.txt"
+    },
+    {
+      "id": "coordinated-master-bare-v1",
+      "role": "coordinated-master-source",
+      "file": "source/round-12-coordination/charlie/master-bare-v1.png",
+      "width": 2172,
+      "height": 724,
+      "status": "superseded_by_v2",
+      "runtimeReady": false,
+      "prompt": "source/round-12-coordination/charlie/prompt-bare-v1.txt"
+    },
+    {
+      "id": "coordinated-master-bare-v2",
+      "role": "coordinated-master-source",
+      "file": "source/round-12-coordination/charlie/master-bare-v2.png",
+      "width": 2172,
+      "height": 724,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false,
+      "prompt": "source/round-12-coordination/charlie/prompt-bare-v2.txt"
+    },
+    {
+      "id": "coordinated-export-master-v1",
+      "role": "registered-master-export",
+      "file": "exports/coordinated-charlie-v1/master.png",
+      "width": 421,
+      "height": 46,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "coordinated-export-head-master-v1",
+      "role": "registered-master-export",
+      "file": "exports/coordinated-charlie-v1/head-master.png",
+      "width": 95,
+      "height": 46,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "coordinated-export-head-neck-v1",
+      "role": "registered-master-export",
+      "file": "exports/coordinated-charlie-v1/head-neck.png",
+      "width": 95,
+      "height": 46,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "coordinated-export-head-recomposed-v1",
+      "role": "registered-master-export",
+      "file": "exports/coordinated-charlie-v1/head-recomposed.png",
+      "width": 95,
+      "height": 46,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "coordinated-export-collar-front-v1",
+      "role": "registered-master-export",
+      "file": "exports/coordinated-charlie-v1/collar-front.png",
+      "width": 95,
+      "height": 46,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "coordinated-export-cloth-ends-v1",
+      "role": "registered-master-export",
+      "file": "exports/coordinated-charlie-v1/cloth-ends.png",
+      "width": 95,
+      "height": 46,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "coordinated-export-body-ribbon-v1",
+      "role": "registered-master-export",
+      "file": "exports/coordinated-charlie-v1/body-ribbon.png",
+      "width": 220,
+      "height": 27,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "coordinated-export-tail-v1",
+      "role": "registered-master-export",
+      "file": "exports/coordinated-charlie-v1/tail.png",
+      "width": 122,
+      "height": 27,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "coordinated-master-review-v1",
+      "role": "calculated-master-review",
+      "file": "previews/round-12-coordination/charlie/food-check-v1.png",
+      "width": 1200,
+      "height": 840,
+      "status": "coordination_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "native-coordination-contact-v1",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-contact-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-contact-v2",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-contact-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-digestion-v1",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-digestion-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-digestion-v2",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-digestion-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-midturn-guides-v2",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-midturn-guides-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-midturn-v2",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-midturn-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-start-guides-v1",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-start-guides-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-start-guides-v2",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-start-guides-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-start-v1",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-start-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-start-v2",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-start-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-tail-v1",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-tail-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-tail-v2",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-tail-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-turn-guides-v1",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-turn-guides-v1.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-turn-guides-v2",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-turn-guides-v2.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native capture"
+    },
+    {
+      "id": "native-coordination-v2.proof",
+      "role": "native-coordination-capture",
+      "file": "previews/round-12-coordination/engine/coordination-v2.proof.png",
+      "width": 720,
+      "height": 1080,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "AVFoundation decoded MP4 frame"
+    },
+    {
+      "id": "native-coordination-video-v2",
+      "role": "native-coordination-video",
+      "file": "previews/round-12-coordination/engine/coordination-v2.mp4",
+      "width": 720,
+      "height": 1080,
+      "fps": 30,
+      "durationSeconds": 12,
+      "status": "encoded_readback_verified_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot PNG sequence / AVFoundation H.264"
+    },
+    {
+      "id": "directional-east-master-v1",
+      "role": "directional-master-research",
+      "file": "source/round-13-directional/charlie/east-master-v1.png",
+      "width": 2079,
+      "height": 756,
+      "status": "research_superseded_by_shared_direction_board",
+      "runtimeReady": false,
+      "prompt": "source/round-13-directional/charlie/prompt-east-v1.txt"
+    },
+    {
+      "id": "directional-east-master-v2",
+      "role": "directional-master-research",
+      "file": "source/round-13-directional/charlie/east-master-v2.png",
+      "width": 2079,
+      "height": 756,
+      "status": "research_superseded_by_shared_direction_board",
+      "runtimeReady": false,
+      "prompt": "source/round-13-directional/charlie/prompt-east-v2.txt"
+    },
+    {
+      "id": "directional-four-view-source-v1",
+      "role": "painted-directional-source",
+      "file": "source/round-13-directional/charlie/four-views-v1.png",
+      "width": 1536,
+      "height": 1024,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false,
+      "prompt": "source/round-13-directional/charlie/prompt-four-views-v1.txt"
+    },
+    {
+      "id": "directional-export-east-v1",
+      "role": "painted-directional-export",
+      "file": "exports/directional-charlie-v1/east.png",
+      "width": 222,
+      "height": 54,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "directional-export-north-v1",
+      "role": "painted-directional-export",
+      "file": "exports/directional-charlie-v1/north.png",
+      "width": 47,
+      "height": 160,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "directional-export-south-v1",
+      "role": "painted-directional-export",
+      "file": "exports/directional-charlie-v1/south.png",
+      "width": 53,
+      "height": 151,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "directional-export-west-v1",
+      "role": "painted-directional-export",
+      "file": "exports/directional-charlie-v1/west.png",
+      "width": 226,
+      "height": 55,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "directional-control-v1",
+      "role": "calculated-directional-review",
+      "file": "previews/round-13-directional/charlie/food-check-v1.png",
+      "width": 1200,
+      "height": 920,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "id": "directional-audit-comparison-before-v1",
+      "role": "calculated-reference-comparison",
+      "file": "previews/round-13-directional/audit/comparison-before-v1.png",
+      "width": 960,
+      "height": 490,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Faithful crops and uniform Swift composition"
+    },
+    {
+      "id": "directional-audit-comparison-east-v1",
+      "role": "calculated-reference-comparison",
+      "file": "previews/round-13-directional/audit/comparison-east-v1.png",
+      "width": 1424,
+      "height": 490,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Faithful crops and uniform Swift composition"
+    },
+    {
+      "id": "directional-audit-comparison-four-exports-v1",
+      "role": "calculated-reference-comparison",
+      "file": "previews/round-13-directional/audit/comparison-four-exports-v1.png",
+      "width": 960,
+      "height": 868,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Faithful crops and uniform Swift composition"
+    },
+    {
+      "id": "directional-audit-comparison-head-detail-v1",
+      "role": "calculated-reference-comparison",
+      "file": "previews/round-13-directional/audit/comparison-head-detail-v1.png",
+      "width": 1424,
+      "height": 490,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Faithful crops and uniform Swift composition"
+    },
+    {
+      "id": "directional-audit-comparison-head-detail-v2",
+      "role": "calculated-reference-comparison",
+      "file": "previews/round-13-directional/audit/comparison-head-detail-v2.png",
+      "width": 1424,
+      "height": 490,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Faithful crops and uniform Swift composition"
+    },
+    {
+      "id": "directional-audit-original-ingame-crop",
+      "role": "calculated-reference-comparison",
+      "file": "previews/round-13-directional/audit/original-ingame-crop.png",
+      "width": 324,
+      "height": 216,
+      "status": "directional_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Faithful crops and uniform Swift composition"
+    },
+    {
+      "id": "native-directional-direction-e-grid-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/direction-e-grid-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-direction-e-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/direction-e-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-direction-n-grid-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/direction-n-grid-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-direction-n-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/direction-n-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-direction-s-grid-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/direction-s-grid-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-direction-s-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/direction-s-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-direction-w-grid-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/direction-w-grid-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-direction-w-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/direction-w-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-directions-advance-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/directions-advance-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-directions-forward-v1.proof",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/directions-forward-v1.proof.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "AVFoundation decoded MP4 frame"
+    },
+    {
+      "id": "native-directional-directions-four-grid-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/directions-four-grid-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directional-directions-four-v1",
+      "role": "native-directional-review-capture",
+      "file": "previews/round-13-directional/engine/directions-four-v1.png",
+      "width": 1200,
+      "height": 900,
+      "status": "render_inspected_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot native"
+    },
+    {
+      "id": "native-directions-forward-video-v1",
+      "role": "native-directional-review-video",
+      "file": "previews/round-13-directional/engine/directions-forward-v1.mp4",
+      "width": 1200,
+      "height": 900,
+      "fps": 30,
+      "durationSeconds": 8,
+      "status": "encoded_readback_verified_art_review_pending",
+      "runtimeReady": false,
+      "generationMethod": "Godot PNG capture / AVFoundation H.264"
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-11-28",
+      "status": "superseded_by_biome_model",
+      "decision": "Keep both moods for light and dark themes and tune final brightness separately."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Center fruit in its cells and show a gentle wave with a digestion bulge."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "superseded_by_biome_model",
+      "decision": "Prepare forest, desert and ice biomes and associate them with maps. Keep light and dark themes independent of the artwork."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Design a campaign on irregular maps with routes, traps and an exit."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Remove the light and dark theme choice. Clearing and Twilight Forest become separate biomes."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Propose Marsh, Crystal Cave, Volcano and Sunken Ruins."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Plan bridges, patrols, rolling obstacles, switches, doors and blue and orange portals."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Adapt food to each biome. Use Tropical for banana and stylized insects and small prey in other biomes."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Set a common scale and check varied poses against cell centers."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Fix the traversable groove and portal tail masks. Accelerate entry into the exit."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "user_preference",
+      "decision": "Retain Charlie's style from the first Epsilon illustrations and set aside the overly angular first atlas."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "requested",
+      "decision": "Aim for eight distinct foods per biome. The first static Clearing set is ready for review, with animation to follow."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "user_requested_workflow",
+      "decision": "Delegate independent tasks to agents, one per biome, and have the coordinator integrate the common indexes."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "user_authorized_next_step",
+      "decision": "Prioritize a Godot scene that matches the original Charlie before making variants. Round 11 ran in parallel and delivered two native iterations and a comparison at matching grid scale. Art review remains open."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "user_requested_method",
+      "decision": "Design the bandana on the neck before extracting layers. Apply the common source and cut to the body, tail and other rig joins. The master and demo are ready for art review."
+    },
+    {
+      "date": "2026-11-28",
+      "status": "user_requested_art_correction",
+      "decision": "Correct the neck and texture proportions using the first in-game sprite and deliver authored cardinal views before gameplay. Round 13 proposes a 30 px body on a 48 px grid, distinct from the prior rotation tests."
+    }
+  ],
+  "appearanceModel": "biome_driven_no_light_dark_selector",
+  "geometryGuide": {
+    "file": "previews/round-07-corrections/grid-calibration.svg",
+    "data": "previews/round-07-corrections/grid-calibration.json",
+    "source": "source/round-07-corrections/grid_calibration.py",
+    "role": "calculated_technical_guide_not_production_art"
+  },
+  "pilot": {
+    "cell_size": 48,
+    "frame_count": 34,
+    "export_manifest": "exports/pilot/charlie-atlas.json",
+    "validation": "exports/pilot/validation.json",
+    "packing_source": "../tools/pack_pilot.swift",
+    "engine_execution": "headless_checks_passed_native_render_inspected"
+  },
+  "foodPilot": {
+    "biome_id": "clearing",
+    "frame_count": 8,
+    "cell_size": 48,
+    "max_envelope": 28,
+    "manifest": "exports/clearing-food-v1/clearing-food-atlas.json",
+    "validation": "exports/clearing-food-v1/validation.json",
+    "review": "previews/round-09-biome-food/README.md",
+    "source_exporter": "../tools/pack_clearing_food.swift",
+    "animation_status": "not_delivered",
+    "engine_execution": "review_loader_headless_checks_passed"
+  },
+  "biomeFoodBatch": {
+    "biome_count": 9,
+    "static_food_count": 72,
+    "cell_size": 48,
+    "max_envelope": 28,
+    "review": "previews/round-09-biome-food/README.md",
+    "overview": "previews/round-09-biome-food/ensemble-biomes-v2.png",
+    "packing_source": "../tools/pack_biome_food.swift",
+    "independent_validation": "../tools/validate_food_exports.swift",
+    "validation": "exports/food-batch-validation.txt",
+    "animation_status": "not_delivered",
+    "engine_execution": "review_loader_all_nine_biomes_passed_native_marsh_and_ice_inspected",
+    "retouched_biomes": [
+      "ice",
+      "volcano",
+      "marsh",
+      "crystal_cave",
+      "twilight_forest",
+      "sunken_ruins"
+    ]
+  },
+  "engineReview": {
+    "version": "4.6.3.stable.official.7d41c59c4",
+    "test_runner": "../tools/check_godot.sh",
+    "reports": [
+      "exports/engine-validation/test_sprite_lab.txt",
+      "exports/engine-validation/test_food_library.txt",
+      "exports/engine-validation/test_reference_scene.txt",
+      "exports/engine-validation/test_coordinated_head.txt",
+      "exports/engine-validation/test_coordination.txt",
+      "exports/engine-validation/test_directional_review.txt"
+    ],
+    "native_driver": "OpenGL 4.1 Metal / Compatibility / Apple M1 Pro",
+    "captures": "previews/round-13-directional/README.md",
+    "gameplay": "not_implemented",
+    "web_mobile": "not_tested"
+  },
+  "referenceScene": {
+    "gallery": "previews/round-11-reference/README.md",
+    "scene": "../presentation/reference_scene.tscn",
+    "renderer": "../presentation/reference_snake.gd",
+    "launcher": "../Launch-reference.command",
+    "current_capture": "previews/round-11-reference/engine/reference-scene-v2.png",
+    "comparison": "previews/round-11-reference/comparison/reference-comparison-v2.png",
+    "test_report": "exports/engine-validation/test_reference_scene.txt",
+    "cell_size": 48,
+    "grid": [
+      12,
+      12
+    ],
+    "body_diameter_proposed": 26,
+    "corner_radius_fraction_proposed": 0.35,
+    "scope": "east_idle_head_coral_bandana_three_static_paths",
+    "character_assets": [
+      "exports/reference-charlie-v1/manifest.json",
+      "exports/reference-charlie-v2/manifest.json"
+    ],
+    "terrain_assets": "exports/reference-terrain-v1/terrain.json",
+    "engine_execution": "three_test_suites_passed_native_captures_inspected",
+    "artistic_approval": "pending",
+    "limitations": [
+      "head_smaller_and_more_pointed_than_concept",
+      "short_bandana_tails",
+      "scale_compression_in_corners",
+      "painted_light_rotates_with_ribbon",
+      "repeated_foliage_asset",
+      "north_south_west_character_art_not_delivered",
+      "not_full_gameplay",
+      "web_mobile_not_tested"
+    ]
+  },
+  "coordination": {
+    "gallery": "previews/round-12-coordination/README.md",
+    "contract": "../COORDINATION.md",
+    "scene": "../presentation/coordination_scene.tscn",
+    "head_rig": "../presentation/coordinated_head.gd",
+    "body_renderer": "../presentation/coordinated_snake.gd",
+    "master_manifest": "exports/coordinated-charlie-v1/manifest.json",
+    "asset_validation": "exports/coordinated-charlie-v1/validation.json",
+    "launcher": "../Launch-coordination.command",
+    "video": "previews/round-12-coordination/engine/coordination-v2.mp4",
+    "video_readback": "previews/round-12-coordination/engine/coordination-v2.json",
+    "reports": [
+      "exports/engine-validation/test_coordinated_head.txt",
+      "exports/engine-validation/test_coordination.txt"
+    ],
+    "same_source_scale": true,
+    "head_recomposition_mismatch_pixels": 0,
+    "shared_columns_each_joint": 8,
+    "body_width_reference": 26,
+    "native_body_canvas_height": 27,
+    "rigid_states_tested": 181,
+    "curved_constraints_tested": 61,
+    "integrated_states_tested": 900,
+    "contact_surface_gap_observed": 2.968,
+    "max_neck_center_to_rail_observed": 10.099,
+    "framerates_tested": [
+      30,
+      60,
+      120
+    ],
+    "artistic_approval": "pending",
+    "scope": "single_east_master_curved_neck_cloth_body_tail_and_ingestion_presentation",
+    "gameplay": "not_implemented",
+    "web_mobile": "not_tested"
+  },
+  "directionalReview": {
+    "gallery": "previews/round-13-directional/README.md",
+    "source_manifest": "exports/directional-charlie-v1/manifest.json",
+    "export_validation": "exports/directional-charlie-v1/validation.json",
+    "scene": "../presentation/directional_review.tscn",
+    "default_scene": false,
+    "launcher": "../Launch-directions.command",
+    "comparison": "previews/round-13-directional/audit/comparison-head-detail-v2.png",
+    "native_capture": "previews/round-13-directional/engine/directions-four-v1.png",
+    "video": "previews/round-13-directional/engine/directions-forward-v1.mp4",
+    "video_readback": "previews/round-13-directional/engine/directions-forward-v1.json",
+    "test_report": "exports/engine-validation/test_directional_review.txt",
+    "cell_size": 48,
+    "body_width_proposed": 30,
+    "directions": [
+      "east",
+      "north",
+      "south",
+      "west"
+    ],
+    "draw_method": "four_distinct_painted_views_no_renderer_rotation_or_flip",
+    "movement_scope": "one_forward_cell_translation_then_hold_complete_static_units",
+    "artistic_approval": "pending",
+    "rig_layer_integration": "not_delivered",
+    "jaw_animation": "not_delivered",
+    "growth_and_collision_envelope": "not_validated"
+  },
+  "arenaReview": {
+    "gallery": "previews/round-14-arena/README.md",
+    "scene": "../presentation/arena_review.tscn",
+    "default_scene": false,
+    "launcher": "../Launch-arena-v1.command",
+    "captures": {
+      "arena": "previews/round-14-arena/engine/arena-clean-v1.png",
+      "grid": "previews/round-14-arena/engine/arena-grid-v1.png",
+      "no_shadows": "previews/round-14-arena/engine/arena-without-shadows-v1.png",
+      "wall_gallery": "previews/round-14-arena/engine/wall-kit-v1.png"
+    },
+    "comparison": "previews/round-14-arena/audit/arena-comparison-v1.png",
+    "test_report": "exports/engine-validation/test_arena_review.txt",
+    "grid_cells": [14, 12],
+    "cell_size": 48,
+    "wall_neighbor_variants": 16,
+    "wall_assembled_examples": 8,
+    "wall_exports": "exports/arena-review-v1/walls/",
+    "charlie_metadata": "exports/arena-review-v1/charlie-east.json",
+    "charlie_art": "source/README.md",
+    "brick_art": "source/README.md",
+    "artistic_approval": "pending",
+    "scope": "static_east_bandana_and_world_space_shadows_with_three_older_directional_views",
+    "runtimeReady": false
+  },
+  "arenaFidelityReview": {
+    "gallery": "README.md",
+    "scene": "../presentation/arena_review_v2.tscn",
+    "default_scene": false,
+    "launcher": "../Launch-arena-v2.command",
+    "clean_capture": "previews/round-15-arena/engine/arena-clean-v1.png",
+    "grid_capture": "previews/round-15-arena/engine/arena-grid-v1.png",
+    "without_shadows_capture": "previews/round-15-arena/engine/arena-without-shadows-v1.png",
+    "comparison": "previews/round-15-arena/audit/arena-comparison-v1.png",
+    "floor_atlas": "exports/arena-review-v2/tiles/floor_atlas.png",
+    "forest_rim": "exports/arena-review-v2/forest-rim.png",
+    "wall_exports": "exports/arena-review-v2/walls/",
+    "test_report": "exports/engine-validation/test_arena_review_v2.txt",
+    "grid_cells": [14, 12],
+    "cell_size": 48,
+    "food_visible_extent": 34,
+    "artistic_approval": "pending",
+    "runtimeReady": false
+  },
+  "arenaOriginalMaterialsReview": {
+    "gallery": "README.md",
+    "scene": "../presentation/arena_review_v3.tscn",
+    "default_scene": false,
+    "launcher": "../Launch-arena-v3.command",
+    "clean_capture": "previews/round-16-arena/engine/arena-clean-v1.png",
+    "grid_capture": "previews/round-16-arena/engine/arena-grid-v1.png",
+    "comparison": "previews/round-16-arena/audit/arena-comparison-v1.png",
+    "floor_atlas": "exports/arena-review-v3/tiles/floor_atlas.png",
+    "wall_sources": "source/README.md",
+    "test_report": "exports/engine-validation/test_arena_review_v3.txt",
+    "grid_cells": [14, 12],
+    "cell_size": 48,
+    "food_visible_extent": 49,
+    "food_canvas_size": 56,
+    "artistic_approval": "pending",
+    "runtimeReady": false
+  },
+  "arenaModularWallsReview": {
+    "gallery": "previews/round-17-arena/README.md",
+    "scene": "../presentation/arena_review_v4.tscn",
+    "launcher": "../Launch-arena.command",
+    "default_scene": true,
+    "clean_capture": "previews/round-17-arena/reference-pose/godot-pose-v10.png",
+    "approved_comparison": "previews/round-17-arena/reference-pose/comparison-v10.png",
+    "approved_review": "previews/round-17-arena/reference-pose/README.md",
+    "without_canopy_capture": "previews/round-17-arena/engine/arena-without-canopy-v1.png",
+    "wall_layout_capture": "previews/round-17-arena/engine-contact/arena-small-walls-v3.png",
+    "wall_gallery_capture": "previews/round-17-arena/engine-contact/wall-kit-grid-v3.png",
+    "wall_refinement_comparison": "previews/round-17-arena/engine-refined/wall-kit-comparison-v2.png",
+    "wall_contact_comparison": "previews/round-17-arena/engine-contact/wall-kit-comparison-v3.png",
+    "floor_atlas": "exports/arena-review-v4/tiles/floor_atlas.png",
+    "canopy": "exports/arena-review-v4/forest-canopy-leaves-v2.png",
+    "canopy_correction": "previews/round-17-arena/canopy-v2/README.md",
+    "moss_atlas": "exports/arena-review-v4/moss/moss-atlas.png",
+    "wall_sources": "source/README.md",
+    "test_report": "exports/engine-validation/test_arena_review_v4.txt",
+    "wall_artwork_count": 6,
+    "artistic_approval": "approved_fixed_arena_v10",
+    "runtimeReady": false
+  }
+}

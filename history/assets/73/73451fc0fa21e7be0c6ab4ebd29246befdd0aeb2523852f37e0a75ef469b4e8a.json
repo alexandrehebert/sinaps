@@ -1,0 +1,179 @@
+{
+  "biome_id" : "sunken_ruins",
+  "cell_size" : 48,
+  "frames" : {
+    "cockle_cream" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "cockle_cream.png",
+      "rect" : [
+        0,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        113,
+        563,
+        242,
+        213
+      ]
+    },
+    "crab_ochre" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "crab_ochre.png",
+      "rect" : [
+        0,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        89,
+        145,
+        296,
+        194
+      ]
+    },
+    "eel_ribbon" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "eel_ribbon.png",
+      "rect" : [
+        144,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1395,
+        151,
+        291,
+        196
+      ]
+    },
+    "fish_turquoise" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "fish_turquoise.png",
+      "rect" : [
+        96,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        943,
+        154,
+        304,
+        173
+      ]
+    },
+    "hermit_crab" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "hermit_crab.png",
+      "rect" : [
+        48,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        535,
+        551,
+        257,
+        233
+      ]
+    },
+    "sea_grapes" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "sea_grapes.png",
+      "rect" : [
+        144,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1443,
+        520,
+        203,
+        265
+      ]
+    },
+    "sea_slug" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "sea_slug.png",
+      "rect" : [
+        96,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        943,
+        582,
+        295,
+        186
+      ]
+    },
+    "shrimp_coral" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "shrimp_coral.png",
+      "rect" : [
+        48,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        544,
+        123,
+        232,
+        231
+      ]
+    }
+  },
+  "image" : "food-atlas.png",
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "source" : "art\/source\/round-09-biome-food\/sunken_ruins\/source-v1.png",
+  "status" : "static_export_art_review_pending"
+}

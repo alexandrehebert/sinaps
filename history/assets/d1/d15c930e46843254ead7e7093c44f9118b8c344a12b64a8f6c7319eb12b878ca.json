@@ -1,0 +1,4 @@
+{
+  "valid_motion_frames": false,
+  "reason": "Old /tmp/sinaps-map-shadow-v2 existed from prior task; no-overwrite guard correctly refused all frames. Static images and alpha/palette/block checks valid. Final style-v3 uses unique directory."
+}

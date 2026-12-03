@@ -1,0 +1,67 @@
+# Epsilon production and verification
+
+## Delivered work
+
+| Deliverable | Evidence and status |
+| --- | --- |
+| Twilight Forest v10 | Alexandre approved the fixed Godot arena on November 28, 2026. Review it at 48 px per tile on a 14 × 12 board. The original layout includes two continuous walls and Charlie's bent profile pose. [Approved comparison](art/previews/round-17-arena/reference-pose/README.md) |
+| Approved-art movement study | The East painting moves with a continuous body and tail on a grid-centered presentation rail, with grid-centered food, one contact, 48 px growth, digestion and pause/restart. V7 keeps existing scales anchored during growth, extends body texture movement to the bandana and fixes the bulge at the original rosehip cell. Two and a half cells of resumed movement lead into a two-second stationary hold. Twelve suites pass, with native coverage, held-scale and protected head/cloth pixel checks and a recorded sequence. The later directional review extends this work to short bodies, other headings and opening jaws. [Motion study](art/previews/round-18-motion/README.md) |
+| Representative Web proof | V2 uses the same cell-centered path, fitted head/tail and edible-food pivots in the frozen Arena and moving study. Native and browser entry points share this renderer. Single-threaded Godot 4.6.3 export, responsive English/French controls, explicit resume after browser focus loss, startup progress and retry. V2 native grid/pixel checks and nine desktop Chromium browser checks pass. V1 cache-free source-rebuild evidence is retained separately. Real-phone and release checks remain open. [Build and evidence](art/previews/round-19-web-proof/README.md) |
+| Directional snake and feeding v1 | Eight independently painted views, registered jaw pairs, exposed-skin masks, shared neck/body sockets, cloth-tip motion, short bodies, queued growth and multiple fixed food bulges. Fifteen suites pass, with 1,081 independently inspected mesh states and 27 native rendered states. New art approval, fully inbetweened feeding, live steering/collision integration, impact poses, customization and phone checks remain open. [Review and video](art/previews/round-21-snake/README.md) |
+| Continuous skin and bandana v2 | Fixed 22 px skull join, one visible neck ribbon independent of face views, restored bare anatomy, a canonical path-fitted collar and two independently rooted tips. Bandana visibility leaves all skin meshes unchanged. Sixteen suites and 42 native states pass, with 188 boundary states, 408 dressed/bare comparisons, 183 GPU material joins and exact held-growth neck pixels. Artistic approval and gameplay integration remain open. [Matched close-up and evidence](art/previews/round-21-snake-v2/README.md) |
+| Approved head and fitted bandana v3 | Original neutral East face at 64 × 43 px with 2,018 exact RGBA pixels and a rigid skull. Collar fitted closer, 52 px rear socket, body ribbon underneath and fixed full-size short poses. Seventeen suites, 462 GPU face samples and 42 native states pass. Other directions, feeding insert and animated composition await visual review. [Reference comparison and motion](art/previews/round-21-snake-v3/README.md) |
+| Arena assets | Two continuous wall runs, six smaller pieces, registered tiles, eight moss variants on a separate layer, foreground foliage, and independent ground shadows. The arena's approved shadow settings are documented with the art direction. [Art direction](ART-DIRECTION.md) · [Arena exports](art/exports/arena-review-v4/) |
+| Food | Nine sets of eight production-finish sprites with measured main-volume rectangles and separate stepped shadows. The new native gallery loads all 72; the older lab retains its original bindings. The three approved forest sprites are byte-identical copies. Own-floor, bandana, artistic approval and idle checks remain pending. [Preparation gallery](art/previews/round-19-preproduction/README.md) · [Food and biomes](FOOD-AND-BIOMES.md) |
+| Mechanisms | Twenty transparent static key poses, portal/exit rear/front lips and threshold masks, explicit state metadata and a native gallery. Spikes, switch/door, pressure plate, bridge, boulder/groove, blue/orange portals and exit are prepared. Smooth animation, gameplay, other painted directions, clearance in working levels and full-body transit remain pending. [Mechanism gallery](art/previews/round-19-preproduction/mechanisms/README.md) |
+| Portal energy | Active blue/orange portals now show dark magical warp centers and luminous inward ripples, on separate layers inside the unchanged stone frames. Native review, exact stone composition and aperture containment checks are retained. Static art review, energy animation and actual transit remain pending. [Warp-center v1](art/previews/round-23-portal-warp/README.md) |
+| Charlie and rig studies | The pilot supplies 34 frames. Later reviews supply a fitted master, measured joints, an animated rail demo, and four separately painted views. The new eight-view animated rig is available for review; its final artistic approval remains open. [Coordination](COORDINATION.md) · [Native rig video](art/previews/round-12-coordination/engine/coordination-v2.mp4) |
+| Interface and portraits | Five mobile and desktop screen concepts plus bandana and portrait studies. The asset lab presents the actual art exports. The complete selection-to-game flow remains a milestone. [Interface review](art/previews/round-10-interface/README.md) |
+
+The [art archive](art/README.md) indexes the visual studies and actual engine captures. The [roadmap](PLAN.md) distinguishes delivered work from prototypes and future checks.
+
+## Launch and capture
+
+Run these from the repository root. The launcher uses `GODOT_BIN` when supplied and can find the local Godot 4.6.3 installation.
+
+```sh
+# Approved arena and comparison mode
+epsilon/tools/godot.sh --path epsilon presentation/arena_review_v4.tscn
+
+# Sprite gallery and animated coordination demo
+epsilon/tools/godot.sh --path epsilon presentation/sprite_lab.tscn
+epsilon/tools/godot.sh --path epsilon presentation/coordination_scene.tscn
+
+# Independent food and mechanism art review (Tab changes page; G toggles guides)
+epsilon/tools/launchers/Launch-preproduction.command
+
+# Native comparison, guide overlay, and a frame without calculated shadows
+epsilon/tools/godot.sh --path epsilon --script res://tests/capture_arena_review.gd --audio-driver Dummy -- --v4 --reference-pose
+```
+
+The [comparison guide](art/previews/round-17-arena/reference-pose/README.md) links to the resulting images. From `epsilon/`, use the comparison assembler to normalize the first illustration to the Godot grid. Choose an unused output filename.
+
+```sh
+swift art/previews/round-14-arena/audit/assemble_comparison.swift \
+  art/previews/round-17-arena/reference-pose/godot-pose-v10.png \
+  0 0 744 764 /tmp/sinaps-comparison.png
+```
+
+## Verification
+
+Approved-head v3 passes the shared seventeen-suite check. The independent reference test verifies 2,018 exact approved RGBA pixels, both fringe pixels, the 64 × 43 px envelope and 462 actual rigid GPU samples. Native checks cover 42 states and 1,939 high-alpha face pixels within compositing tolerance, preserve 12 held-growth neck pixels exactly and pass 1,360 view-boundary skin samples. [Matched evidence and limits](art/previews/round-21-snake-v3/README.md)
+
+Skin and bandana v2 passes the shared sixteen-suite check. A separate independent test verifies actual cloth/skin mesh continuity at every authored view boundary and exact skin invariance with the garment hidden. Native checks cover 42 states, 16 view crossings and 12 byte-identical held-growth neck pixels. The synchronized close-up compares bandana on/off at the same clock. [V2 capture and reports](art/previews/round-21-snake-v2/README.md)
+
+Directional snake v1 passes the fifteen-suite shared check, including the separate Web proof suite, on Godot 4.6.3. The new model covers both turn orders, one-step and queued growth, repeated cell occurrences, concurrent fixed bulges and pause/reset/seek. The rig suite inspects 1,081 mesh states and protected jaw/cloth pixels. Native captures verify 27 states, continuous body coverage, bounded body envelopes and identical paused and stopped pixels. The review keeps the fixed v10 reference and older East-only motion study intact. [Native evidence and reproduction](art/previews/round-21-snake/README.md)
+
+The parallel art preparation passes the existing Godot regression suites and its independent 72-food/20-mechanism integration check. Native clean and guide captures use Godot 4.6.3 on macOS at 48 px cell scale. Separate shadow PNGs match the approved forest raster recipe byte for byte; the three approved food paintings remain exact. [Commands, captures and limits](art/previews/round-19-preproduction/README.md). Raw image-loading warnings in test logs concern packaged exports; this independent review has not been packaged or phone-tested.
+
+Run `epsilon/tools/check_godot.sh` from the repository root. Seventeen suites pass with Godot 4.6.3. They cover the pilot sprite lab, food catalogue, continuous-body study, head and collar, joint coordination, directional art, four arena revisions, the approved-art motion path and scene, the Web wrapper's responsive controls, locales and focus pause, the directional snake model and rig, independent skin/cloth continuity, and exact approved-head fidelity. The script requires an explicit pass and checks engine errors in the log. [Recorded logs](art/exports/engine-validation/)
+
+The presentation refactor passed all twelve suites on Godot 4.6.3. Native captures of the three Twilight Forest v10 variants and eleven V6 motion states matched their archived PNGs byte for byte. The motion capture also verified body coverage, stationary scales during the growth hold, and the fitted neck, head and bandana pixels. Set `SINAPS_CHECK_REPORT_DIR` and `SINAPS_CAPTURE_DIR` to fresh directories to retain the archived evidence when repeating these checks.
+
+Motion v7 passed the twelve suites and native capture checks on Godot 4.6.3. The bulge mesh remains at the original rosehip cell while the body moves, and stopped snake pixels are identical 1.5 seconds apart. The native capture also checks body coverage, held scales and protected head/cloth pixels. The new 110-frame H.264 recording is 744 × 764 at 24 fps (4.583 seconds), with dimensions, duration, frame rate and a decoded proof verified. [V7 evidence](art/previews/round-18-motion/README.md) · [Suite and capture reports](art/exports/engine-validation/motion-v7/)
+
+The coordination study checked 181 rigid states, 61 curved constraints, and 900 sampled states in the integrated scene. Its body-to-neck and body-to-tail seams use a common source. These tests establish the measured joins in the study. Animated production assets, complete collision rules and real-device validation are tracked separately. The representative Web proof now has its own build and browser evidence. [Coordination guide](COORDINATION.md) · [Roadmap](PLAN.md)
+
+On macOS the repository launcher puts each run's log in `epsilon/.godot/launcher-logs/`. A restricted graphical launch from Codex previously aborted during macOS application initialization, before loading the scene. Use the permitted outside-sandbox launch for native captures and verify the new process and log. Headless checks can also require that launch path if macOS denies system CA access. Keep explicit settings such as `--log-file` when diagnosing launcher issues.

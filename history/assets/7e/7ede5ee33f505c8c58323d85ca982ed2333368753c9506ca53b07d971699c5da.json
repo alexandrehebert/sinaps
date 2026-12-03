@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "question": "Why do the two adjacent head drawings jump in attachment and green colour while turning toward East?",
+  "identification": {
+    "first_screenshot": "e-closed.png: inserted approved-East head, independent of turnaround family",
+    "second_screenshot": "view-690-closed.png:345degree view from turnaround family",
+    "first_reference": "diagnosis-user-first-v1.png",
+    "second_reference": "diagnosis-user-second-v1.png",
+    "switch": "Nearest authored-view selection changes fromview-690 toEast at nominal352.5degrees(-7.5deg), with tiny floating-point path/tie precision at exact boundary."
+  },
+  "cause": [
+    "Originalpacker deliberately omitted turnaround frame0 and inserted approvedEast from olderface source. This is a retained compatibility exception, not random stale fallback loading.",
+    "East is64\u00d743sourcepx and2020opaque pixels, versus345view62\u00d737 and1600opaque pixels. Bounds-centered display at0.75scale jumps from46.5\u00d727.75 to48\u00d732.25nativepx. Its distinct lower-left cream lobe/eye/contour makes the connection look different although the continuous body endpoint remains mathematicallyattached.",
+    "Greenmean difference is already baked into separate drawings:oldEast(.3218,.4520,.2551),345(.3764,.4419,.2778). Bodyfeather alone cannot remove this whole-head appearance change."
+  ],
+  "candidate": {
+    "source": "Originalturnaround-24-v1.png frame0",
+    "derivation": "Same existingpacker convention:crop first256\u00d7256cell,discardalpha<.55,trim(62,89,160,97),Lanczosfit64maxdimension,yields64\u00d739,blit into160\u00d7160canvas atcenter(83,72).",
+    "native_used_size": [
+      48,
+      29.25
+    ],
+    "green_mean": [
+      0.3726638854,
+      0.4416139722,
+      0.2716302574
+    ],
+    "visual": "Matches neighboring family anatomy without the oldEastlower-leftjawlobe. Reduces fullheadheightjump from4.5nativepx to1.5nativepx while retainingheadonlyflexibleneck architecture.",
+    "comparison": "diagnosis-frame0-comparison-v2.png"
+  },
+  "final_colour_measurement": {
+    "report": "diagnosis-finish-colors-v1.json",
+    "target_region": [
+      1360,
+      408,
+      60,
+      39
+    ],
+    "target_mean": [
+      0.3729939461,
+      0.5048530102,
+      0.3071728647
+    ],
+    "all32sourceview_means_improve": true,
+    "average_rgb_mean_error_before": 0.0641649526078254,
+    "average_rgb_mean_error_after": 0.00962588713446166,
+    "method": "CPU prediction of actualViewFinishgreen_gain and shader multiplicativechannelclamping; green-onlysourceclassification,notGPUrenderqualityclaim.",
+    "limits": "Excludes crownUVelasticity,rear-body-pigmentfeather,compositing.32sourceviewsincludesview255,whichremainsomittedinselector. Independentfinalnativeart/featuretestsownedbyreviewer."
+  },
+  "preservation": {
+    "report": "diagnosis-source-preservation-v1.json",
+    "unchanged_original_files": 36,
+    "scope": "32closedPNGs,originalmanifest,twosourcesheets,originalgameplayartwork"
+  },
+  "native_evidence": [
+    "diagnosis-strip-v2.png:baseline six-angle transition strip aroundtheexactreportedboundary",
+    "diagnosis-frame0-comparison-v2.png:oldEast,candidateframe0,345neighboronthesamecurvedbodypose",
+    "diagnosis-frame0-derived-v2.png:derivedframe0forinspectiononly,runtimeownsexactderivation"
+  ],
+  "actual_commands": [
+    "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-50-charlie-east-turn-join/diagnosis-source-v2.gd",
+    "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-50-charlie-east-turn-join/diagnosis-strip-v2.gd",
+    "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-50-charlie-east-turn-join/diagnosis-frame0-v2.gd",
+    "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-50-charlie-east-turn-join/diagnosis-finish-colors-v1.gd",
+    "PythonSHA256comparison againstfactorybaseline36protectedoriginalsources"
+  ],
+  "retained_diagnostics": [
+    "source-v1restrictedheadlessemittedmacOSCAwarning;v2cleanoutside-sandboxisfinal",
+    "strip-v1positive-anglepanelsletlongstraightbodyoverlapneighborpanels;v2keepsonlysixrequestedcurvedEasttransitionstates",
+    "frame0-v1usedImage.load_from_fileforneighborandemittedexportwarning;v2loadsPNGbytesandisclean"
+  ],
+  "owned_changes": "Onlydiagnosis-*fileswithinround50previewdirectory. Noruntime,docs,historyindexesorsourcemanifestedits."
+}

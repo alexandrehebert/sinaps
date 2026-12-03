@@ -1,0 +1,78 @@
+# SINAPS Epsilon
+
+The [slither v1](art/previews/round-58-charlie-slither/README.md) review adds a visible side-to-side wave that travels down Charlie’s body, with varying strength and spacing and a slight rise and dip of the head. Compare the two native map replays at full speed. The Subtle motion toggle controls the sway and head bob together. Artistic review remains open.
+
+The [artwork-based triangular bandana v2](art/previews/round-58-charlie-bandana/README.md) restores the broad coral front flap, gold embroidery and original pixel paint. Alexandre rejected v1’s narrow red-strip appearance. The current garment reassembles the retained collar and triangular lower point without repainting or resampling the asset; a native-pixel dark plum hem separates the wrap from skin. The front bib hangs downward while the upper tied flap follows the same fixed negative-normal knot. **Bandana · B** remains the map toggle. Native profile/reference comparisons, directional/short-body captures and continuity checks support this revision; final art and Web/phone acceptance remain open.
+
+The current [body-driven tail response](art/previews/round-57-charlie-driven-tail/README.md) replaces the separate irregular swing with a damped lag behind the body's actual bends. The tail resists the turn, catches up and softly recoils, while straight travel inherits the body’s travelling wave. The rounded tip stays on the floor. A causal elapsed-time replay preserves pause/seek and lets the tail settle when the route stops. Native before/after footage is available; artistic approval remains open.
+
+The current [soft-tail finish](art/previews/round-54-charlie-soft-tail/README.md) shortens the final rendered tip by up to 6 native px and replaces the needle with a small rounded cap, following the original artwork. It remains seated on the floor. The cap rejoins the retained taper smoothly, with the same ground rail, occupied length and head movement. Native comparison and short-body turn checks are recorded; artistic approval remains open.
+
+**Epsilon is the current version of SINAPS.** Its [roadmap](PLAN.md) is the default project plan. The separate Zeta browser prototype does not replace it.
+
+Epsilon is the Godot project for the 2D Snake design, art production, and visual review. **Twilight Forest v10 is the approved visual reference**, recorded on November 28, 2026. The approval covers the fixed arena, Charlie's bent profile pose, and the rendered materials and shadows. The directional rig and feeding review are implemented; artistic approval, playable solo and Web and mobile validation remain separate milestones. [Approved comparison](art/previews/round-17-arena/reference-pose/comparison-v10.png)
+
+## Open the review
+
+The current [artwork-like body shadow](art/previews/round-55-charlie-body-shadow/README.md) restores a substantial continuous visible band beneath the cream belly, blending into the raised-head shadow. It retains the map’s dark plum palette, 3×3 pixel clusters and stepped falloff. Ground contact and cast coverage share one bounded final opacity pass; head height changes exposure rather than giving the body a washed-out shadow. Shadow footprint and rendering are mandatory art requirements alongside anatomy and paint. **O** toggles shadows on the integrated map. The continuous jaw/belly correction remains deferred.
+
+The current [integrated Charlie map review](art/previews/round-52-charlie-map/README.md) opens from the main arena launcher and project Run. The current 2D head-led rig moves on the approved Twilight Forest map with its existing food, walls, canopy and shadows. Three replay routes, five lengths, speed, pause/frame-step/scrub, grid, Charlie/food/path guides, subtle-motion and a live 2× detail view are available. **B** toggles the bandana, **D** guides, **G** grid, **O** shadows, **V** detail, **Space** pause and **.** frame step. Food is shown in context; playable steering and feeding are still future work. The standalone Charlie workshop remains available.
+
+**Deferred art fix — continuous cream surface.** The white jaw and cream belly are one anatomical element. Their boundary must stay aligned through turns. The current posterior fade can dissolve the jaw onto green while the body cream begins elsewhere; this is still a defect, not merely a shading difference. A future pass should fit the flexible neck cross section and/or stretch/compress its surface mapping to the actual jaw boundary, preserving continuous cream coverage without a rigid head-attached neck. Review both turn senses, vertical transitions and short bodies before closing this item.
+
+The previous [head/neck seam revision](art/previews/round-51-charlie-neck-seam/README.md) removes the head’s painted posterior outline only where it overlaps the actual flexible body. A small jaw-registered belly transition aligns the cream contact without changing the ribbon geometry. The front face and exposed composite silhouette remain protected; source artwork, head-led timing, local elevation and subtle motion remain intact. Native before/after turns and enlarged joins are recorded separately from artistic approval.
+
+The previous [East-turn source-family correction](art/previews/round-50-charlie-east-turn-join/README.md) replaces a visible switch between the older approved East profile and the later drawn turnaround. Runtime East now uses frame0 of that same retained turnaround sheet, preserving the historical approved sprite and all source PNGs. Continuous green-only per-view colour correction targets the original gameplay head; alpha, eyes, jaw and ink stay anchored. Body thickness, local lift, travelled motion and subtle wobble are retained. Focused native strips and return-to-East footage cover both sides of the reported switch; final artistic approval remains open.
+
+The previous [artwork-proportion and skin-cohesion revision](art/previews/round-49-charlie-artwork-cohesion/README.md) compares Charlie directly against the gameplay-board snake at matched head width. The body is now 26 px across instead of 22.5, keeping the original 48 px head and the local 6 px head lift. Body scales cropped directly from the gameplay reference and a green-only feather at the rear skull soften the texture join. Slightly stronger travelled-distance body/tail and scale-pigment motion remain deterministic on pause and seek. No bandana is present. Native comparisons and tests are recorded separately from final artistic approval.
+
+The previous [grounded-body, upright-neck revision](art/previews/round-48-charlie-grounded-neck/README.md) replaces the rejected broad floating rise. The head is raised 6 native pixels through only the final 32 px of flexible body on normal lengths; the rest stays at floor height. A steep middle section and short rounded transitions produce an upright neck. Lift translates ground cross sections vertically instead of rotating their width around the projected curve, keeping tight turns intact. Compare 0/6/10/12 in the main workshop. Original artwork, head-led ground timing, long tail and subtle motion remain; no bandana is present. Native comparisons and geometry checks support implementation, while final artistic approval remains open.
+
+The previous [higher-posture revision](art/previews/round-47-charlie-higher-posture/README.md) raises the head to 12 px on normal two-cell-and-longer snakes, following Alexandre's feedback that the original artwork stands higher. The flexible rise now spans up to 96 px instead of the former 48 px, distributing the height gently through the body while preserving ground movement. Compare grounded, 6, 10 and 12 px in the main workshop. A one-cell stress body automatically limits actual lift to 6 px, and the status shows requested versus actual height. The original head detail, corrected southwest sequence, subtle motion and long tail remain intact. This supersedes the earlier six-pixel cap; native visual/geometry evidence is recorded separately from artistic approval.
+
+The current [organic-turn correction](art/previews/round-46-charlie-organic-turn/README.md) fixes the reported southwest head reversal: the inserted 127.5° drawing faces less left than its 120° neighbor, so current selection bypasses that one drawing while preserving all source PNGs and cardinal views. An optional default-on **Subtle motion** pass adds less than half a native pixel of body/tail displacement, with the tip and final 24 px beneath the skull fixed. A bounded crown-only texture stretch leaves original alpha, amber eyes, cream jaw and dark facial ink anchored. The ground path, cell timing, six-pixel head lift and adaptive tail remain authoritative. Native focused before/after and turn footage are recorded; final artistic approval remains open.
+
+The current [original-detail, raised-head and graceful-tail prototype](art/previews/round-45-charlie-raised-head-tail/README.md) removes the rejected block/posterized treatment and restores the original head pixels. The skull is subtly raised 6 px through a smoothly rising flexible neck; its ground reference still leads the same grid path. A longer tail taper adapts continuously from 48 px at two cells to 72 px at three, capped at 96 px on longer snakes. Open the main launcher for head-height 0/6 comparison, long/previous tail, original/optional gentle tint and ground/raised-head guides. Three cells is the suggested starting size; two remains supported and one is an explicit stress case. This is a prototype recommendation, not a changed gameplay minimum. Native comparisons, bend footage and verification are recorded.
+
+The retained [pixel-cohesion pass](art/previews/round-44-charlie-pixel-cohesion/README.md) attempted six body greens and two-pixel pigment clusters. Alexandre rejected the resulting coarse treatment and requested the original artwork as reference. Its shader/material evidence remains in immutable history; the current material directly samples the original artwork, with only an optional weak continuous tint.
+
+The current [head-led 2D Charlie prototype](art/previews/round-43-charlie-head-led/README.md) replaces the rigid painted neck with a continuous flexible body running underneath a head-only drawing. The skull center leads on a 48 px grid; exact 24 px-radius turns enter and exit at the turning cell borders, with the outgoing heading reached at exit. Open [Launch-charlie-2d.command](tools/launchers/Launch-charlie-2d.command) for the 32 retained head-only views, 12 routes, five lengths and movement guides: skull center, nose, occupied-reference cell, skull bounds, heading, trail samples, turn entry/exit and scripted food markers. Head drawings are approximately one cell across, with no bandana. This is a movement/presentation prototype; the visible body/head paint seam, final art, gameplay collision/input and Web/phone acceptance remain open.
+
+The retained [fixed-camera 2D perspective workshop](art/previews/round-42-charlie-2d-perspective/README.md) corrects directional yaw but was rejected for its rigid head/short-neck drawing and posterior-driven movement. Its passing attachment checks did not establish natural neck motion or gameplay head occupancy. Open [its preserved launcher](tools/launchers/Launch-charlie-2d-perspective-v2.command) for comparison. The earlier [single-turn master](art/previews/round-40-charlie-2d-master/README.md) also remains available through its [retained launcher](tools/launchers/Launch-charlie-2d-master-v1.command).
+
+The retained [continuous 3D Charlie experiment](art/previews/round-38-charlie-3d/README.md) tests one connected tail/neck/head surface, fixed-camera turns and growth. [Launch-charlie-3d.command](tools/launchers/Launch-charlie-3d.command) now opens its [artwork-mapped v3 runtime](art/previews/round-39-charlie-artwork/README.md), with a bare neck, three routes, short lengths, timeline, plain-surface comparison and enlarged anatomy view. Earlier v1/v2 eye, jaw and bandana experiments remain in their recorded media and snapshots. This superseded branch does not establish artistic approval, playable steering, Web or phone acceptance.
+
+The [directional snake review](art/previews/round-37-belly-jaw/README.md) uses the 32 v7 head poses with cloth exported from assembled head/neck/bandana masters. V18 continues the full-width body beneath the right/up-facing jaw and connects the cream belly to its painted throat. Open the [snake review launcher](tools/launchers/Launch-snake-review.command) and toggle **Bandana** to inspect the garment and bare throat-to-body join through turns and feeding. V13's separately fitted collar was rejected; the current composition remains a visual review.
+
+The [motion study](art/previews/round-18-motion/README.md) is available from the arena's **Motion study** button or the [dedicated launcher](tools/launchers/Launch-motion-study.command). It carries the approved East painting into movement, growth and digestion on a predefined route.
+
+Run the [macOS arena launcher](Launch-arena.command), or use:
+
+```sh
+epsilon/tools/godot.sh --path epsilon presentation/charlie_map_review.tscn
+```
+
+The default **Charlie · 2D** view replays the new rig on the map. **Arena** freezes that same current renderer. Food main volumes remain centered in their cells. The earlier East-only motion and browser reviews remain available through their retained scenes and launchers.
+
+The root launcher opens the current arena. The [review launchers](tools/launchers/) hold shortcuts for earlier scenes and individual studies. Godot also opens the current arena when you run the project.
+
+## Browser proof
+
+The current Web preset packages the integrated map and its runtime artwork. The earlier [Web proof](art/previews/round-19-web-proof/README.md) records the historical East-only renderer with English/French controls, responsive sizing, startup progress and retry. Build it with `python3 epsilon/tools/export_web.py` from the repository root after installing the pinned template. Serve the output over HTTP locally or HTTPS for device review. Historical desktop Chromium checks are recorded; the new integrated map has native/package checks, while its browser/WebGL, real-phone acceptance and playable solo loop remain pending.
+
+## Documentation
+
+The [main changelog](../CHANGELOG.md) links each retained iteration to its own page with images, videos and source files. [Development history and recording workflow](../history/README.md)
+
+| Guide | Scope |
+| --- | --- |
+| [Roadmap](PLAN.md) | Current status, implementation order, and milestone checks |
+| [Animation retrospective](ANIMATION-RETROSPECTIVE.md) | Recent 2D fixes, rejected approaches, 3D detour, current perspective prototype and remaining checks |
+| [Game design](GAME-DESIGN.md) | Core rules, dynamic joystick, arcade, campaign, hazards, portals, and duel |
+| [Player journey](USER-JOURNEY.md) | Proposed screen flow, loading and menu concepts, settings, recovery and later mode branches |
+| [Art direction](ART-DIRECTION.md) | Character, portraits, tiles, lighting, and review criteria |
+| [Food and biomes](FOOD-AND-BIOMES.md) | Biome identity, food catalogue, placement, and production |
+| [Coordination](COORDINATION.md) | Grid scale, rig joins, animation, ingestion, and shared timing |
+| [Technical stack](STACK.md) | Engine, architecture, authoring tools, and platform targets |
+| [Production and verification](PRODUCTION.md) | Delivered studies, launch commands, and test evidence |
+| [Art archive](art/README.md) | Concepts, source assets, exports, and historical review captures |

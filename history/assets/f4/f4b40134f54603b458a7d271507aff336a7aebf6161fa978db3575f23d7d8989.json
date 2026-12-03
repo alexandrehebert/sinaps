@@ -1,0 +1,218 @@
+{
+  "settings": {
+    "reference": "versions/epsilon/art/previews/round-01/a-twilight-v1.png",
+    "native_rect_origin": [
+      229,
+      266
+    ],
+    "native_alpha_minimum": 230,
+    "brightness": "Rec. 709 coefficients on 8-bit display RGB, P90 minus P10 for spread",
+    "pose": "Bare East, 144 px body, head ground anchor (408, 312), no outline or shadow",
+    "selection": "Reference mask independent. Graded result uses the same pixels selected in the ungraded sample.",
+    "unpremultiply": "Each native RGB channel is multiplied by 255 / alpha, rounded and capped at 255.",
+    "green_rgb_mask": "g > 1.015*r, g > 1.10*b and brightness > 33.",
+    "cream_rgb_mask": "r >= g >= b, r-b >= 18, g-b >= 6, b >= 48, and (r-g)/max(r,1) in 0.065\u20130.31."
+  },
+  "groups": {
+    "body_green": {
+      "reference_rect": [
+        1290,
+        421,
+        48,
+        29
+      ],
+      "capture_rect": [
+        99,
+        31,
+        48,
+        30
+      ],
+      "original": {
+        "count": 929,
+        "p10": 64.1,
+        "median": 109.2,
+        "p90": 190.2,
+        "span": 126.1,
+        "median_rgb": [
+          71,
+          123,
+          83
+        ]
+      },
+      "before": {
+        "count": 923,
+        "p10": 77.1,
+        "median": 125.0,
+        "p90": 194.7,
+        "span": 117.6,
+        "median_rgb": [
+          88,
+          139,
+          89
+        ]
+      },
+      "after": {
+        "count": 923,
+        "p10": 65.1,
+        "median": 108.2,
+        "p90": 194.7,
+        "span": 129.6,
+        "median_rgb": [
+          77,
+          121,
+          77
+        ]
+      }
+    },
+    "head_green": {
+      "reference_rect": [
+        1360,
+        410,
+        52,
+        38
+      ],
+      "capture_rect": [
+        162,
+        22,
+        45,
+        35
+      ],
+      "original": {
+        "count": 686,
+        "p10": 51.3,
+        "median": 118.4,
+        "p90": 178.6,
+        "span": 127.3,
+        "median_rgb": [
+          92.0,
+          131.0,
+          77.0
+        ]
+      },
+      "before": {
+        "count": 544,
+        "p10": 72.0,
+        "median": 130.4,
+        "p90": 179.7,
+        "span": 107.7,
+        "median_rgb": [
+          104.0,
+          142.0,
+          84.0
+        ]
+      },
+      "after": {
+        "count": 544,
+        "p10": 55.5,
+        "median": 110.1,
+        "p90": 176.3,
+        "span": 120.8,
+        "median_rgb": [
+          88.5,
+          121.0,
+          71.5
+        ]
+      }
+    },
+    "belly_cream": {
+      "reference_rect": [
+        1290,
+        434,
+        48,
+        15
+      ],
+      "capture_rect": [
+        99,
+        43,
+        48,
+        17
+      ],
+      "original": {
+        "count": 227,
+        "p10": 99.4,
+        "median": 154.6,
+        "p90": 188.6,
+        "span": 89.2,
+        "median_rgb": [
+          192,
+          147,
+          113
+        ]
+      },
+      "before": {
+        "count": 274,
+        "p10": 99.6,
+        "median": 167.6,
+        "p90": 194.3,
+        "span": 94.7,
+        "median_rgb": [
+          205.5,
+          161.0,
+          119.0
+        ]
+      },
+      "after": {
+        "count": 274,
+        "p10": 97.2,
+        "median": 153.0,
+        "p90": 184.0,
+        "span": 86.8,
+        "median_rgb": [
+          189.0,
+          147.0,
+          109.0
+        ]
+      }
+    },
+    "jaw_cream": {
+      "reference_rect": [
+        1369,
+        434,
+        36,
+        11
+      ],
+      "capture_rect": [
+        169,
+        43,
+        32,
+        10
+      ],
+      "original": {
+        "count": 210,
+        "p10": 132.0,
+        "median": 183.9,
+        "p90": 211.4,
+        "span": 79.5,
+        "median_rgb": [
+          224.0,
+          179.0,
+          120.0
+        ]
+      },
+      "before": {
+        "count": 140,
+        "p10": 91.7,
+        "median": 162.2,
+        "p90": 204.2,
+        "span": 112.5,
+        "median_rgb": [
+          179.0,
+          159.0,
+          132.0
+        ]
+      },
+      "after": {
+        "count": 140,
+        "p10": 90.8,
+        "median": 172.8,
+        "p90": 216.5,
+        "span": 125.7,
+        "median_rgb": [
+          203.0,
+          168.0,
+          125.0
+        ]
+      }
+    }
+  }
+}

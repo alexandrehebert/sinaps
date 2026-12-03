@@ -1,0 +1,220 @@
+{
+	"note": "Color masks are diagnostic candidates, not manually approved landmarks.",
+	"views": [
+		{
+			"amber_candidate_centroid": [
+				85.4499969482422,
+				72.5999984741211
+			],
+			"amber_native_offset": [
+				1.83749771118164,
+				-1.42500114440918
+			],
+			"bounds": [
+				51,
+				53,
+				64,
+				43
+			],
+			"center": [
+				83.0,
+				74.5
+			],
+			"cream_candidate_centroid": [
+				76.6566543579102,
+				85.9882507324219
+			],
+			"cream_native_offset": [
+				-4.75750923156738,
+				8.61618804931641
+			],
+			"degrees": 0.0,
+			"green_mean_rgb": [
+				0.321812331676483,
+				0.452034592628479,
+				0.255129247903824
+			],
+			"green_pixels": 994,
+			"id": "e",
+			"native_size": [
+				48.0,
+				32.25
+			],
+			"opaque_pixels": 2020,
+			"sha256": "f428ef2a66f6fdee21fb70a0507ad4e3fc8097480f0dda378727fedbb8f12dce",
+			"source_sheet": "approved East"
+		},
+		{
+			"amber_candidate_centroid": [
+				88.7790679931641,
+				71.8255844116211
+			],
+			"amber_native_offset": [
+				4.33430099487305,
+				2.11918830871582
+			],
+			"bounds": [
+				52,
+				49,
+				62,
+				40
+			],
+			"center": [
+				83.0,
+				69.0
+			],
+			"cream_candidate_centroid": [
+				80.2185440063477,
+				81.7450332641602
+			],
+			"cream_native_offset": [
+				-2.08609199523926,
+				9.55877494812012
+			],
+			"degrees": 15.0,
+			"green_mean_rgb": [
+				0.386058926582336,
+				0.452343434095383,
+				0.278069108724594
+			],
+			"green_pixels": 1160,
+			"id": "view-030",
+			"native_size": [
+				46.5,
+				30.0
+			],
+			"opaque_pixels": 1762,
+			"sha256": "08960069a82e79150914d45d311279bbab0805363f692598cba3a700da0687ca",
+			"source_sheet": "turnaround"
+		},
+		{
+			"amber_candidate_centroid": [
+				89.4767456054688,
+				70.9186019897461
+			],
+			"amber_native_offset": [
+				3.35755920410156,
+				4.06395149230957
+			],
+			"bounds": [
+				55,
+				41,
+				60,
+				49
+			],
+			"center": [
+				85.0,
+				65.5
+			],
+			"cream_candidate_centroid": [
+				82.2016143798828,
+				79.0887069702148
+			],
+			"cream_native_offset": [
+				-2.09878921508789,
+				10.1915302276611
+			],
+			"degrees": 30.0,
+			"green_mean_rgb": [
+				0.393264412879944,
+				0.458921074867249,
+				0.285874307155609
+			],
+			"green_pixels": 1371,
+			"id": "view-060",
+			"native_size": [
+				45.0,
+				36.75
+			],
+			"opaque_pixels": 1979,
+			"sha256": "9065217db1f969c18b5291e74bf9ca703bc2a290a7ab1ea10466df1a6cae3617",
+			"source_sheet": "turnaround"
+		},
+		{
+			"amber_candidate_centroid": [
+				92.0111083984375,
+				78.3222198486328
+			],
+			"amber_native_offset": [
+				5.25833129882812,
+				-0.508335113525391
+			],
+			"bounds": [
+				55,
+				60,
+				60,
+				38
+			],
+			"center": [
+				85.0,
+				79.0
+			],
+			"cream_candidate_centroid": [
+				83.3172073364258,
+				90.0627212524414
+			],
+			"cream_native_offset": [
+				-1.26209449768066,
+				8.29704093933105
+			],
+			"degrees": 330.0,
+			"green_mean_rgb": [
+				0.372888058423996,
+				0.439472228288651,
+				0.276499688625336
+			],
+			"green_pixels": 1042,
+			"id": "view-660",
+			"native_size": [
+				45.0,
+				28.5
+			],
+			"opaque_pixels": 1598,
+			"sha256": "f21dcd2f128549e9cb545b8ceaca218cf465ac5651a716a5f6faa57ee124c968",
+			"source_sheet": "turnaround"
+		},
+		{
+			"amber_candidate_centroid": [
+				87.9782638549805,
+				75.739128112793
+			],
+			"amber_native_offset": [
+				3.73369789123535,
+				0.179346084594727
+			],
+			"bounds": [
+				52,
+				57,
+				62,
+				37
+			],
+			"center": [
+				83.0,
+				75.5
+			],
+			"cream_candidate_centroid": [
+				80.6952056884766,
+				86.7260284423828
+			],
+			"cream_native_offset": [
+				-1.72859573364258,
+				8.41952133178711
+			],
+			"degrees": 345.0,
+			"green_mean_rgb": [
+				0.376366168260574,
+				0.441879451274872,
+				0.277805030345917
+			],
+			"green_pixels": 1016,
+			"id": "view-690",
+			"native_size": [
+				46.5,
+				27.75
+			],
+			"opaque_pixels": 1600,
+			"sha256": "126369cc04d9b9c4f4e0a4b4183bbdfd78790c2be5db02ffcaf7276b91970a3c",
+			"source_sheet": "turnaround"
+		}
+	]
+}

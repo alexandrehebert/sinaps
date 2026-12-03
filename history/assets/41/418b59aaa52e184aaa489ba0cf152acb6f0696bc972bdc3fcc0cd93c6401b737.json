@@ -1,0 +1,278 @@
+{
+  "frames": {
+    "pose-singleton": {
+      "frame": {
+        "x": 54,
+        "y": 165,
+        "w": 147,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 0
+    },
+    "pose-two": {
+      "frame": {
+        "x": 264,
+        "y": 165,
+        "w": 177,
+        "h": 121
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 1
+    },
+    "pose-three": {
+      "frame": {
+        "x": 487,
+        "y": 166,
+        "w": 242,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 2
+    },
+    "pose-five": {
+      "frame": {
+        "x": 750,
+        "y": 166,
+        "w": 288,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 3
+    },
+    "pose-L": {
+      "frame": {
+        "x": 1062,
+        "y": 143,
+        "w": 211,
+        "h": 193
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 4
+    },
+    "pose-U": {
+      "frame": {
+        "x": 1306,
+        "y": 143,
+        "w": 215,
+        "h": 181
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 5
+    },
+    "pose-coil": {
+      "frame": {
+        "x": 1549,
+        "y": 134,
+        "w": 225,
+        "h": 189
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 6
+    },
+    "pose-tongue": {
+      "frame": {
+        "x": 1814,
+        "y": 166,
+        "w": 204,
+        "h": 117
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 7
+    },
+    "pose-eat": {
+      "frame": {
+        "x": 15,
+        "y": 503,
+        "w": 221,
+        "h": 123
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 0
+    },
+    "pose-bite-close": {
+      "frame": {
+        "x": 272,
+        "y": 517,
+        "w": 222,
+        "h": 109
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 1
+    },
+    "pose-digest": {
+      "frame": {
+        "x": 519,
+        "y": 517,
+        "w": 254,
+        "h": 118
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 2
+    },
+    "pose-digest-turn": {
+      "frame": {
+        "x": 798,
+        "y": 481,
+        "w": 224,
+        "h": 209
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 3
+    },
+    "pose-hurt": {
+      "frame": {
+        "x": 1047,
+        "y": 514,
+        "w": 238,
+        "h": 114
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 4
+    },
+    "pose-dead-singleton": {
+      "frame": {
+        "x": 1345,
+        "y": 523,
+        "w": 129,
+        "h": 108
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 5
+    },
+    "pose-dead-two": {
+      "frame": {
+        "x": 1545,
+        "y": 523,
+        "w": 202,
+        "h": 106
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 6
+    },
+    "pose-dead-long": {
+      "frame": {
+        "x": 1784,
+        "y": 493,
+        "w": 248,
+        "h": 184
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 7
+    }
+  },
+  "meta": {
+    "image": "snake-full-states.png",
+    "size": {
+      "w": 2048,
+      "h": 768
+    },
+    "scale": "1",
+    "format": "RGBA8888",
+    "status": "generated-prototype",
+    "alphaCutoffRecommended": 128,
+    "sampling": "nearest",
+    "notes": [
+      "Explicit frame rectangles; do not infer a regular grid.",
+      "Frames are opaque-content bounds plus one source pixel; very faint alpha fringe excluded.",
+      "Pivot is bounding-box center, not a verified modular connection anchor.",
+      "Tile connection widths/anchors require pixel cleanup before a seamless production atlas."
+    ]
+  }
+}

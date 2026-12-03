@@ -1,0 +1,260 @@
+{
+  "alpha_policy" : "Only source alpha>=240 retained to exclude translucent generator halos; silhouette and aspect ratios otherwise preserved.",
+  "body_width" : 30,
+  "body_width_scope" : "Local0.625T art review proposal; previous26px contract unchanged.",
+  "cell_size" : 48,
+  "directions" : {
+    "e" : {
+      "anchor" : [
+        189.28571428571428,
+        34.642857142857146
+      ],
+      "anchor_method" : "Visual landmarks measured in the complete assembled source, transformed by its one scale; no separate component resizing.",
+      "animation_status" : "static_directional_view_only",
+      "art_method" : "independently_painted_direction_not_rotated_or_mirrored_by_exporter",
+      "body_axis" : "horizontal",
+      "body_socket" : [
+        148.57142857142858,
+        34.642857142857146
+      ],
+      "body_width" : 30,
+      "face_envelope_estimate" : [
+        50,
+        36.428571428571431
+      ],
+      "face_source_envelope_estimate" : [
+        552,
+        164,
+        140,
+        102
+      ],
+      "heading" : [
+        1,
+        0
+      ],
+      "image" : "east.png",
+      "mouth" : [
+        213.92857142857144,
+        32.5
+      ],
+      "mouth_visibility" : "visible_snout_landmark",
+      "scale" : 0.35714285714285715,
+      "size" : [
+        222,
+        54
+      ],
+      "source" : "art\/source\/round-13-directional\/charlie\/four-views-v1.png",
+      "source_body_cross_section" : [
+        400,
+        200,
+        283
+      ],
+      "source_body_diameter" : 84,
+      "source_rect" : [
+        94,
+        145,
+        621,
+        151
+      ],
+      "source_roi" : [
+        60,
+        110,
+        680,
+        220
+      ]
+    },
+    "n" : {
+      "anchor" : [
+        23.258426966292134,
+        18.876404494382022
+      ],
+      "anchor_method" : "Visual landmarks measured in the complete assembled source, transformed by its one scale; no separate component resizing.",
+      "animation_status" : "static_directional_view_only",
+      "art_method" : "independently_painted_direction_not_rotated_or_mirrored_by_exporter",
+      "body_axis" : "vertical",
+      "body_socket" : [
+        22.921348314606742,
+        60.337078651685388
+      ],
+      "body_width" : 30,
+      "face_envelope_estimate" : [
+        37.415730337078649,
+        36.067415730337075
+      ],
+      "face_source_envelope_estimate" : [
+        351,
+        455,
+        111,
+        107
+      ],
+      "heading" : [
+        0,
+        -1
+      ],
+      "image" : "north.png",
+      "mouth" : [
+        23.258426966292134,
+        0.33707865168539325
+      ],
+      "mouth_visibility" : "occluded_projected_snout_tip",
+      "scale" : 0.33707865168539325,
+      "size" : [
+        47,
+        160
+      ],
+      "source" : "art\/source\/round-13-directional\/charlie\/four-views-v1.png",
+      "source_body_cross_section" : [
+        700,
+        362,
+        450
+      ],
+      "source_body_diameter" : 89,
+      "source_rect" : [
+        338,
+        454,
+        138,
+        475
+      ],
+      "source_roi" : [
+        300,
+        410,
+        220,
+        560
+      ]
+    },
+    "s" : {
+      "anchor" : [
+        27.362637362637361,
+        122.63736263736264
+      ],
+      "anchor_method" : "Visual landmarks measured in the complete assembled source, transformed by its one scale; no separate component resizing.",
+      "animation_status" : "static_directional_view_only",
+      "art_method" : "independently_painted_direction_not_rotated_or_mirrored_by_exporter",
+      "body_axis" : "vertical",
+      "body_socket" : [
+        27.362637362637361,
+        86.373626373626365
+      ],
+      "body_width" : 30,
+      "face_envelope_estimate" : [
+        43.846153846153847,
+        38.901098901098898
+      ],
+      "face_source_envelope_estimate" : [
+        1047,
+        765,
+        133,
+        118
+      ],
+      "heading" : [
+        0,
+        1
+      ],
+      "image" : "south.png",
+      "mouth" : [
+        27.362637362637361,
+        139.78021978021977
+      ],
+      "mouth_visibility" : "visible_snout_landmark",
+      "scale" : 0.32967032967032966,
+      "size" : [
+        53,
+        151
+      ],
+      "source" : "art\/source\/round-13-directional\/charlie\/four-views-v1.png",
+      "source_body_cross_section" : [
+        600,
+        1071,
+        1161
+      ],
+      "source_body_diameter" : 91,
+      "source_rect" : [
+        1033,
+        453,
+        161,
+        459
+      ],
+      "source_roi" : [
+        990,
+        410,
+        260,
+        540
+      ]
+    },
+    "w" : {
+      "anchor" : [
+        32.857142857142861,
+        34.642857142857146
+      ],
+      "anchor_method" : "Visual landmarks measured in the complete assembled source, transformed by its one scale; no separate component resizing.",
+      "animation_status" : "static_directional_view_only",
+      "art_method" : "independently_painted_direction_not_rotated_or_mirrored_by_exporter",
+      "body_axis" : "horizontal",
+      "body_socket" : [
+        78.214285714285722,
+        34.642857142857146
+      ],
+      "body_width" : 30,
+      "face_envelope_estimate" : [
+        49.642857142857146,
+        35
+      ],
+      "face_source_envelope_estimate" : [
+        845,
+        166,
+        139,
+        98
+      ],
+      "heading" : [
+        -1,
+        0
+      ],
+      "image" : "west.png",
+      "mouth" : [
+        8.9285714285714288,
+        31.785714285714285
+      ],
+      "mouth_visibility" : "visible_snout_landmark",
+      "scale" : 0.35714285714285715,
+      "size" : [
+        226,
+        55
+      ],
+      "source" : "art\/source\/round-13-directional\/charlie\/four-views-v1.png",
+      "source_body_cross_section" : [
+        1100,
+        202,
+        285
+      ],
+      "source_body_diameter" : 84,
+      "source_rect" : [
+        819,
+        147,
+        634,
+        154
+      ],
+      "source_roi" : [
+        790,
+        110,
+        720,
+        220
+      ]
+    }
+  },
+  "export_method" : "whole-view uniform nearest sampling; no image rotation, mirroring or independent head\/cloth normalization",
+  "limitations" : [
+    "Four static assembled units; no layered rig or jaw animation.",
+    "Directional lengths differ and do not represent equal simulation lengths.",
+    "Face envelopes and attachment landmarks are visual measurements for review, not approved animation pivots.",
+    "North crown is more triangular and South face rounder than side views; style consistency remains under artistic review.",
+    "Upper-left world light was requested in painting; fidelity requires native review."
+  ],
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "source" : "art\/source\/round-13-directional\/charlie\/four-views-v1.png",
+  "source_size" : [
+    1536,
+    1024
+  ],
+  "status" : "directional_static_art_review_pending"
+}

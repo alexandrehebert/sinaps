@@ -1,0 +1,578 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/bridge_deployed.png",
+      "sha256": "149f6ed3b6122d2f4e7436d71fccf0f2d458bd8872ad663f7b8eff150f4159a5",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/bridge_retracted.png",
+      "sha256": "1933eefc76aaa936ccc2a9fca7ae09cb981668fc5f23b726e2e3eb9ad78e9e63",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-back.png",
+      "sha256": "5ccda3769596569f0a019b1c11e7a826ca4d945e2ebc9f348a199d10af6f6e94",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-front.png",
+      "sha256": "5e39c3e45b45b4c25132dc231ce0bb1b803d1f85b485f1417a651eb276181e2a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-keep-mask.png",
+      "sha256": "c39ed0d47a34199d20d4a38497e7528f454ae01a7cc6b4c64b287cf11e250990",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-v2-back.png",
+      "sha256": "58bdf3c85e6f9061f3a3b0989ef040f3bafc4b2ddd3bc736ba9a5c7dec15ee35",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-v2-front.png",
+      "sha256": "4e8e671632099338ccd8b46ea736c79a8902f8e4625ef89f70a8605d49368b1a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-v2-keep-mask.png",
+      "sha256": "7ce6ed13f2e36d8333f786150294ff99c60a6bdd8eb84d28ec586fc65847d44e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-v2.png",
+      "sha256": "b62ed52aed4616df0b25b7959768f6de9439f50b7d810cacff1494db2be1c0ce",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-v3-back.png",
+      "sha256": "3f0a6b40c8492207ad3646e8c451c63d66b46d144d69aed5df5b34b78f629cc5",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-v3-front.png",
+      "sha256": "0033407c4d3eeb14349fad1bd768230f5f3cdad48cd07528ed1c18d3c598d2bf",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-v3-keep-mask.png",
+      "sha256": "131ba7b2d4ed33eab2eaa40d6d076cb13c4c73ab7a107914528fe4bb7093c2cc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed-v3.png",
+      "sha256": "0d6ab02f81131fb6e0d4f8a9cb467c8da3f208a0edb5eb5003a7f179bc43e645",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_closed.png",
+      "sha256": "3579a348055fab5686bfd4a473eb619dde1dcc40643bc7bcb9439ec8db1dfd12",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-back.png",
+      "sha256": "8d4854a3788341c31a8426e53462b235047f3144a7d9388293bf32ca7b9d6ecc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-front.png",
+      "sha256": "409047b6f3fe6d4223a2a4cfa1d759d9b779ec6b23f61a5c2adf782ecfdcd0d7",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-keep-mask.png",
+      "sha256": "c39ed0d47a34199d20d4a38497e7528f454ae01a7cc6b4c64b287cf11e250990",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-v2-back.png",
+      "sha256": "9423dd1764717c17f9746361d30d596ef958305808643f156c9efd43a3d7e89b",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-v2-front.png",
+      "sha256": "3d7ea104683cea3ed4fbda3fedc4376c03142b44e28f35dce8c7b71c1c32bc79",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-v2-keep-mask.png",
+      "sha256": "7ce6ed13f2e36d8333f786150294ff99c60a6bdd8eb84d28ec586fc65847d44e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-v2.png",
+      "sha256": "5b00797d8cd2bd35943ecfede26b3df90c0c559da411cb9995fc3676676dce97",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-v3-back.png",
+      "sha256": "9d08d016475102b193027a614532771ca61f456625bb319568e597026dbc3d96",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-v3-front.png",
+      "sha256": "4d9e59a44e28f2f2fc992af0f4b9feb682ee316c82ac79a99e882f037a61c5f8",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-v3-keep-mask.png",
+      "sha256": "131ba7b2d4ed33eab2eaa40d6d076cb13c4c73ab7a107914528fe4bb7093c2cc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open-v3.png",
+      "sha256": "707ab4bdf0e1991e5e6ab4135215d8fedca5590397ec199914425588a961fd27",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/door_open.png",
+      "sha256": "63f5ae0601e3e2da4da06e300eb4110d64ab838dbc4dcd5135b4b8a6cb47726c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-back.png",
+      "sha256": "4e0ea4fd92657d43ed3be066f65ec1ff80164744a9e3f53983f80430fa3abec8",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-front.png",
+      "sha256": "5d578978a03d34d1d181312f26baca09008c20cc71cdaacee9336a70e0d736db",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-keep-mask.png",
+      "sha256": "c39ed0d47a34199d20d4a38497e7528f454ae01a7cc6b4c64b287cf11e250990",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-v2-back.png",
+      "sha256": "33d024cf1f7459dcb6a553f1aa5816dab66d204d7f44b561fa0264a78be68deb",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-v2-front.png",
+      "sha256": "2748d1fda70daa52c839d0bc589d110f62937e3ec955d11b8b2c5f2a20c0c630",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-v2-keep-mask.png",
+      "sha256": "7ce6ed13f2e36d8333f786150294ff99c60a6bdd8eb84d28ec586fc65847d44e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-v2.png",
+      "sha256": "0f22ab3ccaaa589db6bc7e48bd3fff4c4d56759968c26bc76f46cb7029a1bb29",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-v3-back.png",
+      "sha256": "056d8a34666e62c9a688190d106530c3b947a0e84e2066ecd1308958b87318ec",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-v3-front.png",
+      "sha256": "fa20511e4760e8f62469215e3ba925dcd03fe1f1f9b02190645225cab4591d3e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-v3-keep-mask.png",
+      "sha256": "131ba7b2d4ed33eab2eaa40d6d076cb13c4c73ab7a107914528fe4bb7093c2cc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked-v3.png",
+      "sha256": "fc6db6788cf0105829db94af6e2f210f2ce7d6472485c689d140fecdb4e2126c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_locked.png",
+      "sha256": "5bf71a7e000fabb3153b12820edd2dff442ecca148298cc7d75da0731b276af7",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-back.png",
+      "sha256": "3dd6f854a3bfab11066a5d0fa56ed8a0c40b40afdd6574abf3743c5fd1a2344c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-front.png",
+      "sha256": "5fadae88c050ef2fdb452625223f81158efdd18e9f126ecea1f4ffe6e0c3b7ea",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-keep-mask.png",
+      "sha256": "c39ed0d47a34199d20d4a38497e7528f454ae01a7cc6b4c64b287cf11e250990",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-v2-back.png",
+      "sha256": "5305aa09b33341319919c1865249ec2c50833f6045581bc22224811f029ce079",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-v2-front.png",
+      "sha256": "4f11173bab3f19cf717465d75a5cf02e22789845627db89ef3a13e0216715666",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-v2-keep-mask.png",
+      "sha256": "7ce6ed13f2e36d8333f786150294ff99c60a6bdd8eb84d28ec586fc65847d44e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-v2.png",
+      "sha256": "e438b11d74ffd765dd28924facaf462b24018034e70d306c29d1011dfcccc4dc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-v3-back.png",
+      "sha256": "9a34ca29e6e899cc6441f0848dd83aa2d71a336f17a07890e744f33a3a3811ae",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-v3-front.png",
+      "sha256": "1b4f5200c1442696c4677abee090c8fac22c998a3ad04ba4ead9b19fd2c15b93",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-v3-keep-mask.png",
+      "sha256": "131ba7b2d4ed33eab2eaa40d6d076cb13c4c73ab7a107914528fe4bb7093c2cc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open-v3.png",
+      "sha256": "b341f5fa977564aff4ae9d3a14e16ecb60ba2d9a321de62bc107ea6cbdc638f2",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/exit_open.png",
+      "sha256": "d45d5fbe59d10152519ea075273cba0aa8877f44ad60533a94954df187600fce",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/groove_crossing.png",
+      "sha256": "69f9836b602913a50e1c5caec5d8e42bece23977a062524ddfba8ce4e54f3457",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/manifest.json",
+      "sha256": "932454ae978ebcb77a4ac17c358d09944331c7d539fdbda6ee559b75d5651fb0",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/mechanism-atlas.png",
+      "sha256": "1edb2ef90c147bfccd9eedd1c81958cb90229787a715d9950b23b79f00213d0f",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/pack-report.txt",
+      "sha256": "77d64460d96928d18de1f5bc80772f537a25a330b901a062a93f0b0889150ea1",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/plate_held.png",
+      "sha256": "45db92e2d7c54b2589b46b7654c571986960c5ea5a05be293bc1aa20e9f59ab1",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/plate_released.png",
+      "sha256": "641086b80d6a06924e715c041e3c4bf065e234cb25ca96167921d37fc67b2987",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-back.png",
+      "sha256": "3ba292f4782226c9a722885759ce26e20a4c9def5361f97095470de899cebad2",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-front.png",
+      "sha256": "02a53eb3091c0d5ef282656321b3950a5a90017c73f2074d2c60916abaacf63c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-keep-mask.png",
+      "sha256": "c39ed0d47a34199d20d4a38497e7528f454ae01a7cc6b4c64b287cf11e250990",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-v2-back.png",
+      "sha256": "518091108e7f89c6633e87646911711937359c854b2ab4b6a363a35c57906727",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-v2-front.png",
+      "sha256": "06aebfc4629616ff2e17568cf17619638ae701372bbadcb1f8e4ff21816d9a1a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-v2-keep-mask.png",
+      "sha256": "7ce6ed13f2e36d8333f786150294ff99c60a6bdd8eb84d28ec586fc65847d44e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-v2.png",
+      "sha256": "34d9ce0dd35b5910a2853af09624e77ba5ae7510a4aaf22e7a3ce9df6a84a651",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-v3-back.png",
+      "sha256": "92d55511361179076b310f86826934e8e3203ee2dd4335987973c143110e19dc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-v3-front.png",
+      "sha256": "a47bfc0ee93080c7de09582f21f2aa16513479e4b81846ab3be4b06e56f2ce8a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-v3-keep-mask.png",
+      "sha256": "131ba7b2d4ed33eab2eaa40d6d076cb13c4c73ab7a107914528fe4bb7093c2cc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active-v3.png",
+      "sha256": "875473e1a5dd588d572b33169f96d273e28aea0c50cedcd458054b268cbf4c50",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_active.png",
+      "sha256": "43e9043d19d92a03b0cfc9c1966c842e1861c2c4bc67b140772f12c86cd6ef20",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-back.png",
+      "sha256": "235f2cc0d36383dc233a26c92e4d1310e61223fd2809e37dcb0f4e2a8fa5bb56",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-front.png",
+      "sha256": "418665a999d43a86740bf82f1466e794764954d0b28c310c48279ae686ac0c2d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-keep-mask.png",
+      "sha256": "c39ed0d47a34199d20d4a38497e7528f454ae01a7cc6b4c64b287cf11e250990",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-v2-back.png",
+      "sha256": "57bf0ed30eb751e7354526358f165844d577c8a0cba9cd85659e7d92fd5d5ac0",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-v2-front.png",
+      "sha256": "a77f5ee90cd0c3a87dc65e37140afd3fbaf59894b68a742f77289f14f468d907",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-v2-keep-mask.png",
+      "sha256": "7ce6ed13f2e36d8333f786150294ff99c60a6bdd8eb84d28ec586fc65847d44e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-v2.png",
+      "sha256": "088fb7e7bada9b1f0512d2bfc58659e93c04f615045627f2f1238f909a555306",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-v3-back.png",
+      "sha256": "4c62c41c6fc7fc35e7434d45c2e717d286bde9816b9eb042409a0df3afee49f8",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-v3-front.png",
+      "sha256": "7a8ad0290e624789c757eb1a17e36167d43221aff8c9cd7dbdf0463bd972b116",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-v3-keep-mask.png",
+      "sha256": "131ba7b2d4ed33eab2eaa40d6d076cb13c4c73ab7a107914528fe4bb7093c2cc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive-v3.png",
+      "sha256": "6ff0a7cc7ca955646fe42e946a2a67396805ce85642ff7aa16d5b8f1684dd069",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_blue_inactive.png",
+      "sha256": "32d0992db3f3d6e239ff038e15e244c07159ae2753c316b35075437c8bbe4663",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-back.png",
+      "sha256": "e637e504234415a851ce574f5cd893119185a903790ea463935adbe40a84c406",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-front.png",
+      "sha256": "47243ef2137f6cfeab4531879faa11ad8d4224665dfd4d2ff678728d1c797055",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-keep-mask.png",
+      "sha256": "c39ed0d47a34199d20d4a38497e7528f454ae01a7cc6b4c64b287cf11e250990",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-v2-back.png",
+      "sha256": "f4b49101b6c19d40c424c35750c88abb0110e61c31257dc95dc23b070ba7a2df",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-v2-front.png",
+      "sha256": "6e4b54b24a9882d7755cfb85701d4215279ea8d7f28c2067d25b4c1e4995a2ab",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-v2-keep-mask.png",
+      "sha256": "7ce6ed13f2e36d8333f786150294ff99c60a6bdd8eb84d28ec586fc65847d44e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-v2.png",
+      "sha256": "20d7439b37045289e9e122beb37917b593bd44af54c63736af16aab3cbbfa88e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-v3-back.png",
+      "sha256": "e23a5e5de3301af81e56d9ddf969dfceb61fb6968f3b22236054758aa81c047a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-v3-front.png",
+      "sha256": "387954b06ea1a6769e1bf2e751ad0524cc2b1e1ddedbdf3a9e5143d6d145cd0a",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-v3-keep-mask.png",
+      "sha256": "131ba7b2d4ed33eab2eaa40d6d076cb13c4c73ab7a107914528fe4bb7093c2cc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active-v3.png",
+      "sha256": "b8be1c31c519425a3ed27e0c19bb4a66d0629dfa17eda1163ad2e6885c8bb53d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_active.png",
+      "sha256": "c4c200b144a99a0480ad2e071740caf0623f9f7741732b46b5800df44a2a1f8c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-back.png",
+      "sha256": "1f1fa3075e5d53c3b10fb91aebc49693980adbf3c44579ed73b38cd558048079",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-front.png",
+      "sha256": "efa7b7bdd07966a487dc51b6dd730b422ee4e1544697ec62c673ca9f30ab5ef9",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-keep-mask.png",
+      "sha256": "c39ed0d47a34199d20d4a38497e7528f454ae01a7cc6b4c64b287cf11e250990",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-v2-back.png",
+      "sha256": "b43de0c0094827e44efc89275d569510ef3d8a55793cf241160fb54927937e57",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-v2-front.png",
+      "sha256": "29c833c487e7df5526f044ecba023b7bf2c218c2ece1c35b40afae1742deaf2c",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-v2-keep-mask.png",
+      "sha256": "7ce6ed13f2e36d8333f786150294ff99c60a6bdd8eb84d28ec586fc65847d44e",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-v2.png",
+      "sha256": "f1af3242f68086d5636a6b6a5795b092df46b3429823909069881a215707ed50",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-v3-back.png",
+      "sha256": "e82611c0a16e57cd4051f3b47c194f62953cf9f00dbe0d2b9387e44901bec095",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-v3-front.png",
+      "sha256": "9e0b4bf954f8f54dfe1f5c6445ba6025c720b0d63773f49d89774ca06f26f291",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-v3-keep-mask.png",
+      "sha256": "131ba7b2d4ed33eab2eaa40d6d076cb13c4c73ab7a107914528fe4bb7093c2cc",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive-v3.png",
+      "sha256": "c0d518af79a0b85f008933d20efbb5f4deb217d60fb301925ee5c4462a64aac1",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/portal_orange_inactive.png",
+      "sha256": "228895e691f7e91d4802d51e055bb935e4c8b4ace6fb2450b1386144eceddded",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/rolling_boulder.png",
+      "sha256": "a50db894f2f14c9405fb1bccf6caf921afe42e628ce10cd2b0730e7a657881b8",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/spikes_active.png",
+      "sha256": "a73c7a4ade91a40f379aa295080788f332dfde1f78847b180be1f91daa1f5904",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/spikes_idle.png",
+      "sha256": "987b9d1b609f88fc02ffc9a11d99d526b571f02feae52f364269ae28f66db50d",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/spikes_retreat-v2.png",
+      "sha256": "7373596e1f1a7e649d806195f6dc5e1b89746ec7c816d0595c5d50987081a1e0",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/spikes_retreat.png",
+      "sha256": "fab6a49389f71176e459702750df98a96872d5f9640cb95a4c1bdf39fbd0d3a3",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/spikes_warning.png",
+      "sha256": "a1db5f361ffe58640edf55f6579787b744fffcc72e2bf128ec458c775a3251f3",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/switch_off.png",
+      "sha256": "9b186654616672660cd64134f855adbb05cf087f2f66b008d4ebeb69d6cad25f",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/switch_on.png",
+      "sha256": "e7d89739925631b2ed8c670b2b6a4551834398efca7fb5e2f4f3e1166feb2a21",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/threshold-keep-mask-3x3.png",
+      "sha256": "f3d9d393e4053b83de1a466467d436076b70be502b5c1f684df6bd24d7255ca1",
+      "unchanged": true
+    },
+    {
+      "path": "epsilon/art/exports/mechanisms-v1/validation.json",
+      "sha256": "7c82bae6b77408b7e796ef50a657c451a3b3c037f3729f8128eb3b5eee519a62",
+      "unchanged": true
+    }
+  ],
+  "unchanged_maintained_files": 114,
+  "scope": "All pre-existing mechanisms-v1 exports, manifest, layers and masks",
+  "comparison": "original task-start SHA256 versus current file bytes"
+}

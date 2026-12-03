@@ -1,0 +1,51 @@
+{
+	"checks": 399575,
+	"failures": [],
+	"limits": "Math validates taper bounds/continuity, not moving artistic approval; native integration review owned by coordinator.",
+	"passed": true,
+	"profiles": [
+		{
+			"cells": 1,
+			"full_width_remaining_px": 24.0,
+			"tail_cells": 0.5,
+			"tail_taper_px": 24.0
+		},
+		{
+			"cells": 2,
+			"full_width_remaining_px": 48.0,
+			"tail_cells": 1.0,
+			"tail_taper_px": 48.0
+		},
+		{
+			"cells": 3,
+			"full_width_remaining_px": 72.0,
+			"tail_cells": 1.5,
+			"tail_taper_px": 72.0
+		},
+		{
+			"cells": 4,
+			"full_width_remaining_px": 102.0,
+			"tail_cells": 1.875,
+			"tail_taper_px": 90.0
+		},
+		{
+			"cells": 5,
+			"full_width_remaining_px": 144.0,
+			"tail_cells": 2.0,
+			"tail_taper_px": 96.0
+		},
+		{
+			"cells": 6,
+			"full_width_remaining_px": 192.0,
+			"tail_cells": 2.0,
+			"tail_taper_px": 96.0
+		},
+		{
+			"cells": 10,
+			"full_width_remaining_px": 384.0,
+			"tail_cells": 2.0,
+			"tail_taper_px": 96.0
+		}
+	],
+	"recommendation": "Three-cell initial/minimum for character readability; two-cell supported alternate, one-cell stress only. Tail is a proportion of existing occupied path, not extra cells."
+}

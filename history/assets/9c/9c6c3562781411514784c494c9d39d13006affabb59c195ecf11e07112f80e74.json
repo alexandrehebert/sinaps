@@ -1,0 +1,46 @@
+[
+  {
+    "image": "snake-master.png",
+    "size": [
+      1774,
+      887
+    ],
+    "frames": 32,
+    "transparentPixels": 929461,
+    "pixelsBelowCutoff": 1024914,
+    "boundaryWarnings": []
+  },
+  {
+    "image": "world-and-effects.png",
+    "size": [
+      1774,
+      887
+    ],
+    "frames": 32,
+    "transparentPixels": 940514,
+    "pixelsBelowCutoff": 1093900,
+    "boundaryWarnings": []
+  },
+  {
+    "image": "bandanas.png",
+    "size": [
+      1774,
+      887
+    ],
+    "frames": 32,
+    "transparentPixels": 1024591,
+    "pixelsBelowCutoff": 1146245,
+    "boundaryWarnings": []
+  },
+  {
+    "image": "snake-full-states.png",
+    "size": [
+      2048,
+      768
+    ],
+    "frames": 16,
+    "transparentPixels": 1211948,
+    "pixelsBelowCutoff": 1251099,
+    "boundaryWarnings": []
+  }
+]

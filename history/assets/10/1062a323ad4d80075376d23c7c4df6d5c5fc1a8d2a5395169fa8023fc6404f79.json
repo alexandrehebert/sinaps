@@ -1,0 +1,15 @@
+{
+	"failures": 0,
+	"maximum_rgb_error": 0.0,
+	"native_canvas": [
+		744,
+		256
+	],
+	"samples": 417,
+	"samples_beyond_first_texture_repeat": 228,
+	"scope": "Actual long horizontal body shader RGB compared to approved source texels, with independently interpolated UVs; source-repeat check, not art approval.",
+	"tolerance": 0.00784313725490196,
+	"worst_sample": {
+
+	}
+}

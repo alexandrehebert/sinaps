@@ -1,0 +1,120 @@
+{
+  "artistic_approval" : "pending",
+  "biome" : "marsh",
+  "checks" : [
+    {
+      "anchor" : [
+        25.5,
+        32
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "dragonfly_copper",
+      "paint_bounds" : [
+        3,
+        11,
+        49,
+        34
+      ]
+    },
+    {
+      "anchor" : [
+        26,
+        27
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "water_beetle",
+      "paint_bounds" : [
+        3,
+        9,
+        49,
+        39
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        28
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "leech_plum",
+      "paint_bounds" : [
+        3,
+        15,
+        49,
+        26
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        31
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "slug_reed",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        32
+      ]
+    },
+    {
+      "anchor" : [
+        26,
+        28.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "snail_pond",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        32
+      ]
+    },
+    {
+      "anchor" : [
+        28,
+        30.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "cricket_olive",
+      "paint_bounds" : [
+        3,
+        9,
+        49,
+        39
+      ]
+    },
+    {
+      "anchor" : [
+        28,
+        37
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "marsh_berry",
+      "paint_bounds" : [
+        4,
+        4,
+        48,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        35,
+        27
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "crayfish_ochre",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        32
+      ]
+    }
+  ],
+  "idle_animation" : "not_delivered",
+  "native_biome_floor_review" : "pending"
+}

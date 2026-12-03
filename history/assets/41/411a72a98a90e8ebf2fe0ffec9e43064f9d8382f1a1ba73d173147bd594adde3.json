@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "static_keypose_art_preparation_review_pending",
+  "manifest": "art/exports/mechanisms-v1/manifest.json",
+  "preview": "art/previews/round-19-preproduction/mechanisms/mechanisms-v4.png",
+  "logical_cell_px": 48,
+  "families": {
+    "spikes": {"states": ["idle", "warning", "active", "retreat"], "cue": "withdrawn sockets, amber corner tabs, full spikes, withdrawing tips without amber tabs", "timing": "level_simulation_data_not_art"},
+    "switch": {"states": ["off", "on"], "circuit_glyph": "diamond", "behavior": "head_latches_until_restart"},
+    "door": {"states": ["closed", "open"], "circuit_glyph": "diamond", "body_clear_hold": "required_in_future_simulation"},
+    "pressure_plate": {"states": ["released", "held"], "glyph": "four_corner_brackets", "behavior": "occupied_by_any_segment_until_tail_leaves"},
+    "bridge": {"states": ["retracted", "deployed"], "footprint_cells": [1, 2], "behavior": "switch_commanded_body_clear_hold_required"},
+    "rolling_obstacle": {"states": ["static_pose"], "footprint_cells": [1, 1], "behavior": "sweep_crossed_cells_and_intervals_in_future_simulation"},
+    "groove": {"states": ["crossable"], "footprint_cells": [2, 2], "cue": "interrupted_low_guides_and_right_start_chevrons", "crossing": "north_south_crosses_east_west_at_grade"},
+    "portal_blue": {"states": ["inactive", "active"], "glyph": "circle", "pair_color": "blue"},
+    "portal_orange": {"states": ["inactive", "active"], "glyph": "triangle", "pair_color": "orange"},
+    "exit": {"states": ["locked", "open"], "glyph": "double_chevron", "completion": "separate_from_portal_travel"}
+  },
+  "portal_contract": {
+    "authored_facing": "south",
+    "geometric_orientation_degrees": {"south": 0, "west": 90, "north": 180, "east": 270},
+    "orientation_note": "Transforms define mask geometry only. Other world-lit painted directions are pending.",
+    "layers": ["back", "front", "keep_mask"],
+    "layer_order": ["rear_arch", "masked_charlie_cloth_bulge_and_shadow", "front_lip"],
+    "threshold_canvas_px": [144, 128],
+    "threshold_point": [72, 110],
+    "minimum_aperture_px": 56,
+    "placement_clearance": "visual_canvas_is_larger_than_one_cell_trigger; walkability_and_reserved_cells_pending_level_design",
+    "visible_approach_normal": [0, 1],
+    "keep_mask_semantics": "white_keeps_south_approach",
+    "blocked_exit": "ordinary_collision_rules",
+    "deactivation": "defer_until_tail_clears_transit",
+    "reentry": "inhibit_until_head_leaves_receiving_area"
+  },
+  "not_delivered": [
+    "gameplay_integration", "smooth_state_animation", "cycle_timings", "collision_sweeps",
+    "full_body_transit", "long_body_and_bulge_mask_verification", "other_painted_directions",
+    "patrol", "fragile_ground", "jets", "phone_or_web_verification", "artistic_approval"
+  ]
+}

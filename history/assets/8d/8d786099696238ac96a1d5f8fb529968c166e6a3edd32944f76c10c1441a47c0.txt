@@ -1,0 +1,6 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Belly/jaw measurements · 1212 poses, 30006 width sections, 1212 held material joins, 0 exposed folds with the runtime clip origin; 379 frame/growth pairs, largest fit/edge steps 0.000627 / 0.015561
+Covered geometric folds: 7; largest geometry position/width steps 0.012723 px / 0.000606
+Largest active ventral boundary change: {"after_edge":36.661058853364,"after_fit":0.843442460496934,"before_edge":36.6454975110556,"before_fit":0.844069462742428,"length":48.0,"seconds":4.1179709815979}
+PASS belly/jaw · actual masked opaque geometry, held tail/body material boundary and continuous uploaded ventral fit through frame/growth crossovers

@@ -1,0 +1,24 @@
+{
+  "reviewer": "independent head-led review worker",
+  "inspected_native_images": [
+    "turn-boundaries-tight_s-v1.png",
+    "board-clean-v1.png",
+    "joins-1-cells-v1.png"
+  ],
+  "observations": [
+    "Turn strip shows skull leading the corner while the visible section directly behind it remains on the bend; no separately painted straight neck extension is visible in the inspected frames.",
+    "Cyan head reference, occupied-cell outline, heading arrow, nose marker and trail points make the entry/exit timing reviewable.",
+    "North-facing skull shows crown/back without side-profile eye or cream jaw in inspected cardinal frames.",
+    "One-cell body captures retain one tapered tail and a roughly one-cell skull, with no duplicate head/neck piece.",
+    "Clean native board preserves the small 48px cell review scale; the full board is intentionally sparse in short-body fixtures."
+  ],
+  "remaining_artistic_limits": [
+    "Body scales remain visibly bolder and more repetitive than the head artwork, with a texture/cream transition at the posterior skull edge.",
+    "Thirty-two selected drawn views are discrete; static sheets cannot establish absence of temporal popping or nearest-sampling shimmer.",
+    "The retained v7 head-only artwork supports the movement isolation but does not constitute approval of the newer expression, exact original likeness or final finish.",
+    "Fixtures and guides establish configured motion review, not self/wall collision validity, arbitrary live steering, accepted gameplay food contact, or phone/Web behavior."
+  ],
+  "acceptance": "Structural head-led trail change supported by independent geometry tests and inspected native frames; artistic approval remains pending.",
+  "checks_report": "review-checks-v2.json",
+  "checks_log": "review-run-v2.txt"
+}

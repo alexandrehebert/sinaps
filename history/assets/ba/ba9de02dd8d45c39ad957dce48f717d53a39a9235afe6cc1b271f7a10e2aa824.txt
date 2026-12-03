@@ -1,0 +1,6 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.cs51vo
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS shared head/cloth master · 1944 curved/feeding/short-body states; one source canvas, pose pair, transform and assembled renderer
+PASS split-master reconstruction · 819200 RGBA pixels, maximum error 1 byte; original bare heads plus registered cloth
+PASS continuous snake skin and cloth · 752 view-boundary states, 408 naked/dressed states, 183 shared skin joins; largest registered-point error/socket step 0.00007/0.00142 px; held material, continuous cloth anchor (max step 0.00049 px), pause and stopped meshes

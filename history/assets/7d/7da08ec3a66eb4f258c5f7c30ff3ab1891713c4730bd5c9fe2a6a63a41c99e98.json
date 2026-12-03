@@ -1,0 +1,1754 @@
+{
+	"failures": [],
+	"frames": [
+		{
+			"ground_tip": [
+				161.760009765625,
+				515.0
+			],
+			"index": 0,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.0,
+			"travel": 0.0
+		},
+		{
+			"ground_tip": [
+				164.759994506836,
+				515.0
+			],
+			"index": 1,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.0416666666666667,
+			"travel": 3.0
+		},
+		{
+			"ground_tip": [
+				167.759994506836,
+				515.0
+			],
+			"index": 2,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.0833333333333333,
+			"travel": 6.0
+		},
+		{
+			"ground_tip": [
+				170.759994506836,
+				515.0
+			],
+			"index": 3,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.125,
+			"travel": 9.0
+		},
+		{
+			"ground_tip": [
+				173.759994506836,
+				515.0
+			],
+			"index": 4,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.166666666666667,
+			"travel": 12.0
+		},
+		{
+			"ground_tip": [
+				176.759994506836,
+				515.0
+			],
+			"index": 5,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.208333333333333,
+			"travel": 15.0
+		},
+		{
+			"ground_tip": [
+				179.759994506836,
+				515.0
+			],
+			"index": 6,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.25,
+			"travel": 18.0
+		},
+		{
+			"ground_tip": [
+				182.759994506836,
+				515.0
+			],
+			"index": 7,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.291666666666667,
+			"travel": 21.0
+		},
+		{
+			"ground_tip": [
+				185.759994506836,
+				515.0
+			],
+			"index": 8,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.333333333333333,
+			"travel": 24.0
+		},
+		{
+			"ground_tip": [
+				188.759994506836,
+				515.0
+			],
+			"index": 9,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.375,
+			"travel": 27.0
+		},
+		{
+			"ground_tip": [
+				191.759994506836,
+				515.0
+			],
+			"index": 10,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.416666666666667,
+			"travel": 30.0
+		},
+		{
+			"ground_tip": [
+				194.759994506836,
+				515.0
+			],
+			"index": 11,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.458333333333333,
+			"travel": 33.0
+		},
+		{
+			"ground_tip": [
+				197.759994506836,
+				515.0
+			],
+			"index": 12,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.5,
+			"travel": 36.0
+		},
+		{
+			"ground_tip": [
+				200.759994506836,
+				515.0
+			],
+			"index": 13,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.541666666666667,
+			"travel": 39.0
+		},
+		{
+			"ground_tip": [
+				203.759994506836,
+				515.0
+			],
+			"index": 14,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.583333333333333,
+			"travel": 42.0
+		},
+		{
+			"ground_tip": [
+				206.759994506836,
+				515.0
+			],
+			"index": 15,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.625,
+			"travel": 45.0
+		},
+		{
+			"ground_tip": [
+				209.759994506836,
+				515.0
+			],
+			"index": 16,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.666666666666667,
+			"travel": 48.0
+		},
+		{
+			"ground_tip": [
+				212.759994506836,
+				515.0
+			],
+			"index": 17,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.708333333333333,
+			"travel": 51.0
+		},
+		{
+			"ground_tip": [
+				215.759994506836,
+				515.0
+			],
+			"index": 18,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.75,
+			"travel": 54.0
+		},
+		{
+			"ground_tip": [
+				218.759994506836,
+				515.0
+			],
+			"index": 19,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.791666666666667,
+			"travel": 57.0
+		},
+		{
+			"ground_tip": [
+				221.760009765625,
+				515.0
+			],
+			"index": 20,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.833333333333333,
+			"travel": 60.0
+		},
+		{
+			"ground_tip": [
+				224.760009765625,
+				515.0
+			],
+			"index": 21,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.875,
+			"travel": 63.0
+		},
+		{
+			"ground_tip": [
+				227.760009765625,
+				515.0
+			],
+			"index": 22,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.916666666666667,
+			"travel": 66.0
+		},
+		{
+			"ground_tip": [
+				230.760009765625,
+				515.0
+			],
+			"index": 23,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 0.958333333333333,
+			"travel": 69.0
+		},
+		{
+			"ground_tip": [
+				233.760009765625,
+				515.0
+			],
+			"index": 24,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.0,
+			"travel": 72.0
+		},
+		{
+			"ground_tip": [
+				236.760009765625,
+				515.0
+			],
+			"index": 25,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.04166666666667,
+			"travel": 75.0
+		},
+		{
+			"ground_tip": [
+				239.760009765625,
+				515.0
+			],
+			"index": 26,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.08333333333333,
+			"travel": 78.0
+		},
+		{
+			"ground_tip": [
+				242.760009765625,
+				515.0
+			],
+			"index": 27,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.125,
+			"travel": 81.0
+		},
+		{
+			"ground_tip": [
+				245.760009765625,
+				515.0
+			],
+			"index": 28,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.16666666666667,
+			"travel": 84.0
+		},
+		{
+			"ground_tip": [
+				248.760009765625,
+				515.0
+			],
+			"index": 29,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.20833333333333,
+			"travel": 87.0
+		},
+		{
+			"ground_tip": [
+				251.760009765625,
+				515.0
+			],
+			"index": 30,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.25,
+			"travel": 90.0
+		},
+		{
+			"ground_tip": [
+				254.760009765625,
+				515.0
+			],
+			"index": 31,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.29166666666667,
+			"travel": 93.0
+		},
+		{
+			"ground_tip": [
+				257.760009765625,
+				515.0
+			],
+			"index": 32,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.33333333333333,
+			"travel": 96.0
+		},
+		{
+			"ground_tip": [
+				260.760009765625,
+				515.0
+			],
+			"index": 33,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.375,
+			"travel": 99.0
+		},
+		{
+			"ground_tip": [
+				263.760009765625,
+				515.0
+			],
+			"index": 34,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.41666666666667,
+			"travel": 102.0
+		},
+		{
+			"ground_tip": [
+				266.760009765625,
+				515.0
+			],
+			"index": 35,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.45833333333333,
+			"travel": 105.0
+		},
+		{
+			"ground_tip": [
+				269.760009765625,
+				515.0
+			],
+			"index": 36,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.5,
+			"travel": 108.0
+		},
+		{
+			"ground_tip": [
+				272.760009765625,
+				515.0
+			],
+			"index": 37,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.54166666666667,
+			"travel": 111.0
+		},
+		{
+			"ground_tip": [
+				275.760009765625,
+				515.0
+			],
+			"index": 38,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.58333333333333,
+			"travel": 114.0
+		},
+		{
+			"ground_tip": [
+				278.760009765625,
+				515.0
+			],
+			"index": 39,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.625,
+			"travel": 117.0
+		},
+		{
+			"ground_tip": [
+				281.760009765625,
+				515.0
+			],
+			"index": 40,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.66666666666667,
+			"travel": 120.0
+		},
+		{
+			"ground_tip": [
+				284.760009765625,
+				515.0
+			],
+			"index": 41,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.70833333333333,
+			"travel": 123.0
+		},
+		{
+			"ground_tip": [
+				287.760009765625,
+				515.0
+			],
+			"index": 42,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.75,
+			"travel": 126.0
+		},
+		{
+			"ground_tip": [
+				290.760009765625,
+				515.0
+			],
+			"index": 43,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.79166666666667,
+			"travel": 129.0
+		},
+		{
+			"ground_tip": [
+				293.760009765625,
+				515.0
+			],
+			"index": 44,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.83333333333333,
+			"travel": 132.0
+		},
+		{
+			"ground_tip": [
+				296.760009765625,
+				515.0
+			],
+			"index": 45,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.875,
+			"travel": 135.0
+		},
+		{
+			"ground_tip": [
+				299.760009765625,
+				515.0
+			],
+			"index": 46,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.91666666666667,
+			"travel": 138.0
+		},
+		{
+			"ground_tip": [
+				302.760009765625,
+				515.0
+			],
+			"index": 47,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 1.95833333333333,
+			"travel": 141.0
+		},
+		{
+			"ground_tip": [
+				305.760009765625,
+				515.0
+			],
+			"index": 48,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.0,
+			"travel": 144.0
+		},
+		{
+			"ground_tip": [
+				308.760009765625,
+				515.0
+			],
+			"index": 49,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.04166666666667,
+			"travel": 147.0
+		},
+		{
+			"ground_tip": [
+				311.760009765625,
+				515.0
+			],
+			"index": 50,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.08333333333333,
+			"travel": 150.0
+		},
+		{
+			"ground_tip": [
+				314.760009765625,
+				515.0
+			],
+			"index": 51,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.125,
+			"travel": 153.0
+		},
+		{
+			"ground_tip": [
+				317.760009765625,
+				515.0
+			],
+			"index": 52,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.16666666666667,
+			"travel": 156.0
+		},
+		{
+			"ground_tip": [
+				320.760009765625,
+				515.0
+			],
+			"index": 53,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.20833333333333,
+			"travel": 159.0
+		},
+		{
+			"ground_tip": [
+				323.760009765625,
+				515.0
+			],
+			"index": 54,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.25,
+			"travel": 162.0
+		},
+		{
+			"ground_tip": [
+				326.760009765625,
+				515.0
+			],
+			"index": 55,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.29166666666667,
+			"travel": 165.0
+		},
+		{
+			"ground_tip": [
+				329.760009765625,
+				515.0
+			],
+			"index": 56,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.33333333333333,
+			"travel": 168.0
+		},
+		{
+			"ground_tip": [
+				332.760009765625,
+				515.0
+			],
+			"index": 57,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.375,
+			"travel": 171.0
+		},
+		{
+			"ground_tip": [
+				335.760009765625,
+				515.0
+			],
+			"index": 58,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.41666666666667,
+			"travel": 174.0
+		},
+		{
+			"ground_tip": [
+				338.760009765625,
+				515.0
+			],
+			"index": 59,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.45833333333333,
+			"travel": 177.0
+		},
+		{
+			"ground_tip": [
+				341.760009765625,
+				515.0
+			],
+			"index": 60,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.5,
+			"travel": 180.0
+		},
+		{
+			"ground_tip": [
+				344.760009765625,
+				515.0
+			],
+			"index": 61,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.54166666666667,
+			"travel": 183.0
+		},
+		{
+			"ground_tip": [
+				347.760009765625,
+				515.0
+			],
+			"index": 62,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.58333333333333,
+			"travel": 186.0
+		},
+		{
+			"ground_tip": [
+				350.760009765625,
+				515.0
+			],
+			"index": 63,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.625,
+			"travel": 189.0
+		},
+		{
+			"ground_tip": [
+				353.760009765625,
+				515.0
+			],
+			"index": 64,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.66666666666667,
+			"travel": 192.0
+		},
+		{
+			"ground_tip": [
+				356.760009765625,
+				515.0
+			],
+			"index": 65,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.70833333333333,
+			"travel": 195.0
+		},
+		{
+			"ground_tip": [
+				359.760009765625,
+				515.0
+			],
+			"index": 66,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.75,
+			"travel": 198.0
+		},
+		{
+			"ground_tip": [
+				362.760009765625,
+				515.0
+			],
+			"index": 67,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.79166666666667,
+			"travel": 201.0
+		},
+		{
+			"ground_tip": [
+				365.760009765625,
+				515.0
+			],
+			"index": 68,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.83333333333333,
+			"travel": 204.0
+		},
+		{
+			"ground_tip": [
+				368.760009765625,
+				515.0
+			],
+			"index": 69,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.875,
+			"travel": 207.0
+		},
+		{
+			"ground_tip": [
+				371.760009765625,
+				515.0
+			],
+			"index": 70,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.91666666666667,
+			"travel": 210.0
+		},
+		{
+			"ground_tip": [
+				374.760009765625,
+				515.0
+			],
+			"index": 71,
+			"route": 0,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 2.95833333333333,
+			"travel": 213.0
+		},
+		{
+			"ground_tip": [
+				239.039993286133,
+				515.0
+			],
+			"index": 72,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.43333333333333,
+			"travel": 247.2
+		},
+		{
+			"ground_tip": [
+				236.039993286133,
+				515.0
+			],
+			"index": 73,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.475,
+			"travel": 250.2
+		},
+		{
+			"ground_tip": [
+				233.040008544922,
+				515.0
+			],
+			"index": 74,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.51666666666667,
+			"travel": 253.2
+		},
+		{
+			"ground_tip": [
+				230.040008544922,
+				515.0
+			],
+			"index": 75,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.55833333333333,
+			"travel": 256.2
+		},
+		{
+			"ground_tip": [
+				227.040008544922,
+				515.0
+			],
+			"index": 76,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.6,
+			"travel": 259.2
+		},
+		{
+			"ground_tip": [
+				224.040008544922,
+				515.0
+			],
+			"index": 77,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.64166666666667,
+			"travel": 262.2
+		},
+		{
+			"ground_tip": [
+				221.040008544922,
+				515.0
+			],
+			"index": 78,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.68333333333333,
+			"travel": 265.2
+		},
+		{
+			"ground_tip": [
+				218.040008544922,
+				515.0
+			],
+			"index": 79,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.725,
+			"travel": 268.2
+		},
+		{
+			"ground_tip": [
+				215.040008544922,
+				515.0
+			],
+			"index": 80,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.76666666666667,
+			"travel": 271.2
+		},
+		{
+			"ground_tip": [
+				212.040008544922,
+				515.0
+			],
+			"index": 81,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.80833333333333,
+			"travel": 274.2
+		},
+		{
+			"ground_tip": [
+				209.040008544922,
+				515.0
+			],
+			"index": 82,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.85,
+			"travel": 277.2
+		},
+		{
+			"ground_tip": [
+				206.040008544922,
+				515.0
+			],
+			"index": 83,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.89166666666667,
+			"travel": 280.2
+		},
+		{
+			"ground_tip": [
+				203.040008544922,
+				515.0
+			],
+			"index": 84,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.93333333333333,
+			"travel": 283.2
+		},
+		{
+			"ground_tip": [
+				200.040008544922,
+				515.0
+			],
+			"index": 85,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 3.975,
+			"travel": 286.2
+		},
+		{
+			"ground_tip": [
+				197.040008544922,
+				515.0
+			],
+			"index": 86,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.01666666666667,
+			"travel": 289.2
+		},
+		{
+			"ground_tip": [
+				194.040008544922,
+				515.0
+			],
+			"index": 87,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.05833333333333,
+			"travel": 292.2
+		},
+		{
+			"ground_tip": [
+				191.040008544922,
+				515.0
+			],
+			"index": 88,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.1,
+			"travel": 295.2
+		},
+		{
+			"ground_tip": [
+				188.040008544922,
+				515.0
+			],
+			"index": 89,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.14166666666667,
+			"travel": 298.2
+		},
+		{
+			"ground_tip": [
+				185.040008544922,
+				515.0
+			],
+			"index": 90,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.18333333333333,
+			"travel": 301.2
+		},
+		{
+			"ground_tip": [
+				182.040008544922,
+				515.0
+			],
+			"index": 91,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.225,
+			"travel": 304.2
+		},
+		{
+			"ground_tip": [
+				179.040252685547,
+				514.960021972656
+			],
+			"index": 92,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.26666666666667,
+			"travel": 307.2
+		},
+		{
+			"ground_tip": [
+				176.05793762207,
+				514.323303222656
+			],
+			"index": 93,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.30833333333333,
+			"travel": 310.2
+		},
+		{
+			"ground_tip": [
+				173.137145996094,
+				512.934875488281
+			],
+			"index": 94,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.35,
+			"travel": 313.2
+		},
+		{
+			"ground_tip": [
+				170.323440551758,
+				510.849487304688
+			],
+			"index": 95,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.39166666666667,
+			"travel": 316.2
+		},
+		{
+			"ground_tip": [
+				167.660736083984,
+				508.148651123047
+			],
+			"index": 96,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.43333333333333,
+			"travel": 319.2
+		},
+		{
+			"ground_tip": [
+				165.190582275391,
+				504.936096191406
+			],
+			"index": 97,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.475,
+			"travel": 322.2
+		},
+		{
+			"ground_tip": [
+				162.951522827148,
+				501.332458496094
+			],
+			"index": 98,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.51666666666667,
+			"travel": 325.2
+		},
+		{
+			"ground_tip": [
+				160.978500366211,
+				497.468963623047
+			],
+			"index": 99,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.55833333333333,
+			"travel": 328.2
+		},
+		{
+			"ground_tip": [
+				159.302307128906,
+				493.480651855469
+			],
+			"index": 100,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.6,
+			"travel": 331.2
+		},
+		{
+			"ground_tip": [
+				157.949081420898,
+				489.499755859375
+			],
+			"index": 101,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.64166666666667,
+			"travel": 334.2
+		},
+		{
+			"ground_tip": [
+				156.939956665039,
+				485.649261474609
+			],
+			"index": 102,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.68333333333333,
+			"travel": 337.2
+		},
+		{
+			"ground_tip": [
+				156.290679931641,
+				482.036987304688
+			],
+			"index": 103,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.725,
+			"travel": 340.2
+		},
+		{
+			"ground_tip": [
+				156.011383056641,
+				478.751312255859
+			],
+			"index": 104,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.76666666666667,
+			"travel": 343.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				475.739105224609
+			],
+			"index": 105,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.80833333333333,
+			"travel": 346.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				472.739105224609
+			],
+			"index": 106,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.85,
+			"travel": 349.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				469.739105224609
+			],
+			"index": 107,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.89166666666667,
+			"travel": 352.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				466.739105224609
+			],
+			"index": 108,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.93333333333333,
+			"travel": 355.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				463.739105224609
+			],
+			"index": 109,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 4.975,
+			"travel": 358.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				460.739105224609
+			],
+			"index": 110,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.01666666666667,
+			"travel": 361.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				457.739105224609
+			],
+			"index": 111,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.05833333333333,
+			"travel": 364.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				454.739105224609
+			],
+			"index": 112,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.1,
+			"travel": 367.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				451.739105224609
+			],
+			"index": 113,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.14166666666667,
+			"travel": 370.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				448.739105224609
+			],
+			"index": 114,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.18333333333333,
+			"travel": 373.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				445.739105224609
+			],
+			"index": 115,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.225,
+			"travel": 376.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				442.739105224609
+			],
+			"index": 116,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.26666666666667,
+			"travel": 379.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				439.739105224609
+			],
+			"index": 117,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.30833333333333,
+			"travel": 382.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				436.739105224609
+			],
+			"index": 118,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.35,
+			"travel": 385.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				433.739105224609
+			],
+			"index": 119,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.39166666666667,
+			"travel": 388.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				430.739105224609
+			],
+			"index": 120,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.43333333333333,
+			"travel": 391.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				427.739105224609
+			],
+			"index": 121,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.475,
+			"travel": 394.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				424.739105224609
+			],
+			"index": 122,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.51666666666667,
+			"travel": 397.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				421.739105224609
+			],
+			"index": 123,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.55833333333333,
+			"travel": 400.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				418.739105224609
+			],
+			"index": 124,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.6,
+			"travel": 403.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				415.739105224609
+			],
+			"index": 125,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.64166666666667,
+			"travel": 406.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				412.739105224609
+			],
+			"index": 126,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.68333333333333,
+			"travel": 409.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				409.739105224609
+			],
+			"index": 127,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.725,
+			"travel": 412.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				406.739105224609
+			],
+			"index": 128,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.76666666666667,
+			"travel": 415.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				403.739105224609
+			],
+			"index": 129,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.80833333333333,
+			"travel": 418.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				400.739105224609
+			],
+			"index": 130,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.85,
+			"travel": 421.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				397.739105224609
+			],
+			"index": 131,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.89166666666667,
+			"travel": 424.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				394.739105224609
+			],
+			"index": 132,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.93333333333333,
+			"travel": 427.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				391.739105224609
+			],
+			"index": 133,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 5.975,
+			"travel": 430.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				388.739105224609
+			],
+			"index": 134,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.01666666666667,
+			"travel": 433.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				385.739105224609
+			],
+			"index": 135,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.05833333333333,
+			"travel": 436.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				382.739105224609
+			],
+			"index": 136,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.1,
+			"travel": 439.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				379.739105224609
+			],
+			"index": 137,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.14166666666667,
+			"travel": 442.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				376.739105224609
+			],
+			"index": 138,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.18333333333333,
+			"travel": 445.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				373.739105224609
+			],
+			"index": 139,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.225,
+			"travel": 448.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				370.739105224609
+			],
+			"index": 140,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.26666666666667,
+			"travel": 451.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				367.739105224609
+			],
+			"index": 141,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.30833333333333,
+			"travel": 454.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				364.739105224609
+			],
+			"index": 142,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.35,
+			"travel": 457.2
+		},
+		{
+			"ground_tip": [
+				156.0,
+				361.739105224609
+			],
+			"index": 143,
+			"route": 1,
+			"tail_height_px": 0.0,
+			"tail_offset_px": 0.0,
+			"time": 6.39166666666667,
+			"travel": 460.2
+		}
+	],
+	"limits": "Native macOS presentation only. Perceptual art approval and gameplay/Web/phone acceptance remain separate.",
+	"movie": {
+		"fps": 24,
+		"frames": 144,
+		"height": 384,
+		"layout": "Native map crop above; fixed ground-tail reference at nearest2x below. First3s straight/start; second3s opposite turn at actual simulation speed.",
+		"seconds": 6,
+		"width": 384
+	},
+	"passed": true,
+	"paused_pixels_exact": true,
+	"seek_pixels_exact": true,
+	"source_sha256": {
+		"res://presentation/charlie2d/head_led_organic_motion.gd": "22e435b5c7ba42398e0caf0ee0f1b8a1858ade173660618bc1fd20e44986f8b2",
+		"res://presentation/charlie2d/head_led_path.gd": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e",
+		"res://presentation/charlie2d/head_led_rig.gd": "10ab9cfec502bb84b9f5e102b3f9ac4c0579eb851bce3245b0db9aad1d9dac10",
+		"res://presentation/charlie2d/head_led_skin.gdshader": "a8a9d3b8e44d323cf4accc2b970c4976b4f6c6030dd6737295be4d6c7fc38e9c",
+		"res://presentation/charlie2d/head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+		"res://presentation/charlie2d/map_shadow.gd": "ece4149de72001e416abd89c8db602c019a9f8d60625a2925e6674e17606b6bb",
+		"res://presentation/charlie2d/map_shadow.gdshader": "b093ab81261b805da2094da9c6c941d9d8f7ee9d42855c84f9c7661b5d806bff"
+	}
+}

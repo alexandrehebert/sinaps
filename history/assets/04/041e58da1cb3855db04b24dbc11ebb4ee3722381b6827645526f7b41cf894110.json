@@ -1,0 +1,179 @@
+{
+  "biome_id" : "clearing",
+  "cell_size" : 48,
+  "frames" : {
+    "blackberry" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "blackberry.png",
+      "rect" : [
+        144,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1460,
+        561,
+        175,
+        208
+      ]
+    },
+    "caterpillar_cream" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "caterpillar_cream.png",
+      "rect" : [
+        144,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1403,
+        178,
+        273,
+        148
+      ]
+    },
+    "chafer_green" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "chafer_green.png",
+      "rect" : [
+        48,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        535,
+        141,
+        268,
+        218
+      ]
+    },
+    "cricket_gold" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "cricket_gold.png",
+      "rect" : [
+        0,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        91,
+        158,
+        268,
+        185
+      ]
+    },
+    "earthworm" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "earthworm.png",
+      "rect" : [
+        96,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        983,
+        160,
+        257,
+        162
+      ]
+    },
+    "mouse_brown" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "mouse_brown.png",
+      "rect" : [
+        48,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        547,
+        584,
+        262,
+        185
+      ]
+    },
+    "snail_hazel" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "snail_hazel.png",
+      "rect" : [
+        0,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        112,
+        592,
+        252,
+        174
+      ]
+    },
+    "wild_strawberry" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "wild_strawberry.png",
+      "rect" : [
+        96,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1030,
+        562,
+        163,
+        207
+      ]
+    }
+  },
+  "image" : "clearing-food-atlas.png",
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "source" : "art\/source\/round-08-nourriture\/aliments-clairiere-source-v1.png",
+  "status" : "static_export_art_review_pending"
+}

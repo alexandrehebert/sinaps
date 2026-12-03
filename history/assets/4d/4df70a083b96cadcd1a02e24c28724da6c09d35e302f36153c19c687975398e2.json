@@ -1,0 +1,422 @@
+{
+  "canvas_size" : [
+    256,
+    256
+  ],
+  "common_nearest_scale" : 0.59999999999999998,
+  "limitations" : "Whole-head\/neck assembly with measured posterior alpha port. Headings are authored15degree yaw views; exact face landmarks and artistic approval remain separate. Fixed art pixel phases are not continuous skin advection.",
+  "nominal_body_width_px" : 30,
+  "source" : "epsilon\/art\/sources\/charlie-2d-perspective-v2\/turnaround-v3.png",
+  "source_sha256" : "bf278cadd2e9499df109168cfac7a701fc147ebf99d93b4386b0188957fd6bc3",
+  "version" : "fixed-camera-yaw-v5",
+  "views" : [
+    {
+      "angle" : 0,
+      "id" : "yaw-000",
+      "measured_line_half_width_px" : 16.199999999999999,
+      "muzzle" : [
+        213.80000000000001,
+        122.40243902439025
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 16.199999999999999,
+      "source_component" : 0,
+      "texture" : "front-v4-000.png"
+    },
+    {
+      "angle" : 0.26179938779914941,
+      "id" : "yaw-015",
+      "measured_line_half_width_px" : 14.851302713044939,
+      "muzzle" : [
+        208.43428259898133,
+        139.7224321567426
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 14.851302713044939,
+      "source_component" : 1,
+      "texture" : "front-v4-015.png"
+    },
+    {
+      "angle" : 0.52359877559829882,
+      "id" : "yaw-030",
+      "measured_line_half_width_px" : 12.393266739736603,
+      "muzzle" : [
+        203.65493649053897,
+        157.54023011444505
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 12.393266739736603,
+      "source_component" : 2,
+      "texture" : "front-v4-030.png"
+    },
+    {
+      "angle" : 0.78539816339744828,
+      "id" : "yaw-045",
+      "measured_line_half_width_px" : 13.452186130069753,
+      "muzzle" : [
+        191.75445887887594,
+        172.65731602173318
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 13.452186130069753,
+      "source_component" : 3,
+      "texture" : "front-v4-045.png"
+    },
+    {
+      "angle" : 1.0471975511965976,
+      "id" : "yaw-060",
+      "measured_line_half_width_px" : 13.062881982007298,
+      "muzzle" : [
+        177.53843720183073,
+        186.02281012165741
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 13.062881982007298,
+      "source_component" : 4,
+      "texture" : "front-v4-060.png"
+    },
+    {
+      "angle" : 1.3089969389957472,
+      "id" : "yaw-075",
+      "measured_line_half_width_px" : 16.745260627426795,
+      "muzzle" : [
+        141.45163616289813,
+        191.49248281290059
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 16.645260627426794,
+      "source_component" : 5,
+      "texture" : "front-v4-075.png"
+    },
+    {
+      "angle" : 1.5707963267948966,
+      "id" : "yaw-090",
+      "measured_line_half_width_px" : 17.099999999999998,
+      "muzzle" : [
+        126.26400000000001,
+        189.19999999999999
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 17.099999999999998,
+      "source_component" : 12,
+      "texture" : "front-v4-090.png"
+    },
+    {
+      "angle" : 1.8325957145940459,
+      "id" : "yaw-105",
+      "measured_line_half_width_px" : 17.324816123200218,
+      "muzzle" : [
+        103.03877787395712,
+        188.27081449716098
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 17.324816123200218,
+      "source_component" : 11,
+      "texture" : "front-v4-105.png"
+    },
+    {
+      "angle" : 2.0943951023931953,
+      "id" : "yaw-120",
+      "measured_line_half_width_px" : 14.811920087683893,
+      "muzzle" : [
+        77.844989917584456,
+        181.23811289518704
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 14.811920087683893,
+      "source_component" : 9,
+      "texture" : "front-v4-120.png"
+    },
+    {
+      "angle" : 2.3561944901923448,
+      "id" : "yaw-135",
+      "measured_line_half_width_px" : 15.997770542341414,
+      "muzzle" : [
+        65.731612549695342,
+        171.74338745030451
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 15.997770542341414,
+      "source_component" : 7,
+      "texture" : "front-v4-135.png"
+    },
+    {
+      "angle" : 2.6179938779914944,
+      "id" : "yaw-150",
+      "measured_line_half_width_px" : 15.221727708819252,
+      "muzzle" : [
+        54.795321264297812,
+        154.14497055292071
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 15.221727708819252,
+      "source_component" : 10,
+      "texture" : "front-v4-150.png"
+    },
+    {
+      "angle" : 2.8797932657906435,
+      "id" : "yaw-165",
+      "measured_line_half_width_px" : 15.798281670235882,
+      "muzzle" : [
+        50.538459851099276,
+        138.09916656463611
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 15.798281670235882,
+      "source_component" : 8,
+      "texture" : "front-v4-165.png"
+    },
+    {
+      "angle" : 3.1415926535897931,
+      "id" : "yaw-180",
+      "measured_line_half_width_px" : 15.899999999999999,
+      "muzzle" : [
+        47.600000000000009,
+        125.90000000000001
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 15.899999999999999,
+      "source_component" : 18,
+      "texture" : "front-v4-180.png"
+    },
+    {
+      "angle" : 3.4033920413889427,
+      "id" : "yaw-195",
+      "measured_line_half_width_px" : 16.455482879540067,
+      "muzzle" : [
+        47.058197715875565,
+        110.25396564042869
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 16.455482879540067,
+      "source_component" : 17,
+      "texture" : "front-v4-195.png"
+    },
+    {
+      "angle" : 3.6651914291880918,
+      "id" : "yaw-210",
+      "measured_line_half_width_px" : 15.891342951089939,
+      "muzzle" : [
+        57.933487370789734,
+        89.411871153457966
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 15.891342951089939,
+      "source_component" : 16,
+      "texture" : "front-v4-210.png"
+    },
+    {
+      "angle" : 3.926990816987241,
+      "id" : "yaw-225",
+      "measured_line_half_width_px" : 16.20990257669731,
+      "muzzle" : [
+        67.864700784989566,
+        77.923524314401334
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 16.20990257669731,
+      "source_component" : 15,
+      "texture" : "front-v4-225.png"
+    },
+    {
+      "angle" : 4.1887902047863905,
+      "id" : "yaw-240",
+      "measured_line_half_width_px" : 17.230573435631275,
+      "muzzle" : [
+        88.653144163518675,
+        67.878718279645085
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 17.230573435631275,
+      "source_component" : 14,
+      "texture" : "front-v4-240.png"
+    },
+    {
+      "angle" : 4.4505895925855405,
+      "id" : "yaw-255",
+      "measured_line_half_width_px" : 14.928948426575698,
+      "muzzle" : [
+        108.61406442883793,
+        58.329143251142753
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 14.928948426575698,
+      "source_component" : 13,
+      "texture" : "front-v4-255.png"
+    },
+    {
+      "angle" : 4.7123889803846897,
+      "id" : "yaw-270",
+      "measured_line_half_width_px" : 18.899999999999999,
+      "muzzle" : [
+        127.64000000000006,
+        60.200000000000003
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 18,
+      "source_component" : 19,
+      "texture" : "front-v4-270.png"
+    },
+    {
+      "angle" : 4.9741883681838388,
+      "id" : "yaw-285",
+      "measured_line_half_width_px" : 18.271795080391133,
+      "muzzle" : [
+        149.51703321790666,
+        63.935552051827798
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 18,
+      "source_component" : 20,
+      "texture" : "front-v4-285.png"
+    },
+    {
+      "angle" : 5.2359877559829888,
+      "id" : "yaw-300",
+      "measured_line_half_width_px" : 16.670765814495915,
+      "muzzle" : [
+        169.24584176941369,
+        68.350227188614497
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 16.670765814495915,
+      "source_component" : 21,
+      "texture" : "front-v4-300.png"
+    },
+    {
+      "angle" : 5.497787143782138,
+      "id" : "yaw-315",
+      "measured_line_half_width_px" : 14.724978336205549,
+      "muzzle" : [
+        191.4520412964585,
+        86.040266395849329
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 14.724978336205549,
+      "source_component" : 22,
+      "texture" : "front-v4-315.png"
+    },
+    {
+      "angle" : 5.7595865315812871,
+      "id" : "yaw-330",
+      "measured_line_half_width_px" : 14.292304845413172,
+      "muzzle" : [
+        202.1890940977863,
+        104.55623929266724
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 14.292304845413172,
+      "source_component" : 23,
+      "texture" : "front-v4-330.png"
+    },
+    {
+      "angle" : 6.0213859193804362,
+      "id" : "yaw-345",
+      "measured_line_half_width_px" : 14.851302713044969,
+      "muzzle" : [
+        210.38788773349415,
+        117.01159952502083
+      ],
+      "overlap_px" : 2.6999999999999997,
+      "port" : [
+        128,
+        128
+      ],
+      "port_half_width_px" : 14.851302713044969,
+      "source_component" : 24,
+      "texture" : "front-v4-345.png"
+    }
+  ]
+}

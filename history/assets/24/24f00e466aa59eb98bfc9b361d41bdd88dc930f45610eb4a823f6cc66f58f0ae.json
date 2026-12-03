@@ -1,0 +1,16 @@
+{
+  "status": "intermediate-review",
+  "reviewed": [
+    "review-east-diagonal-4x-v2.png",
+    "review-bent-diagonal-3x-v2.png"
+  ],
+  "observations": [
+    "Posterior outline correction remains effective; full-composite alpha and all15,970anterior native samples remain unchanged.",
+    "Jaw-aware belly fitting expands cream toward the rear jaw in straight diagonal poses.",
+    "At -15/-30degrees the expanded cream becomes a conspicuous triangular beige patch, wider than the neighboring ventral band. In bent nearly-vertical neck states cream is still narrow because local heading occlusion suppresses the fit."
+  ],
+  "decision": "Keep v2 as intermediate evidence; constrain band expansion to a small native-pixel range and use localized selected-head jaw visibility to permit only the contact patch. No geometry modification is needed.",
+  "limits": [
+    "Numerical alpha/face PASS does not establish artistic approval or seamless all-angle cream continuity."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "reviewer": "independent visual/material review",
+  "inspected": [
+    "versions/epsilon/art/previews/round-43-charlie-head-led/board-clean-v1.png",
+    "versions/epsilon/art/previews/round-17-arena/reference-pose/godot-pose-v10.png"
+  ],
+  "observations": [
+    "At native 48px cells, the old head has cool gray-green intermediate flecks and smaller scales than the bolder body.",
+    "The body uses broad warm yellow-olive highlights and dark teal forest shadows.",
+    "The approved map already groups texture in visible multi-pixel mottles. It should remain the reference, not gain finer detail."
+  ],
+  "recommendation": {
+    "pigment_cluster_native_px": 2,
+    "approximate_head_logical_width_px": 24,
+    "green_ramp_levels": "about six; sample body colors directly",
+    "feature_families_to_preserve": [
+      "amber eyes",
+      "dark eye/mouth ink",
+      "cream jaw"
+    ],
+    "invariants": [
+      "head silhouette and original alpha",
+      "skull-center movement reference",
+      "flexible body/neck",
+      "fixed-camera yaw/eye occlusion",
+      "body/map artwork unchanged",
+      "no bandana"
+    ]
+  },
+  "scope_limit": "A deterministic shader can group pigment and share the palette without drawing more detail. It does not author new larger anatomical scale shapes or prove temporal continuity. Moving artistic approval remains open.",
+  "input_sha256": {
+    "versions/epsilon/art/previews/round-43-charlie-head-led/board-clean-v1.png": "67dc2971773d0605f748bf46dd6067f6c452c6b5e40b4355c679ac73b6ede9e4",
+    "versions/epsilon/art/previews/round-17-arena/reference-pose/godot-pose-v10.png": "c34ef9161a0bc0a5d958d887b08b5356fb8e2afa684ed0404e74b90f0cb7702c"
+  }
+}

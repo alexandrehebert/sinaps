@@ -1,0 +1,43 @@
+# Epsilon roadmap
+
+**Epsilon is the current version of SINAPS, and this is the current project plan.** Work continues in Godot. Zeta's separate browser roadmap applies only when work on Zeta is explicitly requested.
+
+Alexandre approved [Twilight Forest v10](art/previews/round-17-arena/reference-pose/comparison-v10.png) as the fixed visual reference on November 28, 2026. Godot runs the arena, sprite lab, and coordination studies. The first playable loop and platform validation are still ahead. [Production status](PRODUCTION.md)
+
+## Next work
+
+The first approved-art motion study is implemented. It presents the East head and fitted bandana, a moving continuous body and tail, one contact event, 48 px growth, digestion, pause and restart. V7 uses a grid-centered route with rounded corner cells and anchors the swallowed bulge at the original food cell, so Charlie moves over it and stopping leaves it still. It keeps existing scales anchored during the one-step growth hold, carries their texture flow through the exposed neck up to the bandana, and shows two and a half further cells of resumed tail movement followed by a two-second stationary hold. The twelve Godot suites, dense route alignment checks and native body coverage, held-scale and protected head/cloth pixel checks pass. Review this study before extending the same rendering to other head directions and short bodies. [Video and evidence](art/previews/round-18-motion/README.md)
+
+1. Carry the approved profile, scale texture, fitted bandana, and shadows into motion. Check neck and tail joins, each turn, short bodies, the bite, growth, and the digestive bulge. Use hand-drawn directional views for North, South, and West. Review the midpoint of each turn and compare at the same board scale. [Coordination](COORDINATION.md)
+2. Try subtle ambient movement in Twilight Forest. Stagger leaf-tip movement across clumps, let an occasional loose leaf drift near the perimeter, and move cast shadows with their foliage. Test two to four idle frames for the blueberry leaf, rosehip glint, and amber slug feelers at different phases. Keep the food's main pivot fixed and provide a still or reduced-motion state. [Food and biomes](FOOD-AND-BIOMES.md)
+3. Finish the first representative Web export and review it on a phone. Then build and tune the solo loop with the dynamic joystick. [Technical stack](STACK.md) · [Game design](GAME-DESIGN.md)
+
+## Languages
+
+The game will support multiple languages, starting with English and French. The arena and motion controls exercise Godot’s gettext support through the [French catalogue](localization/fr.po). English source messages provide the fallback.
+
+- Put player-facing text in translation messages, including menus, prompts, accessibility labels, results and names shown from game data. Keep gameplay IDs, saved data keys and developer diagnostics independent of language.
+- Translate complete messages before substituting values. Use Godot plural messages for count-dependent sentences. Keep a shared glossary for Charlie, bandanas, biomes and mechanisms.
+- In the first playable build, default to the detected supported locale, allow an explicit language choice in Settings, and persist it. Rebuild or refresh visible controls when the language changes.
+- Check catalogue coverage and format placeholders. Review English and French on phone and desktop for clipping, font coverage, input hints and missing text. Verify the catalogues in the packaged Web build.
+
+## Milestones
+
+| Stage | Deliverable and review |
+| --- | --- |
+| Design and visual reference | The initial biome studies, portrait and screen proposals, and the approved fixed Godot arena establish the direction. Review dependent art against the approved layout before expanding production. |
+| Art library | Finish the fitted head and bandana, directional views, body, corners, tail, and ability to animate short and long bodies. Deliver editable sources, transparent exports and anchors, and previews. The 72 food sprites are available for review. Idle animations and in-game checks are pending. |
+| Godot and Web proof | Use the same engine version for the editor and export templates. Export a representative single-threaded Web scene and check load time, readability, audio unlock, and safe areas on iPhone Safari and Android Chrome. |
+| Playable solo | Selection, play, score, local record, result, and retry in one arena. Test the two-turn buffer, held-stick intent, reversal rejection, entry into a vacating tail cell, a full board, and explicit resume after focus loss. |
+| Arena and portal rollout | Review the 13 legacy Charlie levels for conversion and target three polished arenas across forest, desert, and ice. Validate both portal directions, blocked exits, long bodies, and multiple transit breaks. |
+| Campaign pilot | Start with one irregular Clearing route, camera follow, placements, and an exit. Add a linked switch and door, a portal pair, and one warned hazard in separate passes. Add other mechanisms after the first route is playable end to end. |
+| Local duel | Two players on one screen, distinct bandanas, controllers or a shared keyboard, simultaneous movement and collision resolution, and rematch. |
+| Installable Web release | Reproducible export, PWA install and cache/update checks, settings, records and progression. Verify on real phones and desktop before release. |
+
+Native stores, online multiplayer, gameplay variants such as cannibalism, and a Switch 2 release are separate decisions. The campaign and other biomes can expand after the pilot checks. [Game design](GAME-DESIGN.md) · [Technical stack](STACK.md)
+
+## Review workflow
+
+Name the deliverable and its acceptance checks before a new goal. Show recorded engine output for runtime changes and use the original illustration for a matched visual comparison. Capture a clean frame and a guide frame when placement matters. Keep approved choices here and save actual evidence with the assets or in the production guide. Parallelize independent art lots by biome or asset group and integrate the shared index centrally. [Production and verification](PRODUCTION.md)
+
+Record each completed change in the [main changelog](../CHANGELOG.md), with its own history page, all generated media and immutable snapshots. Keep the description, actual checks and review status with that entry. Run the [history check](../history/README.md#record-the-next-change) before reporting completion.

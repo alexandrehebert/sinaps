@@ -1,0 +1,17 @@
+Use case: stylized-concept
+Asset type: SINAPS Epsilon marsh biome food sprite source sheet for subsequent measured export and art review.
+Primary request: Exactly eight different stationary collectible foods in a clean 4-column by 2-row sprite sheet on a truly transparent background.
+Input images: images 1 and 2 are style references only (the first SINAPS boards); image 3 is the matching clearing food reference sheet. Do not redraw their snake, scenes or menus. Match image 3's rendering quality, material shading, gentle volumes and clean silhouettes.
+Style: refined detailed hand-crafted pixel art fantasy RPG collectibles, subtle natural textures, compact readable shapes, soft upper-left illumination, overhead with a slightly elevated view. Marsh palette: warm ochre, copper, cream and plum accents, organic forms visible against dark olive/blue-green terrain. No smooth vector icons, photorealism or 3D plastic rendering.
+Layout: wide 2:1 canvas, preferably 1536x768. Eight uniform invisible cells, generous transparent gutters. Exactly one centered isolated food per cell; everything including appendages and subtle integrated contact shadow fits central 55 percent of cell width and height. Similar visual weights; no huge crustacean. Actual transparency, no checkerboard drawn.
+Row 1 left to right:
+1 Copper dragonfly: slender copper body with abdomen folded into a compact curve, four short translucent warm grey wings; resting and compact, not flying away.
+2 Water beetle (dytiscus): compact flattened black-olive oval shell, fine gold rim and six short folded legs.
+3 Plum leech: short curved plum-colored ribbon with rounded ends and subtle segments, no mouth or teeth shown.
+4 Reed slug: small ochre teardrop elongated body, two short antennae, no shell.
+Row 2 left to right:
+5 Pond snail: pointed spiral brown shell with a cream foot and two small antennae; shell visibly different from a round garden snail.
+6 Olive cricket: folded angular hind legs, pale cream back with olive sides, short readable antennae.
+7 Fantasy marsh berry: exactly three pink berries clustered on a compact muted green calyx, round warm highlights, small organic fruit.
+8 Small ochre crayfish: compact ochre shell, short tucked pair of claws, folded tail ending in a readable fan, limited short antennae.
+Constraints: harmless stationary collectibles, no blood, bite damage or dead-animal treatment, no scenery, ground patches, text, labels, frames, grid, extra foods, poison symbols, halos, sparkles or magical effects. Eight distinct silhouettes in this exact order. Keep the whole outline within its own cell, true transparent alpha outside the food and restrained contact shadow. Pixel edges with rich subtle shading consistent with the clearing reference.
