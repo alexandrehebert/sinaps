@@ -1,0 +1,66 @@
+{
+  "mismatches": 0,
+  "pose_frames": [
+    {
+      "heading": "East",
+      "identical_panel_pixels": 245025,
+      "pose": 1,
+      "source_panel_origin": [
+        8,
+        8
+      ],
+      "sprite_pixels": 21123
+    },
+    {
+      "heading": "East",
+      "identical_panel_pixels": 245025,
+      "pose": 2,
+      "source_panel_origin": [
+        520,
+        8
+      ],
+      "sprite_pixels": 20716
+    },
+    {
+      "heading": "Southeast",
+      "identical_panel_pixels": 245025,
+      "pose": 3,
+      "source_panel_origin": [
+        1032,
+        8
+      ],
+      "sprite_pixels": 21251
+    },
+    {
+      "heading": "South",
+      "identical_panel_pixels": 245025,
+      "pose": 4,
+      "source_panel_origin": [
+        8,
+        520
+      ],
+      "sprite_pixels": 16396
+    },
+    {
+      "heading": "South",
+      "identical_panel_pixels": 245025,
+      "pose": 5,
+      "source_panel_origin": [
+        520,
+        520
+      ],
+      "sprite_pixels": 16242
+    },
+    {
+      "heading": "South",
+      "identical_panel_pixels": 245025,
+      "pose": 6,
+      "source_panel_origin": [
+        1032,
+        520
+      ],
+      "sprite_pixels": 17265
+    }
+  ],
+  "zoom": 1
+}

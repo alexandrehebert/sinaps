@@ -1,0 +1,5482 @@
+{
+	"fps": 60,
+	"frames": [
+		{
+			"actual_socket": [
+				300.0,
+				227.0
+			],
+			"frame": 0,
+			"godot_gaze_degrees": 0.0,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.0,
+			"socket": [
+				300.0,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.000549316406,
+				227.0
+			],
+			"frame": 1,
+			"godot_gaze_degrees": 0.00897388889748821,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.0166666666666667,
+			"socket": [
+				300.000549316406,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.004272460938,
+				227.0
+			],
+			"frame": 2,
+			"godot_gaze_degrees": 0.0332732231860241,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.0333333333333333,
+			"socket": [
+				300.004272460938,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.014251708984,
+				227.0
+			],
+			"frame": 3,
+			"godot_gaze_degrees": 0.06914068428693,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.05,
+			"socket": [
+				300.014251708984,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.033447265625,
+				227.0
+			],
+			"frame": 4,
+			"godot_gaze_degrees": 0.113115536576948,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.0666666666666667,
+			"socket": [
+				300.033447265625,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.064636230469,
+				227.0
+			],
+			"frame": 5,
+			"godot_gaze_degrees": 0.162018383693344,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.0833333333333333,
+			"socket": [
+				300.064636230469,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.110504150391,
+				227.0
+			],
+			"frame": 6,
+			"godot_gaze_degrees": 0.212833870540328,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.1,
+			"socket": [
+				300.110504150391,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.173583984375,
+				227.0
+			],
+			"frame": 7,
+			"godot_gaze_degrees": 0.262493988200522,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.116666666666667,
+			"socket": [
+				300.173583984375,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.256317138672,
+				227.0
+			],
+			"frame": 8,
+			"godot_gaze_degrees": 0.307556267971387,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.133333333333333,
+			"socket": [
+				300.256317138672,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.360992431641,
+				227.0
+			],
+			"frame": 9,
+			"godot_gaze_degrees": 0.343757417830792,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.15,
+			"socket": [
+				300.360992431641,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.489715576172,
+				227.0
+			],
+			"frame": 10,
+			"godot_gaze_degrees": 0.367376425424107,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.166666666666667,
+			"socket": [
+				300.489715576172,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.644561767578,
+				227.0
+			],
+			"frame": 11,
+			"godot_gaze_degrees": 0.392036876783291,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.183333333333333,
+			"socket": [
+				300.644561767578,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				300.827392578125,
+				227.0
+			],
+			"frame": 12,
+			"godot_gaze_degrees": 0.422491462992762,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.2,
+			"socket": [
+				300.827392578125,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				301.039978027344,
+				227.0
+			],
+			"frame": 13,
+			"godot_gaze_degrees": 0.459718528609843,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.216666666666667,
+			"socket": [
+				301.039978027344,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				301.283966064453,
+				227.0
+			],
+			"frame": 14,
+			"godot_gaze_degrees": 0.504896708153187,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.233333333333333,
+			"socket": [
+				301.283966064453,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				301.560821533203,
+				227.0
+			],
+			"frame": 15,
+			"godot_gaze_degrees": 0.559576481244812,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.25,
+			"socket": [
+				301.560821533203,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				301.871917724609,
+				227.0
+			],
+			"frame": 16,
+			"godot_gaze_degrees": 0.625684761643454,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.266666666666667,
+			"socket": [
+				301.871917724609,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				302.218536376953,
+				227.0
+			],
+			"frame": 17,
+			"godot_gaze_degrees": 0.705560142087904,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.283333333333333,
+			"socket": [
+				302.218536376953,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				302.601715087891,
+				227.0
+			],
+			"frame": 18,
+			"godot_gaze_degrees": 0.801982829735473,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.3,
+			"socket": [
+				302.601715087891,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				303.022491455078,
+				227.0
+			],
+			"frame": 19,
+			"godot_gaze_degrees": 0.918177420926348,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.316666666666667,
+			"socket": [
+				303.022491455078,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				303.481689453125,
+				227.0
+			],
+			"frame": 20,
+			"godot_gaze_degrees": 1.05798498993416,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.333333333333333,
+			"socket": [
+				303.481689453125,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				303.97998046875,
+				227.0
+			],
+			"frame": 21,
+			"godot_gaze_degrees": 1.22590401674016,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.35,
+			"socket": [
+				303.97998046875,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				304.518035888672,
+				227.0
+			],
+			"frame": 22,
+			"godot_gaze_degrees": 1.4267533065255,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.366666666666667,
+			"socket": [
+				304.518035888672,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				305.09619140625,
+				227.0
+			],
+			"frame": 23,
+			"godot_gaze_degrees": 1.66533992508368,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.383333333333333,
+			"socket": [
+				305.09619140625,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				305.71484375,
+				227.0
+			],
+			"frame": 24,
+			"godot_gaze_degrees": 1.94737785926396,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.4,
+			"socket": [
+				305.71484375,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				306.373992919922,
+				227.0
+			],
+			"frame": 25,
+			"godot_gaze_degrees": 2.28160484200548,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.416666666666667,
+			"socket": [
+				306.373992919922,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				307.073028564453,
+				227.0
+			],
+			"frame": 26,
+			"godot_gaze_degrees": 2.67701089635987,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.433333333333333,
+			"socket": [
+				307.073028564453,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				307.812652587891,
+				227.0
+			],
+			"frame": 27,
+			"godot_gaze_degrees": 3.14425901483856,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.45,
+			"socket": [
+				307.812652587891,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				308.590209960938,
+				227.0
+			],
+			"frame": 28,
+			"godot_gaze_degrees": 3.69282202949014,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.466666666666667,
+			"socket": [
+				308.590209960938,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				309.407623291016,
+				227.0
+			],
+			"frame": 29,
+			"godot_gaze_degrees": 4.33327648824437,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.483333333333333,
+			"socket": [
+				309.407623291016,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				310.260284423828,
+				227.0
+			],
+			"frame": 30,
+			"godot_gaze_degrees": 5.07484079860323,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.5,
+			"socket": [
+				310.260284423828,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				311.150390625,
+				227.0
+			],
+			"frame": 31,
+			"godot_gaze_degrees": 5.93615625435899,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.516666666666667,
+			"socket": [
+				311.150390625,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				312.073547363281,
+				227.0
+			],
+			"frame": 32,
+			"godot_gaze_degrees": 6.92968795074691,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.533333333333333,
+			"socket": [
+				312.073547363281,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				313.029418945312,
+				227.0
+			],
+			"frame": 33,
+			"godot_gaze_degrees": 8.0710911082315,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.55,
+			"socket": [
+				313.029418945312,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				314.017181396484,
+				227.0
+			],
+			"frame": 34,
+			"godot_gaze_degrees": 9.37218579605827,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.566666666666667,
+			"socket": [
+				314.017181396484,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				315.0302734375,
+				227.0
+			],
+			"frame": 35,
+			"godot_gaze_degrees": 10.845863142512,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.583333333333333,
+			"socket": [
+				315.0302734375,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				316.071014404297,
+				227.0
+			],
+			"frame": 36,
+			"godot_gaze_degrees": 12.5155617955032,
+			"godot_travel_degrees": 0.0,
+			"seconds": 0.6,
+			"socket": [
+				316.071014404297,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 2
+		},
+		{
+			"actual_socket": [
+				317.136108398438,
+				227.0
+			],
+			"frame": 37,
+			"godot_gaze_degrees": 14.3958975060821,
+			"godot_travel_degrees": 0.0000493082973893521,
+			"seconds": 0.616666666666667,
+			"socket": [
+				317.136108398438,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 2
+		},
+		{
+			"actual_socket": [
+				318.218780517578,
+				227.000183105469
+			],
+			"frame": 38,
+			"godot_gaze_degrees": 16.4755432592838,
+			"godot_travel_degrees": 0.0351284332986892,
+			"seconds": 0.633333333333333,
+			"socket": [
+				318.218780517578,
+				227.000183105469
+			],
+			"sprite_corner": 1,
+			"sprite_index": 2
+		},
+		{
+			"actual_socket": [
+				319.321228027344,
+				227.002471923828
+			],
+			"frame": 39,
+			"godot_gaze_degrees": 18.7376233652166,
+			"godot_travel_degrees": 0.237869555417039,
+			"seconds": 0.65,
+			"socket": [
+				319.321228027344,
+				227.002471923828
+			],
+			"sprite_corner": 1,
+			"sprite_index": 2
+		},
+		{
+			"actual_socket": [
+				320.440795898438,
+				227.011535644531
+			],
+			"frame": 40,
+			"godot_gaze_degrees": 21.1417492077708,
+			"godot_travel_degrees": 0.749564329506799,
+			"seconds": 0.666666666666667,
+			"socket": [
+				320.440795898438,
+				227.011535644531
+			],
+			"sprite_corner": 1,
+			"sprite_index": 3
+		},
+		{
+			"actual_socket": [
+				321.569519042969,
+				227.034652709961
+			],
+			"frame": 41,
+			"godot_gaze_degrees": 23.4267582587473,
+			"godot_travel_degrees": 1.67623909273002,
+			"seconds": 0.683333333333333,
+			"socket": [
+				321.569519042969,
+				227.034652709961
+			],
+			"sprite_corner": 1,
+			"sprite_index": 3
+		},
+		{
+			"actual_socket": [
+				322.707824707031,
+				227.081298828125
+			],
+			"frame": 42,
+			"godot_gaze_degrees": 25.6370638232241,
+			"godot_travel_degrees": 3.07720747464337,
+			"seconds": 0.7,
+			"socket": [
+				322.707824707031,
+				227.081298828125
+			],
+			"sprite_corner": 1,
+			"sprite_index": 3
+		},
+		{
+			"actual_socket": [
+				323.853271484375,
+				227.16096496582
+			],
+			"frame": 43,
+			"godot_gaze_degrees": 27.9289457520529,
+			"godot_travel_degrees": 4.94975100659632,
+			"seconds": 0.716666666666667,
+			"socket": [
+				323.853271484375,
+				227.16096496582
+			],
+			"sprite_corner": 1,
+			"sprite_index": 3
+		},
+		{
+			"actual_socket": [
+				325.000854492188,
+				227.282562255859
+			],
+			"frame": 44,
+			"godot_gaze_degrees": 30.381016107486,
+			"godot_travel_degrees": 7.22261768877583,
+			"seconds": 0.733333333333333,
+			"socket": [
+				325.000854492188,
+				227.282562255859
+			],
+			"sprite_corner": 1,
+			"sprite_index": 4
+		},
+		{
+			"actual_socket": [
+				326.140594482422,
+				227.452392578125
+			],
+			"frame": 45,
+			"godot_gaze_degrees": 32.9627285760079,
+			"godot_travel_degrees": 9.75553613964076,
+			"seconds": 0.75,
+			"socket": [
+				326.140594482422,
+				227.452392578125
+			],
+			"sprite_corner": 1,
+			"sprite_index": 4
+		},
+		{
+			"actual_socket": [
+				327.273040771484,
+				227.674255371094
+			],
+			"frame": 46,
+			"godot_gaze_degrees": 35.6043930299695,
+			"godot_travel_degrees": 12.3947664849369,
+			"seconds": 0.766666666666667,
+			"socket": [
+				327.273040771484,
+				227.674255371094
+			],
+			"sprite_corner": 1,
+			"sprite_index": 4
+		},
+		{
+			"actual_socket": [
+				328.393493652344,
+				227.947738647461
+			],
+			"frame": 47,
+			"godot_gaze_degrees": 38.247696729332,
+			"godot_travel_degrees": 15.0380667692048,
+			"seconds": 0.783333333333333,
+			"socket": [
+				328.393493652344,
+				227.947738647461
+			],
+			"sprite_corner": 1,
+			"sprite_index": 5
+		},
+		{
+			"actual_socket": [
+				329.495819091797,
+				228.270980834961
+			],
+			"frame": 48,
+			"godot_gaze_degrees": 40.8804443713322,
+			"godot_travel_degrees": 17.6708178262996,
+			"seconds": 0.8,
+			"socket": [
+				329.495819091797,
+				228.270980834961
+			],
+			"sprite_corner": 1,
+			"sprite_index": 5
+		},
+		{
+			"actual_socket": [
+				330.574005126953,
+				228.64176940918
+			],
+			"frame": 49,
+			"godot_gaze_degrees": 43.4934630119148,
+			"godot_travel_degrees": 20.2838347593349,
+			"seconds": 0.816666666666667,
+			"socket": [
+				330.574005126953,
+				228.64176940918
+			],
+			"sprite_corner": 1,
+			"sprite_index": 5
+		},
+		{
+			"actual_socket": [
+				331.628082275391,
+				229.059005737305
+			],
+			"frame": 50,
+			"godot_gaze_degrees": 46.0916430665255,
+			"godot_travel_degrees": 22.8820148139456,
+			"seconds": 0.833333333333333,
+			"socket": [
+				331.628082275391,
+				229.059005737305
+			],
+			"sprite_corner": 1,
+			"sprite_index": 6
+		},
+		{
+			"actual_socket": [
+				332.655120849609,
+				229.519790649414
+			],
+			"frame": 51,
+			"godot_gaze_degrees": 48.6712654971614,
+			"godot_travel_degrees": 25.4618114144053,
+			"seconds": 0.85,
+			"socket": [
+				332.655120849609,
+				229.519790649414
+			],
+			"sprite_corner": 1,
+			"sprite_index": 6
+		},
+		{
+			"actual_socket": [
+				333.650787353516,
+				230.021331787109
+			],
+			"frame": 52,
+			"godot_gaze_degrees": 51.2238608692515,
+			"godot_travel_degrees": 28.0168588244074,
+			"seconds": 0.866666666666667,
+			"socket": [
+				333.650787353516,
+				230.021331787109
+			],
+			"sprite_corner": 1,
+			"sprite_index": 6
+		},
+		{
+			"actual_socket": [
+				334.616455078125,
+				230.563186645508
+			],
+			"frame": 53,
+			"godot_gaze_degrees": 53.7538346548105,
+			"godot_travel_degrees": 30.5545985350528,
+			"seconds": 0.883333333333333,
+			"socket": [
+				334.616455078125,
+				230.563186645508
+			],
+			"sprite_corner": 1,
+			"sprite_index": 7
+		},
+		{
+			"actual_socket": [
+				335.552947998047,
+				231.143768310547
+			],
+			"frame": 54,
+			"godot_gaze_degrees": 56.2636252313721,
+			"godot_travel_degrees": 33.0798492448007,
+			"seconds": 0.9,
+			"socket": [
+				335.552947998047,
+				231.143768310547
+			],
+			"sprite_corner": 1,
+			"sprite_index": 7
+		},
+		{
+			"actual_socket": [
+				336.457794189453,
+				231.762283325195
+			],
+			"frame": 55,
+			"godot_gaze_degrees": 58.7495033156495,
+			"godot_travel_degrees": 35.5917879158563,
+			"seconds": 0.916666666666667,
+			"socket": [
+				336.457794189453,
+				231.762283325195
+			],
+			"sprite_corner": 1,
+			"sprite_index": 7
+		},
+		{
+			"actual_socket": [
+				337.330780029297,
+				232.416137695312
+			],
+			"frame": 56,
+			"godot_gaze_degrees": 61.206199416698,
+			"godot_travel_degrees": 38.0914595671625,
+			"seconds": 0.933333333333333,
+			"socket": [
+				337.330780029297,
+				232.416137695312
+			],
+			"sprite_corner": 1,
+			"sprite_index": 7
+		},
+		{
+			"actual_socket": [
+				338.172424316406,
+				233.106094360352
+			],
+			"frame": 57,
+			"godot_gaze_degrees": 63.6342497043675,
+			"godot_travel_degrees": 40.5856260859977,
+			"seconds": 0.95,
+			"socket": [
+				338.172424316406,
+				233.106094360352
+			],
+			"sprite_corner": 1,
+			"sprite_index": 8
+		},
+		{
+			"actual_socket": [
+				338.981781005859,
+				233.830505371094
+			],
+			"frame": 58,
+			"godot_gaze_degrees": 66.0295697255343,
+			"godot_travel_degrees": 43.0749978120356,
+			"seconds": 0.966666666666667,
+			"socket": [
+				338.981781005859,
+				233.830505371094
+			],
+			"sprite_corner": 1,
+			"sprite_index": 8
+		},
+		{
+			"actual_socket": [
+				339.758026123047,
+				234.588409423828
+			],
+			"frame": 59,
+			"godot_gaze_degrees": 68.3862445363772,
+			"godot_travel_degrees": 45.5613608397441,
+			"seconds": 0.983333333333333,
+			"socket": [
+				339.758026123047,
+				234.588409423828
+			],
+			"sprite_corner": 1,
+			"sprite_index": 8
+		},
+		{
+			"actual_socket": [
+				340.5009765625,
+				235.379867553711
+			],
+			"frame": 60,
+			"godot_gaze_degrees": 70.6957910419469,
+			"godot_travel_degrees": 48.049168452462,
+			"seconds": 1.0,
+			"socket": [
+				340.5009765625,
+				235.379867553711
+			],
+			"sprite_corner": 1,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				341.209686279297,
+				236.203308105469
+			],
+			"frame": 61,
+			"godot_gaze_degrees": 72.9444190903094,
+			"godot_travel_degrees": 50.5390729332552,
+			"seconds": 1.01666666666667,
+			"socket": [
+				341.209686279297,
+				236.203308105469
+			],
+			"sprite_corner": 1,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				341.883483886719,
+				237.059600830078
+			],
+			"frame": 62,
+			"godot_gaze_degrees": 75.1217809448719,
+			"godot_travel_degrees": 53.0362276598523,
+			"seconds": 1.03333333333333,
+			"socket": [
+				341.883483886719,
+				237.059600830078
+			],
+			"sprite_corner": 1,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				342.522186279297,
+				237.947326660156
+			],
+			"frame": 63,
+			"godot_gaze_degrees": 77.2051389058875,
+			"godot_travel_degrees": 55.5425997267343,
+			"seconds": 1.05,
+			"socket": [
+				342.522186279297,
+				237.947326660156
+			],
+			"sprite_corner": 1,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				343.122802734375,
+				238.865997314453
+			],
+			"frame": 64,
+			"godot_gaze_degrees": 79.1621042163121,
+			"godot_travel_degrees": 58.0580354546449,
+			"seconds": 1.06666666666667,
+			"socket": [
+				343.122802734375,
+				238.865997314453
+			],
+			"sprite_corner": 1,
+			"sprite_index": 10
+		},
+		{
+			"actual_socket": [
+				343.686096191406,
+				239.815170288086
+			],
+			"frame": 65,
+			"godot_gaze_degrees": 80.9581571000803,
+			"godot_travel_degrees": 60.58758918357,
+			"seconds": 1.08333333333333,
+			"socket": [
+				343.686096191406,
+				239.815170288086
+			],
+			"sprite_corner": 1,
+			"sprite_index": 10
+		},
+		{
+			"actual_socket": [
+				344.210601806641,
+				240.796020507812
+			],
+			"frame": 66,
+			"godot_gaze_degrees": 82.5728752915738,
+			"godot_travel_degrees": 63.1367523856021,
+			"seconds": 1.1,
+			"socket": [
+				344.210601806641,
+				240.796020507812
+			],
+			"sprite_corner": 1,
+			"sprite_index": 10
+		},
+		{
+			"actual_socket": [
+				344.693725585938,
+				241.805618286133
+			],
+			"frame": 67,
+			"godot_gaze_degrees": 84.049336793888,
+			"godot_travel_degrees": 65.7018504189679,
+			"seconds": 1.11666666666667,
+			"socket": [
+				344.693725585938,
+				241.805618286133
+			],
+			"sprite_corner": 1,
+			"sprite_index": 10
+		},
+		{
+			"actual_socket": [
+				345.134368896484,
+				242.842651367188
+			],
+			"frame": 68,
+			"godot_gaze_degrees": 85.3826238708203,
+			"godot_travel_degrees": 68.2841878497988,
+			"seconds": 1.13333333333333,
+			"socket": [
+				345.134368896484,
+				242.842651367188
+			],
+			"sprite_corner": 1,
+			"sprite_index": 10
+		},
+		{
+			"actual_socket": [
+				345.531921386719,
+				243.911315917969
+			],
+			"frame": 69,
+			"godot_gaze_degrees": 86.5696834278118,
+			"godot_travel_degrees": 70.8973567545432,
+			"seconds": 1.15,
+			"socket": [
+				345.531921386719,
+				243.911315917969
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				345.883117675781,
+				245.006790161133
+			],
+			"frame": 70,
+			"godot_gaze_degrees": 87.5929618786956,
+			"godot_travel_degrees": 73.5338780760598,
+			"seconds": 1.16666666666667,
+			"socket": [
+				345.883117675781,
+				245.006790161133
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				346.186187744141,
+				246.127197265625
+			],
+			"frame": 71,
+			"godot_gaze_degrees": 88.4334508070116,
+			"godot_travel_degrees": 76.1939840407805,
+			"seconds": 1.18333333333333,
+			"socket": [
+				346.186187744141,
+				246.127197265625
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				346.439300537109,
+				247.271713256836
+			],
+			"frame": 72,
+			"godot_gaze_degrees": 89.0741225511588,
+			"godot_travel_degrees": 78.8803930639949,
+			"seconds": 1.2,
+			"socket": [
+				346.439300537109,
+				247.271713256836
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				346.641174316406,
+				248.443572998047
+			],
+			"frame": 73,
+			"godot_gaze_degrees": 89.5194850359894,
+			"godot_travel_degrees": 81.5681066533407,
+			"seconds": 1.21666666666667,
+			"socket": [
+				346.641174316406,
+				248.443572998047
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				346.790802001953,
+				249.635635375977
+			],
+			"frame": 74,
+			"godot_gaze_degrees": 89.7981635843151,
+			"godot_travel_degrees": 84.0810288716368,
+			"seconds": 1.23333333333333,
+			"socket": [
+				346.790802001953,
+				249.635635375977
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				346.892303466797,
+				250.845581054688
+			],
+			"frame": 75,
+			"godot_gaze_degrees": 89.9452995194155,
+			"godot_travel_degrees": 86.2454133667763,
+			"seconds": 1.25,
+			"socket": [
+				346.892303466797,
+				250.845581054688
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				346.953674316406,
+				252.07145690918
+			],
+			"frame": 76,
+			"godot_gaze_degrees": 89.9955423909501,
+			"godot_travel_degrees": 87.933173601254,
+			"seconds": 1.26666666666667,
+			"socket": [
+				346.953674316406,
+				252.07145690918
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				346.985046386719,
+				253.315124511719
+			],
+			"frame": 77,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 89.0874824011753,
+			"seconds": 1.28333333333333,
+			"socket": [
+				346.985046386719,
+				253.315124511719
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				346.997100830078,
+				254.57373046875
+			],
+			"frame": 78,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 89.7290352397254,
+			"seconds": 1.3,
+			"socket": [
+				346.997100830078,
+				254.57373046875
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				346.999847412109,
+				255.845413208008
+			],
+			"frame": 79,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 89.9701135966702,
+			"seconds": 1.31666666666667,
+			"socket": [
+				346.999847412109,
+				255.845413208008
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				257.129852294922
+			],
+			"frame": 80,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.33333333333333,
+			"socket": [
+				347.0,
+				257.129852294922
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				258.426727294922
+			],
+			"frame": 81,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.35,
+			"socket": [
+				347.0,
+				258.426727294922
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				259.735961914062
+			],
+			"frame": 82,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.36666666666667,
+			"socket": [
+				347.0,
+				259.735961914062
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				261.057586669922
+			],
+			"frame": 83,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.38333333333333,
+			"socket": [
+				347.0,
+				261.057586669922
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				262.388366699219
+			],
+			"frame": 84,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.4,
+			"socket": [
+				347.0,
+				262.388366699219
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				263.727142333984
+			],
+			"frame": 85,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.41666666666667,
+			"socket": [
+				347.0,
+				263.727142333984
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				265.072540283203
+			],
+			"frame": 86,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.43333333333333,
+			"socket": [
+				347.0,
+				265.072540283203
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				266.423095703125
+			],
+			"frame": 87,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.45,
+			"socket": [
+				347.0,
+				266.423095703125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				267.777252197266
+			],
+			"frame": 88,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.46666666666667,
+			"socket": [
+				347.0,
+				267.777252197266
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				269.13330078125
+			],
+			"frame": 89,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.48333333333333,
+			"socket": [
+				347.0,
+				269.13330078125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				270.489501953125
+			],
+			"frame": 90,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.5,
+			"socket": [
+				347.0,
+				270.489501953125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				271.845733642578
+			],
+			"frame": 91,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.51666666666667,
+			"socket": [
+				347.0,
+				271.845733642578
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				273.201965332031
+			],
+			"frame": 92,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.53333333333333,
+			"socket": [
+				347.0,
+				273.201965332031
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				274.558166503906
+			],
+			"frame": 93,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.55,
+			"socket": [
+				347.0,
+				274.558166503906
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				275.914398193359
+			],
+			"frame": 94,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.56666666666667,
+			"socket": [
+				347.0,
+				275.914398193359
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				277.270629882812
+			],
+			"frame": 95,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.58333333333333,
+			"socket": [
+				347.0,
+				277.270629882812
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				278.626861572266
+			],
+			"frame": 96,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.6,
+			"socket": [
+				347.0,
+				278.626861572266
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				279.983093261719
+			],
+			"frame": 97,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.61666666666667,
+			"socket": [
+				347.0,
+				279.983093261719
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				281.339294433594
+			],
+			"frame": 98,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.63333333333333,
+			"socket": [
+				347.0,
+				281.339294433594
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				282.695526123047
+			],
+			"frame": 99,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.65,
+			"socket": [
+				347.0,
+				282.695526123047
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				284.0517578125
+			],
+			"frame": 100,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.66666666666667,
+			"socket": [
+				347.0,
+				284.0517578125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				285.407989501953
+			],
+			"frame": 101,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.68333333333333,
+			"socket": [
+				347.0,
+				285.407989501953
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				286.764221191406
+			],
+			"frame": 102,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.7,
+			"socket": [
+				347.0,
+				286.764221191406
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				288.120422363281
+			],
+			"frame": 103,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.71666666666667,
+			"socket": [
+				347.0,
+				288.120422363281
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				289.476654052734
+			],
+			"frame": 104,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.73333333333333,
+			"socket": [
+				347.0,
+				289.476654052734
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				290.832885742188
+			],
+			"frame": 105,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.75,
+			"socket": [
+				347.0,
+				290.832885742188
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				292.189117431641
+			],
+			"frame": 106,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.76666666666667,
+			"socket": [
+				347.0,
+				292.189117431641
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				293.545349121094
+			],
+			"frame": 107,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.78333333333333,
+			"socket": [
+				347.0,
+				293.545349121094
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				294.901550292969
+			],
+			"frame": 108,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.8,
+			"socket": [
+				347.0,
+				294.901550292969
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				296.257781982422
+			],
+			"frame": 109,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.81666666666667,
+			"socket": [
+				347.0,
+				296.257781982422
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				297.614013671875
+			],
+			"frame": 110,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.83333333333333,
+			"socket": [
+				347.0,
+				297.614013671875
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				298.970245361328
+			],
+			"frame": 111,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.85,
+			"socket": [
+				347.0,
+				298.970245361328
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				300.326477050781
+			],
+			"frame": 112,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.86666666666667,
+			"socket": [
+				347.0,
+				300.326477050781
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				301.682678222656
+			],
+			"frame": 113,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.88333333333333,
+			"socket": [
+				347.0,
+				301.682678222656
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				303.038909912109
+			],
+			"frame": 114,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.9,
+			"socket": [
+				347.0,
+				303.038909912109
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				304.395141601562
+			],
+			"frame": 115,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.91666666666667,
+			"socket": [
+				347.0,
+				304.395141601562
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				305.751373291016
+			],
+			"frame": 116,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.93333333333333,
+			"socket": [
+				347.0,
+				305.751373291016
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				307.107604980469
+			],
+			"frame": 117,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.95,
+			"socket": [
+				347.0,
+				307.107604980469
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				308.463806152344
+			],
+			"frame": 118,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.96666666666667,
+			"socket": [
+				347.0,
+				308.463806152344
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				309.820037841797
+			],
+			"frame": 119,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 1.98333333333333,
+			"socket": [
+				347.0,
+				309.820037841797
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				311.17626953125
+			],
+			"frame": 120,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.0,
+			"socket": [
+				347.0,
+				311.17626953125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				312.532470703125
+			],
+			"frame": 121,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.01666666666667,
+			"socket": [
+				347.0,
+				312.532470703125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				313.888702392578
+			],
+			"frame": 122,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.03333333333333,
+			"socket": [
+				347.0,
+				313.888702392578
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				315.244903564453
+			],
+			"frame": 123,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.05,
+			"socket": [
+				347.0,
+				315.244903564453
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				316.601135253906
+			],
+			"frame": 124,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.06666666666667,
+			"socket": [
+				347.0,
+				316.601135253906
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				317.957366943359
+			],
+			"frame": 125,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.08333333333333,
+			"socket": [
+				347.0,
+				317.957366943359
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				319.313568115234
+			],
+			"frame": 126,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.1,
+			"socket": [
+				347.0,
+				319.313568115234
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				320.669799804688
+			],
+			"frame": 127,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.11666666666667,
+			"socket": [
+				347.0,
+				320.669799804688
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				322.026000976562
+			],
+			"frame": 128,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.13333333333333,
+			"socket": [
+				347.0,
+				322.026000976562
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				323.382232666016
+			],
+			"frame": 129,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.15,
+			"socket": [
+				347.0,
+				323.382232666016
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				324.738433837891
+			],
+			"frame": 130,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.16666666666667,
+			"socket": [
+				347.0,
+				324.738433837891
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				326.094665527344
+			],
+			"frame": 131,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.18333333333333,
+			"socket": [
+				347.0,
+				326.094665527344
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				327.450897216797
+			],
+			"frame": 132,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.2,
+			"socket": [
+				347.0,
+				327.450897216797
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				328.807098388672
+			],
+			"frame": 133,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.21666666666667,
+			"socket": [
+				347.0,
+				328.807098388672
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				330.163330078125
+			],
+			"frame": 134,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.23333333333333,
+			"socket": [
+				347.0,
+				330.163330078125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				331.51953125
+			],
+			"frame": 135,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.25,
+			"socket": [
+				347.0,
+				331.51953125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				332.875762939453
+			],
+			"frame": 136,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.26666666666667,
+			"socket": [
+				347.0,
+				332.875762939453
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				334.231994628906
+			],
+			"frame": 137,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.28333333333333,
+			"socket": [
+				347.0,
+				334.231994628906
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				335.588195800781
+			],
+			"frame": 138,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.3,
+			"socket": [
+				347.0,
+				335.588195800781
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				336.944427490234
+			],
+			"frame": 139,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.31666666666667,
+			"socket": [
+				347.0,
+				336.944427490234
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				338.300628662109
+			],
+			"frame": 140,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.33333333333333,
+			"socket": [
+				347.0,
+				338.300628662109
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				339.656860351562
+			],
+			"frame": 141,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.35,
+			"socket": [
+				347.0,
+				339.656860351562
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				341.013061523438
+			],
+			"frame": 142,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.36666666666667,
+			"socket": [
+				347.0,
+				341.013061523438
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				342.369293212891
+			],
+			"frame": 143,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.38333333333333,
+			"socket": [
+				347.0,
+				342.369293212891
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				343.725524902344
+			],
+			"frame": 144,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.4,
+			"socket": [
+				347.0,
+				343.725524902344
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				345.081726074219
+			],
+			"frame": 145,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.41666666666667,
+			"socket": [
+				347.0,
+				345.081726074219
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				346.437957763672
+			],
+			"frame": 146,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.43333333333333,
+			"socket": [
+				347.0,
+				346.437957763672
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				347.794158935547
+			],
+			"frame": 147,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.45,
+			"socket": [
+				347.0,
+				347.794158935547
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				349.150390625
+			],
+			"frame": 148,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.46666666666667,
+			"socket": [
+				347.0,
+				349.150390625
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				350.506591796875
+			],
+			"frame": 149,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.48333333333333,
+			"socket": [
+				347.0,
+				350.506591796875
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				351.862823486328
+			],
+			"frame": 150,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.5,
+			"socket": [
+				347.0,
+				351.862823486328
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				353.219055175781
+			],
+			"frame": 151,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.51666666666667,
+			"socket": [
+				347.0,
+				353.219055175781
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				354.575256347656
+			],
+			"frame": 152,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.53333333333333,
+			"socket": [
+				347.0,
+				354.575256347656
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				355.931488037109
+			],
+			"frame": 153,
+			"godot_gaze_degrees": 90.0000025044782,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.55,
+			"socket": [
+				347.0,
+				355.931488037109
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				357.287689208984
+			],
+			"frame": 154,
+			"godot_gaze_degrees": 90.0000229950457,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.56666666666667,
+			"socket": [
+				347.0,
+				357.287689208984
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				358.643920898438
+			],
+			"frame": 155,
+			"godot_gaze_degrees": 90.0040801274127,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.58333333333333,
+			"socket": [
+				347.0,
+				358.643920898438
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				360.000122070312
+			],
+			"frame": 156,
+			"godot_gaze_degrees": 90.0240106194108,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.6,
+			"socket": [
+				347.0,
+				360.000122070312
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				361.356353759766
+			],
+			"frame": 157,
+			"godot_gaze_degrees": 90.0699163208224,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.61666666666667,
+			"socket": [
+				347.0,
+				361.356353759766
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				362.712585449219
+			],
+			"frame": 158,
+			"godot_gaze_degrees": 90.1559835345538,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.63333333333333,
+			"socket": [
+				347.0,
+				362.712585449219
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				364.068786621094
+			],
+			"frame": 159,
+			"godot_gaze_degrees": 90.3055578471879,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.65,
+			"socket": [
+				347.0,
+				364.068786621094
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				365.425018310547
+			],
+			"frame": 160,
+			"godot_gaze_degrees": 90.5322859766864,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.66666666666667,
+			"socket": [
+				347.0,
+				365.425018310547
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				366.781219482422
+			],
+			"frame": 161,
+			"godot_gaze_degrees": 90.8502039617938,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.68333333333333,
+			"socket": [
+				347.0,
+				366.781219482422
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				368.137451171875
+			],
+			"frame": 162,
+			"godot_gaze_degrees": 91.282568596634,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.7,
+			"socket": [
+				347.0,
+				368.137451171875
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				369.493621826172
+			],
+			"frame": 163,
+			"godot_gaze_degrees": 91.8431700331411,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.71666666666667,
+			"socket": [
+				347.0,
+				369.493621826172
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				370.849151611328
+			],
+			"frame": 164,
+			"godot_gaze_degrees": 92.5456618194661,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.73333333333333,
+			"socket": [
+				347.0,
+				370.849151611328
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				372.201873779297
+			],
+			"frame": 165,
+			"godot_gaze_degrees": 93.4114019571436,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.75,
+			"socket": [
+				347.0,
+				372.201873779297
+			],
+			"sprite_corner": 2,
+			"sprite_index": 0
+		},
+		{
+			"actual_socket": [
+				347.0,
+				373.550201416016
+			],
+			"frame": 166,
+			"godot_gaze_degrees": 94.4518310130333,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.76666666666667,
+			"socket": [
+				347.0,
+				373.550201416016
+			],
+			"sprite_corner": 2,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				347.0,
+				374.892608642578
+			],
+			"frame": 167,
+			"godot_gaze_degrees": 95.6772967237278,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.78333333333333,
+			"socket": [
+				347.0,
+				374.892608642578
+			],
+			"sprite_corner": 2,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				347.0,
+				376.227661132812
+			],
+			"frame": 168,
+			"godot_gaze_degrees": 97.105953732041,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.8,
+			"socket": [
+				347.0,
+				376.227661132812
+			],
+			"sprite_corner": 2,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				347.0,
+				377.554107666016
+			],
+			"frame": 169,
+			"godot_gaze_degrees": 98.7461758498954,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.81666666666667,
+			"socket": [
+				347.0,
+				377.554107666016
+			],
+			"sprite_corner": 2,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				347.0,
+				378.870819091797
+			],
+			"frame": 170,
+			"godot_gaze_degrees": 100.60430832303,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.83333333333333,
+			"socket": [
+				347.0,
+				378.870819091797
+			],
+			"sprite_corner": 2,
+			"sprite_index": 1
+		},
+		{
+			"actual_socket": [
+				347.0,
+				380.1748046875
+			],
+			"frame": 171,
+			"godot_gaze_degrees": 102.691177001279,
+			"godot_travel_degrees": 90.0000025044782,
+			"seconds": 2.85,
+			"socket": [
+				347.0,
+				380.1748046875
+			],
+			"sprite_corner": 2,
+			"sprite_index": 2
+		},
+		{
+			"actual_socket": [
+				347.0,
+				381.465759277344
+			],
+			"frame": 172,
+			"godot_gaze_degrees": 105.012082111438,
+			"godot_travel_degrees": 90.0019764291483,
+			"seconds": 2.86666666666667,
+			"socket": [
+				347.0,
+				381.465759277344
+			],
+			"sprite_corner": 2,
+			"sprite_index": 2
+		},
+		{
+			"actual_socket": [
+				346.999206542969,
+				382.744049072266
+			],
+			"frame": 173,
+			"godot_gaze_degrees": 107.537530896672,
+			"godot_travel_degrees": 90.1021138325699,
+			"seconds": 2.88333333333333,
+			"socket": [
+				346.999206542969,
+				382.744049072266
+			],
+			"sprite_corner": 2,
+			"sprite_index": 2
+		},
+		{
+			"actual_socket": [
+				346.993194580078,
+				384.009338378906
+			],
+			"frame": 174,
+			"godot_gaze_degrees": 110.209056937685,
+			"godot_travel_degrees": 90.5086740127257,
+			"seconds": 2.9,
+			"socket": [
+				346.993194580078,
+				384.009338378906
+			],
+			"sprite_corner": 2,
+			"sprite_index": 2
+		},
+		{
+			"actual_socket": [
+				346.973541259766,
+				385.261352539062
+			],
+			"frame": 175,
+			"godot_gaze_degrees": 112.820115313976,
+			"godot_travel_degrees": 91.3785327544727,
+			"seconds": 2.91666666666667,
+			"socket": [
+				346.973541259766,
+				385.261352539062
+			],
+			"sprite_corner": 2,
+			"sprite_index": 3
+		},
+		{
+			"actual_socket": [
+				346.929656982422,
+				386.497894287109
+			],
+			"frame": 176,
+			"godot_gaze_degrees": 115.228310241728,
+			"godot_travel_degrees": 92.7832226289883,
+			"seconds": 2.93333333333333,
+			"socket": [
+				346.929656982422,
+				386.497894287109
+			],
+			"sprite_corner": 2,
+			"sprite_index": 3
+		},
+		{
+			"actual_socket": [
+				346.850830078125,
+				387.716156005859
+			],
+			"frame": 177,
+			"godot_gaze_degrees": 117.64712611364,
+			"godot_travel_degrees": 94.7028268046529,
+			"seconds": 2.95,
+			"socket": [
+				346.850830078125,
+				387.716156005859
+			],
+			"sprite_corner": 2,
+			"sprite_index": 3
+		},
+		{
+			"actual_socket": [
+				346.727783203125,
+				388.917633056641
+			],
+			"frame": 178,
+			"godot_gaze_degrees": 120.197628032749,
+			"godot_travel_degrees": 97.046735991937,
+			"seconds": 2.96666666666667,
+			"socket": [
+				346.727783203125,
+				388.917633056641
+			],
+			"sprite_corner": 2,
+			"sprite_index": 4
+		},
+		{
+			"actual_socket": [
+				346.554382324219,
+				390.100158691406
+			],
+			"frame": 179,
+			"godot_gaze_degrees": 122.869393130383,
+			"godot_travel_degrees": 99.6626847836735,
+			"seconds": 2.98333333333333,
+			"socket": [
+				346.554382324219,
+				390.100158691406
+			],
+			"sprite_corner": 2,
+			"sprite_index": 4
+		},
+		{
+			"actual_socket": [
+				346.328308105469,
+				391.261352539062
+			],
+			"frame": 180,
+			"godot_gaze_degrees": 125.57701672116,
+			"godot_travel_degrees": 102.367385053485,
+			"seconds": 3.0,
+			"socket": [
+				346.328308105469,
+				391.261352539062
+			],
+			"sprite_corner": 2,
+			"sprite_index": 4
+		},
+		{
+			"actual_socket": [
+				346.052093505859,
+				392.394134521484
+			],
+			"frame": 181,
+			"godot_gaze_degrees": 128.2492189509,
+			"godot_travel_degrees": 105.039587283226,
+			"seconds": 3.01666666666667,
+			"socket": [
+				346.052093505859,
+				392.394134521484
+			],
+			"sprite_corner": 2,
+			"sprite_index": 5
+		},
+		{
+			"actual_socket": [
+				345.726776123047,
+				393.502716064453
+			],
+			"frame": 182,
+			"godot_gaze_degrees": 130.897064726061,
+			"godot_travel_degrees": 107.687433058387,
+			"seconds": 3.03333333333333,
+			"socket": [
+				345.726776123047,
+				393.502716064453
+			],
+			"sprite_corner": 2,
+			"sprite_index": 5
+		},
+		{
+			"actual_socket": [
+				345.353942871094,
+				394.585754394531
+			],
+			"frame": 183,
+			"godot_gaze_degrees": 133.522111329772,
+			"godot_travel_degrees": 110.312479662098,
+			"seconds": 3.05,
+			"socket": [
+				345.353942871094,
+				394.585754394531
+			],
+			"sprite_corner": 2,
+			"sprite_index": 5
+		},
+		{
+			"actual_socket": [
+				344.935699462891,
+				395.640686035156
+			],
+			"frame": 184,
+			"godot_gaze_degrees": 136.122910761929,
+			"godot_travel_degrees": 112.913292754633,
+			"seconds": 3.06666666666667,
+			"socket": [
+				344.935699462891,
+				395.640686035156
+			],
+			"sprite_corner": 2,
+			"sprite_index": 6
+		},
+		{
+			"actual_socket": [
+				344.4755859375,
+				396.664733886719
+			],
+			"frame": 185,
+			"godot_gaze_degrees": 138.695747399625,
+			"godot_travel_degrees": 115.486300147058,
+			"seconds": 3.08333333333333,
+			"socket": [
+				344.4755859375,
+				396.664733886719
+			],
+			"sprite_corner": 2,
+			"sprite_index": 6
+		},
+		{
+			"actual_socket": [
+				343.973358154297,
+				397.660858154297
+			],
+			"frame": 186,
+			"godot_gaze_degrees": 141.249910300129,
+			"godot_travel_degrees": 118.042962896799,
+			"seconds": 3.1,
+			"socket": [
+				343.973358154297,
+				397.660858154297
+			],
+			"sprite_corner": 2,
+			"sprite_index": 6
+		},
+		{
+			"actual_socket": [
+				343.43017578125,
+				398.627685546875
+			],
+			"frame": 187,
+			"godot_gaze_degrees": 143.783596293502,
+			"godot_travel_degrees": 120.584489947339,
+			"seconds": 3.11666666666667,
+			"socket": [
+				343.43017578125,
+				398.627685546875
+			],
+			"sprite_corner": 2,
+			"sprite_index": 7
+		},
+		{
+			"actual_socket": [
+				342.849853515625,
+				399.562622070312
+			],
+			"frame": 188,
+			"godot_gaze_degrees": 146.289988850952,
+			"godot_travel_degrees": 123.106428015339,
+			"seconds": 3.13333333333333,
+			"socket": [
+				342.849853515625,
+				399.562622070312
+			],
+			"sprite_corner": 2,
+			"sprite_index": 7
+		},
+		{
+			"actual_socket": [
+				342.231353759766,
+				400.466705322266
+			],
+			"frame": 189,
+			"godot_gaze_degrees": 148.774265255869,
+			"godot_travel_degrees": 125.616864044778,
+			"seconds": 3.15,
+			"socket": [
+				342.231353759766,
+				400.466705322266
+			],
+			"sprite_corner": 2,
+			"sprite_index": 7
+		},
+		{
+			"actual_socket": [
+				341.576385498047,
+				401.340240478516
+			],
+			"frame": 190,
+			"godot_gaze_degrees": 151.233187998587,
+			"godot_travel_degrees": 128.11903554532,
+			"seconds": 3.16666666666667,
+			"socket": [
+				341.576385498047,
+				401.340240478516
+			],
+			"sprite_corner": 2,
+			"sprite_index": 7
+		},
+		{
+			"actual_socket": [
+				340.886322021484,
+				402.181335449219
+			],
+			"frame": 191,
+			"godot_gaze_degrees": 153.660254739016,
+			"godot_travel_degrees": 130.612478064103,
+			"seconds": 3.18333333333333,
+			"socket": [
+				340.886322021484,
+				402.181335449219
+			],
+			"sprite_corner": 2,
+			"sprite_index": 8
+		},
+		{
+			"actual_socket": [
+				340.161743164062,
+				402.990051269531
+			],
+			"frame": 192,
+			"godot_gaze_degrees": 156.054399967645,
+			"godot_travel_degrees": 133.100975525927,
+			"seconds": 3.2,
+			"socket": [
+				340.161743164062,
+				402.990051269531
+			],
+			"sprite_corner": 2,
+			"sprite_index": 8
+		},
+		{
+			"actual_socket": [
+				339.403289794922,
+				403.766235351562
+			],
+			"frame": 193,
+			"godot_gaze_degrees": 158.411361646433,
+			"godot_travel_degrees": 135.588120610296,
+			"seconds": 3.21666666666667,
+			"socket": [
+				339.403289794922,
+				403.766235351562
+			],
+			"sprite_corner": 2,
+			"sprite_index": 8
+		},
+		{
+			"actual_socket": [
+				338.611755371094,
+				404.508453369141
+			],
+			"frame": 194,
+			"godot_gaze_degrees": 160.719419170764,
+			"godot_travel_degrees": 138.074951505962,
+			"seconds": 3.23333333333333,
+			"socket": [
+				338.611755371094,
+				404.508453369141
+			],
+			"sprite_corner": 2,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				337.787475585938,
+				405.217315673828
+			],
+			"frame": 195,
+			"godot_gaze_degrees": 162.968791709746,
+			"godot_travel_degrees": 140.566508892535,
+			"seconds": 3.25,
+			"socket": [
+				337.787475585938,
+				405.217315673828
+			],
+			"sprite_corner": 2,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				336.930847167969,
+				405.890655517578
+			],
+			"frame": 196,
+			"godot_gaze_degrees": 165.145135866122,
+			"godot_travel_degrees": 143.063585071956,
+			"seconds": 3.26666666666667,
+			"socket": [
+				336.930847167969,
+				405.890655517578
+			],
+			"sprite_corner": 2,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				336.043884277344,
+				406.528167724609
+			],
+			"frame": 197,
+			"godot_gaze_degrees": 167.224778204229,
+			"godot_travel_degrees": 145.566958685793,
+			"seconds": 3.28333333333333,
+			"socket": [
+				336.043884277344,
+				406.528167724609
+			],
+			"sprite_corner": 2,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				335.123840332031,
+				407.129150390625
+			],
+			"frame": 198,
+			"godot_gaze_degrees": 169.182569967544,
+			"godot_travel_degrees": 148.08546799883,
+			"seconds": 3.3,
+			"socket": [
+				335.123840332031,
+				407.129150390625
+			],
+			"sprite_corner": 2,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				334.173583984375,
+				407.6923828125
+			],
+			"frame": 199,
+			"godot_gaze_degrees": 170.977967153151,
+			"godot_travel_degrees": 150.61711859583,
+			"seconds": 3.31666666666667,
+			"socket": [
+				334.173583984375,
+				407.6923828125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 9
+		},
+		{
+			"actual_socket": [
+				333.194122314453,
+				408.215637207031
+			],
+			"frame": 200,
+			"godot_gaze_degrees": 172.588156929225,
+			"godot_travel_degrees": 153.16210172209,
+			"seconds": 3.33333333333333,
+			"socket": [
+				333.194122314453,
+				408.215637207031
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				332.184295654297,
+				408.698272705078
+			],
+			"frame": 201,
+			"godot_gaze_degrees": 174.06321824276,
+			"godot_travel_degrees": 155.727233906402,
+			"seconds": 3.35,
+			"socket": [
+				332.184295654297,
+				408.698272705078
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				331.144165039062,
+				409.139556884766
+			],
+			"frame": 202,
+			"godot_gaze_degrees": 175.398369961335,
+			"godot_travel_degrees": 158.316695224537,
+			"seconds": 3.36666666666667,
+			"socket": [
+				331.144165039062,
+				409.139556884766
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				330.076812744141,
+				409.536071777344
+			],
+			"frame": 203,
+			"godot_gaze_degrees": 176.581836838823,
+			"godot_travel_degrees": 160.92616899694,
+			"seconds": 3.38333333333333,
+			"socket": [
+				330.076812744141,
+				409.536071777344
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				328.983489990234,
+				409.885986328125
+			],
+			"frame": 204,
+			"godot_gaze_degrees": 177.601160610178,
+			"godot_travel_degrees": 163.557116884094,
+			"seconds": 3.4,
+			"socket": [
+				328.983489990234,
+				409.885986328125
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				327.86083984375,
+				410.189117431641
+			],
+			"frame": 205,
+			"godot_gaze_degrees": 178.441260217711,
+			"godot_travel_degrees": 166.222188396342,
+			"seconds": 3.41666666666667,
+			"socket": [
+				327.86083984375,
+				410.189117431641
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				326.713317871094,
+				410.442169189453
+			],
+			"frame": 206,
+			"godot_gaze_degrees": 179.081071358023,
+			"godot_travel_degrees": 168.915291004943,
+			"seconds": 3.43333333333333,
+			"socket": [
+				326.713317871094,
+				410.442169189453
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				325.543609619141,
+				410.643005371094
+			],
+			"frame": 207,
+			"godot_gaze_degrees": 179.523312446403,
+			"godot_travel_degrees": 171.596591046658,
+			"seconds": 3.45,
+			"socket": [
+				325.543609619141,
+				410.643005371094
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				324.353729248047,
+				410.791900634766
+			],
+			"frame": 208,
+			"godot_gaze_degrees": 179.80000340968,
+			"godot_travel_degrees": 174.101918094597,
+			"seconds": 3.46666666666667,
+			"socket": [
+				324.353729248047,
+				410.791900634766
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				323.142211914062,
+				410.893157958984
+			],
+			"frame": 209,
+			"godot_gaze_degrees": 179.946210439053,
+			"godot_travel_degrees": 176.264861419822,
+			"seconds": 3.48333333333333,
+			"socket": [
+				323.142211914062,
+				410.893157958984
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				321.913360595703,
+				410.954254150391
+			],
+			"frame": 210,
+			"godot_gaze_degrees": 179.995742970914,
+			"godot_travel_degrees": 177.950647729629,
+			"seconds": 3.5,
+			"socket": [
+				321.913360595703,
+				410.954254150391
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				320.670166015625,
+				410.985260009766
+			],
+			"frame": 211,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.097859963003,
+			"seconds": 3.51666666666667,
+			"socket": [
+				320.670166015625,
+				410.985260009766
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				319.413330078125,
+				410.997161865234
+			],
+			"frame": 212,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.733258801111,
+			"seconds": 3.53333333333333,
+			"socket": [
+				319.413330078125,
+				410.997161865234
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				318.143096923828,
+				410.999847412109
+			],
+			"frame": 213,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.970990365362,
+			"seconds": 3.55,
+			"socket": [
+				318.143096923828,
+				410.999847412109
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				316.857116699219,
+				411.0
+			],
+			"frame": 214,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.56666666666667,
+			"socket": [
+				316.857116699219,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				315.558380126953,
+				411.0
+			],
+			"frame": 215,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.58333333333333,
+			"socket": [
+				315.558380126953,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				314.248352050781,
+				411.0
+			],
+			"frame": 216,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.6,
+			"socket": [
+				314.248352050781,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				312.927795410156,
+				411.0
+			],
+			"frame": 217,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.61666666666667,
+			"socket": [
+				312.927795410156,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				311.597747802734,
+				411.0
+			],
+			"frame": 218,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.63333333333333,
+			"socket": [
+				311.597747802734,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				310.259399414062,
+				411.0
+			],
+			"frame": 219,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.65,
+			"socket": [
+				310.259399414062,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				308.913604736328,
+				411.0
+			],
+			"frame": 220,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.66666666666667,
+			"socket": [
+				308.913604736328,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				307.562377929688,
+				411.0
+			],
+			"frame": 221,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.68333333333333,
+			"socket": [
+				307.562377929688,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				306.208068847656,
+				411.0
+			],
+			"frame": 222,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.7,
+			"socket": [
+				306.208068847656,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				304.852264404297,
+				411.0
+			],
+			"frame": 223,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.71666666666667,
+			"socket": [
+				304.852264404297,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				303.496032714844,
+				411.0
+			],
+			"frame": 224,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.73333333333333,
+			"socket": [
+				303.496032714844,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				302.139801025391,
+				411.0
+			],
+			"frame": 225,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.75,
+			"socket": [
+				302.139801025391,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				300.783599853516,
+				411.0
+			],
+			"frame": 226,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.76666666666667,
+			"socket": [
+				300.783599853516,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				299.427368164062,
+				411.0
+			],
+			"frame": 227,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.78333333333333,
+			"socket": [
+				299.427368164062,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				298.071166992188,
+				411.0
+			],
+			"frame": 228,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.8,
+			"socket": [
+				298.071166992188,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				296.714935302734,
+				411.0
+			],
+			"frame": 229,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.81666666666667,
+			"socket": [
+				296.714935302734,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				295.358734130859,
+				411.0
+			],
+			"frame": 230,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.83333333333333,
+			"socket": [
+				295.358734130859,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				294.002502441406,
+				411.0
+			],
+			"frame": 231,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.85,
+			"socket": [
+				294.002502441406,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				292.646270751953,
+				411.0
+			],
+			"frame": 232,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.86666666666667,
+			"socket": [
+				292.646270751953,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				291.290069580078,
+				411.0
+			],
+			"frame": 233,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.88333333333333,
+			"socket": [
+				291.290069580078,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				289.933837890625,
+				411.0
+			],
+			"frame": 234,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.9,
+			"socket": [
+				289.933837890625,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				288.57763671875,
+				411.0
+			],
+			"frame": 235,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.91666666666667,
+			"socket": [
+				288.57763671875,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				287.221405029297,
+				411.0
+			],
+			"frame": 236,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.93333333333333,
+			"socket": [
+				287.221405029297,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				285.865173339844,
+				411.0
+			],
+			"frame": 237,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.95,
+			"socket": [
+				285.865173339844,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				284.508972167969,
+				411.0
+			],
+			"frame": 238,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.96666666666667,
+			"socket": [
+				284.508972167969,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				283.152740478516,
+				411.0
+			],
+			"frame": 239,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 3.98333333333333,
+			"socket": [
+				283.152740478516,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				281.796539306641,
+				411.0
+			],
+			"frame": 240,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.0,
+			"socket": [
+				281.796539306641,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				280.440307617188,
+				411.0
+			],
+			"frame": 241,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.01666666666667,
+			"socket": [
+				280.440307617188,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				279.084106445312,
+				411.0
+			],
+			"frame": 242,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.03333333333333,
+			"socket": [
+				279.084106445312,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				277.727874755859,
+				411.0
+			],
+			"frame": 243,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.05,
+			"socket": [
+				277.727874755859,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				276.371643066406,
+				411.0
+			],
+			"frame": 244,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.06666666666667,
+			"socket": [
+				276.371643066406,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				275.015441894531,
+				411.0
+			],
+			"frame": 245,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.08333333333333,
+			"socket": [
+				275.015441894531,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				273.659210205078,
+				411.0
+			],
+			"frame": 246,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.1,
+			"socket": [
+				273.659210205078,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				272.303009033203,
+				411.0
+			],
+			"frame": 247,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.11666666666667,
+			"socket": [
+				272.303009033203,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				270.94677734375,
+				411.0
+			],
+			"frame": 248,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.13333333333333,
+			"socket": [
+				270.94677734375,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				269.590576171875,
+				411.0
+			],
+			"frame": 249,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.15,
+			"socket": [
+				269.590576171875,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				268.234344482422,
+				411.0
+			],
+			"frame": 250,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.16666666666667,
+			"socket": [
+				268.234344482422,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				266.878112792969,
+				411.0
+			],
+			"frame": 251,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.18333333333333,
+			"socket": [
+				266.878112792969,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				265.521911621094,
+				411.0
+			],
+			"frame": 252,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.2,
+			"socket": [
+				265.521911621094,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				264.165679931641,
+				411.0
+			],
+			"frame": 253,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.21666666666667,
+			"socket": [
+				264.165679931641,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				262.809478759766,
+				411.0
+			],
+			"frame": 254,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.23333333333333,
+			"socket": [
+				262.809478759766,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				261.453247070312,
+				411.0
+			],
+			"frame": 255,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.25,
+			"socket": [
+				261.453247070312,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				260.097045898438,
+				411.0
+			],
+			"frame": 256,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.26666666666667,
+			"socket": [
+				260.097045898438,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				258.740814208984,
+				411.0
+			],
+			"frame": 257,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.28333333333333,
+			"socket": [
+				258.740814208984,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				257.384582519531,
+				411.0
+			],
+			"frame": 258,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.3,
+			"socket": [
+				257.384582519531,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				256.028381347656,
+				411.0
+			],
+			"frame": 259,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.31666666666667,
+			"socket": [
+				256.028381347656,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				254.672149658203,
+				411.0
+			],
+			"frame": 260,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.33333333333333,
+			"socket": [
+				254.672149658203,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				253.315933227539,
+				411.0
+			],
+			"frame": 261,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.35,
+			"socket": [
+				253.315933227539,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				251.959716796875,
+				411.0
+			],
+			"frame": 262,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.36666666666667,
+			"socket": [
+				251.959716796875,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				250.603912353516,
+				411.0
+			],
+			"frame": 263,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.38333333333333,
+			"socket": [
+				250.603912353516,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				249.251052856445,
+				411.0
+			],
+			"frame": 264,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.4,
+			"socket": [
+				249.251052856445,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				247.904220581055,
+				411.0
+			],
+			"frame": 265,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.41666666666667,
+			"socket": [
+				247.904220581055,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				246.566345214844,
+				411.0
+			],
+			"frame": 266,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.43333333333333,
+			"socket": [
+				246.566345214844,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				245.240249633789,
+				411.0
+			],
+			"frame": 267,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.45,
+			"socket": [
+				245.240249633789,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				243.928619384766,
+				411.0
+			],
+			"frame": 268,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.46666666666667,
+			"socket": [
+				243.928619384766,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				242.634033203125,
+				411.0
+			],
+			"frame": 269,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.48333333333333,
+			"socket": [
+				242.634033203125,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				241.35888671875,
+				411.0
+			],
+			"frame": 270,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.5,
+			"socket": [
+				241.35888671875,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				240.105499267578,
+				411.0
+			],
+			"frame": 271,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.51666666666667,
+			"socket": [
+				240.105499267578,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				238.876007080078,
+				411.0
+			],
+			"frame": 272,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.53333333333333,
+			"socket": [
+				238.876007080078,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				237.672470092773,
+				411.0
+			],
+			"frame": 273,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.55,
+			"socket": [
+				237.672470092773,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				236.496780395508,
+				411.0
+			],
+			"frame": 274,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.56666666666667,
+			"socket": [
+				236.496780395508,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				235.350708007812,
+				411.0
+			],
+			"frame": 275,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.58333333333333,
+			"socket": [
+				235.350708007812,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				234.235900878906,
+				411.0
+			],
+			"frame": 276,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.6,
+			"socket": [
+				234.235900878906,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				233.153854370117,
+				411.0
+			],
+			"frame": 277,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.61666666666667,
+			"socket": [
+				233.153854370117,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				232.10595703125,
+				411.0
+			],
+			"frame": 278,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.63333333333333,
+			"socket": [
+				232.10595703125,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				231.093460083008,
+				411.0
+			],
+			"frame": 279,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.65,
+			"socket": [
+				231.093460083008,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				230.117462158203,
+				411.0
+			],
+			"frame": 280,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.66666666666667,
+			"socket": [
+				230.117462158203,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				229.178970336914,
+				411.0
+			],
+			"frame": 281,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.68333333333333,
+			"socket": [
+				229.178970336914,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				228.278839111328,
+				411.0
+			],
+			"frame": 282,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.7,
+			"socket": [
+				228.278839111328,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				227.417785644531,
+				411.0
+			],
+			"frame": 283,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.71666666666667,
+			"socket": [
+				227.417785644531,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				226.596389770508,
+				411.0
+			],
+			"frame": 284,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.73333333333333,
+			"socket": [
+				226.596389770508,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				225.815155029297,
+				411.0
+			],
+			"frame": 285,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.75,
+			"socket": [
+				225.815155029297,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				225.074371337891,
+				411.0
+			],
+			"frame": 286,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.76666666666667,
+			"socket": [
+				225.074371337891,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				224.374267578125,
+				411.0
+			],
+			"frame": 287,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.78333333333333,
+			"socket": [
+				224.374267578125,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				223.714889526367,
+				411.0
+			],
+			"frame": 288,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.8,
+			"socket": [
+				223.714889526367,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				223.096206665039,
+				411.0
+			],
+			"frame": 289,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.81666666666667,
+			"socket": [
+				223.096206665039,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				222.518005371094,
+				411.0
+			],
+			"frame": 290,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.83333333333333,
+			"socket": [
+				222.518005371094,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				221.97998046875,
+				411.0
+			],
+			"frame": 291,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.85,
+			"socket": [
+				221.97998046875,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				221.481658935547,
+				411.0
+			],
+			"frame": 292,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.86666666666667,
+			"socket": [
+				221.481658935547,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				221.022476196289,
+				411.0
+			],
+			"frame": 293,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.88333333333333,
+			"socket": [
+				221.022476196289,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				220.601715087891,
+				411.0
+			],
+			"frame": 294,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.9,
+			"socket": [
+				220.601715087891,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				220.218521118164,
+				411.0
+			],
+			"frame": 295,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.91666666666667,
+			"socket": [
+				220.218521118164,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				219.871917724609,
+				411.0
+			],
+			"frame": 296,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.93333333333333,
+			"socket": [
+				219.871917724609,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				219.560806274414,
+				411.0
+			],
+			"frame": 297,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.95,
+			"socket": [
+				219.560806274414,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				219.283950805664,
+				411.0
+			],
+			"frame": 298,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.96666666666667,
+			"socket": [
+				219.283950805664,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				219.039978027344,
+				411.0
+			],
+			"frame": 299,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 4.98333333333333,
+			"socket": [
+				219.039978027344,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.827392578125,
+				411.0
+			],
+			"frame": 300,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.0,
+			"socket": [
+				218.827392578125,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.644561767578,
+				411.0
+			],
+			"frame": 301,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.01666666666667,
+			"socket": [
+				218.644561767578,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.489715576172,
+				411.0
+			],
+			"frame": 302,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.03333333333333,
+			"socket": [
+				218.489715576172,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.360977172852,
+				411.0
+			],
+			"frame": 303,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.05,
+			"socket": [
+				218.360977172852,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.256317138672,
+				411.0
+			],
+			"frame": 304,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.06666666666667,
+			"socket": [
+				218.256317138672,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.173583984375,
+				411.0
+			],
+			"frame": 305,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.08333333333333,
+			"socket": [
+				218.173583984375,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.110488891602,
+				411.0
+			],
+			"frame": 306,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.1,
+			"socket": [
+				218.110488891602,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.06462097168,
+				411.0
+			],
+			"frame": 307,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.11666666666667,
+			"socket": [
+				218.06462097168,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.033432006836,
+				411.0
+			],
+			"frame": 308,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.13333333333333,
+			"socket": [
+				218.033432006836,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.014251708984,
+				411.0
+			],
+			"frame": 309,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.15,
+			"socket": [
+				218.014251708984,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.004272460938,
+				411.0
+			],
+			"frame": 310,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.16666666666667,
+			"socket": [
+				218.004272460938,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.000534057617,
+				411.0
+			],
+			"frame": 311,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.18333333333333,
+			"socket": [
+				218.000534057617,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		},
+		{
+			"actual_socket": [
+				218.0,
+				411.0
+			],
+			"frame": 312,
+			"godot_gaze_degrees": 179.999991348578,
+			"godot_travel_degrees": 179.999991348578,
+			"seconds": 5.2,
+			"socket": [
+				218.0,
+				411.0
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11
+		}
+	],
+	"heads": [
+		{
+			"authored": 12,
+			"columns": 7,
+			"corner": 1,
+			"folded": [],
+			"frames": 12,
+			"generated": 0,
+			"omitted_poses": [],
+			"playback": "held",
+			"socket": [
+				54.0,
+				83.0
+			],
+			"steps": 1
+		},
+		{
+			"authored": 12,
+			"columns": 7,
+			"corner": 2,
+			"folded": [],
+			"frames": 12,
+			"generated": 0,
+			"omitted_poses": [
+				11
+			],
+			"playback": "held",
+			"socket": [
+				82.0,
+				83.0
+			],
+			"steps": 1
+		}
+	],
+	"poses": [
+		{
+			"actual_socket": [
+				300.0,
+				227.0
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 0.0,
+			"godot_travel_degrees": 0.0,
+			"pose": 1.0,
+			"seconds": 0.0,
+			"socket": [
+				300.0,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 0,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				313.117340087891,
+				227.0
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 8.18176151712686,
+			"godot_travel_degrees": 0.0,
+			"pose": 2.0,
+			"seconds": 0.55150777165095,
+			"socket": [
+				313.117340087891,
+				227.0
+			],
+			"sprite_corner": 1,
+			"sprite_index": 1,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				318.162475585938,
+				227.000152587891
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 16.3635793833144,
+			"godot_travel_degrees": 0.0305014670537882,
+			"pose": 3.0,
+			"seconds": 0.632476282026268,
+			"socket": [
+				318.162475585938,
+				227.000152587891
+			],
+			"sprite_corner": 1,
+			"sprite_index": 2,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				322.145477294922,
+				227.054763793945
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 24.5453981032755,
+			"godot_travel_degrees": 2.32578143834007,
+			"pose": 4.0,
+			"seconds": 0.691765337014487,
+			"socket": [
+				322.145477294922,
+				227.054763793945
+			],
+			"sprite_corner": 1,
+			"sprite_index": 3,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				326.038513183594,
+				227.435317993164
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 32.7272168232367,
+			"godot_travel_degrees": 9.52136566526782,
+			"pose": 5.0,
+			"seconds": 0.748510294734064,
+			"socket": [
+				326.038513183594,
+				227.435317993164
+			],
+			"sprite_corner": 1,
+			"sprite_index": 4,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				329.507690429688,
+				228.274826049805
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 40.9090355431979,
+			"godot_travel_degrees": 17.6994055830707,
+			"pose": 6.0,
+			"seconds": 0.80018049635124,
+			"socket": [
+				329.507690429688,
+				228.274826049805
+			],
+			"sprite_corner": 1,
+			"sprite_index": 5,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				332.820220947266,
+				229.59912109375
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 49.090854263159,
+			"godot_travel_degrees": 25.8815572747539,
+			"pose": 7.0,
+			"seconds": 0.852738009072976,
+			"socket": [
+				332.820220947266,
+				229.59912109375
+			],
+			"sprite_corner": 1,
+			"sprite_index": 6,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				335.922790527344,
+				231.389846801758
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 57.2726729831202,
+			"godot_travel_degrees": 34.0978411292669,
+			"pose": 8.0,
+			"seconds": 0.9067543599662,
+			"socket": [
+				335.922790527344,
+				231.389846801758
+			],
+			"sprite_corner": 1,
+			"sprite_index": 7,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				338.789337158203,
+				233.652572631836
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 65.4544882879867,
+			"godot_travel_degrees": 42.4743953726543,
+			"pose": 9.0,
+			"seconds": 0.962645549320044,
+			"socket": [
+				338.789337158203,
+				233.652572631836
+			],
+			"sprite_corner": 1,
+			"sprite_index": 8,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				341.425170898438,
+				236.468460083008
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 73.6363104230425,
+			"godot_travel_degrees": 51.3220584989487,
+			"pose": 10.0,
+			"seconds": 1.02189251392879,
+			"socket": [
+				341.425170898438,
+				236.468460083008
+			],
+			"sprite_corner": 1,
+			"sprite_index": 9,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				343.964324951172,
+				240.32194519043
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 81.8181257279091,
+			"godot_travel_degrees": 61.9124751278232,
+			"pose": 11.0,
+			"seconds": 1.09200817546994,
+			"socket": [
+				343.964324951172,
+				240.32194519043
+			],
+			"sprite_corner": 1,
+			"sprite_index": 10,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				346.974548339844,
+				252.783462524414
+			],
+			"corner": 1.0,
+			"godot_gaze_degrees": 89.9999478629648,
+			"godot_travel_degrees": 88.6618864838026,
+			"pose": 12.0,
+			"seconds": 1.27620942774105,
+			"socket": [
+				346.974548339844,
+				252.783462524414
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11,
+			"turn": "east-to-south"
+		},
+		{
+			"actual_socket": [
+				346.974548339844,
+				252.783462524414
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 89.9999478629648,
+			"godot_travel_degrees": 88.6618864838026,
+			"pose": 1.0,
+			"seconds": 1.27620942774105,
+			"socket": [
+				346.974548339844,
+				252.783462524414
+			],
+			"sprite_corner": 1,
+			"sprite_index": 11,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				347.0,
+				377.117340087891
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 98.1817631678314,
+			"godot_travel_degrees": 90.0000025044782,
+			"pose": 2.0,
+			"seconds": 2.81115345329662,
+			"socket": [
+				347.0,
+				377.117340087891
+			],
+			"sprite_corner": 2,
+			"sprite_index": 1,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				346.999847412109,
+				382.162475585938
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 106.363585302887,
+			"godot_travel_degrees": 90.0304992991223,
+			"pose": 3.0,
+			"seconds": 2.87571642397306,
+			"socket": [
+				346.999847412109,
+				382.162475585938
+			],
+			"sprite_corner": 2,
+			"sprite_index": 2,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				346.945251464844,
+				386.145477294922
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 114.545400607754,
+			"godot_travel_degrees": 92.3257775395159,
+			"pose": 4.0,
+			"seconds": 2.92858194271814,
+			"socket": [
+				346.945251464844,
+				386.145477294922
+			],
+			"sprite_corner": 2,
+			"sprite_index": 3,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				346.564697265625,
+				390.038513183594
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 122.72721591262,
+			"godot_travel_degrees": 99.5213613395568,
+			"pose": 5.0,
+			"seconds": 2.98245272136225,
+			"socket": [
+				346.564697265625,
+				390.038513183594
+			],
+			"sprite_corner": 2,
+			"sprite_index": 4,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				345.725189208984,
+				393.507690429688
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 130.909044877865,
+			"godot_travel_degrees": 107.699413210191,
+			"pose": 6.0,
+			"seconds": 3.03340910960448,
+			"socket": [
+				345.725189208984,
+				393.507690429688
+			],
+			"sprite_corner": 2,
+			"sprite_index": 5,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				344.40087890625,
+				396.820220947266
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 139.090860182732,
+			"godot_travel_degrees": 115.881563194327,
+			"pose": 7.0,
+			"seconds": 3.08589637146696,
+			"socket": [
+				344.40087890625,
+				396.820220947266
+			],
+			"sprite_corner": 2,
+			"sprite_index": 6,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				342.610137939453,
+				399.922790527344
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 147.272675487598,
+			"godot_travel_degrees": 124.097843633745,
+			"pose": 8.0,
+			"seconds": 3.13989354904815,
+			"socket": [
+				342.610137939453,
+				399.922790527344
+			],
+			"sprite_corner": 2,
+			"sprite_index": 7,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				340.347412109375,
+				402.789337158203
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 155.454490792465,
+			"godot_travel_degrees": 132.474401292227,
+			"pose": 9.0,
+			"seconds": 3.1958015302471,
+			"socket": [
+				340.347412109375,
+				402.789337158203
+			],
+			"sprite_corner": 2,
+			"sprite_index": 8,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				337.531524658203,
+				405.425170898438
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 163.63631975771,
+			"godot_travel_degrees": 141.322064418521,
+			"pose": 10.0,
+			"seconds": 3.25505337142555,
+			"socket": [
+				337.531524658203,
+				405.425170898438
+			],
+			"sprite_corner": 2,
+			"sprite_index": 9,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				333.678039550781,
+				407.964324951172
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 171.818135062576,
+			"godot_travel_degrees": 151.91249129268,
+			"pose": 11.0,
+			"seconds": 3.32516813125585,
+			"socket": [
+				333.678039550781,
+				407.964324951172
+			],
+			"sprite_corner": 2,
+			"sprite_index": 9,
+			"turn": "south-to-west"
+		},
+		{
+			"actual_socket": [
+				321.214019775391,
+				410.974609375
+			],
+			"corner": 2.0,
+			"godot_gaze_degrees": 179.999950367443,
+			"godot_travel_degrees": 178.664129290329,
+			"pose": 12.0,
+			"seconds": 3.50942580382658,
+			"socket": [
+				321.214019775391,
+				410.974609375
+			],
+			"sprite_corner": 2,
+			"sprite_index": 11,
+			"turn": "south-to-west"
+		}
+	],
+	"scene": "res://sluice_twelve_pose_turns.tscn"
+}

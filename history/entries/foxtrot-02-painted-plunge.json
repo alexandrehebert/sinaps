@@ -1,0 +1,53 @@
+{
+  "id": "foxtrot-02-painted-plunge",
+  "order": "25.05",
+  "title": "Foxtrot uses the original painted Charlie and plunges onto fruit",
+  "summary": "Put the original directional face and coral folds into the playable snake, use the concept’s scale and belly paint on its body, and let the raised head dip onto fruit.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "Alexandre selected the original Foxtrot turnaround shown in his screenshot. The original full-resolution Foxtrot source remains preserved. The asset tool keys eight actual painted head and cloth pairs and records their join, muzzle, and cloth landmarks. The original Moonwell concept contributes a repeatable strip of painted green scales and cream scutes. The shader samples that strip along the existing flexible body.",
+    "The head and its cloth share the neck transform. During an accepted food approach, a deterministic pose envelope lowers and pitches the head onto the old fruit position, briefly holds through consumption, and raises it again. The lifted neck and displayed reach are distributed through the body ribbon. Logical steering, grid collision, fruit timing and growth remain grid-driven.",
+    "Native v4 shows the initial running revision. Native v5 uses the same rendering with wider directional review crops. The recorded assembly includes the bare, dressed, raised, descending, contacting and recovery views. The plunge uses the existing painted face. Artistic approval, Web and physical-phone verification remain pending."
+  ],
+  "include": [
+    "docs/decisions/0006-foxtrot-painted-head.md",
+    "foxtrot/README.md",
+    "foxtrot/PLAN.md",
+    "foxtrot/game.gd",
+    "foxtrot/snake_renderer.gd",
+    "foxtrot/snake_skin.gdshader",
+    "foxtrot/tools/capture.gd",
+    "foxtrot/tools/check_game.gd",
+    "foxtrot/tools/prepare_charlie_painted.gd",
+    "foxtrot/tools/snake_rig_check.gd",
+    "foxtrot/art/runtime/charlie-painted-*",
+    "foxtrot/art/review/*-v[45].png",
+    "foxtrot/art/review/charlie-painted-source-v1.png",
+    "foxtrot/art/review/moonwell-replay-v5.mp4",
+    "foxtrot/art/review/moonwell-replay-v5.json",
+    "foxtrot/art/review/moonwell-replay-v5.proof.png"
+  ],
+  "related": [
+    {"label":"Original directional art", "path":"foxtrot/art/source/charlie-turnaround-guide-v1.png"},
+    {"label":"Painted runtime head and plunge decision", "path":"docs/decisions/0006-foxtrot-painted-head.md"},
+    {"label":"Native gameplay replay", "path":"foxtrot/art/review/moonwell-replay-v5.mp4"},
+    {"label":"Native raised, descent, contact and recovery", "path":"foxtrot/art/review/charlie-plunge-v5.png"}
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start foxtrot-painted-head --scope 'foxtrot/**' --scope 'docs/decisions/0006-foxtrot-painted-head.md' --scope 'history/**' --scope CHANGELOG.md",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/prepare_charlie_painted.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --editor --import --quit",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/check_game.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/snake_rig_check.gd",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --script res://tools/capture.gd -- /private/tmp/foxtrot-painted-replay-v5 v5",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/foxtrot-painted-replay-v5 foxtrot/art/review/moonwell-replay-v5.mp4 30",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session foxtrot-painted-head"
+    ],
+    "outcome": "Regeneration reproduced the eight layers and registered assets byte-for-byte. Godot 4.6.3 Compatibility passed 720 replay poses and seven food contacts, with at most 0.47 native pixel of muzzle error against the registered contact point. The head lowered through contact and recovered. Native gameplay checks covered pause, recoil, turned and adjacent meals, time partitioning, controls, growth and collisions. All 2,448 raised and biting turn cases passed winding and growth kept its existing UVs. The visible bandana toggle changed 328 pixels local to the neck. The 360-frame H.264 replay was decoded and checked at 480 × 300, 30 fps and 12 seconds. History and factory unit tests passed."
+  }
+}

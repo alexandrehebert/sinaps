@@ -1,0 +1,27 @@
+{
+  "id": "r18-01-motion-v1",
+  "order": "18.01",
+  "title": "First motion study from the approved East painting",
+  "summary": "Introduce a continuous moving body, fitted head and bandana, food contact, growth and digestion.",
+  "details": [
+    "The approved East painting becomes a live Godot presentation. A shared rail and clock drive the continuous body, tail, fitted head and shadow, with pause and restart controls.",
+    "One mouth-contact event removes the rosehip, adds 48 px of body length and starts a digestive bulge. This first recording still uses the illustration’s measured placements and route.",
+    "This is a predefined long-body study, not completed solo gameplay. Other head directions, short bodies, separate cloth movement and an opening jaw remain separate work."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "date_note": "Date follows the recorded implementation session. Motion studies remain separate from artistic approval of the fixed arena.",
+  "include": [
+    "epsilon/art/previews/round-18-motion/*-v1.*"
+  ],
+  "related": [
+    {
+      "label": "Motion study and reproduction",
+      "path": "epsilon/art/previews/round-18-motion/README.md"
+    },
+    {
+      "label": "Coordination rules",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "r19-05-wall-shadow-v11",
+  "order": "19.05",
+  "title": "Wall shadow v11: remove the lower wall’s double darkness",
+  "summary": "Cover the old painted cast beneath the bottom-left wall with clean receiving floor before applying the same runtime shadow used by the top-right wall.",
+  "details": [
+    "Both walls already shared their shadow tint, stepped alpha palette and 86% modulation. Native shadow-disabled frames exposed the original baked cast in the lower forest perimeter. The runtime shadow was applied over that dark receiving ground, making the bottom-left wall appear darker.",
+    "The shared arena renderer now continues clean floor through an 18 px strip immediately below the four-cell bottom-left wall before drawing the runtime cast and original masonry/moss. The original rim and wall assets are preserved. The top-right shadow settings remain the reference. No artwork or image-generation prompts were created.",
+    "Native Godot 4.6.3 comparisons use the approved v10 camera, pose and 48 px tiles on a 744 by 764 frame. Clean, guide and shadows-disabled variants each change 3183 pixels, all within x=36–227, y=670–687. Every pixel outside that receiving strip, including the top-right wall and shadow, is identical. Equal 40 by 10 px unobstructed shadow samples reduce the top/bottom mean brightness gap from 11.16 to 2.79 on a 0–255 sRGB scale; different floor tiles retain natural variation.",
+    "All twelve Godot suites pass. The native motion capture also passes 12 rendered states, body coverage, held scales, 285 flowing neck pixels, 3121 protected master pixels and the board-fixed bulge checks. Native capture processes completed successfully and exited. The correction awaits visual review; Web and mobile were not checked."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "include": [
+    "epsilon/presentation/arena_review_v4.gd",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PLAN.md",
+    "epsilon/art/manifest.json",
+    "epsilon/art/source/README.md",
+    "epsilon/art/source/round-17-arena/wall-shadow-v11",
+    "epsilon/art/exports/engine-validation/wall-shadow-v11",
+    "epsilon/art/previews/round-17-arena/wall-shadow-v11",
+    "epsilon/art/previews/round-17-arena/wall-shadow-v11/README.md"
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start wall-shadow-match --scope 'epsilon/presentation/arena_review_v4.gd' --scope 'epsilon/presentation/arena/arena_raster.gd' --scope 'epsilon/tests/test_arena_review_v4.gd' --scope 'epsilon/tests/capture_wall_shadow_match.gd' --scope 'epsilon/art/previews/round-17-arena/wall-shadow-v11/*' --scope 'epsilon/art/exports/engine-validation/wall-shadow-v11/*' --scope 'epsilon/art/source/round-17-arena/wall-shadow-v11/*' --scope 'epsilon/art/exports/arena-review-v4/walls/*v3*' --scope 'epsilon/art/exports/arena-review-v4/forest-rim-v3.png' --scope 'epsilon/art/manifest.json' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/art/source/README.md'",
+      "SINAPS_CAPTURE_DIR=res://art/previews/round-17-arena/wall-shadow-v11/before epsilon/tools/godot.sh --path epsilon --script res://tests/capture_arena_review.gd --audio-driver Dummy -- --v4 --reference-pose",
+      "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/sinaps-inspect-wall.gd",
+      "SINAPS_CAPTURE_DIR=res://art/previews/round-17-arena/wall-shadow-v11/after epsilon/tools/godot.sh --path epsilon --script res://tests/capture_arena_review.gd --audio-driver Dummy -- --v4 --reference-pose",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/exports/engine-validation/wall-shadow-v11 epsilon/tools/check_godot.sh",
+      "SINAPS_CAPTURE_DIR=res://art/previews/round-17-arena/wall-shadow-v11/motion epsilon/tools/godot.sh --path epsilon --script res://tests/capture_arena_motion.gd --audio-driver Dummy",
+      "cd epsilon && swift -module-cache-path /tmp/sinaps-swift-cache art/source/round-17-arena/wall-shadow-v11/review.swift",
+      "cd epsilon && swift -module-cache-path /tmp/sinaps-swift-cache art/source/round-17-arena/wall-shadow-v11/diagnostic-before.swift",
+      "pgrep -fl Godot",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session wall-shadow-match"
+    ],
+    "outcome": "PASS: twelve Godot suites, native fixed-pose comparisons, twelve motion states and localized pixel/shade verification on macOS. Both native capture processes exited; the process-list check found no remaining Godot process. History build and scoped delivery gate pass. Visual approval and Web/mobile verification remain pending."
+  },
+  "related": [
+    {
+      "label": "Native wall comparison and checks",
+      "path": "epsilon/art/previews/round-17-arena/wall-shadow-v11/README.md"
+    }
+  ]
+}

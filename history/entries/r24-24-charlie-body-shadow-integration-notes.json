@@ -1,0 +1,22 @@
+{
+  "id": "r24-24-charlie-body-shadow-integration-notes",
+  "order": "24.242",
+  "title": "Integrate shared art guides after body-shadow delivery",
+  "summary": "Preserve the latest shared art-direction and plan state without overwriting concurrent outline documentation.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Another task updated the shared art-direction and plan after the body-shadow entry froze its first snapshots. This new immutable record preserves the combined current guides, retaining the artwork-like continuous body-shadow band, shared map shadow rendering and deferred cream alignment alongside the independent contour work. No renderer change is introduced here."
+  ],
+  "include": [
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PLAN.md"
+  ],
+  "verification": {
+    "commands": [
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-body-shadow-footprint-v1"
+    ],
+    "outcome": "Combined documentation states retained; body-shadow native checks and limits are recorded in r24-24-charlie-body-shadow-v1. Artistic and Web/phone acceptance remain open."
+  }
+}

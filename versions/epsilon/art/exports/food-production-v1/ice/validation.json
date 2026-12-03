@@ -1,0 +1,120 @@
+{
+  "artistic_approval" : "pending",
+  "biome" : "ice",
+  "checks" : [
+    {
+      "anchor" : [
+        21,
+        30
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "fish_silver",
+      "paint_bounds" : [
+        3,
+        15,
+        49,
+        26
+      ]
+    },
+    {
+      "anchor" : [
+        33,
+        29.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "shrimp_pink",
+      "paint_bounds" : [
+        3,
+        8,
+        49,
+        41
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        29
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "moth_frost",
+      "paint_bounds" : [
+        3,
+        13,
+        49,
+        31
+      ]
+    },
+    {
+      "anchor" : [
+        26.5,
+        29
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "vole_tundra",
+      "paint_bounds" : [
+        3,
+        13,
+        49,
+        30
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        27.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "grub_white",
+      "paint_bounds" : [
+        3,
+        4,
+        49,
+        48
+      ]
+    },
+    {
+      "anchor" : [
+        19.5,
+        36.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "lingonberry",
+      "paint_bounds" : [
+        3,
+        4,
+        49,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        22.5,
+        26.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "cloudberry",
+      "paint_bounds" : [
+        3,
+        6,
+        49,
+        44
+      ]
+    },
+    {
+      "anchor" : [
+        28,
+        23.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "crab_frost",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        33
+      ]
+    }
+  ],
+  "idle_animation" : "not_delivered",
+  "native_biome_floor_review" : "pending"
+}

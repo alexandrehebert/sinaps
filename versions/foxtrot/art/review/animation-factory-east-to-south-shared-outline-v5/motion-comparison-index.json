@@ -1,0 +1,39 @@
+{
+  "videos": [
+    {
+      "file": "motion-before-after-60fps.mp4",
+      "source_frames": 313,
+      "encoded_frames": 313,
+      "frame_hold": 1,
+      "fps": 60,
+      "viewport": [
+        1056,
+        592
+      ],
+      "interpolation": "none"
+    },
+    {
+      "file": "motion-before-after-quarter-speed.mp4",
+      "source_frames": 313,
+      "encoded_frames": 1252,
+      "frame_hold": 4,
+      "fps": 60,
+      "viewport": [
+        1056,
+        592
+      ],
+      "interpolation": "none"
+    }
+  ],
+  "max_socket_difference_px": 0.0,
+  "focus_frames": [
+    0,
+    46,
+    76,
+    170,
+    190,
+    212,
+    270,
+    312
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "r12-02-fitted-masters-v2",
+  "order": "12.02",
+  "title": "Fitted masters and registered layers — v2",
+  "summary": "Revised the shared master and extracted head, neck, collar, loose ends, body and tail in one coordinate system.",
+  "details": [
+    "All cuts use the same master scale and registration. The head recomposition, collar, cloth ends and shared body–tail cut are preserved with the export metadata.",
+    "The surviving export directory is named coordinated-charlie-v1 even though its source study includes the revised v2 masters. Folder version names describe different steps and should not be treated as interchangeable."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-12-coordination/charlie/*-v2.*",
+    "epsilon/art/exports/coordinated-charlie-v1/**/*",
+    "epsilon/art/previews/round-12-coordination/charlie/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

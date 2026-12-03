@@ -1,0 +1,19 @@
+Use case: identity-preserve.
+Asset type: production 2D pixel-art directional HEAD-AND-SHORT-BARE-NECK masters for Charlie, a green snake.
+Input image1 is a PRECISE FIXED-CAMERA YAW LAYOUT made from older correctly oriented drawings. Its heading and perspective are authoritative. Its gray short-neck rectangles are geometry guides ONLY, to be replaced with connected green neck skin. Keep the positions and facing directions in every cell of image1.
+Input image2 is the approved original East head: identity, olive/teal scales, amber slit eye, cream lower jaw and native pixel style.
+Input image3 is ONLY a horizontal expression reference: a flatter wedge muzzle and soft confident brow, still cute. Do NOT use any upward pitch or rearing pose. No head tilt upward anywhere.
+
+Draw EXACTLY24 complete head-plus-short-neck paintings on an absolutely regular6columns by4rows grid, row-major. Output1152x768, eachcell192x192. Follow image1 positions; posterior open neck port at local(96,96) in EVERYcell, width30px perpendicular to heading, neck goes forward roughly20px into the skull and the blunt snout ends about70px ahead. Head approximately64x43px in East. Keep generous empty space; the character is NOT to fill the cell. Each pose is one assembled connected drawing. No floating head, no separately fitted connector. Keep body/neck substantial30px wide with a clean OPEN rear cut, no dark cap line across the cut. Stop after the short neck; no tail, bandana or full body.
+The snake turns ON A FLAT BOARD under ONE FIXED slightly elevated camera. Its snout actually points in the new board direction; it does NOT keep facing right while travelling up. It does NOT lift its chin, rear up, tilt a side profile upward or look toward the sky. The head stays level. When it turns away, the viewer sees more TOP/CROWN and less face/JAW. The fixed-camera reference is much more important than a generic head-turn pose.
+
+Angles are CLOCKWISE from RIGHT on screen:
+row1:0 RIGHT,15,30,45 DOWN-RIGHT,60,75 towardDOWN.
+row2:90 DOWN (frontface TWOeyes),105,120,135 DOWN-LEFT,150,165 towardLEFT.
+row3:180 LEFT,195,210,225 UP-LEFT,240,255 towardUP.
+row4:270 UP (BACK/CROWN),285,300,315 UP-RIGHT,330,345 backtowardRIGHT.
+For North/UP270 show green crown/back and neck only: ZERO visible amber profile eyes and ZERO cream underside or jaw stripe. Near North255/285 the eye and cream jaw are almost entirely occluded beneath/behind the crown. At240/300 show at most a narrow receding eye sliver and a THIN foreshortened cream jaw edge. At225/315 the side-eye and jaw are partially visible. At East/West the single near eye and lower cream jaw are clearly visible. Toward South the face is naturally frontal with both eyes and a small front lower-jaw rim; do not keep a sideways face.
+The cream under-head surface progressively DISAPPEARS BEHIND the head as it yaws away, together with the neck underside. Do not keep a broad cream triangle exposed beneath a side-facing head angled upward. Do not solve it by simply rotating a profile cutout. Draw changed perspective and occlusion.
+
+Same exact character and apparent skull volume across all24views. Use individually defined olive/lime scales, blue-green dark passages, restrained highlights, warm amber eyes with black slit pupils and small white catchlights, a soft assertive brow, flat wedge-shaped muzzle with rounded tip and slight friendly mouth corner. Confident/mischievous, not an angry villain. Crisp modern pixel-art clusters at the same apparent pixel scale as input2. No coarse giant square block rendering, no tiny painterly noise, no smooth 3D shading. All views share world lighting.
+Background: genuine transparency outside each24 character. No ghost shapes, gray rectangles, grid, frame numbers, words, floor, shadows or props. Absolutely NO bandana, cloth, knot, scarf, spikes, fangs or teeth. Preserve the exact original output and empty margins.

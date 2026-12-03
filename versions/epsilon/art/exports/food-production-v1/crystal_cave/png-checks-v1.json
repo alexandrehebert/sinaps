@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "beetle_amber",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "cricket_cave",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "crystal_berry",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "larva_cave",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "moth_cave",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "mushroom_moon",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "snail_pearl",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "worm_pale",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    }
+  ],
+  "result": "passed",
+  "scope": "PNG decoded alpha/bounds; does not grant artistic or native biome-floor approval"
+}

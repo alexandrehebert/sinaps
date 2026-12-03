@@ -1,0 +1,148 @@
+{
+  "artistic_approval" : "pending",
+  "checks" : [
+    {
+      "body_socket_lateral" : -1.125,
+      "body_socket_width" : 27,
+      "changed_mouth_pixels" : 1037,
+      "cloth_tip_pixels" : 424,
+      "direction" : "e",
+      "neck_distance" : 65.700000000000003,
+      "open_offset_source" : [
+        0,
+        0
+      ],
+      "protected_head_cloth_pixels" : 2563,
+      "recomposed_source_exact" : true,
+      "skin_mask_pixels" : 239
+    },
+    {
+      "body_socket_lateral" : -20.353814895724916,
+      "body_socket_width" : 44.5,
+      "changed_mouth_pixels" : 1179,
+      "cloth_tip_pixels" : 463,
+      "direction" : "ne",
+      "neck_distance" : 42.956736957082768,
+      "open_offset_source" : [
+        1,
+        1
+      ],
+      "protected_head_cloth_pixels" : 2438,
+      "recomposed_source_exact" : true,
+      "skin_mask_pixels" : 182
+    },
+    {
+      "body_socket_lateral" : 0.50000000000000144,
+      "body_socket_width" : 29.25,
+      "changed_mouth_pixels" : 0,
+      "cloth_tip_pixels" : 500,
+      "direction" : "n",
+      "neck_distance" : 45,
+      "open_offset_source" : [
+        0,
+        0
+      ],
+      "protected_head_cloth_pixels" : 2903,
+      "recomposed_source_exact" : true,
+      "skin_mask_pixels" : 485
+    },
+    {
+      "body_socket_lateral" : 23.887824638055182,
+      "body_socket_width" : 44.75,
+      "changed_mouth_pixels" : 826,
+      "cloth_tip_pixels" : 394,
+      "direction" : "nw",
+      "neck_distance" : 46.456915523956177,
+      "open_offset_source" : [
+        -4,
+        3
+      ],
+      "protected_head_cloth_pixels" : 2956,
+      "recomposed_source_exact" : true,
+      "skin_mask_pixels" : 204
+    },
+    {
+      "body_socket_lateral" : -1.125,
+      "body_socket_width" : 28,
+      "changed_mouth_pixels" : 935,
+      "cloth_tip_pixels" : 398,
+      "direction" : "w",
+      "neck_distance" : 65.700000000000003,
+      "open_offset_source" : [
+        -2,
+        1
+      ],
+      "protected_head_cloth_pixels" : 2689,
+      "recomposed_source_exact" : true,
+      "skin_mask_pixels" : 216
+    },
+    {
+      "body_socket_lateral" : -3.7613961030678973,
+      "body_socket_width" : 35,
+      "changed_mouth_pixels" : 832,
+      "cloth_tip_pixels" : 451,
+      "direction" : "sw",
+      "neck_distance" : 50.911688245431428,
+      "open_offset_source" : [
+        -1,
+        2
+      ],
+      "protected_head_cloth_pixels" : 2450,
+      "recomposed_source_exact" : true,
+      "skin_mask_pixels" : 129
+    },
+    {
+      "body_socket_lateral" : -0.24999999999999431,
+      "body_socket_width" : 27.75,
+      "changed_mouth_pixels" : 738,
+      "cloth_tip_pixels" : 491,
+      "direction" : "s",
+      "neck_distance" : 52.649999999999999,
+      "open_offset_source" : [
+        0,
+        0
+      ],
+      "protected_head_cloth_pixels" : 3008,
+      "recomposed_source_exact" : true,
+      "skin_mask_pixels" : 383
+    },
+    {
+      "body_socket_lateral" : 2.5227922061357866,
+      "body_socket_width" : 19.75,
+      "changed_mouth_pixels" : 675,
+      "cloth_tip_pixels" : 339,
+      "direction" : "se",
+      "neck_distance" : 53.457272657702994,
+      "open_offset_source" : [
+        0,
+        1
+      ],
+      "protected_head_cloth_pixels" : 2720,
+      "recomposed_source_exact" : true,
+      "skin_mask_pixels" : 127
+    }
+  ],
+  "checks_executed" : [
+    "Nonempty alpha, skin and cloth masks",
+    "Closed base plus cloth tips exactly recomposes retained source samples",
+    "Open jaw preserves all source pixels outside authored mouth polygon",
+    "North crown protected",
+    "No source or prior artwork modified",
+    "Persisted PNG pair has identical RGBA bytes outside mouth mask"
+  ],
+  "landmark_coordinate_space" : [
+    1280,
+    1280
+  ],
+  "output_size" : [
+    144,
+    144
+  ],
+  "source_alpha_cutoff" : 240,
+  "source_size" : [
+    1254,
+    1254
+  ],
+  "status" : "export_checks_passed",
+  "uniform_scale" : 0.45933014354066987
+}

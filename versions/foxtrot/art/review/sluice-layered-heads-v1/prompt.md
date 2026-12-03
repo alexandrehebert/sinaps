@@ -1,0 +1,7 @@
+# Scarf-free heads
+
+Built-in ImageGen edited the [current approved dressed artwork](../sluice-current-knots-v1/knot-retouch-atlas.png).
+The [bare output](bare-head-source.png) supplies the skin through the collar.
+The independent cloth layer uses the registered bandanas from the current build.
+
+Precise sprite-sheet edit for Foxtrot. Use this transparent 4x2 atlas as exact identity, registration and pose reference. Remove the orange scarf entirely from each of the eight poses, generating only the small hidden continuation of the olive snake neck at the head base where needed. These are detached HEAD cels for a Godot game whose BODY will come up underneath their skin. Preserve facial identity, eye placement and olive paint, gold forehead accents, cream jaw, proportions and framing. No new expression and no mouth. Preserve original pixel cluster scale and outline color. The neck under the chin should be a short broad tapered olive continuation of the skull, like the same snake body. Keep it in the area of the top folded cuff only, no long neck, no fabric remnants. The visible throat transitions from cream on front or profile to olive where it enters the body; rear crown is green. Scale and head positions must remain exact. In this 4×2 grid the directions in reading order are Up, Up-right, Right, Down-right / Down, Down-left, Left, Up-left. True transparent clean background; no body, shadow, guides, or framing.

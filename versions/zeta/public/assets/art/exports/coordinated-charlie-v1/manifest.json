@@ -1,0 +1,135 @@
+{
+  "alpha_policy" : "Uniform source sampling followed by alpha>=128 binary cutout; no pixel art redraw.",
+  "body_socket" : [
+    4,
+    33
+  ],
+  "body_tail" : {
+    "axis_direction" : "tip_left_head_right",
+    "body_image" : "body-ribbon.png",
+    "body_joint_x" : 4,
+    "body_size" : [
+      220,
+      27
+    ],
+    "body_width" : 26,
+    "center_y" : 14,
+    "height" : 27,
+    "master_body_canvas_y" : 19,
+    "master_body_ribbon_x" : 114,
+    "master_body_socket_x" : 330,
+    "master_tail_tip_x" : 0,
+    "overlap_px" : 4,
+    "tail_image" : "tail.png",
+    "tail_joint_x" : 118,
+    "tail_size" : [
+      122,
+      27
+    ]
+  },
+  "canvas_size" : [
+    95,
+    46
+  ],
+  "cloth_pivot" : [
+    39,
+    27
+  ],
+  "collar_socket" : [
+    53,
+    28
+  ],
+  "head_anchor" : [
+    69,
+    19
+  ],
+  "head_master" : "head-master.png",
+  "head_unit" : {
+    "body_socket" : [
+      4,
+      33
+    ],
+    "canvas_size" : [
+      95,
+      46
+    ],
+    "cloth_pivot" : [
+      39,
+      27
+    ],
+    "head_anchor" : [
+      69,
+      19
+    ],
+    "master_origin" : [
+      326,
+      0
+    ],
+    "mouth_socket" : [
+      88,
+      19
+    ],
+    "neck_socket" : [
+      53,
+      28
+    ],
+    "shared_head_body_overlap_px" : 4
+  },
+  "layers" : {
+    "cloth_ends" : {
+      "image" : "cloth-ends.png"
+    },
+    "collar_front" : {
+      "image" : "collar-front.png"
+    },
+    "head_neck" : {
+      "image" : "head-neck.png"
+    }
+  },
+  "limitations" : [
+    "One East rest master; no mouth-open drawing or directional library.",
+    "Hidden skin is an imagegen restoration pasted only under the fitted fabric mask; it remains an artistic proposal.",
+    "No hidden rear cloth layer is fabricated; only visible front and loose-end layers are delivered.",
+    "Body ribbon repeats are not guaranteed seamless under arbitrary growth; fixed master-derived lengths support the current proof.",
+    "Painted light still follows texture orientation in rotated technical poses."
+  ],
+  "master_image" : "master.png",
+  "master_size" : [
+    421,
+    46
+  ],
+  "measured_face_native_size" : [
+    47,
+    25
+  ],
+  "measured_face_source_rect" : [
+    1730,
+    251,
+    215,
+    112
+  ],
+  "mouth_socket" : [
+    88,
+    19
+  ],
+  "neck_socket" : [
+    53,
+    28
+  ],
+  "restoration_source" : "art\/source\/round-12-coordination\/charlie\/master-bare-v2.png",
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "source" : "art\/source\/round-12-coordination\/charlie\/master-dressed-v2.png",
+  "source_crop" : [
+    64,
+    251,
+    1910,
+    211
+  ],
+  "source_size" : [
+    2172,
+    724
+  ],
+  "status" : "fitted_master_extraction_art_review_pending",
+  "uniform_scale" : 0.22033898305084745
+}

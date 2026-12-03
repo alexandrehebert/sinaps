@@ -1,0 +1,22 @@
+{
+  "id": "r20-02-keep-gameplay-guides-current",
+  "order": "20.02",
+  "title": "Keep gameplay and animation guides current",
+  "summary": "Review and update affected Markdown guides in the same delivery as changes to gameplay, controls, animation or visuals.",
+  "details": [
+    "Review and update affected Markdown guides in the same delivery as changes to gameplay, controls, animation or visuals."
+  ],
+  "status": "documentation",
+  "date": "2026-11-28",
+  "include": [
+    "epsilon/AGENTS.md",
+    "docs/engineering/FACTORY.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "git diff --check"
+    ],
+    "outcome": "Whitespace check passed."
+  }
+}

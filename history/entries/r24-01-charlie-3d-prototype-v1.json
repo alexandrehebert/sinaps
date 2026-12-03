@@ -1,0 +1,62 @@
+{
+  "id": "r24-01-charlie-3d-prototype-v1",
+  "order": "24.01",
+  "title": "Charlie 3D v1: a continuous character prototype for turns",
+  "summary": "Evaluate one closed tail-to-snout mesh, attached face and bandana, stable growth materials and a fixed-camera native workshop while retaining the existing 2D renderer.",
+  "details": [
+    "Alexandre rejected the directional snake animation and requested an independent 3D prototype with regular screenshots and short video updates. This separate Godot review retains the original artwork, current renderer and main scene. It is a rendering experiment rather than production adoption or artistic approval.",
+    "The character is parametrically authored in GDScript as one closed indexed surface from tapered tail through neck to muzzle. A head-local jaw hinge, geometric eyes/nostrils, section-fitted cloth wrap and rooted tips attach to the same anatomy. A custom olive scale/cream scute material and outline provide an initial illustrated treatment. No new generated bitmap artwork, prompts, DCC dependency or external runtime plugin was introduced.",
+    "The existing ordered motion fixture supplies deterministic rounded routes, scripted consumption, one-cell growth, fixed digestive bulges, pause and seeking. A short fitted Hermite neck initially folded near tight bends. The final neck preserves the existing ground-plane rail, changes only elevation through a C2 quintic lift and meets the actual endpoint tangent. Explicit endpoint fans close the tube after the first review caught open caps. The first blockout also exposed reversed winding, corrected in the next version.",
+    "Body skin remains tail-relative during the growth hold; skull material uses head-local coordinates. A bare shoulder transition fits under the cloth when dressed. Native growth readback then caught residual 6/255 RGB movement from head re-tessellation. Fixed head-local ring topology removes it: all 30 green skull samples are byte-identical at 0.10 and 0.40 seconds after contact while the tail is actually held. The isolated material test disables cosmetic bite/lift to avoid confounding shape changes.",
+    "The native workshop offers both turn orders, tight S bends, initial lengths one/two/three/six, a scrub timeline, bandana/plain/feeding toggles, pause and restart, with a shared-world anatomy close-up. The original imported forest floor tile is reused without changing its bytes. Native board spacing is 48 horizontal px per cell and about 41.3 vertical px because the camera is tilted 59.3 degrees. This is not a matched reproduction of the approved 2D camera.",
+    "All 18 existing Epsilon suites pass. Independent geometry regression covers 3,360 poses and 10,712,832 triangle examinations, with zero reversed or degenerate faces, all eight turn orders, short lengths, feeding/growth through bends and tight zigzags. It checks one closed connected surface, finite unit normals, neck/head section continuity, stable held-tail UVs, deterministic pause/seek/restart and unchanged bare anatomy. Native review records 24 paired turn states, 16 short/plain states, identical paused pixels and fixed source hashes through capture.",
+    "The final replay retains 720 native frames at 744 by 640 px and 24 fps for 30 seconds: clockwise, counterclockwise and tight-S segments with meals/growth. H.264 duration, dimensions and decoded proof pass the repository encoder. Three retained 720-frame sequences, including unsuccessful v4, are preserved in byte-verified ZIP archives. Earlier blockout and material studies remain under separate names. V4 printed PASS after a fixture typed-array error and is explicitly invalid; v5-check fails the growth-pixel comparison; v6-check and final-v1 pass. Logs preserve these distinctions.",
+    "Independent workers owned the material and geometry regression; the coordinator integrated the mesh/scene/captures, reviewed native sheets and the decoded proof, and owns documentation/history. The interactive native process was verified running with a clean startup log. CUA attachment to the native app timed out, so no click-based UI acceptance is claimed. No commit, push, deployment or external message was performed.",
+    "Head proportions, facial expression, cloth finish/embroidery and materials remain draft art. Arbitrary steering, collisions and wall clearance, long-body performance, portals, camera matching, packaged Web and real-phone acceptance remain unverified. The CPU mesh rebuild is a prototype implementation; the final modeling/animation production pipeline remains a decision after visual review."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/charlie3d",
+    "epsilon/tests/test_charlie3d.gd",
+    "epsilon/tests/capture_charlie3d.gd",
+    "epsilon/tools/launchers/Launch-charlie-3d.command",
+    "epsilon/art/previews/round-38-charlie-3d",
+    "epsilon/art/previews/round-38-charlie-3d/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/STACK.md",
+    "epsilon/PRODUCTION.md",
+    "docs/decisions/0003-charlie-3d-prototype.md"
+  ],
+  "related": [
+    {
+      "label": "Prototype, native replay, reproduction and limits",
+      "path": "epsilon/art/previews/round-38-charlie-3d/README.md"
+    },
+    {
+      "label": "Isolated 3D rendering decision",
+      "path": "docs/decisions/0003-charlie-3d-prototype.md"
+    },
+    {
+      "label": "Open the native prototype",
+      "path": "epsilon/tools/launchers/Launch-charlie-3d.command"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --editor --import --quit > /tmp/sinaps-charlie3d-import-v1.txt 2>&1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-38-charlie-3d/engine-checks epsilon/tools/check_godot.sh > /tmp/sinaps-charlie3d-suite-v1.txt 2>&1",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_charlie3d.gd > epsilon/art/previews/round-38-charlie-3d/geometry-final-v1.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --record --revision=final-v1 > epsilon/art/previews/round-38-charlie-3d/native-final-v1.txt 2>&1",
+      "SWIFT_MODULECACHE_PATH=/tmp/sinaps-charlie3d-swift-cache swift -module-cache-path /tmp/sinaps-charlie3d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-charlie3d-final-v1 epsilon/art/previews/round-38-charlie-3d/turns-final-v1.mp4 24 > epsilon/art/previews/round-38-charlie-3d/encode-final-v1.txt 2>&1",
+      "python3 - <<'PY'\nfrom pathlib import Path\nimport hashlib, json, zipfile\nroot=Path('epsilon/art/previews/round-38-charlie-3d')\nreports=[]\nfor revision in ['styled-v3','styled-v4','final-v1']:\n    source=Path('/tmp')/('sinaps-charlie3d-'+revision)\n    output=root/('native-frames-'+revision+'.zip')\n    frames=sorted(source.glob('frame-*.png'))\n    if len(frames)!=720:\n        raise SystemExit(f'{revision}: expected720frames, found{len(frames)}')\n    with zipfile.ZipFile(output,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as archive:\n        for path in frames:\n            archive.write(path,path.name)\n    with zipfile.ZipFile(output) as archive:\n        assert archive.testzip() is None\n        assert all(hashlib.sha256(archive.read(p.name)).digest()==hashlib.sha256(p.read_bytes()).digest() for p in frames)\n    reports.append({'revision':revision,'frames':len(frames),'archive':output.name,'sha256':hashlib.sha256(output.read_bytes()).hexdigest(),'all_frame_hashes_verified':True})\n(root/'native-frame-archives-v1.json').write_text(json.dumps(reports,indent=2)+'\\n')\nprint('PASS 2160 native PNG frames archived and byte-verified across three revisions')\nPY",
+      "epsilon/tools/godot.sh --path epsilon --resolution 1200x940 presentation/charlie3d/charlie_3d.tscn > epsilon/art/previews/round-38-charlie-3d/interactive-launch-v1.txt 2>&1",
+      "ps -axo pid,etime,args | rg 'Godot.*charlie3d/charlie_3d.tscn'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-3d-prototype-v1"
+    ],
+    "outcome": "All 18 existing suites and the independent 3360-pose/10712832-triangle regression passed with zero reversed or degenerate faces. Final native review passed 24 paired turn states, 16 short/plain states, identical paused pixels, unchanged capture-source hashes, and 30 byte-identical green skull samples through held-tail growth. The final 720-frame 744x640 H.264 movie is 30 seconds at 24 fps with dimensions/duration/decoded proof verified; all 2160 retained source frames across three revisions pass ZIP/hash checks. Native process startup and running state were checked on macOS Godot4.6.3 Compatibility/M1Pro. CUA native app attachment timed out; click-based UI acceptance is not claimed. History build and the scoped factory gate passed: 115 generated pages, 3078 immutable files and 146 changed maintained file states verified, with unchanged prior snapshot bindings. Artistic approval, camera matching, playable steering/collisions and Web/phone validation remain open."
+  }
+}

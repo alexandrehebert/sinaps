@@ -1,0 +1,73 @@
+{
+  "id": "r24-04-charlie-2d-master-v1",
+  "order": "24.04",
+  "title": "Charlie 2D assembled turn: bare neck, dorsal visibility and native pose playback",
+  "summary": "Start an art-first 2D prototype with complete East-to-North poses, correct the hidden belly on upward sections, and review one bounded movement at normal and quarter speed.",
+  "details": [
+    "Alexandre requested a new 2D prototype after reviewing Octopath walking gameplay, asked for a goal and regular visual updates, and retained the requirements for the original head/scales/cream belly with no bandana. The new isolated workshop displays complete painted frames instead of fitting separate runtime skull/neck layers or projecting the profile onto a 3D surface. The approved arena, exact source artwork, original directional rig, 3D experiments and immutable history remain preserved.",
+    "The built-in ImageGen workflow produced three separately preserved sheets with exact prompts and reference roles. V1 supplied 16 full movement poses but failed travel/length and crown consistency. Its 1254-square output also crossed nominal cell boundaries; the rejected partial grid extraction is retained. Connected-component packing fixes the clipping but cannot fix the movement. V2 reduced the target to eight local turn keys, with improved complete head/neck/bend drawings, but approximate path registration and an incorrectly exposed cream stripe on the upward-facing body.",
+    "Alexandre identified that the vertical body should show its back. V3 edits this in the artwork: the belly tapers out around the bend and is occluded under the North-facing vertical neck/body, while the side-facing jaw and horizontal underside remain cream. Raw generations retain low-alpha background artifacts. The exporter extracts eight alpha-at-least-220 foreground components and applies one common nearest scale, preserving originals and all generated candidates. It registers complete fronts from visually estimated landmarks, about three native pixels of uncertainty, and attaches a common tapered posterior far behind the skull. Static straight-body cuts are selected by contour/color agreement; the full painted head, bare neck and bend remain unchanged and are exported into complete frames.",
+    "Runtime contains one whole-frame sprite with no face crossfade, anatomy warp, separately fitted neck or garment. A shared travel parameter selects one of eight 320x176 frames at 12 keys per second at normal speed. Native-size and 2x views, original reference, pause, step, scrub, speed, restart and optional nonseamless repeat make the turn reviewable. The six-second native recording includes normal and quarter-speed passes with controls visible at 1040x720. Regular guide/artwork/native images and clips were shared during development.",
+    "An independent worker owned playback and its component/native checks; a separate read-only worker reviewed the source and assembled art. Their findings informed the shorter local sequence, explicit distinction between guide intentions and actual drawings, preservation of the whole front, and the need to review the final eye-to-crown change. The final v3 sheet has a substantial connected neck and green North back with no pale side stripe. Likeness, last eye occlusion, changing scale patterns and the posterior seam remain artistic review items.",
+    "All 18 existing Epsilon suites pass and the new component check passes 64 assertions. Final native readback preserves 51889 high-alpha source samples within 2/255 over the plum matte, with zero failures and maximum RGB error 0.001953125; the separate 73 opaque samples are exact. Paused pixels are identical. H.264 verification passes 144 PNGs, 24fps, six seconds, 1040x720 and a decoded proof. ZIP CRC and every source-frame SHA256 pass for all 240 native PNGs across the first and final recordings. The current native macOS Godot4.6.3 Compatibility/M1Pro workshop startup/process was verified.",
+    "This delivers the first bounded local-turn prototype, not the entire planned production snake system. The generated front does not exactly conform to the guide's 48px corner; nominal travel and intended anchors are not measured simulation occupancy. The shared posterior improves tail progression without proving exact full centerline length or continuous scale advection. Exact source-pixel likeness, artistic approval, extra occlusion inbetweens, a reusable all-direction shape library, S bends, short/long bodies, steering/collisions, growth, feeding, arena lighting and Web/phone validation remain separate milestones. No commit, push, deployment or external message was performed."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/charlie2d",
+    "epsilon/tests/test_charlie2d.gd",
+    "epsilon/tests/capture_charlie2d.gd",
+    "epsilon/tools/charlie_2d_guide.swift",
+    "epsilon/tools/charlie_2d_pack.swift",
+    "epsilon/tools/charlie_2d_probe.swift",
+    "epsilon/tools/charlie_2d_register.swift",
+    "epsilon/tools/charlie_2d_archive.py",
+    "epsilon/tools/launchers/Launch-charlie-2d.command",
+    "epsilon/art/sources/charlie-2d-master-v1",
+    "epsilon/art/exports/charlie-2d-master-v1",
+    "epsilon/art/previews/round-40-charlie-2d-master",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png",
+    "epsilon/art/source/round-36-belly-jaw-study/painted-target-v17.png"
+  ],
+  "related": [
+    {
+      "label": "Prototype, visual updates, checks and remaining limits",
+      "path": "epsilon/art/previews/round-40-charlie-2d-master/README.md"
+    },
+    {
+      "label": "Normal and quarter-speed native replay",
+      "path": "epsilon/art/previews/round-40-charlie-2d-master/turn-final-master-v3.mp4"
+    },
+    {
+      "label": "Open the 2D workshop",
+      "path": "epsilon/tools/launchers/Launch-charlie-2d.command"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-2d-master-v1 --scope 'epsilon/presentation/charlie2d/**' --scope 'epsilon/art/previews/round-40-charlie-2d-master/**' --scope 'epsilon/art/sources/charlie-2d-master-v1/**' --scope 'epsilon/art/exports/charlie-2d-master-v1/**' --scope 'epsilon/tools/charlie_2d_*' --scope 'epsilon/tools/launchers/Launch-charlie-2d.command' --scope 'epsilon/tests/*charlie2d*' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'epsilon/PRODUCTION.md' --scope 'history/entries/r24-04-charlie-2d-master-v1.json' --scope 'history/changes/r24-04-charlie-2d-master-v1.md' --scope 'CHANGELOG.md'",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_guide.swift",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_guide.swift --v2",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_pack.swift > epsilon/art/previews/round-40-charlie-2d-master/export-components-v1.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_probe.swift epsilon/art/sources/charlie-2d-master-v1/master-sheet-v2.png epsilon/art/previews/round-40-charlie-2d-master/raw-on-matte-v2.png",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_probe.swift epsilon/art/sources/charlie-2d-master-v1/master-sheet-v3.png epsilon/art/previews/round-40-charlie-2d-master/raw-on-matte-v3.png",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_register.swift > epsilon/art/previews/round-40-charlie-2d-master/register-v3.txt 2>&1",
+      "epsilon/tools/godot.sh --headless --path epsilon --editor --import --quit",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_charlie2d.gd > epsilon/art/previews/round-40-charlie-2d-master/component-v3.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie2d.gd --audio-driver Dummy -- --record --revision=final-master-v3 > epsilon/art/previews/round-40-charlie-2d-master/native-final-master-v3.txt 2>&1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-40-charlie-2d-master/engine-checks-v3 epsilon/tools/check_godot.sh > epsilon/art/previews/round-40-charlie-2d-master/suites-v3.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-charlie2d-final-master-v3 epsilon/art/previews/round-40-charlie-2d-master/turn-final-master-v3.mp4 24 > epsilon/art/previews/round-40-charlie-2d-master/encode-final-master-v3.txt 2>&1",
+      "python3 epsilon/tools/charlie_2d_archive.py > epsilon/art/previews/round-40-charlie-2d-master/archive-v3.txt",
+      "epsilon/tools/godot.sh --path epsilon --resolution 1200x1040 presentation/charlie2d/charlie_2d.tscn > epsilon/art/previews/round-40-charlie-2d-master/interactive-v3.txt 2>&1",
+      "ps -axo pid,etime,args | rg '[G]odot.*presentation/charlie2d/charlie_2d.tscn'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-2d-master-v1"
+    ],
+    "outcome": "All 18 existing Godot suites and 64 new component assertions pass. Final native high-alpha compositing, exact opaque pixels and pause checks pass. Six-second normal/slow native movie passes decoded duration/dimension/frame-rate proof; all 240 recorded PNGs pass archive CRC and source SHA256 checks. Native workshop startup and process verified on macOS Godot4.6.3/M1Pro. Independent visual review confirms the corrected North dorsal visibility and integrated bare neck; final likeness, eye occlusion, scale flow, exact rail and production/gameplay/platform acceptance remain unverified. The first archive build freezes the prototype source/media states. Factory verification identified the omitted new-study README snapshot; because existing artifact bindings are immutable, the guide is recorded in a separate new delivery entry rather than changing this frozen artifact list. Final history and factory verification follow that guide entry. Final delivery passes:119 generated pages,3526 immutable files,all135 changed maintained states covered; existing artifact bindings preserved."
+  }
+}

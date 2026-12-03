@@ -1,0 +1,24 @@
+{
+  "id": "r06-01-mechanisms-and-portals",
+  "order": "06.01",
+  "title": "Bridges, moving hazards, switches and portals",
+  "summary": "Explored timed obstacles and linked mechanisms for campaign routes.",
+  "details": [
+    "The visual proposal covered an opening bridge, patrolling creatures, rolling objects, switches, doors and a blue/orange portal pair, drawing on the earlier SINAPS portal idea.",
+    "Alexandre requested corrections to the rolling-object crossing and the tail’s blue-to-orange portal transit. Those limitations are preserved here rather than treating this board as an accepted mechanism implementation."
+  ],
+  "status": "revision-requested",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-06-mecanismes/**/*",
+    "epsilon/art/source/round-06-mecanismes/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Game design",
+      "path": "epsilon/GAME-DESIGN.md"
+    }
+  ]
+}

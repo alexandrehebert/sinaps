@@ -1,0 +1,15 @@
+Use case: stylized-concept
+Asset type: SINAPS Epsilon clearing biome food sprite source sheet, for subsequent measured export and art review.
+Primary request: Draw exactly eight different collectible foods in a clean 4-column by 2-row sprite sheet on a truly transparent background. High detail hand crafted pixel art fantasy RPG look, jewel-like natural materials and restrained highlights, rich readable silhouettes, no smooth vector/cartoon icons, no photorealism. Refined pixel texture inspired by the gameplay miniatures in the provided SINAPS boards. The boards are style references only; do not redraw their menus or snake. Food should belong to a lush blue-green forest clearing.
+Layout: wide 2:1 canvas preferably 1536x768. Eight equal invisible cells, generous empty gutters, one centered isolated object per cell. Everything including appendages fits inside central 55 percent of each cell width/height. Similar visual weight across all eight. Orthographic overhead / gently elevated top view, consistent upper-left soft light, restrained detached contact shadows. Transparent everywhere outside the objects; no checkerboard drawn, no grid, labels, text, scenery, props, frames or extra foods.
+Row 1 left to right:
+1 golden cricket: ochre gold folded rear legs, short readable antennae, small dark back;
+2 green rose chafer beetle: compact broad emerald oval shell edged copper, tiny six legs;
+3 pink earthworm: short pink segmented S curve, natural tapered ends;
+4 cream caterpillar: short plump segmented ivory body, brown rounded head, tiny tucked feet.
+Row 2 left to right:
+5 hazel snail: round warm brown spiral shell, cream foot and two short antennae;
+6 brown mouse: compact chestnut body, two round ears, cream underside, tiny feet, tail folded tight alongside the body; calm resting pose with eye visible, not a dead animal;
+7 wild strawberry: single heart-shaped red berry, delicate gold seeds and small green calyx;
+8 blackberry: one compact dark purple aggregate berry, distinct round drupelets, tiny muted leaf.
+Constraints: Each is a harmless stationary collectible with no violence. No blood, bite damage, weapons, poison symbols, shine stars, halos or magic beams. Eight unique silhouettes, not recolors. Comparable scales inside uniform cells; mouse and snail cannot be huge. Do not add a ninth food. Pixel edges and subtly rich material shading, consistent visual language.

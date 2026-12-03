@@ -1,0 +1,62 @@
+{
+  "id": "r21-15-snake-shared-bandana-master-v14",
+  "order": "21.15",
+  "title": "Snake v14: author the bandana with the head and repair the bare throat join",
+  "summary": "Split 32 assembled head/neck/bandana masters into registered layers, select clear authored frames, and fit the belly light into the throat.",
+  "details": [
+    "Alexandre rejected v13 and supplied examples of fabric crossing the skull, poor neck wrapping, a pale patch beneath the bare rear skull and misaligned belly/throat light. V13 is now marked rejected; its frozen snapshots remain unchanged. Passing numeric attachment checks had not established a good-looking garment.",
+    "The built-in ImageGen tool dressed a registered sheet of all 32 head-and-short-neck poses as assembled paintings. The exact prompt, input templates, original generated output and supplied feedback screenshots are retained. Because generation changed the heads' scale slightly, the exporter registers each assembled source head to its original head canvas before extracting the coral fabric, dark outline and gold embroidery. The original head pixels are retained. Raw canonical masters are reconstructed from those original heads and the extracted cloth; visual fit after calibration remains a separate review.",
+    "Every cloth pose shares the matching head ID, 160 x 160 canvas, pivot and transform. The independent collar geometry, socket offsets, width fitting, rim deformation and sway are removed. The renderer selects one authored directional frame while socket/muzzle geometry and residual rotation stay continuous. A retained alpha-crossfade trial made intermediate painted heads muddy; artwork blending is disabled in the final review. The shader still assembles skin and fabric per pose before its optional neighboring blend, with native GPU checks for source order, partial alpha and cloth color protection.",
+    "The body ribbon remains the exposed neck, retaining its longitudinal UV phase and alpha silhouette. A local dorsal projection removes the pale rear U without changing the established projection elsewhere on the body. A local transverse profile remap broadens the existing belly band toward the throat. Native East body cream spans y66-77 versus throat y64-77: the lower edge matches exactly and centers differ by 1 px. West spans y70-75 versus y68-73: boundaries and centers differ by 2 px. The strict check requires both boundaries and center within 2 px, so the remaining difference is explicit rather than presented as a perfect join.",
+    "All 17 Godot suites pass, including 1,944 shared-pose states, 752 view boundaries, 408 garment visibility states, 183 joins, 819,200 reconstructed RGBA pixels within one byte, 1,081 rig states and 2,018 exact approved East pixels. Five native GPU composition cases pass. Final native captures cover 64 authored/midpoint headings and 123 curved, feeding and short-body states; every state has visible cloth and a bare skull/body overlap, with zero changes across 128,873 protected face/muzzle samples. A separate bare-neck capture covers 32 headings.",
+    "Native direction and curved-path sheets, the decoded movie proof and representative final replay frames were inspected. The final replay records both turn orders with feeding, growth and the stopped hold. Directional frame transitions remain discrete, cloth has no secondary sway, and visual approval, live steering/collision integration, packaged Web and phone acceptance remain open. Temporary PNG movie frames are encoding intermediates; native sheets, both encoded replays, decoded proofs and reports are retained. The earlier extraction, shader and crossfade trials are preserved separately. A mistaken capture into the old v11 working folder was copied into this revision's early-native files and the old working files were restored byte-for-byte from their pre-task archived hashes.",
+    "Independent workers reviewed and implemented distinct runtime/test and bare-neck shader lots; the coordinator integrated them, reviewed native evidence, ran the full suite, updated design guides and owns this history entry. No commit, push or deployment was requested or performed."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/presentation/snake_neck.gdshader",
+    "epsilon/presentation/snake_skin.gdshader",
+    "epsilon/presentation/snake_skin_palette.gdshaderinc",
+    "epsilon/tests/test_snake_rig.gd",
+    "epsilon/tests/test_snake_skin_cloth.gd",
+    "epsilon/tests/test_snake_approved_head.gd",
+    "epsilon/tests/capture_bandana_master.gd",
+    "epsilon/tests/capture_bandana_master_blend.gd",
+    "epsilon/tests/capture_bandana_master_neck.gd",
+    "epsilon/tools/prepare_bandana_master.gd",
+    "epsilon/tools/pack_bandana_master.gd",
+    "epsilon/art/exports/snake-bandana-v14",
+    "epsilon/art/source/round-33-bandana-master",
+    "epsilon/art/previews/round-33-bandana-master",
+    "epsilon/art/previews/round-33-bandana-master/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/ART-DIRECTION.md",
+    "docs/decisions/0002-shared-charlie-poses.md",
+    "history/entries/r21-14-snake-bandana-head-lock-v13.json"
+  ],
+  "related": [
+    {"label": "Current shared-pose review and reproduction", "path": "epsilon/art/previews/round-33-bandana-master/README.md"},
+    {"label": "Shared-pose architecture decision", "path": "docs/decisions/0002-shared-charlie-poses.md"}
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --path epsilon --script res://tools/prepare_bandana_master.gd --audio-driver Dummy",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/pack_bandana_master.gd",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-33-bandana-master/engine-checks epsilon/tools/check_godot.sh > /tmp/sinaps-bandana-master-final-suite-v14.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_bandana_master_blend.gd --audio-driver Dummy",
+      "SINAPS_NECK_CAPTURE_REVISION=verified-v14 epsilon/tools/godot.sh --path epsilon --script res://tests/capture_bandana_master_neck.gd --audio-driver Dummy",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_bandana_master.gd --audio-driver Dummy -- --record",
+      "SWIFT_MODULECACHE_PATH=/tmp/sinaps-bandana-swift-cache swift -module-cache-path /tmp/sinaps-bandana-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-bandana-master-v14 epsilon/art/previews/round-33-bandana-master/bandana-turns-v14.mp4 24",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py' > epsilon/art/previews/round-33-bandana-master/history-tool-tests.txt 2>&1",
+      "python3 -m unittest discover -s tools -p 'test_*.py' > epsilon/art/previews/round-33-bandana-master/factory-tool-tests.txt 2>&1",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session bandana-shared-master-v14"
+    ],
+    "outcome": "All 17 Godot suites, 187 final native combined poses, 32 bare-neck headings, five native GPU compositor cases and 27 history/factory tooling tests passed. Final and rejected-trial H.264 replays each contain 876 frames at 640 x 320, 24 fps and 36.5 seconds, with duration/dimensions/decoded proof verified. Original approved East pixels remain exact. Native profile cream boundaries and center are within 2 px; this is not perfect all-pose alignment or artistic approval. Directional artwork changes discretely without crossfade or secondary cloth sway. Native checks ran on macOS Godot 4.6.3 outside the restricted sandbox at the approved 48 px cell scale. History build and the scoped factory gate passed; live steering, packaged Web and real-phone validation remain open."
+  }
+}

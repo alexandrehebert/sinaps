@@ -1,0 +1,10 @@
+PASS clearing: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/clearing-food-v1/clearing-food-atlas.json]
+PASS twilight_forest: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/twilight_forest-food-v2/food-atlas.json]
+PASS desert: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/desert-food-v1/food-atlas.json]
+PASS ice: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/ice-food-v2/food-atlas.json]
+PASS marsh: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/marsh-food-v2/food-atlas.json]
+PASS crystal_cave: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/crystal_cave-food-v2/food-atlas.json]
+PASS volcano: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/volcano-food-v2/food-atlas.json]
+PASS sunken_ruins: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/sunken_ruins-food-v2/food-atlas.json]
+PASS tropical: 8 files, alpha envelope ≤28 px, anchors, regions and common effect. [art/exports/tropical-food-v1/food-atlas.json]
+PASS: 72 exported foods across 9 biomes. Art, animations and engine behavior require their own review.

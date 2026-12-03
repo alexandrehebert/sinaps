@@ -1,0 +1,26 @@
+{
+  "id": "r17-46-reference-pose-v7",
+  "order": "17.46",
+  "title": "Moss variation across tile joints — v7",
+  "summary": "Added more moss motifs, including clumps spanning the corners of two, three or four floor tiles.",
+  "details": [
+    "This page retains every available capture with this matched-pose version suffix. The camera, arena crop and grid scale allow comparison with the first illustration.",
+    "The measured illustration layout is a visual comparison setup. Its food coordinates and curved route are distinct from the cell-centered placements required by the later moving study.",
+    "The current moss atlas has eight 32 × 32 px motifs registered around a shared tile joint. Floor variants remain registered on the 48 px grid."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/reference-pose/*-v7.png",
+    "epsilon/art/source/round-17-arena/tiles/moss/**/*",
+    "epsilon/art/exports/arena-review-v4/moss/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

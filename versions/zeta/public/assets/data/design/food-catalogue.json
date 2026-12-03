@@ -1,0 +1,1084 @@
+{
+  "schema_version": 1,
+  "status": "review_loaded_not_gameplay_integrated",
+  "effects": {
+    "standard_growth": {
+      "score_delta": 1,
+      "length_delta": 1
+    }
+  },
+  "target_unique_foods_per_produced_biome": 8,
+  "biomes": [
+    {
+      "id": "clearing",
+      "name_fr": "Clairière",
+      "production_scope": "initial_candidate",
+      "foods": [
+        {
+          "id": "cricket_gold",
+          "name_fr": "Grillon doré",
+          "category": "insect",
+          "silhouette_fr": "Pattes repliées et longues antennes",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": "food_cricket",
+          "static_export": {
+            "manifest": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+            "frame": "cricket_gold"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "chafer_green",
+          "name_fr": "Cétoine verte",
+          "category": "insect",
+          "silhouette_fr": "Ovale large, reflet vert bordé de cuivre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+            "frame": "chafer_green"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "earthworm",
+          "name_fr": "Ver de terre",
+          "category": "invertebrate",
+          "silhouette_fr": "Petit S rose segmenté",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+            "frame": "earthworm"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "caterpillar_cream",
+          "name_fr": "Chenille crème",
+          "category": "insect",
+          "silhouette_fr": "Chapelet court avec tête sombre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+            "frame": "caterpillar_cream"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "snail_hazel",
+          "name_fr": "Escargot noisette",
+          "category": "invertebrate",
+          "silhouette_fr": "Coquille ronde et pied clair",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+            "frame": "snail_hazel"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "mouse_brown",
+          "name_fr": "Souris brune",
+          "category": "small_prey",
+          "silhouette_fr": "Corps rond, grandes oreilles et queue repliée",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+            "frame": "mouse_brown"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "wild_strawberry",
+          "name_fr": "Fraise des bois",
+          "category": "fruit",
+          "silhouette_fr": "Cœur rouge et petit calice vert",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+            "frame": "wild_strawberry"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "blackberry",
+          "name_fr": "Mûre",
+          "category": "fruit",
+          "silhouette_fr": "Grappe compacte violette aux grains lisibles",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+            "frame": "blackberry"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "twilight_forest",
+      "name_fr": "Forêt crépusculaire",
+      "production_scope": "initial_candidate",
+      "foods": [
+        {
+          "id": "moth_ivory",
+          "name_fr": "Papillon de nuit ivoire",
+          "category": "insect",
+          "silhouette_fr": "Ailes triangulaires repliées",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/twilight_forest-food-v2/food-atlas.json",
+            "frame": "moth_ivory"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "cockchafer_bronze",
+          "name_fr": "Hanneton bronze",
+          "category": "insect",
+          "silhouette_fr": "Carapace bombée et antennes en éventail",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/twilight_forest-food-v2/food-atlas.json",
+            "frame": "cockchafer_bronze"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "woodlouse_slate",
+          "name_fr": "Cloporte ardoise",
+          "category": "invertebrate",
+          "silhouette_fr": "Ovale aplati à bandes claires",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/twilight_forest-food-v2/food-atlas.json",
+            "frame": "woodlouse_slate"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "slug_amber",
+          "name_fr": "Limace ambrée",
+          "category": "invertebrate",
+          "silhouette_fr": "Goutte allongée sans coquille",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/twilight_forest-food-v2/food-atlas.json",
+            "frame": "slug_amber"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "shrew_russet",
+          "name_fr": "Musaraigne rousse",
+          "category": "small_prey",
+          "silhouette_fr": "Museau pointu et corps effilé",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/twilight_forest-food-v2/food-atlas.json",
+            "frame": "shrew_russet"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "mouse_chestnut",
+          "name_fr": "Souris châtaigne",
+          "category": "small_prey",
+          "silhouette_fr": "Oreilles rondes et ventre crème",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/twilight_forest-food-v2/food-atlas.json",
+            "frame": "mouse_chestnut"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "blueberry",
+          "name_fr": "Myrtille",
+          "category": "fruit",
+          "silhouette_fr": "Baie bleue ronde à petite couronne",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/twilight_forest-food-v2/food-atlas.json",
+            "frame": "blueberry"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "rosehip",
+          "name_fr": "Cynorhodon",
+          "category": "fruit",
+          "silhouette_fr": "Petit fuseau rouge orangé à bout sombre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/twilight_forest-food-v2/food-atlas.json",
+            "frame": "rosehip"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "desert",
+      "name_fr": "Désert",
+      "production_scope": "initial_candidate",
+      "foods": [
+        {
+          "id": "beetle_copper",
+          "name_fr": "Scarabée cuivré",
+          "category": "insect",
+          "silhouette_fr": "Carapace large, contour brun froid",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": "food_beetle",
+          "static_export": {
+            "manifest": "art/exports/desert-food-v1/food-atlas.json",
+            "frame": "beetle_copper"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "locust_pale",
+          "name_fr": "Criquet pâle",
+          "category": "insect",
+          "silhouette_fr": "Dos sombre, grandes pattes repliées",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/desert-food-v1/food-atlas.json",
+            "frame": "locust_pale"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "mealworm_sand",
+          "name_fr": "Ver de farine",
+          "category": "insect",
+          "silhouette_fr": "Petit croissant segmenté couleur miel",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/desert-food-v1/food-atlas.json",
+            "frame": "mealworm_sand"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "mouse_sand",
+          "name_fr": "Souris des sables",
+          "category": "small_prey",
+          "silhouette_fr": "Oreilles larges, ventre blanc et queue rentrée",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/desert-food-v1/food-atlas.json",
+            "frame": "mouse_sand"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "gecko_dune",
+          "name_fr": "Petit gecko des dunes",
+          "category": "small_prey",
+          "silhouette_fr": "Quatre pattes écartées et queue enroulée",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/desert-food-v1/food-atlas.json",
+            "frame": "gecko_dune"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "date",
+          "name_fr": "Datte",
+          "category": "fruit",
+          "silhouette_fr": "Ovale brun luisant avec sillon central",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/desert-food-v1/food-atlas.json",
+            "frame": "date"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "prickly_pear",
+          "name_fr": "Figue de Barbarie",
+          "category": "fruit",
+          "silhouette_fr": "Fruit magenta arrondi, points crème",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/desert-food-v1/food-atlas.json",
+            "frame": "prickly_pear"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "fig_desert",
+          "name_fr": "Figue du désert",
+          "category": "fruit",
+          "silhouette_fr": "Poire violette courte à col étroit",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/desert-food-v1/food-atlas.json",
+            "frame": "fig_desert"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "ice",
+      "name_fr": "Glace",
+      "production_scope": "initial_candidate",
+      "foods": [
+        {
+          "id": "fish_silver",
+          "name_fr": "Poisson argenté",
+          "category": "small_prey",
+          "silhouette_fr": "Fuseau argenté, œil sombre et queue ouverte",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": "food_fish",
+          "static_export": {
+            "manifest": "art/exports/ice-food-v2/food-atlas.json",
+            "frame": "fish_silver"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "shrimp_pink",
+          "name_fr": "Crevette rose",
+          "category": "crustacean",
+          "silhouette_fr": "Croissant rose pâle segmenté",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/ice-food-v2/food-atlas.json",
+            "frame": "shrimp_pink"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "moth_frost",
+          "name_fr": "Papillon du givre",
+          "category": "insect",
+          "silhouette_fr": "Ailes bleu nuit bordées de crème",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/ice-food-v2/food-atlas.json",
+            "frame": "moth_frost"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "vole_tundra",
+          "name_fr": "Campagnol de toundra",
+          "category": "small_prey",
+          "silhouette_fr": "Petit volume brun trapu à oreilles courtes",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/ice-food-v2/food-atlas.json",
+            "frame": "vole_tundra"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "grub_white",
+          "name_fr": "Larve ivoire",
+          "category": "insect",
+          "silhouette_fr": "C blanc cassé et tête brune",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/ice-food-v2/food-atlas.json",
+            "frame": "grub_white"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "lingonberry",
+          "name_fr": "Airelle rouge",
+          "category": "fruit",
+          "silhouette_fr": "Petite baie rouge et feuille sombre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/ice-food-v2/food-atlas.json",
+            "frame": "lingonberry"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "cloudberry",
+          "name_fr": "Plaquebière",
+          "category": "fruit",
+          "silhouette_fr": "Grappe ambrée aux gros grains",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/ice-food-v2/food-atlas.json",
+            "frame": "cloudberry"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "crab_frost",
+          "name_fr": "Crabe du givre — fantaisie",
+          "category": "crustacean",
+          "silhouette_fr": "Coque indigo et deux pinces claires",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/ice-food-v2/food-atlas.json",
+            "frame": "crab_frost"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "marsh",
+      "name_fr": "Marais",
+      "production_scope": "exploratory",
+      "foods": [
+        {
+          "id": "dragonfly_copper",
+          "name_fr": "Libellule cuivrée",
+          "category": "insect",
+          "silhouette_fr": "Quatre ailes courtes et abdomen replié",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/marsh-food-v2/food-atlas.json",
+            "frame": "dragonfly_copper"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "water_beetle",
+          "name_fr": "Dytique",
+          "category": "insect",
+          "silhouette_fr": "Ovale noir olive bordé d’or",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/marsh-food-v2/food-atlas.json",
+            "frame": "water_beetle"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "leech_plum",
+          "name_fr": "Sangsue prune",
+          "category": "invertebrate",
+          "silhouette_fr": "Ruban court courbé et bouts arrondis",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/marsh-food-v2/food-atlas.json",
+            "frame": "leech_plum"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "slug_reed",
+          "name_fr": "Limace des roseaux",
+          "category": "invertebrate",
+          "silhouette_fr": "Goutte ocre avec deux antennes courtes",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/marsh-food-v2/food-atlas.json",
+            "frame": "slug_reed"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "snail_pond",
+          "name_fr": "Escargot d’étang",
+          "category": "invertebrate",
+          "silhouette_fr": "Coquille pointue et pied crème",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/marsh-food-v2/food-atlas.json",
+            "frame": "snail_pond"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "cricket_olive",
+          "name_fr": "Criquet olive",
+          "category": "insect",
+          "silhouette_fr": "Pattes anguleuses et dos crème",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/marsh-food-v2/food-atlas.json",
+            "frame": "cricket_olive"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "marsh_berry",
+          "name_fr": "Baie des marais — fantaisie",
+          "category": "fruit",
+          "silhouette_fr": "Trois baies roses sur un calice compact",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/marsh-food-v2/food-atlas.json",
+            "frame": "marsh_berry"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "crayfish_ochre",
+          "name_fr": "Petite écrevisse ocre",
+          "category": "crustacean",
+          "silhouette_fr": "Queue éventail et pinces serrées",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/marsh-food-v2/food-atlas.json",
+            "frame": "crayfish_ochre"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "crystal_cave",
+      "name_fr": "Caverne de cristaux",
+      "production_scope": "exploratory",
+      "foods": [
+        {
+          "id": "larva_cave",
+          "name_fr": "Larve de caverne",
+          "category": "insect",
+          "silhouette_fr": "Segments ivoire, tête ambrée",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/crystal_cave-food-v2/food-atlas.json",
+            "frame": "larva_cave"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "cricket_cave",
+          "name_fr": "Grillon cavernicole",
+          "category": "insect",
+          "silhouette_fr": "Corps brun pâle, pattes sombres",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/crystal_cave-food-v2/food-atlas.json",
+            "frame": "cricket_cave"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "beetle_amber",
+          "name_fr": "Scarabée ambré",
+          "category": "insect",
+          "silhouette_fr": "Carapace ovale orange translucide",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/crystal_cave-food-v2/food-atlas.json",
+            "frame": "beetle_amber"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "moth_cave",
+          "name_fr": "Papillon des cavernes",
+          "category": "insect",
+          "silhouette_fr": "Ailes rondes crème à ocelles prune",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/crystal_cave-food-v2/food-atlas.json",
+            "frame": "moth_cave"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "snail_pearl",
+          "name_fr": "Escargot nacré",
+          "category": "invertebrate",
+          "silhouette_fr": "Spirale claire avec contour aubergine",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/crystal_cave-food-v2/food-atlas.json",
+            "frame": "snail_pearl"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "mushroom_moon",
+          "name_fr": "Champignon-lune — fantaisie",
+          "category": "fantasy_food",
+          "silhouette_fr": "Chapeau en demi-lune, pied court",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/crystal_cave-food-v2/food-atlas.json",
+            "frame": "mushroom_moon"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "crystal_berry",
+          "name_fr": "Baie de cristal — fantaisie",
+          "category": "fruit",
+          "silhouette_fr": "Fruit facetté rosé avec calice organique",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/crystal_cave-food-v2/food-atlas.json",
+            "frame": "crystal_berry"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "worm_pale",
+          "name_fr": "Ver pâle",
+          "category": "invertebrate",
+          "silhouette_fr": "S fin ivoire à bouts cuivrés",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/crystal_cave-food-v2/food-atlas.json",
+            "frame": "worm_pale"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "volcano",
+      "name_fr": "Volcan",
+      "production_scope": "exploratory",
+      "foods": [
+        {
+          "id": "beetle_basalt",
+          "name_fr": "Scarabée de basalte — fantaisie",
+          "category": "insect",
+          "silhouette_fr": "Coque noire à liseré cuivré",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/volcano-food-v2/food-atlas.json",
+            "frame": "beetle_basalt"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "cricket_ash",
+          "name_fr": "Criquet des cendres — fantaisie",
+          "category": "insect",
+          "silhouette_fr": "Pattes repliées grises et dos crème",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/volcano-food-v2/food-atlas.json",
+            "frame": "cricket_ash"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "larva_amber",
+          "name_fr": "Larve ambrée — fantaisie",
+          "category": "insect",
+          "silhouette_fr": "Corps miel segmenté et tête sombre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/volcano-food-v2/food-atlas.json",
+            "frame": "larva_amber"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "moth_obsidian",
+          "name_fr": "Papillon d’obsidienne — fantaisie",
+          "category": "insect",
+          "silhouette_fr": "Ailes crème à grand motif noir",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/volcano-food-v2/food-atlas.json",
+            "frame": "moth_obsidian"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "snail_rock",
+          "name_fr": "Escargot des roches — fantaisie",
+          "category": "invertebrate",
+          "silhouette_fr": "Coquille beige anguleuse et pied sombre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/volcano-food-v2/food-atlas.json",
+            "frame": "snail_rock"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "gecko_ash",
+          "name_fr": "Gecko des cendres — fantaisie",
+          "category": "small_prey",
+          "silhouette_fr": "Silhouette gris clair, queue enroulée",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/volcano-food-v2/food-atlas.json",
+            "frame": "gecko_ash"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "ember_berry",
+          "name_fr": "Baie de braise — fantaisie",
+          "category": "fruit",
+          "silhouette_fr": "Baie bordeaux à calice ivoire, sans halo",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/volcano-food-v2/food-atlas.json",
+            "frame": "ember_berry"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "smoke_fig",
+          "name_fr": "Figue fumée — fantaisie",
+          "category": "fruit",
+          "silhouette_fr": "Poire prune mate, petit col crème",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/volcano-food-v2/food-atlas.json",
+            "frame": "smoke_fig"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "sunken_ruins",
+      "name_fr": "Ruines englouties",
+      "production_scope": "exploratory",
+      "foods": [
+        {
+          "id": "crab_ochre",
+          "name_fr": "Crabe ocre",
+          "category": "crustacean",
+          "silhouette_fr": "Corps large et pinces compactes",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+            "frame": "crab_ochre"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "shrimp_coral",
+          "name_fr": "Crevette corail",
+          "category": "crustacean",
+          "silhouette_fr": "Croissant corail avec queue éventail",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+            "frame": "shrimp_coral"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "fish_turquoise",
+          "name_fr": "Poisson turquoise",
+          "category": "small_prey",
+          "silhouette_fr": "Fuseau bleu à ventre crème et nageoire ocre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+            "frame": "fish_turquoise"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "eel_ribbon",
+          "name_fr": "Petite anguille",
+          "category": "small_prey",
+          "silhouette_fr": "Ruban brun doré replié en boucle",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+            "frame": "eel_ribbon"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "cockle_cream",
+          "name_fr": "Coque crème",
+          "category": "invertebrate",
+          "silhouette_fr": "Coquillage éventail à côtes sombres",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+            "frame": "cockle_cream"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "hermit_crab",
+          "name_fr": "Bernard-l’ermite",
+          "category": "crustacean",
+          "silhouette_fr": "Coquille spiralée avec petites pinces",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+            "frame": "hermit_crab"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "sea_slug",
+          "name_fr": "Limace de mer",
+          "category": "invertebrate",
+          "silhouette_fr": "Ovale violet à deux cornes jaunes",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+            "frame": "sea_slug"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "sea_grapes",
+          "name_fr": "Raisin de mer — fantaisie",
+          "category": "fantasy_food",
+          "silhouette_fr": "Courte grappe de perles vert clair",
+          "effect_id": "standard_growth",
+          "asset_status": "static_retouch_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+            "frame": "sea_grapes"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "tropical",
+      "name_fr": "Tropical",
+      "production_scope": "exploratory",
+      "foods": [
+        {
+          "id": "banana",
+          "name_fr": "Banane",
+          "category": "fruit",
+          "silhouette_fr": "Croissant jaune à deux extrémités brunes",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": "food_banana",
+          "static_export": {
+            "manifest": "art/exports/tropical-food-v1/food-atlas.json",
+            "frame": "banana"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "mango",
+          "name_fr": "Mangue",
+          "category": "fruit",
+          "silhouette_fr": "Ovale asymétrique orange et rose",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/tropical-food-v1/food-atlas.json",
+            "frame": "mango"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "papaya",
+          "name_fr": "Papaye",
+          "category": "fruit",
+          "silhouette_fr": "Moitié orange avec graines noires stylisées",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/tropical-food-v1/food-atlas.json",
+            "frame": "papaya"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "pineapple",
+          "name_fr": "Petit ananas",
+          "category": "fruit",
+          "silhouette_fr": "Ovale doré quadrillé et couronne courte",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/tropical-food-v1/food-atlas.json",
+            "frame": "pineapple"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "passion_fruit",
+          "name_fr": "Fruit de la passion",
+          "category": "fruit",
+          "silhouette_fr": "Demi-sphère violette au cœur jaune",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/tropical-food-v1/food-atlas.json",
+            "frame": "passion_fruit"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "coconut",
+          "name_fr": "Noix de coco",
+          "category": "fruit",
+          "silhouette_fr": "Demi-coque brune et disque crème",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/tropical-food-v1/food-atlas.json",
+            "frame": "coconut"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "beetle_tropical",
+          "name_fr": "Scarabée tropical",
+          "category": "insect",
+          "silhouette_fr": "Carapace bleu pétrole bordée de cuivre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/tropical-food-v1/food-atlas.json",
+            "frame": "beetle_tropical"
+          },
+          "animation_status": "brief_only_not_delivered"
+        },
+        {
+          "id": "katydid_tropical",
+          "name_fr": "Sauterelle tropicale",
+          "category": "insect",
+          "silhouette_fr": "Dos vert clair en feuille et pattes ocre",
+          "effect_id": "standard_growth",
+          "asset_status": "static_export_art_review_pending",
+          "pilot_frame": null,
+          "static_export": {
+            "manifest": "art/exports/tropical-food-v1/food-atlas.json",
+            "frame": "katydid_tropical"
+          },
+          "animation_status": "brief_only_not_delivered"
+        }
+      ]
+    }
+  ]
+}

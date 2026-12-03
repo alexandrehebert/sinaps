@@ -1,0 +1,63 @@
+{
+  "id": "r24-27-charlie-driven-tail-v1",
+  "order": "24.27",
+  "title": "Charlie tail lags behind body bends and catches up with a soft recoil",
+  "summary": "Replace the self-propelled irregular swing with a causal damped response to the occupied body, retaining the rounded floor-seated tip.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre found that the independently phased tail swing looked as if the tail moved by itself. The new presentation follows the body like a soft slingshot: resist a bend briefly, catch up, recoil gently and settle. Remove the tail noise and independent sinusoid while retaining the quiet body wave, source artwork, rounded cap, logical rail and exact head timing. No new bitmap artwork or prompts were used.",
+    "A new tail-dynamics module samples the occupied body at its adaptive taper root. A clamped 24 px body chord supplies heading; the body-only organic sample supplies lateral offset and slope. Historical accepted growth is reconstructed without seeking or mutating the path. Changes in heading/offset feed the residual of a damped spring (11/s angular frequency, damping0.52, heading lever at most14px). Fixed60Hz elapsed-time reconstruction gives causal lag/recoil and frame-order-independent pause/seek; a stopped driver decays during the route-end hold. Three seconds of history bounds work, omitting only exponentially negligible residuals. No tail-response feedback or per-frame RNG is used.",
+    "The response is calculated once per rig refresh, smoothly limited to7px and distributed from the free tip into the adaptive taper, with existing length/corner attenuation and the complete final24px skull overlap fixed. The lateral displacement stays on the floor, and the shared shadow consumes that same offset. Logical occupancy and growth holds remain unchanged. This is a damped visual response rather than full mass-chain physics or accepted production collision clearance.",
+    "Final actual-mesh verification passes12,091,441 checks over7,566 poses and3,062,874 triangles, zero reversed/degenerate triangles and exact ground/head attachment. It covers12 routes, five lengths, eight ordered cardinal turns,0/6/12px lift, organic-on/off tight bends, pause and seek. Map integration passes226,887checks/495poses/204,435triangles; all18 required Godot suites pass.",
+    "The final causal math check passes1,882 assertions: no anticipation before the occupied root section bends, mirrored turn response, peaklag−3.898px/recoil+0.637px, straightdriver below0.284px, maximum60Hzstep0.259px, stopped settling, exact seek/pause, fixed skull overlap and spatial derivative error below0.000016. Growth/toggle checks pass; all72 protected artwork/head/path/profile/shader states match the starting hashes. Independent read-only source/native review passes. Its separate dense mathematical reproduction supports continuity but is not another engine/device execution.",
+    "The initial instantaneous-tangent/18px-lever trial exceeded the chosen0.7px60Hz step limit at0.880px. Exact trial sources, failed math log/report, native frames and passing trial geometry are retained. Smoothing the driver to the occupied chord and reducing its lever to14px lowers the measured maximum step to0.258px without relaxing the threshold. Intermediate nativeafter-v2 footage acquired a yellow grid overlay; retained alongside its composite, it is superseded by clean after-v3 with desktop/GUI input disabled and per-frame grid/guide assertions.",
+    "The final ten-second native movie places previous motion left and body-driven motion right, with actual-speed native map crops above and fixed-ground-reference nearest2x tail details below. Two matched five-second segments show a straight start into a bend and the opposite turn. Tail displacement ranges approximately−4.00..+4.04px, height remains0, and pause/seek are pixel-exact. All1,680 before/intermediate/final/composite PNGs are CRC/SHA256 archived. H264 dimensions768×384,24fps,10.000s and independent decoded proof pass. Native platform: macOS Godot4.6.3 Compatibility/AppleM1Pro.",
+    "Maintained guides and plan now describe body-driven lag and supersede the independent irregular swing. Unrelated bandana/shadow/outline work and immutable older assets remain preserved. Artistic naturalness, exact original artwork likeness, live gameplay steering/feeding/clearance and Web/phone verification remain separate. No commit, push, deployment or external message was performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_organic_motion.gd",
+    "epsilon/presentation/charlie2d/head_led_tail_dynamics.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/tests/test_driven_tail.gd",
+    "epsilon/tests/capture_driven_tail.gd",
+    "epsilon/art/previews/round-57-charlie-driven-tail",
+    "epsilon/art/previews/round-57-charlie-driven-tail/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md"
+  ],
+  "related": [
+    {
+      "label": "Previous left / body-driven right: native movie",
+      "path": "epsilon/art/previews/round-57-charlie-driven-tail/tail-driven-before-after-v1.mp4"
+    },
+    {
+      "label": "Clean matched comparison",
+      "path": "epsilon/art/previews/round-57-charlie-driven-tail/comparison-frame-048-v3.png"
+    },
+    {
+      "label": "Review and verification",
+      "path": "epsilon/art/previews/round-57-charlie-driven-tail/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-driven-tail-v1 --scope 'epsilon/presentation/charlie2d/head_led_organic_motion.gd' --scope 'epsilon/presentation/charlie2d/head_led_rig.gd' --scope 'epsilon/presentation/charlie2d/head_led_tail_dynamics.gd*' --scope 'epsilon/tests/*driven_tail*' --scope 'epsilon/art/previews/round-57-charlie-driven-tail/**' --scope 'epsilon/README.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'history/entries/r24-27-charlie-driven-tail-v1.json'",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_driven_tail.gd -- --revision=before-v1 (also after-v1, after-v2, final clean after-v3)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_driven_tail.gd -- --revision=v1 (trial) and --revision=v2 (final)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-57-charlie-driven-tail/check-drive.gd (trial v1 fails temporal-step limit; corrected v2 passes)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-57-charlie-driven-tail/check-growth.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-57-charlie-driven-tail/map-integration-check.gd -- --revision=map-v1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-57-charlie-driven-tail/engine-checks-v1 epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-57-charlie-driven-tail/assemble-motion.gd (also assemble-motion-v2.gd and final assemble-motion-v3.gd)",
+      "python3 epsilon/art/previews/round-57-charlie-driven-tail/archive-frames.py",
+      "swift -module-cache-path /tmp/sinaps-driven-tail-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-driven-tail-comparison-v3 epsilon/art/previews/round-57-charlie-driven-tail/tail-driven-before-after-v1.mp4 24 (outside sandbox)",
+      "Python SHA256 comparison of72 protected source states to task starting hashes; parsed final JSON reports and verified all18 suite logs clean",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-driven-tail-v1"
+    ],
+    "outcome": "PASS final engine/geometry/map/causality/growth/toggle/source checks; all18 required Godot suites; independent read-only review; clean native240-frame before/after capture, exactpause/seek, zero tail height; all1680 PNGs CRC/SHA256 archived; ten-second H264 dimensions/fps/duration/decodedproof pass. Initial temporal-step failure and contaminated intermediate media retained. Native macOS only; artistic approval, live gameplay and Web/phone remain open. History build and scoped factory gate verify delivery."
+  }
+}

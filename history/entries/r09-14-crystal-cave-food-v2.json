@@ -1,0 +1,25 @@
+{
+  "id": "r09-14-crystal-cave-food-v2",
+  "order": "09.14",
+  "title": "Crystal Cave food retouch v2",
+  "summary": "Refined the resting moth, rounded berry and slender worm.",
+  "details": [
+    "The requested changes folded the moth wings, replaced the strawberry-like fruit with a round blue-violet faceted berry, and made the pale worm more slender than the larva.",
+    "The source and exact edit prompt, re-exported atlas, individual drawings and review board are retained as this version. The prompt requested preserving the other foods; no pixel-identical preservation is inferred from that instruction."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/crystal_cave/*-v2.*",
+    "epsilon/art/previews/round-09-biome-food/crystal_cave/food-check-v2.png",
+    "epsilon/art/exports/crystal_cave-food-v2/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

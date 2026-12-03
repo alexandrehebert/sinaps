@@ -1,0 +1,23 @@
+{
+  "id": "r17-03-wall-floor-contact",
+  "order": "17.03",
+  "title": "Wall-to-floor seam and contact pass",
+  "summary": "Reviewed dark vertical seams and tightened the contact between painted walls and neighboring floor tiles.",
+  "details": [
+    "The user noticed a dark line at the right edge of some walls, possibly caused by overlapping wall and tile borders. The newer contact pass reduced the effect.",
+    "These native captures and wall-kit comparisons document that investigation. Later wall-base and shadow changes have their own matched-pose pages."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/engine-contact/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

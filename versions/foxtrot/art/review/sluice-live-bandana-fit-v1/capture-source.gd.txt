@@ -1,0 +1,59 @@
+extends SceneTree
+
+const BOARD := Rect2i(16, 38, 495, 495)
+const OUTPUT := "/private/tmp/foxtrot-live-bandana"
+var index := {}
+
+func _initialize() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	var path: String = ProjectSettings.get_setting("application/run/main_scene")
+	var scene = load(path).instantiate()
+	root.add_child(scene)
+	current_scene = scene
+	scene.set_process(false)
+	var best := {}
+	var aims := {
+		"straight-east": 0.0, "east-to-south-02": 22.5, "east-to-south-03": 45.0,
+		"east-to-south-04": 67.5, "straight-south": 90.0, "south-to-west-02": 112.5,
+		"south-to-west-03": 135.0, "south-to-west-04": 157.5, "straight-west": 180.0,
+	}
+	for frame in range(roundi(scene.playback_seconds * 60.0) + 1):
+		scene._elapsed = minf(float(frame) / 60.0, scene.playback_seconds)
+		scene._show_pose()
+		var key: String = scene._art_id
+		var error := absf(angle_difference(scene._yaw, deg_to_rad(aims[key])))
+		if not best.has(key) or error < best[key][1] - 0.00001:
+			best[key] = [frame, error]
+	for key: String in best:
+		var frame: int = best[key][0]
+		scene._elapsed = float(frame) / 60.0
+		scene._show_pose()
+		var neck: Vector2 = (scene._ground - scene.ART_SOCKET).round() + scene.ART_SOCKET
+		index[key] = {"view": "live", "frame_60fps": frame, "gaze": rad_to_deg(scene._yaw),
+			"neck": [neck.x, neck.y], "pose": key}
+		scene.guides.hide()
+		await capture(key)
+		scene.guides.show()
+		await capture(key + "-guides")
+	scene._set_gallery(true)
+	var slots := {"up-left": 12, "up": 14, "up-right": 22}
+	for direction: String in slots:
+		scene._gallery_slot = slots[direction]
+		scene._show_gallery_pose()
+		var file: String = scene._gallery_sprite.texture.resource_path
+		var label: String = scene.get_node("Caption").text
+		index[direction] = {"view": "gallery", "pose": file.get_file().get_basename(), "caption": label}
+		await capture(direction)
+	var file := FileAccess.open(OUTPUT.path_join("index.json"), FileAccess.WRITE)
+	file.store_string(JSON.stringify(index, "  ") + "\n")
+	print("Captured %d live poses and %d gallery frames from %s." % [best.size(), slots.size(), path])
+	quit(0 if best.size() == aims.size() else 1)
+
+func capture(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	var frame := root.get_texture().get_image()
+	if not Rect2i(Vector2i.ZERO, frame.get_size()).encloses(BOARD) or frame.get_region(BOARD).save_png(OUTPUT.path_join(name + ".png")) != OK:
+		push_error("Capture failed for " + name)
+		quit(1)

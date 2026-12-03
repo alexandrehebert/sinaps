@@ -1,0 +1,27 @@
+{
+  "id": "r24-29-charlie-slither-review-notes",
+  "order": "24.291",
+  "title": "Archive the Charlie slither review notes",
+  "summary": "Record the native comparison guide alongside the slither implementation and captures.",
+  "details": [
+    "The guide describes the replay layout, Subtle motion toggle, and geometry and native verification. The first history entry captured the motion and media. The guide needs an explicit Markdown include for its own immutable snapshot."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/art/previews/round-58-charlie-slither/README.md"
+  ],
+  "related": [
+    {
+      "label": "r24-29-charlie-slither-v1.md",
+      "path": "history/changes/r24-29-charlie-slither-v1.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-slither-v1"
+    ],
+    "outcome": "Guide archived and verified by the factory gate."
+  }
+}

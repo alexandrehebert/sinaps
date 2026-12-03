@@ -1,0 +1,67 @@
+{
+  "id": "r24-29-charlie-bandana-triangle-v2",
+  "order": "24.29",
+  "title": "Restore the original triangular bandana and pixel-art finish",
+  "summary": "Replace the rejected red strip with the retained coral cloth, broad gold-bearing front triangle and native plum hem, preserving the stable neck attachment.",
+  "details": [
+    "Alexandre rejected the directional placement after reviewing this revision: the triangular bib must remain under the neck and the knot over it. Requested next work is an assembled multi-view concept first, then individually fitted cloth for the retained head directions. The runtime and snapshot bytes in this entry are preserved; its numerical attachment checks do not establish the requested anatomical garment hierarchy.",
+    "Alexandre rejected v1\u2019s appearance compared with the artwork: its pixelization/outline did not match and the triangular front flap was missing. V2 uses the retained artwork instead of generating new glossy cloth components. The original collar plus the lower gold-bearing triangular point form one bib; the upper tied flap remains separate. Decoded RGBA recomposes the original full master exactly. The assets are cropped without repainting or resampling, preserving coral folds, pixel clusters, plum edges and gold detail. No new image-generation prompt was used. The old v1 entry is marked rejected without changing its immutable artifact bindings.",
+    "The wrap and knot retain the current flexible-neck attachment, 25 native pixels behind the skull and on one negative local normal side. Uniform artwork scale maps the original 18.45px knot-to-collar spacing to the current neck half-width plus 0.5px thickness. The broad bib hangs screen-down and fades continuously out of the ventral view toward North; it never rotates upside down in West. The small upper flap follows the fixed knot. There is no full-garment mirror, attachment-side swap, heading-driven z-order switch or independent cloth clock. A native-pixel plum hem delineates wrap from skin; the current complete-snake outer contour and actual head-alpha occlusion remain in use.",
+    "Independent checks pass 789,588 assertions / 11,586 poses, with 563 full-rig updates, three routes, five lengths, 0/6/12px lift, all 31 actual head-frame boundaries and dense actual-garment turn samples. Center and knot errors are zero; the maximum tiny-boundary vertex step is 0.00013648px. The 278,064 inspected triangles are finite, nondegenerate and consistently wound within each mesh. Original source palette, 919 opaque bib pixels, 73 gold-class pixels, triangular point, downward hang, smooth visibility, pause/seek/toggle and actual map mode recreation pass.",
+    "Native macOS Godot 4.6.3 Compatibility / Apple M1 Pro captures cover 16 paired headings, three paired map turns, short/long lengths, exact pause and exact toggle restoration. A matched-scale comparison shows the original painting, rejected v1 and revised v2. Independent visual review confirms the restored profile triangle and stable short-body attachment. Down-facing views hide most of the bib beneath the skull, leaving upper folds and the bow; that appearance remains for artistic review rather than being called approved.",
+    "All 18 required Godot suites pass. The isolated exported map pack loads all three cloth textures and the hem shader, moves and toggles the garment and remembers preferences across mode changes. The final six-second 744\u00d7764 / 24fps turn film retains the approved 48px grid; all 144 source PNGs are CRC/SHA256 archived and H264 duration/dimensions/decoded proof pass. Earlier v1 assets and v2 trial captures remain intact. Final artistic approval, playable steering/collision/feeding and Web/phone verification remain separate. No commit, push, deployment or external message was performed."
+  ],
+  "status": "rejected",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_bandana.gd",
+    "epsilon/presentation/charlie2d/head_led_bandana_hem.gdshader",
+    "epsilon/tools/pack_charlie_bandana_v2.gd",
+    "epsilon/tests/test_bandana_v2.gd",
+    "epsilon/tests/capture_bandana_v2.gd",
+    "epsilon/export_presets.cfg",
+    "epsilon/art/exports/charlie-bandana-v2",
+    "epsilon/art/previews/round-58-charlie-bandana",
+    "epsilon/art/previews/round-58-charlie-bandana/README.md",
+    "epsilon/art/exports/snake-rig-v2/bandana-master.png",
+    "epsilon/art/exports/snake-rig-v2/bandana-collar.png",
+    "epsilon/art/exports/snake-rig-v2/bandana-tip-0.png",
+    "epsilon/art/exports/snake-rig-v2/bandana-tip-1.png",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Reference / rejected / revised at nearest 4x",
+      "path": "epsilon/art/previews/round-58-charlie-bandana/reference-previous-revised-4x-v1.png"
+    },
+    {
+      "label": "Native triangular-bandana turn movie",
+      "path": "epsilon/art/previews/round-58-charlie-bandana/bandana-triangle-v2.mp4"
+    },
+    {
+      "label": "Review and verification",
+      "path": "epsilon/art/previews/round-58-charlie-bandana/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/pack_charlie_bandana_v2.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_bandana_v2.gd --log-file /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-58-charlie-bandana/geometry-worker-v1.log -- --revision=worker-v1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_bandana_v2.gd -- --revision=trial-v1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_bandana_v2.gd -- --revision=final-v1 --record",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-58-charlie-bandana/engine-validation epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-58-charlie-bandana/assemble-review.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --export-pack \"Web proof\" /tmp/sinaps-charlie-bandana-art-v2.pck",
+      "epsilon/tools/godot.sh --headless --path /tmp/sinaps-bandana-art-pack-probe --quit-after 300 --script res://probe.gd",
+      "python3 epsilon/art/previews/round-58-charlie-bandana/archive-frames.py",
+      "swift -module-cache-path /tmp/sinaps-bandana-v1-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-charlie-bandana-v2-final-v1 epsilon/art/previews/round-58-charlie-bandana/bandana-triangle-v2.mp4 24",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-bandana-triangle-v2"
+    ],
+    "outcome": "PASS: exact original-art RGBA recomposition; 789,588 checks / 11,586 poses, fixed root, 31 head-frame boundaries, 278,064 actual triangles, original palette/gold/triangle and controls; final native paired views/pause/toggle; all 18 required suites; isolated package; 144 archived PNGs and verified six-second movie. Final artistic and gameplay/Web/phone acceptance remain open. History/factory delivery gate reported separately."
+  }
+}

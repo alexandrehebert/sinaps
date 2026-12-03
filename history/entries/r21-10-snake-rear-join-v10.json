@@ -1,0 +1,38 @@
+{
+  "id": "r21-10-snake-rear-join-v10",
+  "order": "21.10",
+  "title": "Snake v10: blend the rear skull join and clean the collar opening",
+  "summary": "Carry the body scales and palette across the rear skull attachment and clean up the bandana opening.",
+  "details": [
+    "Use the same body texture phase at the center of the rear skull overlap and match the neck palette to the crown there. Preserve the skull perimeter and ease the effect out toward side views.",
+    "Use geometric transparency inside the bandana opening, and place the rear collar up to four pixels farther forward than v9."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/presentation/snake_neck.gdshader",
+    "epsilon/presentation/snake_skin.gdshader",
+    "epsilon/presentation/snake_skin_palette.gdshaderinc",
+    "epsilon/tools/pack_snake_bandana.gd",
+    "epsilon/tests/capture_snake_head_only.gd",
+    "epsilon/art/exports/snake-bandana-v10",
+    "epsilon/art/previews/round-29-rear-join",
+    "epsilon/art/previews/round-29-rear-join/README.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/pack_snake_bandana.gd",
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-rear-check-final epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_head_only.gd --audio-driver Dummy",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-rear-join"
+    ],
+    "outcome": "The 16-pose bandana export, 17 Godot suites and 27 tooling tests passed. Native macOS capture passed at 32 authored headings and 64 sampled turns with and without the bandana. The rear-view close-up was inspected. Artistic approval remains open."
+  }
+}

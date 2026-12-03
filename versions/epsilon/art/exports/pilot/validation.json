@@ -1,0 +1,177 @@
+{
+  "cell_size" : 48,
+  "checks" : {
+    "bandana_e" : {
+      "opaque_pixels" : 483,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "bandana_n" : {
+      "opaque_pixels" : 390,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "bandana_s" : {
+      "opaque_pixels" : 495,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "bandana_w" : {
+      "opaque_pixels" : 485,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "body_h" : {
+      "opaque_pixels" : 1008,
+      "ports_checked" : 2,
+      "transparent" : true
+    },
+    "body_v" : {
+      "opaque_pixels" : 1008,
+      "ports_checked" : 2,
+      "transparent" : true
+    },
+    "corner_ne" : {
+      "opaque_pixels" : 977,
+      "ports_checked" : 2,
+      "transparent" : true
+    },
+    "corner_nw" : {
+      "opaque_pixels" : 998,
+      "ports_checked" : 2,
+      "transparent" : true
+    },
+    "corner_se" : {
+      "opaque_pixels" : 956,
+      "ports_checked" : 2,
+      "transparent" : true
+    },
+    "corner_sw" : {
+      "opaque_pixels" : 977,
+      "ports_checked" : 2,
+      "transparent" : true
+    },
+    "food_banana" : {
+      "opaque_pixels" : 298,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "food_beetle" : {
+      "opaque_pixels" : 348,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "food_cricket" : {
+      "opaque_pixels" : 272,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "food_fish" : {
+      "opaque_pixels" : 382,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_e_bite" : {
+      "opaque_pixels" : 811,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_e_blink" : {
+      "opaque_pixels" : 824,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_e_idle" : {
+      "opaque_pixels" : 849,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_e_tongue" : {
+      "opaque_pixels" : 807,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_n_bite" : {
+      "opaque_pixels" : 837,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_n_blink" : {
+      "opaque_pixels" : 813,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_n_idle" : {
+      "opaque_pixels" : 895,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_n_tongue" : {
+      "opaque_pixels" : 761,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_s_bite" : {
+      "opaque_pixels" : 787,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_s_blink" : {
+      "opaque_pixels" : 819,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_s_idle" : {
+      "opaque_pixels" : 829,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_s_tongue" : {
+      "opaque_pixels" : 743,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_w_bite" : {
+      "opaque_pixels" : 808,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_w_blink" : {
+      "opaque_pixels" : 836,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_w_idle" : {
+      "opaque_pixels" : 841,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "head_w_tongue" : {
+      "opaque_pixels" : 769,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "tail_e" : {
+      "opaque_pixels" : 682,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "tail_n" : {
+      "opaque_pixels" : 672,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "tail_s" : {
+      "opaque_pixels" : 695,
+      "ports_checked" : 0,
+      "transparent" : true
+    },
+    "tail_w" : {
+      "opaque_pixels" : 665,
+      "ports_checked" : 0,
+      "transparent" : true
+    }
+  },
+  "frame_count" : 34,
+  "visual_review_required" : true
+}

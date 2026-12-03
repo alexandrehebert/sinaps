@@ -1,0 +1,90 @@
+{
+  "up-left": {
+    "socket": [
+      52,
+      58
+    ],
+    "size": [
+      94,
+      95
+    ],
+    "source": "up-left"
+  },
+  "up": {
+    "socket": [
+      44,
+      51
+    ],
+    "size": [
+      90,
+      101
+    ],
+    "source": "up"
+  },
+  "up-right": {
+    "socket": [
+      34,
+      58
+    ],
+    "size": [
+      88,
+      104
+    ],
+    "source": "up-right"
+  },
+  "right": {
+    "socket": [
+      90,
+      81
+    ],
+    "size": [
+      145,
+      152
+    ],
+    "source": "right"
+  },
+  "down-right": {
+    "socket": [
+      97,
+      86
+    ],
+    "size": [
+      145,
+      152
+    ],
+    "source": "diagonal-right"
+  },
+  "down": {
+    "socket": [
+      54,
+      100
+    ],
+    "size": [
+      144,
+      152
+    ],
+    "source": "down"
+  },
+  "down-left": {
+    "socket": [
+      47,
+      86
+    ],
+    "size": [
+      144,
+      152
+    ],
+    "source": "diagonal"
+  },
+  "left": {
+    "socket": [
+      54,
+      83
+    ],
+    "size": [
+      144,
+      152
+    ],
+    "source": "left"
+  }
+}

@@ -1,0 +1,534 @@
+{
+  "frames": {
+    "fruit-banana": {
+      "frame": {
+        "x": 45,
+        "y": 54,
+        "w": 166,
+        "h": 165
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 0
+    },
+    "fruit-cherry": {
+      "frame": {
+        "x": 263,
+        "y": 51,
+        "w": 167,
+        "h": 168
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 1
+    },
+    "fruit-strawberry": {
+      "frame": {
+        "x": 494,
+        "y": 44,
+        "w": 159,
+        "h": 178
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 2
+    },
+    "fruit-kiwi-half": {
+      "frame": {
+        "x": 702,
+        "y": 65,
+        "w": 168,
+        "h": 154
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 3
+    },
+    "fruit-kiwi-whole": {
+      "frame": {
+        "x": 921,
+        "y": 65,
+        "w": 173,
+        "h": 157
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 4
+    },
+    "fruit-cannibal": {
+      "frame": {
+        "x": 1139,
+        "y": 44,
+        "w": 176,
+        "h": 178
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 5
+    },
+    "crumbs": {
+      "frame": {
+        "x": 1375,
+        "y": 84,
+        "w": 133,
+        "h": 120
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 6
+    },
+    "spawn-sparkle": {
+      "frame": {
+        "x": 1601,
+        "y": 77,
+        "w": 120,
+        "h": 125
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 0,
+      "sourceColumn": 7
+    },
+    "wall-block": {
+      "frame": {
+        "x": 32,
+        "y": 291,
+        "w": 185,
+        "h": 136
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 0
+    },
+    "wall-EW": {
+      "frame": {
+        "x": 255,
+        "y": 303,
+        "w": 188,
+        "h": 101
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 1
+    },
+    "wall-NS": {
+      "frame": {
+        "x": 510,
+        "y": 222,
+        "w": 102,
+        "h": 222
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 2
+    },
+    "wall-corner-NE": {
+      "frame": {
+        "x": 694,
+        "y": 276,
+        "w": 176,
+        "h": 159
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 3
+    },
+    "wall-T": {
+      "frame": {
+        "x": 901,
+        "y": 222,
+        "w": 200,
+        "h": 214
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 4
+    },
+    "wall-cross": {
+      "frame": {
+        "x": 1130,
+        "y": 222,
+        "w": 183,
+        "h": 215
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 5
+    },
+    "wall-cracked": {
+      "frame": {
+        "x": 1353,
+        "y": 292,
+        "w": 187,
+        "h": 136
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 6
+    },
+    "wall-rubble": {
+      "frame": {
+        "x": 1581,
+        "y": 288,
+        "w": 164,
+        "h": 140
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 1,
+      "sourceColumn": 7
+    },
+    "portal-in-idle": {
+      "frame": {
+        "x": 31,
+        "y": 509,
+        "w": 186,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 2,
+      "sourceColumn": 0
+    },
+    "portal-in-active": {
+      "frame": {
+        "x": 254,
+        "y": 509,
+        "w": 184,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 2,
+      "sourceColumn": 1
+    },
+    "portal-out-idle": {
+      "frame": {
+        "x": 476,
+        "y": 444,
+        "w": 184,
+        "h": 193
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 2,
+      "sourceColumn": 2
+    },
+    "portal-out-active": {
+      "frame": {
+        "x": 697,
+        "y": 509,
+        "w": 185,
+        "h": 128
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 2,
+      "sourceColumn": 3
+    },
+    "portal-entry-swirl": {
+      "frame": {
+        "x": 929,
+        "y": 483,
+        "w": 146,
+        "h": 163
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 2,
+      "sourceColumn": 4
+    },
+    "portal-exit-swirl": {
+      "frame": {
+        "x": 1151,
+        "y": 486,
+        "w": 141,
+        "h": 158
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 2,
+      "sourceColumn": 5
+    },
+    "portal-in-front-lip": {
+      "frame": {
+        "x": 1354,
+        "y": 569,
+        "w": 171,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 2,
+      "sourceColumn": 6
+    },
+    "portal-out-front-lip": {
+      "frame": {
+        "x": 1576,
+        "y": 569,
+        "w": 172,
+        "h": 69
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 2,
+      "sourceColumn": 7
+    },
+    "bite-fx-1": {
+      "frame": {
+        "x": 61,
+        "y": 725,
+        "w": 109,
+        "h": 105
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 3,
+      "sourceColumn": 0
+    },
+    "bite-fx-2": {
+      "frame": {
+        "x": 269,
+        "y": 720,
+        "w": 123,
+        "h": 115
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 3,
+      "sourceColumn": 1
+    },
+    "bite-fx-3": {
+      "frame": {
+        "x": 490,
+        "y": 712,
+        "w": 128,
+        "h": 126
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 3,
+      "sourceColumn": 2
+    },
+    "impact-fx-1": {
+      "frame": {
+        "x": 721,
+        "y": 723,
+        "w": 109,
+        "h": 104
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 3,
+      "sourceColumn": 3
+    },
+    "impact-fx-2": {
+      "frame": {
+        "x": 929,
+        "y": 710,
+        "w": 137,
+        "h": 133
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 3,
+      "sourceColumn": 4
+    },
+    "death-poof-1": {
+      "frame": {
+        "x": 1144,
+        "y": 723,
+        "w": 127,
+        "h": 101
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 3,
+      "sourceColumn": 5
+    },
+    "death-poof-2": {
+      "frame": {
+        "x": 1354,
+        "y": 708,
+        "w": 163,
+        "h": 140
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 3,
+      "sourceColumn": 6
+    },
+    "respawn-shimmer": {
+      "frame": {
+        "x": 1597,
+        "y": 711,
+        "w": 131,
+        "h": 127
+      },
+      "rotated": false,
+      "trimmed": false,
+      "pivot": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "sourceRow": 3,
+      "sourceColumn": 7
+    }
+  },
+  "meta": {
+    "image": "world-and-effects.png",
+    "size": {
+      "w": 1774,
+      "h": 887
+    },
+    "scale": "1",
+    "format": "RGBA8888",
+    "status": "generated-prototype",
+    "alphaCutoffRecommended": 128,
+    "sampling": "nearest",
+    "notes": [
+      "Explicit frame rectangles; do not infer a regular grid.",
+      "Frames are opaque-content bounds plus one source pixel; very faint alpha fringe excluded.",
+      "Pivot is bounding-box center, not a verified modular connection anchor.",
+      "Tile connection widths/anchors require pixel cleanup before a seamless production atlas."
+    ]
+  }
+}

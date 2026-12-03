@@ -1,0 +1,25 @@
+{
+  "id": "r09-15-twilight-forest-food-v2",
+  "order": "09.15",
+  "title": "Twilight Forest food retouch v2",
+  "summary": "Distinguished the resting moth and pointed-snouted shrew.",
+  "details": [
+    "The prompt requested folded moth wings and a sharper, longer shrew snout with smaller ears, to distinguish it from the neighboring chestnut mouse.",
+    "The source and exact edit prompt, re-exported atlas, individual drawings and review board are retained as this version. The prompt requested preserving the other foods; no pixel-identical preservation is inferred from that instruction."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/twilight_forest/*-v2.*",
+    "epsilon/art/previews/round-09-biome-food/twilight_forest/food-check-v2.png",
+    "epsilon/art/exports/twilight_forest-food-v2/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

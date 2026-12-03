@@ -1,0 +1,23 @@
+{
+  "id": "r14-01-arena-charlie-v1",
+  "order": "14.01",
+  "title": "Arena East master — v1",
+  "summary": "Generated the first East master for the larger native arena review.",
+  "details": [
+    "The source preserves the head, neck, fitted bandana, body and tail together. A second master followed before the exported arena character was used."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-14-arena/charlie/master-east-v1.png",
+    "epsilon/art/source/round-14-arena/charlie/prompt-east-v1.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

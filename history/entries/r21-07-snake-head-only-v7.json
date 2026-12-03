@@ -1,0 +1,63 @@
+{
+  "id": "r21-07-snake-head-only-v7",
+  "order": "21.07",
+  "title": "Snake v7: draw a head-only turnaround at the approved size",
+  "summary": "Add 32 skull-and-jaw poses, let the body ribbon draw the whole neck, and fit the bandana closer to the skull.",
+  "date": "2026-11-29",
+  "recorded_on": "2026-11-29",
+  "status": "review-pending",
+  "include": [
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PLAN.md",
+    "epsilon/README.md",
+    "epsilon/art/README.md",
+    "epsilon/presentation/snake_neck.gdshader",
+    "epsilon/presentation/snake_review.gd",
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/tests/capture_snake_approved_head.gd",
+    "epsilon/tests/capture_snake_continuity.gd",
+    "epsilon/tests/capture_snake_head_only.gd",
+    "epsilon/tests/capture_snake_head_turn.gd",
+    "epsilon/tests/test_snake_approved_head.gd",
+    "epsilon/tests/test_snake_rig.gd",
+    "epsilon/tests/test_snake_skin_cloth.gd",
+    "epsilon/tools/pack_snake_head_only.gd",
+    "epsilon/art/source/round-26-snake-heads",
+    "epsilon/art/exports/snake-rig-v7",
+    "epsilon/art/previews/round-26-snake-heads",
+    "epsilon/art/previews/round-26-snake-heads/README.md"
+  ],
+  "details": [
+    "Use the exact approved 64 × 43 px East skull at 1×. Pack 31 additional drawings from a 24-position turnaround and a supplementary eight-pose sheet focused on eye visibility. Register the sockets and muzzle around the original head pivot, and preserve the source sheets and prompts.",
+    "Remove the painted neck from the head assets. The continuous body ribbon follows the corner and reaches beneath the posterior skull. The bandana is 5 px closer to the head. The two cloth tips remain attached at exact collar mesh vertices.",
+    "Capture both turn orders with and without the bandana. Retain the existing review bite timing, use the existing East jaw insert, derive the other visible jaw inserts from the cream rim, and leave progressive prey anticipation for its own pass."
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/pack_snake_head_only.gd",
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-head-only-check epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_head_only.gd --audio-driver Dummy -- --record",
+      "/tmp/sinaps-turn-encode /tmp/sinaps-head-only-v7 epsilon/art/previews/round-26-snake-heads/head-only-turns-v7.mp4 24",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-head-only"
+    ],
+    "outcome": "The 32-direction export passed and all 17 Godot suites and 27 history and factory unit tests passed. Engine checks include 1,081 mesh poses, 752 view-boundary states, 408 dressed and bare states, 183 shared skin joins, 2,018 byte-exact approved East pixels and 363 native-scale head mesh samples. Native macOS readback covered every authored angle and 64 turn samples in paired dressed and bare captures. The isolated head and neck overlapped by at least 97 pixels in sampled turns and by at least 98 at authored headings. The 876-frame replay decoded at 640 × 320, 24 fps and 36.500 seconds. Visual approval and real-device gameplay verification remain open."
+  },
+  "related": [
+    {
+      "label": "Dressed and bare replay",
+      "path": "epsilon/art/previews/round-26-snake-heads/head-only-turns-v7.mp4"
+    },
+    {
+      "label": "All 32 isolated heads",
+      "path": "epsilon/art/previews/round-26-snake-heads/head-directions-v7.png"
+    },
+    {
+      "label": "Art, capture and reproduction notes",
+      "path": "epsilon/art/previews/round-26-snake-heads/README.md"
+    }
+  ]
+}

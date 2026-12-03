@@ -1,0 +1,17 @@
+Use case: stylized-concept
+Asset type: SINAPS Epsilon food source sprite sheet for the Sunken Ruins biome.
+Primary request: Exactly eight isolated stationary food collectibles, laid out in exactly four columns and two rows on a truly transparent background. Prefer a wide 2:1 canvas. These are eight distinct organisms, no extras.
+Input images: Image 1 and Image 2 are SINAPS art direction style references only. Image 3 is the approved clearing food source sheet for material, pixel texture, scale and layout coherence. Do not reproduce their snake, UI, scenery or foods.
+Style/medium: Refined detailed hand crafted pixel art fantasy RPG, rich natural materials, soft volumes, crisp small pixel clusters. Gently elevated overhead orthographic view, same upper-left light and restrained contact shadows throughout. Warm ochres, coral, cream and plum contrast with imagined turquoise stone. No photorealism, vector icons, flat cartoons, outlines in neon or glow.
+Layout: Eight equal invisible cells, each object centered inside central 55 percent of its cell. Generous empty gutters. Everything including antennae, legs, tail and existing short shadow fits within that region. Similar visual weight for all eight. One object per cell; no text, labels, grid, framing, landscape or water background.
+Row 1 left to right:
+1 OCHRE CRAB: compact broad ochre shell, two clearly readable tucked claws, small short legs.
+2 CORAL SHRIMP: curled coral pink segmented crescent, tiny folded antennae, small fan tail.
+3 TURQUOISE FISH: short turquoise spindle shape with cream belly, ochre fin, visible dark eye and open tail.
+4 SMALL EEL: brown-gold slender ribbon curled into a compact loose loop, clear small eel head and tapered tail. Whole eel stays in its cell; do not draw an ordinary fish or snake-like oversized head.
+Row 2 left to right:
+5 CREAM COCKLE: one cream fan-shaped ribbed seashell, dark warm ribs, compact elegant silhouette.
+6 HERMIT CRAB: warm spiral shell with tiny visible ochre claws and feet emerging beneath, visibly distinct from both plain cockle and broad crab.
+7 SEA SLUG: compact soft violet oval with two yellow short horns and tiny pale mantle rim, naturally organic, no poison symbol.
+8 SEA GRAPES fantasy food: one short upright cluster of small translucent pale green pearls with a compact organic stem, distinct from gemstones or a leafy fruit.
+Constraints: Harmless collectibles on walkable tiles, not an underwater ecosystem scene. No blood, dead-animal damage, biting, fishing hooks, weapons, powers, sparkles, bubbles, halos or drifting debris. Truly transparent alpha outside subjects, no fake checkerboard, solid black or white background. Similar scale to clearing foods, compact appendages. Exactly eight subjects and preserve their row order.

@@ -1,0 +1,50 @@
+{
+  "id": "r22-01-player-journey-concepts",
+  "order": "22.01",
+  "title": "Loading screen and player journey concepts",
+  "summary": "Explore a cohesive loading screen and eleven solo, settings and recovery views, with a documented player journey and later campaign and duel branches.",
+  "details": [
+    "A standalone portrait loading proposal carries Charlie, the coral bandana and Twilight Forest plum masonry into a calm first-launch illustration. An eight-screen board explores Loading, Home, Bandana, Arena, Ready, Play, Pause and Results. A companion board shows Settings, Controls and Loading failed. All were created with the built-in image-generation tool using the retained arena, portrait and interface references.",
+    "The first journey board copied the extra blueberry and amber slug from the fixed arena reference. A targeted second version removes those foods from its four arena panels. Both original outputs and all four exact prompts are preserved. Scores, progress percentages, slider values and selected settings are illustrative.",
+    "The new player-journey guide defines first and return visits, Back navigation, saved bandanas, one-action replay, explicit resume, settings caller context, language selection, loading recovery and storage fallback. Campaign, local duel and install/update views remain later journey extensions at their existing milestones. The roadmap, game design, art guide and documentation index link the proposal.",
+    "Visual inspection checks the layout, readable labels, shared palette, one food per arena panel in v2 and settings/recovery coverage. The Ready concept omits full rule and input hints and the bandana view omits its small gameplay preview; those remain requirements in the guide. Generated anatomy, pixel scale and exact control sizing still need production fitting. These flattened concepts do not change gameplay or prove artistic approval, native rendering, accessibility or real-device behavior."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "include": [
+    "epsilon/USER-JOURNEY.md",
+    "epsilon/PLAN.md",
+    "epsilon/GAME-DESIGN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/README.md",
+    "epsilon/art/previews/round-22-player-journey/README.md",
+    "epsilon/art/previews/round-22-player-journey/loading-screen-v1.png",
+    "epsilon/art/previews/round-22-player-journey/journey-board-v1.png",
+    "epsilon/art/previews/round-22-player-journey/journey-board-v2.png",
+    "epsilon/art/previews/round-22-player-journey/settings-recovery-v1.png",
+    "epsilon/art/source/round-22-player-journey/loading-screen/prompt-v1.txt",
+    "epsilon/art/source/round-22-player-journey/journey-board/prompt-v1.txt",
+    "epsilon/art/source/round-22-player-journey/journey-board/prompt-v2.txt",
+    "epsilon/art/source/round-22-player-journey/settings-recovery/prompt-v1.txt"
+  ],
+  "related": [
+    {
+      "label": "Player journey and screen responsibilities",
+      "path": "epsilon/USER-JOURNEY.md"
+    },
+    {
+      "label": "Versioned concepts, prompts and review notes",
+      "path": "epsilon/art/previews/round-22-player-journey/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 -c 'from pathlib import Path; from PIL import Image; files=sorted(Path(\"epsilon/art/previews/round-22-player-journey\").glob(\"*.png\")); assert len(files)==4; [(print(str(p), Image.open(p).size), Image.open(p).verify()) for p in files]'",
+      "sips -g pixelWidth -g pixelHeight -g format epsilon/art/previews/round-22-player-journey/loading-screen-v1.png epsilon/art/previews/round-22-player-journey/journey-board-v1.png epsilon/art/previews/round-22-player-journey/journey-board-v2.png epsilon/art/previews/round-22-player-journey/settings-recovery-v1.png",
+      "python3 history/tools/history.py build",
+      "python3 history/tools/history.py check --coverage-scope 'epsilon/art/previews/round-22-player-journey/**' --coverage-scope 'epsilon/art/source/round-22-player-journey/**'",
+      "python3 tools/factory.py verify --session epsilon-player-journey-concepts"
+    ],
+    "outcome": "Visual inspection completed for all four generated outputs. The optional Pillow verification attempt could not run because PIL is absent; macOS sips successfully identified all four PNGs: loading 1024 x 1536, both journey versions and settings/recovery 1448 x 1086. An initial related-link metadata format error was corrected before the successful history build. Owned-scope history checks pass for hashes, links, media inclusion and current source coverage. The factory gate confirms history integrity but remains blocked by six documentation links in concurrently updated shared guides to the absent epsilon/art/previews/round-19-preproduction/README.md; those art-preparation files belong to other work and were preserved. Shared-checkout work outside this task is excluded from current-file coverage, while documentation links remain global. No engine scripts or exports changed, so no Godot test or native capture was required. Visual approval, interactive implementation and desktop/phone acceptance remain pending."
+  }
+}

@@ -1,0 +1,10 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.Z93mfY
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "arena_pixels" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/capture_web_review.gd:37)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "motion_pixels" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/capture_web_review.gd:48)
+ERROR: Failed to load script "res://tests/capture_web_review.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)

@@ -1,0 +1,61 @@
+{
+  "id": "r21-04-snake-turn-fit-v4",
+  "order": "21.04",
+  "title": "Snake v4: align the skull and neck through turns",
+  "summary": "Reduce the rendered skull to 85% scale and seat it on the curved neck, with the collar following the same skin surface.",
+  "date": "2026-11-29",
+  "recorded_on": "2026-11-29",
+  "status": "review-pending",
+  "include": [
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PLAN.md",
+    "epsilon/README.md",
+    "epsilon/art/README.md",
+    "epsilon/presentation/snake_review.gd",
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/tests/capture_snake_approved_head.gd",
+    "epsilon/tests/test_snake_approved_head.gd",
+    "epsilon/tests/test_snake_rig.gd",
+    "epsilon/tests/test_snake_skin_cloth.gd",
+    "epsilon/art/previews/round-22-snake-turn-fit",
+    "epsilon/art/previews/round-22-snake-turn-fit/README.md"
+  ],
+  "details": [
+    "Aim the rigid face from a shared neck seat to the head anchor. Bend and taper the end of the continuously textured ribbon into the skull, and fit the collar and its two tips 48 px behind the head on the same geometry.",
+    "Preserve the original East artwork, all directional paintings and the grid path. The runtime head is uniformly 15% smaller. Keep the material coordinates anchored during growth and use the same skin geometry for bare and dressed turns.",
+    "Record the next feeding pass in the coordination guide: progressively lift the head and open the jaw on approach, pounce at accepted contact, and recover smoothly from the current pose if prey disappears."
+  ],
+  "verification": {
+    "commands": [
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-turn-check epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_approved_head.gd --audio-driver Dummy -- --record",
+      "swiftc -O -module-cache-path /tmp/sinaps-turn-swift-cache epsilon/tools/encode_coordination_video.swift -o /tmp/sinaps-turn-encode",
+      "/tmp/sinaps-turn-encode /tmp/sinaps-snake-motion-v4 epsilon/art/previews/round-22-snake-turn-fit/snake-motion-v4.mp4 24",
+      "/tmp/sinaps-turn-encode /tmp/sinaps-snake-motion-v4-comparison epsilon/art/previews/round-22-snake-turn-fit/skin-cloth-comparison-v4.mp4 24",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-turn-fit"
+    ],
+    "outcome": "All 17 Godot suites and 42 native macOS capture states pass. Checks cover 1,081 rig states, 188 view-boundary states, all 2,018 approved source pixels, 495 scaled rigid mesh samples and 1,394 native face samples. All 1,323 exposed skin samples retain their color across 16 fixed-pose view switches, and all 12 held-growth skin pixels match exactly. Both 438-frame H.264 replays pass decode, dimension and duration checks at 24 fps. Artistic approval, gameplay steering and real-device checks remain open."
+  },
+  "related": [
+    {
+      "label": "Native turn evidence and reproduction",
+      "path": "epsilon/art/previews/round-22-snake-turn-fit/README.md"
+    },
+    {
+      "label": "Dressed and bare motion comparison",
+      "path": "epsilon/art/previews/round-22-snake-turn-fit/skin-cloth-comparison-v4.mp4"
+    },
+    {
+      "label": "Approved, v3 and v4 comparison",
+      "path": "epsilon/art/previews/round-22-snake-turn-fit/approved-v3-v4-comparison.png"
+    },
+    {
+      "label": "Previous approved head correction",
+      "path": "history/changes/r21-03-approved-head-v3.md"
+    }
+  ]
+}

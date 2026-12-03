@@ -1,0 +1,614 @@
+{
+  "alpha_cutoff" : 240,
+  "artistic_approval" : "pending",
+  "cell_size" : 48,
+  "directions" : {
+    "e" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        6.2999999999999972,
+        70.875
+      ],
+      "body_socket_lateral" : -1.125,
+      "body_socket_width" : 27,
+      "body_width" : 30,
+      "closed" : "head-e-closed.png",
+      "cloth_ends" : "cloth-e.png",
+      "cloth_root" : [
+        24.75,
+        57.600000000000001
+      ],
+      "heading" : [
+        1,
+        0
+      ],
+      "landmark_coordinate_space" : [
+        1280,
+        1280
+      ],
+      "mouth" : [
+        100.8,
+        72
+      ],
+      "mouth_mask" : "mouth-e.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 65.700000000000003,
+      "open" : "head-e-open.png",
+      "open_registration_offset_source" : [
+        0,
+        0
+      ],
+      "scale" : 0.45933014354066987,
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "skin-e.png",
+      "source_landmarks" : {
+        "anchor" : [
+          210,
+          179
+        ],
+        "body_socket" : [
+          64,
+          176.5
+        ],
+        "collar" : [
+          120,
+          175
+        ]
+      },
+      "source_rects" : {
+        "closed" : [
+          0,
+          0,
+          313.5,
+          313.5
+        ],
+        "open" : [
+          0,
+          627,
+          313.5,
+          313.5
+        ]
+      },
+      "status" : "native_review_pending"
+    },
+    "n" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        72.5,
+        117
+      ],
+      "body_socket_lateral" : 0.50000000000000144,
+      "body_socket_width" : 29.25,
+      "body_width" : 30,
+      "closed" : "head-n-closed.png",
+      "cloth_ends" : "cloth-n.png",
+      "cloth_root" : [
+        72,
+        93.150000000000006
+      ],
+      "heading" : [
+        0,
+        -1
+      ],
+      "landmark_coordinate_space" : [
+        1280,
+        1280
+      ],
+      "mouth" : [
+        72,
+        50.849999999999994
+      ],
+      "mouth_mask" : "mouth-n.png",
+      "mouth_visibility" : "occluded_from_back_crown_preserved",
+      "neck_distance" : 45,
+      "open" : "head-n-open.png",
+      "open_registration_offset_source" : [
+        0,
+        0
+      ],
+      "scale" : 0.45933014354066987,
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "skin-n.png",
+      "source_landmarks" : {
+        "anchor" : [
+          160,
+          129
+        ],
+        "body_socket" : [
+          161.11111111111111,
+          229
+        ],
+        "collar" : [
+          160,
+          173
+        ]
+      },
+      "source_rects" : {
+        "closed" : [
+          627,
+          0,
+          313.5,
+          313.5
+        ],
+        "open" : [
+          627,
+          627,
+          313.5,
+          313.5
+        ]
+      },
+      "status" : "native_review_pending"
+    },
+    "ne" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        27.232679464217156,
+        87.982679464217156
+      ],
+      "body_socket_lateral" : -20.353814895724916,
+      "body_socket_width" : 44.5,
+      "body_width" : 30,
+      "closed" : "head-ne-closed.png",
+      "cloth_ends" : "cloth-ne.png",
+      "cloth_root" : [
+        32.399999999999999,
+        59.850000000000001
+      ],
+      "heading" : [
+        0.70710678118654757,
+        -0.70710678118654757
+      ],
+      "landmark_coordinate_space" : [
+        1280,
+        1280
+      ],
+      "mouth" : [
+        96.299999999999997,
+        59.850000000000001
+      ],
+      "mouth_mask" : "mouth-ne.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 42.956736957082768,
+      "open" : "head-ne-open.png",
+      "open_registration_offset_source" : [
+        1,
+        1
+      ],
+      "scale" : 0.45933014354066987,
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "skin-ne.png",
+      "source_landmarks" : {
+        "anchor" : [
+          193,
+          164
+        ],
+        "body_socket" : [
+          93.517065476038127,
+          199.51706547603811
+        ],
+        "collar" : [
+          123,
+          165
+        ]
+      },
+      "source_rects" : {
+        "closed" : [
+          313.5,
+          0,
+          313.5,
+          313.5
+        ],
+        "open" : [
+          313.5,
+          627,
+          313.5,
+          313.5
+        ]
+      },
+      "status" : "native_review_pending"
+    },
+    "nw" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        121.74124278936389,
+        87.958757210636094
+      ],
+      "body_socket_lateral" : 23.887824638055182,
+      "body_socket_width" : 44.75,
+      "body_width" : 30,
+      "closed" : "head-nw-closed.png",
+      "cloth_ends" : "cloth-nw.png",
+      "cloth_root" : [
+        108.90000000000001,
+        62.549999999999997
+      ],
+      "heading" : [
+        -0.70710678118654757,
+        -0.70710678118654757
+      ],
+      "landmark_coordinate_space" : [
+        1280,
+        1280
+      ],
+      "mouth" : [
+        40.950000000000003,
+        63
+      ],
+      "mouth_mask" : "mouth-nw.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 46.456915523956177,
+      "open" : "head-nw-open.png",
+      "open_registration_offset_source" : [
+        -4,
+        3
+      ],
+      "scale" : 0.45933014354066987,
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "skin-nw.png",
+      "source_landmarks" : {
+        "anchor" : [
+          108,
+          159
+        ],
+        "body_socket" : [
+          218.53609508747533,
+          194.46390491252467
+        ],
+        "collar" : [
+          181,
+          161
+        ]
+      },
+      "source_rects" : {
+        "closed" : [
+          940.5,
+          0,
+          313.5,
+          313.5
+        ],
+        "open" : [
+          940.5,
+          627,
+          313.5,
+          313.5
+        ]
+      },
+      "status" : "native_review_pending"
+    },
+    "s" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        72.25,
+        19.350000000000001
+      ],
+      "body_socket_lateral" : -0.24999999999999431,
+      "body_socket_width" : 27.75,
+      "body_width" : 30,
+      "closed" : "head-s-closed.png",
+      "cloth_ends" : "cloth-s.png",
+      "cloth_root" : [
+        72,
+        44.549999999999997
+      ],
+      "heading" : [
+        0,
+        1
+      ],
+      "landmark_coordinate_space" : [
+        1280,
+        1280
+      ],
+      "mouth" : [
+        72,
+        101.7
+      ],
+      "mouth_mask" : "mouth-s.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 52.649999999999999,
+      "open" : "head-s-open.png",
+      "open_registration_offset_source" : [
+        0,
+        0
+      ],
+      "scale" : 0.45933014354066987,
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "skin-s.png",
+      "source_landmarks" : {
+        "anchor" : [
+          160,
+          183
+        ],
+        "body_socket" : [
+          160.55555555555554,
+          66
+        ],
+        "collar" : [
+          160,
+          134
+        ]
+      },
+      "source_rects" : {
+        "closed" : [
+          627,
+          313.5,
+          313.5,
+          313.5
+        ],
+        "open" : [
+          627,
+          940.5,
+          313.5,
+          313.5
+        ]
+      },
+      "status" : "native_review_pending"
+    },
+    "se" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        32.416116523516813,
+        35.983883476483186
+      ],
+      "body_socket_lateral" : 2.5227922061357866,
+      "body_socket_width" : 19.75,
+      "body_width" : 30,
+      "closed" : "head-se-closed.png",
+      "cloth_ends" : "cloth-se.png",
+      "cloth_root" : [
+        47.700000000000003,
+        42.299999999999997
+      ],
+      "heading" : [
+        0.70710678118654757,
+        0.70710678118654757
+      ],
+      "landmark_coordinate_space" : [
+        1280,
+        1280
+      ],
+      "mouth" : [
+        91.349999999999994,
+        88.650000000000006
+      ],
+      "mouth_mask" : "mouth-se.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 53.457272657702994,
+      "open" : "head-se-open.png",
+      "open_registration_offset_source" : [
+        0,
+        1
+      ],
+      "scale" : 0.45933014354066987,
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "skin-se.png",
+      "source_landmarks" : {
+        "anchor" : [
+          177,
+          183
+        ],
+        "body_socket" : [
+          89.035814496704035,
+          102.96418550329597
+        ],
+        "collar" : [
+          122,
+          145
+        ]
+      },
+      "source_rects" : {
+        "closed" : [
+          940.5,
+          313.5,
+          313.5,
+          313.5
+        ],
+        "open" : [
+          940.5,
+          940.5,
+          313.5,
+          313.5
+        ]
+      },
+      "status" : "native_review_pending"
+    },
+    "sw" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        110.65970869120797,
+        38.65970869120796
+      ],
+      "body_socket_lateral" : -3.7613961030678973,
+      "body_socket_width" : 35,
+      "body_width" : 30,
+      "closed" : "head-sw-closed.png",
+      "cloth_ends" : "cloth-sw.png",
+      "cloth_root" : [
+        97.650000000000006,
+        43.649999999999999
+      ],
+      "heading" : [
+        -0.70710678118654757,
+        0.70710678118654757
+      ],
+      "landmark_coordinate_space" : [
+        1280,
+        1280
+      ],
+      "mouth" : [
+        49.5,
+        86.400000000000006
+      ],
+      "mouth_mask" : "mouth-sw.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 50.911688245431428,
+      "open" : "head-sw-open.png",
+      "open_registration_offset_source" : [
+        -1,
+        2
+      ],
+      "scale" : 0.45933014354066987,
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "skin-sw.png",
+      "source_landmarks" : {
+        "anchor" : [
+          128,
+          182
+        ],
+        "body_socket" : [
+          213.91046375823993,
+          107.91046375823991
+        ],
+        "collar" : [
+          185,
+          147
+        ]
+      },
+      "source_rects" : {
+        "closed" : [
+          313.5,
+          313.5,
+          313.5,
+          313.5
+        ],
+        "open" : [
+          313.5,
+          940.5,
+          313.5,
+          313.5
+        ]
+      },
+      "status" : "native_review_pending"
+    },
+    "w" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        137.69999999999999,
+        73.125
+      ],
+      "body_socket_lateral" : -1.125,
+      "body_socket_width" : 28,
+      "body_width" : 30,
+      "closed" : "head-w-closed.png",
+      "cloth_ends" : "cloth-w.png",
+      "cloth_root" : [
+        118.80000000000001,
+        58.950000000000003
+      ],
+      "heading" : [
+        -1,
+        0
+      ],
+      "landmark_coordinate_space" : [
+        1280,
+        1280
+      ],
+      "mouth" : [
+        41.399999999999999,
+        72.450000000000003
+      ],
+      "mouth_mask" : "mouth-w.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 65.700000000000003,
+      "open" : "head-w-open.png",
+      "open_registration_offset_source" : [
+        -2,
+        1
+      ],
+      "scale" : 0.45933014354066987,
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "skin-w.png",
+      "source_landmarks" : {
+        "anchor" : [
+          104,
+          174
+        ],
+        "body_socket" : [
+          250,
+          176.5
+        ],
+        "collar" : [
+          198,
+          173
+        ]
+      },
+      "source_rects" : {
+        "closed" : [
+          0,
+          313.5,
+          313.5,
+          313.5
+        ],
+        "open" : [
+          0,
+          940.5,
+          313.5,
+          313.5
+        ]
+      },
+      "status" : "native_review_pending"
+    }
+  },
+  "export_method" : "Uniform nearest sampling via a 1280px normalized measurement grid at 0.45; measured cranium registration; closed painting preserved outside per-view mouth polygons; cloth tips extracted without restoring hidden paint.",
+  "limitations" : [
+    "New heads are a generated art continuation; they do not replace approval of the fixed East reference.",
+    "North feeding is occluded by the crown; it retains closed artwork.",
+    "Eight views provide intermediate authored silhouettes; exact view consistency requires native artistic review.",
+    "Cloth tips are extracted visible surface pixels only; no unseen skin or fabric has been synthesized.",
+    "Head ground centers, collar points and sockets are measured review pivots, not collision extents."
+  ],
+  "schema_version" : 1,
+  "source" : "art\/source\/round-21-snake\/directional-feeding-v1.png",
+  "source_size" : [
+    1254,
+    1254
+  ],
+  "status" : "directional_feeding_art_review_pending"
+}

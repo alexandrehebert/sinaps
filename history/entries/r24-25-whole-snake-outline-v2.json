@@ -1,0 +1,42 @@
+{
+  "id": "r24-25-whole-snake-outline-v2",
+  "order": "24.25",
+  "title": "Apply one artwork outline to the entire snake",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "summary": "Complete the requested outline across Charlie’s head, flexible neck/body and rounded tail cap using one combined silhouette pass.",
+  "details": [
+    "The first outline pass was incomplete: it treated the flexible body sides while retaining the head’s original painted border. The user clarified that the whole snake must receive the same treatment, including its head and tail. This change replaces the body-only ink calculation with a shader on a CanvasGroup containing both the head Sprite2D and complete flexible ribbon. Four adjacent native-alpha samples identify the exposed boundary; the same dark green ink covers crown, muzzle, jaw, neck, body and terminal tail cap.",
+    "The outline is drawn inside the assembled alpha silhouette. Covered head/body overlap does not create an internal ring. The shader retains alpha and recovers straight RGB from the premultiplied CanvasGroup buffer before applying contour pigment. Shadows and guides stay outside this group, and plain mode disables its outline. Source PNGs, head surface shader, tail profile, path and shadow materials are unchanged. Existing rig fields and transformations remain available to the workshop and integrated map.",
+    "Native comparisons use the current forest map at 48px cells. Old body-only treatment is shown left, complete-snake contour right. Nineteen poses cover six headings, both turn senses and short/long bodies, with additional focused 6x head/tail comparisons. At each of 32 headings, contour-on/off probes show head and tail-tip RGB changes. Combined totals are 28,553 changed RGB pixels, including 13,913 in the leading-head region and 676 near the terminal cap, with zero alpha changes and zero opaque-interior changes. Exact pause and runtime hash checks pass.",
+    "All 18 required Godot suites pass. The current map integration regression passes 226,887 checks across 495 poses and 204,435 triangles. Independent read-only review found no blocking implementation issue and requested clearer comparison framing, an undistorted montage and the current map test; these are addressed in retained v2 evidence. V1 sources/images remain preserved. Artistic approval, Web/phone acceptance, performance benchmarking and the deferred cream jaw/belly correction remain separate."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_skin.gdshader",
+    "epsilon/presentation/charlie2d/whole_snake_outline.gdshader",
+    "epsilon/tests/capture_whole_snake_outline.gd",
+    "epsilon/art/previews/round-55-whole-snake-outline",
+    "epsilon/art/previews/round-55-whole-snake-outline/README.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PLAN.md"
+  ],
+  "related": [
+    {
+      "label": "Previous body-only contour",
+      "path": "history/changes/r24-23-charlie-artwork-outline-v1.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-55-whole-snake-outline/engine-checks-v1 epsilon/tools/check_godot.sh > epsilon/art/previews/round-55-whole-snake-outline/engine-suite-v1.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_whole_snake_outline.gd > epsilon/art/previews/round-55-whole-snake-outline/native-v1.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_whole_snake_outline.gd -- --revision=v2 > epsilon/art/previews/round-55-whole-snake-outline/native-v2.txt 2>&1",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-55-whole-snake-outline/map-integration-check.gd -- --revision=outline-v2 > epsilon/art/previews/round-55-whole-snake-outline/map-integration-v2.txt 2>&1",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-whole-snake-outline-v2"
+    ],
+    "outcome": "PASS all 18 required Godot suites, native complete-silhouette probes/captures and current map integration regression. Every sampled heading has explicit head and tail-tip contour changes; alpha, opaque interiors, pause and runtime source hashes remain exact in native on/off checks. Native macOS Compatibility renderer on Apple M1 Pro. Independent review recommendations addressed. Artistic approval and Web/phone acceptance remain open. PASS history build and scoped factory gate: all 87 changed maintained file states covered; immutable hashes, media, generated pages and documentation links verified."
+  }
+}

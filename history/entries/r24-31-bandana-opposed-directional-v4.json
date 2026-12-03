@@ -1,0 +1,81 @@
+{
+  "id": "r24-31-bandana-opposed-directional-v4",
+  "order": "24.31",
+  "title": "Fit the flank triangle and single opposite knot to every head direction",
+  "summary": "Integrate 32 registered cloth sprite sets on continuous opposite neck attachments, with actual native raster and recorded-turn checks against visible jumps, duplicate knots and disappearing parts.",
+  "details": [
+    "Alexandre rejected the mixed generated concepts and selected one triangular side panel, usually covering the cream neck, with exactly one knot on the opposite side. The current map now uses the implemented result and keeps Bandana \u00b7 B. Earlier strips, hanging bibs and generated back/flank comparisons remain archived; concept v3 is marked rejected without changing its snapshot bytes.",
+    "The exporter reuses retained coral/gold cloth paint and produces separate wrap, triangle and knot images for all 32 retained head IDs, including inspection assets for the omitted 127.5-degree study. No new generated artwork or prompt was used. Cropped templates and exact source hashes are preserved. The current selector continues to omit view-255; original head, body, slither, path and source artwork bytes are unchanged. A native plum hem delineates the narrow wrap, and the existing whole-snake outline remains in use.",
+    "At the actual flexible neck 30 native pixels behind the skull, one projected ventrolateral offset d supplies triangle root C+d and single knot root C-d. Its lateral material sign is fixed and its ventral contribution stays positive. This is an explicit 2D projection, not a new 3D simulation. There is no heading-conditioned side branch, full-garment mirror, layer swap or opacity fade. Triangle/knot planes use the continuous local neck frame, even when the head\u2019s selected drawing faces a different direction during a turn. The wrap follows actual curved body cross sections.",
+    "Each registered sprite records its reference matrix, crop and material root. Runtime vertices remain in continuous canonical material coordinates; the selected head ID changes the fitted texture and its registered UVs. Actual geometry and paired roots therefore remain continuous across a discrete painted-head switch. A short architecture decision records why geometry/source checks alone were insufficient and why actual raster/occlusion and motion evidence are required.",
+    "Independent source/geometry verification passes 993,414 checks over 11,610 poses, with 563 full-rig and 11,052 direct garment updates across three routes, five lengths and 0/6/12px lift. All 417,960 actual triangles are finite with zero folds or degeneracy. Center/root errors are 0 px. Across 31 actual head-frame boundaries, maximum actual mesh vertex movement is 0.00013648px and root movement 0.00009651px. All 32 source sets contain actual paint near registered roots and one substantial connected knot assembly.",
+    "Native macOS Godot 4.6.3 Compatibility / Apple M1 Pro checks 32 retained head views, 31 actual painted-frame boundary pairs and 18 curved short/normal/long states. Actual painted root patches remain on opposite sides. Each knot has one substantial connected assembly; independent final part toggles change at least 96 triangle and 95 knot native pixels after head/body occlusion. The triangle covers 62 cream pixels in East and 87 in West. All 34,589 protected front-face/iris/muzzle comparisons remain exact, and pause is pixel-exact. Maximum actual painted centroid change at a frame boundary is 0.27344 native px and nearest root-paint distance 0.68299px.",
+    "A six-second 24fps close-up compares dressed left with bare right at nearest 3\u00d7 from the same 192\u00d7128 native crop. It records opposite turn senses at 0.7 simulation speed. The CPU postcheck inspects all 144 original native PNG frames and 288 actual coral/gold root neighborhoods: all remain opposite; maximum root-paint distance 0.67334px and consecutive pixel-grid residual change 1.01388px. Independent visual review of the atlas, isolated parts, turn strip and representative original frames finds no duplicate knot, disappearing garment, side flip or facial crossing in these fixtures.",
+    "All 18 required Godot suites pass. The isolated exported map loads all 32 sets; all 96 decoded cloth image pixels exactly match checkout. Movement, opposed roots and the B preference persist across mode recreation. All 288 native/comparison PNG frames are CRC/SHA256 archived; H264 dimensions, six-second duration and independent decoded proof pass. Seventy-two protected source/rig/path/motion/profile states match the task baseline. The current map review is opened with a verified ready log. Artistic approval, arbitrary gameplay steering/collision/feeding and Web/phone behavior remain separate. No commit, push, deployment or external message was performed.",
+    "Alexandre subsequently rejected the v4 appearance using straight and bent North screenshots: the wrap reads as a flat strap, the triangle as a detached tab, and the knot as bulky. Its continuity, connected-knot and root-paint checks remain recorded engineering evidence; they do not establish a continuous assembled cloth surface or artistic acceptance. The subsequent assembled-cloth study v5 investigates an authored garment without changing the live renderer."
+  ],
+  "status": "rejected",
+  "date": "2026-11-30",
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_bandana.gd",
+    "epsilon/presentation/charlie2d/head_led_bandana_layout.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/tools/pack_bandana_directional.gd",
+    "epsilon/tests/test_bandana_directional.gd",
+    "epsilon/tests/capture_bandana_directional.gd",
+    "epsilon/export_presets.cfg",
+    "epsilon/art/source/round-60-bandana-directional",
+    "epsilon/art/exports/charlie-bandana-directional-v4",
+    "epsilon/art/previews/round-60-bandana-directional",
+    "epsilon/art/previews/round-60-bandana-directional/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "docs/decisions/0004-directional-bandana.md",
+    "epsilon/art/exports/snake-rig-v2/bandana-master.png",
+    "epsilon/art/exports/snake-rig-v2/bandana-tip-1.png",
+    "epsilon/art/exports/snake-rig-v2/bandana-collar.png"
+  ],
+  "related": [
+    {
+      "label": "Actual dressed/bare opposite-turn movie",
+      "path": "epsilon/art/previews/round-60-bandana-directional/opposed-bandana-turns-v1.mp4"
+    },
+    {
+      "label": "32 fitted head views, dressed above bare",
+      "path": "epsilon/art/previews/round-60-bandana-directional/native32-dressed-above-bare-v1.png"
+    },
+    {
+      "label": "Fit, motion checks and limits",
+      "path": "epsilon/art/previews/round-60-bandana-directional/README.md"
+    },
+    {
+      "label": "Continuous opposed-attachment decision",
+      "path": "docs/decisions/0004-directional-bandana.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/pack_bandana_directional.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --quit-after 3 presentation/charlie_map_review.tscn",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_bandana_directional.gd --log-file /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-60-bandana-directional/geometry-worker-v2.log -- --revision=worker-v2",
+      "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-60-bandana-directional/capture-trial-v1.gd",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_bandana_directional.gd -- --revision=v1 --record",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/capture_bandana_directional.gd -- --revision=v1 --verify-film-only",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-60-bandana-directional/engine-validation epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --export-pack \"Web proof\" /tmp/sinaps-bandana-directional-v4.pck",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-60-bandana-directional/pack-probe.gd -- --reference",
+      "epsilon/tools/godot.sh --headless --path /tmp/sinaps-directional-bandana-pack-probe --quit-after 300 --script res://probe.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-60-bandana-directional/assemble-review.gd",
+      "python3 epsilon/art/previews/round-60-bandana-directional/archive-frames.py",
+      "swift -module-cache-path /tmp/sinaps-bandana-v1-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-bandana-directional-v1/comparison epsilon/art/previews/round-60-bandana-directional/opposed-bandana-turns-v1.mp4 24",
+      "Python SHA256 comparison of72protected head/source/rig/path/motion/profile states against original baseline",
+      "epsilon/tools/godot.sh --path epsilon --resolution 1360x920 presentation/charlie_map_review.tscn",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-bandana-directional-v4"
+    ],
+    "outcome": "PASS: 32 registered wrap/triangle/knot sets; 11,610 geometry/source poses, 417,960 valid triangles and 31 head-frame boundaries; native isolated roots, one knot, final visibility, cream overlap, protected face and pause; all 144 recorded frames and 288 painted roots; all 18 required suites; 96 packaged images match checkout pixels; 288 archived frames and verified movie; 72 protected source states. Independent visual review finds no blocking attachment defect in these fixtures. Final art, arbitrary gameplay and Web/phone acceptance remain open. History/factory gate reported in final delivery."
+  }
+}

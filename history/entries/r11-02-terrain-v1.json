@@ -1,0 +1,24 @@
+{
+  "id": "r11-02-terrain-v1",
+  "order": "11.02",
+  "title": "Painted floor and terrain props — v1",
+  "summary": "Produced floor variants, walls, foliage, a lantern and rock-and-flower props for the native review.",
+  "details": [
+    "The source sheets and exact prompts are retained. The export bundle is the surviving version at history import; its directory was reused while decoration was revised, so it is not proof of every earlier export state."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-11-reference/terrain/*-v1.*",
+    "epsilon/art/exports/reference-terrain-v1/**/*",
+    "epsilon/art/previews/round-11-reference/terrain/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

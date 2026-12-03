@@ -1,0 +1,25 @@
+{
+  "id": "r08-02-charlie-pilot-revision",
+  "order": "08.02",
+  "title": "Charlie pilot revised toward the first board",
+  "summary": "Reworked the sprite pilot after Alexandre preferred the snake style of the first illustrations.",
+  "details": [
+    "The revised source sheet returned toward the original emerald character, cream underside and coral bandana.",
+    "The retained atlas, preview and packing/validation reports show the pilot export. Later fitted-master and continuous-body studies replaced this early assembly approach; its successful export should not be read as final artistic approval."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/pilot/charlie-pilot-source-v2.png",
+    "epsilon/art/source/pilot/prompt-charlie-pilot-v2.txt",
+    "epsilon/art/exports/pilot/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "legacy-delta",
+  "order": "00.04",
+  "title": "Delta: generated modular sprite kit",
+  "summary": "Archive the earlier generated snake, bandana, whole-pose and world-effect sheets with their drafts and prompts.",
+  "details": [
+    "Delta groups a 32-frame snake master, a 16-frame whole-state sheet, a 32-frame bandana sheet and a 32-frame world-and-effects sheet. Two draft images, generation and correction prompts, frame rectangles, validation data, coverage notes and a palette helper survive alongside them.",
+    "The kit explored a grayscale body, separately colored face, optional bandanas, short complete poses and modular body parts. The whole-state images are references for poses and avatars, not a solution for arbitrary body lengths.",
+    "The atlas metadata labels the artwork as a generated prototype. Its pivots are content-bound centers rather than verified connection anchors, and production seams still required cleanup. This entry preserves those limits and does not apply Epsilon's later artistic approval to Delta.",
+    "The archive retains both drafts and the current extracted sheets. Exact ordering between individual correction outputs is not fully recoverable from the surviving filenames and metadata."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation and correction dates were not retained; Delta precedes Epsilon in the repository's version sequence.",
+  "include": [
+    "delta/assets/**"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Delta art kit guide",
+      "path": "delta/assets/README.md"
+    },
+    {
+      "label": "Current approved reference",
+      "path": "epsilon/art/previews/round-17-arena/reference-pose/README.md"
+    }
+  ]
+}

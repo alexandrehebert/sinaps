@@ -1,0 +1,64 @@
+{
+  "id": "r24-26-charlie-natural-tail-motion-v1",
+  "order": "24.26",
+  "title": "Charlie tail sways more freely with smooth irregular timing",
+  "summary": "Give the rounded tail a stronger sideways swish than the body, release the pinned endpoint and vary the rhythm without jitter.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre asked for more tail wobble and a less repetitive natural motion because Charlie still looked like a rigid snake sliding across the floor. The previous cap clamp pinned the tip, and the restrained body wave remained mostly subpixel. The revision releases the terminal point for a visibly stronger lateral floor sway, retaining the quiet middle-body wave, rounded cap and original artwork. No new bitmap painting or prompts were used.",
+    "The extra tail-only field uses a 5 px gain, smooth length gain, adaptive taper fade and existing curvature attenuation, with zero movement throughout the final 24 px under the skull. A travelling sinusoid has a smoothly varying phase and a second seeded noise signal; quintic interpolation keeps noise value, speed and acceleration continuous at knots. The analytic spatial derivative includes envelope and noise terms with supplied curvature held fixed. All phase uses travelled distance, so pause, seek, restart and speed changes reproduce the same pose in this runtime. No wall-clock clock or per-frame random calls are added. Cross-platform bitwise noise identity is not claimed.",
+    "The former cap-only pin is removed. The rounded tip moves sideways in the floor plane rather than acquiring elevation; height_px remains zero and the unchanged shadow consumes the same organic_offset_px. Logical ground samples, occupied length, head motion and source paint remain unchanged. A scripted growth test retains logical tail distance while lateral presentation continues as the head travels. The existing motion toggle disables all sway, and pause freezes geometry and UV phase. Expanded drawn clearance still needs production gameplay/collision acceptance.",
+    "Final actual-mesh verification passes 12,091,441 assertions across 7,566 poses and 3,062,874 triangles, with zero reversed/degenerate triangles, exact ground head samples and exact projected head attachment. Coverage includes 12 routes, five lengths, all eight ordered cardinal turns, 0/6/12 px lift, organic-on/off tight bends, pause and seek. Integrated-map regression passes 226,887 checks / 495 poses / 204,435 triangles, and all 18 required Godot suites pass.",
+    "The corrected motion-math report records 18,537 assertions before its final write guard (18,538 in the console). Across 2,400 travelled-distance samples, normal-length tip RMS is 2.464 px versus 0.408 px at the middle-body probe, a 6.041× ratio. Successive nominal swings differ in 2,308 samples, maximum change per 0.5 px travel is 0.130422 px, and constant-curvature derivative error stays below 0.000081. Growth/toggle checks pass and all 72 protected original-art/head/path/profile/shader states match the starting baseline. Independent read-only source/native review found no blocker; its separate length-continuity reproduction is recorded with its mathematical scope.",
+    "Native before/after replay on macOS Godot 4.6.3 Compatibility / Apple M1 Pro shows two matched three-second segments at the actual simulation speed and approved 48 px grid: straight/start motion and an opposite-direction bend. The six-second 768×384/24 fps movie places previous motion left and revised motion right, with native map crops above and fixed-ground-reference nearest-2× tail details below. The old endpoint offset is 0 px; the new capture ranges from −3.215 to +4.094 px with zero height. Native pause/seek are pixel-exact. All 432 before/after/comparison source PNG frames are SHA256/CRC archived. The H264 encoding passes duration, dimensions and decoded-proof verification.",
+    "The first math helper had GDScript type-inference parse errors; its exact source and log remain separate from the corrected passing report. Sandboxed H264 encoding could not access the macOS encoder; the outside-sandbox retry passes, with both attempt logs retained. No runtime geometry trial failed. Guides and the plan now describe the stronger tail field and supersede older fixed-tip assumptions. Source art, earlier renderers, independent shadow/outline changes and immutable history are preserved.",
+    "Artistic naturalness should be judged in motion. Exact original likeness, production collision/steering/feeding and Web/phone acceptance remain open. This does not add an independent idle-animation clock. No commit, push, deployment or external message was performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_organic_motion.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/tests/test_tail_wobble.gd",
+    "epsilon/tests/capture_tail_wobble.gd",
+    "epsilon/tools/tail_wobble_archive.py",
+    "epsilon/art/previews/round-56-charlie-tail-motion",
+    "epsilon/art/previews/round-56-charlie-tail-motion/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md"
+  ],
+  "related": [
+    {
+      "label": "Previous left / stronger tail right: native movie",
+      "path": "epsilon/art/previews/round-56-charlie-tail-motion/tail-wobble-before-after-v2.mp4"
+    },
+    {
+      "label": "Representative native comparison",
+      "path": "epsilon/art/previews/round-56-charlie-tail-motion/comparison-frame-048-v1.png"
+    },
+    {
+      "label": "Review and verification",
+      "path": "epsilon/art/previews/round-56-charlie-tail-motion/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-natural-tail-motion-v1 --scope 'epsilon/presentation/charlie2d/head_led_organic_motion.gd' --scope 'epsilon/presentation/charlie2d/head_led_rig.gd' --scope 'epsilon/tests/*tail_wobble*' --scope 'epsilon/tools/*tail_wobble*' --scope 'epsilon/art/previews/round-56-charlie-tail-motion/**' --scope 'epsilon/README.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'history/entries/r24-26-charlie-natural-tail-motion-v1.json'",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_tail_wobble.gd -- --revision=before-v1 (also after-v1)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_tail_wobble.gd -- --revision=v1",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-56-charlie-tail-motion/check-motion.gd (failed v1 helper source/log retained; corrected v2 report passes)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-56-charlie-tail-motion/check-growth.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-56-charlie-tail-motion/map-integration-check.gd -- --revision=map-v1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-56-charlie-tail-motion/engine-checks-v1 epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-56-charlie-tail-motion/assemble-motion.gd",
+      "python3 epsilon/tools/tail_wobble_archive.py",
+      "swift -module-cache-path /tmp/sinaps-tail-wobble-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-tail-wobble-comparison-v1 epsilon/art/previews/round-56-charlie-tail-motion/tail-wobble-before-after-v1.mp4 24 (sandboxed encoder unavailable; failed attempt log retained)",
+      "swift -module-cache-path /tmp/sinaps-tail-wobble-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-tail-wobble-comparison-v1 epsilon/art/previews/round-56-charlie-tail-motion/tail-wobble-before-after-v2.mp4 24 (outside-sandbox retry passes)",
+      "Python SHA256 comparison of 72 protected art/head/path/profile/shader states against original task baseline",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-natural-tail-motion-v1"
+    ],
+    "outcome": "PASS runtime: all 18 required Godot suites; full matrix 12,091,441 checks / 7,566 poses / 3,062,874 triangles, no reversed/degenerate faces and exact ground/head attachment; map regression 226,887 checks / 495 poses / 204,435 triangles; corrected motion-math, held-growth/toggle and 72 protected-source checks; native before/after exact pause/seek and zero tail elevation; all 432 PNG frames CRC/SHA256 archived; six-second H264 dimensions/duration/decoded proof verified; independent review. Failed math-helper and restricted encoder attempts retained. Native macOS only; art approval and gameplay/Web/phone remain open. Final delivery is checked with the history build and scoped factory gate."
+  }
+}

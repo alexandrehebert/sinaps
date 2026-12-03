@@ -1,0 +1,23 @@
+{
+  "id": "r17-14-arena-finish-v5",
+  "order": "17.14",
+  "title": "Restored head-shadow presence — v5",
+  "summary": "Retained the next shadow revision after the preceding head falloff looked too faint.",
+  "details": [
+    "This pass belongs to the retained material-and-shadow tuning sequence. The matched scene, guide overlay, reference comparison and shadow-disabled frame expose the change without altering the camera.",
+    "The user requested coarse organic shadow steps, a common plum hue and southward reach. The exact parameter delta of each intermediate capture was not retained independently; later matched-pose versions establish the final accepted settings."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/finish/*-v5.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

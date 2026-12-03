@@ -1,0 +1,1051 @@
+{
+  "artistic_approval" : "pending",
+  "bandana" : {
+    "collar" : "bandana-collar.png",
+    "heading" : [
+      1,
+      0
+    ],
+    "master" : "bandana-master.png",
+    "origin" : [
+      31.5,
+      70.200000000000003
+    ],
+    "recomposition" : "exact RGBA match to selected original East fabric pixels",
+    "root_overlap_radius" : 2.25,
+    "size" : [
+      144,
+      144
+    ],
+    "source" : "art\/source\/round-21-snake\/directional-feeding-v1.png",
+    "tips" : [
+      {
+        "image" : "bandana-tip-0.png",
+        "root" : [
+          26.549999999999997,
+          51.75
+        ]
+      },
+      {
+        "image" : "bandana-tip-1.png",
+        "root" : [
+          31.949999999999996,
+          82.799999999999997
+        ]
+      }
+    ]
+  },
+  "body_width" : 30,
+  "cell_size" : 48,
+  "directions" : {
+    "e" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        50,
+        65.375
+      ],
+      "body_socket_lateral" : -6.625,
+      "body_socket_width" : 42,
+      "closed" : "head-e-closed.png",
+      "flow_mask" : "flow-e.png",
+      "heading" : [
+        1,
+        0
+      ],
+      "mouth" : [
+        100.8,
+        72
+      ],
+      "mouth_mask" : "mouth-e.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 22,
+      "neck_sections" : [
+        {
+          "along" : -28,
+          "center" : -5.625,
+          "width" : 40
+        },
+        {
+          "along" : -26,
+          "center" : -6.625,
+          "width" : 42
+        },
+        {
+          "along" : -24,
+          "center" : -5.625,
+          "width" : 42
+        },
+        {
+          "along" : -22,
+          "center" : -6.625,
+          "width" : 42
+        },
+        {
+          "along" : -20,
+          "center" : -7.125,
+          "width" : 43
+        },
+        {
+          "along" : -18,
+          "center" : -7.625,
+          "width" : 44
+        },
+        {
+          "along" : -16,
+          "center" : -7.625,
+          "width" : 44
+        },
+        {
+          "along" : -14,
+          "center" : -8.125,
+          "width" : 43
+        },
+        {
+          "along" : -12,
+          "center" : -8.625,
+          "width" : 42
+        },
+        {
+          "along" : -10,
+          "center" : -8.625,
+          "width" : 42
+        },
+        {
+          "along" : -8,
+          "center" : -9.125,
+          "width" : 41
+        },
+        {
+          "along" : -6,
+          "center" : -9.125,
+          "width" : 41
+        },
+        {
+          "along" : -4,
+          "center" : -9.625,
+          "width" : 40
+        },
+        {
+          "along" : -2,
+          "center" : -9.625,
+          "width" : 38
+        },
+        {
+          "along" : 0,
+          "center" : -9.125,
+          "width" : 37
+        }
+      ],
+      "open" : "head-e-open.png",
+      "open_registration_offset_source" : [
+        0,
+        0
+      ],
+      "restoration_mask" : "restoration-e.png",
+      "restoration_offset_source" : [
+        -2,
+        -1
+      ],
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "flow-e.png",
+      "source_rect_normalized" : [
+        0,
+        0,
+        320,
+        320
+      ],
+      "status" : "native_review_pending"
+    },
+    "n" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        70.875,
+        94
+      ],
+      "body_socket_lateral" : -1.125,
+      "body_socket_width" : 35,
+      "closed" : "head-n-closed.png",
+      "flow_mask" : "flow-n.png",
+      "heading" : [
+        0,
+        -1
+      ],
+      "mouth" : [
+        72,
+        50.849999999999994
+      ],
+      "mouth_mask" : "mouth-n.png",
+      "mouth_visibility" : "occluded_from_back_crown_preserved",
+      "neck_distance" : 22,
+      "neck_sections" : [
+        {
+          "along" : -28,
+          "center" : -0.625,
+          "width" : 30
+        },
+        {
+          "along" : -26,
+          "center" : -0.625,
+          "width" : 32
+        },
+        {
+          "along" : -24,
+          "center" : -0.125,
+          "width" : 33
+        },
+        {
+          "along" : -22,
+          "center" : -1.125,
+          "width" : 35
+        },
+        {
+          "along" : -20,
+          "center" : -1.625,
+          "width" : 38
+        },
+        {
+          "along" : -18,
+          "center" : -1.125,
+          "width" : 41
+        },
+        {
+          "along" : -16,
+          "center" : -1.625,
+          "width" : 44
+        },
+        {
+          "along" : -14,
+          "center" : -1.625,
+          "width" : 46
+        },
+        {
+          "along" : -12,
+          "center" : -1.125,
+          "width" : 49
+        },
+        {
+          "along" : -10,
+          "center" : -0.625,
+          "width" : 48
+        },
+        {
+          "along" : -8,
+          "center" : -0.625,
+          "width" : 52
+        },
+        {
+          "along" : -6,
+          "center" : -0.625,
+          "width" : 54
+        },
+        {
+          "along" : -4,
+          "center" : -0.625,
+          "width" : 54
+        },
+        {
+          "along" : -2,
+          "center" : -1.125,
+          "width" : 53
+        },
+        {
+          "along" : 0,
+          "center" : -1.125,
+          "width" : 53
+        }
+      ],
+      "open" : "head-n-open.png",
+      "open_registration_offset_source" : [
+        0,
+        0
+      ],
+      "restoration_mask" : "restoration-n.png",
+      "restoration_offset_source" : [
+        0,
+        -1
+      ],
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "flow-n.png",
+      "source_rect_normalized" : [
+        640,
+        0,
+        320,
+        320
+      ],
+      "status" : "native_review_pending"
+    },
+    "ne" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        47.428039353767474,
+        78.540737725975561
+      ],
+      "body_socket_lateral" : -12.75,
+      "body_socket_width" : 36.75,
+      "closed" : "head-ne-closed.png",
+      "flow_mask" : "flow-ne.png",
+      "heading" : [
+        0.70710678118654757,
+        -0.70710678118654757
+      ],
+      "mouth" : [
+        96.299999999999997,
+        59.850000000000001
+      ],
+      "mouth_mask" : "mouth-ne.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 22,
+      "neck_sections" : [
+        {
+          "along" : -28,
+          "center" : -14.125,
+          "width" : 33
+        },
+        {
+          "along" : -26,
+          "center" : -14.25,
+          "width" : 34.25
+        },
+        {
+          "along" : -24,
+          "center" : -14.125,
+          "width" : 35.5
+        },
+        {
+          "along" : -22,
+          "center" : -12.75,
+          "width" : 36.75
+        },
+        {
+          "along" : -20,
+          "center" : -12,
+          "width" : 37.25
+        },
+        {
+          "along" : -18,
+          "center" : -12.75,
+          "width" : 37.25
+        },
+        {
+          "along" : -16,
+          "center" : -12.25,
+          "width" : 38.25
+        },
+        {
+          "along" : -14,
+          "center" : -12.625,
+          "width" : 38.5
+        },
+        {
+          "along" : -12,
+          "center" : -12,
+          "width" : 41.25
+        },
+        {
+          "along" : -10,
+          "center" : -12.75,
+          "width" : 40.75
+        },
+        {
+          "along" : -8,
+          "center" : -11.375,
+          "width" : 42
+        },
+        {
+          "along" : -6,
+          "center" : -10.625,
+          "width" : 43
+        },
+        {
+          "along" : -4,
+          "center" : -11.5,
+          "width" : 43.75
+        },
+        {
+          "along" : -2,
+          "center" : -11.875,
+          "width" : 44
+        },
+        {
+          "along" : 0,
+          "center" : -10.5,
+          "width" : 45.25
+        }
+      ],
+      "open" : "head-ne-open.png",
+      "open_registration_offset_source" : [
+        1,
+        1
+      ],
+      "restoration_mask" : "restoration-ne.png",
+      "restoration_offset_source" : [
+        1,
+        -1
+      ],
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "flow-ne.png",
+      "source_rect_normalized" : [
+        320,
+        0,
+        320,
+        320
+      ],
+      "status" : "native_review_pending"
+    },
+    "nw" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        98.516504294495533,
+        76.596194077712553
+      ],
+      "body_socket_lateral" : 15.5,
+      "body_socket_width" : 39.75,
+      "closed" : "head-nw-closed.png",
+      "flow_mask" : "flow-nw.png",
+      "heading" : [
+        -0.70710678118654757,
+        -0.70710678118654757
+      ],
+      "mouth" : [
+        40.950000000000003,
+        63
+      ],
+      "mouth_mask" : "mouth-nw.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 22,
+      "neck_sections" : [
+        {
+          "along" : -28,
+          "center" : 16.25,
+          "width" : 37.25
+        },
+        {
+          "along" : -26,
+          "center" : 15.5,
+          "width" : 39.25
+        },
+        {
+          "along" : -24,
+          "center" : 16.25,
+          "width" : 36.75
+        },
+        {
+          "along" : -22,
+          "center" : 15.5,
+          "width" : 39.75
+        },
+        {
+          "along" : -20,
+          "center" : 15.625,
+          "width" : 40.5
+        },
+        {
+          "along" : -18,
+          "center" : 15.5,
+          "width" : 41.75
+        },
+        {
+          "along" : -16,
+          "center" : 15.375,
+          "width" : 42.5
+        },
+        {
+          "along" : -14,
+          "center" : 14.875,
+          "width" : 42
+        },
+        {
+          "along" : -12,
+          "center" : 14.875,
+          "width" : 41
+        },
+        {
+          "along" : -10,
+          "center" : 14.875,
+          "width" : 42.5
+        },
+        {
+          "along" : -8,
+          "center" : 14.875,
+          "width" : 43.5
+        },
+        {
+          "along" : -6,
+          "center" : 14.5,
+          "width" : 43.75
+        },
+        {
+          "along" : -4,
+          "center" : 13.25,
+          "width" : 45.25
+        },
+        {
+          "along" : -2,
+          "center" : 12.625,
+          "width" : 45.5
+        },
+        {
+          "along" : 0,
+          "center" : 12,
+          "width" : 48.25
+        }
+      ],
+      "open" : "head-nw-open.png",
+      "open_registration_offset_source" : [
+        -4,
+        3
+      ],
+      "restoration_mask" : "restoration-nw.png",
+      "restoration_offset_source" : [
+        -3,
+        -1
+      ],
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "flow-nw.png",
+      "source_rect_normalized" : [
+        960,
+        0,
+        320,
+        320
+      ],
+      "status" : "native_review_pending"
+    },
+    "s" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        70.875,
+        50
+      ],
+      "body_socket_lateral" : 1.125,
+      "body_socket_width" : 45,
+      "closed" : "head-s-closed.png",
+      "flow_mask" : "flow-s.png",
+      "heading" : [
+        0,
+        1
+      ],
+      "mouth" : [
+        72,
+        101.7
+      ],
+      "mouth_mask" : "mouth-s.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 22,
+      "neck_sections" : [
+        {
+          "along" : -28,
+          "center" : 0.625,
+          "width" : 36
+        },
+        {
+          "along" : -26,
+          "center" : 0.625,
+          "width" : 40
+        },
+        {
+          "along" : -24,
+          "center" : 0.625,
+          "width" : 42
+        },
+        {
+          "along" : -22,
+          "center" : 1.125,
+          "width" : 45
+        },
+        {
+          "along" : -20,
+          "center" : 1.125,
+          "width" : 47
+        },
+        {
+          "along" : -18,
+          "center" : 0.625,
+          "width" : 50
+        },
+        {
+          "along" : -16,
+          "center" : 1.125,
+          "width" : 51
+        },
+        {
+          "along" : -14,
+          "center" : 0.625,
+          "width" : 52
+        },
+        {
+          "along" : -12,
+          "center" : 0.625,
+          "width" : 54
+        },
+        {
+          "along" : -10,
+          "center" : 0.625,
+          "width" : 54
+        },
+        {
+          "along" : -8,
+          "center" : 0.125,
+          "width" : 57
+        },
+        {
+          "along" : -6,
+          "center" : 0.125,
+          "width" : 57
+        },
+        {
+          "along" : -4,
+          "center" : 1.125,
+          "width" : 55
+        },
+        {
+          "along" : -2,
+          "center" : 0.625,
+          "width" : 54
+        },
+        {
+          "along" : 0,
+          "center" : 0.625,
+          "width" : 54
+        }
+      ],
+      "open" : "head-s-open.png",
+      "open_registration_offset_source" : [
+        0,
+        0
+      ],
+      "restoration_mask" : "restoration-s.png",
+      "restoration_offset_source" : [
+        0,
+        0
+      ],
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "flow-s.png",
+      "source_rect_normalized" : [
+        640,
+        320,
+        320,
+        320
+      ],
+      "status" : "native_review_pending"
+    },
+    "se" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        57.946252723917368,
+        54.941048903874545
+      ],
+      "body_socket_lateral" : -2.125,
+      "body_socket_width" : 41,
+      "closed" : "head-se-closed.png",
+      "flow_mask" : "flow-se.png",
+      "heading" : [
+        0.70710678118654757,
+        0.70710678118654757
+      ],
+      "mouth" : [
+        91.349999999999994,
+        88.650000000000006
+      ],
+      "mouth_mask" : "mouth-se.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 22,
+      "neck_sections" : [
+        {
+          "along" : -28,
+          "center" : 0,
+          "width" : 33.25
+        },
+        {
+          "along" : -26,
+          "center" : 0,
+          "width" : 34.25
+        },
+        {
+          "along" : -24,
+          "center" : -0.75,
+          "width" : 36.75
+        },
+        {
+          "along" : -22,
+          "center" : -2.125,
+          "width" : 41
+        },
+        {
+          "along" : -20,
+          "center" : -2.125,
+          "width" : 45
+        },
+        {
+          "along" : -18,
+          "center" : -1.75,
+          "width" : 45.25
+        },
+        {
+          "along" : -16,
+          "center" : -2.125,
+          "width" : 46
+        },
+        {
+          "along" : -14,
+          "center" : -2.25,
+          "width" : 48.25
+        },
+        {
+          "along" : -12,
+          "center" : -2.875,
+          "width" : 48
+        },
+        {
+          "along" : -10,
+          "center" : -2.75,
+          "width" : 49.75
+        },
+        {
+          "along" : -8,
+          "center" : -3.875,
+          "width" : 49.5
+        },
+        {
+          "along" : -6,
+          "center" : -4.25,
+          "width" : 48.75
+        },
+        {
+          "along" : -4,
+          "center" : -4.125,
+          "width" : 49
+        },
+        {
+          "along" : -2,
+          "center" : -4.875,
+          "width" : 47
+        },
+        {
+          "along" : 0,
+          "center" : -6.25,
+          "width" : 45.25
+        }
+      ],
+      "open" : "head-se-open.png",
+      "open_registration_offset_source" : [
+        0,
+        1
+      ],
+      "restoration_mask" : "restoration-se.png",
+      "restoration_offset_source" : [
+        0,
+        -1
+      ],
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "flow-se.png",
+      "source_rect_normalized" : [
+        960,
+        320,
+        320,
+        320
+      ],
+      "status" : "native_review_pending"
+    },
+    "sw" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        89.147339443773774,
+        58.034641071565687
+      ],
+      "body_socket_lateral" : -2.25,
+      "body_socket_width" : 46.75,
+      "closed" : "head-sw-closed.png",
+      "flow_mask" : "flow-sw.png",
+      "heading" : [
+        -0.70710678118654757,
+        0.70710678118654757
+      ],
+      "mouth" : [
+        49.5,
+        86.400000000000006
+      ],
+      "mouth_mask" : "mouth-sw.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 22,
+      "neck_sections" : [
+        {
+          "along" : -28,
+          "center" : -4.25,
+          "width" : 35.75
+        },
+        {
+          "along" : -26,
+          "center" : -4.25,
+          "width" : 39.75
+        },
+        {
+          "along" : -24,
+          "center" : -2.875,
+          "width" : 44
+        },
+        {
+          "along" : -22,
+          "center" : -2.25,
+          "width" : 46.75
+        },
+        {
+          "along" : -20,
+          "center" : -2.125,
+          "width" : 47.5
+        },
+        {
+          "along" : -18,
+          "center" : -2.125,
+          "width" : 47.5
+        },
+        {
+          "along" : -16,
+          "center" : -1.875,
+          "width" : 49.5
+        },
+        {
+          "along" : -14,
+          "center" : -1.375,
+          "width" : 49.5
+        },
+        {
+          "along" : -12,
+          "center" : -1.375,
+          "width" : 48
+        },
+        {
+          "along" : -10,
+          "center" : -0.75,
+          "width" : 48.25
+        },
+        {
+          "along" : -8,
+          "center" : -0.25,
+          "width" : 48.25
+        },
+        {
+          "along" : -6,
+          "center" : 0.375,
+          "width" : 48
+        },
+        {
+          "along" : -4,
+          "center" : 1.25,
+          "width" : 46.75
+        },
+        {
+          "along" : -2,
+          "center" : 1.5,
+          "width" : 45.25
+        },
+        {
+          "along" : 0,
+          "center" : 2,
+          "width" : 45.25
+        }
+      ],
+      "open" : "head-sw-open.png",
+      "open_registration_offset_source" : [
+        -1,
+        2
+      ],
+      "restoration_mask" : "restoration-sw.png",
+      "restoration_offset_source" : [
+        -1,
+        0
+      ],
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "flow-sw.png",
+      "source_rect_normalized" : [
+        320,
+        320,
+        320,
+        320
+      ],
+      "status" : "native_review_pending"
+    },
+    "w" : {
+      "anchor" : [
+        72,
+        72
+      ],
+      "body_socket" : [
+        94,
+        67.875
+      ],
+      "body_socket_lateral" : 4.125,
+      "body_socket_width" : 43,
+      "closed" : "head-w-closed.png",
+      "flow_mask" : "flow-w.png",
+      "heading" : [
+        -1,
+        0
+      ],
+      "mouth" : [
+        41.399999999999999,
+        72.450000000000003
+      ],
+      "mouth_mask" : "mouth-w.png",
+      "mouth_visibility" : "opening_jaw",
+      "neck_distance" : 22,
+      "neck_sections" : [
+        {
+          "along" : -28,
+          "center" : 3.625,
+          "width" : 42
+        },
+        {
+          "along" : -26,
+          "center" : 3.625,
+          "width" : 42
+        },
+        {
+          "along" : -24,
+          "center" : 4.125,
+          "width" : 43
+        },
+        {
+          "along" : -22,
+          "center" : 4.125,
+          "width" : 43
+        },
+        {
+          "along" : -20,
+          "center" : 4.625,
+          "width" : 44
+        },
+        {
+          "along" : -18,
+          "center" : 5.125,
+          "width" : 43
+        },
+        {
+          "along" : -16,
+          "center" : 6.125,
+          "width" : 43
+        },
+        {
+          "along" : -14,
+          "center" : 6.125,
+          "width" : 43
+        },
+        {
+          "along" : -12,
+          "center" : 6.125,
+          "width" : 41
+        },
+        {
+          "along" : -10,
+          "center" : 6.625,
+          "width" : 40
+        },
+        {
+          "along" : -8,
+          "center" : 6.625,
+          "width" : 40
+        },
+        {
+          "along" : -6,
+          "center" : 6.125,
+          "width" : 39
+        },
+        {
+          "along" : -4,
+          "center" : 6.125,
+          "width" : 37
+        },
+        {
+          "along" : -2,
+          "center" : 6.125,
+          "width" : 37
+        },
+        {
+          "along" : 0,
+          "center" : 5.625,
+          "width" : 36
+        }
+      ],
+      "open" : "head-w-open.png",
+      "open_registration_offset_source" : [
+        -2,
+        1
+      ],
+      "restoration_mask" : "restoration-w.png",
+      "restoration_offset_source" : [
+        -1,
+        0
+      ],
+      "size" : [
+        144,
+        144
+      ],
+      "skin_mask" : "flow-w.png",
+      "source_rect_normalized" : [
+        0,
+        320,
+        320,
+        320
+      ],
+      "status" : "native_review_pending"
+    }
+  },
+  "export_method" : "Uniform nearest sampling; original v1 face pixels retained outside measured garment-removal polygons; generated restoration only under removed fabric; original registered mouth masks; fixed22px skull sockets; one canonical East cloth master with two independently rooted tips.",
+  "limitations" : [
+    "Restored anatomy beneath old fabric is new generated artwork, pending visual review.",
+    "Directional face view boundaries still use eight authored views.",
+    "The canonical cloth master follows continuous 2D neck geometry rather than swapping per-view cloth paintings.",
+    "North jaw remains naturally hidden behind crown."
+  ],
+  "neck_distance" : 22,
+  "original_source" : "art\/source\/round-21-snake\/directional-feeding-v1.png",
+  "restoration_source" : "art\/source\/round-21-snake-v2\/bare-neck-v2.png",
+  "schema_version" : 2,
+  "source" : "art\/source\/round-21-snake-v2\/bare-neck-v2.png",
+  "source_size" : [
+    1254,
+    1254
+  ],
+  "status" : "skin_cloth_v2_review_pending"
+}

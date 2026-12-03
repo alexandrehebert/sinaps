@@ -1,0 +1,32 @@
+SINAPS factory foundation verification
+Recorded session: 2026-11-28
+These are repository tooling checks. No Godot or real GitHub Actions run is claimed.
+
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 -m unittest discover -s history/tools -p 'test_*.py'
+EXIT: 0
+
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.078s
+
+OK
+
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 -m unittest discover -s tools -p 'test_*.py'
+EXIT: 0
+
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.436s
+
+OK
+
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 /Users/axoune/.codex/skills/.system/skill-creator/scripts/quick_validate.py .agents/skills/sinaps-delivery
+EXIT: 0
+Skill is valid!
+
+
+COMMAND: /Library/Developer/CommandLineTools/usr/bin/python3 -c 'from pathlib import Path; import yaml; x=yaml.load(Path('"'"'.github/workflows/quality.yml'"'"').read_text(),Loader=yaml.BaseLoader); assert {'"'"'pull_request'"'"','"'"'push'"'"','"'"'merge_group'"'"','"'"'workflow_dispatch'"'"'} <= set(x['"'"'on'"'"']); assert x['"'"'permissions'"'"']=={'"'"'contents'"'"':'"'"'read'"'"'}; print('"'"'PASS quality workflow YAML: events, permissions and delivery step'"'"')'
+EXIT: 0
+PASS quality workflow YAML: events, permissions and delivery step
+
+

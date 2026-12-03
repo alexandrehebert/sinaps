@@ -1,0 +1,120 @@
+{
+  "artistic_approval" : "pending",
+  "biome" : "tropical",
+  "checks" : [
+    {
+      "anchor" : [
+        27.5,
+        32.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "banana",
+      "paint_bounds" : [
+        3,
+        4,
+        49,
+        48
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        30.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "mango",
+      "paint_bounds" : [
+        3,
+        4,
+        49,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        28.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "papaya",
+      "paint_bounds" : [
+        3,
+        4,
+        49,
+        48
+      ]
+    },
+    {
+      "anchor" : [
+        28.5,
+        37.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "pineapple",
+      "paint_bounds" : [
+        11,
+        4,
+        33,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        27
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "passion_fruit",
+      "paint_bounds" : [
+        3,
+        5,
+        49,
+        47
+      ]
+    },
+    {
+      "anchor" : [
+        28,
+        30
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "coconut",
+      "paint_bounds" : [
+        3,
+        5,
+        49,
+        47
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        32.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "beetle_tropical",
+      "paint_bounds" : [
+        4,
+        4,
+        47,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        28,
+        27.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "katydid_tropical",
+      "paint_bounds" : [
+        3,
+        9,
+        49,
+        39
+      ]
+    }
+  ],
+  "idle_animation" : "not_delivered",
+  "native_biome_floor_review" : "pending"
+}

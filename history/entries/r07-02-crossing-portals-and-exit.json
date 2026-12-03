@@ -1,0 +1,29 @@
+{
+  "id": "r07-02-crossing-portals-and-exit",
+  "order": "07.02",
+  "title": "A crossable rolling channel, portal tail and faster exit",
+  "summary": "Revised the mechanism storyboard around the specific traversal problems identified in the previous board.",
+  "details": [
+    "The rolling hazard was moved into a shallow groove that the snake’s route can actually cross, rather than a pipe separated from the walking route.",
+    "The other panels requested a correctly connected tail through the blue/orange portal pair and an exit sequence in which Charlie accelerates and disappears more quickly.",
+    "These are storyboard proposals for coordinated animation and collision work, not evidence that the campaign mechanisms are playable."
+  ],
+  "status": "concept",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-07-corrections/groove-portals-exit-v1.png",
+    "epsilon/art/source/round-07-corrections/prompt-groove-portals-exit-v1.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Game design",
+      "path": "epsilon/GAME-DESIGN.md"
+    },
+    {
+      "label": "Coordination",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

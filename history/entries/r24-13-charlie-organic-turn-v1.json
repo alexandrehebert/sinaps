@@ -1,0 +1,83 @@
+{
+  "id": "r24-13-charlie-organic-turn-v1",
+  "order": "24.13",
+  "title": "Charlie southwest head-order fix and restrained organic surface motion",
+  "summary": "Remove a misoriented inserted southwest head pose and add a separately toggleable, subpixel crown/body/tail motion pass while preserving the ground path and original artwork.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre supplied a screenshot of a southwest-facing head glitch: the drawing turns too far, returns toward a less-turned direction, then turns farther again. He also proposed a very subtle top-of-head texture stretch and body/tail wobble. The screenshot is retained byte-for-byte in the new evidence directory. Independent agents diagnosed the authored pose order, implemented bounded organic motion and reviewed native output/geometry; the coordinator integrated runtime, shader, controls, documentation and recorded delivery. No bandana is present.",
+    "The cause is the extra v7 view-255 at nominal 127.5°. Its painting points less left/more frontward than the preceding 120° image, then 135° turns farther again. Native labeled before/after strips expose the exact sequence. Alpha-silhouette principal-axis estimates support the local reversal: 133.88° → 129.82° → 146.40°, a 4.06° backward step; this is a silhouette proxy, not an anatomical facing certificate. The new presentation selector skips only that one drawing. All 32 PNGs and original manifest remain unchanged, 31 drawings remain selectable and cardinal views stay exact. No face rotation, crossfade, steering lag or ground-clock change is used to hide the error. A comparison-only legacy selector reproduces it.",
+    "The default-on Subtle motion control adds one broad 168 px travelled-distance wave with a smooth 24 px start envelope. Body/tail displacement stays below half a native pixel, with measured maximum 0.420014 px; width modulation is bounded at 0.4%. The tail tip and final 24 px under the skull remain fixed. Smoothed ground curvature over ±12 px attenuates bends. Mesh normals use finite differences of the entire height-plus-organic display curve, including curvature-dependent gain, while ground samples and belly yaw remain authoritative. Head position, cell-exit direction timing, ground occupancy, six-pixel lift cap, adaptive tail length and original UV phase remain unchanged.",
+    "The crown shader adds only an eligible-green source-sampling shift, bounded at 0.35 source px / 0.2625 native px and driven by smoothed turn curvature plus the travelled-distance phase. Original alpha, amber eyes, cream jaw and dark facial ink stay anchored; shifted samples must also be eligible green, preventing protected colors from being pulled into the crown. Nearest filtering and original color detail remain, with no coarse pigment blocks or palette snapping. It is surface elasticity, not head/eye steering or a rigid neck. Disabling Subtle motion disables both crown and body effects. Pause, seek and restart remain deterministic because no independent free-running clock is introduced.",
+    "Direction checks pass 14,439 assertions across 7,201 headings, with 31 selectable views and unchanged cardinal/source hashes. Organic math checks pass 206,751 assertions for bounds, endpoints, derivative and deterministic samples; the initial restricted run retains its macOS CA warning and the clean outside-sandbox V2 is the final component evidence. Independent integration passes 980,023 assertions across 2,272 poses and 959,944 actual triangles, with zero reversed/degenerate triangles, exact 0 px ground/attachment/tail-end errors and measured maximum body shift 0.420014 px. All eight ordered turn types, the 12-route/five-length configured matrix and a 720-heading sweep are covered.",
+    "Native capture verifies the southwest sequence, 180°/360° wraps in both senses, zero head alpha differences, 1,050 exact protected opaque eye/jaw/ink samples, exact paused pixels and stable runtime/source hashes. The full 1360×920 workshop fits the new toggle. The eight-second 768×384 / 24 fps H264 movie compares previous/no-organic left with corrected/subtle right, native views above and 4× detail below. Two opposite corner passages are slowed to about 0.161 simulation seconds per video second. Dimensions/duration/decoded proof pass; all 192 authoritative PNG frames are archived with ZIP CRC and every source SHA256 verified. 70 protected source/art/path/body-shader/tail states match the task baseline. All 18 required Epsilon suites pass. Native macOS Godot 4.6.3 Compatibility / M1 Pro startup and process 74860 are verified.",
+    "The targeted native strips support removal of the reported facing reversal; passing angle metadata alone would not establish the painted-facing correction. This remains a presentation revision pending moving artistic approval. Other source views retain their original volume/scale variation and discrete transitions. Tiny nearest-filtered subpixel texture shifts can produce occasional single-pixel shimmer. Full skin advection, exact all-view likeness, live steering/collision/feeding, arena lighting and Web/phone behavior remain open. No new bitmap generation, commit, push, deployment or external message was performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_heading_views.gd",
+    "epsilon/presentation/charlie2d/head_led_organic_motion.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/head_led_workshop.gd",
+    "epsilon/tests/test_organic_turn.gd",
+    "epsilon/tests/capture_organic_turn.gd",
+    "epsilon/tools/charlie_organic_turn_direction_capture.gd",
+    "epsilon/tools/charlie_organic_turn_direction_check.gd",
+    "epsilon/tools/charlie_organic_turn_archive.py",
+    "epsilon/art/previews/round-46-charlie-organic-turn",
+    "epsilon/art/previews/round-46-charlie-organic-turn/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/presentation/charlie2d/head_led_path.gd",
+    "epsilon/presentation/charlie2d/head_led_tail_profile.gd",
+    "epsilon/presentation/charlie2d/perspective_skin.gdshader",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/snake-rig-v7/*-closed.png",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png",
+    "epsilon/tools/encode_coordination_video.swift"
+  ],
+  "related": [
+    {
+      "label": "Open corrected prototype",
+      "path": "epsilon/tools/launchers/Launch-charlie-2d.command"
+    },
+    {
+      "label": "Before/after replay and 4x detail",
+      "path": "epsilon/art/previews/round-46-charlie-organic-turn/organic-turn-v1.mp4"
+    },
+    {
+      "label": "Labeled source-pose diagnosis",
+      "path": "epsilon/art/previews/round-46-charlie-organic-turn/direction-order-before-after-v2.png"
+    },
+    {
+      "label": "Controls, mechanism, verification and limits",
+      "path": "epsilon/art/previews/round-46-charlie-organic-turn/README.md"
+    },
+    {
+      "label": "User screenshot",
+      "path": "epsilon/art/previews/round-46-charlie-organic-turn/user-turn-glitch-reference.png"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-organic-turn-v1 --scope 'epsilon/presentation/charlie2d/head_led*' --scope 'epsilon/tests/*organic_turn*' --scope 'epsilon/tools/charlie_organic_turn*' --scope 'epsilon/art/previews/round-46-charlie-organic-turn/**' --scope 'epsilon/README.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'epsilon/PRODUCTION.md' --scope 'history/entries/r24-13-charlie-organic-turn-v1.json'",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/charlie_organic_turn_direction_check.gd",
+      "epsilon/tools/godot.sh --path epsilon --script res://tools/charlie_organic_turn_direction_capture.gd -- --revision=v2",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-46-charlie-organic-turn/organic-math-check-v2.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_organic_turn.gd -- --revision=v1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_organic_turn.gd -- --revision=v1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-46-charlie-organic-turn/engine-checks-v1 epsilon/tools/check_godot.sh > epsilon/art/previews/round-46-charlie-organic-turn/suites-v1.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-organic-turn-v1 epsilon/art/previews/round-46-charlie-organic-turn/organic-turn-v1.mp4 24",
+      "python3 epsilon/tools/charlie_organic_turn_archive.py",
+      "epsilon/tools/launchers/Launch-charlie-2d.command > epsilon/art/previews/round-46-charlie-organic-turn/interactive-v1.txt 2>&1",
+      "ps -axo pid,etime,args | rg head_led_workshop.tscn; process74860 and clean native log verified",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-organic-turn-v1"
+    ],
+    "outcome": "PASS: 14,439 direction assertions / 7,201 headings; 206,751 organic math assertions; independent 980,023 checks / 2,272 poses / 959,944 triangles, zero folds and exact ground/attachment/tail endpoints, maximum body shift 0.420014 px; native zero head-alpha differences and 1,050 exact protected feature samples, exact pause and stable hashes; all 18 existing Epsilon suites; 70 protected earlier source states unchanged; 8-second H264 duration/dimensions/decoded proof and all 192 native-frame CRC/SHA256 checks. Native macOS Godot 4.6.3 Compatibility/M1Pro startup and process 74860 verified. History build and scoped factory pass: 127 pages, 4,310 immutable files and all 67 changed maintained states covered, preserving original baseline and immutable bindings. Native source/corrected strips support removing the demonstrated southwest facing reversal. Other discrete pose changes, possible nearest-pixel shimmer, moving artistic approval, gameplay/collision/feeding and Web/phone acceptance remain open."
+  }
+}

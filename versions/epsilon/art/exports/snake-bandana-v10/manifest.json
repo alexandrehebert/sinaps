@@ -1,0 +1,150 @@
+{
+	"directions": 16,
+	"source": "res://art/source/round-28-bandana/turnaround-16-v1.png",
+	"views": [
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 0.0,
+			"image": "bandana-00.png",
+			"source_tile": 0
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 0.392699081698724,
+			"image": "bandana-01.png",
+			"source_tile": 1
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 0.785398163397448,
+			"image": "bandana-02.png",
+			"source_tile": 2
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 1.17809724509617,
+			"image": "bandana-03.png",
+			"source_tile": 3
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 1.5707963267949,
+			"image": "bandana-04.png",
+			"source_tile": 4
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 1.96349540849362,
+			"image": "bandana-05.png",
+			"source_tile": 5
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 2.35619449019234,
+			"image": "bandana-06.png",
+			"source_tile": 6
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 2.74889357189107,
+			"image": "bandana-07.png",
+			"source_tile": 7
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 3.14159265358979,
+			"image": "bandana-08.png",
+			"source_tile": 8
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 3.53429173528852,
+			"image": "bandana-09.png",
+			"source_tile": 9
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 3.92699081698724,
+			"image": "bandana-10.png",
+			"source_tile": 10
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 4.31968989868597,
+			"image": "bandana-11.png",
+			"source_tile": 11
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 4.71238898038469,
+			"image": "bandana-12.png",
+			"source_tile": 12
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 5.10508806208341,
+			"image": "bandana-13.png",
+			"source_tile": 13
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 5.49778714378214,
+			"image": "bandana-14.png",
+			"source_tile": 14
+		},
+		{
+			"anchor": [
+				48.0,
+				48.0
+			],
+			"angle": 5.89048622548086,
+			"image": "bandana-15.png",
+			"source_tile": 15
+		}
+	]
+}

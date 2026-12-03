@@ -1,0 +1,25 @@
+{
+  "id": "r19-07-loading-screen-plan",
+  "order": "19.07",
+  "title": "Plan startup and arena loading screens",
+  "summary": "Make the loading screen an explicit Epsilon Web proof and playable solo deliverable.",
+  "details": [
+    "The game design already listed Loading and offline, but the roadmap did not define its delivery or acceptance checks. The plan now covers a lightweight pre-engine Web loader, arena preparation, measured progress or indeterminate status, failure and retry, localization, safe areas, reduced motion and explicit gameplay start.",
+    "This is a planning change. Loading-screen implementation, visual review and desktop and phone acceptance remain pending. Existing unrelated artwork and Web-proof work are outside this task."
+  ],
+  "status": "documentation",
+  "date": "2026-11-28",
+  "include": [
+    "epsilon/PLAN.md",
+    "epsilon/GAME-DESIGN.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "python3 history/tools/history.py check",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session epsilon-loading-screen-plan"
+    ],
+    "outcome": "Documentation reviewed for consistent screen flow and milestone acceptance. The unscoped history check reports unrelated unrecorded artwork and Web-proof artifacts in the shared checkout; those files are outside this task. The scoped factory gate validates this delivery. No runtime or device checks apply to this documentation-only change."
+  }
+}

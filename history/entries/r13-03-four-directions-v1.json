@@ -1,0 +1,29 @@
+{
+  "id": "r13-03-four-directions-v1",
+  "order": "13.03",
+  "title": "Four separately painted directions — v1",
+  "summary": "Produced authored North, South, East and West views instead of rotating the East painting.",
+  "details": [
+    "North exposes crown and back; South has a frontal face; East and West have separately painted profiles. The review uses a 48 px cell and an approximately 30 px body.",
+    "The images, guide captures and video show assembled directional pose studies. Transitions between directions and finished deforming rig layers were not yet complete."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-13-directional/charlie/four-views-v1.png",
+    "epsilon/art/source/round-13-directional/charlie/prompt-four-views-v1.txt",
+    "epsilon/art/exports/directional-charlie-v1/**/*",
+    "epsilon/art/previews/round-13-directional/charlie/**/*",
+    "epsilon/art/previews/round-13-directional/engine/**/*",
+    "epsilon/art/previews/round-13-directional/audit/*-v1.png",
+    "epsilon/art/previews/round-13-directional/audit/original-ingame-crop.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

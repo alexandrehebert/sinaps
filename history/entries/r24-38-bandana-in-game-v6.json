@@ -1,0 +1,87 @@
+{
+  "id": "r24-38-bandana-in-game-v6",
+  "order": "24.38",
+  "title": "Put the new folded bandana on Charlie in the moving map",
+  "summary": "Integrate the assembled study's coral fold and compact opposite tie, with actual connected cloth paint and native in-game motion evidence.",
+  "status": "rejected",
+  "date": "2026-11-30",
+  "details": [
+    "Alexandre asked to see the generated result in the game. The map now uses new cloth paint extracted from the smaller assembled v5 study, replacing rejected v4's old collar/tip crops. The existing Bandana \u00b7 B toggle and Detail \u00b7 V view remain available. The final map is opened natively, with its ready log retained. This task does not commit, push or deploy.",
+    "The deterministic exporter extracts the new triangular fold and one compact tie, keeps enclosed dark creases, removes outside skin/background and samples the same curved coral/rust fold for the wrap. Source crops, exported textures, input image hash and original v5 prompts are preserved. Three material textures are continuously projected; this is not a claim of 32 newly authored directional paintings.",
+    "The bandana follows the existing flexible neck 30 native px behind the leading skull. Its broad triangle base begins inside the wrap at C+0.25d; the triangle extends along the fixed ventrolateral side and one knot is rooted at C-d. The wrap samples actual curved body sections with a curved hem. A short painted continuation connects the compact tie. No head-index texture swap, whole-garment mirror, heading fade or discrete side choice can teleport the cloth.",
+    "The first silhouette trial hid the triangular point inside the wrap, so its height was fitted to extend about two native px beyond the profile belly. A strict geometry sweep found opposite winding on the independent tie continuation; indices were corrected. Native v1 confirmed a connected junction but found diagonal triangle paint up to 2.8px from its declared landmark. Moving the triangle's source pivot two native px toward its actual painted center fixed that without weakening thresholds. Earlier source/capture reports and both 288-frame revisions remain retained.",
+    "Final geometry/source checks pass 2,784,884 checks over 11,610 poses, 1,555,740 actual triangles with no folds or degeneracy, 31 head-frame boundaries and pause/seek/toggle. Maximum boundary mesh step is 0.00013648px. This checks the actual new textures and provenance, 563 complete rig poses and dense updates across three routes, five lengths and three lift values.",
+    "Native Godot 4.6.3 Compatibility / Apple M1 Pro renders 32 retained head positions, 31 boundary pairs and 18 curved poses. Across 112 isolated junction inspections, the wrap/triangle union is one fully connected substantial cloth component with the outer outline disabled and at least eight actual overlapping opaque pixels near each junction. Minimum final triangle/knot contributions are 63/28 native pixels; one substantial knot remains opposite. East/West cream overlaps are 50/64px. All 34,589 protected face/eye/muzzle comparisons remain unchanged. Pause is exact and head-boundary part centroid step is zero.",
+    "All 144 original native film frames and 288 painted landmarks pass. Maximum actual root-paint distance is 1.42687px and maximum consecutive raster residual change 1.34638px. The six-second 24fps 1152\u00d7384 H264 compares dressed left with bare right at nearest 3\u00d7, with opposite turn senses at 0.7 simulation speed. All 576 native/comparison PNG frames from failed and final revisions are SHA256/CRC archived. The final MP4 passes dimensions, duration, frame rate and independent decoded-proof checks; the first sandbox encoder attempt failed to access H264 and the outside-sandbox retry succeeded.",
+    "All 18 required Godot suites pass on the final files. The isolated native resource pack loads the new renderer, movement and toggle; all three decoded cloth texture images match checkout exactly. This verifies packaging rather than WebGL/browser rendering.",
+    "Independent visual review finds the North triangle joined to the wrap, a compact opposite tie and no duplicate knot, disappearance or face crossing in inspected fixtures and representative movie frames. At map scale the garment still reads mainly as a coral collar; the fold/gold mark is clearer in closeup. Artistic approval, arbitrary steering/feeding and Web/phone acceptance remain open.",
+    "Concurrent tasks changed other Charlie presentation files during this session, including rig, skin/palette, shadow and combined outline. Those changes were preserved. During native v2 the on-disk skin shader changed, while this task's bandana scripts and worker tests stayed stable; the movie uses startup-loaded resources. A later static native map/detail capture records stable listed final rig/skin/shadow/outline/bandana hashes. Source fingerprints state this limit rather than claiming the whole character remained byte-exact to the task baseline. The North forced-pose screenshot is a cloth fixture, not validation of that override's map-shadow footprint.",
+    "Alexandre subsequently rejected the in-game appearance: \u201cit's still not even close to the original artwork.\u201d He requested that this feedback be recorded and that nothing be changed for now. Further bandana work is on hold. This clarification changes review status only; all previously frozen source/media bindings and engineering results remain intact."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_bandana.gd",
+    "epsilon/presentation/charlie2d/head_led_bandana_assembled_layout.gd",
+    "epsilon/tools/pack_bandana_assembled.gd",
+    "epsilon/tests/test_bandana_assembled.gd",
+    "epsilon/tests/capture_bandana_assembled.gd",
+    "epsilon/tests/test_bandana_directional.gd",
+    "epsilon/tests/capture_bandana_directional.gd",
+    "epsilon/export_presets.cfg",
+    "epsilon/art/source/round-62-bandana-game",
+    "epsilon/art/exports/charlie-bandana-assembled-v6",
+    "epsilon/art/previews/round-62-bandana-game",
+    "epsilon/art/previews/round-62-bandana-game/README.md",
+    "epsilon/art/source/round-61-bandana-study/assembled-cloth-v2.png",
+    "epsilon/art/source/round-61-bandana-study/prompt-assembled-v1.txt",
+    "epsilon/art/source/round-61-bandana-study/prompt-assembled-v2.txt",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/presentation/charlie_map_review.gd",
+    "epsilon/presentation/charlie_map_arena.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_skin.gdshader",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/map_shadow.gd",
+    "epsilon/presentation/charlie2d/whole_snake_outline.gdshader"
+  ],
+  "related": [
+    {
+      "label": "Actual in-game opposite-turn clip",
+      "path": "epsilon/art/previews/round-62-bandana-game/bandana-in-game-turns-v2.mp4"
+    },
+    {
+      "label": "Current map with detail view",
+      "path": "epsilon/art/previews/round-62-bandana-game/current-map-detail-v3.png"
+    },
+    {
+      "label": "Native evidence, sources and limits",
+      "path": "epsilon/art/previews/round-62-bandana-game/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/pack_bandana_assembled.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --quit-after 3 presentation/charlie_map_review.tscn",
+      "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-62-bandana-game/capture-trial-v6a.gd",
+      "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-62-bandana-game/capture-detail-v6a.gd",
+      "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-62-bandana-game/capture-detail-v6b.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_bandana_assembled.gd --log-file /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-62-bandana-game/worker-geometry-v3.log -- --revision=v3",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_bandana_assembled.gd --log-file /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-62-bandana-game/worker-native-v2.log -- --revision=v2 --record",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-62-bandana-game/engine-validation-v3 epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --export-pack 'Web proof' /tmp/sinaps-bandana-assembled-v6-v2.pck",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-62-bandana-game/pack-probe-v2.gd -- --reference",
+      "epsilon/tools/godot.sh --headless --path /tmp/sinaps-assembled-bandana-pack-probe --quit-after 300 --script res://probe.gd",
+      "python3 epsilon/art/previews/round-62-bandana-game/archive-frames.py v1",
+      "python3 epsilon/art/previews/round-62-bandana-game/archive-frames.py v2",
+      "swift -module-cache-path /tmp/sinaps-bandana-v6-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-bandana-directional-assembled-worker-v2/comparison epsilon/art/previews/round-62-bandana-game/bandana-in-game-turns-v2.mp4 24",
+      "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-62-bandana-game/capture-current-map-v3.gd",
+      "epsilon/tools/godot.sh --path epsilon --resolution 1360x920 presentation/charlie_map_review.tscn",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-bandana-in-game-v6"
+    ],
+    "outcome": "PASS: final geometry/source, 112 real connected/overlapping native cloth junctions, one opposite knot, final visibility and protected face; all144film frames; 18required suites; three packaged cloth images pixel-exact; 576archived frames and decoded movie proof; native map opened. Earlier winding/root calibration and sandbox encoder failures are retained separately. Concurrent body/outline/shadow/palette edits preserved and fingerprinted. Artistic, arbitrary gameplay, Web and phone acceptance remain open; final history/factory result reported in delivery."
+  }
+}

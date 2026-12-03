@@ -1,0 +1,32 @@
+{
+  "down-left": {
+    "frames": 214,
+    "bare_neck_cap_covered_each_frame": true,
+    "tail_clearance_pixels": 7.0,
+    "comparison_poses": 3
+  },
+  "down-right": {
+    "frames": 214,
+    "bare_neck_cap_covered_each_frame": true,
+    "tail_clearance_pixels": 7.0,
+    "comparison_poses": 3
+  },
+  "right-down": {
+    "frames": 214,
+    "bare_neck_cap_covered_each_frame": true,
+    "tail_clearance_pixels": 7.0,
+    "comparison_poses": 3
+  },
+  "left-down": {
+    "frames": 214,
+    "bare_neck_cap_covered_each_frame": true,
+    "tail_clearance_pixels": 7.0,
+    "comparison_poses": 3
+  },
+  "left-up": {
+    "frames": 214,
+    "bare_neck_cap_covered_each_frame": true,
+    "tail_clearance_pixels": 7.0,
+    "comparison_poses": 3
+  }
+}

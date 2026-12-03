@@ -1,0 +1,33 @@
+{
+  "id": "r21-11-snake-skull-collar-v11",
+  "order": "21.11",
+  "title": "Snake v11: fit the collar to the skull contour",
+  "summary": "Register the rear bandana to the skull socket and curve its rim around the measured shoulders.",
+  "details": [
+    "Measure each source skull silhouette eight pixels forward of the socket. Interpolate the transverse span with the head pose and wrap the rim around the rear shoulders. The skull occludes the overlapping fabric.",
+    "Use the neck tangent and original collar position toward profile views. Keep the body ribbon aligned with the registered head socket when the fabric is hidden."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/tests/test_snake_skin_cloth.gd",
+    "epsilon/tests/capture_snake_head_only.gd",
+    "epsilon/art/previews/round-30-skull-collar",
+    "epsilon/art/previews/round-30-skull-collar/README.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-skull-collar-check epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_head_only.gd --audio-driver Dummy",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-skull-collar"
+    ],
+    "outcome": "All 17 Godot suites and 27 tooling tests passed. Engine tests validate rear collar anchor and width plus 752 authored view-boundary states. Native macOS captures checked 32 authored headings and 64 turn samples with and without the bandana. The paired rear close-up was inspected. Artistic approval remains open."
+  }
+}

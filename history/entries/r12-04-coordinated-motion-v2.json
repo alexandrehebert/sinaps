@@ -1,0 +1,23 @@
+{
+  "id": "r12-04-coordinated-motion-v2",
+  "order": "12.04",
+  "title": "Coordinated movement and video — v2",
+  "summary": "Recorded the fitted rig moving through a turn, ingesting food and passing a digestive bulge to the tail.",
+  "details": [
+    "The retained video contains 360 native frames at 30 fps. Its JSON report and independently decoded proof frame accompany the movie.",
+    "The study uses a predefined route. Open-jaw art, complete directional animation, the full neck envelope and gameplay collision behavior remained separate work."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-12-coordination/engine/*-v2.*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

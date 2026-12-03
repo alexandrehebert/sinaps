@@ -1,0 +1,36 @@
+{
+  "id": "foxtrot-05-flank-drape",
+  "order": "25.08",
+  "title": "Let Charlie’s bandana drape down one flank",
+  "summary": "Narrow and darken the throat hem, broaden the hanging triangle behind the jaw and keep the compact knot opposite.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "Alexandre said the previous bandana read as a collar and selected the same original Foxtrot art. The revised garment keeps its existing throat attachment and the two opposed anchors. The visible contact hem is narrower and the brightest paint stays on the flank. The flap uses the projected direction of gravity to extend down its sewn side.",
+    "The first drape still read narrowly from the side. The final iteration broadens the trailing edge of the folded triangle so its coral highlight and shaded panel are more visible in profile. The far fabric passes under the neck according to the view. Both native turns and the matching profile stills retain the original head and Moonwell artwork."
+  ],
+  "include": [
+    "foxtrot/snake_bandana.gd",
+    "foxtrot/README.md",
+    "foxtrot/PLAN.md",
+    "foxtrot/art/review/flank-drape-v1",
+    "foxtrot/art/review/flank-drape-v2"
+  ],
+  "related": [
+    {"label": "Final slow turn", "path": "foxtrot/art/review/flank-drape-v2/slow-turn.mp4"},
+    {"label": "Matched East profile", "path": "foxtrot/art/review/flank-drape-v2/slow-turn.png"},
+    {"label": "Previous throat fit", "path": "history/changes/foxtrot-04-throat-folds.md"}
+  ],
+  "verification": {
+    "commands": [
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/check_game.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/snake_rig_check.gd -- --original",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --fixed-fps 60 --quit-after 720 --log-file /private/tmp/foxtrot-flank-drape-v2-game.log",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --log-file /private/tmp/foxtrot-flank-drape-v2/native.log --script res://tools/capture_bandana.gd -- /private/tmp/foxtrot-flank-drape-v2/frames /private/tmp/foxtrot-flank-drape-v2/stills (also run with flank-drape-v1 paths)",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/foxtrot-flank-drape-v2/frames/slow-turn foxtrot/art/review/flank-drape-v2/slow-turn.mp4 30 (also run with flank-drape-v1 paths)",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session foxtrot-flank-drape"
+    ],
+    "outcome": "Godot game checks passed 720 replay poses and seven fruit contacts. The rig passed 2,448 raised and biting fixtures, including attachment and opposite-side checks. The full 720-frame native macOS Compatibility replay rendered without errors or warnings. The captured quarter-speed turn verified all 196 frames against the same motion and art. Every bare panel matched the previous fit pixel-for-pixel, and every dressed panel changed. Both MP4s decoded at 684 × 376, 30 fps and 6.533 s. Artistic approval and other-device behavior remain open."
+  }
+}

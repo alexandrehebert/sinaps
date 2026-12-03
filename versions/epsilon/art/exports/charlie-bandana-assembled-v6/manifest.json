@@ -1,0 +1,46 @@
+{
+	"density": 3.0,
+	"knot_crop": [
+		206,
+		331,
+		111,
+		72
+	],
+	"neck_distance": 30.0,
+	"origin": "res://art/source/round-61-bandana-study/assembled-cloth-v2.png",
+	"origin_sha256": "7ba62a25d17b916aefb5cecdf7cd90b29a3a2302f64907296ac57cc640cf5298",
+	"parts": {
+		"knot": {
+			"image": "knot-v1.png",
+			"sha256": "0260ff7079aeab038a2815e66eda1e4081178f0fb49386801623fcd34c2007cc",
+			"size": [
+				24,
+				18
+			]
+		},
+		"triangle": {
+			"image": "triangle-v1.png",
+			"sha256": "550fdc90a6466cd45e0e41ccaff1b3afef88f4469aa0e62746bc2ef0b67eb984",
+			"size": [
+				42,
+				33
+			]
+		},
+		"wrap": {
+			"image": "wrap-v1.png",
+			"sha256": "e8c8273ffb07c3b0e967bfcad41d739f67c2a24dce5662bca8c04886cec74def",
+			"size": [
+				27,
+				78
+			]
+		}
+	},
+	"source_method": "Extract new coral/gold cloth from the assembled v5 master, nearest resize, continuous broad overlap between wrap and triangle. No old collar/tip assets and no head-index texture swaps.",
+	"triangle_crop": [
+		1240,
+		576,
+		226,
+		122
+	],
+	"version": "assembled-v6"
+}

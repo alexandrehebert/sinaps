@@ -1,0 +1,290 @@
+{
+  "revision": "east-to-south-pose-11-redraw-v1",
+  "automated_status": "findings",
+  "artistic_approval": "pending",
+  "measurements": {
+    "authored": 24,
+    "pose_metrics": [
+      {
+        "corner": 1,
+        "pose": 1,
+        "sweep_degrees": 0.0,
+        "green_mean": [
+          85.24709897610921,
+          112.23754266211604,
+          17.76518771331058
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 1,
+        "pose": 2,
+        "sweep_degrees": 8.18181818,
+        "green_mean": [
+          88.9035639412998,
+          115.61076170510132,
+          20.40251572327044
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 1,
+        "pose": 3,
+        "sweep_degrees": 16.36363636,
+        "green_mean": [
+          93.78586424072778,
+          123.49895031490553,
+          24.42897130860742
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 1,
+        "pose": 4,
+        "sweep_degrees": 24.54545455,
+        "green_mean": [
+          93.2186805040771,
+          121.4247590808006,
+          24.220904373610082
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 1,
+        "pose": 5,
+        "sweep_degrees": 32.72727273,
+        "green_mean": [
+          95.03056147832267,
+          125.13788201847903,
+          24.86496090973703
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 1,
+        "pose": 6,
+        "sweep_degrees": 40.90909091,
+        "green_mean": [
+          94.44372759856631,
+          124.31756272401434,
+          24.12401433691756
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 1,
+        "pose": 7,
+        "sweep_degrees": 49.09090909,
+        "green_mean": [
+          101.00755287009063,
+          121.24773413897282,
+          27.83383685800604
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 1,
+        "pose": 8,
+        "sweep_degrees": 57.27272727,
+        "green_mean": [
+          100.91950464396285,
+          120.31346749226006,
+          26.90092879256966
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 1,
+        "pose": 9,
+        "sweep_degrees": 65.45454545,
+        "green_mean": [
+          97.88622291021672,
+          116.99535603715171,
+          26.58204334365325
+        ],
+        "gaze_projection_px": -9.23913043478261
+      },
+      {
+        "corner": 1,
+        "pose": 10,
+        "sweep_degrees": 73.63636364,
+        "green_mean": [
+          94.19924812030075,
+          115.03684210526316,
+          24.60075187969925
+        ],
+        "gaze_projection_px": -6.468085106382979
+      },
+      {
+        "corner": 1,
+        "pose": 11,
+        "sweep_degrees": 81.81818182,
+        "green_mean": [
+          98.47937411095306,
+          121.64153627311522,
+          24.50213371266003
+        ],
+        "gaze_projection_px": -2.128907304517057
+      },
+      {
+        "corner": 1,
+        "pose": 12,
+        "sweep_degrees": 90.0,
+        "green_mean": [
+          86.18790218790218,
+          113.77734877734878,
+          18.676962676962678
+        ],
+        "gaze_projection_px": -0.6430976430976401
+      },
+      {
+        "corner": 2,
+        "pose": 1,
+        "sweep_degrees": 0.0,
+        "green_mean": [
+          86.18790218790218,
+          113.77734877734878,
+          18.676962676962678
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 2,
+        "pose": 2,
+        "sweep_degrees": 8.181818179999993,
+        "green_mean": [
+          85.86926461345065,
+          112.7228158390949,
+          20.003771213073538
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 2,
+        "pose": 3,
+        "sweep_degrees": 16.36363636,
+        "green_mean": [
+          87.19502074688796,
+          116.98547717842324,
+          22.592669432918395
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 2,
+        "pose": 4,
+        "sweep_degrees": 24.545454550000002,
+        "green_mean": [
+          86.74769012082444,
+          113.87917555081734,
+          22.80668088130775
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 2,
+        "pose": 5,
+        "sweep_degrees": 32.727272729999996,
+        "green_mean": [
+          86.81191672648959,
+          115.03015075376885,
+          21.58435032304379
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 2,
+        "pose": 6,
+        "sweep_degrees": 40.90909091,
+        "green_mean": [
+          86.85139985642498,
+          114.80689160086145,
+          21.60373295046662
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 2,
+        "pose": 7,
+        "sweep_degrees": 49.09090909,
+        "green_mean": [
+          87.53725782414307,
+          115.04769001490313,
+          22.69672131147541
+        ],
+        "gaze_projection_px": null
+      },
+      {
+        "corner": 2,
+        "pose": 8,
+        "sweep_degrees": 57.27272726999999,
+        "green_mean": [
+          86.87975174553918,
+          115.08688906128782,
+          22.311869666408068
+        ],
+        "gaze_projection_px": 25.985294117647058
+      },
+      {
+        "corner": 2,
+        "pose": 9,
+        "sweep_degrees": 65.45454545000001,
+        "green_mean": [
+          87.06368960468521,
+          115.46486090775988,
+          22.691800878477306
+        ],
+        "gaze_projection_px": 28.21223021582734
+      },
+      {
+        "corner": 2,
+        "pose": 10,
+        "sweep_degrees": 73.63636364000001,
+        "green_mean": [
+          88.57584905660377,
+          117.23018867924529,
+          22.686037735849055
+        ],
+        "gaze_projection_px": 30.152482269503544
+      },
+      {
+        "corner": 2,
+        "pose": 11,
+        "sweep_degrees": 81.81818182,
+        "green_mean": [
+          86.25867269984917,
+          112.58220211161388,
+          20.791101055806937
+        ],
+        "gaze_projection_px": 35.07534246575342
+      },
+      {
+        "corner": 2,
+        "pose": 12,
+        "sweep_degrees": 90.0,
+        "green_mean": [
+          84.86334968465312,
+          111.12964260686755,
+          17.819201121233355
+        ],
+        "gaze_projection_px": 32.26027397260274
+      }
+    ],
+    "native": false,
+    "native_pose_metrics": []
+  },
+  "findings": [
+    {
+      "check": "backward_gaze",
+      "corner": 2,
+      "turn": "south-to-west",
+      "pose_or_frame": 12,
+      "seconds": 3.50942580382658,
+      "expected": "forward signed nose projection within 1 px",
+      "observed": -2.8151,
+      "stage": "artwork",
+      "evidence": "corner-02-landmarks.png"
+    }
+  ],
+  "visual_review": null
+}

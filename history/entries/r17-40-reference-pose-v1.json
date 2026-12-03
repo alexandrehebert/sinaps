@@ -1,0 +1,23 @@
+{
+  "id": "r17-40-reference-pose-v1",
+  "order": "17.40",
+  "title": "Matched original pose — v1",
+  "summary": "Placed the snake, walls and foods in the measured original layout for a direct final comparison.",
+  "details": [
+    "This page retains every available capture with this matched-pose version suffix. The camera, arena crop and grid scale allow comparison with the first illustration.",
+    "The measured illustration layout is a visual comparison setup. Its food coordinates and curved route are distinct from the cell-centered placements required by the later moving study."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/reference-pose/*-v1.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

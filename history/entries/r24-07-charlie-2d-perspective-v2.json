@@ -1,0 +1,89 @@
+{
+  "id": "r24-07-charlie-2d-perspective-v2",
+  "order": "24.07",
+  "title": "Charlie fixed-camera 2D prototype: true yaw, disappearing underside and multi-turn case review",
+  "summary": "Replace the pitched side-profile study with authored board-facing directions and update the prototype to exercise both turn senses, consecutive corners, short/long bodies and growth.",
+  "details": [
+    "Alexandre clarified that Charlie should actually turn toward the top of the board, not keep facing right while lifting its chin. The white jaw and belly should become occluded progressively with that change in perspective. He requested a goal, an updated runnable prototype, regular visual updates and broad directional/position/multiple-turn edge-case coverage. The new primary 2D launcher opens a configurable fixed-camera workshop rather than the earlier single baked movement. The previous master launcher, original artwork, approved arena and earlier renderers remain preserved. No bandana is drawn.",
+    "Three separately preserved built-in ImageGen sheets use the old correctly oriented v7 yaw drawings as perspective reference, the approved East face and only the horizontal C expression reference. The first gives 24 complete head/short-neck yaw views; the second restores visible pale neck-to-jaw continuity; the third brings the posterior neck scales closer to the approved body palette and removes the dark collar-like cap. Every original output, exact prompt, guide and reference crop is retained. North shows green crown/back with no eye or pale jaw/neck stripe, South is frontal, and away-facing intermediate views hide the face and underside. Runtime does not rotate a side profile, fade white head pixels, warp facial features or crossfade views.",
+    "One shared rail and clock drives a continuous painted body/tail and the posterior port of a whole authored head/neck image. The image stays unrotated at scale1, selected from 24 fifteen-degree views. Its port is positioned at the actual front rail sample and tangent. A fixed3px overlap and a source-calibrated12\u201318px half-width reached over the last8px connect the tube to that whole front without a fitted neck curve. Body scales use the retained approved painting with tail-relative coordinates; the visible belly narrows with local view and vanishes on vertical runs. The rail endpoint is a presentation port; production collision-head occupancy is not established by this fixture.",
+    "The workshop exposes12 route fixtures and lengths1,2,3,6,10: clockwise/counterclockwise all corners, double-left/double-right, one-cell alternatingS, compactU, serpentine, long East/West straights, North/South approaches and queued growth. Route, length and all-heading modes combine native-size and2x detail, pause, step, scrub, speed, repeat, plain silhouette and path guides. Source/guide images, intermediate native views and movies were shared throughout work. The main20second film shows actual-speed double turns and tightS plus a slow East-to-North view comparison. A separate28second overview includes all12 fixtures and both complete heading sweeps, with its compressed route-clock factors explicitly recorded.",
+    "Independent workers owned the renderer, workshop/capture and validation contracts with distinct file ownership. Validation found real defects rather than treating geometry success as art approval: mirrored dorsal sampling made a fern pattern; replacing it with unmirrored green rows fixes that appearance. A native480px-body probe then showed texture clamping after the first249px repeat; explicitfract(UV.x) at all body lookups fixes it on Godot Compatibility. The North ten-cell route also hit a floating-point exact-length boundary; an in-board lead-in fixes the fixture without changing shared motion rules. The early headless capture is invalid and retained as rejected evidence.",
+    "Source-port validation remains strict. Initial single-line widths miss a few actual overlap-end pixels. A failed v3 export overconstrains every interior overlap line and aborts; its partial output/log is retained. V4/V5 producer checks use a10percent inset instead of the independent absolute1px inset, so guard changes alone cannot resolve actual edge misses. V6 corrects that producer contract and checks both sides of pixel-boundary rounding with a0.01px guard. It reuses the exact v4 PNG artwork and adjusts declared single-port widths only. No independent assertions or coverage thresholds were relaxed. All intermediate manifests, failed reports and previous shader states remain separately named.",
+    "Final independent checks pass10,249,253 assertions,5820 route/length poses and1,705,870 actual triangle examinations, with zero reversed/degenerate triangles and exact0px port/rail and section-center/rail error. All24 source views and eight ordered cardinal turns are exercised. Every one of720 half-degree headings passes all55 actual terminal source-coverage samples; all24 exact angles also pass. Pause/reset and held-growth body UV checks pass. Native expected-coordinate body readback is417/417 exactRGB matches, including228 beyond the first repeat, and all33 selected runtime/art hashes remain unchanged during validation.",
+    "All18 existing Epsilon suites pass. Final native capture passes32 headings and180 route/length states, identical paused pixels, growth-tail hold and source hash stability. Tail distance stays96px while growth advances7.2to28.8px. Encoded movies verify744x640,24fps,20/28seconds and decoded proof. All1152 authoritative native PNG frames are retained in CRC/source-SHA256-verified ZIPs. A separate preservation check confirms113 earlier artwork/master/runtime states match the factory start. Native macOS Godot4.6.3 Compatibility/M1Pro workshop startup and live process were verified. The README scope was declared before its edit while retaining the original factory starting hashes and prior artifact inventory.",
+    "This is an expanded presentation prototype with tested configured cases, not proof of every possible snake or gameplay situation. Body/front scale density and phase differ; a thin cream/source-pattern transition remains at the posterior cut and needs artistic refinement. The generated poses have some volume/pattern variation and exact original-pixel likeness is not established. The head projects ahead of its presentation port; real steering, collision/wall/self-clearance, feeding, arena lighting, production material advection, Web/phone performance and artistic approval remain separate milestones. No commit, push, deployment or external message was performed."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/charlie2d/perspective_rig_2d.gd",
+    "epsilon/presentation/charlie2d/perspective_skin.gdshader",
+    "epsilon/presentation/charlie2d/perspective_routes.gd",
+    "epsilon/presentation/charlie2d/perspective_workshop.gd",
+    "epsilon/presentation/charlie2d/perspective_workshop.tscn",
+    "epsilon/tests/test_charlie2d_perspective.gd",
+    "epsilon/tests/capture_charlie2d_perspective.gd",
+    "epsilon/tools/charlie_2d_perspective_reference.swift",
+    "epsilon/tools/charlie_2d_perspective_body_reference.swift",
+    "epsilon/tools/charlie_2d_perspective_pack.swift",
+    "epsilon/tools/charlie_2d_perspective_archive.py",
+    "epsilon/tools/launchers/Launch-charlie-2d.command",
+    "epsilon/tools/launchers/Launch-charlie-2d-master-v1.command",
+    "epsilon/art/sources/charlie-2d-perspective-v2",
+    "epsilon/art/exports/charlie-2d-perspective-v2",
+    "epsilon/art/previews/round-42-charlie-2d-perspective",
+    "epsilon/art/previews/round-42-charlie-2d-perspective/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/snake-rig-v7/e-closed.png",
+    "epsilon/art/sources/charlie-head-attitude-v1/attempt-c-v1.png",
+    "epsilon/presentation/motion/snake_motion_path.gd"
+  ],
+  "related": [
+    {
+      "label": "Prototype controls, all cases, source provenance and limitations",
+      "path": "epsilon/art/previews/round-42-charlie-2d-perspective/README.md"
+    },
+    {
+      "label": "Normal-speed double turns and slow perspective sweep",
+      "path": "epsilon/art/previews/round-42-charlie-2d-perspective/turns-final-v6.mp4"
+    },
+    {
+      "label": "All-case overview",
+      "path": "epsilon/art/previews/round-42-charlie-2d-perspective/case-overview-final-v6.mp4"
+    },
+    {
+      "label": "Open updated prototype",
+      "path": "epsilon/tools/launchers/Launch-charlie-2d.command"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-2d-perspective-v2 --scope 'epsilon/presentation/charlie2d/**' --scope 'epsilon/art/sources/charlie-2d-perspective-v2/**' --scope 'epsilon/art/exports/charlie-2d-perspective-v2/**' --scope 'epsilon/art/previews/round-42-charlie-2d-perspective/**' --scope 'epsilon/tools/charlie_2d_perspective*' --scope 'epsilon/tools/launchers/Launch-charlie-2d.command' --scope 'epsilon/tools/launchers/Launch-charlie-2d-master-v1.command' --scope 'epsilon/tests/*charlie2d*' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'epsilon/PRODUCTION.md' --scope 'history/entries/r24-07-charlie-2d-perspective-v2.json'",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_perspective_reference.swift",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_perspective_body_reference.swift",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_perspective_pack.swift --v4 > epsilon/art/previews/round-42-charlie-2d-perspective/pack-v4.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/charlie_2d_perspective_pack.swift --v6 > epsilon/art/previews/round-42-charlie-2d-perspective/pack-v6.txt 2>&1",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_charlie2d_perspective.gd -- --revision=v6",
+      "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-42-charlie-2d-perspective/independent-body-readback.gd -- --revision=v6",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie2d_perspective.gd --audio-driver Dummy -- --record --record-overview --revision=final-v6 > epsilon/art/previews/round-42-charlie-2d-perspective/native-final-v6.txt 2>&1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-42-charlie-2d-perspective/engine-checks-final-v6 epsilon/tools/check_godot.sh > epsilon/art/previews/round-42-charlie-2d-perspective/suites-final-v6.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-charlie2d-perspective-final-v6 epsilon/art/previews/round-42-charlie-2d-perspective/turns-final-v6.mp4 24",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-charlie2d-perspective-final-v6-overview epsilon/art/previews/round-42-charlie-2d-perspective/case-overview-final-v6.mp4 24",
+      "python3 epsilon/tools/charlie_2d_perspective_archive.py > epsilon/art/previews/round-42-charlie-2d-perspective/archive-final-v6.txt",
+      "epsilon/tools/godot.sh --path epsilon --resolution 1360x920 presentation/charlie2d/perspective_workshop.tscn > epsilon/art/previews/round-42-charlie-2d-perspective/interactive-final-v6.txt 2>&1",
+      "ps -axo pid,etime,args | rg '[G]odot.*presentation/charlie2d/perspective_workshop.tscn'",
+      "Compare original factory starting hashes for113 earlier source/master states; preserved-sources-final-v6.json",
+      "Declare epsilon/README.md scope before its edit, preserving the starting files and history_artifacts inventories",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-2d-perspective-v2"
+    ],
+    "outcome": "All18 existing suites pass. Independent finalv6 passes10,249,253 assertions,5820 poses/1,705,870 triangles with no folds and exact rail/port errors; all24 views/eight turn orders/720 angular samples and terminal source coverage pass. Native body417/417 exact expectedRGB samples pass including repeat wrapping; pause/reset/heldgrowth and hash stability pass. Native final32headings/180route-length states and both movies pass, with1152 archived PNGs fully CRC/SHA256 verified. Native workshop process48682 and clean macOS4.6.3/M1Pro startup verified. True yaw is improved; posterior cream/pattern transition, exact likeness/material continuity, production collision/steering and platform acceptance remain separate. History build and scoped factory delivery pass:121 generated pages,3782 immutable files and all255 changed maintained file states verified; original starting hashes and all prior immutable artifact bindings are preserved. A subsequent concurrent shared-guide update is preserved in new integration entry r24-09 rather than modifying these frozen source snapshots; final combined verification passes123 pages,3786 immutable files and all255 owned changed states."
+  }
+}

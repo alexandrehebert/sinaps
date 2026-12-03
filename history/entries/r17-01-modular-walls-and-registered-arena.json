@@ -1,0 +1,31 @@
+{
+  "id": "r17-01-modular-walls-and-registered-arena",
+  "order": "17.01",
+  "title": "Modular wall footprints and registered arena",
+  "summary": "Added small painted wall footprints and reviewed tile registration and foreground canopy overlap.",
+  "details": [
+    "The wall kit contains two single-cell pieces, two horizontal pairs and two L corners. Foreground foliage overlaps the first row so the map sits within the forest instead of appearing pasted on top.",
+    "The surviving export bundle includes later files stored in the same runtime directory. The captures establish this earlier appearance; a current export snapshot cannot reconstruct an overwritten earlier binary."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/engine/**/*",
+    "epsilon/art/previews/round-17-arena/audit/**/*",
+    "epsilon/art/source/round-17-arena/walls/export.swift",
+    "epsilon/art/source/round-17-arena/canopy/**/*",
+    "epsilon/art/exports/arena-review-v4/walls/*.png",
+    "epsilon/art/exports/arena-review-v4/tiles/**/*",
+    "epsilon/art/exports/arena-review-v4/forest-canopy*.png"
+  ],
+  "exclude": [
+    "epsilon/art/exports/arena-review-v4/walls/*-v2.png"
+  ],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

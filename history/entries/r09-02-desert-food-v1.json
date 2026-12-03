@@ -1,0 +1,26 @@
+{
+  "id": "r09-02-desert-food-v1",
+  "order": "09.02",
+  "title": "Desert food set v1",
+  "summary": "Added eight distinct foods for the Desert biome.",
+  "details": [
+    "Copper beetle, pale locust, sand mealworm, sand mouse, dune gecko, date, prickly pear and desert fig.",
+    "The source sheet uses a transparent four-column by two-row arrangement. The archived atlas, individual sprites and calculated-grid review record the export for this version.",
+    "This is fixed food artwork for visual review. Biome terrain integration, idle movement and artistic approval are separate milestones."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/desert/*-v1.*",
+    "epsilon/art/previews/round-09-biome-food/desert/food-check-v1.png",
+    "epsilon/art/exports/desert-food-v1/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

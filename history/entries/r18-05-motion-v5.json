@@ -1,0 +1,27 @@
+{
+  "id": "r18-05-motion-v5",
+  "order": "18.05",
+  "title": "Motion v5: body texture flows up to the bandana",
+  "summary": "Remove the fixed skin strip behind the bandana while protecting the head and cloth artwork.",
+  "details": [
+    "A short exposed neck strip belonged to the rigid head image, while an 18 px RGB blend locked nearby scales to the head. Both made the neck appear disconnected during eating.",
+    "A measured row-by-row mask extends body texture coordinates through exposed skin up to the bandana. The cloth covers the transition to the head. The master silhouette, dark contour and cloth pixels remain protected.",
+    "The retained native pixel report checks changing neck skin against unchanged opaque head and cloth pixels. Deforming the production neck for other views remains separate work."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "date_note": "Date follows the recorded implementation session. Motion studies remain separate from artistic approval of the fixed arena.",
+  "include": [
+    "epsilon/art/previews/round-18-motion/*-v5.*"
+  ],
+  "related": [
+    {
+      "label": "Motion study and reproduction",
+      "path": "epsilon/art/previews/round-18-motion/README.md"
+    },
+    {
+      "label": "Coordination rules",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

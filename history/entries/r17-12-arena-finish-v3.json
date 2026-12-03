@@ -1,0 +1,23 @@
+{
+  "id": "r17-12-arena-finish-v3",
+  "order": "17.12",
+  "title": "Shared shadow strength and reach — v3",
+  "summary": "Compared actor and wall shadows together so contact, hue and reach feel part of the same scene.",
+  "details": [
+    "This pass belongs to the retained material-and-shadow tuning sequence. The matched scene, guide overlay, reference comparison and shadow-disabled frame expose the change without altering the camera.",
+    "The user requested coarse organic shadow steps, a common plum hue and southward reach. The exact parameter delta of each intermediate capture was not retained independently; later matched-pose versions establish the final accepted settings."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/finish/*-v3.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

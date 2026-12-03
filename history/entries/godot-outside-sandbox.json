@@ -1,0 +1,26 @@
+{
+  "id": "godot-outside-sandbox",
+  "order": "25.14",
+  "title": "Launch Godot outside the Codex sandbox",
+  "summary": "Require outside-sandbox execution from the first Godot launch in Epsilon and Foxtrot, including headless commands and scripts that start the engine.",
+  "details": [
+    "Recent macOS crashes aborted during application registration before a scene loaded. The shared instructions name the project launchers and specify how to report an unavailable launch path."
+  ],
+  "status": "documented",
+  "date": "2026-12-01",
+  "include": [
+    "AGENTS.md",
+    "epsilon/AGENTS.md",
+    "epsilon/PLAN.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "SINAPS_CHECK_REPORT_DIR=$(mktemp -d /tmp/sinaps-godot-checks.XXXXXX) epsilon/tools/check_godot.sh (outside the restricted sandbox)",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session godot-outside-sandbox"
+    ],
+    "outcome": "All 18 Epsilon headless suites passed. Earlier outside-sandbox graphical startup checks on this Mac exited cleanly for both Epsilon and Foxtrot. The archive and changed documentation links passed. The repository-wide gate reported a pre-existing link from the Foxtrot animation skill to the missing foxtrot/animation/README.md."
+  }
+}

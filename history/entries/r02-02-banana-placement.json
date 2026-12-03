@@ -1,0 +1,24 @@
+{
+  "id": "r02-02-banana-placement",
+  "order": "02.02",
+  "title": "Banana scale and placement correction",
+  "summary": "Retouched the bananas in the paired gameplay illustration to fit their intended cells more clearly.",
+  "details": [
+    "The v2 prompt requested smaller bananas shifted slightly left within the same cells, with the rest of each illustrated screen preserved.",
+    "This records the early food-placement correction. The later production rule centers the main edible volume and allows leaves, outlines and shadows to overflow, so this old one-cell-envelope request is historical rather than the current placement specification."
+  ],
+  "status": "concept",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-02/*-v2.png",
+    "epsilon/art/source/round-02/*-v2.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

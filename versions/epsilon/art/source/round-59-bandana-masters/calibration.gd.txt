@@ -1,0 +1,26 @@
+extends SceneTree
+const SOURCE:="/Users/axoune/Projects/axoon/sinaps/epsilon/art/source/round-59-bandana-masters/"
+const OUT:="/Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-59-bandana-masters/"
+func _initialize() -> void:
+ var files:=["assembled-masters-01-v1.png","assembled-masters-02-v1.png","assembled-masters-03-v2.png","assembled-masters-04-v1.png"]
+ var montage:=Image.create(1536,768,false,Image.FORMAT_RGBA8)
+ var report:={"passed":true,"method":"Nearest-only pixel-density preview. Each generated4x2sheet is calibrated to768x384(192px percell), matching the source reference tile density. This is not sprite registration or source-pixel identity.","pose_slots":32,"sheets":[]}
+ for group in range(4):
+  var image:=Image.load_from_file(SOURCE+files[group])
+  report.sheets.append({"source":files[group],"source_sha256":FileAccess.get_sha256(SOURCE+files[group]),"original_size":[image.get_width(),image.get_height()]})
+  image.resize(768,384,Image.INTERPOLATE_NEAREST)
+  image.save_png(OUT+"masters-%02d-native-density-v1.png"%(group+1))
+  var display:=image.duplicate()
+  display.resize(1536,768,Image.INTERPOLATE_NEAREST)
+  display.save_png(OUT+"masters-%02d-nearest2x-v1.png"%(group+1))
+  for slot in range(8):
+   montage.blit_rect(image,Rect2i(slot%4*192,slot/4*192,192,192),Vector2i(slot*192,group*192))
+ montage.save_png(OUT+"all32-concepts-native-density-v1.png")
+ var overview:=Image.load_from_file(SOURCE+"assembled-overview-v1.png")
+ overview.resize(768,384,Image.INTERPOLATE_NEAREST)
+ overview.save_png(OUT+"overview-native-density-v1.png")
+ overview.resize(1536,768,Image.INTERPOLATE_NEAREST)
+ overview.save_png(OUT+"overview-nearest2x-v1.png")
+ FileAccess.open(OUT+"calibration-checks-v1.json",FileAccess.WRITE).store_string(JSON.stringify(report,"\t")+"\n")
+ print("PASS32conceptslots,nearestpixel-densitypreviews,originalsourcesretained")
+ quit()

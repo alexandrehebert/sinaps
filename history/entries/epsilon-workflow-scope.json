@@ -1,0 +1,33 @@
+{
+  "id": "epsilon-workflow-scope",
+  "order": "25.13",
+  "title": "Scope the SINAPS delivery workflow to Epsilon",
+  "summary": "Limit the local delivery workflow to Epsilon and its supporting documentation and tooling. Route Foxtrot work to the prototype plan and project checks.",
+  "details": [
+    "The scoped workflow covers the delivery skill, local baseline, mandatory change record and local factory gate. Foxtrot uses its own project documentation. The current CI configuration continues to compare the whole commit."
+  ],
+  "status": "documented",
+  "date": "2026-11-30",
+  "include": [
+    "AGENTS.md",
+    "README.md",
+    "CONTRIBUTING.md",
+    "docs/engineering/FACTORY.md",
+    "epsilon/PLAN.md",
+    "foxtrot/README.md",
+    "history/AGENTS.md",
+    "history/tools/history.py",
+    ".agents/skills/sinaps-delivery/SKILL.md",
+    "docs/decisions/0001-evidence-based-delivery.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session epsilon-workflow-scope"
+    ],
+    "outcome": "All 8 history tests and 19 factory tests passed. The build and the gate's archive integrity and owned-source coverage checks passed. The gate reported two pre-existing links to missing Foxtrot live-capture files. The history generator change is limited to documentation text. CI configuration and game code were outside this documentation change."
+  }
+}

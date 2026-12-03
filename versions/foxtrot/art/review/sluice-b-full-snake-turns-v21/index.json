@@ -1,0 +1,66 @@
+{
+  "straight_travel": {
+    "east": "frames/straight-east.png",
+    "south": "frames/straight-south.png",
+    "west": "frames/straight-west.png",
+    "north": "frames/straight-north.png"
+  },
+  "turns": {
+    "east-to-north": [
+      "frames/straight-east.png",
+      "frames/east-to-north-02.png",
+      "frames/east-to-north-03.png",
+      "frames/east-to-north-04.png",
+      "frames/straight-north.png"
+    ],
+    "east-to-south": [
+      "frames/straight-east.png",
+      "frames/east-to-south-02.png",
+      "frames/east-to-south-03.png",
+      "frames/east-to-south-04.png",
+      "frames/straight-south.png"
+    ],
+    "south-to-east": [
+      "frames/straight-south.png",
+      "frames/south-to-east-02.png",
+      "frames/south-to-east-03.png",
+      "frames/south-to-east-04.png",
+      "frames/straight-east.png"
+    ],
+    "south-to-west": [
+      "frames/straight-south.png",
+      "frames/south-to-west-02.png",
+      "frames/south-to-west-03.png",
+      "frames/south-to-west-04.png",
+      "frames/straight-west.png"
+    ],
+    "west-to-south": [
+      "frames/straight-west.png",
+      "frames/west-to-south-02.png",
+      "frames/west-to-south-03.png",
+      "frames/west-to-south-04.png",
+      "frames/straight-south.png"
+    ],
+    "west-to-north": [
+      "frames/straight-west.png",
+      "frames/west-to-north-02.png",
+      "frames/west-to-north-03.png",
+      "frames/west-to-north-04.png",
+      "frames/straight-north.png"
+    ],
+    "north-to-west": [
+      "frames/straight-north.png",
+      "frames/north-to-west-02.png",
+      "frames/north-to-west-03.png",
+      "frames/north-to-west-04.png",
+      "frames/straight-west.png"
+    ],
+    "north-to-east": [
+      "frames/straight-north.png",
+      "frames/north-to-east-02.png",
+      "frames/north-to-east-03.png",
+      "frames/north-to-east-04.png",
+      "frames/straight-east.png"
+    ]
+  }
+}

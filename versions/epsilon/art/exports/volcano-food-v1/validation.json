@@ -1,0 +1,145 @@
+{
+  "animations" : "not_delivered",
+  "cell_size" : 48,
+  "checks" : [
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        12,
+        28,
+        24
+      ],
+      "id" : "beetle_basalt",
+      "source_rect" : [
+        103,
+        130,
+        280,
+        238
+      ],
+      "visible_pixels" : 510
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        22
+      ],
+      "id" : "cricket_ash",
+      "source_rect" : [
+        528,
+        133,
+        280,
+        215
+      ],
+      "visible_pixels" : 484
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        19
+      ],
+      "id" : "larva_amber",
+      "source_rect" : [
+        977,
+        156,
+        278,
+        187
+      ],
+      "visible_pixels" : 418
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        15,
+        28,
+        17
+      ],
+      "id" : "moth_obsidian",
+      "source_rect" : [
+        1405,
+        163,
+        289,
+        179
+      ],
+      "visible_pixels" : 412
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        21
+      ],
+      "id" : "snail_rock",
+      "source_rect" : [
+        109,
+        567,
+        274,
+        207
+      ],
+      "visible_pixels" : 507
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        20
+      ],
+      "id" : "gecko_ash",
+      "source_rect" : [
+        537,
+        564,
+        280,
+        204
+      ],
+      "visible_pixels" : 484
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        12,
+        10,
+        24,
+        28
+      ],
+      "id" : "ember_berry",
+      "source_rect" : [
+        1014,
+        551,
+        192,
+        223
+      ],
+      "visible_pixels" : 589
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        11,
+        10,
+        26,
+        28
+      ],
+      "id" : "smoke_fig",
+      "source_rect" : [
+        1449,
+        551,
+        209,
+        226
+      ],
+      "visible_pixels" : 588
+    }
+  ],
+  "engine_review" : "not_run",
+  "frame_count" : 8,
+  "max_envelope" : 28
+}

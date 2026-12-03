@@ -1,0 +1,14 @@
+extends SceneTree
+const OUT:="/Users/axoune/Projects/axoon/sinaps/epsilon/art/source/round-59-bandana-masters/"
+func _initialize() -> void:
+ var sheet:=Image.create(1536,768,false,Image.FORMAT_RGBA8)
+ var heads:=[0,3,8,13,16,19,24,29]
+ for i in heads.size():
+  var index: int=heads[i]
+  var group:=index/8
+  var slot:=index%8
+  var source:=Image.load_from_file(OUT+"bare-masters-%02d.png"%(group+1))
+  sheet.blit_rect(source,Rect2i(slot%4*384,slot/4*384,384,384),Vector2i(i%4*384,i/4*384))
+ sheet.save_png(OUT+"bare-overview-eight.png")
+ print("PASS eight-direction overview reference")
+ quit()

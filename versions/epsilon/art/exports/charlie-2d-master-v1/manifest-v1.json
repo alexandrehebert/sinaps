@@ -1,0 +1,224 @@
+{
+  "fps" : 12,
+  "frame_size" : [
+    320,
+    320
+  ],
+  "frame_spacing_px" : 18,
+  "frames" : [
+    {
+      "file" : "frame-000.png",
+      "head_anchor" : [
+        194,
+        276
+      ],
+      "head_rail_distance" : 170,
+      "heading_degrees" : 0,
+      "index" : 0,
+      "tail_rail_distance" : 0,
+      "travel_px" : 0
+    },
+    {
+      "file" : "frame-001.png",
+      "head_anchor" : [
+        212,
+        276
+      ],
+      "head_rail_distance" : 188,
+      "heading_degrees" : 0,
+      "index" : 1,
+      "tail_rail_distance" : 18,
+      "travel_px" : 18
+    },
+    {
+      "file" : "frame-002.png",
+      "head_anchor" : [
+        229.92781885833477,
+        274.9620954889802
+      ],
+      "head_rail_distance" : 206,
+      "heading_degrees" : -11.93662073189215,
+      "index" : 2,
+      "tail_rail_distance" : 36,
+      "travel_px" : 36
+    },
+    {
+      "file" : "frame-003.png",
+      "head_anchor" : [
+        246.43883660257455,
+        268.06230047191951
+      ],
+      "head_rail_distance" : 224,
+      "heading_degrees" : -33.422538049298019,
+      "index" : 3,
+      "tail_rail_distance" : 54,
+      "travel_px" : 54
+    },
+    {
+      "file" : "frame-004.png",
+      "head_anchor" : [
+        259.275259088045,
+        255.59445639194468
+      ],
+      "head_rail_distance" : 242,
+      "heading_degrees" : -54.90845536670389,
+      "index" : 4,
+      "tail_rail_distance" : 72,
+      "travel_px" : 72
+    },
+    {
+      "file" : "frame-005.png",
+      "head_anchor" : [
+        266.65301926543901,
+        239.29140351854349
+      ],
+      "head_rail_distance" : 260,
+      "heading_degrees" : -76.394372684109769,
+      "index" : 5,
+      "tail_rail_distance" : 90,
+      "travel_px" : 90
+    },
+    {
+      "file" : "frame-006.png",
+      "head_anchor" : [
+        268,
+        221.39822368615503
+      ],
+      "head_rail_distance" : 278,
+      "heading_degrees" : -90,
+      "index" : 6,
+      "tail_rail_distance" : 108,
+      "travel_px" : 108
+    },
+    {
+      "file" : "frame-007.png",
+      "head_anchor" : [
+        268,
+        203.39822368615503
+      ],
+      "head_rail_distance" : 296,
+      "heading_degrees" : -90,
+      "index" : 7,
+      "tail_rail_distance" : 126,
+      "travel_px" : 126
+    },
+    {
+      "file" : "frame-008.png",
+      "head_anchor" : [
+        268,
+        185.39822368615503
+      ],
+      "head_rail_distance" : 314,
+      "heading_degrees" : -90,
+      "index" : 8,
+      "tail_rail_distance" : 144,
+      "travel_px" : 144
+    },
+    {
+      "file" : "frame-009.png",
+      "head_anchor" : [
+        268,
+        167.39822368615503
+      ],
+      "head_rail_distance" : 332,
+      "heading_degrees" : -90,
+      "index" : 9,
+      "tail_rail_distance" : 162,
+      "travel_px" : 162
+    },
+    {
+      "file" : "frame-010.png",
+      "head_anchor" : [
+        268,
+        149.39822368615503
+      ],
+      "head_rail_distance" : 350,
+      "heading_degrees" : -90,
+      "index" : 10,
+      "tail_rail_distance" : 180,
+      "travel_px" : 180
+    },
+    {
+      "file" : "frame-011.png",
+      "head_anchor" : [
+        268,
+        131.39822368615503
+      ],
+      "head_rail_distance" : 368,
+      "heading_degrees" : -90,
+      "index" : 11,
+      "tail_rail_distance" : 198,
+      "travel_px" : 198
+    },
+    {
+      "file" : "frame-012.png",
+      "head_anchor" : [
+        268,
+        113.39822368615503
+      ],
+      "head_rail_distance" : 386,
+      "heading_degrees" : -90,
+      "index" : 12,
+      "tail_rail_distance" : 216,
+      "travel_px" : 216
+    },
+    {
+      "file" : "frame-013.png",
+      "head_anchor" : [
+        268,
+        95.398223686155035
+      ],
+      "head_rail_distance" : 404,
+      "heading_degrees" : -90,
+      "index" : 13,
+      "tail_rail_distance" : 234,
+      "travel_px" : 234
+    },
+    {
+      "file" : "frame-014.png",
+      "head_anchor" : [
+        268,
+        77.398223686155035
+      ],
+      "head_rail_distance" : 422,
+      "heading_degrees" : -90,
+      "index" : 14,
+      "tail_rail_distance" : 252,
+      "travel_px" : 252
+    },
+    {
+      "file" : "frame-015.png",
+      "head_anchor" : [
+        268,
+        59.398223686155035
+      ],
+      "head_rail_distance" : 440,
+      "heading_degrees" : -90,
+      "index" : 15,
+      "tail_rail_distance" : 270,
+      "travel_px" : 270
+    }
+  ],
+  "limitations" : "Whole assembled-frame study only. Source likeness, pose consistency and route conformity require visual review. No reusable body rig, arbitrary steering or growth.",
+  "rail" : {
+    "body_length_px" : 170,
+    "corner_end" : [
+      268,
+      228
+    ],
+    "corner_start" : [
+      220,
+      276
+    ],
+    "radius" : 48,
+    "start" : [
+      24,
+      276
+    ]
+  },
+  "reference" : "res:\/\/art\/exports\/arena-review-v4\/charlie-east-finish-v1.png",
+  "registration" : "Guide anchors are intended positions, not verified generated landmarks.",
+  "source" : "epsilon\/art\/sources\/charlie-2d-master-v1\/master-sheet-v1.png",
+  "source_sha256" : "c8381d541af529a9c177aece7f735ea90e8790661ec97af68660e6ead1ed2d15",
+  "version" : "2d-master-v1"
+}

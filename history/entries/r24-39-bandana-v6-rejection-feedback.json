@@ -1,0 +1,39 @@
+{
+  "id": "r24-39-bandana-v6-rejection-feedback",
+  "order": "24.39",
+  "title": "Record rejection of bandana v6 and hold further changes",
+  "summary": "Alexandre says the in-game bandana is still not close to the original artwork and requests no changes for now.",
+  "status": "documented",
+  "date": "2026-11-30",
+  "details": [
+    "Alexandre's exact feedback on the in-game bandana is: “it's still not even close to the original artwork.” He instructed: “record that feedback. do not change anything for now.”",
+    "Mark the v6 implementation artistically rejected and put further bandana work on hold until Alexandre requests it. The original artwork remains the required likeness reference. Passing attachment/connectivity/motion checks do not establish that likeness.",
+    "Record this feedback in the review note and current guides/plan, and clarify the previous implementation entry's review status. Preserve all frozen artifact bindings and original evidence. No artwork, runtime code, export, setting or running review changes were made, and no generation, engine launch or new implementation was attempted.",
+    "Fourteen bandana implementation/source/export/configuration file states match this feedback task's initial SHA256 baseline. Verification is limited to documentation/history integrity and unchanged relevant files; no new engine or artistic verification is claimed."
+  ],
+  "include": [
+    "epsilon/art/previews/round-62-bandana-game/REVIEW.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Exact feedback and hold instruction",
+      "path": "epsilon/art/previews/round-62-bandana-game/REVIEW.md"
+    },
+    {
+      "label": "Rejected implementation and retained evidence",
+      "path": "history/changes/r24-38-bandana-in-game-v6.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "Python SHA256 comparison of 14 bandana implementation/source/export/config states against .factory/work/bandana-v6-rejection-feedback.json; no changed states",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session bandana-v6-rejection-feedback"
+    ],
+    "outcome": "Feedback and artistic rejection recorded; further bandana work held. All 14 checked implementation/art/config states are unchanged. Documentation-only record; no new generation, engine run, appearance test or runtime change. Final history/factory gate reported in delivery."
+  }
+}

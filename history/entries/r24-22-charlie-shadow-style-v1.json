@@ -1,0 +1,56 @@
+{
+  "id": "r24-22-charlie-shadow-style-v1",
+  "order": "24.22",
+  "title": "Charlie shadows share the map intensity and pixel treatment",
+  "summary": "Restore dense grounded contact and the environment’s stepped plum 3×3 shadow palette; make shadow consistency mandatory art acceptance.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "The user identified Charlie’s reworked shadow as much lighter than other objects and requested equal importance for shadow consistency in documentation. The previous 0.32 contact/0.23 cast with native fine pixels is superseded.",
+    "The moving shadow imports ArenaRaster’s tint #160f22, 3px block size and opacity palette [0,.16,.30,.46,.65,.82]. Body contact uses .82 and cast .65 before the same 3×3 coverage/strongest blend (24% strongest) and midpoint quantization as the environment. Existing wall 86% scaling and food/canopy recipes are preserved; matching treatment does not require identical silhouettes or opacity at every pixel.",
+    "The unified head/body mask, single final opacity pass, actual ground anchoring including tail offset once, world-south height cast and continuous yaw footprint remain. No source artwork, movement or game rules are changed by this task. Art direction and plan elevate intensity, tint, clustering and stepped falloff to mandatory art acceptance equal to anatomy and artwork. The deferred continuous cream jaw/belly defect remains open.",
+    "Final component v3 passes 76,519 checks across 384 poses. Native style-v3 checks 32 headings, shared alpha palette membership and exact 3×3 blocks at every sampled pixel, 81,774 nonzero samples with maximum209/255, authored-face independence, unchanged shadow-off actor/map, exact pause/toggle and stable runtime hashes. All18 required suites pass. 265 protected source artwork/head/environment files match the factory baseline.",
+    "Both turn senses are retained as 192 PNG frames, CRC/byte-verified in a ZIP and an eight-second768×38424fpsH264comparison. Native scale is above, 3×detail below; previous lighter shadow left/current shared-map shadow right, same current actor. Native v1 also passed and its192frames remain. Parallel tail/outline work is preserved; latest native source hashes match the final shared runtime.",
+    "Initial unsupported uniform-array default caused shader compilation failure despite passing geometry assertions; trial source/log/status are explicitly invalid engine evidence. Uniform array initialized from ArenaRaster fixes compilation. Intermediate native v2 refused to overwrite an older temporary frame directory; static checks passed but its motion report failed. Final style-v3 uses a unique directory and passes.",
+    "Native macOS Godot4.6.3Compatibility/AppleM1Pro verified; main Epsilon map refreshed cleanly. Artistic approval and browser/phone rendering remain separate. No commit, push, deployment or external messages.",
+    "The shared documentation gate found four links to the parallel soft-tail review whose README had not yet been created. Added a minimal navigation page pointing to its existing captures/reports, explicitly leaving tail verification and approval to that separate delivery; no tail source or evidence was changed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/map_shadow.gd",
+    "epsilon/presentation/charlie2d/map_shadow.gdshader",
+    "epsilon/tests/test_map_shadow.gd",
+    "epsilon/tests/capture_shadow_style.gd",
+    "epsilon/art/previews/round-54-charlie-shadow-style",
+    "epsilon/art/previews/round-54-charlie-shadow-style/README.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PLAN.md"
+  ],
+  "related": [
+    {
+      "label": "Final map shadow comparison",
+      "path": "epsilon/art/previews/round-54-charlie-shadow-style/shadow-style-v3.mp4"
+    },
+    {
+      "label": "Native whole-map appearance",
+      "path": "epsilon/art/previews/round-54-charlie-shadow-style/review-map-after-style-v3.png"
+    },
+    {
+      "label": "Mandatory contract and evidence",
+      "path": "epsilon/art/previews/round-54-charlie-shadow-style/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-shadow-style-v1 --scope (shadow code, tests, media, art direction, plan, new entry)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_map_shadow.gd -- --revision=v3",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_shadow_style.gd -- --revision=style-v3",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-54-charlie-shadow-style/engine-checks-v1 epsilon/tools/check_godot.sh",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-map-shadow-style-v3 epsilon/art/previews/round-54-charlie-shadow-style/shadow-style-v3.mp4 24",
+      "Python zip CRC and byte comparison for native frame archives; SHA256 protected source and final runtime checks",
+      "epsilon/Launch-arena.command; clean native startup log inspected",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-shadow-style-v1"
+    ],
+    "outcome": "PASS component v3:76519 checks/384poses; native style-v3:32headings/81774nonzeroalpha samples/max209of255/sharedpalette/exact3x3blocks/pause/toggle/source stability.18requiredsuites pass.265protectedstates unchanged.384 native PNGs archived across two valid passes; final8secondH264dimensions/duration/decodedproof verified. Native Mac only; artistic and browser/phone acceptance remain open."
+  }
+}

@@ -1,0 +1,1952 @@
+{
+  "schema_version": 2,
+  "id": "east-to-south-full-turn-art-v19",
+  "approved_source": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn.png",
+  "canvas": [
+    144,
+    152
+  ],
+  "cloth": {
+    "triangle": "right",
+    "knot": "left"
+  },
+  "full_snake_sources": {
+    "approved": {
+      "image": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn.png",
+      "prompt": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn-prompt.txt"
+    },
+    "left-study": {
+      "image": "art/review/sluice-b-bandana-turn-concepts-v17/down-to-left.png",
+      "prompt": "art/review/sluice-b-bandana-turn-concepts-v17/down-to-left-prompt.txt"
+    },
+    "east": {
+      "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+      "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt"
+    },
+    "west": {
+      "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+      "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt"
+    }
+  },
+  "turns": [
+    {
+      "id": "east-to-south",
+      "playback": "held",
+      "socket": [
+        54,
+        83
+      ],
+      "omit_poses": [
+        2,
+        3,
+        5,
+        7,
+        8,
+        10,
+        11
+      ],
+      "poses": [
+        {
+          "pose": 1,
+          "gaze_degrees": 0.0,
+          "artwork_id": "approved-east",
+          "full_snake": {
+            "source": "approved",
+            "crop": [
+              9,
+              9,
+              496,
+              494
+            ]
+          },
+          "original": {
+            "image": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn.png",
+            "prompt": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn-prompt.txt",
+            "crop": [
+              9,
+              9,
+              496,
+              494
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              0,
+              0,
+              116,
+              104
+            ],
+            "socket": [
+              24.5,
+              76.16666666666667
+            ],
+            "scale": 0.8571428571428571
+          },
+          "landmarks": {
+            "crown": [
+              63.0,
+              5
+            ],
+            "nose": [
+              102,
+              46.5
+            ],
+            "jaw": [
+              70.0,
+              56
+            ],
+            "triangle": [
+              42.5,
+              102
+            ]
+          },
+          "warp_points": [
+            [
+              63.0,
+              5
+            ],
+            [
+              102,
+              46.5
+            ],
+            [
+              70.0,
+              56
+            ],
+            [
+              24.5,
+              76.17
+            ]
+          ],
+          "nose_observation": "right cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 2,
+          "gaze_degrees": 8.181818181818182,
+          "artwork_id": "east-angle-02",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              0,
+              0,
+              397,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              0,
+              0,
+              397,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              160,
+              0,
+              120,
+              130
+            ],
+            "socket": [
+              32.0,
+              74.0
+            ],
+            "scale": 1.0
+          },
+          "landmarks": {
+            "crown": [
+              63.0,
+              13
+            ],
+            "nose": [
+              101,
+              51.0
+            ],
+            "jaw": [
+              69.5,
+              60
+            ],
+            "triangle": [
+              41.5,
+              100
+            ]
+          },
+          "warp_points": [
+            [
+              63.0,
+              13
+            ],
+            [
+              101,
+              51.0
+            ],
+            [
+              69.5,
+              60
+            ],
+            [
+              32.0,
+              74.0
+            ]
+          ],
+          "nose_observation": "right cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 3,
+          "gaze_degrees": 16.363636363636363,
+          "artwork_id": "east-angle-03",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              397,
+              0,
+              396,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              397,
+              0,
+              396,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              320,
+              0,
+              120,
+              130
+            ],
+            "socket": [
+              32.54545454545455,
+              76.07954545454545
+            ],
+            "scale": 0.967032967032967
+          },
+          "landmarks": {
+            "crown": [
+              61.5,
+              13
+            ],
+            "nose": [
+              101,
+              52.5
+            ],
+            "jaw": [
+              69.0,
+              62
+            ],
+            "triangle": [
+              40.5,
+              103
+            ]
+          },
+          "warp_points": [
+            [
+              61.5,
+              13
+            ],
+            [
+              101,
+              52.5
+            ],
+            [
+              69.0,
+              62
+            ],
+            [
+              32.54545454545455,
+              76.08
+            ]
+          ],
+          "nose_observation": "right cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 4,
+          "gaze_degrees": 24.545454545454547,
+          "artwork_id": "east-angle-04",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              793,
+              0,
+              397,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              793,
+              0,
+              397,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              480,
+              0,
+              120,
+              130
+            ],
+            "socket": [
+              33.36363636363636,
+              77.77272727272728
+            ],
+            "scale": 0.9565217391304348
+          },
+          "landmarks": {
+            "crown": [
+              59.5,
+              14
+            ],
+            "nose": [
+              99,
+              57.5
+            ],
+            "jaw": [
+              67.0,
+              67
+            ],
+            "triangle": [
+              40.0,
+              105
+            ]
+          },
+          "warp_points": [
+            [
+              59.5,
+              14
+            ],
+            [
+              99,
+              57.5
+            ],
+            [
+              67.0,
+              67
+            ],
+            [
+              33.36363636363636,
+              77.77
+            ]
+          ],
+          "nose_observation": "right cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 5,
+          "gaze_degrees": 32.72727272727273,
+          "artwork_id": "east-angle-05",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              1190,
+              0,
+              396,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              1190,
+              0,
+              396,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              640,
+              0,
+              120,
+              130
+            ],
+            "socket": [
+              36.30681818181819,
+              80.4659090909091
+            ],
+            "scale": 0.946236559139785
+          },
+          "landmarks": {
+            "crown": [
+              58.5,
+              16
+            ],
+            "nose": [
+              98,
+              60.0
+            ],
+            "jaw": [
+              65.5,
+              71
+            ],
+            "triangle": [
+              42.5,
+              108
+            ]
+          },
+          "warp_points": [
+            [
+              58.5,
+              16
+            ],
+            [
+              98,
+              60.0
+            ],
+            [
+              65.5,
+              71
+            ],
+            [
+              36.30681818181819,
+              80.47
+            ]
+          ],
+          "nose_observation": "right cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 6,
+          "gaze_degrees": 40.90909090909091,
+          "artwork_id": "east-angle-06",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              1586,
+              0,
+              397,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              1586,
+              0,
+              397,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              800,
+              0,
+              120,
+              130
+            ],
+            "socket": [
+              37.64772727272727,
+              85.85227272727273
+            ],
+            "scale": 0.9263157894736842
+          },
+          "landmarks": {
+            "crown": [
+              56.0,
+              20
+            ],
+            "nose": [
+              93,
+              68.5
+            ],
+            "jaw": [
+              61.5,
+              82
+            ],
+            "triangle": [
+              41.5,
+              114
+            ]
+          },
+          "warp_points": [
+            [
+              56.0,
+              20
+            ],
+            [
+              93,
+              68.5
+            ],
+            [
+              61.5,
+              82
+            ],
+            [
+              37.64772727272727,
+              85.85
+            ]
+          ],
+          "nose_observation": "right cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 7,
+          "gaze_degrees": 49.09090909090909,
+          "artwork_id": "east-angle-07",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              0,
+              396,
+              397,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              0,
+              396,
+              397,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              960,
+              0,
+              120,
+              130
+            ],
+            "socket": [
+              36.96590909090909,
+              92.85227272727273
+            ],
+            "scale": 0.9263157894736842
+          },
+          "landmarks": {
+            "crown": [
+              51.0,
+              27
+            ],
+            "nose": [
+              58.5,
+              76.0
+            ],
+            "jaw": [
+              58.5,
+              90
+            ],
+            "triangle": [
+              38.5,
+              121
+            ]
+          },
+          "warp_points": [
+            [
+              51.0,
+              27
+            ],
+            [
+              58.5,
+              76.0
+            ],
+            [
+              58.5,
+              90
+            ],
+            [
+              36.96590909090909,
+              92.85
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 8,
+          "gaze_degrees": 57.27272727272727,
+          "artwork_id": "east-angle-08",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              397,
+              396,
+              396,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              397,
+              396,
+              396,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1120,
+              0,
+              100,
+              106
+            ],
+            "socket": [
+              42.77272727272727,
+              69.31818181818181
+            ],
+            "scale": 0.88
+          },
+          "landmarks": {
+            "crown": [
+              53.0,
+              0
+            ],
+            "nose": [
+              51.0,
+              52.0
+            ],
+            "jaw": [
+              51.0,
+              67
+            ],
+            "triangle": [
+              41.0,
+              99
+            ]
+          },
+          "warp_points": [
+            [
+              53.0,
+              0
+            ],
+            [
+              51.0,
+              52.0
+            ],
+            [
+              51.0,
+              67
+            ],
+            [
+              42.77272727272727,
+              69.32
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 9,
+          "gaze_degrees": 65.45454545454545,
+          "artwork_id": "east-angle-09",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              793,
+              396,
+              397,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              793,
+              396,
+              397,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1280,
+              0,
+              99,
+              104
+            ],
+            "socket": [
+              46.25,
+              68.625
+            ],
+            "scale": 0.8888888888888888
+          },
+          "landmarks": {
+            "crown": [
+              53.0,
+              0
+            ],
+            "nose": [
+              53.5,
+              49.5
+            ],
+            "jaw": [
+              53.5,
+              64
+            ],
+            "triangle": [
+              48.5,
+              98
+            ]
+          },
+          "warp_points": [
+            [
+              53.0,
+              0
+            ],
+            [
+              53.5,
+              49.5
+            ],
+            [
+              53.5,
+              64
+            ],
+            [
+              46.25,
+              68.62
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 10,
+          "gaze_degrees": 73.63636363636364,
+          "artwork_id": "east-angle-10",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              1190,
+              396,
+              396,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              1190,
+              396,
+              396,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1440,
+              0,
+              98,
+              110
+            ],
+            "socket": [
+              51.45454545454545,
+              72.0909090909091
+            ],
+            "scale": 0.8461538461538461
+          },
+          "landmarks": {
+            "crown": [
+              55.0,
+              0
+            ],
+            "nose": [
+              51.5,
+              52.5
+            ],
+            "jaw": [
+              51.5,
+              67
+            ],
+            "triangle": [
+              48.5,
+              103
+            ]
+          },
+          "warp_points": [
+            [
+              55.0,
+              0
+            ],
+            [
+              51.5,
+              52.5
+            ],
+            [
+              51.5,
+              67
+            ],
+            [
+              51.45454545454545,
+              72.09
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 11,
+          "gaze_degrees": 81.81818181818181,
+          "artwork_id": "east-angle-11",
+          "full_snake": {
+            "source": "east",
+            "crop": [
+              1586,
+              396,
+              397,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/east-to-south-missing-angles-prompt.txt",
+            "crop": [
+              1586,
+              396,
+              397,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1600,
+              0,
+              98,
+              108
+            ],
+            "socket": [
+              53.84090909090909,
+              70.70454545454545
+            ],
+            "scale": 0.8627450980392157
+          },
+          "landmarks": {
+            "crown": [
+              55.0,
+              0
+            ],
+            "nose": [
+              54.0,
+              49.0
+            ],
+            "jaw": [
+              54.0,
+              63
+            ],
+            "triangle": [
+              53.0,
+              101
+            ]
+          },
+          "warp_points": [
+            [
+              55.0,
+              0
+            ],
+            [
+              54.0,
+              49.0
+            ],
+            [
+              54.0,
+              63
+            ],
+            [
+              53.84090909090909,
+              70.7
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 12,
+          "gaze_degrees": 90.0,
+          "artwork_id": "approved-south",
+          "full_snake": {
+            "source": "approved",
+            "crop": [
+              1034,
+              9,
+              494,
+              494
+            ]
+          },
+          "original": {
+            "image": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn.png",
+            "prompt": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn-prompt.txt",
+            "crop": [
+              1034,
+              9,
+              494,
+              494
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1760,
+              0,
+              102,
+              116
+            ],
+            "socket": [
+              55.79545454545455,
+              79.02272727272728
+            ],
+            "scale": 0.7719298245614035
+          },
+          "landmarks": {
+            "crown": [
+              54.5,
+              0
+            ],
+            "nose": [
+              55.0,
+              58.0
+            ],
+            "jaw": [
+              55.0,
+              67
+            ],
+            "triangle": [
+              57.5,
+              113
+            ]
+          },
+          "warp_points": [
+            [
+              54.5,
+              0
+            ],
+            [
+              55.0,
+              58.0
+            ],
+            [
+              55.0,
+              67
+            ],
+            [
+              55.79545454545455,
+              79.02
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        }
+      ]
+    },
+    {
+      "id": "south-to-west",
+      "playback": "held",
+      "socket": [
+        82,
+        83
+      ],
+      "omit_poses": [
+        2,
+        3,
+        5,
+        6,
+        8,
+        10,
+        11
+      ],
+      "poses": [
+        {
+          "pose": 1,
+          "gaze_degrees": 90.0,
+          "artwork_id": "approved-south",
+          "full_snake": {
+            "source": "approved",
+            "crop": [
+              1034,
+              9,
+              494,
+              494
+            ]
+          },
+          "original": {
+            "image": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn.png",
+            "prompt": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn-prompt.txt",
+            "crop": [
+              1034,
+              9,
+              494,
+              494
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              0,
+              160,
+              102,
+              116
+            ],
+            "socket": [
+              55.79545454545455,
+              79.02272727272728
+            ],
+            "scale": 0.7719298245614035
+          },
+          "landmarks": {
+            "crown": [
+              54.5,
+              0
+            ],
+            "nose": [
+              55.0,
+              58.0
+            ],
+            "jaw": [
+              55.0,
+              67
+            ],
+            "triangle": [
+              57.5,
+              113
+            ]
+          },
+          "warp_points": [
+            [
+              54.5,
+              0
+            ],
+            [
+              55.0,
+              58.0
+            ],
+            [
+              55.0,
+              67
+            ],
+            [
+              55.79545454545455,
+              79.02
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 2,
+          "gaze_degrees": 98.18181818181819,
+          "artwork_id": "west-angle-02",
+          "full_snake": {
+            "source": "west",
+            "crop": [
+              0,
+              0,
+              397,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt",
+            "crop": [
+              0,
+              0,
+              397,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              160,
+              160,
+              94,
+              113
+            ],
+            "socket": [
+              48.22727272727273,
+              74.86363636363637
+            ],
+            "scale": 0.8148148148148148
+          },
+          "landmarks": {
+            "crown": [
+              47.0,
+              0
+            ],
+            "nose": [
+              48.0,
+              50.5
+            ],
+            "jaw": [
+              48.0,
+              63
+            ],
+            "triangle": [
+              47.5,
+              107
+            ]
+          },
+          "warp_points": [
+            [
+              47.0,
+              0
+            ],
+            [
+              48.0,
+              50.5
+            ],
+            [
+              48.0,
+              63
+            ],
+            [
+              48.22727272727273,
+              74.86
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 3,
+          "gaze_degrees": 106.36363636363636,
+          "artwork_id": "west-angle-03",
+          "full_snake": {
+            "source": "west",
+            "crop": [
+              397,
+              0,
+              396,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt",
+            "crop": [
+              397,
+              0,
+              396,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              320,
+              160,
+              106,
+              113
+            ],
+            "socket": [
+              53.45454545454545,
+              74.86363636363637
+            ],
+            "scale": 0.8148148148148148
+          },
+          "landmarks": {
+            "crown": [
+              51.0,
+              0
+            ],
+            "nose": [
+              47.5,
+              51.0
+            ],
+            "jaw": [
+              47.5,
+              64
+            ],
+            "triangle": [
+              49.5,
+              107
+            ]
+          },
+          "warp_points": [
+            [
+              51.0,
+              0
+            ],
+            [
+              47.5,
+              51.0
+            ],
+            [
+              47.5,
+              64
+            ],
+            [
+              53.45454545454545,
+              74.86
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 4,
+          "gaze_degrees": 114.54545454545455,
+          "artwork_id": "approved-down-left",
+          "full_snake": {
+            "source": "left-study",
+            "crop": [
+              715,
+              13,
+              687,
+              716
+            ]
+          },
+          "original": {
+            "image": "art/review/sluice-b-bandana-turn-concepts-v17/down-to-left.png",
+            "prompt": "art/review/sluice-b-bandana-turn-concepts-v17/down-to-left-prompt.txt",
+            "crop": [
+              715,
+              13,
+              687,
+              716
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              480,
+              160,
+              106,
+              120
+            ],
+            "socket": [
+              65.81818181818181,
+              81.10227272727273
+            ],
+            "scale": 0.7521367521367521
+          },
+          "landmarks": {
+            "crown": [
+              60.5,
+              0
+            ],
+            "nose": [
+              56.0,
+              57.5
+            ],
+            "jaw": [
+              56.0,
+              70
+            ],
+            "triangle": [
+              44.5,
+              116
+            ]
+          },
+          "warp_points": [
+            [
+              60.5,
+              0
+            ],
+            [
+              56.0,
+              57.5
+            ],
+            [
+              56.0,
+              70
+            ],
+            [
+              65.81818181818181,
+              81.1
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 5,
+          "gaze_degrees": 122.72727272727272,
+          "artwork_id": "west-angle-05",
+          "full_snake": {
+            "source": "west",
+            "crop": [
+              1190,
+              0,
+              396,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt",
+            "crop": [
+              1190,
+              0,
+              396,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              640,
+              160,
+              110,
+              111
+            ],
+            "socket": [
+              68.1590909090909,
+              72.7840909090909
+            ],
+            "scale": 0.8380952380952381
+          },
+          "landmarks": {
+            "crown": [
+              61.0,
+              0
+            ],
+            "nose": [
+              43.0,
+              47.5
+            ],
+            "jaw": [
+              43.0,
+              59
+            ],
+            "triangle": [
+              53.0,
+              104
+            ]
+          },
+          "warp_points": [
+            [
+              61.0,
+              0
+            ],
+            [
+              43.0,
+              47.5
+            ],
+            [
+              43.0,
+              59
+            ],
+            [
+              68.1590909090909,
+              72.78
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 6,
+          "gaze_degrees": 130.9090909090909,
+          "artwork_id": "west-angle-06",
+          "full_snake": {
+            "source": "west",
+            "crop": [
+              1586,
+              0,
+              397,
+              396
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt",
+            "crop": [
+              1586,
+              0,
+              397,
+              396
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              800,
+              160,
+              110,
+              111
+            ],
+            "socket": [
+              76.70454545454545,
+              71.39772727272728
+            ],
+            "scale": 0.8543689320388349
+          },
+          "landmarks": {
+            "crown": [
+              65.0,
+              0
+            ],
+            "nose": [
+              40.0,
+              45.5
+            ],
+            "jaw": [
+              40.0,
+              57
+            ],
+            "triangle": [
+              48.5,
+              102
+            ]
+          },
+          "warp_points": [
+            [
+              65.0,
+              0
+            ],
+            [
+              40.0,
+              45.5
+            ],
+            [
+              40.0,
+              57
+            ],
+            [
+              76.70454545454545,
+              71.4
+            ]
+          ],
+          "nose_observation": "cream muzzle midpoint",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 7,
+          "gaze_degrees": 139.0909090909091,
+          "artwork_id": "approved-left-diagonal",
+          "full_snake": {
+            "source": "left-study",
+            "crop": [
+              1416,
+              13,
+              687,
+              716
+            ]
+          },
+          "original": {
+            "image": "art/review/sluice-b-bandana-turn-concepts-v17/down-to-left.png",
+            "prompt": "art/review/sluice-b-bandana-turn-concepts-v17/down-to-left-prompt.txt",
+            "crop": [
+              1416,
+              13,
+              687,
+              716
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              960,
+              160,
+              113,
+              112
+            ],
+            "socket": [
+              87.27272727272728,
+              77.63636363636364
+            ],
+            "scale": 0.7857142857142857
+          },
+          "landmarks": {
+            "crown": [
+              72.0,
+              0
+            ],
+            "nose": [
+              9,
+              61.0
+            ],
+            "jaw": [
+              49.5,
+              73
+            ],
+            "triangle": [
+              63.5,
+              111
+            ]
+          },
+          "warp_points": [
+            [
+              72.0,
+              0
+            ],
+            [
+              9,
+              61.0
+            ],
+            [
+              49.5,
+              73
+            ],
+            [
+              87.27272727272728,
+              77.64
+            ]
+          ],
+          "nose_observation": "left cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 8,
+          "gaze_degrees": 147.27272727272728,
+          "artwork_id": "west-angle-08",
+          "full_snake": {
+            "source": "west",
+            "crop": [
+              397,
+              396,
+              396,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt",
+            "crop": [
+              397,
+              396,
+              396,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1120,
+              160,
+              131,
+              116
+            ],
+            "socket": [
+              87.45454545454545,
+              77.17045454545455
+            ],
+            "scale": 0.822429906542056
+          },
+          "landmarks": {
+            "crown": [
+              68.0,
+              3
+            ],
+            "nose": [
+              24,
+              49.5
+            ],
+            "jaw": [
+              59.0,
+              61
+            ],
+            "triangle": [
+              71.0,
+              109
+            ]
+          },
+          "warp_points": [
+            [
+              68.0,
+              3
+            ],
+            [
+              24,
+              49.5
+            ],
+            [
+              59.0,
+              61
+            ],
+            [
+              87.45454545454545,
+              77.17
+            ]
+          ],
+          "nose_observation": "left cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 9,
+          "gaze_degrees": 155.45454545454544,
+          "artwork_id": "west-angle-09",
+          "full_snake": {
+            "source": "west",
+            "crop": [
+              793,
+              396,
+              397,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt",
+            "crop": [
+              793,
+              396,
+              397,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1280,
+              160,
+              138,
+              116
+            ],
+            "socket": [
+              92.95454545454545,
+              77.17045454545455
+            ],
+            "scale": 0.822429906542056
+          },
+          "landmarks": {
+            "crown": [
+              73.5,
+              3
+            ],
+            "nose": [
+              26,
+              46.5
+            ],
+            "jaw": [
+              63.0,
+              60
+            ],
+            "triangle": [
+              82.5,
+              109
+            ]
+          },
+          "warp_points": [
+            [
+              73.5,
+              3
+            ],
+            [
+              26,
+              46.5
+            ],
+            [
+              63.0,
+              60
+            ],
+            [
+              92.95454545454545,
+              77.17
+            ]
+          ],
+          "nose_observation": "left cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 10,
+          "gaze_degrees": 163.63636363636363,
+          "artwork_id": "west-angle-10",
+          "full_snake": {
+            "source": "west",
+            "crop": [
+              1190,
+              396,
+              396,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt",
+            "crop": [
+              1190,
+              396,
+              396,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1440,
+              160,
+              144,
+              116
+            ],
+            "socket": [
+              95.97727272727272,
+              75.7840909090909
+            ],
+            "scale": 0.8380952380952381
+          },
+          "landmarks": {
+            "crown": [
+              74.5,
+              3
+            ],
+            "nose": [
+              26,
+              44.0
+            ],
+            "jaw": [
+              64.0,
+              58
+            ],
+            "triangle": [
+              90.5,
+              107
+            ]
+          },
+          "warp_points": [
+            [
+              74.5,
+              3
+            ],
+            [
+              26,
+              44.0
+            ],
+            [
+              64.0,
+              58
+            ],
+            [
+              95.97727272727272,
+              75.78
+            ]
+          ],
+          "nose_observation": "left cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 11,
+          "gaze_degrees": 171.8181818181818,
+          "artwork_id": "west-angle-11",
+          "full_snake": {
+            "source": "west",
+            "crop": [
+              1586,
+              396,
+              397,
+              397
+            ]
+          },
+          "original": {
+            "image": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles.png",
+            "prompt": "art/source/sluice-b-full-turn-v19/south-to-west-missing-angles-prompt.txt",
+            "crop": [
+              1586,
+              396,
+              397,
+              397
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1600,
+              160,
+              141,
+              116
+            ],
+            "socket": [
+              94.95454545454545,
+              75.0909090909091
+            ],
+            "scale": 0.8461538461538461
+          },
+          "landmarks": {
+            "crown": [
+              72.5,
+              3
+            ],
+            "nose": [
+              21,
+              43.5
+            ],
+            "jaw": [
+              59.5,
+              58
+            ],
+            "triangle": [
+              85.5,
+              106
+            ]
+          },
+          "warp_points": [
+            [
+              72.5,
+              3
+            ],
+            [
+              21,
+              43.5
+            ],
+            [
+              59.5,
+              58
+            ],
+            [
+              94.95454545454545,
+              75.09
+            ]
+          ],
+          "nose_observation": "left cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        },
+        {
+          "pose": 12,
+          "gaze_degrees": 180.0,
+          "artwork_id": "approved-west",
+          "full_snake": {
+            "source": "approved",
+            "crop": [
+              1034,
+              521,
+              494,
+              494
+            ]
+          },
+          "original": {
+            "image": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn.png",
+            "prompt": "art/review/sluice-b-bandana-turn-concepts-v17/full-turn-prompt.txt",
+            "crop": [
+              1034,
+              521,
+              494,
+              494
+            ]
+          },
+          "raster": {
+            "image": "art/source/sluice-b-full-turn-v19/head-cutouts.png",
+            "crop": [
+              1760,
+              160,
+              125,
+              107
+            ],
+            "socket": [
+              75.30952380952381,
+              76.61904761904762
+            ],
+            "scale": 0.84
+          },
+          "landmarks": {
+            "crown": [
+              51.5,
+              4
+            ],
+            "nose": [
+              10,
+              46.5
+            ],
+            "jaw": [
+              45.5,
+              54
+            ],
+            "triangle": [
+              78.5,
+              103
+            ]
+          },
+          "warp_points": [
+            [
+              51.5,
+              4
+            ],
+            [
+              10,
+              46.5
+            ],
+            [
+              45.5,
+              54
+            ],
+            [
+              75.30952380952381,
+              76.62
+            ]
+          ],
+          "nose_observation": "left cream edge",
+          "nose_note": "Measured on the largest connected cream jaw area.",
+          "visibility": {}
+        }
+      ]
+    }
+  ],
+  "native": {
+    "scene": "res://sluice_twelve_pose_turns_full_turn_art_v19.tscn",
+    "viewport": [
+      528,
+      568
+    ],
+    "tile_pitch": 64,
+    "grid_origin": [
+      27,
+      35
+    ],
+    "turns": [
+      {
+        "id": "east-to-south",
+        "head": "Panel/SnakeRaster/Snake/EastHead",
+        "entry_degrees": 0,
+        "sweep_degrees": 90
+      },
+      {
+        "id": "south-to-west",
+        "head": "Panel/SnakeRaster/Snake/Head",
+        "entry_degrees": 90,
+        "sweep_degrees": 90
+      }
+    ]
+  },
+  "thresholds": {
+    "max_landmark_step_px": 14,
+    "max_palette_step_rgb": 46,
+    "backward_tolerance_px": 1,
+    "max_socket_error_px": 0.01,
+    "max_runtime_face_step_px": 8
+  }
+}

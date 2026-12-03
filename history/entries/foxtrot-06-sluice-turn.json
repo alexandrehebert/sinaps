@@ -1,0 +1,51 @@
+{
+  "id": "foxtrot-06-sluice-turn",
+  "order": "25.09",
+  "title": "Rehearse all eight grid turns with neutral B",
+  "summary": "Draw the raised green snake from the selected six-pose reference and capture every quarter turn in Godot with a five-cell body and a fitted saffron bandana.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "Alexandre selected the six-pose east-to-south screenshot as the sole visual reference. The archived image is a byte-identical copy of the supplied attachment. Native B head artwork uses eight directional views and a continuous green ribbon with olive diamonds and a thin white belly. The flagstone atlas samples empty squares from the approved image.",
+    "The gallery samples a five-cell span of an orthogonal rail. Rounded elbows stay inside their tiles, the head anticipates the exit, and the tail follows the same rail. The initial and exit elbows are four cells apart, so exchanging corner arcs keeps the visible spine length consistent.",
+    "The fit reads the local neck rails. The triangular flap is sewn to B's anatomical right, with the knot and two ends on the left. Shading and clipping follow the projected depth of each attachment, while the near and far layers let the neck and skull occlude the far fabric. The gallery is an independent rehearsal scene."
+  ],
+  "include": [
+    "foxtrot/art/source/sluice-b-grid-reference-v1.png",
+    "foxtrot/art/runtime/sluice-b-floor-v1.png",
+    "foxtrot/art/runtime/sluice_b_head.gd",
+    "foxtrot/sluice_b_skin.gdshader",
+    "foxtrot/snake_bandana_b.gd",
+    "foxtrot/snake_renderer.gd",
+    "foxtrot/turn_gallery.gd",
+    "foxtrot/turn_gallery.tscn",
+    "foxtrot/turn_gallery_path.gd",
+    "foxtrot/tools/prepare_sluice_floor.gd",
+    "foxtrot/tools/capture_turn_gallery.gd",
+    "foxtrot/README.md",
+    "foxtrot/PLAN.md",
+    "foxtrot/art/review/sluice-b-turns-v3"
+  ],
+  "related": [
+    {"label": "All eight turns in slow motion", "path": "foxtrot/art/review/sluice-b-turns-v3/all-eight-turns.mp4"},
+    {"label": "All eight exit poses", "path": "foxtrot/art/review/sluice-b-turns-v3/exit-poses.png"},
+    {"label": "Five occupied cells highlighted", "path": "foxtrot/art/review/sluice-b-turns-v3/five-grid-cells.png"},
+    {"label": "Run the turn gallery", "path": "foxtrot/README.md"}
+  ],
+  "diagram": "flowchart LR\n  Cells[Five adjacent cells] --> Rail[Orthogonal rail with rounded corner tiles]\n  Rail --> Skin[Continuous skin mesh]\n  Rail --> Head[Directional head with look-ahead]\n  Skin --> Fit[Bandana mapped to neck cross-section]\n  Fit --> Right[Triangle on right]\n  Fit --> Left[Knot on left]\n  Right --> Depth[Depth clipping in native viewport]\n  Left --> Depth",
+  "verification": {
+    "commands": [
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/prepare_sluice_floor.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --editor --import",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/check_game.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/snake_rig_check.gd -- --original",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --max-fps 120 --script res://tools/capture_turn_gallery.gd -- /private/tmp/sluice-b-v3/frames /Users/axoune/Projects/axoon/sinaps/foxtrot/art/review/sluice-b-turns-v3",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/sluice-b-v3/frames foxtrot/art/review/sluice-b-turns-v3/all-eight-turns.mp4 30",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session foxtrot-06-sluice-turn"
+    ],
+    "outcome": "Native macOS Godot 4.6.3 captured and checked all eight turns across 816 frames. Every pose held five adjacent cells, the body stayed in the occupied lanes, and the measured rail length stayed within 0.001 pixels. The triangle and knot stayed on opposite sides with continuous anchor motion. The Foxtrot replay passed 720 poses and seven fruit contacts. The original rig passed 2,448 turn and bite fixtures. History and factory tests passed. The 960 × 600 MP4 decodes at 30 fps and runs for 27.2 seconds. This review covers the native macOS gallery. Artistic sign-off and other platforms remain open."
+  }
+}

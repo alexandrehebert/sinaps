@@ -1,0 +1,26 @@
+{
+  "id": "r09-01-twilight-forest-food-v1",
+  "order": "09.01",
+  "title": "Twilight Forest food set v1",
+  "summary": "Added eight distinct foods for the Twilight Forest biome.",
+  "details": [
+    "Ivory moth, bronze cockchafer, slate woodlouse, amber slug, russet shrew, chestnut mouse, blueberry and rosehip.",
+    "The source sheet uses a transparent four-column by two-row arrangement. The archived atlas, individual sprites and calculated-grid review record the export for this version.",
+    "This is fixed food artwork for visual review. Biome terrain integration, idle movement and artistic approval are separate milestones."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/twilight_forest/*-v1.*",
+    "epsilon/art/previews/round-09-biome-food/twilight_forest/food-check-v1.png",
+    "epsilon/art/exports/twilight_forest-food-v1/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

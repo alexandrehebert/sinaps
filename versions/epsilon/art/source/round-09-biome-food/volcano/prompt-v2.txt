@@ -1,0 +1,6 @@
+Use case: precise-object-edit
+Asset type: transparent pixel art food sprite research sheet for SINAPS, volcano biome.
+Input image: edit target is the supplied 4-column by 2-row sheet, eight isolated foods.
+Primary request: targeted silhouette corrections ONLY. In row 2 column 2 replace the compact coiled gecko with the SAME ash-beige gecko character in an elongated readable pose: head at right, slim torso extended horizontally, four short visibly separated legs, a thin tail trailing to left with a gentle bend. Its tail must NOT encircle the body, no circular or compact coil, no large rounded body. Keep all anatomy comfortably inside its existing cell, leave generous transparent space around it.
+In row 1 column 1 only, make the basalt beetle's natural warm-gray lit carapace rim a little clearer so it reads on dark basalt. No glow, no new halo.
+Invariants: preserve the other six foods, their positions and scale, the eight-cell layout and ordering, soft natural detailed pixel art, restrained warm volcanic palette, top-left light. Preserve the amber larva, ash cricket, obsidian moth, rock snail, red berry and purple fig. Exactly eight foods, one centered in each equal cell, no extras, no text, no grid, no scene, no background, no detached extra appendages. Real transparent alpha background. No flames, no magical glow, no violence.

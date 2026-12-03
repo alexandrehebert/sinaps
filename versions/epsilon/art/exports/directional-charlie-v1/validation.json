@@ -1,0 +1,122 @@
+{
+  "alpha_cutoff" : 240,
+  "artistic_approval" : "pending",
+  "checks" : [
+    {
+      "alpha_pixels" : 6018,
+      "direction" : "e",
+      "face_estimate" : [
+        50,
+        36.428571428571431
+      ],
+      "flipped" : false,
+      "rotated" : false,
+      "size" : [
+        222,
+        54
+      ],
+      "source_body_diameter" : 84,
+      "target_body_width" : 30,
+      "uniform_scale" : 0.35714285714285715
+    },
+    {
+      "alpha_pixels" : 6145,
+      "direction" : "w",
+      "face_estimate" : [
+        49.642857142857146,
+        35
+      ],
+      "flipped" : false,
+      "rotated" : false,
+      "size" : [
+        226,
+        55
+      ],
+      "source_body_diameter" : 84,
+      "target_body_width" : 30,
+      "uniform_scale" : 0.35714285714285715
+    },
+    {
+      "alpha_pixels" : 4244,
+      "direction" : "n",
+      "face_estimate" : [
+        37.415730337078649,
+        36.067415730337075
+      ],
+      "flipped" : false,
+      "rotated" : false,
+      "size" : [
+        47,
+        160
+      ],
+      "source_body_diameter" : 89,
+      "target_body_width" : 30,
+      "uniform_scale" : 0.33707865168539325
+    },
+    {
+      "alpha_pixels" : 4416,
+      "direction" : "s",
+      "face_estimate" : [
+        43.846153846153847,
+        38.901098901098898
+      ],
+      "flipped" : false,
+      "rotated" : false,
+      "size" : [
+        53,
+        151
+      ],
+      "source_body_diameter" : 91,
+      "target_body_width" : 30,
+      "uniform_scale" : 0.32967032967032966
+    }
+  ],
+  "engine_execution" : "not_run_by_exporter",
+  "independent_png_readback" : [
+    {
+      "anchors_inside_canvas" : true,
+      "direction" : "e",
+      "low_alpha_pixels" : 0,
+      "reference_cross_section_native_extent" : 30,
+      "size" : [
+        222,
+        54
+      ],
+      "visible_pixels" : 6018
+    },
+    {
+      "anchors_inside_canvas" : true,
+      "direction" : "w",
+      "low_alpha_pixels" : 0,
+      "reference_cross_section_native_extent" : 30,
+      "size" : [
+        226,
+        55
+      ],
+      "visible_pixels" : 6145
+    },
+    {
+      "anchors_inside_canvas" : true,
+      "direction" : "n",
+      "low_alpha_pixels" : 0,
+      "reference_cross_section_native_extent" : 30,
+      "size" : [
+        47,
+        160
+      ],
+      "visible_pixels" : 4244
+    },
+    {
+      "anchors_inside_canvas" : true,
+      "direction" : "s",
+      "low_alpha_pixels" : 0,
+      "reference_cross_section_native_extent" : 30,
+      "size" : [
+        53,
+        151
+      ],
+      "visible_pixels" : 4416
+    }
+  ],
+  "status" : "static_export_dimensions_and_alpha_passed"
+}

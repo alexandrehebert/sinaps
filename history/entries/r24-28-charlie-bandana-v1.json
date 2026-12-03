@@ -1,0 +1,71 @@
+{
+  "id": "r24-28-charlie-bandana-v1",
+  "order": "24.28",
+  "title": "Charlie wears a bandana attached to one consistent neck side",
+  "summary": "Add new red cloth artwork and a map toggle; fit the wrap and knot continuously to the flexible neck without switching sides at head-frame changes.",
+  "details": [
+    "Alexandre rejected this appearance: the cloth looked unlike the reference pixel style/outline and lacked the broad triangular front flap. The stable attachment was retained for the artwork-based v2 revision; this entry preserves the rejected v1 bytes and evidence.",
+    "The map starts with the garment enabled. Bandana \u00b7 B toggles it and preserves the choice across Arena/replay mode changes. The cloth samples the actual flexible neck 25 native pixels behind the skull, uses the same lift/taper/width modulation and keeps the knot on one negative local normal side. Eleven cross sections fit a 9px wrap; both sewn ends share the knot root. Strong screen-down gravity prevents zero-vector flips, full-angle knot rotation is periodic, and fixed body/cloth/head ordering gives real alpha occlusion. There are no head-frame offsets, mirrors, side switches or cloth clocks.",
+    "The built-in image-generation tool produced one transparent four-part cloth sheet. Its exact prompt and original PNG are retained. A Godot exporter crops measured gutters and calibrates the wrap, knot and two ends using nearest sampling. All earlier artwork and directional masters remain intact. The new path-based garment applies to the current head-only flexible-neck renderer; older assembled directional masters remain historical evidence.",
+    "Attachment verification passes 1,611,398 checks over 24,052 poses, including all 31 actual selected-head boundaries, three map routes, five lengths, 0/6/12px lift, dense turn-entry/exit neighborhoods, scripted growth, pause/seek/toggle and wrapper signal/mode recreation. Measured center and knot errors are zero. The maximum vertex change across a tiny head-frame boundary pair is 0.00013648px. Native macOS Godot 4.6.3 Compatibility/M1 Pro checks cover 16 paired headings, three paired turns, short/long poses, exact pause and exact toggle restoration. Independent source and native visual review found no attachment or face-occlusion blocker; artistic approval remains open.",
+    "Independent actual-surface verification checks 343,200 cloth triangles across 6,600 poses: zero reversed or degenerate triangles, minimum signed double area 0.11071462 px\u00b2. It covers 16 headings \u00d7 5 lengths \u00d7 3 lifts and dense collar-turn neighborhoods, inspecting actual mesh vertices/indices after the final loader change.",
+    "All 18 required engine suites and the 495-pose map regression pass. The final isolated exported resourcepack loads all four cloth textures, moves the garment and preserves its toggle. Earlier package probes exposed the existing missing whole-snake outline shader; explicit includes now cover it and cloth images, using the established raw/imported texture loader. Final loader changes preserve the atlas PNG byte-for-byte and all three map garment regions exactly. Whole-map image differences come from concurrent tail-motion work, preserved outside this task. Local ownership scopes were narrowed to actual owned rig/bandana paths and extended to the export preset before its edit; original baseline hashes were retained.",
+    "The six-second 24fps native turn movie retains the 48px grid and744\u00d7764 map crop. All 144 source PNG frames are CRC/SHA256 archived; H264 dimensions, duration and decoded proof pass. Seventy protected original head/source/path/profile states match the starting baseline. Native and packaged-resource checks do not establish artistic approval, arbitrary playable steering/collision, feeding, browser/WebGL or phone acceptance. No commit, push, deployment or external message was performed."
+  ],
+  "status": "rejected",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_bandana.gd",
+    "epsilon/presentation/charlie_map_arena.gd",
+    "epsilon/presentation/charlie_map_review.gd",
+    "epsilon/tests/test_charlie_bandana.gd",
+    "epsilon/tests/capture_charlie_bandana.gd",
+    "epsilon/tools/pack_charlie_bandana.gd",
+    "epsilon/export_presets.cfg",
+    "epsilon/art/source/round-57-bandana",
+    "epsilon/art/exports/charlie-bandana-v1",
+    "epsilon/art/previews/round-57-charlie-bandana",
+    "epsilon/art/previews/round-57-charlie-bandana/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Native bandana turn movie",
+      "path": "epsilon/art/previews/round-57-charlie-bandana/bandana-turns-v1.mp4"
+    },
+    {
+      "label": "Fit review, controls and verification",
+      "path": "epsilon/art/previews/round-57-charlie-bandana/README.md"
+    },
+    {
+      "label": "Sixteen dressed/bare headings",
+      "path": "epsilon/art/previews/round-57-charlie-bandana/headings-dressed-above-bare-v2.png"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/pack_charlie_bandana.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --editor --import",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_charlie_bandana.gd --log-file /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-57-charlie-bandana/attachment-checks-worker-v2.log -- --revision=worker-v2",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie_bandana.gd -- --revision=v1 --record",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie_bandana.gd -- --revision=v2",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-57-charlie-bandana/engine-validation epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-57-charlie-bandana/map-integration-check.gd -- --revision=bandana-v1",
+      "epsilon/tools/godot.sh --headless --path epsilon --export-pack \"Web proof\" /tmp/sinaps-charlie-bandana-v3.pck (earlier v1/v2 omitted shader; logs retained)",
+      "epsilon/tools/godot.sh --headless --path /tmp/sinaps-bandana-pack-probe --quit-after 300 --script res://probe.gd (final pack passes)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-57-charlie-bandana/compare-loader.gd",
+      "python3 epsilon/art/previews/round-57-charlie-bandana/archive-frames.py",
+      "swift -module-cache-path /tmp/sinaps-bandana-v1-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-charlie-bandana-v1 epsilon/art/previews/round-57-charlie-bandana/bandana-turns-v1.mp4 24",
+      "Python SHA256 comparison of70protected head/source/path/profile states against original baseline",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-57-charlie-bandana/check-bandana-triangles-v1.gd",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-bandana-v1"
+    ],
+    "outcome": "PASS component/native/package checks: 24,052 attachment poses and 31 boundaries, zero root error;18 required suites;495 map poses;16 native headings and paired turns, exact pause/toggle; isolated final pack; pixel-identical loader garment;144 archived frames and verified 6-second H264. Earlier package failures retained and fixed. Art approval, gameplay and Web/phone remain open. Final history/factory gate recorded in delivery response."
+  }
+}

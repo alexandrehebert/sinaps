@@ -1,0 +1,48 @@
+{
+  "id": "foxtrot-08-exact-b-poses",
+  "order": "25.11",
+  "title": "Play the six exact B poses from the approved screenshot",
+  "summary": "Preserve the original bandana fit, head, outline, shadow and board pixels in a source-scale Godot keyframe player.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "Alexandre requested the precise artwork and placement from the approved reference. The six source panels are 495 × 495 pixels each. A traced matte retains each snake and its baked contact shadow directly from the screenshot without filtering, painting or switching the bandana across the neck.",
+    "Each source pixel belongs either to the character matte or to the matching background. The scene draws both registered layers at 1×. This preserves the bandana fit, head shape, outline, scale clusters, contact shadow and floor under the shadow exactly as seen in the supplied frames.",
+    "The player steps through the six authored frames of the east-to-south turn. The supplied panels depict east, southeast and south. The native PNGs are the pixel comparison references and the H.264 reel demonstrates the timing."
+  ],
+  "include": [
+    "foxtrot/art/source/sluice-b-grid-reference-v1.png",
+    "foxtrot/art/runtime/sluice-b-exact-poses-v1.png",
+    "foxtrot/art/runtime/sluice-b-exact-floor-v2.png",
+    "foxtrot/tools/prepare_sluice_exact_poses.gd",
+    "foxtrot/tools/prepare_sluice_exact_floor.gd",
+    "foxtrot/tools/capture_exact_pose_review.gd",
+    "foxtrot/exact_pose_review.gd",
+    "foxtrot/exact_pose_review.tscn",
+    "foxtrot/art/review/sluice-b-exact-poses-v2",
+    "foxtrot/PLAN.md",
+    "foxtrot/README.md"
+  ],
+  "related": [
+    {"label": "Six native pose captures", "path": "foxtrot/art/review/sluice-b-exact-poses-v2/six-poses.png"},
+    {"label": "Godot keyframe playback", "path": "foxtrot/art/review/sluice-b-exact-poses-v2/reference-pose-playback.mp4"},
+    {"label": "Pixel comparison report", "path": "foxtrot/art/review/sluice-b-exact-poses-v2/pixel-verification.json"},
+    {"label": "Godot scene", "path": "foxtrot/exact_pose_review.tscn"}
+  ],
+  "verification": {
+    "commands": [
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/prepare_sluice_exact_poses.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/prepare_sluice_exact_floor.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --editor --import",
+      "foxtrot/tools/Launch-foxtrot.command --headless --check-only --script res://tools/capture_exact_pose_review.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script /private/tmp/foxtrot-exact-v2/check-controls.gd",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 528x568 --disable-vsync --script res://tools/capture_exact_pose_review.gd -- /private/tmp/foxtrot-exact-v2/frames /Users/axoune/Projects/axoon/sinaps/foxtrot/art/review/sluice-b-exact-poses-v2",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/foxtrot-exact-v2/frames foxtrot/art/review/sluice-b-exact-poses-v2/reference-pose-playback.mp4 25",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session foxtrot-08-exact-b-poses"
+    ],
+    "outcome": "Godot 4.6.3 native macOS Compatibility produced zero RGBA differences across 1,470,150 pixels in six panel interiors, including 112,993 source pixels retained in the sprite mattes. Autoplay, stepping, pause, replay and wraparound passed. AVFoundation decoded and verified the 528 × 568, 25 fps, 5.760 second MP4. The 27 history and factory unit tests passed. Verification covers the six pictured poses and native macOS."
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "r25-01-original-snake-directions-v1",
+  "order": "25.01",
+  "title": "Eight-direction Charlie sprite study from the original illustration",
+  "summary": "Generated a transparent sprite atlas and 24 separate head, straight body, and tail PNGs covering eight compass headings.",
+  "details": [
+    "The original SINAPS Twilight illustration supplied the character identity. The new pixel-art study keeps the jade scales, amber eyes, ivory jaw and coral bandana. Atlas rows are grouped by heading and individual exports retain the generated drawing scale.",
+    "The study lives outside the game projects. Its centered exports are intended for artwork review. Attachment registration, turns, and native rendering remain unverified."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-30",
+  "include": [
+    "art/original-snake-directions-v1/**/*",
+    "art/original-snake-directions-v1/README.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "Visual inspection of the source atlas and sampled head, body and tail PNGs",
+      "sips -g pixelWidth -g pixelHeight -g hasAlpha art/original-snake-directions-v1/sprites/*.png",
+      "cmp /Users/axoune/.codex/generated_images/01a22f55-0d0d-7093-bd0b-d1773a37ede5/exec-4a40b532-539d-43fb-b546-606eb280ad9b.png art/original-snake-directions-v1/snake-atlas-v1.png",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'"
+    ],
+    "outcome": "Visually checked all eight headings on the atlas and sampled individual crops. Confirmed all 24 individual files are 256 × 256 PNGs with alpha and the archived master matches the generator output byte for byte. All 27 history and factory unit tests passed. Attachment registration, motion and in-engine rendering remain unverified."
+  }
+}

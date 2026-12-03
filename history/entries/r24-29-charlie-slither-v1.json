@@ -1,0 +1,48 @@
+{
+  "id": "r24-29-charlie-slither-v1",
+  "order": "24.29",
+  "title": "Charlie slithers with a travelling body wave and a slight head bob",
+  "summary": "Give Charlie's straight runs visible body articulation and vary the strength and spacing of the sway through replays.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Straight motion appeared to slide across the floor. Two distance-driven waves now move from front to back at different rates, producing alternating bends with varying strength and spacing. Straight body sway is bounded by 3.8 native px before the existing damped tail response. Short bodies have a shorter fade and tight curves attenuate sway. The overlap under the skull stays anchored laterally.",
+    "The head rises and dips within 1.25 native px of its resting lift. The movement fades near the start and stop of the replay. The head, flexible neck, bandana and shadow use the same projected pose. Body sections past the neck remain at floor elevation. Subtle motion controls the body wave and head bob together. Both motions use sampled travel distance, with exact pause and seek.",
+    "The headless geometry sweep passes 5,940 poses and 2,536,584 triangles on 12 routes, five lengths and three lift settings. Minimum projected triangle double area is 0.274089 square px and the straight-wave derivative agrees with finite differences within 0.00000982. The default painted head lift ranges from 4.77 to 7.24 px. The integrated map passes 495 poses and 204,435 triangles with exact skull attachment.",
+    "Native macOS Godot 4.6.3 captures compare the same route times and 48 px grid scale. The six-second comparison runs at 24 fps with the previous pose on the left and the revised pose on the right. Both captures pass pixel-exact pause and seek. The encoded movie was read back and the 432 native and composite PNGs passed CRC and SHA-256 checks. Native appearance was reviewed on the straight approach and through both turn senses. Artistic approval and Web and phone validation remain open."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_organic_motion.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/tests/test_slither.gd",
+    "epsilon/tests/capture_slither.gd",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/art/previews/round-58-charlie-slither"
+  ],
+  "related": [
+    {
+      "label": "Slither comparison and review notes",
+      "path": "epsilon/art/previews/round-58-charlie-slither/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_slither.gd (repeated outside the sandbox for a clean macOS run)",
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-slither-engine epsilon/tools/check_godot.sh (outside sandbox)",
+      "sed 's|res://art/previews/round-52-charlie-map/|/tmp/sinaps-slither-map/|' epsilon/tests/test_charlie_map.gd > /tmp/sinaps-test-slither-map.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/sinaps-test-slither-map.gd -- --revision=slither-clean-v1 (outside sandbox)",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_slither.gd -- --revision=before (native macOS outside sandbox)",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_slither.gd -- --revision=after-v1 (native macOS outside sandbox)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/capture_slither.gd -- --compose --after=after-v1",
+      "swift -module-cache-path /tmp/sinaps-slither-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-slither-comparison-after-v1 epsilon/art/previews/round-58-charlie-slither/slither-before-after-v1.mp4 24 (outside sandbox)",
+      "Python zipfile and hashlib CRC and SHA-256 checks on all 432 native and composite frames",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-slither-v1"
+    ],
+    "outcome": "All 18 required engine suites, 5,940 slither poses, 495 map poses and native macOS captures passed. The native comparison verified exact pause and seek. All 27 history and factory unit tests passed. Artistic approval, Web and phone validation remain open."
+  }
+}

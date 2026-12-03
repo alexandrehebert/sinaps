@@ -1,0 +1,120 @@
+{
+  "artistic_approval" : "pending",
+  "biome" : "clearing",
+  "checks" : [
+    {
+      "anchor" : [
+        31,
+        31.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "cricket_gold",
+      "paint_bounds" : [
+        3,
+        7,
+        49,
+        43
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        26.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "chafer_green",
+      "paint_bounds" : [
+        3,
+        7,
+        49,
+        42
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        28.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "earthworm",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        33
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        27.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "caterpillar_cream",
+      "paint_bounds" : [
+        3,
+        14,
+        49,
+        28
+      ]
+    },
+    {
+      "anchor" : [
+        24.5,
+        27.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "snail_hazel",
+      "paint_bounds" : [
+        3,
+        10,
+        49,
+        36
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        30.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "mouse_brown",
+      "paint_bounds" : [
+        3,
+        7,
+        48,
+        42
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        37
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "wild_strawberry",
+      "paint_bounds" : [
+        8,
+        4,
+        39,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        33
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "blackberry",
+      "paint_bounds" : [
+        7,
+        4,
+        41,
+        49
+      ]
+    }
+  ],
+  "idle_animation" : "not_delivered",
+  "native_biome_floor_review" : "pending"
+}

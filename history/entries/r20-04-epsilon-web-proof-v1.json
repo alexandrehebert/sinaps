@@ -1,0 +1,65 @@
+{
+  "id": "r20-04-epsilon-web-proof-v1",
+  "order": "20.04",
+  "title": "Build and verify the Epsilon Web review proof",
+  "summary": "Package the fixed Twilight Forest arena and East motion study with a pinned single-threaded Godot toolchain, responsive English/French controls, localized startup progress and retry, and explicit resume after browser focus loss.",
+  "details": [
+    "The Web feature selects a separate responsive wrapper while the native project keeps its existing main arena. A 744 × 764 SubViewport retains the current 48 px art grid; only the displayed panel scales. Control layouts reflow at narrow portrait and landscape widths, including translated minimum-size changes. Motion controls retain the shared scene behavior and pause through actual browser/canvas focus events.",
+    "The pre-engine HTML loader starts after an explicit gesture, reports real download progress or an indeterminate state, handles failed engine-script and package downloads with localized retry, and hands off only after Godot renders the review frame. It has no audio content, PWA cache or playable-solo flow.",
+    "The exporter validates the exact Godot version and official template SHA-256, explicitly packages dynamic scripts, scenes, art, JSON and French translations, uses fresh output staging, rejects engine errors despite zero exit codes, and records hashes and compressed-size estimates. Disabling alpha-border repair in generated PNG import recipes preserves faint authored edge colors without editing source artwork.",
+    "The current fifteen Godot suites and eleven exporter unit tests pass. The shared suite includes two directional-animation suites delivered independently. Clean and guide native panels match the retained current wall-shadow-v11 reference in every decoded RGBA pixel. Desktop headless Chromium 158.0.8127.18 passes seven browser checks for both the normal export and cache-free rebuild, including pause/resume pixels, blur, translated controls, guides/shadows, interrupted downloads and touch-emulated retry.",
+    "A separate build from 156 selected source files copies no Godot cache, PNG import metadata, original source artwork or previews. Both packs contain the same 293 resource paths; matching directory metadata covers art, scripts/shaders, JSON and French translation. Serialized scenes and generated UID/import data differ, so the two builds are not byte-identical. This reproduces an export from a cache-free source copy, not from an actual clean Git checkout.",
+    "The retained normal package contains 39,386,655 payload bytes, with a 10,398,624-byte deterministic gzip estimate. Normal local startup reached the review in about 2.2 seconds; this does not establish phone performance. Real iPhone/Android checks, visual approval, throttled-network measurements, reduced-motion review, audio activation when sound is introduced, storage behavior and the playable solo loop remain open.",
+    "Exact final and intermediate captures, package, reports and maintained sources are frozen here. Earlier failed browser/startup/layout checks were corrected before the final recorded passes. The local delivery scope was refined to the actual Web-owned sources, documentation and evidence after independent concurrent art work appeared; all original starting hashes were preserved."
+  ],
+  "status": "verified-desktop-proof",
+  "date": "2026-11-28",
+  "include": [
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/STACK.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/GAME-DESIGN.md",
+    "epsilon/export_presets.cfg",
+    "epsilon/project.godot",
+    "epsilon/localization/fr.po",
+    "epsilon/presentation/web_review.gd",
+    "epsilon/presentation/web_review.tscn",
+    "epsilon/presentation/web/review_shell.html",
+    "epsilon/tests/test_web_review.gd",
+    "epsilon/tests/capture_web_review.gd",
+    "epsilon/tools/check_godot.sh",
+    "epsilon/tools/export_web.py",
+    "epsilon/tools/test_export_web.py",
+    "epsilon/tools/web-toolchain.json",
+    "epsilon/tools/check_web.cjs",
+    "epsilon/tools/check_clean_web.py",
+    "epsilon/art/previews/round-19-web-proof",
+    "epsilon/art/exports/engine-validation/web-proof-v1"
+  ],
+  "related": [
+    {
+      "path": "epsilon/art/previews/round-19-web-proof/README.md",
+      "label": "Web proof build and evidence guide"
+    },
+    {
+      "path": "epsilon/PLAN.md",
+      "label": "Current Epsilon roadmap"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 epsilon/tools/export_web.py",
+      "python3 -m unittest discover -s epsilon/tools -p 'test_export_web.py' > epsilon/art/exports/engine-validation/web-proof-v1/exporter-unit-tests.txt 2>&1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/exports/engine-validation/web-proof-v1 epsilon/tools/check_godot.sh > epsilon/art/exports/engine-validation/web-proof-v1/all-suites.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_web_review.gd --audio-driver Dummy > epsilon/art/exports/engine-validation/web-proof-v1/native-review.txt 2>&1",
+      "python3 epsilon/tools/check_clean_web.py",
+      "SINAPS_PLAYWRIGHT_MODULE=/Users/axoune/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright SINAPS_CHROMIUM=/Users/axoune/Library/Caches/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell node epsilon/tools/check_web.cjs",
+      "SINAPS_PLAYWRIGHT_MODULE=/Users/axoune/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright SINAPS_CHROMIUM=/Users/axoune/Library/Caches/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell node epsilon/tools/check_web.cjs http://127.0.0.1:8766/ epsilon/art/previews/round-19-web-proof/v1/browser-clean-final",
+      "git diff --check",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session epsilon-web-proof-v1"
+    ],
+    "outcome": "PASS: pinned normal export and cache-free source-copy export; 15 shared Godot suites; 11 exporter unit tests; native clean/guide panel comparison with zero differing RGBA pixels; seven Chromium browser checks for each final build, with no unexpected runtime errors. Interrupted-download scenarios have expected recorded network errors and successful retry. Initial restricted suite hit the documented macOS CA error and was rerun successfully outside the sandbox. Rendering fidelity, artistic approval, real-phone acceptance and bit reproducibility are separate; only the desktop/cache-free proof is delivered. Full clean-checkout, iPhone/Android, reduced motion, throttled network, audio and gameplay checks remain open. Final history build and scoped factory gate pass."
+  }
+}

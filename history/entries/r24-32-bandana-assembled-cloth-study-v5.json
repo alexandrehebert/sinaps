@@ -1,0 +1,50 @@
+{
+  "id": "r24-32-bandana-assembled-cloth-study-v5",
+  "order": "24.32",
+  "title": "Study a continuous folded bandana using game references",
+  "summary": "Reject v4's disconnected appearance and generate two smaller assembled East/North cloth concepts, guided by official game imagery and documented sprite workflows.",
+  "status": "review-pending",
+  "date": "2026-11-30",
+  "details": [
+    "Alexandre supplied straight and bent North screenshots and rejected the live bandana appearance. The independent review found a green gap between wrap and triangle, a flat strap silhouette and excess bulk from old collar paint in the knot crop. Prior v4 checks establish stable roots and part presence, not convincing fabric or continuous cloth. V4 is marked artistically rejected while its immutable code, art and prior checks remain intact.",
+    "Research uses official Nintendo Pok\u00e9mon Mystery Dungeon: Rescue Team DX character art for compact folded neck-cloth shape, and Heart Machine Hyper Light Drifter media for readable small pixel cloth. These are visual references, not claims about either game's internal implementation. Aseprite documentation supports registered frame/layer cels; Spine documentation supports bone attachments and draw order. The proposed Charlie pipeline authors the complete garment on the actual neck before extracting registered layers, preserving the existing flexible neck.",
+    "Built-in image generation edits the existing East close-up and the user's straight North screenshot into one assembled two-pose concept. The first raw version connects the triangle into a curved fold but is too large. A targeted second raw edit reduces the flap, knot and wrap. Both raw outputs, both exact prompts, tool/input provenance and both user screenshots are preserved under new names. No third-party game asset is used as an input.",
+    "V2 places the East triangle near the cream flank and the North triangle on screen right, with one compact opposite knot in each pose. Independent review finds no obvious detached tab, duplicate knot or same-side placement in these static images. The wrap remains thick and the gold chevron prominent. A nearest-neighbor readability thumbnail is inspected, but is explicitly approximate and not a calibrated native capture.",
+    "Six PNGs pass structure, CRC, dimensions and SHA256 checks; original-input/prompt manifest hashes match. Godot's CPU image helper verifies exact decoded PNG thumbnail readback. All 1,537 protected presentation/export/test/domain/application/project configuration states match the original task baseline. No runtime script, exported sprite or setting changes, and no new engine scene or motion validation is claimed.",
+    "Artistic approval, exact original anatomy/pixel identity, South/West and intermediate views, production layer extraction, stable motion, Web and phone checks remain open. The live map retains rejected v4 until a later implementation. This delivery covers researched guidance and generated static appearance studies only; no commit, push or deployment."
+  ],
+  "include": [
+    "epsilon/art/source/round-61-bandana-study",
+    "epsilon/art/previews/round-61-bandana-study",
+    "epsilon/art/previews/round-60-bandana-directional/east-detail-nearest4x-v1.png",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md"
+  ],
+  "related": [
+    {
+      "label": "Smaller assembled East/North concept",
+      "path": "epsilon/art/source/round-61-bandana-study/assembled-cloth-v2.png"
+    },
+    {
+      "label": "Research, workflow and limits",
+      "path": "epsilon/art/previews/round-61-bandana-study/game-references-v1.md"
+    },
+    {
+      "label": "Review and preserved prompts",
+      "path": "epsilon/art/previews/round-61-bandana-study/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "Built-in image_gen.imagegen using prompt-assembled-v1.txt and the recorded two image inputs",
+      "Built-in image_gen.imagegen using prompt-assembled-v2.txt and assembled-cloth-v1.png",
+      "epsilon/tools/godot.sh --headless --path /tmp --script /tmp/sinaps-bandana-thumbnail-review.gd (exact helper preserved as thumbnail-review.gd.txt)",
+      "python3 epsilon/art/previews/round-61-bandana-study/verify-study.py",
+      "Visual inspection of supplied screenshots, generated v1/v2 and nearest-neighbor readability thumbnail; independent appearance review",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-bandana-assembled-study-v5"
+    ],
+    "outcome": "PASS: six concept/reference PNG CRC/dimension/hash checks, source/prompt manifest, exact thumbnail PNG readback and 1,537 protected runtime states. Independent static review finds connected cloth with a single opposite knot in each v2 pose. Relative wrap thickness and gold mark still require judgment. No new engine scene, registered production fit, exact original pixels, motion, Web/phone verification or artistic approval is claimed. Final history/factory gate reported separately."
+  }
+}

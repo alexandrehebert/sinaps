@@ -1,0 +1,25 @@
+{
+  "id": "r09-11-volcano-food-v2",
+  "order": "09.11",
+  "title": "Volcano food retouch v2",
+  "summary": "Revised the gecko silhouette and basalt-beetle rim.",
+  "details": [
+    "The gecko was requested in an elongated pose with separated legs and a trailing tail, replacing the tightly coiled silhouette. The basalt beetle received a request for a clearer natural lit rim.",
+    "The source and exact edit prompt, re-exported atlas, individual drawings and review board are retained as this version. The prompt requested preserving the other foods; no pixel-identical preservation is inferred from that instruction."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/volcano/*-v2.*",
+    "epsilon/art/previews/round-09-biome-food/volcano/food-check-v2.png",
+    "epsilon/art/exports/volcano-food-v2/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

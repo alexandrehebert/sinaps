@@ -1,0 +1,1791 @@
+{
+  "schemaVersion": 1,
+  "sourceVersion": "epsilon",
+  "status": "reused_for_technical_review",
+  "runtimeReady": false,
+  "policy": "Byte-preserving snapshot. Reuse does not approve art, deliver missing animation, or validate browser/mobile gameplay.",
+  "textures": [
+    {
+      "key": "charlie:body",
+      "url": "assets/art/exports/coordinated-charlie-v1/body-ribbon.png",
+      "kind": "charlie-body",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/body-ribbon.png",
+      "sha256": "a0eef059aaa47d23ce5b4720b5c0d2cdf5f9f9c99fa2c43b55f165ff380fa6fc",
+      "bytes": 15534,
+      "width": 220,
+      "height": 27,
+      "status": "fitted_master_extraction_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "charlie:cloth_ends",
+      "url": "assets/art/exports/coordinated-charlie-v1/cloth-ends.png",
+      "kind": "charlie-layer",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/cloth-ends.png",
+      "sha256": "b6ba61ce14ff2bbe1b8f6a6f18d5da861dea420a27a98eb4f16d482cf7c252c0",
+      "bytes": 1592,
+      "width": 95,
+      "height": 46,
+      "status": "fitted_master_extraction_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "charlie:collar_front",
+      "url": "assets/art/exports/coordinated-charlie-v1/collar-front.png",
+      "kind": "charlie-layer",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/collar-front.png",
+      "sha256": "ada253f8da450be249e2ec4f06c5126cfebc418ff4130ff4d14c3c7af4b571b2",
+      "bytes": 1379,
+      "width": 95,
+      "height": 46,
+      "status": "fitted_master_extraction_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "charlie:head_master",
+      "url": "assets/art/exports/coordinated-charlie-v1/head-master.png",
+      "kind": "charlie-reference",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/head-master.png",
+      "sha256": "a633f1eec6a254b53854251cc44b08989270b08ba786b1e7d7aaa8b697e192f3",
+      "bytes": 7742,
+      "width": 95,
+      "height": 46,
+      "status": "fitted_master_extraction_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "charlie:head_neck",
+      "url": "assets/art/exports/coordinated-charlie-v1/head-neck.png",
+      "kind": "charlie-layer",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/head-neck.png",
+      "sha256": "1ea3d830c3914b672c3498a1b160d29a3202831b2d31877a238315a8ba98e8c7",
+      "bytes": 7445,
+      "width": 95,
+      "height": 46,
+      "status": "fitted_master_extraction_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "charlie:head_recomposed",
+      "url": "assets/art/exports/coordinated-charlie-v1/head-recomposed.png",
+      "kind": "charlie-reference",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/head-recomposed.png",
+      "sha256": "a633f1eec6a254b53854251cc44b08989270b08ba786b1e7d7aaa8b697e192f3",
+      "bytes": 7742,
+      "width": 95,
+      "height": 46,
+      "status": "fitted_master_extraction_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "charlie:master",
+      "url": "assets/art/exports/coordinated-charlie-v1/master.png",
+      "kind": "charlie-reference",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/master.png",
+      "sha256": "12e155ab376f66c8ea2b3aa5eaee7e736f57d3b6a3fafe97e90b8b8f4aa63855",
+      "bytes": 29059,
+      "width": 421,
+      "height": 46,
+      "status": "fitted_master_extraction_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "charlie:tail",
+      "url": "assets/art/exports/coordinated-charlie-v1/tail.png",
+      "kind": "charlie-body",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/tail.png",
+      "sha256": "3fec3ac79ab1acda3b197dfe91057e8425cf62ffe615f1e5209b3e5cd852abc5",
+      "bytes": 6725,
+      "width": 122,
+      "height": 27,
+      "status": "fitted_master_extraction_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:clearing",
+      "url": "assets/art/exports/clearing-food-v1/clearing-food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/clearing-food-v1/clearing-food-atlas.png",
+      "sha256": "87cdb4a63b17a9eac1e34ebf7bc7f521625498f30b8c0f58fb06f31c33c3f6ef",
+      "bytes": 13534,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:crystal_cave",
+      "url": "assets/art/exports/crystal_cave-food-v2/food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/crystal_cave-food-v2/food-atlas.png",
+      "sha256": "a74835659f2cf313e3a0660b27dcdcd539b15b6287b91ad60e23e64c898cef68",
+      "bytes": 14415,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:desert",
+      "url": "assets/art/exports/desert-food-v1/food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/desert-food-v1/food-atlas.png",
+      "sha256": "46b58e1c794ab5415b6bc143a4b0cfe5fc5a07206d961eb592d012c983c7533e",
+      "bytes": 14693,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:ice",
+      "url": "assets/art/exports/ice-food-v2/food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/ice-food-v2/food-atlas.png",
+      "sha256": "ad1aa7d17bc55d313eafc041e9cff414c2ef9a65ddea7a26002b30e8b7338da6",
+      "bytes": 17093,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:marsh",
+      "url": "assets/art/exports/marsh-food-v2/food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/marsh-food-v2/food-atlas.png",
+      "sha256": "709c2d38408ab6ccdb658f09717bffde007ff4907802bd54757b2b45bb165cb6",
+      "bytes": 12081,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:sunken_ruins",
+      "url": "assets/art/exports/sunken_ruins-food-v2/food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/sunken_ruins-food-v2/food-atlas.png",
+      "sha256": "2593de5e30aa2dba467e9bcba5dd56934926de35b8fbe4c4b5db0f353833861b",
+      "bytes": 14525,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:tropical",
+      "url": "assets/art/exports/tropical-food-v1/food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/tropical-food-v1/food-atlas.png",
+      "sha256": "0ba8a517aa97a04ff1b0b25f6f8cababa278b73b1f1feeee700ee140d16c8e4f",
+      "bytes": 17201,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:twilight_forest",
+      "url": "assets/art/exports/twilight_forest-food-v2/food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/twilight_forest-food-v2/food-atlas.png",
+      "sha256": "afc9cd5a80d57b1b3a73ab9c01ccd67546b894502c2f8bfee3df2d96b5ee56d7",
+      "bytes": 12940,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "food:volcano",
+      "url": "assets/art/exports/volcano-food-v2/food-atlas.png",
+      "kind": "food-atlas",
+      "source": "versions/epsilon/art/exports/volcano-food-v2/food-atlas.png",
+      "sha256": "eadadb817c1c125352ee2bba9fe789d993d133619bc4ca393d12c78f4425c4f3",
+      "bytes": 13229,
+      "width": 192,
+      "height": 96,
+      "status": "static_export_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "terrain:floor_0",
+      "url": "assets/art/exports/reference-terrain-v1/floor_0.png",
+      "kind": "terrain",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/floor_0.png",
+      "sha256": "970d29c6dd9203a040a4faadd1474ac51d703aca246f57785bdfbb864caa642d",
+      "bytes": 5306,
+      "width": 48,
+      "height": 48,
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "terrain:floor_1",
+      "url": "assets/art/exports/reference-terrain-v1/floor_1.png",
+      "kind": "terrain",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/floor_1.png",
+      "sha256": "74bac30464d804411171627127920eaed75cc4f0aa1e5312e8884ceaef2ad858",
+      "bytes": 5382,
+      "width": 48,
+      "height": 48,
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "terrain:floor_2",
+      "url": "assets/art/exports/reference-terrain-v1/floor_2.png",
+      "kind": "terrain",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/floor_2.png",
+      "sha256": "42e81f13bcd332c060e146ab4db4e1f05352833b83e621b64c1181f8b92c45ac",
+      "bytes": 5309,
+      "width": 48,
+      "height": 48,
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "terrain:floor_3",
+      "url": "assets/art/exports/reference-terrain-v1/floor_3.png",
+      "kind": "terrain",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/floor_3.png",
+      "sha256": "695278d02904a033752e531dfa41904d3d26ed13fd47bfbcb1c72be56786fac0",
+      "bytes": 5335,
+      "width": 48,
+      "height": 48,
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "terrain:foliage",
+      "url": "assets/art/exports/reference-terrain-v1/foliage.png",
+      "kind": "terrain",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/foliage.png",
+      "sha256": "3765b624db6a4d6f7761e782367a52db5164e5a99caaaf4abdf92266b2447568",
+      "bytes": 11268,
+      "width": 96,
+      "height": 96,
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "terrain:lantern",
+      "url": "assets/art/exports/reference-terrain-v1/lantern.png",
+      "kind": "terrain",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/lantern.png",
+      "sha256": "ab9161844932544a499f472685da00ae0a545a6e28f85976cb942a4e0cdd94df",
+      "bytes": 4622,
+      "width": 48,
+      "height": 96,
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "terrain:rock_flowers",
+      "url": "assets/art/exports/reference-terrain-v1/rock_flowers.png",
+      "kind": "terrain",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/rock_flowers.png",
+      "sha256": "b17704c69f6b321196fe501ea4c5ecbc3789756904bffd1becfdb376764ade43",
+      "bytes": 10216,
+      "width": 96,
+      "height": 96,
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    },
+    {
+      "key": "terrain:wall",
+      "url": "assets/art/exports/reference-terrain-v1/wall.png",
+      "kind": "terrain",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/wall.png",
+      "sha256": "298b4881b3c5ab1dff3760c6430ac310e127f7ffa5d8ca6a2c0f8e57846e710a",
+      "bytes": 7367,
+      "width": 96,
+      "height": 48,
+      "status": "static_art_review_pending",
+      "runtimeReady": false
+    }
+  ],
+  "files": [
+    {
+      "path": "art/exports/clearing-food-v1/clearing-food-atlas.json",
+      "source": "versions/epsilon/art/exports/clearing-food-v1/clearing-food-atlas.json",
+      "sha256": "041e58da1cb3855db04b24dbc11ebb4ee3722381b6827645526f7b41cf894110",
+      "bytes": 3066
+    },
+    {
+      "path": "art/exports/clearing-food-v1/clearing-food-atlas.png",
+      "source": "versions/epsilon/art/exports/clearing-food-v1/clearing-food-atlas.png",
+      "sha256": "87cdb4a63b17a9eac1e34ebf7bc7f521625498f30b8c0f58fb06f31c33c3f6ef",
+      "bytes": 13534
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/body-ribbon.png",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/body-ribbon.png",
+      "sha256": "a0eef059aaa47d23ce5b4720b5c0d2cdf5f9f9c99fa2c43b55f165ff380fa6fc",
+      "bytes": 15534
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/cloth-ends.png",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/cloth-ends.png",
+      "sha256": "b6ba61ce14ff2bbe1b8f6a6f18d5da861dea420a27a98eb4f16d482cf7c252c0",
+      "bytes": 1592
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/collar-front.png",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/collar-front.png",
+      "sha256": "ada253f8da450be249e2ec4f06c5126cfebc418ff4130ff4d14c3c7af4b571b2",
+      "bytes": 1379
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/head-master.png",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/head-master.png",
+      "sha256": "a633f1eec6a254b53854251cc44b08989270b08ba786b1e7d7aaa8b697e192f3",
+      "bytes": 7742
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/head-neck.png",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/head-neck.png",
+      "sha256": "1ea3d830c3914b672c3498a1b160d29a3202831b2d31877a238315a8ba98e8c7",
+      "bytes": 7445
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/head-recomposed.png",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/head-recomposed.png",
+      "sha256": "a633f1eec6a254b53854251cc44b08989270b08ba786b1e7d7aaa8b697e192f3",
+      "bytes": 7742
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/manifest.json",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/manifest.json",
+      "sha256": "346644a27fa7974cc385b9bb05aed70378892b8703afcee439935ee32122421a",
+      "bytes": 2700
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/master.png",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/master.png",
+      "sha256": "12e155ab376f66c8ea2b3aa5eaee7e736f57d3b6a3fafe97e90b8b8f4aa63855",
+      "bytes": 29059
+    },
+    {
+      "path": "art/exports/coordinated-charlie-v1/tail.png",
+      "source": "versions/epsilon/art/exports/coordinated-charlie-v1/tail.png",
+      "sha256": "3fec3ac79ab1acda3b197dfe91057e8425cf62ffe615f1e5209b3e5cd852abc5",
+      "bytes": 6725
+    },
+    {
+      "path": "art/exports/crystal_cave-food-v2/food-atlas.json",
+      "source": "versions/epsilon/art/exports/crystal_cave-food-v2/food-atlas.json",
+      "sha256": "7d8a860ec66fe26be4a53cc1565f83e5d2177a1291213e47dea2afaece9a4540",
+      "bytes": 3039
+    },
+    {
+      "path": "art/exports/crystal_cave-food-v2/food-atlas.png",
+      "source": "versions/epsilon/art/exports/crystal_cave-food-v2/food-atlas.png",
+      "sha256": "a74835659f2cf313e3a0660b27dcdcd539b15b6287b91ad60e23e64c898cef68",
+      "bytes": 14415
+    },
+    {
+      "path": "art/exports/desert-food-v1/food-atlas.json",
+      "source": "versions/epsilon/art/exports/desert-food-v1/food-atlas.json",
+      "sha256": "238a58b953ad62ea7131f4ca1a433b6c9ce0e146856a0b240f5283d5b8a7ed47",
+      "bytes": 3017
+    },
+    {
+      "path": "art/exports/desert-food-v1/food-atlas.png",
+      "source": "versions/epsilon/art/exports/desert-food-v1/food-atlas.png",
+      "sha256": "46b58e1c794ab5415b6bc143a4b0cfe5fc5a07206d961eb592d012c983c7533e",
+      "bytes": 14693
+    },
+    {
+      "path": "art/exports/ice-food-v2/food-atlas.json",
+      "source": "versions/epsilon/art/exports/ice-food-v2/food-atlas.json",
+      "sha256": "308b2268c367f336f6e1302361c95b8768c6cfa4d2bf7b8a9644faf014d399cf",
+      "bytes": 3011
+    },
+    {
+      "path": "art/exports/ice-food-v2/food-atlas.png",
+      "source": "versions/epsilon/art/exports/ice-food-v2/food-atlas.png",
+      "sha256": "ad1aa7d17bc55d313eafc041e9cff414c2ef9a65ddea7a26002b30e8b7338da6",
+      "bytes": 17093
+    },
+    {
+      "path": "art/exports/marsh-food-v2/food-atlas.json",
+      "source": "versions/epsilon/art/exports/marsh-food-v2/food-atlas.json",
+      "sha256": "eca87bcd2a1cb78fb1f293466e6da83c329ffb0eb32f3f214f89ca11e3819bd4",
+      "bytes": 3038
+    },
+    {
+      "path": "art/exports/marsh-food-v2/food-atlas.png",
+      "source": "versions/epsilon/art/exports/marsh-food-v2/food-atlas.png",
+      "sha256": "709c2d38408ab6ccdb658f09717bffde007ff4907802bd54757b2b45bb165cb6",
+      "bytes": 12081
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/floor_0.png",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/floor_0.png",
+      "sha256": "970d29c6dd9203a040a4faadd1474ac51d703aca246f57785bdfbb864caa642d",
+      "bytes": 5306
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/floor_1.png",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/floor_1.png",
+      "sha256": "74bac30464d804411171627127920eaed75cc4f0aa1e5312e8884ceaef2ad858",
+      "bytes": 5382
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/floor_2.png",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/floor_2.png",
+      "sha256": "42e81f13bcd332c060e146ab4db4e1f05352833b83e621b64c1181f8b92c45ac",
+      "bytes": 5309
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/floor_3.png",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/floor_3.png",
+      "sha256": "695278d02904a033752e531dfa41904d3d26ed13fd47bfbcb1c72be56786fac0",
+      "bytes": 5335
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/foliage.png",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/foliage.png",
+      "sha256": "3765b624db6a4d6f7761e782367a52db5164e5a99caaaf4abdf92266b2447568",
+      "bytes": 11268
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/lantern.png",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/lantern.png",
+      "sha256": "ab9161844932544a499f472685da00ae0a545a6e28f85976cb942a4e0cdd94df",
+      "bytes": 4622
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/rock_flowers.png",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/rock_flowers.png",
+      "sha256": "b17704c69f6b321196fe501ea4c5ecbc3789756904bffd1becfdb376764ade43",
+      "bytes": 10216
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/terrain.json",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/terrain.json",
+      "sha256": "f6926cea9c3ff812e75f53afaa2685f4b1724868c6cdfe2b71b6a473b02ed1f8",
+      "bytes": 3141
+    },
+    {
+      "path": "art/exports/reference-terrain-v1/wall.png",
+      "source": "versions/epsilon/art/exports/reference-terrain-v1/wall.png",
+      "sha256": "298b4881b3c5ab1dff3760c6430ac310e127f7ffa5d8ca6a2c0f8e57846e710a",
+      "bytes": 7367
+    },
+    {
+      "path": "art/exports/sunken_ruins-food-v2/food-atlas.json",
+      "source": "versions/epsilon/art/exports/sunken_ruins-food-v2/food-atlas.json",
+      "sha256": "b660a0c6638704524f4a28a050f45434325978ab17b5eac85475b2648ba1ac70",
+      "bytes": 3035
+    },
+    {
+      "path": "art/exports/sunken_ruins-food-v2/food-atlas.png",
+      "source": "versions/epsilon/art/exports/sunken_ruins-food-v2/food-atlas.png",
+      "sha256": "2593de5e30aa2dba467e9bcba5dd56934926de35b8fbe4c4b5db0f353833861b",
+      "bytes": 14525
+    },
+    {
+      "path": "art/exports/tropical-food-v1/food-atlas.json",
+      "source": "versions/epsilon/art/exports/tropical-food-v1/food-atlas.json",
+      "sha256": "82edab8712e4a03b6746b050d3a5655b4c87f045c2ed208f581a3361d92bc227",
+      "bytes": 3008
+    },
+    {
+      "path": "art/exports/tropical-food-v1/food-atlas.png",
+      "source": "versions/epsilon/art/exports/tropical-food-v1/food-atlas.png",
+      "sha256": "0ba8a517aa97a04ff1b0b25f6f8cababa278b73b1f1feeee700ee140d16c8e4f",
+      "bytes": 17201
+    },
+    {
+      "path": "art/exports/twilight_forest-food-v2/food-atlas.json",
+      "source": "versions/epsilon/art/exports/twilight_forest-food-v2/food-atlas.json",
+      "sha256": "bed516764206aff0734d5e02c764a4f6167ca306d1612a52a1687c5da4e0c452",
+      "bytes": 3057
+    },
+    {
+      "path": "art/exports/twilight_forest-food-v2/food-atlas.png",
+      "source": "versions/epsilon/art/exports/twilight_forest-food-v2/food-atlas.png",
+      "sha256": "afc9cd5a80d57b1b3a73ab9c01ccd67546b894502c2f8bfee3df2d96b5ee56d7",
+      "bytes": 12940
+    },
+    {
+      "path": "art/exports/volcano-food-v2/food-atlas.json",
+      "source": "versions/epsilon/art/exports/volcano-food-v2/food-atlas.json",
+      "sha256": "5ebd896ca2230030ca29d9132887693671e2db932cabcaa829431fc24a54b79e",
+      "bytes": 3027
+    },
+    {
+      "path": "art/exports/volcano-food-v2/food-atlas.png",
+      "source": "versions/epsilon/art/exports/volcano-food-v2/food-atlas.png",
+      "sha256": "eadadb817c1c125352ee2bba9fe789d993d133619bc4ca393d12c78f4425c4f3",
+      "bytes": 13229
+    },
+    {
+      "path": "data/design/food-catalogue.json",
+      "source": "versions/epsilon/data/design/food-catalogue.json",
+      "sha256": "998fc4fe04648771c70114e30c50e7a34e60367f512c3006f31fabf22aa1a049",
+      "bytes": 40582
+    }
+  ],
+  "foodBiomes": [
+    {
+      "id": "clearing",
+      "name": "Clairière",
+      "textureKey": "food:clearing",
+      "manifestUrl": "assets/art/exports/clearing-food-v1/clearing-food-atlas.json",
+      "frames": [
+        {
+          "id": "cricket_gold",
+          "name": "Grillon doré",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "chafer_green",
+          "name": "Cétoine verte",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "earthworm",
+          "name": "Ver de terre",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "caterpillar_cream",
+          "name": "Chenille crème",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "snail_hazel",
+          "name": "Escargot noisette",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "mouse_brown",
+          "name": "Souris brune",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "wild_strawberry",
+          "name": "Fraise des bois",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "blackberry",
+          "name": "Mûre",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "twilight_forest",
+      "name": "Forêt crépusculaire",
+      "textureKey": "food:twilight_forest",
+      "manifestUrl": "assets/art/exports/twilight_forest-food-v2/food-atlas.json",
+      "frames": [
+        {
+          "id": "moth_ivory",
+          "name": "Papillon de nuit ivoire",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "cockchafer_bronze",
+          "name": "Hanneton bronze",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "woodlouse_slate",
+          "name": "Cloporte ardoise",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "slug_amber",
+          "name": "Limace ambrée",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "shrew_russet",
+          "name": "Musaraigne rousse",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "mouse_chestnut",
+          "name": "Souris châtaigne",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "blueberry",
+          "name": "Myrtille",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "rosehip",
+          "name": "Cynorhodon",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "desert",
+      "name": "Désert",
+      "textureKey": "food:desert",
+      "manifestUrl": "assets/art/exports/desert-food-v1/food-atlas.json",
+      "frames": [
+        {
+          "id": "beetle_copper",
+          "name": "Scarabée cuivré",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "locust_pale",
+          "name": "Criquet pâle",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "mealworm_sand",
+          "name": "Ver de farine",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "mouse_sand",
+          "name": "Souris des sables",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "gecko_dune",
+          "name": "Petit gecko des dunes",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "date",
+          "name": "Datte",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "prickly_pear",
+          "name": "Figue de Barbarie",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "fig_desert",
+          "name": "Figue du désert",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "ice",
+      "name": "Glace",
+      "textureKey": "food:ice",
+      "manifestUrl": "assets/art/exports/ice-food-v2/food-atlas.json",
+      "frames": [
+        {
+          "id": "fish_silver",
+          "name": "Poisson argenté",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "shrimp_pink",
+          "name": "Crevette rose",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "moth_frost",
+          "name": "Papillon du givre",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "vole_tundra",
+          "name": "Campagnol de toundra",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "grub_white",
+          "name": "Larve ivoire",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "lingonberry",
+          "name": "Airelle rouge",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "cloudberry",
+          "name": "Plaquebière",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "crab_frost",
+          "name": "Crabe du givre — fantaisie",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "marsh",
+      "name": "Marais",
+      "textureKey": "food:marsh",
+      "manifestUrl": "assets/art/exports/marsh-food-v2/food-atlas.json",
+      "frames": [
+        {
+          "id": "dragonfly_copper",
+          "name": "Libellule cuivrée",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "water_beetle",
+          "name": "Dytique",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "leech_plum",
+          "name": "Sangsue prune",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "slug_reed",
+          "name": "Limace des roseaux",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "snail_pond",
+          "name": "Escargot d’étang",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "cricket_olive",
+          "name": "Criquet olive",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "marsh_berry",
+          "name": "Baie des marais — fantaisie",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "crayfish_ochre",
+          "name": "Petite écrevisse ocre",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "crystal_cave",
+      "name": "Caverne de cristaux",
+      "textureKey": "food:crystal_cave",
+      "manifestUrl": "assets/art/exports/crystal_cave-food-v2/food-atlas.json",
+      "frames": [
+        {
+          "id": "larva_cave",
+          "name": "Larve de caverne",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "cricket_cave",
+          "name": "Grillon cavernicole",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "beetle_amber",
+          "name": "Scarabée ambré",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "moth_cave",
+          "name": "Papillon des cavernes",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "snail_pearl",
+          "name": "Escargot nacré",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "mushroom_moon",
+          "name": "Champignon-lune — fantaisie",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "crystal_berry",
+          "name": "Baie de cristal — fantaisie",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "worm_pale",
+          "name": "Ver pâle",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "volcano",
+      "name": "Volcan",
+      "textureKey": "food:volcano",
+      "manifestUrl": "assets/art/exports/volcano-food-v2/food-atlas.json",
+      "frames": [
+        {
+          "id": "beetle_basalt",
+          "name": "Scarabée de basalte — fantaisie",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "cricket_ash",
+          "name": "Criquet des cendres — fantaisie",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "larva_amber",
+          "name": "Larve ambrée — fantaisie",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "moth_obsidian",
+          "name": "Papillon d’obsidienne — fantaisie",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "snail_rock",
+          "name": "Escargot des roches — fantaisie",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "gecko_ash",
+          "name": "Gecko des cendres — fantaisie",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "ember_berry",
+          "name": "Baie de braise — fantaisie",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "smoke_fig",
+          "name": "Figue fumée — fantaisie",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "sunken_ruins",
+      "name": "Ruines englouties",
+      "textureKey": "food:sunken_ruins",
+      "manifestUrl": "assets/art/exports/sunken_ruins-food-v2/food-atlas.json",
+      "frames": [
+        {
+          "id": "crab_ochre",
+          "name": "Crabe ocre",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "shrimp_coral",
+          "name": "Crevette corail",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "fish_turquoise",
+          "name": "Poisson turquoise",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "eel_ribbon",
+          "name": "Petite anguille",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "cockle_cream",
+          "name": "Coque crème",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "hermit_crab",
+          "name": "Bernard-l’ermite",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "sea_slug",
+          "name": "Limace de mer",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "sea_grapes",
+          "name": "Raisin de mer — fantaisie",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_retouch_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    },
+    {
+      "id": "tropical",
+      "name": "Tropical",
+      "textureKey": "food:tropical",
+      "manifestUrl": "assets/art/exports/tropical-food-v1/food-atlas.json",
+      "frames": [
+        {
+          "id": "banana",
+          "name": "Banane",
+          "rect": [
+            0,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "mango",
+          "name": "Mangue",
+          "rect": [
+            48,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "papaya",
+          "name": "Papaye",
+          "rect": [
+            96,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "pineapple",
+          "name": "Petit ananas",
+          "rect": [
+            144,
+            0,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "passion_fruit",
+          "name": "Fruit de la passion",
+          "rect": [
+            0,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "coconut",
+          "name": "Noix de coco",
+          "rect": [
+            48,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "beetle_tropical",
+          "name": "Scarabée tropical",
+          "rect": [
+            96,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        },
+        {
+          "id": "katydid_tropical",
+          "name": "Sauterelle tropicale",
+          "rect": [
+            144,
+            48,
+            48,
+            48
+          ],
+          "anchor": [
+            24,
+            24
+          ],
+          "status": "static_export_art_review_pending",
+          "animationStatus": "brief_only_not_delivered"
+        }
+      ]
+    }
+  ],
+  "charlie": {
+    "manifestUrl": "assets/art/exports/coordinated-charlie-v1/manifest.json",
+    "sourceManifest": "versions/epsilon/art/exports/coordinated-charlie-v1/manifest.json",
+    "status": "fitted_master_extraction_art_review_pending",
+    "runtimeReady": false,
+    "textureKeys": {
+      "cloth_ends": "charlie:cloth_ends",
+      "collar_front": "charlie:collar_front",
+      "head_neck": "charlie:head_neck",
+      "body": "charlie:body",
+      "tail": "charlie:tail",
+      "head_master": "charlie:head_master",
+      "master": "charlie:master",
+      "head_recomposed": "charlie:head_recomposed"
+    }
+  },
+  "terrain": {
+    "manifestUrl": "assets/art/exports/reference-terrain-v1/terrain.json",
+    "sourceManifest": "versions/epsilon/art/exports/reference-terrain-v1/terrain.json",
+    "status": "static_art_review_pending",
+    "runtimeReady": false,
+    "textureKeys": {
+      "floor_0": "terrain:floor_0",
+      "floor_1": "terrain:floor_1",
+      "floor_2": "terrain:floor_2",
+      "floor_3": "terrain:floor_3",
+      "foliage": "terrain:foliage",
+      "lantern": "terrain:lantern",
+      "rock_flowers": "terrain:rock_flowers",
+      "wall": "terrain:wall"
+    }
+  }
+}

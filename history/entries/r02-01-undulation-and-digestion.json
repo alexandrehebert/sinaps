@@ -1,0 +1,24 @@
+{
+  "id": "r02-01-undulation-and-digestion",
+  "order": "02.01",
+  "title": "Body undulation and a visible swallowed meal",
+  "summary": "Proposed a subtle body wave and digestive bulge in paired forest gameplay illustrations.",
+  "details": [
+    "The requested revision kept the original character identity and added a swallowed-food swelling that could later travel down the body.",
+    "The prompt also asked for matching square grids and food centered within single cells in both panels. This is an illustrated proposal; it did not establish correct runtime grid placement or animated digestion."
+  ],
+  "status": "concept",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-02/*-v1.png",
+    "epsilon/art/source/round-02/*-v1.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

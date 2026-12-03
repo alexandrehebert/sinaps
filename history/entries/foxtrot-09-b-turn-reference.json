@@ -1,0 +1,66 @@
+{
+  "id": "foxtrot-09-b-turn-reference",
+  "order": "25.12",
+  "title": "Build B’s chronological frame reference for every turn",
+  "summary": "Source-painted head and cloth layers follow one five-cell rail through every recorded pose of all eight legal quarter turns.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "Alexandre requested a chronological image for each position, with each new pose following directly from the previous one. Each sequence advances the previous pose by one native pixel along the same orthogonal rail. Each sheet contains 97 poses and the frame index records adjacency, path position, heading and the two cloth attachment points.",
+    "The east, southeast and south head paint and the two bandana pieces are sampled from the approved screenshot. Bare-skin symmetry and derived rear crown views supply the missing headings. A row-based reprojection carries head contours between authored views at native scale. The right-hand flap and left-hand knot keep their own fitted anchors, with separate depth clipping through a turn.",
+    "The turn reference is a Godot review scene, with frame stepping and optional grid and anchor overlays. The original six pictured poses are available in the source-scale review player."
+  ],
+  "include": [
+    "foxtrot/art/source/sluice-b-grid-reference-v1.png",
+    "foxtrot/art/runtime/sluice-b-sequential-heads-v1.png",
+    "foxtrot/art/runtime/sluice-b-sequential-cloth-v1.png",
+    "foxtrot/art/runtime/sluice_head_transition.gd",
+    "foxtrot/turn_reference_sequence.gd",
+    "foxtrot/turn_reference.gd",
+    "foxtrot/turn_reference.tscn",
+    "foxtrot/snake_bandana_reference.gd",
+    "foxtrot/snake_renderer.gd",
+    "foxtrot/tools/prepare_sluice_turn_heads.gd",
+    "foxtrot/tools/prepare_sluice_turn_cloth.gd",
+    "foxtrot/tools/capture_turn_reference.gd",
+    "foxtrot/art/review/sluice-b-turn-reference-v1",
+    "foxtrot/PLAN.md",
+    "foxtrot/README.md",
+    "foxtrot/art/review/sluice-b-turn-reference-v1/README.md"
+  ],
+  "related": [
+    {
+      "label": "All eight chronological turn sheets",
+      "path": "foxtrot/art/review/sluice-b-turn-reference-v1/README.md"
+    },
+    {
+      "label": "Turn playback",
+      "path": "foxtrot/art/review/sluice-b-turn-reference-v1/all-eight-turns.mp4"
+    },
+    {
+      "label": "Five-cell grid and cloth anchors",
+      "path": "foxtrot/art/review/sluice-b-turn-reference-v1/grid-and-anchors.png"
+    },
+    {
+      "label": "Godot frame review scene",
+      "path": "foxtrot/turn_reference.tscn"
+    }
+  ],
+  "diagram": "flowchart LR\n  Previous[Previous pose] --> Rail[Advance one native pixel along the rail]\n  Rail --> Five[Five occupied grid cells]\n  Rail --> Mesh[Continuous body mesh]\n  Rail --> Skull[Heading and registered head art]\n  Mesh --> Neck[Fitted throat cross-section]\n  Neck --> Right[Right triangle anchor]\n  Neck --> Left[Left knot anchor]\n  Right --> Image[Render and verify frame]\n  Left --> Image\n  Skull --> Image\n  Five --> Image",
+  "verification": {
+    "commands": [
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/prepare_sluice_turn_heads.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/prepare_sluice_turn_cloth.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --editor --import",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/check_game.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/snake_rig_check.gd -- --original",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --max-fps 120 --script res://tools/capture_turn_reference.gd -- /private/tmp/foxtrot-b-reference-final/frames /private/tmp/foxtrot-b-reference-final/review",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/foxtrot-b-reference-final/frames foxtrot/art/review/sluice-b-turn-reference-v1/all-eight-turns.mp4 24",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session foxtrot-09-b-turn-reference"
+    ],
+    "outcome": "Native macOS Godot 4.6.3 rendered and checked 776 poses, 97 per turn. Every pose held five unique, edge-adjacent occupied cells, and the head and tail moved at most 1.000 native pixels per step. The sewn points remained on opposite anatomical sides, with at most 1.515 pixels of projected motion per step. The 840-frame MP4 decoded at 960 × 600, 24 fps and 35 seconds. The replay and original rig checks passed 720 and 2,448 poses respectively. The 27 history and factory unit tests passed. The derived art is ready for visual review. Verification covers native macOS."
+  }
+}

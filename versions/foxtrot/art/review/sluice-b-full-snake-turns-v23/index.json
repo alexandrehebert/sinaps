@@ -1,0 +1,218 @@
+{
+  "east-to-north": [
+    {
+      "file": "full/east-to-north-01.png",
+      "facing_art": "straight-east",
+      "gaze_degrees": 0.0
+    },
+    {
+      "file": "full/east-to-north-02.png",
+      "facing_art": "east-to-north-02",
+      "gaze_degrees": -22.5
+    },
+    {
+      "file": "full/east-to-north-03.png",
+      "facing_art": "east-to-north-03",
+      "gaze_degrees": -45.0
+    },
+    {
+      "file": "full/east-to-north-04.png",
+      "facing_art": "east-to-north-04",
+      "gaze_degrees": -67.5
+    },
+    {
+      "file": "full/east-to-north-05.png",
+      "facing_art": "straight-north",
+      "gaze_degrees": -90.0
+    }
+  ],
+  "east-to-south": [
+    {
+      "file": "full/east-to-south-01.png",
+      "facing_art": "straight-east",
+      "gaze_degrees": 0.0
+    },
+    {
+      "file": "full/east-to-south-02.png",
+      "facing_art": "east-to-south-02",
+      "gaze_degrees": 22.5
+    },
+    {
+      "file": "full/east-to-south-03.png",
+      "facing_art": "east-to-south-03",
+      "gaze_degrees": 45.0
+    },
+    {
+      "file": "full/east-to-south-04.png",
+      "facing_art": "east-to-south-04",
+      "gaze_degrees": 67.5
+    },
+    {
+      "file": "full/east-to-south-05.png",
+      "facing_art": "straight-south",
+      "gaze_degrees": 90.0
+    }
+  ],
+  "south-to-east": [
+    {
+      "file": "full/south-to-east-01.png",
+      "facing_art": "straight-south",
+      "gaze_degrees": 90.0
+    },
+    {
+      "file": "full/south-to-east-02.png",
+      "facing_art": "south-to-east-02",
+      "gaze_degrees": 67.5
+    },
+    {
+      "file": "full/south-to-east-03.png",
+      "facing_art": "south-to-east-03",
+      "gaze_degrees": 45.0
+    },
+    {
+      "file": "full/south-to-east-04.png",
+      "facing_art": "south-to-east-04",
+      "gaze_degrees": 22.5
+    },
+    {
+      "file": "full/south-to-east-05.png",
+      "facing_art": "straight-east",
+      "gaze_degrees": 0.0
+    }
+  ],
+  "south-to-west": [
+    {
+      "file": "full/south-to-west-01.png",
+      "facing_art": "straight-south",
+      "gaze_degrees": 90.0
+    },
+    {
+      "file": "full/south-to-west-02.png",
+      "facing_art": "south-to-west-02",
+      "gaze_degrees": 112.5
+    },
+    {
+      "file": "full/south-to-west-03.png",
+      "facing_art": "south-to-west-03",
+      "gaze_degrees": 135.0
+    },
+    {
+      "file": "full/south-to-west-04.png",
+      "facing_art": "south-to-west-04",
+      "gaze_degrees": 157.5
+    },
+    {
+      "file": "full/south-to-west-05.png",
+      "facing_art": "straight-west",
+      "gaze_degrees": -180.0
+    }
+  ],
+  "west-to-south": [
+    {
+      "file": "full/west-to-south-01.png",
+      "facing_art": "straight-west",
+      "gaze_degrees": -180.0
+    },
+    {
+      "file": "full/west-to-south-02.png",
+      "facing_art": "west-to-south-02",
+      "gaze_degrees": 157.5
+    },
+    {
+      "file": "full/west-to-south-03.png",
+      "facing_art": "west-to-south-03",
+      "gaze_degrees": 135.0
+    },
+    {
+      "file": "full/west-to-south-04.png",
+      "facing_art": "west-to-south-04",
+      "gaze_degrees": 112.5
+    },
+    {
+      "file": "full/west-to-south-05.png",
+      "facing_art": "straight-south",
+      "gaze_degrees": 90.0
+    }
+  ],
+  "west-to-north": [
+    {
+      "file": "full/west-to-north-01.png",
+      "facing_art": "straight-west",
+      "gaze_degrees": -180.0
+    },
+    {
+      "file": "full/west-to-north-02.png",
+      "facing_art": "west-to-north-02",
+      "gaze_degrees": -157.5
+    },
+    {
+      "file": "full/west-to-north-03.png",
+      "facing_art": "west-to-north-03",
+      "gaze_degrees": -135.0
+    },
+    {
+      "file": "full/west-to-north-04.png",
+      "facing_art": "west-to-north-04",
+      "gaze_degrees": -112.5
+    },
+    {
+      "file": "full/west-to-north-05.png",
+      "facing_art": "straight-north",
+      "gaze_degrees": -90.0
+    }
+  ],
+  "north-to-west": [
+    {
+      "file": "full/north-to-west-01.png",
+      "facing_art": "straight-north",
+      "gaze_degrees": -90.0
+    },
+    {
+      "file": "full/north-to-west-02.png",
+      "facing_art": "north-to-west-02",
+      "gaze_degrees": -112.5
+    },
+    {
+      "file": "full/north-to-west-03.png",
+      "facing_art": "north-to-west-03",
+      "gaze_degrees": -135.0
+    },
+    {
+      "file": "full/north-to-west-04.png",
+      "facing_art": "north-to-west-04",
+      "gaze_degrees": -157.5
+    },
+    {
+      "file": "full/north-to-west-05.png",
+      "facing_art": "straight-west",
+      "gaze_degrees": -180.0
+    }
+  ],
+  "north-to-east": [
+    {
+      "file": "full/north-to-east-01.png",
+      "facing_art": "straight-north",
+      "gaze_degrees": -90.0
+    },
+    {
+      "file": "full/north-to-east-02.png",
+      "facing_art": "north-to-east-02",
+      "gaze_degrees": -67.5
+    },
+    {
+      "file": "full/north-to-east-03.png",
+      "facing_art": "north-to-east-03",
+      "gaze_degrees": -45.0
+    },
+    {
+      "file": "full/north-to-east-04.png",
+      "facing_art": "north-to-east-04",
+      "gaze_degrees": -22.5
+    },
+    {
+      "file": "full/north-to-east-05.png",
+      "facing_art": "straight-east",
+      "gaze_degrees": 0.0
+    }
+  ]
+}

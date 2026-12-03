@@ -1,0 +1,26 @@
+{
+  "id": "r09-13-marsh-food-retouch-v2",
+  "order": "09.13",
+  "title": "Marsh dragonfly follow-up and v2 exports",
+  "summary": "Corrected the dragonfly wing count and retained the final Marsh v2 food exports.",
+  "details": [
+    "The follow-up prompt targeted the nearly horizontal fifth wing and requested precisely four separate wings in an X.",
+    "The final source sheet, atlas, individual sprites and review board are archived here. This follows the earlier three-subject retouch draft and keeps both generation steps traceable."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/marsh/source-v2.png",
+    "epsilon/art/source/round-09-biome-food/marsh/prompt-v2-followup.txt",
+    "epsilon/art/previews/round-09-biome-food/marsh/food-check-v2.png",
+    "epsilon/art/exports/marsh-food-v2/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "r17-41-reference-pose-v2",
+  "order": "17.41",
+  "title": "Matched pose material refinement — v2",
+  "summary": "Continued the comparison after requests for lighter skin, a cleaner belly edge and larger, coarser organic shadows.",
+  "details": [
+    "This page retains every available capture with this matched-pose version suffix. The camera, arena crop and grid scale allow comparison with the first illustration.",
+    "The measured illustration layout is a visual comparison setup. Its food coordinates and curved route are distinct from the cell-centered placements required by the later moving study."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/reference-pose/*-v2.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

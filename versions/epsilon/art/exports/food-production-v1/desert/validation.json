@@ -1,0 +1,120 @@
+{
+  "artistic_approval" : "pending",
+  "biome" : "desert",
+  "checks" : [
+    {
+      "anchor" : [
+        27.5,
+        32
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "beetle_copper",
+      "paint_bounds" : [
+        5,
+        4,
+        46,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        25.5,
+        30
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "locust_pale",
+      "paint_bounds" : [
+        3,
+        11,
+        49,
+        35
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        28
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "mealworm_sand",
+      "paint_bounds" : [
+        3,
+        11,
+        49,
+        35
+      ]
+    },
+    {
+      "anchor" : [
+        29.5,
+        33.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "mouse_sand",
+      "paint_bounds" : [
+        4,
+        8,
+        48,
+        40
+      ]
+    },
+    {
+      "anchor" : [
+        24,
+        25
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "gecko_dune",
+      "paint_bounds" : [
+        3,
+        4,
+        49,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        28
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "date",
+      "paint_bounds" : [
+        3,
+        7,
+        49,
+        42
+      ]
+    },
+    {
+      "anchor" : [
+        26.5,
+        31.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "prickly_pear",
+      "paint_bounds" : [
+        4,
+        4,
+        47,
+        48
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        32.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "fig_desert",
+      "paint_bounds" : [
+        9,
+        4,
+        38,
+        49
+      ]
+    }
+  ],
+  "idle_animation" : "not_delivered",
+  "native_biome_floor_review" : "pending"
+}

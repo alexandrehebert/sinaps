@@ -1,0 +1,24 @@
+{
+  "id": "r13-01-east-anatomy-v1",
+  "order": "13.01",
+  "title": "Shorter-neck East anatomy study — v1",
+  "summary": "Returned to the first game panel to revise the neck pitch and scale proportions.",
+  "details": [
+    "This source study responds to the mismatch between the original illustration and the earlier long-neck assembly. It was research rather than the final directional board."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-13-directional/charlie/east-master-v1.png",
+    "epsilon/art/source/round-13-directional/charlie/prompt-east-v1.txt",
+    "epsilon/art/source/round-13-directional/charlie/reference-*.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

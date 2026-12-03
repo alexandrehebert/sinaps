@@ -1,0 +1,61 @@
+{
+  "id": "r24-22-charlie-soft-tail-tip-v1",
+  "order": "24.22.1",
+  "title": "Charlie tail gets a shorter rounded finish",
+  "summary": "Trim the last few rendered pixels and round the tip, removing the prolonged pale filament while keeping the endpoint on the floor.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre said the previous point still looked inorganic and requested a shorter, softer or slightly rounded end like the original artwork. The new visible tip is trimmed by min(6 px, taper_length*0.08), smoothly adapting to short bodies. A small rounded cap rejoins the old taper at twice that trim distance. The endpoint stays on the floor, and logical occupied length, ground head path and growth rules remain unchanged. No bitmap artwork was generated or repainted.",
+    "The local silhouette interpolates squared radius with a cubic Hermite curve, then takes its square root. This produces a round opening, matching the old width and derivative at the cap join. A separate finite-slope seating curve preserves the floor endpoint without folding the first face; its rounded underside differs from the floor reference by less than 1 native px. A local smoothstep re-anchors the organic envelope at the newly visible endpoint. The previous taper and paint phase are exact beyond the join, and the existing map footprint automatically follows these sections.",
+    "Initial v1/v2 cap seating produced three reversed first triangles on tight one-cell bends; v1 also exposed an organic endpoint offset. Their exact trial sources, reports and native captures are retained. V3 corrects seating and passes the full matrix, but its global ribbon resampling changed rear-skull coverage. Final v6 samples only the cap and preserves the original body/neck lattice elsewhere. A native matched East comparison using identical current paint verifies byte-exact head/neck pixels and equal section centers/widths beyond the cap. This fixture does not certify every-angle pixel equality. The v5 pair and initial v4 capture-script parse error/source are retained separately.",
+    "Final v6 passes 12,091,441 assertions across 7,566 poses and 3,062,874 triangles, with zero reversed/degenerate faces and 0 px ground-path/head-attachment error. Coverage includes 12 routes, five lengths, all eight ordered cardinal turns, 0/6/12 px lift, organic-on/off tight bends, pause and seek. Cap math passes 637,908 checks across 901 fractional lengths, with monotonic radius, unchanged taper beyond the join, join derivative error below 0.0000022, first-pixel half-width at least 0.9547 px and maximum underside rounding 0.9944 px. Integrated map regression passes 226,887 checks / 495 poses / 204,435 triangles. All 18 required Godot suites pass without error markers.",
+    "Native macOS Godot 4.6.3 Compatibility / Apple M1 Pro captures cover 61 isolated states, the approved map at 48 px grid scale, guides, short bends, headings and exact paused pixels. All before/intermediate/final versions are retained. The final matched pair isolates tail geometry from concurrent outline work; the earlier original-art/map comparison is identified as a different-pose reference and sequential captures. Independent read-only review found no blocker. All 70 protected original-art/head/path/height states match the starting baseline. The first all-source preservation report also detected the separate outline task changing the unowned body shader; that evidence and the classified preservation report remain, and the final paired comparison uses the same current shader in both rows.",
+    "The plan and visual/coordination guides describe the shorter rounded tip and local sampling. Existing independent outline/shadow changes and older immutable snapshots are preserved. Artistic approval, exact original painted-tip extraction, the separately deferred cream jaw/belly surface, gameplay steering/feeding/collisions and Web/phone acceptance remain open. No commit, push, deployment or external message was performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_tail_profile.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/tests/capture_soft_tail.gd",
+    "epsilon/tests/test_soft_tail.gd",
+    "epsilon/art/previews/round-54-charlie-soft-tail",
+    "epsilon/art/previews/round-54-charlie-soft-tail/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/art/previews/round-01/a-twilight-v1.png"
+  ],
+  "related": [
+    {
+      "label": "Matched before / softer tip",
+      "path": "epsilon/art/previews/round-54-charlie-soft-tail/matched-before-after-v6.png"
+    },
+    {
+      "label": "Final native map",
+      "path": "epsilon/art/previews/round-54-charlie-soft-tail/map-clean-after-v6.png"
+    },
+    {
+      "label": "Review, trials and checks",
+      "path": "epsilon/art/previews/round-54-charlie-soft-tail/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-soft-tail-tip-v1 --scope 'epsilon/presentation/charlie2d/head_led_tail_profile.gd' --scope 'epsilon/presentation/charlie2d/head_led_rig.gd' --scope 'epsilon/tests/*soft_tail*' --scope 'epsilon/art/previews/round-54-charlie-soft-tail/**' --scope 'epsilon/README.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'history/entries/r24-22-charlie-soft-tail-tip-v1.json'",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_soft_tail.gd -- --revision=before-v1 (also after-v1, after-v2, after-v3 and final after-v6)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_soft_tail.gd -- --revision=v1 (failed first-triangle/organic-endpoint trial; v2 still failed 3 triangles)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_soft_tail.gd -- --revision=v3 (passed; global sampling later refined)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_soft_tail.gd -- --revision=v6",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-54-charlie-soft-tail/engine-checks-v6 epsilon/tools/check_godot.sh (earlier v2/v3 suite reports retained)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-54-charlie-soft-tail/check-cap.gd (v2 and expanded v3 math reports retained)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-54-charlie-soft-tail/map-integration-check.gd -- --revision=map-v6 (also preceding map-v3)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-54-charlie-soft-tail/assemble-comparison.gd (earlier v1 and revised v3 layouts)",
+      "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-54-charlie-soft-tail/capture-matched-pair.gd (v4 parse failure retained; v5 intermediate and final v6 exact head/neck/body comparison)",
+      "Python SHA256 comparison against original .factory/work/charlie-soft-tail-tip-v1.json: 70 protected art/head/path/height states unchanged; concurrent unowned skin shader change classified separately",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-soft-tail-tip-v1"
+    ],
+    "outcome": "PASS runtime: all 18 required Godot suites; full matrix 12,091,441 checks / 7,566 poses / 3,062,874 triangles with zero folds/degenerates and exact ground/head attachment; cap math 637,908 checks; map regression 226,887 checks / 495 poses / 204,435 triangles; 61 native states with exact pause; matched East head/neck pixels and body sections unchanged outside cap; 70 protected art/source hashes; independent review. Failed trials retained separately. Native macOS verification only; artistic, gameplay and Web/phone acceptance remain open. History build and scoped factory gate validate final delivery."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "r18-04-motion-v4",
+  "order": "18.04",
+  "title": "Motion v4: coordinated growth and digestion",
+  "summary": "Keep the head advancing through growth, resume the tail and move digestion independently.",
+  "details": [
+    "The head keeps its speed while the tail and existing scale pattern hold for one 48 px step. Extra length appears behind the neck, then the tail resumes for two further cells.",
+    "The wave follows body material from swallowing time. Extending the neck no longer drags the bulge forward when head speed exceeds the wave’s speed.",
+    "Regressions distinguish actual post-growth tail motion from pre-meal travel and cover different contact distances. Saved native captures and the encoding report preserve this revision; moving-art approval remains pending."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "date_note": "Date follows the recorded implementation session. Motion studies remain separate from artistic approval of the fixed arena.",
+  "include": [
+    "epsilon/art/previews/round-18-motion/*-v4.*"
+  ],
+  "related": [
+    {
+      "label": "Motion study and reproduction",
+      "path": "epsilon/art/previews/round-18-motion/README.md"
+    },
+    {
+      "label": "Coordination rules",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ],
+  "diagram": "flowchart LR\n  Approach[Approach food] --> Contact[One accepted meal]\n  Contact --> Growth[Head advances one cell]\n  Contact --> Hold[Tail and existing scales hold]\n  Growth --> Resume[Tail follows again]\n  Hold --> Resume\n  Contact --> Swallow[Independent digestive wave]"
+}

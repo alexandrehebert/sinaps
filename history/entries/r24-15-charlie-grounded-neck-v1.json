@@ -1,0 +1,60 @@
+{
+  "id": "r24-15-charlie-grounded-neck-v1",
+  "order": "24.15",
+  "title": "Charlie grounded body with a short gameplay-reference head rise",
+  "summary": "Keep the body on the floor and concentrate a modest six-pixel head lift in the final32pixels, matching the gameplay-board reference rather than the taller character previews.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre rejected the levitating body created by the broad higher-head profile and clarified that the intended reference is the snake inside the same original artwork's gameplay board. The final default is6px with a short32px local neck rise, retaining original head pixels, corrected yaw order, subtle motion and adaptive tail. No bandana or new bitmap artwork is present. An independent agent owned geometry/native review; the coordinator owned runtime, docs, media archival and delivery.",
+    "Height integrates a trapezoidal slope with quadratic transitions. Rise=min(32,body_length*0.75); effective lift=min(requested,12,body_length*0.25). All earlier samples stay at exactly zero elevation, including112px of a three-cell body. Cross-section widths retain the ground normal under vertical lift instead of following amplified projected curvature. Ground head position, turn timing and yaw remain unchanged, and the ribbon reaches the elevated skull exactly. UI compares0/6/10/12, default6.",
+    "Native v5 compares only the original gameplay-board crop to the final prototype at similar head width. Its six/ten/twelve detail,32heading stress sheet,ninebends,full workshop and eight-second double-turn/tight-S movie remain reviewable. Movie is768\u00d7384/24fps with6px left/12px right, native above/4\u00d7 below; both use the final local rise. All five192-frame iterations are archived with CRC/sourceSHA checks. Taller24/60 and40/36 attempts based on the wrong character preview, including v3 projected overlaps and the v1 reference-composition format error, are explicitly retained as superseded/rejected evidence.",
+    "Independent final geometry passes7,685,533 checks/7,566poses/3,134,424triangles with zero projected/ground folds and exact0px ground/attachment/tip/effective-height errors. Native v5 verifies final runtime hashes, pause, headings, bends and six-pixel default UI. All18 required suites pass;73 protected artwork/path/shader/tail states remain byte-identical to the baseline. Both encoded review movies pass decoded proof/duration/dimensions; final macOS Godot4.6.3 Compatibility/M1Pro workshop process83852 and clean log were observed. Final default-only change to6px does not alter the geometry implementation swept at6/10/12.",
+    "Artistic approval remains open. Exact all-angle artwork likeness, source tip-paint extraction, production texture joins, raised-head collision/feeding clearance, arena lighting and Web/phone behavior remain separate. No commit,push,deployment or external messages were performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_height_profile.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_workshop.gd",
+    "epsilon/tests/test_grounded_neck.gd",
+    "epsilon/tests/capture_grounded_neck.gd",
+    "epsilon/tools/charlie_grounded_neck_archive.py",
+    "epsilon/art/previews/round-48-charlie-grounded-neck",
+    "epsilon/art/previews/round-48-charlie-grounded-neck/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/art/previews/round-01/a-twilight-v1.png"
+  ],
+  "related": [
+    {
+      "label": "Gameplay-only reference comparison",
+      "path": "epsilon/art/previews/round-48-charlie-grounded-neck/review-original-reference-v5.png"
+    },
+    {
+      "label": "Final turn video",
+      "path": "epsilon/art/previews/round-48-charlie-grounded-neck/grounded-neck-v5.mp4"
+    },
+    {
+      "label": "Controls,evidence and limits",
+      "path": "epsilon/art/previews/round-48-charlie-grounded-neck/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-grounded-neck-v1 --scope (declared owned runtime/tests/tools/media/docs/history paths)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_grounded_neck.gd -- --revision=v4",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_grounded_neck.gd -- --revision=v5",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-48-charlie-grounded-neck/engine-checks-v4 epsilon/tools/check_godot.sh",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-grounded-neck-v5 epsilon/art/previews/round-48-charlie-grounded-neck/grounded-neck-v5.mp4 24",
+      "python3 epsilon/tools/charlie_grounded_neck_archive.py v1 (and v2/v3/v4/v5)",
+      "Baseline SHA256 comparison:73 protected files",
+      "epsilon/tools/launchers/Launch-charlie-2d.command; ps and clean native launcher log verified process83852",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-grounded-neck-v1"
+    ],
+    "outcome": "PASS:7,685,533 assertions/7,566poses/3,134,424triangles, zero projected and ground folds, exact ground/attachment/tip/effectiveheight; native v5,18requiredsuites,73protectedfiles, both movie decoded proofs and all960 source frame CRC/SHA checks pass. Native macOS workshop restarted and process83852 verified. History build/scoped factory PASS:129pages,4511immutablefiles,all164changedmaintainedstates covered. Final artistic approval, exact all-angle likeness, collision/feeding, lighting and Web/phone acceptance remain open."
+  }
+}

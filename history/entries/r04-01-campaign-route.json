@@ -1,0 +1,24 @@
+{
+  "id": "r04-01-campaign-route",
+  "order": "04.01",
+  "title": "An irregular forest campaign route",
+  "summary": "Explored a campaign map with a route to follow and hazards to avoid beyond a rectangular arcade arena.",
+  "details": [
+    "The illustrated forest course introduced the idea of shaped maps, traversal and an exit rather than filling a single conventional board.",
+    "The campaign concept remains a separate gameplay milestone. This artwork does not demonstrate camera follow, collision, progression or a completed playable level."
+  ],
+  "status": "concept",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-04-campagne/**/*",
+    "epsilon/art/source/round-04-campagne/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Game design",
+      "path": "epsilon/GAME-DESIGN.md"
+    }
+  ]
+}

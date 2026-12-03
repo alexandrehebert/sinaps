@@ -1,0 +1,22 @@
+{
+  "id": "r17-05-actor-pixels-v2",
+  "order": "17.05",
+  "title": "Actor pixel density comparison — v2",
+  "summary": "Retained the second actor material study for less-smooth scale and food rendering.",
+  "details": [
+    "The ongoing direction uses stronger painted clusters, clearer contours and coherent pixel treatment across food, skin, tiles and shadows. This is an intermediate material comparison, not a new artistic approval."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/actor-pixels/*-v2.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

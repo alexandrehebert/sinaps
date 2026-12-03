@@ -1,0 +1,23 @@
+{
+  "id": "r13-02-east-anatomy-v2",
+  "order": "13.02",
+  "title": "East anatomy refinement — v2",
+  "summary": "Retained a second East-facing master before producing the shared directional board.",
+  "details": [
+    "The later shared board superseded this standalone research source. The original generation and prompt remain available for comparison."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-13-directional/charlie/east-master-v2.png",
+    "epsilon/art/source/round-13-directional/charlie/prompt-east-v2.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

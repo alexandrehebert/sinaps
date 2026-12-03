@@ -1,0 +1,41 @@
+{
+  "animations" : "not_delivered",
+  "checks" : [
+    {
+      "id" : "head_e",
+      "proportional" : true,
+      "size" : [
+        48,
+        48
+      ],
+      "source_rect" : [
+        145,
+        202,
+        724,
+        414
+      ],
+      "visible_pixels" : 821
+    },
+    {
+      "id" : "bandana_e",
+      "proportional" : true,
+      "size" : [
+        26,
+        20
+      ],
+      "source_rect" : [
+        1022,
+        220,
+        579,
+        450
+      ],
+      "visible_pixels" : 353
+    }
+  ],
+  "engine_review" : "not_run_by_exporter",
+  "frame_count" : 2,
+  "source_size" : [
+    1774,
+    887
+  ]
+}

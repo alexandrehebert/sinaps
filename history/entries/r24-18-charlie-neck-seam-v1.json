@@ -1,0 +1,60 @@
+{
+  "id": "r24-18-charlie-neck-seam-v1",
+  "order": "24.18",
+  "title": "Charlie posterior outline and registered cream neck contact",
+  "summary": "Remove the internal painted head collar only inside actual body overlap and fit a bounded local cream transition to the selected jaw.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre reported a black pixel collar and misaligned jaw/belly cream. The posterior head silhouette was drawn over the continuous body, while the previous green-only feather deliberately preserved that dark ink and cream boundary. The supplied screenshot is preserved.",
+    "Pass the last34 exact projected body cross sections into the head shader. Barycentric triangle coverage gates posterior-only alpha feathering, with a1px body-rim inset and forward \u22120.80 to \u22120.12 skull-half-axis bounds. Covered internal head ink fades to reveal the actual flexible ribbon; front face and exposed combined silhouette stay unchanged. No rigid neck, source repaint, face rotation or alternative motion path is introduced.",
+    "Register eligible rear jaw cream samples to nearby ribbon sections. Smooth only the fitted excess over\u00b14 samples, cap it at0.08\u00d7head-profile visibility and confine it to the final44px. COLOR.b carries only the excess, quantized downward for RGBA8; actual max20/255\u22482.04px on the26px body. Baseline ventral occlusion still follows ground yaw; only the immediate visible-jaw contact can extend into a vertical neck.",
+    "Five native passes are retained. v1 collar-only still misaligns cream; v2 makes an overly broad beige patch; v3 review catches baseline smoothing away from the head; v4 material gate catches RGBA8 rounding of the duplicated baseline despite safe geometry/native face checks. v5 excess-only encoding passes. Truev4 snapshots were restored after a concurrent copy race and verified against recorded native hashes. All960authoritativePNGframes are CRC/SHA-archived; final8second24fps768\u00d7384H264 compares actual frozen round50 left/current right, native above/4\u00d7below.",
+    "Final independent actual-mesh checks pass14,110,027assertions/7,566poses/3,134,424triangles, zero projected/ground folds, exact ground/attachment/tip/height and zero excess outside44px or with vertical head. Native32headings/13bent focus states/6tight bends,6/12lift and1/2/3lengths pass15,970anterior pixels0RGBA/alpha differences, composite join-region alpha0differences, exactpause/sourcehashes. All18required engine suites pass;80protected baseline states remain unchanged.",
+    "Final prototype refreshed on native macOSGodot4.6.3Compatibility/M1Pro. Residual warm-body versus shaded-jaw pigment and finite authored pose changes remain for artistic review. Exact original all-angle likeness, gameplay collision/feeding and Web/phone acceptance are not established. No commit,push or deployment."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/head_led_skin.gdshader",
+    "epsilon/tests/test_neck_seam.gd",
+    "epsilon/tests/capture_neck_seam.gd",
+    "epsilon/tools/charlie_neck_seam_archive.py",
+    "epsilon/art/previews/round-51-charlie-neck-seam",
+    "epsilon/art/previews/round-51-charlie-neck-seam/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Final native before/after turns",
+      "path": "epsilon/art/previews/round-51-charlie-neck-seam/neck-seam-v5.mp4"
+    },
+    {
+      "label": "Diagonal join close-ups",
+      "path": "epsilon/art/previews/round-51-charlie-neck-seam/review-east-diagonal-4x-v5.png"
+    },
+    {
+      "label": "Independent final visual review",
+      "path": "epsilon/art/previews/round-51-charlie-neck-seam/review-visual-v5.json"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-neck-seam-v1 --scope (owned runtime/tests/tools/media/docs/history paths)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_neck_seam.gd -- --revision=v5",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_neck_seam.gd -- --revision=v5",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-51-charlie-neck-seam/engine-checks-v5 epsilon/tools/check_godot.sh",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-neck-seam-v5 epsilon/art/previews/round-51-charlie-neck-seam/neck-seam-v5.mp4 24",
+      "python3 epsilon/tools/charlie_neck_seam_archive.py v1/v2/v3/v4/v5 (separate invocations)",
+      "80protected source SHA256 comparisons against original task baseline",
+      "epsilon/tools/launchers/Launch-charlie-2d.command; live process/clean log verified",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-neck-seam-v1"
+    ],
+    "outcome": "PASS: finalv5 14,110,027checks/7,566poses/3,134,424triangles with0folds/exactgroundattachmentheight and0distant/vertical belly excess;15,970anteriornativepixels0errors/compositejoinalpha0errors/pausehashstable;18requiredsuites;80protectedstates;960CRC/SHAarchivedframes;finalH264decodedproof. Native macOSGodot4.6.3Compatibility/M1Pro workshop process5712 and cleanstartup verified. History/factory PASS:132pages,4913immutablefiles,all180changedmaintainedstatescovered. Artistic approval,exacttonalmatch,gameplay/Web/phone remain open."
+  }
+}

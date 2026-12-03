@@ -1,0 +1,47 @@
+{
+  "straight-east": {
+    "head": "right",
+    "frame_60fps": 0,
+    "changed_pixels_outside_head_and_bandana": 0
+  },
+  "east-to-south-02": {
+    "head": "right",
+    "frame_60fps": 41,
+    "changed_pixels_outside_head_and_bandana": 0
+  },
+  "east-to-south-03": {
+    "head": "down-right",
+    "frame_60fps": 50,
+    "changed_pixels_outside_head_and_bandana": 0
+  },
+  "east-to-south-04": {
+    "head": "down",
+    "frame_60fps": 59,
+    "changed_pixels_outside_head_and_bandana": 0
+  },
+  "straight-south": {
+    "head": "down",
+    "frame_60fps": 77,
+    "changed_pixels_outside_head_and_bandana": 0
+  },
+  "south-to-west-02": {
+    "head": "down",
+    "frame_60fps": 175,
+    "changed_pixels_outside_head_and_bandana": 0
+  },
+  "south-to-west-03": {
+    "head": "down-left",
+    "frame_60fps": 184,
+    "changed_pixels_outside_head_and_bandana": 0
+  },
+  "south-to-west-04": {
+    "head": "left",
+    "frame_60fps": 193,
+    "changed_pixels_outside_head_and_bandana": 0
+  },
+  "straight-west": {
+    "head": "left",
+    "frame_60fps": 211,
+    "changed_pixels_outside_head_and_bandana": 0
+  }
+}

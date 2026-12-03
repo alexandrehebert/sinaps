@@ -1,0 +1,28 @@
+{
+  "id": "legacy-beta",
+  "order": "00.02",
+  "title": "Beta: intermediate sprites and portal pieces",
+  "summary": "Preserve Beta's surviving snake, food, wall and portal sprites as an intermediate prototype baseline.",
+  "details": [
+    "Beta stores individual snake head, straight, turn, tail and feeding pieces, fruit including cannibal food, a wall, portal entry and exit parts, header artwork and a favicon.",
+    "The separate portal pieces show the earlier visual approach to passing the head, body and tail through a portal. Their presence records artwork, not completed behavior or validated seam registration in Epsilon.",
+    "These files are imported as a surviving legacy baseline. The repository does not retain a page or capture for every change made during Beta's original development."
+  ],
+  "status": "legacy-input",
+  "date": null,
+  "date_note": "Exact artwork and intermediate revision dates were not retained; placement follows the repository's version sequence.",
+  "include": [
+    "beta/static/**"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Project versions",
+      "path": "README.md"
+    },
+    {
+      "label": "Current portal design",
+      "path": "epsilon/GAME-DESIGN.md"
+    }
+  ]
+}

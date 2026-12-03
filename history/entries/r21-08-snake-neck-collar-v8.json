@@ -1,0 +1,33 @@
+{
+  "id": "r21-08-snake-neck-collar-v8",
+  "order": "21.08",
+  "title": "Snake v8: keep neck width and wrap the bandana",
+  "summary": "Keep the exposed neck at body width up to the skull and curve the collar around the neck in overhead views.",
+  "details": [
+    "Move the start of the taper from 10 px before the skull socket to the socket itself. The front strip tapers underneath the skull.",
+    "Curve the collar center forward in overhead views and bring the sides closer to the neck. The cloth tips retain the shared collar projection and exact attachment vertices."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/tests/test_snake_skin_cloth.gd",
+    "epsilon/tests/capture_snake_head_only.gd",
+    "epsilon/art/previews/round-27-snake-collar",
+    "epsilon/art/previews/round-27-snake-collar/README.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-collar-check epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_head_only.gd --audio-driver Dummy",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-collar-fit"
+    ],
+    "outcome": "All 17 Godot suites and 27 history and factory unit tests passed. Native macOS readback passed at 32 authored angles and 64 paired dressed and bare turn poses, with at least 145 shared head and neck pixels at every sampled join. The paired rear close-up was reviewed. Artistic approval remains open."
+  }
+}

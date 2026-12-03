@@ -1,0 +1,56 @@
+{
+  "id": "r20-06-grid-aligned-web-arena-v2",
+  "order": "20.06",
+  "title": "Use grid placement in the current native and browser arena",
+  "summary": "Replace the illustration-derived browser default with a frozen cell-centered arena sharing the motion renderer, and make it the native project and arena-launcher default.",
+  "details": [
+    "Alexandre rejected original illustration coordinates for the current implementation. Arena now instantiates the same grid-route renderer as Motion study, freezes its initial state and centers each food by its measured edible-volume rectangle on its logical cell. The head and tail begin on cell centers; body straights follow cell-center axes and rounded turns stay inside their designated corner cells. Historical comparison tools and archived reference artwork remain preserved.",
+    "Arena and Motion study now use identical initial geometry, textures, anchors, route and shadow projection. Switching to motion starts from this state; returning to Arena resets food, growth, digestion and pose and disables advancement. Guides display the actual grid/path without changing placement. English/French labels now identify Arena and its grid-aligned state. Both the native main scene and root arena launcher open the shared wrapper.",
+    "The strengthened Godot test validates all food main-volume centers and walkable cells, initial head/tail anchors, actual rendered section axes at six motion states, frozen state stability, identical initial routes, reset-on-return, responsive translated controls and focus pause. Native captures show zero differing RGBA pixels between Arena and paused zero-time Motion study at the 744 × 764 panel and 48 px logical cell scale.",
+    "All fifteen shared Godot suites pass. Nine browser checks pass in Chromium 158.0.8127.18 against the final export, including stationary default Arena pixels and exact restoration after moving, explicit pause/resume and focus behavior, guides/shadows, French layouts and interrupted-download touch retry. The native default launch also succeeds.",
+    "The v2 payload is 39,394,255 bytes with a 10,400,163-byte deterministic gzip estimate; the retained ZIP is 10,401,735 bytes. All new captures, source changes, useful reports and package are frozen in this entry. Documentation and scoped visual instructions now make logical grid placement authoritative for current implementation while retaining the approved reference for scale and appearance.",
+    "An initial shared-suite run encountered an independently changing directional manifest/test contract; a subsequent run passes after that concurrent work became coherent. The initial native capture helper had a type-inference error corrected before successful captures. Those diagnostic logs are retained separately from final passing evidence. No unrelated directional source was edited in this change.",
+    "This corrects arena presentation and default entry points. The scene remains an East-profile movement review rather than the playable solo loop. Real-phone acceptance, new artistic approval, collision-validated steering, clean-checkout reconstruction and byte reproducibility remain open; the v1 cache-free proof was not repeated for this placement correction."
+  ],
+  "status": "verified-grid-placement",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/web_review.gd",
+    "epsilon/localization/fr.po",
+    "epsilon/tests/test_web_review.gd",
+    "epsilon/tests/capture_web_review.gd",
+    "epsilon/tools/check_web.cjs",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/STACK.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/AGENTS.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/project.godot",
+    "epsilon/Launch-arena.command",
+    "epsilon/art/previews/round-19-web-proof/README.md",
+    "epsilon/art/previews/round-19-web-proof/v2",
+    "epsilon/art/exports/engine-validation/web-grid-v2"
+  ],
+  "related": [
+    {
+      "path": "epsilon/art/previews/round-19-web-proof/README.md",
+      "label": "Grid-aligned v2 package and verification guide"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_web_review.gd",
+      "python3 epsilon/tools/export_web.py",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_web_review.gd --audio-driver Dummy > epsilon/art/exports/engine-validation/web-grid-v2/native-capture.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --audio-driver Dummy --quit-after 30 > epsilon/art/exports/engine-validation/web-grid-v2/native-main.txt 2>&1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/exports/engine-validation/web-grid-v2 epsilon/tools/check_godot.sh > epsilon/art/exports/engine-validation/web-grid-v2/all-suites.txt 2>&1",
+      "SINAPS_PLAYWRIGHT_MODULE=/Users/axoune/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright SINAPS_CHROMIUM=/Users/axoune/Library/Caches/ms-playwright/chromium_headless_shell-1254/chrome-headless-shell-mac-arm64/chrome-headless-shell node epsilon/tools/check_web.cjs http://127.0.0.1:8765/ epsilon/art/previews/round-19-web-proof/v2/browser-final",
+      "git diff --check",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session epsilon-web-grid-v2"
+    ],
+    "outcome": "PASS: all15 shared Godot suites with no engine/script errors in the final run; grid-specific geometry, food pivots, shared initial pose, frozen/reset and responsive/focus checks; native capture and native default launch; full decoded RGBA equality between Arena and initial Motion study; final pinned Web export and nine Chromium browser checks with no unexpected runtime errors. Expected network failures are recorded for retry scenarios. Initial capture-helper and concurrently changing directional checks are retained separately and superseded by final passing reports. History build and scoped factory gate pass. Phone/artistic/gameplay acceptance and clean-checkout/byte-reproducibility checks remain separate."
+  }
+}

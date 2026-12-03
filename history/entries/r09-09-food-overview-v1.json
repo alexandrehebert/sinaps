@@ -1,0 +1,23 @@
+{
+  "id": "r09-09-food-overview-v1",
+  "order": "09.09",
+  "title": "First nine-biome food overview",
+  "summary": "Assembled the first overview of the Clearing set and eight additional biome food sets.",
+  "details": [
+    "The overview makes the breadth and visual consistency of the 72 ordinary-food appearances easier to compare.",
+    "It is a review sheet assembled from the then-current static exports. Later targeted retouches have their own pages and remain separate from this first overview."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-09-biome-food/ensemble-biomes-v1.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

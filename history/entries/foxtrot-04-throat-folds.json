@@ -1,0 +1,36 @@
+{
+  "id": "foxtrot-04-throat-folds",
+  "order": "25.07",
+  "title": "Keep the Foxtrot throat hem visible through tight bends",
+  "summary": "Draw the curved hem in small facets and recapture the original-art turn and fruit bite with and without the bandana.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "The full twelve-second native gameplay replay exposed a self-intersecting screen-space hem on tight bends outside the side-by-side review scenes. Godot could skip the entire band on those frames. The final hem draws small nondegenerate facets from the same fitted skin edges.",
+    "The short review comparisons are unchanged pixel-for-pixel across the renderer correction. The corrected scene was recorded again at quarter speed and both videos were encoded and read back. In each video the dressed pose is on the left and the bare pose on the right."
+  ],
+  "include": [
+    "foxtrot/snake_bandana.gd",
+    "foxtrot/art/review/throat-wrap-v2",
+    "foxtrot/README.md",
+    "foxtrot/PLAN.md",
+    "docs/decisions/0007-foxtrot-throat-wrap.md"
+  ],
+  "related": [
+    {"label": "Final slow turn", "path": "foxtrot/art/review/throat-wrap-v2/slow-turn.mp4"},
+    {"label": "Final fruit bite", "path": "foxtrot/art/review/throat-wrap-v2/fruit-bite.mp4"},
+    {"label": "Initial fitting decision and evidence", "path": "history/changes/foxtrot-03-throat-wrap.md"}
+  ],
+  "verification": {
+    "commands": [
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --fixed-fps 60 --quit-after 720 --log-file /private/tmp/foxtrot-throat-wrap-default.log (initial trial exposed 127 draw errors)",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --fixed-fps 60 --quit-after 720 --log-file /private/tmp/foxtrot-throat-wrap-v2-default.log",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --script res://tools/capture_bandana.gd -- /private/tmp/foxtrot-throat-wrap-v2/frames /private/tmp/foxtrot-throat-wrap-v2/stills",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/foxtrot-throat-wrap-v2/frames/slow-turn foxtrot/art/review/throat-wrap-v2/slow-turn.mp4 30",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/foxtrot-throat-wrap-v2/frames/fruit-bite foxtrot/art/review/throat-wrap-v2/fruit-bite.mp4 30",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session foxtrot-throat-wrap"
+    ],
+    "outcome": "The complete default macOS gameplay replay passed all 720 graphical frames without renderer warnings or errors. The final quarter-speed capture passed all 282 paired pose and fruit-state checks. All paired capture PNGs and both stills matched the first comparison pixel-for-pixel. MP4 readback passed for 196 frames of turning (6.533 s) and 86 frames of biting (2.867 s) at 30 fps. Artistic approval and other devices remain for review."
+  }
+}

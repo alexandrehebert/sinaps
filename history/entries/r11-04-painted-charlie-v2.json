@@ -1,0 +1,27 @@
+{
+  "id": "r11-04-painted-charlie-v2",
+  "order": "11.04",
+  "title": "Painted Charlie revision — v2",
+  "summary": "Revised the East head and bandana source and recorded the updated continuous-body scene.",
+  "details": [
+    "The v2 character export contains an updated head and bandana. The body ribbon and tail still come from the earlier reference set.",
+    "The comparison is preserved at equivalent tile scale. This remains a historical visual study, preceding the fitted head–neck–bandana master."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-11-reference/charlie/*-v2.*",
+    "epsilon/art/exports/reference-charlie-v2/**/*",
+    "epsilon/art/previews/round-11-reference/charlie/*-v2.png",
+    "epsilon/art/previews/round-11-reference/engine/*-v2.png",
+    "epsilon/art/previews/round-11-reference/comparison/*-v2.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

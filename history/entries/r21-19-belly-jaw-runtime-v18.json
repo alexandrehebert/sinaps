@@ -1,0 +1,59 @@
+{
+  "id": "r21-19-belly-jaw-runtime-v18",
+  "order": "21.19",
+  "title": "Snake v18: continue the full-width body and cream belly beneath the jaw",
+  "summary": "Apply the right/up paint target to the native renderer, removing the early neck notch and connecting the cream belly to the painted jaw.",
+  "details": [
+    "Alexandre asked to apply the corrected v17 image study to the actual runtime. The intended result retains the substantial body beneath the head, with a continuous pale underside aligned into the white jaw, within the remaining right/up-facing turn defect.",
+    "The source landmark and early skull-alpha tuck had cut the body away before the jaw root. In the steep 300 and 307.5 degree paintings, the covered body seat now continues 12 px ahead of the original landmark and toward that section's ventral edge. The local mask begins at the covered seat. At 300 degrees the four native body sections 12, 8, 4 and 2 px behind the painted jaw root change from 29, 15, 26 and 27.5 px to 28.5, 28.5, 29.5 and 29.5 px. The 315 degree 18 px notch returns to 30 px. Existing inner-bend compression remains; constant projected width through every tight curve is not claimed.",
+    "The body material keeps a ventral cream band visible where these head paintings still expose a cream jaw. The band fits the painted jaw's rear cream region and palette, using the same body scutes and longitudinal texture phase. Its ribbon coordinate follows the continuous positive normal rather than the profile-row sign switch at a vertical tangent. Its blend grows over the last 68-50 px, clamped ahead of the held tail/body join. Full correction covers 300-345 degrees, with smooth fades from 285 degrees and toward East. No bitmap artwork was generated or replaced in this runtime task.",
+    "An initial native sliver trial did not extend the belly far enough, and a second trial exposed the remaining steep-pose geometric gap. Native layer measurements guided the forward covered seat. An initial existing regression also caught the new blend reaching a short snake's held material join; the ramp was clamped and the focused test and full suite passed. Original trial images, partial interrupted motion evidence and the failed test report are retained separately from final results.",
+    "Independent review found that the older fold test still assumed the former clipping origin. A new regression uses the actual GPU shoulder_socket uniform and inspects the newly exposed slab. It passes 1212 poses, 30006 width sections, 1212 held joins and 379 frame/growth pairs with zero exposed folds; seven geometric folds remain covered beneath the head. Nearby-time maximum geometry position/width changes are 0.012723 px and 0.000606; active ventral-boundary parameter change is 0.015561 px. Review also identified the profile side-switch risk, fixed using the continuous ribbon coordinate.",
+    "All 18 existing Godot suites pass, retaining the 2018 exact approved East source pixels, head-turn timing, shared cloth transform and material-growth contracts. Native static readback covers 64 authored/midpoint headings. In the corrected 296.25-345 degree samples, exposed cream connects to the painted jaw for over 20 px behind its root; the five main poses reach about 23.1-24.0 px. Connectivity permits a one-pixel scute/outline shadow and uses a warm-cream classifier, so visual review remains separate from this numerical regression. All four native layers through 285 degrees have zero changed RGBA pixels.",
+    "A focused curved-turn investigation found that the posterior head outline could still separate the cream surfaces in tight bends, despite static alignment passing. The final head shader uses the actual final body triangles to fit the same moving cream material across this internal dark rim, only where body coverage and the ventral band support it. It preserves head alpha exactly. Native on/off checks in four tight-turn cases change 17, 18, 12 and 12 posterior head pixels, all supported by body alpha above 0.9; East changes zero. Composed alpha changes zero pixels across the full viewport in every case. The earlier candidate is preserved under trial-e-motion, along with the unsuccessful rim coverage and shader-helper trials; those investigations are not passing final results.",
+    "Native composition checks cover 64 authored/midpoint headings and 123 curved, feeding and short-body poses, with zero changes to 128922 protected face/muzzle samples between dressed and bare. Runtime hashes remain fixed throughout capture. The 876 original replay PNGs are retained without edits in a ZIP archive; representative frames, the 640 x 320, 24 fps, 36.5 second H.264 replay, encoder readback and decoded proof are preserved. H.264 is lossy.",
+    "A focused turn check initially counted only body cream projected behind the posterior jaw. Four near-343-degree curved poses put the real cream contact ahead of that projection, so the old region selected unrelated warm green-scale highlights instead. Pixel and color inspection showed this was a measurement-region problem, not grounds for whitening more artwork. The curved contact assertion now uses exposed body cream within 24 px of the actual body socket, connected to the anterior jaw component, with the same strict color classification and one-pixel outline tolerance. Projected rear extent remains diagnostic for curved poses. The failed region check, threshold investigation, source crops and corrected check are retained.",
+    "The final focused native sweep checks 40 poses: five right/up headings, both turn orders and one-, two-, three- and six-cell lengths. All pass the actual-socket cream-contact assertion, with at least 33 exposed body-cream pixels connected to the anterior jaw; all 36493 protected face samples remain unchanged. This contact criterion keeps the original hue and one-pixel shadow tolerance. The final internal-rim proof also protects all sampled opaque cloth and face pixels while preserving composed alpha exactly.",
+    "The runtime implementation and desktop evidence are delivered for visual review. Artistic approval, arbitrary live steering/collision integration, packaged Web and real-phone checks remain open. The coordinator integrated the independent tooling and review lots, updated current guides and owns history generation. No commit, push or deployment was requested or performed."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/presentation/snake_skin.gdshader",
+    "epsilon/presentation/snake_neck.gdshader",
+    "epsilon/tests/*belly_jaw*",
+    "epsilon/tools/*belly_jaw*",
+    "epsilon/art/previews/round-37-belly-jaw",
+    "epsilon/art/previews/round-37-belly-jaw/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Native correction, comparisons and verification",
+      "path": "epsilon/art/previews/round-37-belly-jaw/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "SINAPS_BELLY_CAPTURE_REVISION=before-v18 epsilon/tools/godot.sh --path epsilon --script res://tests/capture_belly_jaw.gd --audio-driver Dummy",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-37-belly-jaw/engine-checks epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_belly_jaw.gd",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/test_belly_jaw_rim.gd --audio-driver Dummy",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_belly_jaw.gd --audio-driver Dummy",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/analyze_belly_jaw.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/compare_belly_jaw.gd",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_belly_jaw_motion.gd --audio-driver Dummy -- --record",
+      "SWIFT_MODULECACHE_PATH=/tmp/sinaps-bandana-swift-cache swift -module-cache-path /tmp/sinaps-bandana-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-belly-jaw-v18 epsilon/art/previews/round-37-belly-jaw/belly-jaw-turns-v18.mp4 24",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_belly_jaw_focused.gd --audio-driver Dummy",
+      "Python zipfile: preserve 876 original native PNGs; testzip() integrity and SHA-256 archive report",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session belly-jaw-rim-v18",
+      "python3 tools/factory.py verify --session belly-jaw-runtime-v18"
+    ],
+    "outcome": "All 18 existing Godot suites and the independent actual-mask/held-material regression pass. Native static cream connection and unaffected-RGBA assertions pass; 187 native composed states retain contact, cloth and protected facial pixels. Movie encoding/readback and original-frame ZIP integrity pass. Images and decoded proof were visually inspected. History build and the scoped factory delivery gate passed. This establishes the desktop runtime correction and retained evidence, not artistic approval, arbitrary live steering/collision, packaged Web or phone verification."
+  }
+}

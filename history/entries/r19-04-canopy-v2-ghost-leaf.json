@@ -1,0 +1,50 @@
+{
+  "id": "r19-04-canopy-v2-ghost-leaf",
+  "order": "19.04",
+  "title": "Canopy v2: remove the translucent duplicate leaf",
+  "summary": "Remove the shifted central green leaf copy and its cast shadow from the shared Twilight Forest arena and motion study.",
+  "details": [
+    "The reported ghost leaf was a second cutting of the green clump already painted into the forest rim. Its color-keyed opacity exposed the floor through the copied leaves. A new versioned packer omits only this cutting; the original illustration, v1 exports, approved v10 captures and both side overhangs are retained. No generated artwork or image-generation prompt was used.",
+    "Native macOS Godot 4.6.3 captures use the approved v10 pose, 744 by 764 frame and 48 px grid. Clean, guide and shadows-disabled comparisons show that every pixel outside the removed clump and its shadow is identical. The export loses 1124 nontransparent pixels; the shaded native frame changes 2039 pixels within x=294–355, y=56–119. The central duplicate has zero remaining alpha.",
+    "All twelve Godot suites pass. Native motion capture passes 12 rendered states, body coverage, held scales, 285 moving neck pixels, 3121 protected head/cloth pixels and a board-fixed food bulge. The initial restricted headless suite encountered the known macOS system certificate error; the permitted outside-sandbox rerun passed. Eight history and seventeen factory unit tests pass.",
+    "Update the asset manifest, source guide, roadmap and reference-capture instructions. The original factory baseline hashes are retained; owned paths scope this delivery away from concurrent history/factory work in the shared checkout. This correction awaits visual review. No Web export or phone verification was performed."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "include": [
+    "epsilon/presentation/arena_review_v4.gd",
+    "epsilon/PLAN.md",
+    "epsilon/art/manifest.json",
+    "epsilon/art/source/README.md",
+    "epsilon/art/source/round-17-arena/canopy/pack-v2.swift",
+    "epsilon/art/source/round-17-arena/canopy/review-v2.swift",
+    "epsilon/art/exports/arena-review-v4/forest-canopy-leaves-v2.png",
+    "epsilon/art/exports/engine-validation/canopy-v2",
+    "epsilon/art/previews/round-17-arena/canopy-v2",
+    "epsilon/art/previews/round-17-arena/canopy-v2/README.md",
+    "epsilon/art/previews/round-17-arena/reference-pose/README.md",
+    "history/inbox/r19-03-ghost-leaf"
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start ghost-leaf-fix",
+      "cd epsilon && swift -module-cache-path /tmp/sinaps-swift-cache art/source/round-17-arena/canopy/pack-v2.swift",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/exports/engine-validation/canopy-v2 epsilon/tools/check_godot.sh",
+      "SINAPS_CAPTURE_DIR=res://art/previews/round-17-arena/canopy-v2/before epsilon/tools/godot.sh --path epsilon --script res://tests/capture_arena_review.gd --audio-driver Dummy -- --v4 --reference-pose",
+      "SINAPS_CAPTURE_DIR=res://art/previews/round-17-arena/canopy-v2/after epsilon/tools/godot.sh --path epsilon --script res://tests/capture_arena_review.gd --audio-driver Dummy -- --v4 --reference-pose",
+      "SINAPS_CAPTURE_DIR=res://art/previews/round-17-arena/canopy-v2/motion epsilon/tools/godot.sh --path epsilon --script res://tests/capture_arena_motion.gd --audio-driver Dummy",
+      "cd epsilon && swift -module-cache-path /tmp/sinaps-swift-cache art/source/round-17-arena/canopy/review-v2.swift",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session ghost-leaf-fix"
+    ],
+    "outcome": "PASS: versioned packing, twelve Godot suites, native fixed-pose and twelve motion states, localized pixel comparison, eight history regressions and seventeen factory regressions. Native launches and the successful suite rerun used the outside-sandbox repository launcher. Visual approval and Web/mobile behavior remain unverified. History build and the scoped factory delivery gate pass, including global immutable bindings, recorded snapshot hashes, generated documents and documentation links."
+  },
+  "related": [
+    {
+      "label": "Canopy v2 native comparison and reproduction",
+      "path": "epsilon/art/previews/round-17-arena/canopy-v2/README.md"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "r24-11-charlie-pixel-cohesion-v1",
+  "order": "24.11",
+  "title": "Charlie head pixel cohesion: shared body greens and coarser pigment clusters",
+  "summary": "Keep the improved skull-led movement and simplify head shading to match the body and map palette/pixel grain through a reversible material.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre described the head-led movement as much better, then identified the head texture and green as different from the body. He wants an Octopath-inspired level of pixelisation and suggested the body/map as the reference, with less fine head detail. This change leaves the skull-led path, flexible neck, body paint, map and original PNGs unchanged. No bandana is present. No bitmap artwork was generated or edited; a code-native material provides a reversible appearance pass.",
+    "The head material groups green pigment on an approximately two-native-pixel skull-local grid and selects from six actual body colors. A deterministic extraction clusters eligible green RGB samples in the retained body source and chooses actual source representatives: #1a372e, #29503d, #3b6d51, #568b58, #7d9d4a, #aaba4f. Dark teal shadows and warm olive highlights replace fine muted intermediates. Original alpha remains exact; amber eyes, cream jaw and protected dark facial ink retain source samples. The existing head shape/scale, view selection and skull center registration remain unchanged. The main workshop defaults the new material on and adds a Body palette comparison toggle.",
+    "V1 revealed cream contamination from an overly broad green-family filter. V2 tightens both extraction and shader eligibility. V3 retains that material and corrects a close-up crop that clipped the East muzzle. The simplified diagonal head appeared too flat, so V4 expands eligible green luminance contrast before the same six-color selection, restoring brighter olive highlights without changing geometry or silhouette. Original intermediate renders, trial implementations, checks and movie sources are retained under distinct version names. The final runtime is V4; the body and map remain the reference throughout.",
+    "Before/after images compare identical four principal/diagonal poses, previous left and updated right, at native scale and nearest 4x detail. Context is an exact crop of the approved Twilight Forest map screenshot, not new scene/lighting integration. Additional native sheets cover 32 sampled headings and the full workshop. The final six-second half-speed turn replay keeps the head/neck in a translated detail camera; its 144 authoritative PNGs and three earlier iterations total 576 preserved frames, each CRC/source-SHA256 verified in four ZIPs. Both retained six-second H264 encodings pass dimensions, duration and decoded proof.",
+    "Independent material checks pass 260 assertions including a separate report overwrite guard (259 material assertions recorded in JSON) across 56 poses. All 32 head views, eight ordered cardinal turns, exact six-color body RGB provenance and identical vertices, UVs, body sections, head/nose positions and sprite transforms pass across the material toggle. Seventy protected source files and five movement/geometry functions remain byte-identical to the preceding baseline/snapshot. An initial provenance test incorrectly compared source alpha with deliberately opaque pigment colors; that failed trial is preserved, and corrected exact-RGB plus opaque-palette checks pass. Native final GPU checks show exactly zero alpha error across eight directions and unchanged geometry, with clean macOS Godot4.6.3 Compatibility/M1Pro shader startup. All 18 existing Epsilon suites pass. Native interactive startup/process are verified separately from UI-click acceptance.",
+    "The independent visual review finds closer greens, coarser pigment and restored highlight volume while keeping eyes, jaw and North occlusion legible. This is still a rendering approximation: some squared patches, fine protected contours and original small anatomical scale shapes remain. It does not author new large-scale head drawings or measure an exact match to Octopath pixel density. Moving artistic approval, final likeness, continuous material phase across the skull join, steering/collision, feeding, arena lighting and Web/phone performance remain open. No commit, push, deployment or external message was performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_palette.gd",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_workshop.gd",
+    "epsilon/tests/test_pixel_cohesion.gd",
+    "epsilon/tests/capture_pixel_cohesion.gd",
+    "epsilon/tools/charlie_pixel_cohesion_archive.py",
+    "epsilon/tools/charlie_pixel_cohesion_workshop.gd",
+    "epsilon/art/previews/round-44-charlie-pixel-cohesion",
+    "epsilon/art/previews/round-44-charlie-pixel-cohesion/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/presentation/charlie2d/head_led_path.gd",
+    "epsilon/presentation/charlie2d/perspective_skin.gdshader",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/snake-rig-v7/*-closed.png",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png",
+    "epsilon/art/previews/round-17-arena/reference-pose/godot-pose-v10.png",
+    "epsilon/tools/encode_coordination_video.swift"
+  ],
+  "related": [
+    {
+      "label": "Open updated prototype",
+      "path": "epsilon/tools/launchers/Launch-charlie-2d.command"
+    },
+    {
+      "label": "Native before/after comparison",
+      "path": "epsilon/art/previews/round-44-charlie-pixel-cohesion/comparison-v4.png"
+    },
+    {
+      "label": "Close-up comparison",
+      "path": "epsilon/art/previews/round-44-charlie-pixel-cohesion/detail-4x-v4.png"
+    },
+    {
+      "label": "Matched turn replay",
+      "path": "epsilon/art/previews/round-44-charlie-pixel-cohesion/matched-turn-v4.mp4"
+    },
+    {
+      "label": "Controls, versions, checks and limits",
+      "path": "epsilon/art/previews/round-44-charlie-pixel-cohesion/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-pixel-cohesion-v1 --scope 'epsilon/presentation/charlie2d/head_led_rig.gd' --scope 'epsilon/presentation/charlie2d/head_led_palette*' --scope 'epsilon/presentation/charlie2d/head_led_workshop.gd' --scope 'epsilon/tests/*pixel_cohesion*' --scope 'epsilon/art/previews/round-44-charlie-pixel-cohesion/**' --scope 'epsilon/tools/charlie_pixel_cohesion*' --scope 'epsilon/README.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/PRODUCTION.md' --scope 'history/entries/r24-11-charlie-pixel-cohesion-v1.json'",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/capture_pixel_cohesion.gd --check-only",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_pixel_cohesion.gd -- --revision=v4 > epsilon/art/previews/round-44-charlie-pixel-cohesion/native-v4.txt 2>&1 (also separately v1/v2/v3)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_pixel_cohesion.gd -- --revision=v4 (independent outside-sandbox run; earlier separately named trials retained)",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-44-charlie-pixel-cohesion/engine-checks-v1 epsilon/tools/check_godot.sh > epsilon/art/previews/round-44-charlie-pixel-cohesion/suites-v1.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-pixel-cohesion-v4 epsilon/art/previews/round-44-charlie-pixel-cohesion/matched-turn-v4.mp4 24 (also retained V3 encoding)",
+      "python3 epsilon/tools/charlie_pixel_cohesion_archive.py",
+      "python3 epsilon/tools/charlie_pixel_cohesion_archive.py --v4",
+      "epsilon/tools/godot.sh --path epsilon --script res://tools/charlie_pixel_cohesion_workshop.gd > epsilon/art/previews/round-44-charlie-pixel-cohesion/workshop-v4.txt 2>&1",
+      "epsilon/tools/launchers/Launch-charlie-2d.command > epsilon/art/previews/round-44-charlie-pixel-cohesion/interactive-v4.txt 2>&1",
+      "ps -axo pid,etime,args | rg head_led_workshop.tscn; inspect native startup log",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-pixel-cohesion-v1"
+    ],
+    "outcome": "PASS: all18 existing Godot suites; independent260 checks including the output guard across56 poses (259 material assertions in JSON); native zero alpha error/equal geometry,32 heading captures, clean shader/workshop startup on macOS Godot4.6.3 Compatibility/M1Pro; both6second H264 encodings and all576 source-frame archive CRC/SHA256 checks;70 protected source files and five movement/geometry functions unchanged. Native interactive process63555 verified. History build and scoped factory pass:125 pages,4122 immutable files and all94 changed maintained states covered, with original baseline and immutable bindings preserved. Body-derived greens and coarser pigment improve cohesion; inherited fine scale shapes/squared patches and moving artistic approval remain open. No exact Octopath-density, gameplay/collision, lighting or Web/phone acceptance is claimed."
+  }
+}

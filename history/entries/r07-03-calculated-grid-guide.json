@@ -1,0 +1,24 @@
+{
+  "id": "r07-03-calculated-grid-guide",
+  "order": "07.03",
+  "title": "A calculated grid and pose guide",
+  "summary": "Added an SVG and parameter file to make the scale and path study measurable.",
+  "details": [
+    "The calculated guide complements the generated illustration with explicit grid geometry and recorded parameters.",
+    "The Python generator and JSON are retained with the SVG so the technical guide can be reproduced. This guide establishes a study’s dimensions rather than proving an illustrated sprite follows those dimensions in motion."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-07-corrections/grid-calibration.*",
+    "epsilon/art/source/round-07-corrections/grid_calibration.py"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

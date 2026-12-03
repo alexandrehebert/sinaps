@@ -1,0 +1,35 @@
+{
+  "id": "r21-05-snake-continuity-v5",
+  "order": "21.05",
+  "title": "Snake v5: smooth head turns and tail attachment",
+  "summary": "Blend adjacent direction paintings at the shared head anchor and fade the tail into one continuous body texture phase.",
+  "details": [
+    "The head blend is driven by current heading and combines both registered paintings with premultiplied opacity in a single draw. Both views use the same jaw state.",
+    "The tail reaches the body painting before its final section and samples the same body texture at the shared edge. This removes the abrupt opacity switch and texture wrap at the join."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/presentation/snake_neck.gdshader",
+    "epsilon/presentation/snake_skin.gdshader",
+    "epsilon/tests/capture_snake_continuity.gd",
+    "epsilon/art/previews/round-24-snake-continuity",
+    "epsilon/art/previews/round-24-snake-continuity/README.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-continuity-check epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_continuity.gd --audio-driver Dummy -- --record",
+      "/tmp/sinaps-turn-encode /tmp/sinaps-snake-continuity-v5 epsilon/art/previews/round-24-snake-continuity/snake-continuity-v5.mp4 24",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-continuity"
+    ],
+    "outcome": "All 17 Godot suites passed. Native macOS readback checked 16 directional boundaries with 25 of 59,802 occupied pixels differing above tolerance. All 189 tail join center samples were opaque across one-, three- and six-cell bodies. The 438-frame H.264 replay passed decode, dimension and duration checks at 24 fps. The 27 history and factory unit tests passed. Visual review and gameplay steering remain open."
+  }
+}

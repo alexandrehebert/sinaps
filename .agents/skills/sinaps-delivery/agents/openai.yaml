@@ -1,0 +1,4 @@
+interface:
+  display_name: "SINAPS delivery"
+  short_description: "Deliver verified SINAPS changes with immutable history"
+  default_prompt: "Use $sinaps-delivery to implement this SINAPS change and complete its verification and history entry."

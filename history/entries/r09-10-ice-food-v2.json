@@ -1,0 +1,25 @@
+{
+  "id": "r09-10-ice-food-v2",
+  "order": "09.10",
+  "title": "Ice food retouch v2",
+  "summary": "Clarified the fish tail, vole identity and pale grub outline.",
+  "details": [
+    "The prompt requested a visibly forked silver-fish tail, a squat tundra vole with tiny ears and a short tail, and a thin warm outline for the pale grub against ice.",
+    "The source and exact edit prompt, re-exported atlas, individual drawings and review board are retained as this version. The prompt requested preserving the other foods; no pixel-identical preservation is inferred from that instruction."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/ice/*-v2.*",
+    "epsilon/art/previews/round-09-biome-food/ice/food-check-v2.png",
+    "epsilon/art/exports/ice-food-v2/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

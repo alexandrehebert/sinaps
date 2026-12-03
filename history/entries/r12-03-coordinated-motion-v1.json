@@ -1,0 +1,22 @@
+{
+  "id": "r12-03-coordinated-motion-v1",
+  "order": "12.03",
+  "title": "Coordinated movement captures — v1",
+  "summary": "Recorded contact, turning, digestion and tail handoff with the fitted rig.",
+  "details": [
+    "The preset route checks whether connected parts behave as one character. These native stills precede the recorded v2 sequence; no v1 movie survives in this folder."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-12-coordination/engine/*-v1.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

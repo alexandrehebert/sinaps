@@ -1,0 +1,47 @@
+{
+  "id": "r24-38-charlie-paint-contrast-v1",
+  "order": "24.38",
+  "title": "Restore Charlie’s green scale contrast and balance the cream paint",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "summary": "Deepen the greens on the head and body, tone down the cream belly and restore warmer ivory to the jaw.",
+  "details": [
+    "The original Twilight Forest gameplay illustration was the reference. In the East profile the live green midtones were brighter and the green brightness spread was narrower. The belly cream was brighter; the jaw cream was cooler and dimmer.",
+    "The head and body materials now share a continuous green tone curve with independently tuned strength. The body grades its existing cream scute band. The head applies a separate warmth and brightness correction to suitable lower-face pigment. The grade operates on RGB after paint selection, with nearest source sampling and plain mode preserved.",
+    "In the East sample, green P90–P10 went from 108 to 123 on the head (original 125) and 116 to 128 on the body (original 126), on a 0–255 display-brightness scale. Median cream moved from 194 to 184 on the belly (original 188) and from 175 to 187 on the jaw (original 197). A broader sample corroborates the directions of change.",
+    "Native captures covered 32 headings in both wardrobe settings and three tight turns. Coverage and outer ink stayed exact, along with the sampled amber eye and exposed bandana pixels and the board pixels outside Charlie in the comparison. All 18 engine suites passed. The selected-scene Web preset includes the shader resource, and its exported pack opened on macOS. Artistic approval and actual browser and phone validation are pending."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/charlie_paint_grade.gdshaderinc",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/head_led_skin.gdshader",
+    "epsilon/export_presets.cfg",
+    "epsilon/tests/capture_charlie_paint_grade.gd",
+    "epsilon/art/previews/round-65-charlie-paint-contrast",
+    "epsilon/art/previews/round-65-charlie-paint-contrast/README.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PLAN.md"
+  ],
+  "related": [
+    {
+      "label": "Original Twilight Forest illustration",
+      "path": "epsilon/art/previews/round-01/a-twilight-v1.png"
+    },
+    {
+      "label": "Clean outline v4",
+      "path": "history/changes/r24-37-charlie-clean-outline-v4.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie_paint_grade.gd",
+      "SINAPS_CHECK_REPORT_DIR=<temporary report directory> epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --export-pack 'Web proof' <temporary pack>",
+      "epsilon/tools/godot.sh --path <temporary directory> --main-pack <temporary pack> --quit-after 25",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-paint-contrast-v1"
+    ],
+    "outcome": "PASS native visual inspection and pixel checks on Apple M1 Pro with Godot 4.6.3 Compatibility, 64 heading and wardrobe poses and three tight turns. PASS all 18 required engine suites, Web proof pack resource inclusion and isolated native launch. Artistic approval and browser and phone verification remain pending."
+  }
+}

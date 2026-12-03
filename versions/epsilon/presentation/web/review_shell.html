@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SINAPS · Twilight Forest</title>
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; background: #221822; color: #f1d8b6; font: 16px system-ui, sans-serif; }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); overflow: hidden; }
+#frame { position: relative; width: 100%; height: 100%; }
+#canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+#loading { position: absolute; inset: 0; display: grid; place-content: center; gap: 1rem; padding: 24px; text-align: center; background: #221822; }
+#loading[hidden] { display: none; }
+h1, p { margin: 0; }
+button { padding: 12px 24px; min-height: 44px; font: inherit; color: #221822; background: #f1d8b6; border: 0; border-radius: 6px; cursor: pointer; }
+progress { width: min(320px, 100%); justify-self: center; }
+#notice { white-space: pre-line; overflow-wrap: anywhere; }
+</style>
+$GODOT_HEAD_INCLUDE
+</head>
+<body>
+<div id="frame">
+<canvas id="canvas" tabindex="0" aria-label="SINAPS"></canvas>
+<div id="loading" role="status" aria-live="polite">
+<h1>SINAPS</h1><p id="notice">Twilight Forest · Art review</p>
+<progress id="progress" hidden></progress>
+<button id="start" type="button">Open review</button>
+<noscript>JavaScript is required. / JavaScript est nécessaire.</noscript>
+</div>
+</div>
+<script>
+'use strict';
+const config = $GODOT_CONFIG;
+const canvas = document.getElementById('canvas');
+const overlay = document.getElementById('loading');
+const notice = document.getElementById('notice');
+const progress = document.getElementById('progress');
+const start = document.getElementById('start');
+const french = navigator.language.toLowerCase().startsWith('fr');
+document.documentElement.lang = french ? 'fr' : 'en';
+notice.textContent = french ? 'Forêt crépusculaire · Revue artistique' : 'Twilight Forest · Art review';
+start.textContent = french ? 'Ouvrir la revue' : 'Open review';
+function resizeCanvas() {
+  canvas.width = Math.max(1, Math.round(canvas.clientWidth));
+  canvas.height = Math.max(1, Math.round(canvas.clientHeight));
+}
+new ResizeObserver(resizeCanvas).observe(document.getElementById('frame'));
+resizeCanvas();
+// Godot Web reports canvas focus separately from browser-window blur.
+// Forward backgrounding to the canvas; returning never resumes the study.
+window.addEventListener('blur', () => canvas.blur());
+document.addEventListener('visibilitychange', () => { if (document.hidden) canvas.blur(); });
+async function loadEngine() {
+  if (window.Engine) return;
+  await new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = '$GODOT_URL';
+    script.onload = resolve;
+    script.onerror = () => reject(new Error(french ? 'Échec du téléchargement.' : 'Download failed.'));
+    document.body.append(script);
+  });
+}
+start.addEventListener('click', async () => {
+  if (start.dataset.retry) { location.reload(); return; }
+  start.hidden = true;
+  progress.hidden = false;
+  notice.textContent = french ? 'Chargement…' : 'Loading…';
+  let readyTimer;
+  let onReady;
+  let onFailure;
+  try {
+    await loadEngine();
+    const engine = new Engine(config);
+    const missing = Engine.getMissingFeatures({threads: $GODOT_THREADS_ENABLED});
+    if (missing.length) throw new Error(missing.join('\n'));
+    const sceneReady = new Promise((resolve, reject) => {
+      onReady = resolve;
+      onFailure = () => reject(new Error(french ? 'Les ressources de la revue sont indisponibles.' : 'Review assets are unavailable.'));
+      window.addEventListener('sinaps-review-ready', onReady, {once: true});
+      window.addEventListener('sinaps-review-failed', onFailure, {once: true});
+      readyTimer = setTimeout(() => reject(new Error(french ? 'La revue ne répond pas.' : 'The review did not become ready.')), 30000);
+    });
+    await Promise.all([sceneReady, engine.startGame({canvas, locale: french ? 'fr' : 'en', onProgress(current, total) {
+      if (total > 0) { progress.max = total; progress.value = current; }
+      else progress.removeAttribute('value');
+    }})]);
+    overlay.hidden = true;
+    canvas.focus();
+  } catch (error) {
+    console.error(error);
+    notice.textContent = (french ? 'Impossible de charger la revue.\n' : 'The review could not load.\n') + String(error.message || error);
+    progress.hidden = true;
+    start.textContent = french ? 'Réessayer' : 'Retry';
+    start.dataset.retry = 'true';
+    start.hidden = false;
+  } finally {
+    clearTimeout(readyTimer);
+    window.removeEventListener('sinaps-review-ready', onReady);
+    window.removeEventListener('sinaps-review-failed', onFailure);
+  }
+});
+</script>
+</body>
+</html>

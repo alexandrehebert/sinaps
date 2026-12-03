@@ -1,0 +1,31 @@
+{
+  "id": "r24-23-charlie-artwork-outline-v1",
+  "order": "24.23",
+  "title": "Restore Charlie’s artwork contour on the flexible body",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "summary": "Add a continuous native-pixel dark green border to Charlie’s body and flexible neck, following the first gameplay artwork.",
+  "details": [
+    "The existing body shader only darkened a narrow proportional rim, leaving the integrated snake without the dark silhouette ink visible in the reference. The material now applies a one-native-pixel dark green contour inside both ribbon edges, measured using screen-space UV derivatives. It retains scale pigment, cream sampling and volume shading. The original head shader and bitmap artwork are unchanged.",
+    "The contour follows the current live tail geometry without editing its profile, rig, path, shadows or food. Native comparisons use the approved forest map at 48px cells. Paired images show previous above and corrected below. Exact runtime hashes identify the concurrent tail state used for evidence. The first capture’s pause assertion failed because its shadow-only alpha probe was not restored before normal refresh; the retained second capture corrects the test setup and passes.",
+    "Native evidence contains 19 paired states: six headings, five samples in each turn sense and one/two/ten-cell examples. A separate 32-heading actor comparison records zero silhouette-alpha differences and 11,571 changed RGB pixels. Pause freezes exact native pixels. All 18 required Godot suites pass. Inspection shows a clearer dark body/cream border; final artistic approval, the deferred jaw/belly surface correction and Web/phone acceptance remain open."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_skin.gdshader",
+    "epsilon/tests/capture_charlie_outline.gd",
+    "epsilon/art/previews/round-54-charlie-outline",
+    "epsilon/art/previews/round-54-charlie-outline/README.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PLAN.md"
+  ],
+  "verification": {
+    "commands": [
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-54-charlie-outline/engine-checks-v1 epsilon/tools/check_godot.sh > epsilon/art/previews/round-54-charlie-outline/engine-suite-v1.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie_outline.gd > epsilon/art/previews/round-54-charlie-outline/native-v1.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie_outline.gd -- --revision=v2 > epsilon/art/previews/round-54-charlie-outline/native-v2.txt 2>&1",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-artwork-outline-v1"
+    ],
+    "outcome": "PASS all 18 required Godot suites. Native v1 produced retained material comparisons but failed the pause check due to capture-only shadow state; corrected v2 passes 19 paired comparisons, 32 headings with zero alpha differences, changed contour RGB, exact pause and stable runtime hashes. Native macOS Compatibility renderer on Apple M1 Pro. Artistic approval and Web/phone acceptance remain open. PASS history build and scoped factory gate: all 74 changed maintained file states covered; immutable hashes, media, generated documents and documentation links verified. The initial gate waited for concurrent tail/shadow review documents, then passed once those documents were present."
+  }
+}

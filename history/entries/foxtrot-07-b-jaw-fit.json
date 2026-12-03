@@ -1,0 +1,46 @@
+{
+  "id": "foxtrot-07-b-jaw-fit",
+  "order": "25.10",
+  "title": "Use B’s reference paint and fit the bandana behind the jaw",
+  "summary": "Map the approved body paint onto the five-cell rail and bring the bandana forward to the rear of the jaw.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "Alexandre pointed out that the procedural diamonds differed from the selected screenshot and the scarf read too far back along the body. The runtime now samples the green-and-gold paint and white scutes from the straight section of the supplied pose. Nearest-neighbor sampling keeps the native pixels crisp.",
+    "The wrap fits the neck 4.5 native pixels behind the skull socket along the rail. Its wider free flap drapes from the right flank and the knot ends extend from the left. The gallery measures the wrap-to-skull gap and the movement of both anchors for every captured pose.",
+    "The matched-scale profile shows the selected screenshot on the left and the Godot scene on the right. The replay records all eight turns in the corrected artwork."
+  ],
+  "include": [
+    "foxtrot/art/source/sluice-b-grid-reference-v1.png",
+    "foxtrot/art/runtime/sluice-b-body-paint-v1.png",
+    "foxtrot/sluice_b_skin.gdshader",
+    "foxtrot/snake_renderer.gd",
+    "foxtrot/snake_bandana_b.gd",
+    "foxtrot/tools/prepare_sluice_skin.gd",
+    "foxtrot/tools/capture_turn_gallery.gd",
+    "foxtrot/README.md",
+    "foxtrot/PLAN.md",
+    "foxtrot/art/review/sluice-b-jaw-fit-v1"
+  ],
+  "related": [
+    {"label": "Reference and native profile", "path": "foxtrot/art/review/sluice-b-jaw-fit-v1/profile-comparison.png"},
+    {"label": "Revised eight-turn reel", "path": "foxtrot/art/review/sluice-b-jaw-fit-v1/all-eight-turns.mp4"},
+    {"label": "Original turn gallery record", "path": "history/changes/foxtrot-06-sluice-turn.md"}
+  ],
+  "verification": {
+    "commands": [
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/prepare_sluice_skin.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --editor --import",
+      "foxtrot/tools/Launch-foxtrot.command --headless --check-only --script res://tools/capture_turn_gallery.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/check_game.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/snake_rig_check.gd -- --original",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --max-fps 120 --script res://tools/capture_turn_gallery.gd -- /private/tmp/foxtrot-b-jaw/frames /Users/axoune/Projects/axoon/sinaps/foxtrot/art/review/sluice-b-jaw-fit-v1",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/foxtrot-b-jaw/frames foxtrot/art/review/sluice-b-jaw-fit-v1/all-eight-turns.mp4 30",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session foxtrot-07-b-jaw-fit"
+    ],
+    "outcome": "All 816 native macOS frames passed the five-cell and opposing-attachment checks. The projected wrap center stayed within 5.113 pixels of the skull socket. The reel decoded at 960 × 600 and 30 fps with a 27.2 second duration. The replay and original-art rig checks passed 720 and 2,448 poses respectively. All 27 history and factory unit tests passed. The match is ready for visual review. No other platform was tested."
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "id": "r18-06-motion-v6",
+  "order": "18.06",
+  "title": "Motion v6: body follows the grid",
+  "summary": "Replace measured illustration coordinates with cell-center straight runs and rounded turns.",
+  "details": [
+    "The moving body reused fractional positions from the first illustration, leaving long sections off the cell centers even after food and head placement were corrected.",
+    "The new route follows cells (2,8), (3,8), (3,4), (6,4), (6,6), then east to the head. Straight sections use exact center axes on the 48 px grid, with 20 px radius rounding inside the four turn cells.",
+    "The guide displays the sampled centerline and route cell centers. Dense path and rendered-body checks cover movement and growth. The twelve Godot suites and native checks passed for this change; the fixed approved v10 pose remains separate.",
+    "The saved screenshot formerly named “ChatGPT Image Nov 28, 2026, 10_43_44 PM.png” is byte-identical to the v6 initial guide capture. Both original paths share one immutable snapshot."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "date_note": "Date follows the recorded implementation session. Motion studies remain separate from artistic approval of the fixed arena.",
+  "include": [
+    "epsilon/art/previews/round-18-motion/*-v6.*",
+    "history/inbox/motion-grid-guide-v6-user-saved.png",
+    "epsilon/presentation/arena_motion*",
+    "epsilon/tests/*arena_motion*",
+    "epsilon/tools/check_godot.sh",
+    "epsilon/tools/launchers/Launch-motion-study.command",
+    "epsilon/art/exports/engine-validation/*"
+  ],
+  "related": [
+    {
+      "label": "Motion study and reproduction",
+      "path": "epsilon/art/previews/round-18-motion/README.md"
+    },
+    {
+      "label": "Coordination rules",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ],
+  "diagram": "flowchart LR\n  Tail[\"Tail: cell 2,8\"] --> A[\"Turn: cell 3,8\"]\n  A --> B[\"Turn: cell 3,4\"]\n  B --> C[\"Turn: cell 6,4\"]\n  C --> D[\"Turn: cell 6,6\"]\n  D --> Head[East-facing head]"
+}

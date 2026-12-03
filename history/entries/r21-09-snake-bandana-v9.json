@@ -1,0 +1,55 @@
+{
+  "id": "r21-09-snake-bandana-v9",
+  "order": "21.09",
+  "title": "Snake v9: redraw the bandana in sixteen directions",
+  "summary": "Replace the warped fabric painting with sixteen registered views of the collar, knot and tails.",
+  "date": "2026-11-29",
+  "recorded_on": "2026-11-29",
+  "status": "review-pending",
+  "include": [
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/art/source/round-28-bandana",
+    "epsilon/art/exports/snake-bandana-v9",
+    "epsilon/art/previews/round-28-bandana",
+    "epsilon/art/previews/round-28-bandana/README.md",
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/presentation/snake_bandana.gdshader",
+    "epsilon/tests/capture_snake_head_only.gd",
+    "epsilon/tests/capture_snake_bandana.gd",
+    "epsilon/tests/test_snake_rig.gd",
+    "epsilon/tests/test_snake_skin_cloth.gd",
+    "epsilon/tools/pack_snake_bandana.gd"
+  ],
+  "details": [
+    "Register each painted opening at native arena scale and retain the complete collar, knot, short fabric ends and embroidery. Keep the source sheet and exact prompt.",
+    "Select ordered views by the local neck tangent and register neighboring drawings to the same path anchor. Advance the collar up to 6 px toward the skull for rear overhead views and keep secondary sway in the trailing fabric."
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/pack_snake_bandana.gd",
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-bandana-final epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_bandana.gd --audio-driver Dummy -- --record",
+      "/tmp/sinaps-turn-encode /tmp/sinaps-bandana-v9 epsilon/art/previews/round-28-bandana/bandana-turns-v9.mp4 24",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-bandana-art"
+    ],
+    "outcome": "The exporter packed sixteen separate paintings. All 17 Godot suites and 27 history and factory unit tests passed. Native macOS readback checked all sixteen authored cloth headings and 64 paired turn samples. No pixels changed in the isolated cloth at any infinitesimal authored-angle boundary. The 876-frame dressed and bare replay decoded at 24 fps and 36.5 seconds. Artistic approval remains open."
+  },
+  "related": [
+    {
+      "label": "Paired dressed and bare replay",
+      "path": "epsilon/art/previews/round-28-bandana/bandana-turns-v9.mp4"
+    },
+    {
+      "label": "Sixteen isolated paintings",
+      "path": "epsilon/art/previews/round-28-bandana/bandana-directions-v9.png"
+    },
+    {
+      "label": "Capture and reproduction notes",
+      "path": "epsilon/art/previews/round-28-bandana/README.md"
+    }
+  ]
+}

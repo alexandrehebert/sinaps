@@ -1,0 +1,107 @@
+{
+  "east-to-south-02": {
+    "frame_60fps": 41,
+    "gaze": 23.4267582587473,
+    "neck": [
+      322.0,
+      227.0
+    ],
+    "pose": "east-to-south-02",
+    "view": "live"
+  },
+  "east-to-south-03": {
+    "frame_60fps": 50,
+    "gaze": 46.0916430665255,
+    "neck": [
+      332.0,
+      229.0
+    ],
+    "pose": "east-to-south-03",
+    "view": "live"
+  },
+  "east-to-south-04": {
+    "frame_60fps": 59,
+    "gaze": 68.3862445363772,
+    "neck": [
+      340.0,
+      235.0
+    ],
+    "pose": "east-to-south-04",
+    "view": "live"
+  },
+  "south-to-west-02": {
+    "frame_60fps": 175,
+    "gaze": 112.820115313976,
+    "neck": [
+      347.0,
+      385.0
+    ],
+    "pose": "south-to-west-02",
+    "view": "live"
+  },
+  "south-to-west-03": {
+    "frame_60fps": 184,
+    "gaze": 136.122910761929,
+    "neck": [
+      345.0,
+      396.0
+    ],
+    "pose": "south-to-west-03",
+    "view": "live"
+  },
+  "south-to-west-04": {
+    "frame_60fps": 193,
+    "gaze": 158.411361646433,
+    "neck": [
+      339.0,
+      404.0
+    ],
+    "pose": "south-to-west-04",
+    "view": "live"
+  },
+  "straight-east": {
+    "frame_60fps": 0,
+    "gaze": 0.0,
+    "neck": [
+      300.0,
+      227.0
+    ],
+    "pose": "straight-east",
+    "view": "live"
+  },
+  "straight-south": {
+    "frame_60fps": 77,
+    "gaze": 90.0000025044782,
+    "neck": [
+      347.0,
+      253.0
+    ],
+    "pose": "straight-south",
+    "view": "live"
+  },
+  "straight-west": {
+    "frame_60fps": 211,
+    "gaze": 179.999991348578,
+    "neck": [
+      321.0,
+      411.0
+    ],
+    "pose": "straight-west",
+    "view": "live"
+  },
+  "up": {
+    "caption": "West → North · Full artwork · Pose 5 / 5",
+    "pose": "west-to-north-05",
+    "view": "gallery"
+  },
+  "up-left": {
+    "caption": "West → North · Full artwork · Pose 3 / 5",
+    "pose": "west-to-north-03",
+    "view": "gallery"
+  },
+  "up-right": {
+    "caption": "East → North · Full artwork · Pose 3 / 5",
+    "pose": "east-to-north-03",
+    "view": "gallery"
+  }
+}

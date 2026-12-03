@@ -1,0 +1,3530 @@
+[
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 1,
+    "artwork_id": "sluice-b-east-approved",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        88.0,
+        23.0
+      ],
+      "nose": [
+        120.0,
+        49.0
+      ],
+      "jaw": [
+        104.0,
+        66.0
+      ],
+      "eye_near": [
+        95.0,
+        44.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        69.0,
+        96.0
+      ],
+      "knot": [
+        52.0,
+        52.0
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        76.0,
+        23.0
+      ],
+      [
+        100.0,
+        24.0
+      ],
+      [
+        116.0,
+        32.0
+      ],
+      [
+        130.0,
+        50.0
+      ],
+      [
+        123.0,
+        63.0
+      ],
+      [
+        104.0,
+        66.0
+      ],
+      [
+        74.0,
+        66.0
+      ],
+      [
+        58.0,
+        48.0
+      ],
+      [
+        95.0,
+        44.0
+      ],
+      [
+        115.0,
+        48.0
+      ],
+      [
+        38.0,
+        43.0
+      ],
+      [
+        52.0,
+        52.0
+      ],
+      [
+        36.0,
+        66.0
+      ],
+      [
+        54.0,
+        59.0
+      ],
+      [
+        67.0,
+        81.0
+      ],
+      [
+        69.0,
+        96.0
+      ],
+      [
+        81.0,
+        76.0
+      ],
+      [
+        55.0,
+        77.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "near nostril",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 0.0,
+    "original": {
+      "image": "art/source/sluice-b-grid-reference-v1.png",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ]
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        0,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 0
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 2,
+    "artwork_id": "sluice-b-east-twelve-01",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        86.19,
+        23.45
+      ],
+      "nose": [
+        118.0,
+        51.0
+      ],
+      "jaw": [
+        101.27,
+        66.91
+      ],
+      "eye_near": [
+        93.0,
+        47.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        68.55,
+        95.55
+      ],
+      "knot": [
+        52.45,
+        52.91
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        74.64,
+        23.45
+      ],
+      [
+        97.73,
+        24.0
+      ],
+      [
+        114.18,
+        33.36
+      ],
+      [
+        127.27,
+        50.91
+      ],
+      [
+        121.18,
+        62.55
+      ],
+      [
+        101.27,
+        66.91
+      ],
+      [
+        72.18,
+        66.0
+      ],
+      [
+        57.55,
+        48.45
+      ],
+      [
+        93.0,
+        47.0
+      ],
+      [
+        114.55,
+        50.27
+      ],
+      [
+        38.91,
+        43.91
+      ],
+      [
+        52.45,
+        52.91
+      ],
+      [
+        36.91,
+        66.0
+      ],
+      [
+        55.36,
+        59.0
+      ],
+      [
+        66.09,
+        80.55
+      ],
+      [
+        68.55,
+        95.55
+      ],
+      [
+        81.0,
+        76.0
+      ],
+      [
+        54.55,
+        77.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "near nostril",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 8.18181818,
+    "original": {
+      "image": "art/source/sluice-b-east-twelve-pose-drawings-v1.png",
+      "crop": [
+        0,
+        0,
+        434,
+        362
+      ],
+      "prompt": "art/source/sluice-b-east-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        144,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 165
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 3,
+    "artwork_id": "sluice-b-east-twelve-02",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        83.36,
+        23.91
+      ],
+      "nose": [
+        114.0,
+        53.0
+      ],
+      "jaw": [
+        97.55,
+        67.82
+      ],
+      "eye_near": [
+        90.0,
+        49.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        68.09,
+        95.09
+      ],
+      "knot": [
+        51.91,
+        53.82
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        72.27,
+        23.91
+      ],
+      [
+        94.45,
+        24.0
+      ],
+      [
+        111.36,
+        34.73
+      ],
+      [
+        122.55,
+        51.82
+      ],
+      [
+        118.36,
+        62.09
+      ],
+      [
+        97.55,
+        67.82
+      ],
+      [
+        69.36,
+        66.0
+      ],
+      [
+        56.09,
+        48.91
+      ],
+      [
+        90.0,
+        49.0
+      ],
+      [
+        113.09,
+        52.55
+      ],
+      [
+        38.82,
+        44.82
+      ],
+      [
+        51.91,
+        53.82
+      ],
+      [
+        36.82,
+        66.0
+      ],
+      [
+        55.73,
+        59.0
+      ],
+      [
+        65.18,
+        80.09
+      ],
+      [
+        68.09,
+        95.09
+      ],
+      [
+        81.0,
+        76.0
+      ],
+      [
+        54.09,
+        77.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "near nostril",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 16.36363636,
+    "original": {
+      "image": "art/source/sluice-b-east-twelve-pose-drawings-v1.png",
+      "crop": [
+        434,
+        0,
+        434,
+        362
+      ],
+      "prompt": "art/source/sluice-b-east-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        288,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 184
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 4,
+    "artwork_id": "sluice-b-east-twelve-03",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        79.63,
+        24.0
+      ],
+      "nose": [
+        105.0,
+        56.0
+      ],
+      "jaw": [
+        92.36,
+        69.82
+      ],
+      "eye_near": [
+        85.0,
+        50.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        66.55,
+        95.73
+      ],
+      "knot": [
+        49.18,
+        54.0
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        68.82,
+        24.0
+      ],
+      [
+        90.45,
+        24.36
+      ],
+      [
+        107.45,
+        35.0
+      ],
+      [
+        117.0,
+        55.27
+      ],
+      [
+        112.27,
+        65.64
+      ],
+      [
+        92.36,
+        69.82
+      ],
+      [
+        65.09,
+        65.64
+      ],
+      [
+        52.45,
+        48.64
+      ],
+      [
+        85.0,
+        50.0
+      ],
+      [
+        110.91,
+        55.55
+      ],
+      [
+        36.55,
+        44.27
+      ],
+      [
+        49.18,
+        54.0
+      ],
+      [
+        35.27,
+        66.0
+      ],
+      [
+        52.09,
+        59.36
+      ],
+      [
+        63.55,
+        81.09
+      ],
+      [
+        66.55,
+        95.73
+      ],
+      [
+        78.91,
+        76.36
+      ],
+      [
+        52.18,
+        77.36
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "near nostril",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 24.54545455,
+    "original": {
+      "image": "art/source/sluice-b-east-twelve-pose-drawings-v1.png",
+      "crop": [
+        868,
+        0,
+        434,
+        362
+      ],
+      "prompt": "art/source/sluice-b-east-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        432,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 198
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 5,
+    "artwork_id": "sluice-b-east-twelve-04",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        74.68,
+        24.0
+      ],
+      "nose": [
+        101.0,
+        62.0
+      ],
+      "jaw": [
+        87.82,
+        72.09
+      ],
+      "eye_near": [
+        78.0,
+        52.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        64.73,
+        96.64
+      ],
+      "knot": [
+        44.91,
+        54.0
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        64.09,
+        24.0
+      ],
+      [
+        85.27,
+        24.82
+      ],
+      [
+        102.27,
+        35.0
+      ],
+      [
+        112.0,
+        59.36
+      ],
+      [
+        105.36,
+        70.18
+      ],
+      [
+        87.82,
+        72.09
+      ],
+      [
+        59.45,
+        65.18
+      ],
+      [
+        47.27,
+        48.18
+      ],
+      [
+        78.0,
+        52.0
+      ],
+      [
+        108.0,
+        55.0
+      ],
+      [
+        32.73,
+        43.36
+      ],
+      [
+        44.91,
+        54.0
+      ],
+      [
+        32.36,
+        66.0
+      ],
+      [
+        46.45,
+        59.82
+      ],
+      [
+        61.73,
+        82.45
+      ],
+      [
+        64.73,
+        96.64
+      ],
+      [
+        77.55,
+        76.82
+      ],
+      [
+        48.91,
+        77.82
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "near nostril",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 32.72727273,
+    "original": {
+      "image": "art/source/sluice-b-east-twelve-pose-drawings-v1.png",
+      "crop": [
+        1302,
+        0,
+        434,
+        362
+      ],
+      "prompt": "art/source/sluice-b-east-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        576,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 220
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 6,
+    "artwork_id": "sluice-b-east-twelve-05",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        68.78,
+        24.0
+      ],
+      "nose": [
+        94.0,
+        62.0
+      ],
+      "jaw": [
+        80.91,
+        73.27
+      ],
+      "eye_near": [
+        71.0,
+        53.0
+      ],
+      "eye_far": [
+        101.0,
+        56.0
+      ],
+      "triangle": [
+        62.91,
+        97.0
+      ],
+      "knot": [
+        40.36,
+        54.0
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        58.550003,
+        24.0
+      ],
+      [
+        79.0,
+        25.0
+      ],
+      [
+        95.18,
+        35.0
+      ],
+      [
+        104.45,
+        61.0
+      ],
+      [
+        98.91,
+        72.55
+      ],
+      [
+        80.91,
+        73.27
+      ],
+      [
+        53.27,
+        64.73
+      ],
+      [
+        41.82,
+        48.0
+      ],
+      [
+        71.0,
+        53.0
+      ],
+      [
+        101.0,
+        56.0
+      ],
+      [
+        27.82,
+        43.0
+      ],
+      [
+        40.36,
+        54.0
+      ],
+      [
+        27.0,
+        66.0
+      ],
+      [
+        41.36,
+        59.73
+      ],
+      [
+        59.91,
+        83.0
+      ],
+      [
+        62.91,
+        97.0
+      ],
+      [
+        75.64,
+        77.0
+      ],
+      [
+        46.09,
+        78.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "near nostril",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 40.90909091,
+    "original": {
+      "image": "art/source/sluice-b-east-twelve-pose-drawings-v1.png",
+      "crop": [
+        1736,
+        0,
+        434,
+        362
+      ],
+      "prompt": "art/source/sluice-b-east-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        720,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 201
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 7,
+    "artwork_id": "sluice-b-east-bridge-01",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        65.91,
+        23.715294
+      ],
+      "nose": [
+        91.0,
+        60.0
+      ],
+      "jaw": [
+        77.20438,
+        73.248856
+      ],
+      "eye_near": [
+        70.649414,
+        51.79059
+      ],
+      "eye_far": [
+        97.651764,
+        53.221176
+      ],
+      "triangle": [
+        60.992943,
+        97.03294
+      ],
+      "knot": [
+        38.10353,
+        50.181175
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        56.34353,
+        23.715294
+      ],
+      [
+        75.477646,
+        24.07294
+      ],
+      [
+        87.28,
+        33.19294
+      ],
+      [
+        99.44,
+        60.910587
+      ],
+      [
+        92.3852,
+        72.12803
+      ],
+      [
+        77.20438,
+        73.248856
+      ],
+      [
+        56.164707,
+        64.84471
+      ],
+      [
+        42.037647,
+        48.571762
+      ],
+      [
+        70.649414,
+        51.79059
+      ],
+      [
+        97.651764,
+        53.221176
+      ],
+      [
+        25.943527,
+        41.95529
+      ],
+      [
+        38.10353,
+        50.181175
+      ],
+      [
+        24.155293,
+        65.38118
+      ],
+      [
+        40.78588,
+        55.724705
+      ],
+      [
+        57.058823,
+        82.011765
+      ],
+      [
+        60.992943,
+        97.03294
+      ],
+      [
+        73.326004,
+        77.189415
+      ],
+      [
+        47.760002,
+        73.42824
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "near nostril",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 49.09090909,
+    "original": {
+      "image": "art/source/sluice-b-east-07-10-drawings-v1.png",
+      "crop": [
+        0,
+        0,
+        540,
+        724
+      ],
+      "prompt": "art/source/sluice-b-east-07-10-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        864,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 216
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 8,
+    "artwork_id": "sluice-b-east-bridge-02",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        62.56,
+        23.71028
+      ],
+      "nose": [
+        83.0,
+        61.0
+      ],
+      "jaw": [
+        71.23736,
+        74.03367
+      ],
+      "eye_near": [
+        63.88785,
+        52.121494
+      ],
+      "eye_far": [
+        91.056076,
+        53.186913
+      ],
+      "triangle": [
+        58.73832,
+        97.2243
+      ],
+      "knot": [
+        36.364487,
+        50.168224
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        52.700935,
+        23.71028
+      ],
+      [
+        72.41122,
+        24.06542
+      ],
+      [
+        85.37383,
+        33.654205
+      ],
+      [
+        94.78505,
+        60.64486
+      ],
+      [
+        86.72848,
+        73.295975
+      ],
+      [
+        71.23736,
+        74.03367
+      ],
+      [
+        49.504673,
+        64.72897
+      ],
+      [
+        38.317757,
+        47.85981
+      ],
+      [
+        63.88785,
+        52.121494
+      ],
+      [
+        91.056076,
+        53.186913
+      ],
+      [
+        23.579441,
+        42.35514
+      ],
+      [
+        36.364487,
+        50.168224
+      ],
+      [
+        22.158878,
+        66.3271
+      ],
+      [
+        38.14019,
+        56.028038
+      ],
+      [
+        54.831776,
+        81.775696
+      ],
+      [
+        58.73832,
+        97.2243
+      ],
+      [
+        71.72427,
+        77.35176
+      ],
+      [
+        45.95327,
+        74.14018
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "near nostril",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 57.27272727,
+    "original": {
+      "image": "art/source/sluice-b-east-07-10-drawings-v1.png",
+      "crop": [
+        540,
+        0,
+        540,
+        724
+      ],
+      "prompt": "art/source/sluice-b-east-07-10-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        1008,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 215
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 9,
+    "artwork_id": "sluice-b-east-bridge-03",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        58.95,
+        23.873564
+      ],
+      "nose": [
+        69.0,
+        63.0
+      ],
+      "jaw": [
+        67.52696,
+        74.80199
+      ],
+      "eye_near": [
+        53.535633,
+        53.574715
+      ],
+      "eye_far": [
+        81.31494,
+        52.875862
+      ],
+      "triangle": [
+        56.50575,
+        96.90345
+      ],
+      "knot": [
+        33.094254,
+        50.779312
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        49.691956,
+        23.873564
+      ],
+      [
+        68.211494,
+        24.048275
+      ],
+      [
+        82.013794,
+        33.65747
+      ],
+      [
+        89.0023,
+        60.03908
+      ],
+      [
+        80.48162,
+        72.895805
+      ],
+      [
+        67.52696,
+        74.80199
+      ],
+      [
+        46.896553,
+        65.28046
+      ],
+      [
+        35.365517,
+        47.809196
+      ],
+      [
+        53.535633,
+        53.574715
+      ],
+      [
+        81.31494,
+        52.875862
+      ],
+      [
+        21.213795,
+        42.917244
+      ],
+      [
+        33.094254,
+        50.779312
+      ],
+      [
+        19.816093,
+        66.67816
+      ],
+      [
+        35.54023,
+        56.544827
+      ],
+      [
+        52.662067,
+        82.227585
+      ],
+      [
+        56.50575,
+        96.90345
+      ],
+      [
+        66.48037,
+        78.4283
+      ],
+      [
+        44.10115,
+        74.889656
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 65.45454545,
+    "original": {
+      "image": "art/source/sluice-b-east-07-10-drawings-v1.png",
+      "crop": [
+        1080,
+        0,
+        540,
+        724
+      ],
+      "prompt": "art/source/sluice-b-east-07-10-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        1152,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 210
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 10,
+    "artwork_id": "sluice-b-east-late-11",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        58.92,
+        20.671309
+      ],
+      "nose": [
+        63.5,
+        62.0
+      ],
+      "jaw": [
+        58.684258,
+        75.82161
+      ],
+      "eye_near": [
+        47.487465,
+        53.48468
+      ],
+      "eye_far": [
+        76.91365,
+        53.27298
+      ],
+      "triangle": [
+        54.05014,
+        97.729805
+      ],
+      "knot": [
+        29.704735,
+        49.674095
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        48.75766,
+        20.671309
+      ],
+      [
+        69.08078,
+        20.671309
+      ],
+      [
+        81.14763,
+        29.986073
+      ],
+      [
+        87.922005,
+        54.543175
+      ],
+      [
+        75.496796,
+        72.43398
+      ],
+      [
+        58.684258,
+        75.82161
+      ],
+      [
+        41.77159,
+        65.76323
+      ],
+      [
+        34.362118,
+        49.674095
+      ],
+      [
+        47.487465,
+        53.48468
+      ],
+      [
+        76.91365,
+        53.27298
+      ],
+      [
+        19.331478,
+        41.417828
+      ],
+      [
+        29.704735,
+        49.674095
+      ],
+      [
+        16.367691,
+        63.64624
+      ],
+      [
+        32.456825,
+        55.389973
+      ],
+      [
+        48.96936,
+        81.64067
+      ],
+      [
+        54.05014,
+        97.729805
+      ],
+      [
+        69.23496,
+        78.36825
+      ],
+      [
+        40.713093,
+        74.866295
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 73.63636364,
+    "original": {
+      "image": "art/source/sluice-b-east-09-11-drawings-v1.png",
+      "crop": [
+        1440,
+        0,
+        732,
+        724
+      ],
+      "prompt": "art/source/sluice-b-east-09-11-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        1296,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 227
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 11,
+    "artwork_id": "sluice-b-east-bridge-04",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        55.0,
+        23.875576
+      ],
+      "nose": [
+        58.0,
+        63.0
+      ],
+      "jaw": [
+        57.585007,
+        75.28252
+      ],
+      "eye_near": [
+        44.142857,
+        53.470047
+      ],
+      "eye_far": [
+        72.33641,
+        53.119816
+      ],
+      "triangle": [
+        50.797234,
+        97.07374
+      ],
+      "knot": [
+        29.082947,
+        50.493088
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        45.543777,
+        23.875576
+      ],
+      [
+        64.45622,
+        24.050692
+      ],
+      [
+        77.23963,
+        32.80645
+      ],
+      [
+        83.19355,
+        59.073734
+      ],
+      [
+        72.546875,
+        73.14604
+      ],
+      [
+        57.585007,
+        75.28252
+      ],
+      [
+        40.640553,
+        66.42857
+      ],
+      [
+        30.13364,
+        47.86636
+      ],
+      [
+        44.142857,
+        53.470047
+      ],
+      [
+        72.33641,
+        53.119816
+      ],
+      [
+        17.175114,
+        42.963135
+      ],
+      [
+        29.082947,
+        50.493088
+      ],
+      [
+        15.9493065,
+        67.12903
+      ],
+      [
+        31.184334,
+        56.797237
+      ],
+      [
+        46.944702,
+        82.013824
+      ],
+      [
+        50.797234,
+        97.07374
+      ],
+      [
+        62.97975,
+        77.90631
+      ],
+      [
+        38.188942,
+        75.18433
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 81.81818182,
+    "original": {
+      "image": "art/source/sluice-b-east-07-10-drawings-v1.png",
+      "crop": [
+        1620,
+        0,
+        552,
+        724
+      ],
+      "prompt": "art/source/sluice-b-east-07-10-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        1440,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 210
+  },
+  {
+    "corner": 1,
+    "turn": "east-to-south",
+    "pose": 12,
+    "artwork_id": "sluice-b-south-approved",
+    "socket": [
+      54,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        54.0,
+        23.0
+      ],
+      "nose": [
+        52.0,
+        64.0
+      ],
+      "jaw": [
+        46.0,
+        76.0
+      ],
+      "eye_near": [
+        35.0,
+        54.0
+      ],
+      "eye_far": [
+        69.0,
+        53.0
+      ],
+      "triangle": [
+        49.0,
+        99.0
+      ],
+      "knot": [
+        22.0,
+        51.0
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        43.0,
+        23.0
+      ],
+      [
+        65.0,
+        23.0
+      ],
+      [
+        76.0,
+        34.0
+      ],
+      [
+        76.0,
+        64.0
+      ],
+      [
+        64.0,
+        75.0
+      ],
+      [
+        46.0,
+        76.0
+      ],
+      [
+        32.0,
+        67.0
+      ],
+      [
+        24.0,
+        48.0
+      ],
+      [
+        35.0,
+        54.0
+      ],
+      [
+        69.0,
+        53.0
+      ],
+      [
+        6.0,
+        40.0
+      ],
+      [
+        22.0,
+        51.0
+      ],
+      [
+        6.0,
+        65.0
+      ],
+      [
+        24.0,
+        58.0
+      ],
+      [
+        42.0,
+        85.0
+      ],
+      [
+        49.0,
+        99.0
+      ],
+      [
+        61.0,
+        79.0
+      ],
+      [
+        26.0,
+        78.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 90.0,
+    "original": {
+      "image": "art/source/sluice-b-grid-reference-v1.png",
+      "crop": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-east-exit-order-v1.png",
+      "crop": [
+        1584,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 0
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 1,
+    "artwork_id": "sluice-b-south-approved",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        83.5,
+        24.0
+      ],
+      "nose": [
+        80.0,
+        64.0
+      ],
+      "jaw": [
+        108.0,
+        53.0
+      ],
+      "eye_near": [
+        97.0,
+        53.0
+      ],
+      "eye_far": [
+        63.0,
+        54.0
+      ],
+      "triangle": [
+        77.0,
+        98.0
+      ],
+      "knot": [
+        43.0,
+        52.0
+      ]
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "visible"
+    },
+    "warp_points": [
+      [
+        75.0,
+        24.0
+      ],
+      [
+        92.0,
+        25.0
+      ],
+      [
+        103.0,
+        34.0
+      ],
+      [
+        108.0,
+        53.0
+      ],
+      [
+        99.0,
+        68.0
+      ],
+      [
+        87.0,
+        77.0
+      ],
+      [
+        70.0,
+        76.0
+      ],
+      [
+        58.0,
+        65.0
+      ],
+      [
+        52.0,
+        46.0
+      ],
+      [
+        63.0,
+        54.0
+      ],
+      [
+        97.0,
+        53.0
+      ],
+      [
+        81.0,
+        67.0
+      ],
+      [
+        91.0,
+        81.0
+      ],
+      [
+        77.0,
+        98.0
+      ],
+      [
+        59.0,
+        80.0
+      ],
+      [
+        82.0,
+        83.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 90.0,
+    "original": {
+      "image": "art/source/sluice-b-grid-reference-v1.png",
+      "crop": [
+        0,
+        512,
+        512,
+        512
+      ]
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        0,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 0
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 2,
+    "artwork_id": "sluice-b-west-twelve-01",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        83.05,
+        24.0
+      ],
+      "nose": [
+        80.0,
+        65.0
+      ],
+      "jaw": [
+        105.73,
+        53.91
+      ],
+      "eye_near": [
+        96.0,
+        54.0
+      ],
+      "eye_far": [
+        60.0,
+        55.0
+      ],
+      "triangle": [
+        76.55,
+        97.55
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        74.55,
+        24.0
+      ],
+      [
+        91.55,
+        24.55
+      ],
+      [
+        102.09,
+        34.45
+      ],
+      [
+        105.73,
+        53.91
+      ],
+      [
+        97.18,
+        68.45
+      ],
+      [
+        84.73,
+        77.45
+      ],
+      [
+        67.27,
+        75.55
+      ],
+      [
+        56.18,
+        65.45
+      ],
+      [
+        51.09,
+        45.55
+      ],
+      [
+        60.0,
+        55.0
+      ],
+      [
+        96.0,
+        54.0
+      ],
+      [
+        77.36,
+        68.36
+      ],
+      [
+        92.36,
+        81.45
+      ],
+      [
+        76.55,
+        97.55
+      ],
+      [
+        61.27,
+        80.45
+      ],
+      [
+        82.0,
+        83.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 98.18181818,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        0,
+        0,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        144,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 149
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 3,
+    "artwork_id": "sluice-b-west-twelve-02",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        82.59,
+        24.0
+      ],
+      "nose": [
+        73.0,
+        64.0
+      ],
+      "jaw": [
+        103.45,
+        54.82
+      ],
+      "eye_near": [
+        90.0,
+        55.0
+      ],
+      "eye_far": [
+        57.0,
+        54.0
+      ],
+      "triangle": [
+        76.09,
+        97.09
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        74.09,
+        24.0
+      ],
+      [
+        91.09,
+        24.09
+      ],
+      [
+        101.18,
+        34.91
+      ],
+      [
+        103.45,
+        54.82
+      ],
+      [
+        95.36,
+        68.91
+      ],
+      [
+        82.45,
+        77.91
+      ],
+      [
+        64.55,
+        75.09
+      ],
+      [
+        54.36,
+        65.91
+      ],
+      [
+        50.18,
+        45.09
+      ],
+      [
+        57.0,
+        54.0
+      ],
+      [
+        90.0,
+        55.0
+      ],
+      [
+        73.73,
+        69.73
+      ],
+      [
+        93.73,
+        81.91
+      ],
+      [
+        76.09,
+        97.09
+      ],
+      [
+        63.55,
+        80.91
+      ],
+      [
+        82.0,
+        83.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 106.36363636,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        396,
+        0,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        288,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 166
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 4,
+    "artwork_id": "sluice-b-west-twelve-03",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        78.87,
+        24.0
+      ],
+      "nose": [
+        65.0,
+        63.0
+      ],
+      "jaw": [
+        103.0,
+        53.91
+      ],
+      "eye_near": [
+        86.0,
+        54.0
+      ],
+      "eye_far": [
+        54.0,
+        53.0
+      ],
+      "triangle": [
+        76.0,
+        96.64
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        70.0,
+        24.0
+      ],
+      [
+        87.73,
+        24.0
+      ],
+      [
+        98.82,
+        35.36
+      ],
+      [
+        103.0,
+        53.91
+      ],
+      [
+        95.0,
+        68.64
+      ],
+      [
+        79.82,
+        77.64
+      ],
+      [
+        61.82,
+        75.36
+      ],
+      [
+        51.18,
+        66.73
+      ],
+      [
+        49.64,
+        45.0
+      ],
+      [
+        54.0,
+        53.0
+      ],
+      [
+        86.0,
+        54.0
+      ],
+      [
+        69.36,
+        69.64
+      ],
+      [
+        93.27,
+        81.64
+      ],
+      [
+        76.0,
+        96.64
+      ],
+      [
+        64.0,
+        81.0
+      ],
+      [
+        82.0,
+        82.64
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 114.54545455,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        792,
+        0,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        432,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 162
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 5,
+    "artwork_id": "sluice-b-west-twelve-04",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        74.32,
+        24.0
+      ],
+      "nose": [
+        59.0,
+        62.0
+      ],
+      "jaw": [
+        103.0,
+        52.55
+      ],
+      "eye_near": [
+        81.0,
+        53.0
+      ],
+      "eye_far": [
+        51.0,
+        52.0
+      ],
+      "triangle": [
+        76.0,
+        96.18
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        65.0,
+        24.0
+      ],
+      [
+        83.64,
+        24.0
+      ],
+      [
+        96.09,
+        35.82
+      ],
+      [
+        103.0,
+        52.55
+      ],
+      [
+        95.0,
+        68.18
+      ],
+      [
+        77.09,
+        77.18
+      ],
+      [
+        59.09,
+        75.82
+      ],
+      [
+        46.91,
+        67.64
+      ],
+      [
+        49.18,
+        45.0
+      ],
+      [
+        51.0,
+        52.0
+      ],
+      [
+        81.0,
+        53.0
+      ],
+      [
+        64.82,
+        69.18
+      ],
+      [
+        92.36,
+        81.18
+      ],
+      [
+        76.0,
+        96.18
+      ],
+      [
+        64.0,
+        81.0
+      ],
+      [
+        82.0,
+        82.18
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 122.72727273,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        1188,
+        0,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        576,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 154
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 6,
+    "artwork_id": "sluice-b-west-twelve-05",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        71.55,
+        24.0
+      ],
+      "nose": [
+        52.0,
+        61.0
+      ],
+      "jaw": [
+        101.91,
+        51.45
+      ],
+      "eye_near": [
+        76.0,
+        53.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        74.36,
+        95.45
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        61.91,
+        24.0
+      ],
+      [
+        81.18,
+        24.0
+      ],
+      [
+        93.91,
+        35.45
+      ],
+      [
+        101.91,
+        51.45
+      ],
+      [
+        93.64,
+        67.45
+      ],
+      [
+        74.64,
+        75.91
+      ],
+      [
+        55.27,
+        75.18
+      ],
+      [
+        45.0,
+        67.18
+      ],
+      [
+        48.45,
+        44.73
+      ],
+      [
+        50.27,
+        56.45
+      ],
+      [
+        76.0,
+        53.0
+      ],
+      [
+        57.82,
+        67.64
+      ],
+      [
+        90.64,
+        80.73
+      ],
+      [
+        74.36,
+        95.45
+      ],
+      [
+        63.45,
+        80.18
+      ],
+      [
+        82.0,
+        80.91
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 130.90909091,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        1584,
+        0,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        720,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 156
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 7,
+    "artwork_id": "sluice-b-west-twelve-06",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        69.95,
+        24.0
+      ],
+      "nose": [
+        51.0,
+        60.0
+      ],
+      "jaw": [
+        100.09,
+        50.55
+      ],
+      "eye_near": [
+        72.0,
+        51.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        71.64,
+        94.55
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        60.09,
+        24.0
+      ],
+      [
+        79.82,
+        24.0
+      ],
+      [
+        92.09,
+        34.55
+      ],
+      [
+        100.09,
+        50.55
+      ],
+      [
+        91.36,
+        66.55
+      ],
+      [
+        72.36,
+        74.09
+      ],
+      [
+        50.73,
+        73.82
+      ],
+      [
+        43.0,
+        65.82
+      ],
+      [
+        47.55,
+        44.27
+      ],
+      [
+        45.73,
+        55.55
+      ],
+      [
+        72.0,
+        51.0
+      ],
+      [
+        49.18,
+        65.36
+      ],
+      [
+        88.36,
+        80.27
+      ],
+      [
+        71.64,
+        94.55
+      ],
+      [
+        62.55,
+        78.82
+      ],
+      [
+        82.0,
+        79.09
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 139.09090909,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        0,
+        396,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        864,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 113
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 8,
+    "artwork_id": "sluice-b-west-twelve-07",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        67.82,
+        24.0
+      ],
+      "nose": [
+        42.0,
+        56.0
+      ],
+      "jaw": [
+        97.36,
+        49.64
+      ],
+      "eye_near": [
+        64.0,
+        50.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        68.55,
+        93.82
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        57.73,
+        24.0
+      ],
+      [
+        77.91,
+        24.0
+      ],
+      [
+        90.09,
+        34.0
+      ],
+      [
+        97.36,
+        49.64
+      ],
+      [
+        89.64,
+        65.27
+      ],
+      [
+        70.64,
+        72.45
+      ],
+      [
+        47.82,
+        72.45
+      ],
+      [
+        36.27,
+        64.64
+      ],
+      [
+        45.0,
+        43.82
+      ],
+      [
+        41.0,
+        54.45
+      ],
+      [
+        64.0,
+        50.0
+      ],
+      [
+        41.64,
+        63.82
+      ],
+      [
+        86.45,
+        80.0
+      ],
+      [
+        68.55,
+        93.82
+      ],
+      [
+        61.82,
+        77.45
+      ],
+      [
+        82.18,
+        77.64
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 147.27272727,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        396,
+        396,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        1008,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 132
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 9,
+    "artwork_id": "sluice-b-west-twelve-08",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        64.87,
+        24.0
+      ],
+      "nose": [
+        35.0,
+        56.0
+      ],
+      "jaw": [
+        93.27,
+        48.73
+      ],
+      "eye_near": [
+        57.0,
+        50.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        64.91,
+        93.36
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        54.55,
+        24.0
+      ],
+      [
+        75.18,
+        24.0
+      ],
+      [
+        87.82,
+        34.0
+      ],
+      [
+        93.27,
+        48.73
+      ],
+      [
+        88.73,
+        63.45
+      ],
+      [
+        69.73,
+        71.09
+      ],
+      [
+        47.36,
+        71.09
+      ],
+      [
+        29.45,
+        63.73
+      ],
+      [
+        40.0,
+        43.36
+      ],
+      [
+        36.0,
+        53.09
+      ],
+      [
+        57.0,
+        50.0
+      ],
+      [
+        35.73,
+        63.36
+      ],
+      [
+        85.09,
+        80.0
+      ],
+      [
+        64.91,
+        93.36
+      ],
+      [
+        61.36,
+        76.09
+      ],
+      [
+        82.64,
+        76.73
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 155.45454545,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        792,
+        396,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        1152,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 113
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 10,
+    "artwork_id": "sluice-b-west-twelve-09",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        62.5,
+        24.0
+      ],
+      "nose": [
+        30.0,
+        55.0
+      ],
+      "jaw": [
+        90.18,
+        48.09
+      ],
+      "eye_near": [
+        54.0,
+        49.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        62.82,
+        93.09
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        52.09,
+        24.0
+      ],
+      [
+        72.91,
+        24.0
+      ],
+      [
+        86.09,
+        34.0
+      ],
+      [
+        90.18,
+        48.09
+      ],
+      [
+        87.82,
+        62.0
+      ],
+      [
+        68.73,
+        70.09
+      ],
+      [
+        46.27,
+        70.0
+      ],
+      [
+        23.91,
+        63.0
+      ],
+      [
+        36.0,
+        43.09
+      ],
+      [
+        32.09,
+        52.0
+      ],
+      [
+        54.0,
+        49.0
+      ],
+      [
+        30.82,
+        62.73
+      ],
+      [
+        83.82,
+        80.18
+      ],
+      [
+        62.82,
+        93.09
+      ],
+      [
+        61.27,
+        75.18
+      ],
+      [
+        83.0,
+        75.91
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 163.63636364,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        1188,
+        396,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        1296,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 112
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 11,
+    "artwork_id": "sluice-b-west-twelve-10",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        62.5,
+        24.0
+      ],
+      "nose": [
+        26.0,
+        52.0
+      ],
+      "jaw": [
+        91.09,
+        48.55
+      ],
+      "eye_near": [
+        52.0,
+        46.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        66.91,
+        93.55
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        52.55,
+        24.0
+      ],
+      [
+        72.45,
+        24.0
+      ],
+      [
+        86.55,
+        34.0
+      ],
+      [
+        91.09,
+        48.55
+      ],
+      [
+        86.91,
+        62.0
+      ],
+      [
+        67.36,
+        70.55
+      ],
+      [
+        42.64,
+        70.0
+      ],
+      [
+        19.45,
+        63.0
+      ],
+      [
+        36.0,
+        43.55
+      ],
+      [
+        32.55,
+        52.0
+      ],
+      [
+        52.0,
+        46.0
+      ],
+      [
+        29.91,
+        61.36
+      ],
+      [
+        82.91,
+        81.09
+      ],
+      [
+        66.91,
+        93.55
+      ],
+      [
+        62.64,
+        76.09
+      ],
+      [
+        83.0,
+        75.45
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 171.81818182,
+    "original": {
+      "image": "art/source/sluice-b-west-twelve-pose-drawings-v1.png",
+      "crop": [
+        1584,
+        396,
+        396,
+        396
+      ],
+      "prompt": "art/source/sluice-b-west-twelve-pose-drawings-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        1440,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 88
+  },
+  {
+    "corner": 2,
+    "turn": "south-to-west",
+    "pose": 12,
+    "artwork_id": "sluice-b-west-existing",
+    "socket": [
+      82,
+      83
+    ],
+    "landmarks": {
+      "crown": [
+        62.5,
+        24.0
+      ],
+      "nose": [
+        30.0,
+        54.0
+      ],
+      "jaw": [
+        92.0,
+        49.0
+      ],
+      "eye_near": [
+        55.0,
+        48.0
+      ],
+      "eye_far": null,
+      "triangle": [
+        71.0,
+        94.0
+      ],
+      "knot": null
+    },
+    "visibility": {
+      "triangle": "visible",
+      "knot": "occluded"
+    },
+    "warp_points": [
+      [
+        53.0,
+        24.0
+      ],
+      [
+        72.0,
+        24.0
+      ],
+      [
+        87.0,
+        34.0
+      ],
+      [
+        92.0,
+        49.0
+      ],
+      [
+        86.0,
+        62.0
+      ],
+      [
+        66.0,
+        71.0
+      ],
+      [
+        39.0,
+        70.0
+      ],
+      [
+        22.0,
+        63.0
+      ],
+      [
+        36.0,
+        44.0
+      ],
+      [
+        33.0,
+        52.0
+      ],
+      [
+        55.0,
+        48.0
+      ],
+      [
+        29.0,
+        60.0
+      ],
+      [
+        82.0,
+        82.0
+      ],
+      [
+        71.0,
+        94.0
+      ],
+      [
+        64.0,
+        77.0
+      ],
+      [
+        83.0,
+        75.0
+      ]
+    ],
+    "nose_note": "Visible nostril midpoint, or near nostril alone when its counterpart is covered",
+    "nose_observation": "midpoint",
+    "uniform_scale": 1.0,
+    "translation": [
+      0,
+      0
+    ],
+    "gaze_degrees": 180.0,
+    "original": {
+      "image": "art/source/sluice-b-south-west-head-turn-v1.png",
+      "crop": [
+        1614,
+        0,
+        558,
+        724
+      ],
+      "prompt": "art/source/sluice-b-south-west-head-turn-v1-prompt.txt"
+    },
+    "cloth": {
+      "triangle": "right",
+      "knot": "left"
+    },
+    "registered_source": {
+      "image": "art/runtime/sluice-b-west-twelve-poses-v1.png",
+      "crop": [
+        1584,
+        0,
+        144,
+        152
+      ],
+      "socket": [
+        82,
+        83
+      ]
+    },
+    "outer_edge_inked_pixels": 0
+  }
+]

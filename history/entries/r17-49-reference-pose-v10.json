@@ -1,0 +1,25 @@
+{
+  "id": "r17-49-reference-pose-v10",
+  "order": "17.49",
+  "title": "Approved Twilight Forest v10",
+  "summary": "Reduced the wall-shadow opacity and received approval for the fixed Twilight Forest arena.",
+  "details": [
+    "This page retains every available capture with this matched-pose version suffix. The camera, arena crop and grid scale allow comparison with the first illustration.",
+    "The measured illustration layout is a visual comparison setup. Its food coordinates and curved route are distinct from the cell-centered placements required by the later moving study.",
+    "Alexandre approved this fixed scene on November 28, 2026. The final wall pass applies 86% of the preceding shadow opacity while retaining its footprint and southward reach.",
+    "The approval covers the still scene, materials, pose and visual settings. Motion, other head directions, short bodies, actual gameplay and Web/mobile behavior require their own verification and review."
+  ],
+  "status": "approved-fixed-reference",
+  "date": "2026-11-28",
+  "date_note": "Approved on November 28, 2026; the approval applies to the fixed scene only.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/reference-pose/*-v10.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

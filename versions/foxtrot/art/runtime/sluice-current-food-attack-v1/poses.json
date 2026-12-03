@@ -1,0 +1,178 @@
+{
+  "version": 1,
+  "source": "sluice-current-heads-v2",
+  "source_atlas": "art/source/sluice-current-food-attack-grid-v1.png",
+  "atlas_order": [
+    "up",
+    "up-right",
+    "right",
+    "down-right",
+    "down",
+    "down-left",
+    "left",
+    "up-left"
+  ],
+  "directions": {
+    "up": {
+      "texture": "up-head-attack.png",
+      "size": [
+        90,
+        101
+      ],
+      "heading": [
+        0,
+        -1
+      ],
+      "socket": [
+        44,
+        51
+      ],
+      "attack_visible": false,
+      "attack_patch": null
+    },
+    "up-right": {
+      "texture": "up-right-head-attack.png",
+      "size": [
+        88,
+        104
+      ],
+      "heading": [
+        0.7071,
+        -0.7071
+      ],
+      "socket": [
+        34,
+        58
+      ],
+      "attack_visible": false,
+      "attack_patch": null
+    },
+    "right": {
+      "texture": "right-head-attack.png",
+      "size": [
+        145,
+        152
+      ],
+      "heading": [
+        1,
+        0
+      ],
+      "socket": [
+        90,
+        81
+      ],
+      "attack_visible": true,
+      "attack_patch": [
+        118,
+        59,
+        137,
+        75
+      ]
+    },
+    "down-right": {
+      "texture": "down-right-head-attack.png",
+      "size": [
+        145,
+        152
+      ],
+      "heading": [
+        0.7071,
+        0.7071
+      ],
+      "socket": [
+        97,
+        86
+      ],
+      "attack_visible": true,
+      "attack_patch": [
+        117,
+        65,
+        141,
+        85
+      ]
+    },
+    "down": {
+      "texture": "down-head-attack.png",
+      "size": [
+        144,
+        152
+      ],
+      "heading": [
+        0,
+        1
+      ],
+      "socket": [
+        54,
+        100
+      ],
+      "attack_visible": true,
+      "attack_patch": [
+        46,
+        85,
+        68,
+        105
+      ]
+    },
+    "down-left": {
+      "texture": "down-left-head-attack.png",
+      "size": [
+        144,
+        152
+      ],
+      "heading": [
+        -0.7071,
+        0.7071
+      ],
+      "socket": [
+        47,
+        86
+      ],
+      "attack_visible": true,
+      "attack_patch": [
+        17,
+        73,
+        39,
+        94
+      ]
+    },
+    "left": {
+      "texture": "left-head-attack.png",
+      "size": [
+        144,
+        152
+      ],
+      "heading": [
+        -1,
+        0
+      ],
+      "socket": [
+        54,
+        83
+      ],
+      "attack_visible": true,
+      "attack_patch": [
+        7,
+        69,
+        36,
+        93
+      ]
+    },
+    "up-left": {
+      "texture": "up-left-head-attack.png",
+      "size": [
+        94,
+        95
+      ],
+      "heading": [
+        -0.7071,
+        -0.7071
+      ],
+      "socket": [
+        52,
+        58
+      ],
+      "attack_visible": false,
+      "attack_patch": null
+    }
+  }
+}

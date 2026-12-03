@@ -1,0 +1,57 @@
+{
+  "id": "r24-30-bandana-assembled-concepts-v3",
+  "order": "24.30",
+  "title": "Compare supported bandana placements before directional sprite production",
+  "summary": "Preview a compact upper-back triangle and a fixed-flank triangle, preserving earlier assembled hanging-bib studies across the 32 retained head-view slots.",
+  "details": [
+    "Alexandre rejected the mixed generated placements: the vertical triangle appeared above the head, knot placement changed sides or suggested two knots, and the garment disappeared. The final requested constraint is one side triangle usually covering cream, exactly one knot on the opposite side, fitted sprites for the head directions and actual motion checks. Concept bytes and their original limitations remain preserved.",
+    "Alexandre first rejected v2\u2019s directional placement and requested the knot over the neck, triangle underneath, with a fitted garment drawing for each head sprite and an assembled multi-position preview. The task rendered all 32 retained bare head/neck/body targets at the current 48px grid, then used the built-in image-generation tool for an eight-direction overview and four eight-pose assembled concept sheets. All raw outputs and exact prompts are preserved, with intended head IDs/angles recorded separately from approximate generated yaw.",
+    "During concept work Alexandre questioned whether the hanging bib would look natural and suggested a triangle above the body or on one side. A matched East/South/West/North comparison now shows the upper-back triangle in its top row and a supported fixed-right-flank triangle in its bottom row. The current recommendation is a compact upper-back panel, with its point following the body toward the tail, because it rests on the body and reads in every direction. This is a recommendation for review, not a user-approved final placement. The flank alternative naturally disappears when its side turns away rather than being mirrored into view.",
+    "Independent static review confirms readable garment hierarchy and no obvious eye/mouth crossing in the initial assembled views. It flagged an abrupt 240\u2192247.5degree rear transition in sheet 3; a targeted second generation narrows the exposed bib and retains a small ventral edge. Bow registration remains unresolved. The later upper-back option is clearer and better supported, while the flank option is consistent with near/far occlusion in East/West/North but concealed in South. The upper-back South pose needs clearer flat folds/contact to avoid a pointed-hat reading, and North needs one explicit knot landmark rather than two apparent ties.",
+    "These are concept images. Generation repaints some heads, eyes, cream shapes and scale clusters; exact original pixels and fine yaw spacing are not established. Some adjacent intended headings appear almost identical. Nearest-only density previews calibrate each 4\u00d72 sheet to 192px cells and offer a 2\u00d7 enlargement. They do not establish production masks, registration or native pixel identity. The retained 127.5-degree head study gets a concept slot but remains omitted from runtime selection.",
+    "Final checks validate 26 PNG artifacts and SHA256 provenance, visible snake content in all 32 montage cells and unchanged bandana class, hem shader, rig, map controls/arena and export preset. The original calibration montage failed because RGB source sheets were blitted into RGBA; its source/log/output are retained. Corrected v2 previews convert to RGBA8 and pass content checks. Native macOS Godot 4.6.3 Compatibility / M1 Pro supplied the bare references. No runtime implementation, cloth extraction, animation-continuity proof, gameplay or Web/phone check is claimed. V2\u2019s history status is marked rejected without changing archived bytes. No commit, push, deployment or external message was performed."
+  ],
+  "status": "rejected",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/art/source/round-59-bandana-masters",
+    "epsilon/art/previews/round-59-bandana-masters",
+    "epsilon/art/previews/round-59-bandana-masters/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png"
+  ],
+  "related": [
+    {
+      "label": "Upper-back triangle / fixed-flank triangle comparison",
+      "path": "epsilon/art/previews/round-59-bandana-masters/placement-options-nearest2x-v1.png"
+    },
+    {
+      "label": "Concept review and exact prompts",
+      "path": "epsilon/art/previews/round-59-bandana-masters/README.md"
+    },
+    {
+      "label": "Earlier 32 hanging-bib concept slots",
+      "path": "epsilon/art/previews/round-59-bandana-masters/all32-concepts-native-density-v2.png"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --path epsilon --script /tmp/make-bandana-masters-ref.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/bandana-overview-ref.gd",
+      "Built-in image_gen.imagegen: seven exact prompts saved with all original generated PNG outputs",
+      "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/calibrate-bandana-concepts.gd (RGB/RGBA montage failed; retained)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/calibrate-bandana-concepts-v2.gd (RGBA8 conversion and32cell-content checks pass)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/bandana-placement-options.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/preview-bandana-options.gd",
+      "Python PNG-header/dimension/SHA256 verification of26artifacts and comparison of6runtime files against original factory baseline",
+      "Independent static visual review of overview, all32initial slots, sheet3v2 and upper-back/fixed-flank alternatives",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-bandana-direction-concepts-v3"
+    ],
+    "outcome": "PASS concept provenance,32 cell-content montage,26 PNG artifacts,6 unchanged runtime sources and independent static fit review. Earlier failed montage is retained; final v2 previews pass. Generated anatomy, exact yaw, registration, knot motion, artistic approval and platform behavior remain unverified. Upper-back is the current recommendation; no final placement or runtime replacement is approved."
+  }
+}

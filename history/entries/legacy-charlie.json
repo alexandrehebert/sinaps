@@ -1,0 +1,28 @@
+{
+  "id": "legacy-charlie",
+  "order": "00.03",
+  "title": "Charlie: intermediate sprite baseline",
+  "summary": "Preserve Charlie's surviving sprite set, including modular walls and portal transit pieces.",
+  "details": [
+    "Charlie contains individual snake, fruit and portal sprites, header artwork and a favicon. Its surviving set also includes wall-section and wall-corner images.",
+    "This is an imported baseline from the intermediate prototype. It preserves the files available today without claiming an exact before-and-after history for their original development.",
+    "The earlier snake identity and portal idea remain useful references. Current bandana customization, fitted anatomy, grid registration and rendering are tracked in Epsilon's later entries."
+  ],
+  "status": "legacy-input",
+  "date": null,
+  "date_note": "Exact artwork and intermediate revision dates were not retained; placement follows the repository's version sequence.",
+  "include": [
+    "charlie/public/static/**"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Project versions",
+      "path": "README.md"
+    },
+    {
+      "label": "Current game design",
+      "path": "epsilon/GAME-DESIGN.md"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "r24-26-food-style-snake-outline-v3",
+  "order": "24.26",
+  "title": "Match the whole snake outline to the food renderer",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "summary": "Apply the food’s outer plum silhouette ink to Charlie’s entire head, neck, body and rounded tail cap, with a heavier underside.",
+  "details": [
+    "The previous whole-snake pass drew a uniform green line inside the silhouette. Comparison against food and the first artwork showed why it felt thinner: food adds outer plum ink behind its existing paint and reinforces the lower edge. The user requested that same food treatment across the whole snake. The current CanvasGroup shader now uses the food algorithm: alpha cutoff 0.55, four cardinal neighbors, one native pixel of exterior ink, shared plum #211426, opacity 0.60 on top/sides and 0.84 underneath, composited behind the original assembled paint.",
+    "ArenaRaster names its existing food tint/cutoff/opacity constants; their original values and food rendering behavior are unchanged. The snake rig binds those exact constants to its shared outline material. Combined head/body alpha prevents an internal collar and covers the muzzle, crown, jaw, flexible body and terminal rounded cap. Source artwork, head/body surface shaders, tail profile and occupied movement path are preserved. Existing partially transparent head paint is retained rather than thresholding or repainting the source artwork. The added outer alpha is intentional, replacing the prior inside-only contour.",
+    "Native old/new pairs show the previous inner contour on the left and food-style border on the right. Nineteen poses cover six directions, both turn senses and one/two/ten-cell examples, with focused 6x head and cap views, full map captures and 32-heading sheets. A native CPU oracle calls the actual food silhouette_ink function on the assembled paint at every sampled heading and compares its paint-over-ink result to the shader. Maximum alpha error is 0.002661 and RGB error 0.002052, both below one RGBA8 byte. Across 32 headings, 9,985 pixels gain border coverage, including 1,609 in the leading-head region and 728 around the cap; every heading has explicit head and tail additions. Zero core-paint changes and zero changes outside the food recipe are recorded.",
+    "All 18 required Godot suites and the current map regression pass: 226,887 checks, 495 poses and 204,435 triangles. Exact native pause and owned runtime hashes pass. Independent read-only review found no blocker and confirmed food algorithm parity. Seventy protected artwork/surface/tail/path files match the initial task baseline. A broader initial preservation guard detected a concurrent map_shadow.gd update; shadow ownership is left to that chat, and the food oracle hides shadows. Artistic approval, Web/phone acceptance and the deferred jaw/belly surface correction remain open."
+  ],
+  "include": [
+    "epsilon/presentation/arena/arena_raster.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/whole_snake_outline.gdshader",
+    "epsilon/tests/capture_food_style_snake_outline.gd",
+    "epsilon/art/previews/round-56-food-style-snake-outline",
+    "epsilon/art/previews/round-56-food-style-snake-outline/README.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PLAN.md"
+  ],
+  "related": [
+    {
+      "label": "Previous inner whole-snake contour",
+      "path": "history/changes/r24-25-whole-snake-outline-v2.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_food_style_snake_outline.gd > epsilon/art/previews/round-56-food-style-snake-outline/native-v1.txt 2>&1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-56-food-style-snake-outline/engine-checks-v1 epsilon/tools/check_godot.sh > epsilon/art/previews/round-56-food-style-snake-outline/engine-suite-v1.txt 2>&1",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-56-food-style-snake-outline/map-integration-check.gd -- --revision=food-outline-v3 > epsilon/art/previews/round-56-food-style-snake-outline/map-integration-v3.txt 2>&1",
+      "python3 epsilon/art/previews/round-56-food-style-snake-outline/check_protected_sources.py",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-food-outline-v3"
+    ],
+    "outcome": "PASS all 18 required Godot suites, current map regression, 19 native comparison poses, 32-heading actual food-function oracle, head/tail exterior additions, exact core paint and pause, protected-source hashes and independent review. Native macOS Compatibility renderer on Apple M1 Pro. The outer alpha intentionally grows by the food border. Original partially transparent head paint remains intact; artistic approval and Web/phone acceptance remain open. PASS history build and scoped factory gate: all 62 changed maintained file states covered; immutable hashes, media, generated pages and documentation links verified. The initial gate waited for a concurrent tail-motion review document and passed once that file was present."
+  }
+}

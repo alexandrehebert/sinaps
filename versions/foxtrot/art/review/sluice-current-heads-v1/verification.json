@@ -1,0 +1,52 @@
+{
+  "down-left": {
+    "matched_live_frames": 214,
+    "directions": [
+      "down",
+      "down-left",
+      "left"
+    ],
+    "changed_pixels_outside_head_and_bandana": 0,
+    "tail_clearance_pixels": 7.0
+  },
+  "down-right": {
+    "matched_live_frames": 214,
+    "directions": [
+      "down",
+      "down-right",
+      "right"
+    ],
+    "changed_pixels_outside_head_and_bandana": 0,
+    "tail_clearance_pixels": 7.0
+  },
+  "right-down": {
+    "matched_live_frames": 214,
+    "directions": [
+      "right",
+      "down-right",
+      "down"
+    ],
+    "changed_pixels_outside_head_and_bandana": 0,
+    "tail_clearance_pixels": 7.0
+  },
+  "left-down": {
+    "matched_live_frames": 214,
+    "directions": [
+      "left",
+      "down-left",
+      "down"
+    ],
+    "changed_pixels_outside_head_and_bandana": 0,
+    "tail_clearance_pixels": 7.0
+  },
+  "left-up": {
+    "matched_live_frames": 214,
+    "directions": [
+      "left",
+      "up-left",
+      "up"
+    ],
+    "changed_pixels_outside_head_and_bandana": 0,
+    "tail_clearance_pixels": 7.0
+  }
+}

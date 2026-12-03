@@ -1,0 +1,28 @@
+{
+  "id": "legacy-alpha",
+  "order": "00.01",
+  "title": "Alpha: original game artwork",
+  "summary": "Preserve the original game's custom artwork and editable image sources as legacy design inputs.",
+  "details": [
+    "The repository identifies Alpha as the original 2013 SINAPS game. Its custom image directory contains snake studies, heads, walls, fruit, portals, logos and interface artwork, alongside GIMP XCF source files.",
+    "This entry imports the surviving baseline. It does not attribute these assets to the current Epsilon production session or reconstruct revisions that are no longer stored. Third-party jQuery UI skin images are excluded from this custom artwork history.",
+    "The original game can inform Charlie's identity, but Epsilon's first illustration and approved Twilight Forest reference govern the current anatomy and rendering."
+  ],
+  "status": "legacy-input",
+  "date": null,
+  "date_note": "Alpha is identified as a 2013 game; exact artwork and revision dates were not retained.",
+  "include": [
+    "alpha/client/images/**"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Project versions",
+      "path": "README.md"
+    },
+    {
+      "label": "Current art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

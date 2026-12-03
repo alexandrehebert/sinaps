@@ -1,0 +1,33 @@
+{
+  "id": "legacy-zeta",
+  "order": "18.90",
+  "title": "Zeta: separate browser prototype asset snapshot",
+  "summary": "Preserve the separate Phaser workshop's byte-for-byte reuse of Epsilon artwork and its provenance manifest.",
+  "details": [
+    "Zeta is a separate Phaser and TypeScript browser prototype. Its workshop reuses fitted Charlie layers, Twilight Forest terrain and nine food assortments from Epsilon.",
+    "The reuse manifest describes a byte-preserving snapshot. At archival review, all 25 texture files match their declared Epsilon source bytes; two distinct texture roles use identical content. Shared history snapshots may therefore appear on both Epsilon and Zeta pages without duplicating stored bytes.",
+    "The manifests and food catalogue describe the bundled review assets. Reuse does not approve their art, create missing animations, or demonstrate completed Snake gameplay or phone verification. Epsilon remains the current project.",
+    "This entry records the separate prototype's surviving asset snapshot. It does not claim a new artistic iteration or reconstruct implementation steps without retained captures."
+  ],
+  "status": "separate-prototype",
+  "date": null,
+  "date_note": "Indexed separately after the Epsilon studies for navigation; this placement does not assert an exact creation date.",
+  "include": [
+    "zeta/public/assets/**"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Zeta overview",
+      "path": "zeta/README.md"
+    },
+    {
+      "label": "Zeta architecture and provenance",
+      "path": "zeta/ARCHITECTURE.md"
+    },
+    {
+      "label": "Current Epsilon roadmap",
+      "path": "epsilon/PLAN.md"
+    }
+  ]
+}

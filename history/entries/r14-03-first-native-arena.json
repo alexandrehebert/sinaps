@@ -1,0 +1,25 @@
+{
+  "id": "r14-03-first-native-arena",
+  "order": "14.03",
+  "title": "First native 14 × 12 arena",
+  "summary": "Built a Godot arena with walls, grid guides, directional shadow views and a measured crop of the first illustration.",
+  "details": [
+    "The first illustration has an estimated 36 px cell pitch. The comparison scales its whole gameplay crop by 48 ÷ 36 using nearest-neighbor sampling, while Godot uses native 48 px cells.",
+    "The archived captures include the initial wall kit, normal and guide views, shadow direction variants and a shadow-disabled view. This first board was still visibly different from the desired original materials."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-14-arena/bricks/**/*",
+    "epsilon/art/exports/arena-review-v1/**/*",
+    "epsilon/art/previews/round-14-arena/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

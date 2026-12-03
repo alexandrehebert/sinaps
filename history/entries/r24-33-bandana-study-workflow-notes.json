@@ -1,0 +1,30 @@
+{
+  "id": "r24-33-bandana-study-workflow-notes",
+  "order": "24.33",
+  "title": "Record the assembled-cloth study workflow and review limits",
+  "summary": "Preserve the static study review guide and researched game/sprite references alongside the v5 concept delivery.",
+  "date": "2026-11-30",
+  "status": "documented",
+  "details": [
+    "Record the concept review guide and researched workflow notes as immutable Markdown snapshots. The artwork delivery remains in r24-32; this companion record preserves its newly written explanatory sources without changing any previously frozen artifact binding.",
+    "The notes distinguish official game visual references from documented tool capabilities, generated static studies from registered production frames, and attachment checks from artistic acceptance. V4 remains rejected visually and unchanged in the live map. No new artwork, code or engine behavior is introduced by this documentation record."
+  ],
+  "include": [
+    "epsilon/art/previews/round-61-bandana-study/README.md",
+    "epsilon/art/previews/round-61-bandana-study/game-references-v1.md"
+  ],
+  "related": [
+    {
+      "label": "Assembled concept study",
+      "path": "history/changes/r24-32-bandana-assembled-cloth-study-v5.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 epsilon/art/previews/round-61-bandana-study/verify-study.py",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-bandana-assembled-study-v5"
+    ],
+    "outcome": "Concept integrity/readback checks and 1,537 protected runtime states pass. Documentation source snapshots and live links checked by the final history/factory gate. No motion or artistic approval claimed."
+  }
+}

@@ -1,0 +1,653 @@
+{
+	"approved_east_bounds_px": [
+		64,
+		43
+	],
+	"asset_notes": "Exact approved East head at native size plus 31 drawn head-only directions. Skull sockets are registered on opaque posterior scale pixels. Jaw inserts are produced from the visible cream lower jaw.",
+	"source_sheets": [
+		"turnaround-24-v1.png",
+		"occlusion-8-v1.png"
+	],
+	"views": [
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.0,
+			"closed": "e-closed.png",
+			"id": "e",
+			"mouth": [
+				111.0,
+				80.0
+			],
+			"open": "e-open.png",
+			"socket": [
+				59.0,
+				81.0
+			],
+			"source_frame": 0,
+			"source_sheet": "approved East"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.261799387799149,
+			"closed": "view-030-closed.png",
+			"id": "view-030",
+			"mouth": [
+				101.0,
+				81.0
+			],
+			"open": "view-030-open.png",
+			"socket": [
+				63.0,
+				70.0
+			],
+			"source_frame": 1,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.523598775598299,
+			"closed": "view-060-closed.png",
+			"id": "view-060",
+			"mouth": [
+				100.0,
+				82.0
+			],
+			"open": "view-060-open.png",
+			"socket": [
+				67.0,
+				62.0
+			],
+			"source_frame": 2,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.785398163397448,
+			"closed": "view-090-closed.png",
+			"id": "view-090",
+			"mouth": [
+				100.0,
+				84.0
+			],
+			"open": "view-090-open.png",
+			"socket": [
+				72.0,
+				55.0
+			],
+			"source_frame": 0,
+			"source_sheet": "occlusion"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.916297857297023,
+			"closed": "view-105-closed.png",
+			"id": "view-105",
+			"mouth": [
+				99.0,
+				84.0
+			],
+			"open": "view-105-open.png",
+			"socket": [
+				75.0,
+				52.0
+			],
+			"source_frame": 3,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.0471975511966,
+			"closed": "view-120-closed.png",
+			"id": "view-120",
+			"mouth": [
+				98.0,
+				84.0
+			],
+			"open": "view-120-open.png",
+			"socket": [
+				79.0,
+				50.0
+			],
+			"source_frame": 1,
+			"source_sheet": "occlusion"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.17809724509617,
+			"closed": "view-135-closed.png",
+			"id": "view-135",
+			"mouth": [
+				98.0,
+				85.0
+			],
+			"open": "view-135-open.png",
+			"socket": [
+				83.0,
+				48.0
+			],
+			"source_frame": 4,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.30899693899575,
+			"closed": "view-150-closed.png",
+			"id": "view-150",
+			"mouth": [
+				97.0,
+				84.0
+			],
+			"open": "view-150-open.png",
+			"socket": [
+				87.0,
+				46.0
+			],
+			"source_frame": 5,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.5707963267949,
+			"closed": "view-180-closed.png",
+			"id": "view-180",
+			"mouth": [
+				96.0,
+				85.0
+			],
+			"open": "view-180-open.png",
+			"socket": [
+				96.0,
+				45.0
+			],
+			"source_frame": 6,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.70169602069447,
+			"closed": "view-195-closed.png",
+			"id": "view-195",
+			"mouth": [
+				95.0,
+				85.0
+			],
+			"open": "view-195-open.png",
+			"socket": [
+				100.0,
+				45.0
+			],
+			"source_frame": 2,
+			"source_sheet": "occlusion"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.83259571459405,
+			"closed": "view-210-closed.png",
+			"id": "view-210",
+			"mouth": [
+				95.0,
+				84.0
+			],
+			"open": "view-210-open.png",
+			"socket": [
+				105.0,
+				46.0
+			],
+			"source_frame": 7,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.0943951023932,
+			"closed": "view-240-closed.png",
+			"id": "view-240",
+			"mouth": [
+				93.0,
+				84.0
+			],
+			"open": "view-240-open.png",
+			"socket": [
+				113.0,
+				50.0
+			],
+			"source_frame": 8,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.22529479629277,
+			"closed": "view-255-closed.png",
+			"id": "view-255",
+			"mouth": [
+				93.0,
+				84.0
+			],
+			"open": "view-255-open.png",
+			"socket": [
+				117.0,
+				52.0
+			],
+			"source_frame": 3,
+			"source_sheet": "occlusion"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.35619449019234,
+			"closed": "view-270-closed.png",
+			"id": "view-270",
+			"mouth": [
+				92.0,
+				84.0
+			],
+			"open": "view-270-open.png",
+			"socket": [
+				120.0,
+				55.0
+			],
+			"source_frame": 9,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.61799387799149,
+			"closed": "view-300-closed.png",
+			"id": "view-300",
+			"mouth": [
+				92.0,
+				82.0
+			],
+			"open": "view-300-open.png",
+			"socket": [
+				125.0,
+				62.0
+			],
+			"source_frame": 10,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.87979326579064,
+			"closed": "view-330-closed.png",
+			"id": "view-330",
+			"mouth": [
+				91.0,
+				81.0
+			],
+			"open": "view-330-open.png",
+			"socket": [
+				129.0,
+				70.0
+			],
+			"source_frame": 11,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 3.14159265358979,
+			"closed": "view-360-closed.png",
+			"id": "view-360",
+			"mouth": [
+				91.0,
+				80.0
+			],
+			"open": "view-360-open.png",
+			"socket": [
+				130.0,
+				79.0
+			],
+			"source_frame": 12,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 3.40339204138894,
+			"closed": "view-390-closed.png",
+			"id": "view-390",
+			"mouth": [
+				91.0,
+				79.0
+			],
+			"open": "view-390-open.png",
+			"socket": [
+				129.0,
+				88.0
+			],
+			"source_frame": 13,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 3.66519142918809,
+			"closed": "view-420-closed.png",
+			"id": "view-420",
+			"mouth": [
+				92.0,
+				77.0
+			],
+			"open": "view-420-open.png",
+			"socket": [
+				125.0,
+				96.0
+			],
+			"source_frame": 14,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 3.92699081698724,
+			"closed": "view-450-closed.png",
+			"id": "view-450",
+			"mouth": [
+				92.0,
+				76.0
+			],
+			"open": "view-450-open.png",
+			"socket": [
+				120.0,
+				103.0
+			],
+			"source_frame": 15,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.05789051088682,
+			"closed": "view-465-closed.png",
+			"id": "view-465",
+			"mouth": [
+				93.0,
+				76.0
+			],
+			"open": "view-465-open.png",
+			"socket": [
+				117.0,
+				106.0
+			],
+			"source_frame": 7,
+			"source_sheet": "occlusion"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.18879020478639,
+			"closed": "view-480-closed.png",
+			"id": "view-480",
+			"mouth": [
+				93.0,
+				76.0
+			],
+			"open": "view-480-open.png",
+			"socket": [
+				113.0,
+				108.0
+			],
+			"source_frame": 16,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.31968989868597,
+			"closed": "view-495-closed.png",
+			"id": "view-495",
+			"mouth": [
+				94.0,
+				75.0
+			],
+			"open": "view-495-open.png",
+			"socket": [
+				109.0,
+				110.0
+			],
+			"source_frame": 6,
+			"source_sheet": "occlusion"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.45058959258554,
+			"closed": "view-510-closed.png",
+			"id": "view-510",
+			"mouth": [
+				95.0,
+				75.0
+			],
+			"open": "view-510-open.png",
+			"socket": [
+				105.0,
+				110.0
+			],
+			"source_frame": 17,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.71238898038469,
+			"closed": "view-540-closed.png",
+			"id": "view-540",
+			"mouth": [
+				96.0,
+				75.0
+			],
+			"open": "view-540-open.png",
+			"socket": [
+				96.0,
+				111.0
+			],
+			"source_frame": 18,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.97418836818384,
+			"closed": "view-570-closed.png",
+			"id": "view-570",
+			"mouth": [
+				97.0,
+				75.0
+			],
+			"open": "view-570-open.png",
+			"socket": [
+				88.0,
+				111.0
+			],
+			"source_frame": 5,
+			"source_sheet": "occlusion"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.10508806208341,
+			"closed": "view-585-closed.png",
+			"id": "view-585",
+			"mouth": [
+				98.0,
+				75.0
+			],
+			"open": "view-585-open.png",
+			"socket": [
+				83.0,
+				110.0
+			],
+			"source_frame": 19,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.23598775598299,
+			"closed": "view-600-closed.png",
+			"id": "view-600",
+			"mouth": [
+				98.0,
+				76.0
+			],
+			"open": "view-600-open.png",
+			"socket": [
+				79.0,
+				108.0
+			],
+			"source_frame": 4,
+			"source_sheet": "occlusion"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.36688744988256,
+			"closed": "view-615-closed.png",
+			"id": "view-615",
+			"mouth": [
+				99.0,
+				76.0
+			],
+			"open": "view-615-open.png",
+			"socket": [
+				75.0,
+				105.0
+			],
+			"source_frame": 20,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.49778714378214,
+			"closed": "view-630-closed.png",
+			"id": "view-630",
+			"mouth": [
+				100.0,
+				76.0
+			],
+			"open": "view-630-open.png",
+			"socket": [
+				73.0,
+				101.0
+			],
+			"source_frame": 21,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.75958653158129,
+			"closed": "view-660-closed.png",
+			"id": "view-660",
+			"mouth": [
+				100.0,
+				77.0
+			],
+			"open": "view-660-open.png",
+			"socket": [
+				67.0,
+				95.0
+			],
+			"source_frame": 22,
+			"source_sheet": "turnaround"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 6.02138591938044,
+			"closed": "view-690-closed.png",
+			"id": "view-690",
+			"mouth": [
+				101.0,
+				79.0
+			],
+			"open": "view-690-open.png",
+			"socket": [
+				63.0,
+				88.0
+			],
+			"source_frame": 23,
+			"source_sheet": "turnaround"
+		}
+	]
+}

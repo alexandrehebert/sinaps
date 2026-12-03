@@ -1,0 +1,24 @@
+{
+  "id": "r17-04-actor-pixels-v1",
+  "order": "17.04",
+  "title": "Actor pixel density comparison — v1",
+  "summary": "Compared food and Charlie against the wall material to address the impression of smooth assets pasted onto pixel-art terrain.",
+  "details": [
+    "Pixel art here means deliberate visible pixel clusters and controlled tone changes, not blur. The user selected the walls as the strongest material reference.",
+    "The before image and first actor pixel study remain together so the texture-density decision can be reviewed at matching scale."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/actor-pixels/*-v1.png",
+    "epsilon/art/previews/round-17-arena/actor-pixels/assemble.swift"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

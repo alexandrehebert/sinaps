@@ -1,0 +1,26 @@
+{
+  "id": "r09-03-ice-food-v1",
+  "order": "09.03",
+  "title": "Ice food set v1",
+  "summary": "Added eight distinct foods for the Ice biome.",
+  "details": [
+    "Silver fish, pink shrimp, frost moth, tundra vole, ivory grub, lingonberry, cloudberry and frost crab.",
+    "The source sheet uses a transparent four-column by two-row arrangement. The archived atlas, individual sprites and calculated-grid review record the export for this version.",
+    "This is fixed food artwork for visual review. Biome terrain integration, idle movement and artistic approval are separate milestones."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/ice/*-v1.*",
+    "epsilon/art/previews/round-09-biome-food/ice/food-check-v1.png",
+    "epsilon/art/exports/ice-food-v1/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

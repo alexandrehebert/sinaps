@@ -1,0 +1,47 @@
+{
+  "id": "r23-01-magical-portal-centers",
+  "order": "23.01",
+  "title": "Magical blue and orange portal centers",
+  "summary": "Add visible depth-filled magical energy inside the existing stone portals, as separate static layers prepared for later animation.",
+  "details": [
+    "The active blue and orange portals now have a dark receding center, a luminous oval edge and curved inner energy ripples, following the first mechanism canvas. Built-in ImageGen supplies a new untouched two-field master with the exact prompt and reference paths preserved. Swift crops, uniformly fits and clips each field to the existing transparent aperture, then composes it beneath the unchanged stone artwork. The inactive states remain dormant.",
+    "Both fields share the existing 144 by 128 px canvas, anchor and threshold [72,110]. Their actual painted energy fit is 53 by 69 px. Export the energy layer, aperture mask and filled review composite separately. The scene selects the new composite for the two active states only. All 114 existing mechanism exports and metadata files remain byte-identical to the task-start hashes; stone apertures, rear/front lips and transit masks remain authoritative. Animation later changes the energy phase without moving the stone, registration or clipping geometry; reduced motion freezes one phase.",
+    "Focused Godot checks and the existing 72-food/20-mechanism integration suite pass, as do native clean and guide captures at 48 px world-cell scale. Independent visual inspection and PNG decoding confirm filled centers, aperture-only binary alpha, 2810 blue and 2811 orange energy pixels, exact stone composition and fixed registration. The full regression rerun passes fourteen suites, but its fifteenth rig check cannot complete while concurrent snake work removes cloth_mesh and its test still accesses that property. The runner was interrupted after the repeated errors, and that unmodified-work blocker is retained in the report. An earlier run caught the concurrent Web scene/test between revisions; that check passes in the rerun.",
+    "New art remains review-pending. This iteration prepares one static warp key pose per color and a future layer-order contract; energy animation, full-body portal traversal, other painted directions, packaged exports and phone verification remain pending. No snake or Web sources were modified, and no commit, push or deployment was performed."
+  ],
+  "date": "2026-11-28",
+  "status": "review-pending",
+  "include": [
+    "epsilon/art/source/round-23-portal-warp",
+    "epsilon/art/exports/portal-warp-v1",
+    "epsilon/art/previews/round-23-portal-warp",
+    "epsilon/art/previews/round-23-portal-warp/README.md",
+    "epsilon/presentation/preproduction_review.gd",
+    "epsilon/tests/test_portal_warp.gd",
+    "epsilon/data/design/mechanism-art-v1.json",
+    "epsilon/art/manifest.json",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/GAME-DESIGN.md",
+    "epsilon/PLAN.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Portal warp review and recipes",
+      "path": "epsilon/art/previews/round-23-portal-warp/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "cd epsilon && swift -module-cache-path /tmp/sinaps-portal-warp art/source/round-23-portal-warp/pack.swift",
+      "epsilon/tools/godot.sh --headless --path epsilon --quit-after 600 --script res://tests/test_portal_warp.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --quit-after 600 --script res://tests/test_preproduction.gd",
+      "epsilon/tools/godot.sh --path epsilon --quit-after 600 --script res://tests/test_portal_warp.gd --audio-driver Dummy -- --capture",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-23-portal-warp/engine epsilon/tools/check_godot.sh",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-23-portal-warp/engine-final epsilon/tools/check_godot.sh",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session portal-warp-centers"
+    ],
+    "outcome": "Portal exporter, focused portal test, existing preproduction integration test, independent PNG/hash review and two native captures pass on macOS Godot 4.6.3. All 114 prior mechanism files remain unchanged. Fourteen full-suite checks pass; the fifteenth snake-rig check is incomplete because concurrent unmodified rig/test files disagree about removed cloth_mesh. The runner was interrupted after repeated errors. First full attempt encountered a transient concurrent Web mismatch, resolved in the rerun. History build, immutable coverage and the scoped factory gate pass. Energy animation, artistic approval, traversal and platform checks remain pending."
+  }
+}

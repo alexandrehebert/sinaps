@@ -1,0 +1,32 @@
+{
+  "id": "r24-21-charlie-grounded-tail-review-notes",
+  "order": "24.21.1",
+  "title": "Grounded-tail review guide and delivery evidence",
+  "summary": "Archive the maintained review guide with the tail correction’s final evidence.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "The tail correction is recorded in r24-21-charlie-grounded-tail-v1. Its initial directory include captured generated media, code and reports, but directory inclusion intentionally excludes Markdown. This supplemental record explicitly snapshots the maintained preview README without changing any frozen bindings in the preceding entry.",
+    "The README explains the original-art comparison, native before/after states, exact tail geometry, rejected first trial, final passing matrix, map checks and platform/artistic limits. Shared top-level guides are captured at their final integrated state. The first factory check identified this missing Markdown snapshot and temporary links to the concurrently authored shadow review; delivery waits for those links to resolve and reruns the complete gate."
+  ],
+  "include": [
+    "epsilon/art/previews/round-53-charlie-grounded-tail/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md"
+  ],
+  "related": [
+    {
+      "label": "Tail correction and native comparison",
+      "path": "history/changes/r24-21-charlie-grounded-tail-v1.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-grounded-tail-v1"
+    ],
+    "outcome": "Tail runtime verification is retained with the preceding entry: 18 required Godot suites, full 7,566-pose geometry matrix, map regression and native captures pass. This record covers the review guide omitted by directory include. Final delivery requires the history build and scoped factory gate; artistic approval and Web/phone checks remain open. PASS final history build and scoped factory gate: 136 pages, 5,254 immutable files, all 95 changed maintained states covered; immutable bindings, media, generated documents and documentation links checked."
+  }
+}

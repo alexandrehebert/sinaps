@@ -1,0 +1,25 @@
+{
+  "id": "r17-02-refined-wall-courses",
+  "order": "17.02",
+  "title": "Refined wall corners and stone courses",
+  "summary": "Repainted the small walls to improve abrupt cut edges and joins between caps and visible stone faces.",
+  "details": [
+    "The new master retains the single-cell, two-cell and corner footprints while making the stone courses meet more convincingly. The comparison sheets show the wall-kit revision alongside its native placement."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-17-arena/walls/refinement/**/*",
+    "epsilon/art/source/round-17-arena/walls/compare_refinement.swift",
+    "epsilon/art/exports/arena-review-v4/walls/*-v2.png",
+    "epsilon/art/previews/round-17-arena/engine-refined/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

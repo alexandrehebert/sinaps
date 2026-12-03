@@ -1,0 +1,70 @@
+{
+  "status": "passed",
+  "date": "2026-11-29",
+  "engine": "Godot 4.6.3 native macOS headless",
+  "command": "epsilon/tools/godot.sh --headless --path epsilon --quit-after 600 --script res://tests/test_snake_skin_cloth.gd",
+  "v1_boundary_measurement": {
+    "method": "Bisect each source-view switch on clockwise route without feeding; compare states about2 microseconds apart. Head moved about0.00016px.",
+    "command": "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/sinaps-v1-boundary.gd",
+    "observations": [
+      {
+        "from": "e",
+        "to": "se",
+        "time": 2.49787966430187,
+        "cloth_root_jump_px": 11.3536796569824,
+        "body_socket_jump_px": 12.2427673339844,
+        "body_end_jump_px": 12.242727342297,
+        "head_motion_px": 0.000164342185598798
+      },
+      {
+        "from": "se",
+        "to": "s",
+        "time": 2.71628379821777,
+        "cloth_root_jump_px": 14.8421449661255,
+        "body_socket_jump_px": 0.807403564453125,
+        "body_end_jump_px": 0.807272657702981,
+        "head_motion_px": 0.000155609726789407
+      },
+      {
+        "from": "s",
+        "to": "sw",
+        "time": 5.7120458817482,
+        "cloth_root_jump_px": 13.6136264801025,
+        "body_socket_jump_px": 1.738525390625,
+        "body_end_jump_px": 1.73831175456858,
+        "head_motion_px": 0.000164342185598798
+      }
+    ]
+  },
+  "v2_regressions": {
+    "view_boundary_states": 188,
+    "naked_dressed_states": 408,
+    "shared_skin_join_states": 183,
+    "largest_complete_cloth_mesh_vertex_step_px": 0.00095,
+    "largest_body_socket_step_px": 0.00037,
+    "view_boundary_interval_seconds": 4e-06,
+    "allowed_boundary_step_px": 0.02,
+    "routes": 3,
+    "initial_lengths_cells": [
+      1,
+      2,
+      3,
+      6
+    ],
+    "checks": [
+      "Actual canonical cloth topology, texture and UV are unchanged at head-view switches.",
+      "Skin cut and body UV do not depend on selected head painting.",
+      "Bare and dressed skin vertex, UV, color, triangle and head texture arrays are exactly equal.",
+      "Both independently rooted tips stay on the actual collar mesh at their UV-root neighborhoods.",
+      "GPU neck material distance decoded from RG matches body U at the common cut.",
+      "GPU neck cross-section row and local dorsal visibility match actual body vertex colors.",
+      "Existing skin material remains anchored throughout a held-tail growth step.",
+      "Pause and stationary hold preserve actual cloth and skin meshes.",
+      "Reduced motion suppresses secondary cloth motion and preserves skin."
+    ]
+  },
+  "limits": [
+    "Headless mesh/material checks do not establish native pixel coverage or visual approval.",
+    "Native macOS captures and videos are recorded separately by the coordinator."
+  ]
+}

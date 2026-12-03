@@ -1,0 +1,22 @@
+{
+  "id": "r13-04-head-comparison-v2",
+  "order": "13.04",
+  "title": "Directional head comparison — v2",
+  "summary": "Recorded a closer comparison of the new head proportions against the original artwork.",
+  "details": [
+    "This is a retained comparison revision, not evidence of another independently generated directional sprite set. It keeps the original and assembled anatomy visible together."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-13-directional/audit/comparison-head-detail-v2.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

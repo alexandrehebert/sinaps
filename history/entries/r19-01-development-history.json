@@ -1,0 +1,36 @@
+{
+  "id": "r19-01-development-history",
+  "order": "19.01",
+  "title": "Create the development history and main changelog",
+  "summary": "Turn screenshots into a browsable history with one page per retained change and immutable assets.",
+  "details": [
+    "The screenshots folder becomes history. Artwork, captures, videos, exact prompts, editable sources and reports are grouped by retained round and revision, with descriptions in English and one main changelog.",
+    "Every displayed asset is copied to a SHA-256-addressed snapshot. Identical bytes share storage. Later edits to working exports do not silently alter older pages.",
+    "The history tool records entries, rebuilds pages and checks hashes, links, media displays and source coverage. Future changes should be recorded as part of completing the work.",
+    "Older pages are reconstructed from surviving evidence. Missing dates, overwritten runtime exports and unrecorded revisions are identified explicitly.",
+    "Verification passed for all 82 pages and 807 immutable files, including complete source coverage, media displays and links. Five automated history regressions passed, covering later edits, deduplication, video fallback links, unrecorded files, corruption, removed working files and raw Markdown sources. The repository documentation link check passed as well."
+  ],
+  "status": "documentation",
+  "date": "2026-11-28",
+  "include": [
+    "history/tools/*.py",
+    "epsilon/art/exports/food-batch-validation.txt",
+    "epsilon/art/manifest.json",
+    "AGENTS.md",
+    "README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/art/README.md"
+  ],
+  "related": [
+    {
+      "label": "Project overview",
+      "path": "README.md"
+    },
+    {
+      "label": "Epsilon art library",
+      "path": "epsilon/art/README.md"
+    }
+  ],
+  "diagram": "flowchart LR\n  Working[Working artwork and captures] --> Entry[One change description]\n  Entry --> Snapshot[Immutable snapshots]\n  Snapshot --> Page[Change page with media]\n  Page --> Index[Main changelog]\n  Index --> Check[Hash and coverage checks]"
+}

@@ -1,0 +1,72 @@
+{
+  "id": "r24-17-charlie-east-turn-join-v1",
+  "order": "24.17",
+  "title": "Charlie consistent East turnaround source and gameplay head greens",
+  "summary": "Replace the older approved profile exception in motion with the retained turnaround\u2019s own East drawing and continuously match eligible head greens to the original gameplay artwork.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre supplied two screenshots showing a head-to-body pop and inconsistent greens during the return to East. Diagnosis identifies the exact \u22127.5\u00b0switch between view690(345\u00b0)from the drawn turnaround and e,the older approved profile. E has64\u00d743bounds/2020opaque pixels versus62\u00d737/1600for its neighbor; its extra lower-left cream lobe and different pigment make it look taller and disconnected. This is an intentional historical source exception in the packer, not random loader state. The user screenshots and source provenance are preserved.",
+    "Runtime East now derives from frame0 of the original24viewturnaround sheet, which the historical packer skipped when inserting the approved profile. Newhead_led_view_finish.gd uses the same0.55alpha trim and Lanczos64pxmaximum resampling convention as the existing exporter:source160\u00d797becomes64\u00d739 on160pxcanvas. The old approved East PNG,manifest,sourcesheets and source artwork are untouched. Neighboring drawings remain as before, with the earlier view255yaw-reversal omission preserved. No jaw clipping,face rotation,face crossfade or rigid painted neck is added.",
+    "Eligible green pigment receives a continuous per-view RGBgain targeting the actual gameplay head crop(1360,408,60,39),meanapproximately(.373,.505,.307). Target/viewmean ratios are clamped0.75\u20131.25 and blended85%toward target. This preserves shading variation without palette snapping and excludes alpha,amber eyes,cream jaw and dark ink. Existing crown elasticity and rear-skull body feather remain. Body26pxwidth,head48pxmax,6px/32pxlocalrise,travelledgroundmotion and subtlewobble remain unchanged. The new East drawing naturally differs from the former approved face; feature protection compares each current selected texture to itself before shader correction.",
+    "Native focused strips cover twelve actualbent-rail angles across both\u00b17.5\u00b0East thresholds, including\u22127.51/\u22127.49\u00b0andbothreturnturns. A genuine frozen round49baseline left/current right eight-second768\u00d7384/24fps movie shows East\u2192North\u2192East and East\u2192South\u2192East, native above/4\u00d7below at0.65/0.4simulation speed. Independent visual review finds a much smaller silhouette pop and more consistent seated jaw. A source-GPUmask/unpremultiplied probe reduces the focused neighboringhead RGBmean distance0.059685\u21920.018682 and opaqueheightstep28\u219232px to28\u219229px. These are focusedpair diagnostics,not all-angle artistic scores.",
+    "Independent actualmesh review passes7,685,533checks/7,566poses/3,134,424triangles with zero projected/ground folds and exact ground/attachment/tip/effectiveheight errors. Native v2 passes32headings,ninebends,twelvefocusedstates,exactpause/runtimehashes,zeroalphaerrors and8,454GPUprotectedfacepixels with no correction differences. All18requiredGodot suites pass.75protected original artwork/export/path/bodymotion states match the taskbaseline; separate diagnosis verifies36originalsources. CPUsource-pigment predictions reduce average targetRGBmeanerror0.06416\u21920.00963 across32/32sourceviews, explicitly excluding rearfeather,UVdeformation and compositing.",
+    "The initial native capture helper stopped on a typedarray assignment after partialstaticcaptures; failedv1 is retained and v2 completes cleanly. An opaque-only colour diagnostic is retained as biased by differing alpha coverage; correctedGPUmaskprobe is the passing focusedmetric. H264duration/dimensions/decodedproof and all192frameCRC/sourceSHA checks pass. Native macOSGodot4.6.3Compatibility/M1Pro workshop process93495 and clean startup were observed. Independent agents owned source diagnosis and geometry/native review; coordinator owns runtime,docs,archive/history integration.",
+    "Final artistic approval and exact original all-angle likeness remain open. Small authored yaw steps,residual directional pigment/scale differences and48pxbodytile repetition remain. Original approved East remains preserved as reference/history,while moving East uses the consistent drawn family. Collision/feeding clearance,arena lighting and Web/phone acceptance remain separate. No commit,push,deployment or external messages were performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_view_finish.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/tests/test_east_turn_join.gd",
+    "epsilon/tests/capture_east_turn_join.gd",
+    "epsilon/tools/charlie_east_turn_join_archive.py",
+    "epsilon/art/previews/round-50-charlie-east-turn-join",
+    "epsilon/art/previews/round-50-charlie-east-turn-join/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/art/source/round-26-snake-heads/turnaround-24-v1.png",
+    "epsilon/art/source/round-26-snake-heads/occlusion-8-v1.png",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/snake-rig-v7/*-closed.png",
+    "epsilon/art/previews/round-01/a-twilight-v1.png"
+  ],
+  "related": [
+    {
+      "label": "Exact reported head transition, before/after",
+      "path": "epsilon/art/previews/round-50-charlie-east-turn-join/review-east-negative-threshold-3x-v2.png"
+    },
+    {
+      "label": "Both return-to-East turns in motion",
+      "path": "epsilon/art/previews/round-50-charlie-east-turn-join/east-turn-join-v2.mp4"
+    },
+    {
+      "label": "Source diagnosis and provenance",
+      "path": "epsilon/art/previews/round-50-charlie-east-turn-join/diagnosis-summary-v1.json"
+    },
+    {
+      "label": "Controls,evidence and limits",
+      "path": "epsilon/art/previews/round-50-charlie-east-turn-join/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-east-turn-join-v1 --scope (declared owned runtime/tests/tools/media/docs/history paths)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_east_turn_join.gd -- --revision=v1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_east_turn_join.gd -- --revision=v2",
+      "Source/frame0/colour diagnostics: diagnosis-source-v2.gd,diagnosis-frame0-v2.gd,diagnosis-finish-colors-v1.gd; exact logs retained",
+      "Native focused GPU-source-greenmask colour/height probes; review visual report links actual diagnostics",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-50-charlie-east-turn-join/engine-checks-v1 epsilon/tools/check_godot.sh",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-east-turn-join-v2 epsilon/art/previews/round-50-charlie-east-turn-join/east-turn-join-v2.mp4 24",
+      "python3 epsilon/tools/charlie_east_turn_join_archive.py v2",
+      "SHA256preservation75originalartwork/export/path/bodymotion states; separate36sourceprovenancecheck",
+      "epsilon/tools/launchers/Launch-charlie-2d.command; process93495 and clean log verified",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-east-turn-join-v1"
+    ],
+    "outcome": "PASS:7,685,533assertions/7,566poses/3,134,424triangles,zero folds and exactground/attachment/tip/effectiveheight; native32headings,ninebends,twelvefocusedstates,pause/hashstable,8454protectedfacepixels0differences/alpha0;18requiredsuites;75protectedstates/36sourcechecks;H264decodedproof and192frameCRC/SHAchecks. FocusedGPUcolourdistance.059685\u2192.018682,heightstep28\u219232px becomes28\u219229px; sourceRGBpredictionimproves32/32views with documentedcompositinglimits. Native macOSworkshop process93495/cleanlog verified. History/scopedfactoryPASS:131pages,4749immutablefiles,all131changedmaintainedstatescovered. Artistic approval,exactall-anglelikeness,collision/feeding and Web/phone remain open."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "r11-03-terrain-decor-v2",
+  "order": "11.03",
+  "title": "Terrain decoration revision — v2",
+  "summary": "Retained a second generated decoration sheet after the first terrain prop study.",
+  "details": [
+    "This page preserves the replacement source and its prompt. The archive does not retain a distinct v2 prop export directory or a dedicated native capture for this generation."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-11-reference/terrain/*-v2.*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

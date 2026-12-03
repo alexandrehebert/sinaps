@@ -1,0 +1,278 @@
+{
+  "angles" : "clockwise from East in15degree steps;90South,180West,270North",
+  "cell_size" : [
+    192,
+    192
+  ],
+  "grid" : [
+    6,
+    4
+  ],
+  "note" : "Old painted yaw is reference only. Gray neck is a geometry guide; final master must draw skin\/head\/neck together.",
+  "views" : [
+    {
+      "angle" : 0,
+      "degrees" : 0,
+      "index" : 0,
+      "nominal_width" : 30,
+      "old_view" : "e",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 0.26179938779914941,
+      "degrees" : 15,
+      "index" : 1,
+      "nominal_width" : 30,
+      "old_view" : "view-030",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 0.52359877559829882,
+      "degrees" : 30,
+      "index" : 2,
+      "nominal_width" : 30,
+      "old_view" : "view-060",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 0.78539816339744828,
+      "degrees" : 45,
+      "index" : 3,
+      "nominal_width" : 30,
+      "old_view" : "view-090",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 1.0471975511965976,
+      "degrees" : 60,
+      "index" : 4,
+      "nominal_width" : 30,
+      "old_view" : "view-120",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 1.3089969389957472,
+      "degrees" : 75,
+      "index" : 5,
+      "nominal_width" : 30,
+      "old_view" : "view-150",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 1.5707963267948966,
+      "degrees" : 90,
+      "index" : 6,
+      "nominal_width" : 30,
+      "old_view" : "view-180",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 1.8325957145940459,
+      "degrees" : 105,
+      "index" : 7,
+      "nominal_width" : 30,
+      "old_view" : "view-210",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 2.0943951023931953,
+      "degrees" : 120,
+      "index" : 8,
+      "nominal_width" : 30,
+      "old_view" : "view-240",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 2.3561944901923448,
+      "degrees" : 135,
+      "index" : 9,
+      "nominal_width" : 30,
+      "old_view" : "view-270",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 2.6179938779914944,
+      "degrees" : 150,
+      "index" : 10,
+      "nominal_width" : 30,
+      "old_view" : "view-300",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 2.8797932657906435,
+      "degrees" : 165,
+      "index" : 11,
+      "nominal_width" : 30,
+      "old_view" : "view-330",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 3.1415926535897931,
+      "degrees" : 180,
+      "index" : 12,
+      "nominal_width" : 30,
+      "old_view" : "view-360",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 3.4033920413889427,
+      "degrees" : 195,
+      "index" : 13,
+      "nominal_width" : 30,
+      "old_view" : "view-390",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 3.6651914291880918,
+      "degrees" : 210,
+      "index" : 14,
+      "nominal_width" : 30,
+      "old_view" : "view-420",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 3.926990816987241,
+      "degrees" : 225,
+      "index" : 15,
+      "nominal_width" : 30,
+      "old_view" : "view-450",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 4.1887902047863905,
+      "degrees" : 240,
+      "index" : 16,
+      "nominal_width" : 30,
+      "old_view" : "view-480",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 4.4505895925855405,
+      "degrees" : 255,
+      "index" : 17,
+      "nominal_width" : 30,
+      "old_view" : "view-510",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 4.7123889803846897,
+      "degrees" : 270,
+      "index" : 18,
+      "nominal_width" : 30,
+      "old_view" : "view-540",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 4.9741883681838388,
+      "degrees" : 285,
+      "index" : 19,
+      "nominal_width" : 30,
+      "old_view" : "view-570",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 5.2359877559829888,
+      "degrees" : 300,
+      "index" : 20,
+      "nominal_width" : 30,
+      "old_view" : "view-600",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 5.497787143782138,
+      "degrees" : 315,
+      "index" : 21,
+      "nominal_width" : 30,
+      "old_view" : "view-630",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 5.7595865315812871,
+      "degrees" : 330,
+      "index" : 22,
+      "nominal_width" : 30,
+      "old_view" : "view-660",
+      "port" : [
+        96,
+        96
+      ]
+    },
+    {
+      "angle" : 6.0213859193804362,
+      "degrees" : 345,
+      "index" : 23,
+      "nominal_width" : 30,
+      "old_view" : "view-690",
+      "port" : [
+        96,
+        96
+      ]
+    }
+  ]
+}

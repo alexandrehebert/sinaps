@@ -1,0 +1,120 @@
+{
+  "artistic_approval" : "pending",
+  "biome" : "crystal_cave",
+  "checks" : [
+    {
+      "anchor" : [
+        27.5,
+        28.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "larva_cave",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        33
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        30.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "cricket_cave",
+      "paint_bounds" : [
+        3,
+        9,
+        49,
+        38
+      ]
+    },
+    {
+      "anchor" : [
+        26,
+        27
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "beetle_amber",
+      "paint_bounds" : [
+        3,
+        12,
+        49,
+        33
+      ]
+    },
+    {
+      "anchor" : [
+        26.5,
+        27.5
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "moth_cave",
+      "paint_bounds" : [
+        3,
+        10,
+        49,
+        36
+      ]
+    },
+    {
+      "anchor" : [
+        25.5,
+        29
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "snail_pearl",
+      "paint_bounds" : [
+        3,
+        10,
+        49,
+        37
+      ]
+    },
+    {
+      "anchor" : [
+        27,
+        28
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "mushroom_moon",
+      "paint_bounds" : [
+        3,
+        6,
+        49,
+        44
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        37
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "crystal_berry",
+      "paint_bounds" : [
+        3,
+        4,
+        49,
+        49
+      ]
+    },
+    {
+      "anchor" : [
+        27.5,
+        31
+      ],
+      "body_bounds_reviewed" : true,
+      "id" : "worm_pale",
+      "paint_bounds" : [
+        3,
+        13,
+        49,
+        30
+      ]
+    }
+  ],
+  "idle_animation" : "not_delivered",
+  "native_biome_floor_review" : "pending"
+}

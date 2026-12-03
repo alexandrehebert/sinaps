@@ -1,0 +1,138 @@
+{
+  "body_diameter_proposal" : 26,
+  "cell_size" : 48,
+  "direction_scope" : [
+    "east"
+  ],
+  "frames" : {
+    "bandana_e" : {
+      "animation" : "static_only",
+      "collar_anchor_estimate" : [
+        17,
+        6
+      ],
+      "content_rect" : [
+        0,
+        0,
+        26,
+        15
+      ],
+      "image" : "bandana-e.png",
+      "sampling" : "nearest_uniform_no_redraw",
+      "scale" : 0.079510703363914373,
+      "size" : [
+        26,
+        15
+      ],
+      "source_rect" : [
+        770,
+        829,
+        327,
+        189
+      ]
+    },
+    "body_ribbon" : {
+      "animation" : "static_only",
+      "content_rect" : [
+        0,
+        0,
+        140,
+        26
+      ],
+      "diameter" : 26,
+      "image" : "body-ribbon.png",
+      "left_anchor" : [
+        0,
+        13
+      ],
+      "repeat_seam_review" : "art_review_pending",
+      "right_anchor" : [
+        140,
+        13
+      ],
+      "sampling" : "nearest_uniform_no_redraw",
+      "scale" : 0.25742574257425743,
+      "size" : [
+        140,
+        26
+      ],
+      "source_rect" : [
+        667,
+        295,
+        543,
+        101
+      ]
+    },
+    "head_e" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "content_rect" : [
+        3,
+        12,
+        42,
+        24
+      ],
+      "image" : "head-e.png",
+      "neck_attach_estimate" : [
+        9,
+        31
+      ],
+      "sampling" : "nearest_uniform_no_redraw",
+      "scale" : 0.109375,
+      "size" : [
+        48,
+        48
+      ],
+      "source_rect" : [
+        148,
+        242,
+        384,
+        215
+      ]
+    },
+    "tail_e" : {
+      "animation" : "static_only",
+      "base_anchor" : [
+        0,
+        13
+      ],
+      "base_diameter_target" : 26,
+      "content_rect" : [
+        0,
+        0,
+        124,
+        28
+      ],
+      "image" : "tail-e.png",
+      "sampling" : "nearest_uniform_no_redraw",
+      "scale" : 0.26530612244897961,
+      "size" : [
+        124,
+        28
+      ],
+      "source_rect" : [
+        99,
+        878,
+        466,
+        104
+      ],
+      "tip_anchor_estimate" : [
+        123,
+        3
+      ]
+    }
+  },
+  "limitations" : [
+    "One idle head and coral cloth only; not a four-direction animation library.",
+    "Body ribbon shorter than requested 8:1; actual ratio preserved.",
+    "Anchors besides head are integration estimates requiring native render inspection.",
+    "Repeat seam, lighting through corners and cloth overlap require native review."
+  ],
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "source" : "art\/source\/round-11-reference\/charlie\/source-v1.png",
+  "status" : "reference_static_art_review_pending"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "r21-13-snake-front-seam-v12",
+  "order": "21.13",
+  "title": "Snake v12: remove the intermittent black neck stripe",
+  "summary": "Sample overhead scales directly from the body strip so crossing vertical cannot expose black texels.",
+  "details": [
+    "The black line was reproduced in a southbound feeding pose and isolated to the opaque body layer. The profile row changes sides on the vertical tangent and its interpolated values could read outside the overhead paint.",
+    "Derive the overhead sample row from the transverse strip UV and retain profile shading for side views. The matched native comparison shows the old sampling and the corrected sampling at the same time on the same route."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/presentation/snake_skin.gdshader",
+    "epsilon/presentation/snake_neck.gdshader",
+    "epsilon/presentation/snake_skin_palette.gdshaderinc",
+    "epsilon/tests/capture_snake_front_seam.gd",
+    "epsilon/art/previews/round-31-front-seam",
+    "epsilon/art/previews/round-31-front-seam/README.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "SINAPS_CHECK_REPORT_DIR=/tmp/sinaps-front-check epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_front_seam.gd --audio-driver Dummy",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-front-seam"
+    ],
+    "outcome": "All 17 Godot suites and 27 tooling tests passed. The native macOS readback checked 54 southbound feeding frames and found zero black pixels in the sampled opaque neck rows. The reproduced frame was inspected with and without the bandana. Artistic review remains open."
+  }
+}

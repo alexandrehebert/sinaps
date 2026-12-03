@@ -1,0 +1,64 @@
+{
+  "id": "r24-21-charlie-map-shadow-v2",
+  "order": "24.21",
+  "title": "Charlie unified body contact and raised-head floor shadow",
+  "summary": "Replace stacked dark sprite casts with one lighter, height-aware floor field and a continuous head footprint.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "The user requested a rework of Charlie\u2019s head/body shadow on the integrated map. The previous three body and three head layers accumulate opacity, producing a heavy strip and a detached face-shaped slab. The new effect combines coverage first and applies floor darkness once.",
+    "One native672\u00d7576mask stores near-floor contact and combined cast coverage. Final opacity is max(contact\u00d70.32,cast\u00d70.23), capped at0.32; RGBA8 renders a maximum82/255. A tight contact kernel holds the body to the floor while a broader, lift-aware cast kernel softens the raised-head area. Existing plum tint and environment/food/wall/canopy shadows remain unchanged.",
+    "Body footprint follows exact ground samples, organic motion and optional floor_offset_px once, at90%width. Cast offset is screen-south2+0.45\u00d7height; the normal6pxraised head is displaced4.7px from its ground anchor instead of13px. Near-floor contact fades with height. A32point ground-heading ellipse, radii21/12px with screen-Yprojection0.65, avoids authored face-view silhouette pops. No CPU readback or extra motion clock is used.",
+    "Final independent review passes77,959checks/384poses over32headings/fourlengths/threelifts; projection error\u22640.00003052px. Native32headings/80,994nonzeroalpha samples verify cap0.321568638, fixed-yawface-textureindependence, unchangedshadow-offactor/map, exactpause/toggle restoration and stable runtime hashes. Both turn senses, cardinal/diagonal views, compact/long bodies and0/12lift are captured. All18required Godot suites pass.",
+    "The eight-second768\u00d7384/24fpsmovie compares the previous shadow left/new right on the same current Charlie, native above/3\u00d7below. Dimensions,duration and decodedproof pass.576authoritativePNGframes from v2/v3/v4 are CRC/source-SHA archived. Trial1 native helper compilation failed and its fallback-maskpictures are invalid; trial2 native passes but headless builtin-sampler compilation fails. A uniform sampler resolves both. v3render checks pass but source-stability fails when concurrent tail work changes mid-capture; finalv4 is source-stable and clean.",
+    "The separate grounded-tail task changes rig/tail-profile sources while this task owns shadows. Those edits are preserved. Both tasks added floor-offset compatibility, briefly duplicating that term; integration removes the duplicate and independently verifies exactly-once projection.83protected artwork/material/path/map/default-launch states remain unchanged. Frozen context sources retain the actual common Charlie used for final comparisons. No unchanged-geometry claim is made against this task\u2019s initial rig baseline.",
+    "Native macOSGodot4.6.3Compatibility/M1Pro map refreshed with a cleanstartup. Artistic approval, exact physical lighting and browser/phone rendering remain separate. The continuous cream jaw/belly surface remains an explicitly deferred defect. No commit,push,deployment or external messages."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/map_shadow.gd",
+    "epsilon/presentation/charlie2d/map_shadow.gdshader",
+    "epsilon/tests/test_map_shadow.gd",
+    "epsilon/tests/capture_map_shadow.gd",
+    "epsilon/tools/charlie_map_shadow_archive.py",
+    "epsilon/art/previews/round-53-charlie-map-shadow",
+    "epsilon/art/previews/round-53-charlie-map-shadow/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Previous/new floor shadows through turns",
+      "path": "epsilon/art/previews/round-53-charlie-map-shadow/map-shadow-v4.mp4"
+    },
+    {
+      "label": "Native head/body contact detail",
+      "path": "epsilon/art/previews/round-53-charlie-map-shadow/review-east-before-after-4x-v4.png"
+    },
+    {
+      "label": "Independent final visual review",
+      "path": "epsilon/art/previews/round-53-charlie-map-shadow/review-visual-v4.json"
+    },
+    {
+      "label": "Mechanism, intermediate limits and controls",
+      "path": "epsilon/art/previews/round-53-charlie-map-shadow/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-map-shadow-v2 --scope (owned shadow/tests/tools/media/docs/newhistory paths; entry path moved to24.21without changing baseline hashes)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_map_shadow.gd -- --revision=v4",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_map_shadow.gd -- --revision=v4",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-53-charlie-map-shadow/engine-checks-v4 epsilon/tools/check_godot.sh",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-map-shadow-v4 epsilon/art/previews/round-53-charlie-map-shadow/map-shadow-v4.mp4 24",
+      "python3 epsilon/tools/charlie_map_shadow_archive.py v2/v3/v4 (separate invocations)",
+      "83protected baseline SHA256 states; separateconcurrenttailstates and finalnativehash/current comparison",
+      "epsilon/Launch-arena.command; liveprocess and cleanstartup verified",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-map-shadow-v2"
+    ],
+    "outcome": "PASS finalv4:77,959checks/384poses; groundprojectionerror\u22640.00003052px; native32headings/80,994nonzeroalpha samples/max82/255; authoredfaceviewindependence, shadowoffactor/mapunchanged, exactpause/toggle/sourcehashstable.18requiredsuitespass.83protectedstatesunchanged;2concurrenttailstatespreserved.576CRC/SHAarchivedPNGs and8secondH264duration/dimensions/decodedproofpass. Native macOSGodot4.6.3Compatibility/M1Pro mapprocess21705/cleanstartupverified. History/factory PASS:136pages,5254immutablefiles,all185changedmaintainedstatescovered. Artisticapproval,continuouscreamandbrowser/phoneacceptance remain open."
+  }
+}

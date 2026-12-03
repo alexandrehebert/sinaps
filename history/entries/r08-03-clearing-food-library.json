@@ -1,0 +1,25 @@
+{
+  "id": "r08-03-clearing-food-library",
+  "order": "08.03",
+  "title": "Eight Clearing foods",
+  "summary": "Produced the first biome-specific food sheet and transparent exports.",
+  "details": [
+    "The Clearing set includes berries alongside insects and small animals, following the request for food that fits each biome rather than fruit in every setting.",
+    "The retained source, atlas, eight individual drawings and review board provide the first food-production format. These fixed images precede food idle animation and the later larger, individually centered arena foods."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-08-nourriture/**/*",
+    "epsilon/art/previews/round-08-nourriture/**/*",
+    "epsilon/art/exports/clearing-food-v1/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food and biomes",
+      "path": "epsilon/FOOD-AND-BIOMES.md"
+    }
+  ]
+}

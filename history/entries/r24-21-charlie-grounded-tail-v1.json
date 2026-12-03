@@ -1,0 +1,61 @@
+{
+  "id": "r24-21-charlie-grounded-tail-v1",
+  "order": "24.21",
+  "title": "Charlie tail ends cleanly and rests on the floor",
+  "summary": "Remove the terminal pixel line, open the taper from a true point and seat its profile underside at the floor, following the original artwork.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre identified a strange final pixel line and noted that the original tail rested on the floor. The minimum 0.6px half-width and almost-flat smoothstep opening created a narrow terminal strip, while symmetric tapering left its point at the body center height. The revision removes that strip and lowers the shrinking profile cross section toward the original illustrated floor-resting silhouette. Native matched before/after and a separate original gameplay crop are retained; original artwork and head PNGs are unchanged.",
+    "Adaptive tail length and occupied ground rail remain unchanged. Width now follows t+t²−t³, opening with a finite initial slope and joining the full body with zero slope. The first collapsed section pair contributes one triangle, avoiding a degenerate face; subsequent pairs retain two triangles. Jaw fitting guards the zero-width endpoint. Explicit floor_offset_px=B*(1−width_scale)*ground_tangent.x² seats the profile tip at the lower floor line and vanishes smoothly in dorsal views. It participates in the projected tangent and current map footprint. No extra occupied length, rigid attachment, head movement or bitmap repaint is introduced.",
+    "An initial abs(yaw.x) seating trial produced eight projected reversed triangles at one-cell/12 px-lift stress states, with zero ground folds. Exact trial sources, native captures and failed checks remain. Squared yaw removes its near-vertical cusp and passes the full final geometry matrix: 12,330,709 checks / 7,566 poses / 3,126,858 triangles, zero reversed or degenerate triangles, and 0 px ground-path and head-attachment error. Coverage includes 12 routes, five lengths, all eight ordered cardinal turns, 0/6/12 px lift, organic-on/off tight bends, pause and seek. Independent read-only review found no blocker and separately checked a positive short-body analytic bound.",
+    "All 18 required Godot suites pass. Integrated-map regression passes 231,045 checks / 495 poses / 208,593 triangles. Native macOS Godot 4.6.3 Compatibility / M1 Pro captures 61 isolated states plus clean/guided approved-map context at 48 px cells, with exact pause. Before/after v1 and final after-v2 captures are preserved. All 71 protected original-art/head/path/height/shader states match the original baseline. The current neck-seam regression topology count is updated for the single-point fan.",
+    "The first restricted import logged editor-settings write errors; the restricted first geometry trial logged the macOS certificate error and actual geometry failure. Final checks and captures use the outside-sandbox repository launcher with clean logs. The first source-comparison layout had a format mismatch and blank source row; its output, script and error log are retained. Final v3 converts all inputs to RGBA8. It shows the original tail above matched native before/after, using only crops and nearest enlargement. No new image-generation prompts were used.",
+    "The workspace contained an independent active map-shadow task. Its newer unified mask/opacity implementation is preserved; this task adds only the tail seating offset to its existing center expression and snapshots that integrated source. Scope was extended for the current neck-seam assertion and new history ID without changing original baseline hashes. Shared documentation receives a new tail paragraph while retaining other task changes. Source art and immutable history remain preserved.",
+    "Artistic approval and exact original-tip paint likeness remain open; the geometric tail still samples retained body paint. The separately deferred continuous cream jaw/belly correction, gameplay steering/collision/feeding and Web/phone acceptance remain open. No commit, push, deployment or external message."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_tail_profile.gd",
+    "epsilon/presentation/charlie2d/map_shadow.gd",
+    "epsilon/tests/test_grounded_tail.gd",
+    "epsilon/tests/capture_grounded_tail.gd",
+    "epsilon/tests/test_neck_seam.gd",
+    "epsilon/art/previews/round-53-charlie-grounded-tail",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/art/previews/round-01/a-twilight-v1.png"
+  ],
+  "related": [
+    {
+      "label": "Original, before and after",
+      "path": "epsilon/art/previews/round-53-charlie-grounded-tail/reference-before-after-v3.png"
+    },
+    {
+      "label": "Final native map",
+      "path": "epsilon/art/previews/round-53-charlie-grounded-tail/map-clean-after-v2.png"
+    },
+    {
+      "label": "Review and verification",
+      "path": "epsilon/art/previews/round-53-charlie-grounded-tail/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-grounded-tail-v1 --scope 'epsilon/presentation/charlie2d/head_led_tail_profile.gd' --scope 'epsilon/presentation/charlie2d/head_led_rig.gd' --scope 'epsilon/presentation/charlie2d/map_shadow.gd' --scope 'epsilon/tests/*grounded_tail*' --scope 'epsilon/art/previews/round-53-charlie-grounded-tail/**' --scope 'epsilon/README.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'history/entries/r24-20-charlie-grounded-tail-v1.json'",
+      "epsilon/tools/godot.sh --headless --path epsilon --editor --import --quit > /tmp/sinaps-tail-import.txt 2>&1 (restricted editor-settings write errors retained)",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_grounded_tail.gd -- --revision=before-v1 (also after-v1 and final after-v2)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_grounded_tail.gd -- --revision=v1 (rejected:8 projected folds)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_grounded_tail.gd -- --revision=v2",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-53-charlie-grounded-tail/engine-checks-v1 epsilon/tools/check_godot.sh (also final engine-checks-v2)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-53-charlie-grounded-tail/map-integration-check.gd -- --revision=map-v2",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-53-charlie-grounded-tail/assemble-comparison.gd (first v2 format failure retained; final v3 clean)",
+      "Python SHA256 comparison of 71 protected original artwork/head/path/height/shader states against original .factory/work/charlie-grounded-tail-v1.json hashes",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-grounded-tail-v1"
+    ],
+    "outcome": "PASS final: all 18 required Godot suites; 12,330,709 checks / 7,566 poses / 3,126,858 triangles, no folds or degenerates, exact ground path and head attachment; integrated map 231,045 checks / 495 poses / 208,593 triangles; 61 native isolated states, exact paused pixels, clean/guided map at 48 px scale; 71 protected source hashes; independent read-only review. Failed v1 geometry and v2 comparison attempts are retained separately. Native macOS only; artistic approval, exact tip paint, continuous cream correction and gameplay/Web/phone acceptance remain open. History build and scoped factory gate run on delivery. PASS final history build and scoped factory gate: 136 pages, 5,254 immutable files, all 95 changed maintained states covered; immutable bindings, media, generated documents and documentation links checked."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "r24-19-charlie-map-integration-v1",
+  "order": "24.19",
+  "title": "Integrate head-led 2D Charlie into the Epsilon forest map",
+  "summary": "Make the current2D Charlie the default forest review with existing food and canopy, ground-aware shadows and reusable on-map debugging.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre selected the current head-led2D prototype for map integration and explicitly deferred the cream join. Persist the true art contract: jaw white and belly cream form one continuous anatomical surface; the current fade onto green and independently starting belly remain a defect. Future local mesh/surface stretch or compression must align their boundary through turns, without restoring a rigid neck. This integration does not claim that correction.",
+    "New arena-v4 subclass retains the approved Twilight Forest floor, walls, food and canopy. The unchanged48px-grid head-led rig renders into a672\u00d7576 native board viewport at the existing origin. Three deterministic replay routes, both turn senses and lengths1/2/3/6/10 provide context while avoiding configured wall/food centers. Food remains visible and centered; this is a moving review, not playable steering, ingestion or full collision envelopes. No bandana.",
+    "Ground-aware shadow node follows actual ground body sections and selected-head footprint with fixed southward3/13px casts, plum tint and3pxGPU raster. Disable the standalone footprint to avoid double shadows. Existing food/wall/canopy shadows remain. Debug controls include grid, skull/nose/trail, turn borders, food cells/edible bounds, speed, pause/restart/frame-step/scrub, subtle motion and a2\u00d7crop of the same map texture. Focus loss pauses explicitly. Native project Run/main launcher now open this map; historical Web/Arena and standalone studies remain untouched.",
+    "The selected-scene Web preset includes the new runtime and exact original dependencies, excluding old preview frame archives. Isolated resource-pack testing caught raw-only PNG loading after Godot export conversion. The minimal raw-first image adapter falls back to the existing imported TextureLoader in packs. All36decoded runtime images including derived East exactly match checkout RGBA. All14staticPNGs and192nativeframes remain byte-identical after this adapter. A native resource-pack check does not establish browser/WebGL or phone rendering.",
+    "Independent final review passes231,540checks/495poses/209,088triangles, exact attachment, food/grid placement and actual wrapper control signals/modes/focus. Native clean/guided/shadow toggles restore exact pixels, pause and source hashes remain exact. Resized desktop390\u00d7844/844\u00d7390/1200\u00d7900 fits checked controls. All18required engine suites pass.87protected original/material/path/historicalscene states remain unchanged.",
+    "v1 assertion passes exposed a status-label ownership leak at shutdown; v2 parents it and synchronizes the length picker; v3 adds packaging-compatible loading. Intermediate files/logs and all576nativePNGframes are retained and CRC/source-SHA verified. Final eight-second744\u00d7764/24fpsH264 covers both turn senses; duration/dimensions/decoded proof pass. Native macOSGodot4.6.3Compatibility/M1Pro main-map process11171 and cleanstartup were observed. The restricted importer/editor-settings warning and failedfirstpackprobe are retained as failures, not final passing checks.",
+    "Artistic approval, exact all-angle paint likeness, continuous jaw/belly registration, joystick/steering, food contact/growth/collision and actual browser/phone acceptance remain open. No commit,push,deployment or external messages."
+  ],
+  "include": [
+    "epsilon/presentation/charlie_map_arena.gd",
+    "epsilon/presentation/charlie_map_arena.tscn",
+    "epsilon/presentation/charlie_map_review.gd",
+    "epsilon/presentation/charlie_map_review.tscn",
+    "epsilon/presentation/charlie2d/map_shadow.gd",
+    "epsilon/presentation/charlie2d/map_shadow.gdshader",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_view_finish.gd",
+    "epsilon/tests/test_charlie_map.gd",
+    "epsilon/tests/capture_charlie_map.gd",
+    "epsilon/tools/charlie_map_archive.py",
+    "epsilon/tools/charlie_map_pack_probe.gd",
+    "epsilon/project.godot",
+    "epsilon/export_presets.cfg",
+    "epsilon/Launch-arena.command",
+    "epsilon/art/previews/round-52-charlie-map",
+    "epsilon/art/previews/round-52-charlie-map/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/ANIMATION-RETROSPECTIVE.md"
+  ],
+  "related": [
+    {
+      "label": "Charlie on the forest map",
+      "path": "epsilon/art/previews/round-52-charlie-map/charlie-map-v3.mp4"
+    },
+    {
+      "label": "Map and live detail/debug controls",
+      "path": "epsilon/art/previews/round-52-charlie-map/review-desktop-detail-v3.png"
+    },
+    {
+      "label": "Controls, pending cream surface and evidence",
+      "path": "epsilon/art/previews/round-52-charlie-map/README.md"
+    },
+    {
+      "label": "Isolated resourcepack pixel verification",
+      "path": "epsilon/art/previews/round-52-charlie-map/pack-probe-v2.json"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-map-integration-v1 --scope (owned paths; exportpreset/2loader scopes appended without changing original baseline hashes)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_charlie_map.gd -- --revision=v3",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie_map.gd -- --revision=v3",
+      "Independent resized desktop/control probe; actual logs/screenshots/reports retained",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-52-charlie-map/engine-checks-v3 epsilon/tools/check_godot.sh",
+      "python3 epsilon/tools/export_web.py --output /tmp/sinaps-charlie-map-web-v2",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/charlie_map_pack_probe.gd -- --reference",
+      "epsilon/tools/godot.sh --headless --path /tmp/sinaps-charlie-map-pack-probe --script /Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-charlie-map-v3 epsilon/art/previews/round-52-charlie-map/charlie-map-v3.mp4 24",
+      "python3 epsilon/tools/charlie_map_archive.py v1/v2/v3 (separate invocations)",
+      "87protected source SHA256 checks;14static/192frame byte-identical adapter comparison",
+      "epsilon/Launch-arena.command; process11171/cleanstartup observed",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-map-integration-v1"
+    ],
+    "outcome": "PASS:231,540integrationchecks/495poses/209,088triangles/exactattachment; nativepause/guides/shadows/controls/hashstable; desktopresizedlayouts;18requiredsuites; isolated exportedpack with36exactdecodedRGBAimages;14static/192moviePNGsbyteidenticalafteradapter;87protectedstates;576CRC/SHAarchivedframes;finalH264duration/dimensions/decodedproof. Native macOSGodot4.6.3Compatibility/M1Pro mainmap process11171/cleanstartupverified. History/factory PASS:133pages,5019immutablefiles,all139changedmaintainedstatescovered. Continuouscream/artistic/gameplay/browser/phoneacceptance remain open."
+  }
+}

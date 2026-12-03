@@ -1,0 +1,51 @@
+{
+  "id": "r24-06-charlie-head-attitude-v1",
+  "order": "24.06",
+  "title": "Charlie head attitude: three assertive but cute 2D design attempts",
+  "summary": "Compare a restrained original-like wedge, mischievous brow and firmer muzzle across profile, rising and rear views before altering the turn animation.",
+  "details": [
+    "Alexandre found the horizontal/rising prototype head too round and requested several attempts with more aggression while retaining cuteness, plus an explicit goal. The studies focus on a flatter crown, natural brow ridge, more defined wedge muzzle and jaw corner while preserving Charlie's olive/teal scales, generous amber slit eye, rounded snout tip and restrained mouth corner. No bandana is drawn. The current assembled animation remains unchanged.",
+    "Three built-in ImageGen calls produced separately named original 2172x724 A/B/C sheets, each with four requested views: East, about35degrees toward North, about70degrees toward North and the North/back view. Every call uses the same three read-only reference crops: exact approved64x43 head enlarged8x nearest, original portrait head for wedge/brow anatomy, and overly round current prototype head enlarged5x nearest. Exact prompts, full original outputs and reference crops are retained together; no API/CLI fallback or replacement of source artwork was used.",
+    "A is the restrained original-like correction. B strengthens cheek/brow and a slightly more playful mouth. C pushes the flatter, firmer muzzle silhouette furthest while retaining the warm eye. C is the coordinator's preferred silhouette direction, and independent visual review also favors C's shape while finding B friendlier. This is a review recommendation, not Alexandre's approval or an instruction to replace the runtime sprites.",
+    "An independent worker owned the comparison helper and panel, then reviewed all12 poses. The initial equal-grid comparison clips muzzles because generated heads cross nominal source-cell boundaries. It remains preserved as v1. The corrected v2 uses actual foreground projection gaps and padding to crop complete designs, with one common nearest scale per sheet, recorded source rectangles and SHA256 hashes. All12 complete heads/necks are visible without neighboring fragments. Actual original/current heads appear separately at3x native size. The concept rows are normalized review images, not production-native-size sprites.",
+    "All source/result PNGs decode; comparison Swift typecheck and12 in-bounds source-rectangle checks pass. A preservation report verifies40 original/source/runtime states match the factory starting hashes. The original illustrations, approved head pixels, existing 2D frames/playback and old media are unchanged. This task modifies concept art and design documentation only, so Godot suites and native animation captures were not rerun and are not claimed as verification of these drawings.",
+    "All final North drawings show green back without profile eyes or cream side stripes. The rising-view angles are prompt intentions, not measured headings: these heads still pitch upward more than they turn away under the fixed camera. C retains more visible amber in its requested70degree view, the generated clusters are coarser than the original, and crown patterns/volume vary between views. Final likeness, pixel cleanup, camera registration and continuous occlusion animation remain open. No gameplay, commit, push, deployment or external messaging was performed."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/art/sources/charlie-head-attitude-v1",
+    "epsilon/art/previews/round-41-charlie-head-attitude",
+    "epsilon/art/previews/round-41-charlie-head-attitude/README.md",
+    "epsilon/tools/charlie_head_attitude_reference.swift",
+    "epsilon/tools/charlie_head_attitude_compare.swift",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PLAN.md",
+    "epsilon/art/exports/snake-rig-v7/e-closed.png",
+    "epsilon/art/previews/round-01/a-twilight-v1.png",
+    "epsilon/art/exports/charlie-2d-master-v1/assembled-v3-000.png"
+  ],
+  "related": [
+    {
+      "label": "Labeled original/current/A/B/C comparison",
+      "path": "epsilon/art/previews/round-41-charlie-head-attitude/comparison-v2.png"
+    },
+    {
+      "label": "Studies, exact prompts, reference roles and limits",
+      "path": "epsilon/art/previews/round-41-charlie-head-attitude/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-head-attitude-v1 --scope 'epsilon/art/sources/charlie-head-attitude-v1/**' --scope 'epsilon/art/previews/round-41-charlie-head-attitude/**' --scope 'epsilon/tools/charlie_head_attitude_*' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/PLAN.md' --scope 'history/entries/r24-06-charlie-head-attitude-v1.json'",
+      "swift -module-cache-path /tmp/sinaps-head-swift-cache epsilon/tools/charlie_head_attitude_reference.swift",
+      "swiftc -typecheck -module-cache-path /tmp/sinaps-head-swift-cache epsilon/tools/charlie_head_attitude_compare.swift",
+      "swift -module-cache-path /tmp/sinaps-head-swift-cache epsilon/tools/charlie_head_attitude_compare.swift",
+      "Read .factory/work/charlie-head-attitude-v1.json; compare SHA256 of original identity artwork and existing2D playback/exports; save preserved-source-check-v1.json",
+      "Visually inspect A/B/C originals and comparison-v2.png; check all12 complete poses, brow/muzzle character, eye/underside occlusion, no garment, fair scaling and no crop fragments",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-head-attitude-v1"
+    ],
+    "outcome": "Three complete four-view design attempts generated and reviewed. PNG decoding, Swift typecheck, all12 comparison source rectangles and40 unchanged original/runtime states pass. V1 grid-crop comparison is rejected and retained; v2 complete-design comparison passes visual packing review. C is preferred for silhouette and B for friendly expression, without artistic approval. Native pixel fidelity, exact camera headings and animation registration remain open. No engine or gameplay changes were made. History build and scoped factory delivery pass:120 generated pages,3545 immutable files and all19 changed maintained file states covered; previous artifact bindings remain unchanged."
+  }
+}

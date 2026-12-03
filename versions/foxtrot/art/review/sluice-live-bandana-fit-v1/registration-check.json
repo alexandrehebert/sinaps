@@ -1,0 +1,235 @@
+{
+  "up": {
+    "source": {
+      "caption": "West \u2192 North \u00b7 Full artwork \u00b7 Pose 5 / 5",
+      "pose": "west-to-north-05",
+      "view": "gallery"
+    },
+    "source_neck_xy": [
+      100,
+      130
+    ],
+    "nominal_gaze_degrees": -90,
+    "study_size": [
+      1254,
+      1254
+    ],
+    "comparison_normalization": "whole-board nearest-neighbor resize to 495 by 495",
+    "neck_review_box_xyxy": [
+      46,
+      71,
+      155,
+      191
+    ],
+    "pixels_changed_outside_box": 231705,
+    "outside_box_pixels_with_channel_delta_above_24": 3856,
+    "safe_to_replace_native_frame": false
+  },
+  "up-right": {
+    "source": {
+      "caption": "East \u2192 North \u00b7 Full artwork \u00b7 Pose 3 / 5",
+      "pose": "east-to-north-03",
+      "view": "gallery"
+    },
+    "source_neck_xy": [
+      338,
+      216
+    ],
+    "nominal_gaze_degrees": -45,
+    "study_size": [
+      1254,
+      1254
+    ],
+    "comparison_normalization": "whole-board nearest-neighbor resize to 495 by 495",
+    "neck_review_box_xyxy": [
+      284,
+      157,
+      393,
+      277
+    ],
+    "pixels_changed_outside_box": 231923,
+    "outside_box_pixels_with_channel_delta_above_24": 7451,
+    "safe_to_replace_native_frame": false
+  },
+  "right": {
+    "source": {
+      "frame_60fps": 0,
+      "gaze": 0.0,
+      "neck": [
+        300.0,
+        227.0
+      ],
+      "pose": "straight-east",
+      "view": "live"
+    },
+    "source_neck_xy": [
+      300,
+      227
+    ],
+    "nominal_gaze_degrees": 0,
+    "study_size": [
+      1254,
+      1254
+    ],
+    "comparison_normalization": "whole-board nearest-neighbor resize to 495 by 495",
+    "neck_review_box_xyxy": [
+      246,
+      168,
+      355,
+      288
+    ],
+    "pixels_changed_outside_box": 231909,
+    "outside_box_pixels_with_channel_delta_above_24": 3028,
+    "safe_to_replace_native_frame": false
+  },
+  "down-right": {
+    "source": {
+      "frame_60fps": 50,
+      "gaze": 46.0916430665255,
+      "neck": [
+        332.0,
+        229.0
+      ],
+      "pose": "east-to-south-03",
+      "view": "live"
+    },
+    "source_neck_xy": [
+      332,
+      229
+    ],
+    "nominal_gaze_degrees": 45,
+    "study_size": [
+      1254,
+      1254
+    ],
+    "comparison_normalization": "whole-board nearest-neighbor resize to 495 by 495",
+    "neck_review_box_xyxy": [
+      278,
+      170,
+      387,
+      290
+    ],
+    "pixels_changed_outside_box": 231855,
+    "outside_box_pixels_with_channel_delta_above_24": 3067,
+    "safe_to_replace_native_frame": false
+  },
+  "down": {
+    "source": {
+      "frame_60fps": 77,
+      "gaze": 90.0000025044782,
+      "neck": [
+        347.0,
+        253.0
+      ],
+      "pose": "straight-south",
+      "view": "live"
+    },
+    "source_neck_xy": [
+      347,
+      253
+    ],
+    "nominal_gaze_degrees": 90,
+    "study_size": [
+      1254,
+      1254
+    ],
+    "comparison_normalization": "whole-board nearest-neighbor resize to 495 by 495",
+    "neck_review_box_xyxy": [
+      293,
+      194,
+      402,
+      314
+    ],
+    "pixels_changed_outside_box": 231917,
+    "outside_box_pixels_with_channel_delta_above_24": 2781,
+    "safe_to_replace_native_frame": false
+  },
+  "down-left": {
+    "source": {
+      "frame_60fps": 184,
+      "gaze": 136.122910761929,
+      "neck": [
+        345.0,
+        396.0
+      ],
+      "pose": "south-to-west-03",
+      "view": "live"
+    },
+    "source_neck_xy": [
+      345,
+      396
+    ],
+    "nominal_gaze_degrees": 135,
+    "study_size": [
+      1254,
+      1254
+    ],
+    "comparison_normalization": "whole-board nearest-neighbor resize to 495 by 495",
+    "neck_review_box_xyxy": [
+      291,
+      337,
+      400,
+      457
+    ],
+    "pixels_changed_outside_box": 231929,
+    "outside_box_pixels_with_channel_delta_above_24": 6727,
+    "safe_to_replace_native_frame": false
+  },
+  "left": {
+    "source": {
+      "frame_60fps": 211,
+      "gaze": 179.999991348578,
+      "neck": [
+        321.0,
+        411.0
+      ],
+      "pose": "straight-west",
+      "view": "live"
+    },
+    "source_neck_xy": [
+      321,
+      411
+    ],
+    "nominal_gaze_degrees": 180,
+    "study_size": [
+      1254,
+      1254
+    ],
+    "comparison_normalization": "whole-board nearest-neighbor resize to 495 by 495",
+    "neck_review_box_xyxy": [
+      267,
+      352,
+      376,
+      472
+    ],
+    "pixels_changed_outside_box": 231933,
+    "outside_box_pixels_with_channel_delta_above_24": 6001,
+    "safe_to_replace_native_frame": false
+  },
+  "up-left": {
+    "source": {
+      "caption": "West \u2192 North \u00b7 Full artwork \u00b7 Pose 3 / 5",
+      "pose": "west-to-north-03",
+      "view": "gallery"
+    },
+    "source_neck_xy": [
+      106,
+      216
+    ],
+    "nominal_gaze_degrees": 225,
+    "study_size": [
+      1254,
+      1254
+    ],
+    "comparison_normalization": "whole-board nearest-neighbor resize to 495 by 495",
+    "neck_review_box_xyxy": [
+      52,
+      157,
+      161,
+      277
+    ],
+    "pixels_changed_outside_box": 231905,
+    "outside_box_pixels_with_channel_delta_above_24": 5679,
+    "safe_to_replace_native_frame": false
+  }
+}

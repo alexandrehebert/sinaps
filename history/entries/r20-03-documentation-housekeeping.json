@@ -1,0 +1,25 @@
+{
+  "id": "r20-03-documentation-housekeeping",
+  "order": "20.03",
+  "title": "Exempt Markdown housekeeping from change history",
+  "summary": "Allow declared typo, formatting and broken-link repairs in existing Markdown to pass without a history entry. Gameplay, animation and visual changes still require evidence.",
+  "details": [
+    "Allow declared typo, formatting and broken-link repairs in existing Markdown to pass without a history entry. Gameplay, animation and visual changes still require evidence."
+  ],
+  "status": "verified-tooling",
+  "date": "2026-11-28",
+  "include": [
+    "AGENTS.md",
+    "docs/engineering/FACTORY.md",
+    "tools/factory.py",
+    "tools/test_factory.py"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "git diff --check"
+    ],
+    "outcome": "Factory regression tests and whitespace checks passed."
+  }
+}

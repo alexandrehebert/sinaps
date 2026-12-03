@@ -1,0 +1,27 @@
+{
+  "id": "r11-01-painted-charlie-v1",
+  "order": "11.01",
+  "title": "Painted Charlie and continuous body — v1",
+  "summary": "Replaced the earlier pilot assembly with a painted East-facing head, separate bandana, continuous body ribbon and tail.",
+  "details": [
+    "The native study used a 48 px grid, an approximately 26 px body and a smoothed route. Separate head and bandana placement remained a prototype; a fitted master was still needed.",
+    "The retained captures include the normal scene, guide overlay, alternate route and comparisons with the preceding artwork. Lighting rotated with the ribbon and scales compressed on inner corners."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-11-reference/charlie/*-v1.*",
+    "epsilon/art/exports/reference-charlie-v1/**/*",
+    "epsilon/art/previews/round-11-reference/charlie/*-v1.png",
+    "epsilon/art/previews/round-11-reference/engine/*-v1.png",
+    "epsilon/art/previews/round-11-reference/comparison/*-v1.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

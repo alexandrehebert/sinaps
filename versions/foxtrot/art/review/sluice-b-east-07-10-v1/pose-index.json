@@ -1,0 +1,50 @@
+[
+	{
+		"expected_gaze_degrees": 49.0909090909091,
+		"godot_gaze_degrees": 49.0908815839157,
+		"pose": 7,
+		"socket": [
+			332.820220947266,
+			229.59912109375
+		],
+		"sprite_index": 90,
+		"travel_degrees": 25.8815845955105,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 57.2727272727273,
+		"godot_gaze_degrees": 57.2727105491606,
+		"pose": 8,
+		"socket": [
+			335.922790527344,
+			231.389862060547
+		],
+		"sprite_index": 105,
+		"travel_degrees": 34.0978821104019,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 65.4545454545455,
+		"godot_gaze_degrees": 65.4544951181759,
+		"pose": 9,
+		"socket": [
+			338.789337158203,
+			233.652587890625
+		],
+		"sprite_index": 120,
+		"travel_degrees": 42.4744056179381,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 73.6363636363636,
+		"godot_gaze_degrees": 73.6363240834208,
+		"pose": 10,
+		"socket": [
+			341.425170898438,
+			236.468475341797
+		],
+		"sprite_index": 135,
+		"travel_degrees": 51.3220824046108,
+		"turn": "east_to_south"
+	}
+]

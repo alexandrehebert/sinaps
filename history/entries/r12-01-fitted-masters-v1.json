@@ -1,0 +1,22 @@
+{
+  "id": "r12-01-fitted-masters-v1",
+  "order": "12.01",
+  "title": "Fitted dressed and bare masters — v1",
+  "summary": "Designed Charlie and the bandana together before separating coordinated layers.",
+  "details": [
+    "A dressed master establishes fabric fit and overlap. A corresponding bare master supplies skin hidden by the cloth. These first sources were superseded by the second master pair."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-12-coordination/charlie/*-v1.*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

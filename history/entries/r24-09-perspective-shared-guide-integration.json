@@ -1,0 +1,32 @@
+{
+  "id": "r24-09-perspective-shared-guide-integration",
+  "order": "24.09",
+  "title": "Record concurrent shared-guide integration after the 2D prototype snapshot",
+  "summary": "Preserve the current shared guide states without changing the frozen prototype evidence or overwriting a parallel documentation task.",
+  "details": [
+    "The fixed-camera 2D prototype was captured, tested and frozen in r24-07 with a passing delivery gate. A parallel animation-retrospective task subsequently updated the shared Epsilon README, plan and production guide. The next gate correctly detected that these current guide states differ from the already frozen r24-07 snapshots.",
+    "This integration record snapshots those three current shared guide states exactly as written by the parallel task. It does not overwrite that task's text, claim authorship of its retrospective, alter earlier immutable bindings or change the runtime/artwork. The retrospective is recorded independently in r24-08.",
+    "The guide updates distinguish the current yaw workshop from retained 3D/assembled/expression studies, clarify completed v18 follow-up work and link the retrospective. Runtime verification remains the passing 18-suite,5820-pose,720-heading and native movie evidence in r24-07. The original factory starting hashes and artifact inventory are preserved; only owned-scope declarations were extended before the integration metadata edits."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Prototype implementation, art and native verification",
+      "path": "history/changes/r24-07-charlie-2d-perspective-v2.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "Compare the three current shared guides against r24-07 frozen snapshots; preserve concurrent text unchanged",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-2d-perspective-v2"
+    ],
+    "outcome": "PASS combined history and scoped factory delivery:123 generated pages,3786 immutable files and all255 changed maintained file states covered. Shared guide integration preserves concurrent source text and every prior immutable artifact binding. No runtime/art changes were introduced after the passing component/native checks."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "r07-01-scale-and-pose-study",
+  "order": "07.01",
+  "title": "Grid scale and varied snake poses",
+  "summary": "Compared several poses against a visible grid to address oversized and off-grid snake illustrations.",
+  "details": [
+    "The request specified a common tile size, a narrower body, a compact head and bandana, and different cardinal routes instead of repeating the same snake direction.",
+    "The board is an art and scale proposal. Its listed pilot proportions belong to that study; the approved Twilight Forest arena later uses its own 48 px grid and character calibration."
+  ],
+  "status": "concept",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-07-corrections/pose-scale-v1.png",
+    "epsilon/art/source/round-07-corrections/prompt-pose-scale-v1.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

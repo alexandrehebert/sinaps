@@ -1,0 +1,25 @@
+{
+  "id": "r16-01-original-materials",
+  "order": "16.01",
+  "title": "Original tile crops and continuous wall runs",
+  "summary": "Used material from the first arena illustration for registered floor crops and longer painted walls.",
+  "details": [
+    "The top wall spans five cells and the lower run spans four. Their complete worn caps, dark masonry and plant details reduce the repeated-block appearance.",
+    "The native arena, guide views, shadow variants, wall gallery and comparison are retained. This material study precedes the final tile registration, smaller wall variants and foreground canopy integration."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-16-arena/**/*",
+    "epsilon/art/exports/arena-review-v3/**/*",
+    "epsilon/art/previews/round-16-arena/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

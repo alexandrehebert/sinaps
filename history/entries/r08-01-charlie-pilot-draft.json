@@ -1,0 +1,24 @@
+{
+  "id": "r08-01-charlie-pilot-draft",
+  "order": "08.01",
+  "title": "Charlie pilot draft",
+  "summary": "Generated an initial sprite-sheet draft for the first character production pilot.",
+  "details": [
+    "The draft translated the illustrated character into a sheet intended for extraction and engine review.",
+    "Its style was rejected in favor of the identity from the first images. The source and exact generation prompt are retained so this unsuccessful direction remains visible in the history."
+  ],
+  "status": "rejected",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/pilot/charlie-pilot-draft-v1.png",
+    "epsilon/art/source/pilot/prompt-charlie-pilot-v1.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

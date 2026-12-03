@@ -1,0 +1,27 @@
+{
+  "id": "r18-02-motion-v2",
+  "order": "18.02",
+  "title": "Motion v2: food and starting head on the grid",
+  "summary": "Center food by its main volume and place the starting head on its cell.",
+  "details": [
+    "The moving study returns food to normal arena cell centers instead of the measured reference-image placements.",
+    "Leaves and feelers remain outside the main-volume centering rectangle. The head starts on its cell for a clean approach to the rosehip.",
+    "This fixes food and head placement. The body still follows the measured illustration rail; v6 corrects that separate issue."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "date_note": "Date follows the recorded implementation session. Motion studies remain separate from artistic approval of the fixed arena.",
+  "include": [
+    "epsilon/art/previews/round-18-motion/*-v2.*"
+  ],
+  "related": [
+    {
+      "label": "Motion study and reproduction",
+      "path": "epsilon/art/previews/round-18-motion/README.md"
+    },
+    {
+      "label": "Coordination rules",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

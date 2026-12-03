@@ -1,0 +1,158 @@
+{
+  "frames": 8,
+  "per_frame": {
+    "up": {
+      "size": [
+        90,
+        101
+      ],
+      "socket": [
+        44,
+        51
+      ],
+      "attack_visible": false,
+      "changed_pixels": 0,
+      "changed_outside_patch": 0,
+      "alpha_bounds": [
+        7,
+        0,
+        89,
+        100
+      ]
+    },
+    "up-right": {
+      "size": [
+        88,
+        104
+      ],
+      "socket": [
+        34,
+        58
+      ],
+      "attack_visible": false,
+      "changed_pixels": 0,
+      "changed_outside_patch": 0,
+      "alpha_bounds": [
+        2,
+        3,
+        80,
+        101
+      ]
+    },
+    "right": {
+      "size": [
+        145,
+        152
+      ],
+      "socket": [
+        90,
+        81
+      ],
+      "attack_visible": true,
+      "changed_pixels": 304,
+      "changed_outside_patch": 0,
+      "alpha_bounds": [
+        48,
+        16,
+        140,
+        116
+      ]
+    },
+    "down-right": {
+      "size": [
+        145,
+        152
+      ],
+      "socket": [
+        97,
+        86
+      ],
+      "attack_visible": true,
+      "changed_pixels": 480,
+      "changed_outside_patch": 0,
+      "alpha_bounds": [
+        63,
+        21,
+        144,
+        114
+      ]
+    },
+    "down": {
+      "size": [
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        100
+      ],
+      "attack_visible": true,
+      "changed_pixels": 440,
+      "changed_outside_patch": 0,
+      "alpha_bounds": [
+        3,
+        32,
+        94,
+        137
+      ]
+    },
+    "down-left": {
+      "size": [
+        144,
+        152
+      ],
+      "socket": [
+        47,
+        86
+      ],
+      "attack_visible": true,
+      "changed_pixels": 462,
+      "changed_outside_patch": 0,
+      "alpha_bounds": [
+        1,
+        21,
+        83,
+        118
+      ]
+    },
+    "left": {
+      "size": [
+        144,
+        152
+      ],
+      "socket": [
+        54,
+        83
+      ],
+      "attack_visible": true,
+      "changed_pixels": 696,
+      "changed_outside_patch": 0,
+      "alpha_bounds": [
+        2,
+        17,
+        95,
+        116
+      ]
+    },
+    "up-left": {
+      "size": [
+        94,
+        95
+      ],
+      "socket": [
+        52,
+        58
+      ],
+      "attack_visible": false,
+      "changed_pixels": 0,
+      "changed_outside_patch": 0,
+      "alpha_bounds": [
+        6,
+        4,
+        93,
+        95
+      ]
+    }
+  },
+  "changed_outside_patch": 0
+}

@@ -1,0 +1,25 @@
+{
+  "id": "r17-06-food-main-volume-centering",
+  "order": "17.06",
+  "title": "Food centered by its main volume",
+  "summary": "Centered each food by the edible body rather than its leaves, feelers, outline or shadow.",
+  "details": [
+    "The blueberry, rose hip and amber slug keep their larger visible scale and may overflow neighboring cells. Main-volume bounds determine the anchor independently of decorative appendages.",
+    "The retained arena views expose the centering guides. The source, exact prompt and current three retouched exports are preserved alongside that placement decision."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/food-centering/**/*",
+    "epsilon/art/source/round-17-arena/food/**/*",
+    "epsilon/art/exports/arena-review-v4/food/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food and biome rules",
+      "path": "epsilon/FOOD-AND-BIOMES.md"
+    }
+  ]
+}

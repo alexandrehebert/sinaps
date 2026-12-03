@@ -1,0 +1,36 @@
+{
+  "id": "r21-18-belly-jaw-paint-study-v17",
+  "order": "21.18",
+  "title": "Snake v17 study: connect the cream belly directly into the jaw",
+  "summary": "Correct the interrupted pale underside in the three-pose full-thickness neck reference.",
+  "details": [
+    "Alexandre identified that the white belly was interrupted instead of aligning with the white jaw in the previous full-thickness target. This revision corrects that image study while retaining the requested substantial body continuing beneath the head.",
+    "The built-in ImageGen tool edited target B with a continuous cream ventral band from the cropped body into the jaw in all three poses. Transverse belly plates continue through the bend; the intervening green patches are removed. The exact prompt and original generated output are preserved. Earlier study images remain unchanged.",
+    "The output was visually inspected in all three poses and its dimensions verified as 2172 x 724. The image communicates the requested surface continuity, but is unregistered generated artwork with possible detail/contour changes, not a replacement sprite or artistic approval.",
+    "The runtime follow-up remains local to approximately 300-345 degrees: retain body width, continue beneath the jaw, and align the visible cream edge without green wedges or detached pale patches. This task changes only the image study and relevant guides. No engine scripts or exports changed, and Godot suites/native motion captures were not rerun.",
+    "History build and the scoped factory gate passed. No commit, push or deployment was performed."
+  ],
+  "status": "concept-review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/art/source/round-36-belly-jaw-study",
+    "epsilon/art/previews/round-36-belly-jaw-study/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md"
+  ],
+  "related": [
+    {
+      "label": "Continuous belly-to-jaw target and prompt",
+      "path": "epsilon/art/previews/round-36-belly-jaw-study/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "sips -g pixelWidth -g pixelHeight epsilon/art/source/round-36-belly-jaw-study/painted-target-v17.png",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session right-belly-jaw-study-v17"
+    ],
+    "outcome": "The generated PNG was visually inspected in all three poses and is readable at 2172 x 724. Cream belly plates now continue directly into the jaw in this image study. Runtime remains unchanged, with native implementation and motion verification pending. History build and the scoped factory gate passed."
+  }
+}

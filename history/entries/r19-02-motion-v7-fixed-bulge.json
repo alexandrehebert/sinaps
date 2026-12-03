@@ -1,0 +1,29 @@
+{
+  "id": "r19-02-motion-v7-fixed-bulge",
+  "order": "19.02",
+  "title": "Motion v7: Charlie moves over a fixed food bulge",
+  "summary": "Anchor the swallowed rosehip bulge to its original board cell so movement carries Charlie over it and stopping leaves it still; provide a new native video.",
+  "details": [
+    "Replace elapsed-time digestion travel with a retained food coordinate on the East study rail. Keep one-cell growth and body texture registration; extend the straight travel by half a cell to reveal the bulge behind the fitted head while keeping the entire head inside the arena, then hold still for two seconds. Update English and French status text and coordination guidance.",
+    "All twelve Godot 4.6.3 suites pass. Regressions cover the fixed food coordinate during growth, motion and stopping, tail clearance on a longer path, pause/reset, frame rates and time jumps. Native capture passes 14 rendered states, checks body coverage and held scales, verifies 285 moving neck pixels and 3121 protected master pixels, and confirms identical stopped snake pixels 1.5 seconds apart.",
+    "The native 110-frame recording is 744 by 764 pixels at 24 fps, lasting 4.583 seconds. The repository encoder reopens the completed H.264 MP4 to verify dimensions, frame rate and duration and save a decoded proof frame. Twilight Forest v10 remains the approved fixed reference; motion v7 awaits visual review. No new generated artwork or image-generation prompts were used."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-28",
+  "include": [
+    "epsilon/art/previews/round-18-motion/*v7*",
+    "epsilon/art/exports/engine-validation/motion-v7",
+    "epsilon/presentation/arena_motion_path.gd",
+    "epsilon/presentation/arena_motion_review.gd",
+    "epsilon/tests/test_arena_motion_path.gd",
+    "epsilon/tests/test_arena_motion_review.gd",
+    "epsilon/tests/capture_arena_motion.gd",
+    "epsilon/localization/fr.po",
+    "epsilon/COORDINATION.md",
+    "epsilon/PLAN.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/art/previews/round-18-motion/README.md",
+    "epsilon/tools/encode_coordination_video.swift"
+  ],
+  "related": []
+}

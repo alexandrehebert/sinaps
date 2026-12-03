@@ -1,0 +1,53 @@
+{
+  "id": "r24-24-charlie-body-shadow-v1",
+  "order": "24.24",
+  "title": "Restore the artwork-like shadow beneath Charlie’s body",
+  "summary": "Expose a continuous supporting band below the cream belly while retaining the map’s darkness and pixel treatment.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "The user identified the remaining body/head shadow imbalance and requested an artwork-like visible body shadow, identical map darkness/pixelisation, before/after evidence and documentation. Matching opacity alone had left most body coverage hidden.",
+    "Use full-width body cast instead of90%, with a5px south offset instead of2. Blend into the unchanged head footprint through the actual raised neck. Decouple true ground contact from displaced cast coverage, retaining one bounded final opacity pass, map plum/3×3 stepped palette and source art/movement. No head darkening or body elevation is used to compensate.",
+    "Native same-pose before/after, full-map stills, opposite turns, headings, short/long bodies and lifts are retained. An8second24fps movie has192 archived lossless source frames. The same exposed-floor probe beneath the cream body increases from36 to252 nonzero shadow pixels; darkness/pixel palette remains unchanged.",
+    "Art direction, plan and main README make visible artwork-like footprint and map rendering mandatory art requirements. The continuous jaw/belly alignment defect remains deferred. Native engineering evidence is separate from artistic approval and Web/phone acceptance."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/map_shadow.gd",
+    "epsilon/presentation/charlie2d/map_shadow.gdshader",
+    "epsilon/tests/test_map_shadow.gd",
+    "epsilon/tests/capture_body_shadow.gd",
+    "epsilon/art/previews/round-55-charlie-body-shadow",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PLAN.md",
+    "epsilon/README.md"
+  ],
+  "related": [
+    {
+      "label": "Before / after body shadow",
+      "path": "epsilon/art/previews/round-55-charlie-body-shadow/review-east-before-after-4x-body-v2.png"
+    },
+    {
+      "label": "Both turn directions before / after",
+      "path": "epsilon/art/previews/round-55-charlie-body-shadow/body-shadow-v1.mp4"
+    },
+    {
+      "label": "Contract and verification",
+      "path": "epsilon/art/previews/round-55-charlie-body-shadow/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-body-shadow-footprint-v1 --scope (owned code, tests, docs, media and entry)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_map_shadow.gd -- --revision=v1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_body_shadow.gd -- --revision=body-v1 --quick",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_body_shadow.gd -- --revision=body-v2",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-55-charlie-body-shadow/engine-checks-v1 epsilon/tools/check_godot.sh",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-body-shadow-body-v2 epsilon/art/previews/round-55-charlie-body-shadow/body-shadow-v1.mp4 24",
+      "Python ZIP CRC/byte verification, baseline protected artwork SHA256 and post-capture runtime stability",
+      "epsilon/Launch-arena.command; inspect clean native startup log",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-body-shadow-footprint-v1"
+    ],
+    "outcome": "PASS component76519checks/384poses; final native32headings/94563nonzeroalpha/max209of255/sharedpalette/exact3x3blocks/expanded exposed belly band/pause/toggle/unchanged shadow-off actor.18requiredsuites pass.292protectedfiles unchanged; runtime hashes stable.192PNG archive and8second H264 verified. Restricted component run produced known macOS CA diagnostic but geometry completed; native/full checks outside sandbox. Native Mac only; final art and Web/phone acceptance remain open."
+  }
+}

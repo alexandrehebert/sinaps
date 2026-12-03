@@ -1,0 +1,21 @@
+{
+  "artistic_modifications" : false,
+  "codec" : "H.264",
+  "color_input" : "sRGB BGRA",
+  "compression" : "lossy H.264; native source PNGs retained",
+  "container" : "MP4",
+  "expected_duration_seconds" : 3,
+  "first_source" : "pose0000.png",
+  "fps" : 4,
+  "frame_count" : 12,
+  "height" : 352,
+  "last_source" : "pose0011.png",
+  "proof_image" : "sprite-flipbook.proof.png",
+  "proof_method" : "First frame independently decoded from completed MP4 by AVAssetImageGenerator",
+  "readback_duration_seconds" : 3,
+  "readback_fps" : 4,
+  "resized" : false,
+  "source_directory" : "\/tmp\/foxtrot-last-face\/flipbook",
+  "status" : "encoded_and_read_back",
+  "width" : 992
+}

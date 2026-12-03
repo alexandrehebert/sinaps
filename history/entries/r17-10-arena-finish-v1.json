@@ -1,0 +1,25 @@
+{
+  "id": "r17-10-arena-finish-v1",
+  "order": "17.10",
+  "title": "Unified actor finish — v1",
+  "summary": "Refined Charlie and food toward the original artwork’s stronger contours, clustered tones and integrated lighting.",
+  "details": [
+    "This pass belongs to the retained material-and-shadow tuning sequence. The matched scene, guide overlay, reference comparison and shadow-disabled frame expose the change without altering the camera.",
+    "The user requested coarse organic shadow steps, a common plum hue and southward reach. The exact parameter delta of each intermediate capture was not retained independently; later matched-pose versions establish the final accepted settings."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-17-arena/finish/*-v1.png",
+    "epsilon/art/source/round-17-arena/charlie/finish/**/*",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

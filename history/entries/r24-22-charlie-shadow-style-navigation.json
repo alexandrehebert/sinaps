@@ -1,0 +1,22 @@
+{
+  "id": "r24-22-charlie-shadow-style-navigation",
+  "order": "24.221",
+  "title": "Restore shared tail review navigation for shadow delivery",
+  "summary": "Restore the existing design guides\u2019 links to the parallel tail evidence without changing its sources or acceptance status.",
+  "date": "2026-11-29",
+  "status": "recorded",
+  "details": [
+    "Shadow delivery verification found four design-document links pointing to the parallel soft-tail review README before that page existed. Added a minimal navigation page referencing the existing native captures and reports, with verification and approval explicitly left to that separate task. No existing tail file was overwritten.",
+    "This new file was created after the shadow entry had already frozen its snapshots, so its bytes are recorded separately rather than rewriting that immutable entry."
+  ],
+  "include": [
+    "epsilon/art/previews/round-54-charlie-soft-tail/README.md"
+  ],
+  "verification": {
+    "commands": [
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-shadow-style-v1"
+    ],
+    "outcome": "Shared documentation links restored; no tail source edits or artistic acceptance claim."
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "animations" : "not_delivered",
+  "cell_size" : 48,
+  "checks" : [
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        16,
+        28,
+        15
+      ],
+      "id" : "fish_silver",
+      "source_rect" : [
+        87,
+        158,
+        319,
+        168
+      ],
+      "visible_pixels" : 419
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        21
+      ],
+      "id" : "shrimp_pink",
+      "source_rect" : [
+        525,
+        143,
+        273,
+        200
+      ],
+      "visible_pixels" : 585
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        11,
+        28,
+        25
+      ],
+      "id" : "moth_frost",
+      "source_rect" : [
+        977,
+        120,
+        252,
+        225
+      ],
+      "visible_pixels" : 696
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        19
+      ],
+      "id" : "vole_tundra",
+      "source_rect" : [
+        1411,
+        155,
+        277,
+        186
+      ],
+      "visible_pixels" : 530
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        27,
+        28
+      ],
+      "id" : "grub_white",
+      "source_rect" : [
+        118,
+        555,
+        208,
+        218
+      ],
+      "visible_pixels" : 753
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        28,
+        27
+      ],
+      "id" : "lingonberry",
+      "source_rect" : [
+        571,
+        563,
+        207,
+        200
+      ],
+      "visible_pixels" : 751
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        11,
+        10,
+        26,
+        28
+      ],
+      "id" : "cloudberry",
+      "source_rect" : [
+        997,
+        545,
+        206,
+        218
+      ],
+      "visible_pixels" : 727
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        15,
+        28,
+        18
+      ],
+      "id" : "crab_frost",
+      "source_rect" : [
+        1380,
+        558,
+        317,
+        200
+      ],
+      "visible_pixels" : 504
+    }
+  ],
+  "engine_review" : "not_run",
+  "frame_count" : 8,
+  "max_envelope" : 28
+}

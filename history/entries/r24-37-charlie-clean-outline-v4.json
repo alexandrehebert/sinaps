@@ -1,0 +1,44 @@
+{
+  "id": "r24-37-charlie-clean-outline-v4",
+  "order": "24.37",
+  "title": "Give Charlie a clean dark outline from head to tail",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "summary": "Clear the pale head fringe, preserve the fruit’s outer plum stroke, and darken one pixel of Charlie’s own paint just inside the silhouette.",
+  "details": [
+    "The native audit found brighter paint in the forward head outline at 31 of 32 headings. The fruit’s added ink sits on clear pixels alongside its own dark painted edge. Charlie’s earlier version laid pale semitransparent paint over the outer ink, and the middle of the body and tail often had only the added stroke before the bright paint began.",
+    "V4 derives both edges from the assembled head, body and optional bandana. At the shared 0.55 alpha cutoff, the outer row uses the food renderer’s four-neighbor plum stroke and directional opacity. The first inside row has opaque coverage and a brightness cap of 0.12 that preserves the original hue and darker ink. The shader clears the remaining low-alpha fringe. Paint farther inside retains its exact RGBA. The source art, geometry, food renderer and shadow are unchanged by this delivery.",
+    "The native comparison shows bare Charlie alongside the same rosehip and a dressed tight bend. All 32 directions pass in both wardrobe states, along with three tight turns. The food oracle matches 20,782 outer pixels, 214,494 deeper paint pixels stay byte-identical, and 4,967 low-opacity fringe pixels are replaced or cleared. The paired native rosehip crop stays byte-identical.",
+    "The historical V3 capture now loads a frozen copy of its exact shader so its food-recipe check still targets the original revision."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/whole_snake_outline.gdshader",
+    "epsilon/tests/capture_food_style_snake_outline.gd",
+    "epsilon/tests/capture_charlie_clean_outline.gd",
+    "epsilon/art/previews/round-64-charlie-clean-outline",
+    "epsilon/art/previews/round-64-charlie-clean-outline/README.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PLAN.md"
+  ],
+  "related": [
+    {
+      "label": "Previous food-style outline",
+      "path": "history/changes/r24-26-food-style-snake-outline-v3.md"
+    },
+    {
+      "label": "Original Twilight Forest illustration",
+      "path": "epsilon/art/previews/round-01/a-twilight-v1.png"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie_clean_outline.gd",
+      "SINAPS_CHECK_REPORT_DIR=<temporary report directory> epsilon/tools/check_godot.sh",
+      "epsilon/tools/godot.sh --headless --path epsilon --script <temporary copy of epsilon/tests/test_charlie_map.gd with only its report directory changed> -- --revision=outline-v4",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-clean-outline-v4"
+    ],
+    "outcome": "PASS native outline and visual review at 48 px per cell on macOS, Godot 4.6.3 Compatibility, Apple M1 Pro. PASS all 18 required suites and the map regression with 226,887 checks across 495 poses and 204,435 triangles. Artistic approval and Web/phone verification remain pending."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "r24-34-charlie-tail-shadow-v1-review-notes",
+  "order": "24.34",
+  "title": "Tail shadow comparison notes",
+  "summary": "Archive the annotated review guide for the native tail shadow comparisons.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "The review guide records the matched camera and poses, comparison order, and exposed shadow measurements for the straight run and both turn directions."
+  ],
+  "include": [
+    "epsilon/art/previews/round-63-charlie-tail-shadow/README.md"
+  ],
+  "related": [
+    {
+      "label": "Tail shadow change and native captures",
+      "path": "history/changes/r24-34-charlie-tail-shadow-v1.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "SINAPS_TAIL_SHADOW_BASELINE=/tmp/sinaps-tail-shadow-baseline-v1 epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-63-charlie-tail-shadow/capture-v1.gd",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-tail-shadow-v1"
+    ],
+    "outcome": "The review guide matches the three passing native macOS comparisons and their exposed shadow counts."
+  }
+}

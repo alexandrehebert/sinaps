@@ -1,0 +1,77 @@
+{
+  "id": "r24-10-charlie-head-led-v1",
+  "order": "24.10",
+  "title": "Charlie head-led 2D prototype: skull-centered turns and a fully flexible neck",
+  "summary": "Replace the rigid head/short-neck front and posterior movement port with a roughly one-cell head-only drawing leading a continuous flexible body along its travelled path.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre rejected the preceding prototype because the neck was painted into the head sprite and swung rigidly with it. He clarified that the head and its facing should lead movement, the rest should follow, and the head should be approximately one cell wide and reach the outgoing direction at the turning cell border. The new primary 2D launcher opens a head-led movement workshop; the preceding yaw workshop is preserved through its own new sibling launcher. No bandana is drawn. No new bitmap art was generated.",
+    "The skull center is the leading reference. The independent new path uses analytic straight segments and exact 24 px-radius quarter-circles within 48 px turning cells. Entry and exit are the incoming/outgoing border midpoints, with exact corresponding headings; adjacent turns need no inserted straight neck. The Curve2D is a display guide only. Immediate reversals are rejected. Existing shared motion and older renderers are unchanged.",
+    "The renderer reuses the retained 32 v7 head-only drawings at one common 0.75 scale, registering their visible bounds centers to the leading skull reference. Maximum skull dimension is42–48 px; East is48 × 32.25 px. It selects an authored yaw view without rotating the profile, crossfading faces or adding a painted neck. One continuous body/tail ribbon includes the whole exposed neck and follows earlier distances on the leading skull trail, ending beneath its center. There is no posterior port driver, head-locked extension, separate rigid neck or fitted terminal neck curve. Source body paint and shader are reused; tail-relative body UV remains held during scripted growth.",
+    "The configurable workshop retains 12 route fixtures and five lengths, with all-heading mode, native/2× inspection, pause/restart, step, timeline, speed, repeat and plain silhouette. Default-on guides show skull center, nose, drawn bounds, reference cell, heading arrow, body samples, future route, turn entry/exit and scripted food markers. Those markers and reference boxes are diagnostics, not production food contact or collision occupancy. Native strips explicitly compare entry/middle/exit/after-exit for both double-turn senses, tight S and compact U. The12-second movie records normal-speed double-left/right and quarter-speed tight S; all 288 original native frames are retained in a verified ZIP, alongside 180 original matrix PNGs.",
+    "Independent workers owned analytic movement, workshop/native capture and validation with distinct source ownership; the coordinator owned the renderer, guides, launcher, media encoding/archive and history integration. Independent checks pass 1,431,192 assertions across 3,232 poses and 1,379,326 actual triangles, with no reversed or degenerate triangles. Skull/reference error is 0 px, maximum body/trail error 0.000031 px. All eight ordered cardinal turns, exact border tangents,32 source views,720-heading selection sweep,21 terminal samples per view,42–48 px skull size, pause/reset and held-growth material coordinates pass. Near-head body sections deviate up to 11.19 px from a rigid extension, demonstrating that the neck follows the curved trail.",
+    "Native macOS Godot 4.6.3 Compatibility / M1 Pro capture passes 180 route-length states,44 turn-boundary states,32 headings, exact paused pixels, held-tail growth and stable source hashes. The12-second744 × 640 / 24 fps H264 encoding passes dimensions/duration/decoded proof. All 288 authoritative movie PNGs pass ZIP CRC and individual source-SHA256 verification. All 18 existing Epsilon suites pass outside the sandbox. First restricted suite/check attempts encountered the known macOS certificate-access warning; clean outside-sandbox evidence supersedes them. An early incorrectly scaled window preview remains labeled investigation; the corrected native-size preview is separately named.167 earlier art/runtime states remain unchanged from the original task baseline. The updated workshop was verified running as process 58591 with clean native startup.",
+    "This revision establishes the configured movement and flexible-neck contract, not final likeness or artistic approval. The bolder body scale grain and cream/palette transition differ from the skull artwork; discrete poses may pop or shimmer and require moving visual review. The stronger/cuter expression remains unapproved and this movement pass deliberately uses retained head-only art. Skull overhang, wall/self occupancy, arbitrary live steering, real food contact/feeding, continuous material phase across the skull join, lighting and Web/phone behavior remain open. The primary guides and plan document this superseding contract rather than treating the older posterior-port tests as natural-motion approval. No commit, push, deployment or external message was performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_path.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_workshop.gd",
+    "epsilon/presentation/charlie2d/head_led_workshop.tscn",
+    "epsilon/tests/test_head_led.gd",
+    "epsilon/tests/capture_head_led.gd",
+    "epsilon/tools/charlie_head_led_preview.gd",
+    "epsilon/tools/charlie_head_led_archive.py",
+    "epsilon/tools/launchers/Launch-charlie-2d.command",
+    "epsilon/tools/launchers/Launch-charlie-2d-perspective-v2.command",
+    "epsilon/art/previews/round-43-charlie-head-led",
+    "epsilon/art/previews/round-43-charlie-head-led/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/presentation/charlie2d/perspective_skin.gdshader",
+    "epsilon/presentation/charlie2d/perspective_routes.gd",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/snake-rig-v7/*-closed.png",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png",
+    "epsilon/tools/encode_coordination_video.swift"
+  ],
+  "related": [
+    {
+      "label": "Open head-led prototype",
+      "path": "epsilon/tools/launchers/Launch-charlie-2d.command"
+    },
+    {
+      "label": "Controls, movement contract, evidence and remaining limits",
+      "path": "epsilon/art/previews/round-43-charlie-head-led/README.md"
+    },
+    {
+      "label": "Head-led turn replay",
+      "path": "epsilon/art/previews/round-43-charlie-head-led/head-led-turns-v1.mp4"
+    },
+    {
+      "label": "Tight consecutive-turn boundary comparison",
+      "path": "epsilon/art/previews/round-43-charlie-head-led/turn-boundaries-tight_s-v1.png"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-head-led-v1 --scope 'epsilon/presentation/charlie2d/head_led*' --scope 'epsilon/tools/charlie_head_led*' --scope 'epsilon/tools/launchers/Launch-charlie-2d.command' --scope 'epsilon/tools/launchers/Launch-charlie-2d-perspective-v2.command' --scope 'epsilon/tests/*head_led*' --scope 'epsilon/art/exports/charlie-head-led-v1/**' --scope 'epsilon/art/previews/round-43-charlie-head-led/**' --scope 'epsilon/README.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/COORDINATION.md' --scope 'epsilon/PRODUCTION.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'history/entries/r24-10-charlie-head-led-v1.json'",
+      "epsilon/tools/godot.sh --headless --path epsilon --script /tmp/sinaps-head-led-path-check.gd (retained as round43/path-check-v1.gd)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_head_led.gd -- --revision=v2",
+      "epsilon/tools/godot.sh --path epsilon --resolution 1360x920 --script res://tests/capture_head_led.gd > epsilon/art/previews/round-43-charlie-head-led/native-v1.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-head-led-v1 epsilon/art/previews/round-43-charlie-head-led/head-led-turns-v1.mp4 24",
+      "python3 epsilon/tools/charlie_head_led_archive.py",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-43-charlie-head-led/engine-checks-v2 epsilon/tools/check_godot.sh > epsilon/art/previews/round-43-charlie-head-led/suites-v2.txt 2>&1",
+      "Compare167earlier art/runtime SHA256 states against .factory/work/charlie-head-led-v1.json; preserved-sources-v1.json",
+      "epsilon/tools/launchers/Launch-charlie-2d.command > epsilon/art/previews/round-43-charlie-head-led/interactive-v1.txt 2>&1",
+      "ps -axo pid,etime,args | rg head_led_workshop.tscn; native process58591 and startup log checked",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-head-led-v1"
+    ],
+    "outcome": "PASS: all 18 existing Godot suites; independent 1,431,192 assertions / 3,232 poses / 1,379,326 triangles with no folds, exact skull reference and <=0.000031 px body-trail error; native 180 matrix states / 44 turn-boundary states / 32 headings, pause/growth/source stability; 12-second H264 encoding and all 288 source-frame archive hashes; 167 preserved earlier states; clean native macOS Godot startup and live process 58591. History build and scoped factory gate pass: 124 pages, 4,037 immutable files and all 254 changed maintained states covered. Original starting hashes and immutable bindings preserved. Visual review supports the flexible-neck structure but does not approve paint continuity, final expression/likeness, collision/input/food integration or Web/phone behavior."
+  }
+}

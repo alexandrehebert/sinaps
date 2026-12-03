@@ -1,0 +1,86 @@
+{
+  "id": "r24-12-charlie-raised-head-tail-v1",
+  "order": "24.12",
+  "title": "Charlie original-detail head, subtle elevation and a graceful adaptive tail",
+  "summary": "Restore original head pixels after the coarse material was rejected, raise the skull through a flexible neck, and compare a longer tail at two/three-cell starting sizes.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre rejected the coarse head-pixel treatment and asked to use the original artwork as reference. He also requested a slightly raised head like the initial artwork, a longer nicer tail that could occupy two body parts on a longer snake, and suggestions on two versus three cells as minimum size. He explicitly requested a goal and agents. The coordinator created that goal and delegated head finish, tail profile and independent verification/capture with distinct ownership. The main launcher now opens the integrated revision; source artwork and older immutable evidence remain preserved. No bandana is present.",
+    "The head shader restores direct nearest-filtered source pigment/alpha, removing forced two-pixel blocks, averaging, six-color snapping and contrast expansion. Original head PNGs remain untouched. The default disables body matching; optional Gentle tint is a weak 12% continuous body-color blend that preserves original detail and protected eye/jaw/ink families. Native source comparison verifies byte-exact RGBA for all 32 views when tint is off, and 1,272 protected opaque samples plus zero alpha error when it is on. No new bitmap generation or prompts were used.",
+    "Logical head_position and ground heading still lead the unchanged analytic grid path, completing turns at cell exits. drawn_head_position is projected 6 px screen-up. A cubic smoothstep rise over the last min(48, body_length*0.6) px projects the same flexible ribbon under the raised skull; each body section retains ground_position/ground_tangent separately. Width normals use the projected derivative, while belly visibility uses ground yaw. A stepped plum floor shadow and above-art cyan-ground/pink-raised guides clarify the separation. There is no rigid neck drawing, head-locked extension or changed ground occupancy.",
+    "The new continuous tail profile occupies 48 px at two cells and 72 px at three, then eases smoothly through 90 px at four to a 96 px/two-cell cap at five cells and longer. Its cubic width joins smoothly, adapts continuously during growth and remains one taper inside the existing path, with no extra occupied length. The old 27 px point remains a comparison toggle. Native two/three-cell views show a clearer full-width middle at three; the recommendation is three cells as the starting presentation, retaining two as a compact supported option and one as an explicitly labeled stress case. This is not an accepted production game-rule change or new body-part-count model.",
+    "An initially exposed 10 px height option passed static appearance review but failed the full tight-turn matrix with 601 reversed triangles. That failure, exact trial rig/workshop/test sources and reports are retained. The coordinator removed the option and capped supported lift at 0–6 px. Final verification checks explicit 10→6 and negative→0 clamps; native final controls expose only grounded 0 and raised 6 px. The six-pixel version passes the complete configured sweep. The failed experiment is not treated as passing evidence or left accessible through the normal review UI.",
+    "Final independent V4 passes 1,525,731 assertions across 2,432 poses and 1,027,528 actual triangles: zero reversed/degenerate triangles, ground-path error0px, projection-formula error0px and raised attachment error0px. All eight ordered cardinal turn types, the 12-route/five-length matrix,32-heading sweeps, growth and pause are included. Separate tail math checks pass 399,575 assertions for taper bounds/continuity; the first restricted run had the macOS certificate warning and the clean outside-sandbox V2 is retained. The updated material-toggle regression passes 260 checks/56 poses. All 18 required Epsilon suites pass after the final cap.",
+    "Final native capture checks two supported heights, four tail lengths,32-headings, six short-bend states, exact paused pixels and stable source hashes on macOS Godot 4.6.3 Compatibility / M1 Pro. Full controls fit 1360×920 and the overlay is visible. V1/V2/V4 movies retain 576 authoritative PNG frames in three CRC/source-SHA256-verified ZIPs. The final 8-second 768×384/24 fps H264 replay shows a six-cell double-left at 0.75 simulation speed and three-cell tight S at 0.4 speed with a translated detail camera. Both retained encodings verify duration/dimensions/decoded proof.97 protected earlier art/path states match the original task baseline. Native full-workshop capture and clean interactive startup/exit are verified. The final process snapshot finds no persistent workshop, so no still-open claim is made.",
+    "This is a reviewable presentation revision, not final artistic approval or a production gameplay minimum. The longer tail samples retained body paint, rather than extracting the original painted tip; fine tip treatment remains a possible refinement. Source scale/cream phase at the head join, continuous material advection, exact all-angle original likeness, steering/collision occupancy, feeding/contact height, arena lighting and Web/phone behavior remain open. The height projection/shadow is a 2D presentation treatment, not a new 3D simulation. No commit, push, deployment or external message was performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_workshop.gd",
+    "epsilon/presentation/charlie2d/head_led_palette.gd",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/head_led_tail_profile.gd",
+    "epsilon/tests/test_raised_head_tail.gd",
+    "epsilon/tests/capture_raised_head_tail.gd",
+    "epsilon/tests/test_pixel_cohesion.gd",
+    "epsilon/tools/charlie_raised_head_tail_archive.py",
+    "epsilon/art/previews/round-45-charlie-raised-head-tail",
+    "epsilon/art/previews/round-45-charlie-raised-head-tail/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/presentation/charlie2d/head_led_path.gd",
+    "epsilon/presentation/charlie2d/perspective_skin.gdshader",
+    "epsilon/presentation/charlie2d/perspective_routes.gd",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/snake-rig-v7/*-closed.png",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png",
+    "epsilon/art/previews/round-01/a-twilight-v1.png",
+    "epsilon/tools/encode_coordination_video.swift"
+  ],
+  "related": [
+    {
+      "label": "Open updated prototype",
+      "path": "epsilon/tools/launchers/Launch-charlie-2d.command"
+    },
+    {
+      "label": "Controls, recommendation, failed trial and passing evidence",
+      "path": "epsilon/art/previews/round-45-charlie-raised-head-tail/README.md"
+    },
+    {
+      "label": "Final raised-head/long-tail replay",
+      "path": "epsilon/art/previews/round-45-charlie-raised-head-tail/raised-head-tail-v4.mp4"
+    },
+    {
+      "label": "Two versus three cell comparison",
+      "path": "epsilon/art/previews/round-45-charlie-raised-head-tail/review-minimum-2-vs-3-cells-2x-v4.png"
+    },
+    {
+      "label": "Head posture comparison",
+      "path": "epsilon/art/previews/round-45-charlie-raised-head-tail/review-head-lift-comparison-v4.png"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-raised-head-tail-v1 --scope 'epsilon/presentation/charlie2d/head_led*' --scope 'epsilon/tests/*raised_head_tail*' --scope 'epsilon/tests/test_pixel_cohesion.gd' --scope 'epsilon/tools/charlie_raised_head_tail*' --scope 'epsilon/art/previews/round-45-charlie-raised-head-tail/**' --scope 'epsilon/README.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'epsilon/PRODUCTION.md' --scope 'history/entries/r24-12-charlie-raised-head-tail-v1.json'",
+      "epsilon/tools/godot.sh --path epsilon --script res://art/previews/round-45-charlie-raised-head-tail/art-native-check-v1.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-45-charlie-raised-head-tail/tail-math-check-v2.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_pixel_cohesion.gd -- --revision=source-restored-v1 > epsilon/art/previews/round-45-charlie-raised-head-tail/cohesion-regression-v1.txt 2>&1",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_raised_head_tail.gd -- --revision=v4 --lift=6",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_raised_head_tail.gd -- --revision=lift10-v3 --lift=10 (pre-cap rejected trial;601reversed triangles)",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_raised_head_tail.gd -- --revision=v4 (earlierV1/V2captures retained)",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-45-charlie-raised-head-tail/engine-checks-v2 epsilon/tools/check_godot.sh > epsilon/art/previews/round-45-charlie-raised-head-tail/suites-v2.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-raised-tail-v4 epsilon/art/previews/round-45-charlie-raised-head-tail/raised-head-tail-v4.mp4 24 (also retainedV2encoding)",
+      "python3 epsilon/tools/charlie_raised_head_tail_archive.py",
+      "python3 epsilon/tools/charlie_raised_head_tail_archive.py --v4",
+      "epsilon/tools/launchers/Launch-charlie-2d.command > epsilon/art/previews/round-45-charlie-raised-head-tail/interactive-v4.txt 2>&1",
+      "ps -axo pid,etime,args | rg head_led_workshop.tscn; inspect clean native startup",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-raised-head-tail-v1"
+    ],
+    "outcome": "PASS final supported 0–6 px revision: all 18 existing suites; independent 1,525,731 checks / 2,432 poses / 1,027,528 triangles with zero folds and exact ground/projection/attachment; explicit 10→6 and negative→0 caps; 399,575 tail continuity checks; 260 material-toggle checks / 56 poses; all 32 original head views byte-exact RGBA, optional tint 1,272 protected samples and zero alpha error; native 2 supported heights / 4 lengths / 32 headings / 6 short bends, exact pause and source hashes; both 8-second movie encodings and all 576 source-frame CRC/SHA256 checks; 97 protected earlier states preserved. Native workshop capture and clean interactive startup/exit checked; no persistent-open claim. Rejected 10 px/601-fold trial retained and removed from supported range. History build and scoped factory pass: 126 pages, 4,244 immutable files and all 162 changed maintained states covered, preserving original baseline and immutable bindings. Original-tip paint extraction, final artistic, gameplay/collision/feeding and Web/phone acceptance remain open."
+  }
+}

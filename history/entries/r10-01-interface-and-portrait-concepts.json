@@ -1,0 +1,25 @@
+{
+  "id": "r10-01-interface-and-portrait-concepts",
+  "order": "10.01",
+  "title": "Phone, desktop and bandana-selection concepts",
+  "summary": "Proposed the main screens and higher-resolution character portraits alongside the pixel-art game.",
+  "details": [
+    "Phone and desktop boards cover home, bandana selection, play, pause and results. The portrait board explores four bandanas while retaining Charlie’s identity.",
+    "The concepts include the dynamic touch joystick and a distinction between detailed character presentation and the smaller in-game sprite.",
+    "Two retained Godot captures show the actual Charlie and food viewers. The interface boards are flattened concepts; they do not demonstrate an implemented menu flow, phone export or completed Web game."
+  ],
+  "status": "concept",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-10-interface/**/*",
+    "epsilon/art/previews/round-10-interface/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Interface concepts and Godot previews",
+      "path": "epsilon/art/previews/round-10-interface/README.md"
+    }
+  ]
+}

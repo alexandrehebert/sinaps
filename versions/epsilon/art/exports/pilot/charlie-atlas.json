@@ -1,0 +1,627 @@
+{
+  "cell_size" : 48,
+  "frames" : {
+    "bandana_e" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        144,
+        144,
+        48,
+        48
+      ],
+      "source_rect" : [
+        638,
+        659,
+        124,
+        62
+      ]
+    },
+    "bandana_n" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        96,
+        144,
+        48,
+        48
+      ],
+      "source_rect" : [
+        452,
+        646,
+        95,
+        93
+      ]
+    },
+    "bandana_s" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        192,
+        144,
+        48,
+        48
+      ],
+      "source_rect" : [
+        841,
+        645,
+        89,
+        99
+      ]
+    },
+    "bandana_w" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        240,
+        144,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1010,
+        659,
+        122,
+        63
+      ]
+    },
+    "body_h" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        0,
+        96,
+        48,
+        48
+      ],
+      "source_rect" : [
+        54,
+        470,
+        144,
+        55
+      ]
+    },
+    "body_v" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        48,
+        96,
+        48,
+        48
+      ],
+      "source_rect" : [
+        287,
+        434,
+        59,
+        127
+      ]
+    },
+    "corner_ne" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        96,
+        96,
+        48,
+        48
+      ],
+      "source_rect" : [
+        455,
+        434,
+        114,
+        115
+      ]
+    },
+    "corner_nw" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        144,
+        96,
+        48,
+        48
+      ],
+      "source_rect" : [
+        626,
+        434,
+        110,
+        115
+      ]
+    },
+    "corner_se" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        192,
+        96,
+        48,
+        48
+      ],
+      "source_rect" : [
+        828,
+        465,
+        121,
+        96
+      ]
+    },
+    "corner_sw" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        240,
+        96,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1018,
+        465,
+        115,
+        96
+      ]
+    },
+    "food_banana" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        48,
+        192,
+        48,
+        48
+      ],
+      "source_rect" : [
+        262,
+        831,
+        90,
+        87
+      ]
+    },
+    "food_beetle" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        336,
+        144,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1415,
+        643,
+        100,
+        95
+      ]
+    },
+    "food_cricket" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        288,
+        144,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1237,
+        638,
+        66,
+        100
+      ]
+    },
+    "food_fish" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        0,
+        192,
+        48,
+        48
+      ],
+      "source_rect" : [
+        65,
+        852,
+        108,
+        58
+      ]
+    },
+    "head_e_bite" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        192,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        818,
+        90,
+        130,
+        82
+      ]
+    },
+    "head_e_blink" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        192,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        819,
+        280,
+        133,
+        75
+      ]
+    },
+    "head_e_idle" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        0,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        59,
+        90,
+        136,
+        76
+      ]
+    },
+    "head_e_tongue" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        0,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        59,
+        279,
+        139,
+        74
+      ]
+    },
+    "head_n_bite" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        336,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1425,
+        67,
+        89,
+        126
+      ]
+    },
+    "head_n_blink" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        336,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1425,
+        251,
+        89,
+        130
+      ]
+    },
+    "head_n_idle" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        144,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        652,
+        69,
+        84,
+        123
+      ]
+    },
+    "head_n_tongue" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        144,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        652,
+        246,
+        85,
+        138
+      ]
+    },
+    "head_s_bite" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        240,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1038,
+        66,
+        85,
+        127
+      ]
+    },
+    "head_s_blink" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        240,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1038,
+        256,
+        87,
+        118
+      ]
+    },
+    "head_s_idle" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        48,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        272,
+        70,
+        84,
+        120
+      ]
+    },
+    "head_s_tongue" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        48,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        271,
+        250,
+        88,
+        135
+      ]
+    },
+    "head_w_bite" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        288,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1216,
+        90,
+        130,
+        83
+      ]
+    },
+    "head_w_blink" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        288,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1209,
+        282,
+        136,
+        73
+      ]
+    },
+    "head_w_idle" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        96,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        433,
+        91,
+        136,
+        74
+      ]
+    },
+    "head_w_tongue" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        96,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        425,
+        279,
+        146,
+        74
+      ]
+    },
+    "tail_e" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        336,
+        96,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1396,
+        469,
+        138,
+        56
+      ]
+    },
+    "tail_n" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        288,
+        96,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1238,
+        435,
+        60,
+        126
+      ]
+    },
+    "tail_s" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        0,
+        144,
+        48,
+        48
+      ],
+      "source_rect" : [
+        96,
+        619,
+        58,
+        132
+      ]
+    },
+    "tail_w" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "rect" : [
+        48,
+        144,
+        48,
+        48
+      ],
+      "source_rect" : [
+        242,
+        658,
+        136,
+        57
+      ]
+    }
+  },
+  "geometry" : {
+    "body_width" : 21,
+    "head_length" : 39,
+    "head_width" : 30,
+    "wave_amplitude" : 3
+  },
+  "image" : "charlie-atlas.png",
+  "schema_version" : 1,
+  "source" : "art\/source\/pilot\/charlie-pilot-source-v2.png",
+  "status" : "pilot_art_review_required"
+}

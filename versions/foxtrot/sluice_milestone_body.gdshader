@@ -1,0 +1,54 @@
+shader_type canvas_item;
+render_mode unshaded;
+
+uniform bool flip_source_body_paint = false;
+uniform float source_body_span : hint_range(1.0, 512.0) = 312.0;
+uniform vec2 source_scute_limits = vec2(0.97, 0.77);
+uniform float source_flank_width = 36.0;
+uniform float profile_jaw = 0.0;
+uniform bool show_source_cream = true;
+uniform sampler2D source_cream : source_color, filter_nearest, repeat_disable;
+uniform sampler2D source_back_paint : source_color, filter_nearest, repeat_disable;
+
+varying float vertical_view;
+
+void vertex() {
+	vertical_view = COLOR.r;
+}
+
+vec4 layered_source_paint(vec2 uv) {
+	float station = uv.x * source_body_span;
+	float column = (station + 0.5) / float(textureSize(source_back_paint, 0).x);
+	float row = flip_source_body_paint ? 1.0 - uv.y : uv.y;
+	float cream_top = 1.0 - 8.0 / source_flank_width;
+	float cream_bottom = 1.0 - 3.0 / source_flank_width;
+	// The belly paint fans out inside the cheek overlap, into the jaw.
+	// The five-pixel flank stripe is unchanged before the final collar.
+	float jaw = profile_jaw * smoothstep(0.89, 0.99, uv.x);
+	float jaw_cream_top = cream_top - jaw * 0.15;
+	float depth = clamp((1.0 - row) * 4.0, 0.0, 1.0);
+	float limit = mix(source_scute_limits.x, source_scute_limits.y, depth);
+	if (show_source_cream && row >= jaw_cream_top && row < cream_bottom && vertical_view < limit) {
+		float cream_row = (row - jaw_cream_top) / (cream_bottom - jaw_cream_top);
+		vec4 cream = texture(source_cream, vec2(column, cream_row));
+		if (cream.a >= 0.5) {
+			return vec4(cream.rgb, 1.0);
+		}
+	}
+
+	// Center the diamonds between the upper ink and the cream on the
+	// lower flank. Keep the same longitudinal texture phase through bends.
+	float side_view = 1.0 - smoothstep(0.45, 0.97, vertical_view);
+	float full_flank = smoothstep(20.0, 42.0, station);
+	float green_top = 1.5 / source_flank_width;
+	float green_center = (green_top + cream_top) * 0.5;
+	float back_row = clamp(row + (0.5 - green_center) * side_view * full_flank, 0.0, 1.0);
+	if (flip_source_body_paint) {
+		back_row = 1.0 - back_row;
+	}
+	return texture(source_back_paint, vec2(column, back_row));
+}
+
+void fragment() {
+	COLOR = layered_source_paint(UV);
+}

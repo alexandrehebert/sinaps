@@ -1,0 +1,24 @@
+{
+  "id": "r09-17-food-overview-v2",
+  "order": "09.17",
+  "title": "Food overview after targeted retouches",
+  "summary": "Updated the combined food review with the retained v2 biome revisions.",
+  "details": [
+    "The second overview brings together the revised Ice, Volcano, Marsh, Crystal Cave, Twilight Forest and Sunken Ruins sets with the unchanged-version Clearing, Desert and Tropical sets.",
+    "The batch validation text is retained as available production evidence. Its current archived contents do not establish that broader art approval or idle animations were completed."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-09-biome-food/ensemble-biomes-v2.png",
+    "epsilon/art/exports/food-batch-validation.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

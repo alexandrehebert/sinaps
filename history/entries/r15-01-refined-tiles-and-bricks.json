@@ -1,0 +1,25 @@
+{
+  "id": "r15-01-refined-tiles-and-bricks",
+  "order": "15.01",
+  "title": "Refined tiles, bricks and forest rim",
+  "summary": "Reworked floor and wall artwork and integrated a forest perimeter closer to the first illustration.",
+  "details": [
+    "The user identified mismatched tile joints, too-smooth food and skin, weak food outlines, wall material differences and a perimeter that looked pasted behind the board.",
+    "The retained sheets, packing recipes and native comparisons document the next material pass. Later rounds replaced several of these generated components with measured crops and modular painted walls."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-15-arena/**/*",
+    "epsilon/art/exports/arena-review-v2/**/*",
+    "epsilon/art/previews/round-15-arena/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Art direction",
+      "path": "epsilon/ART-DIRECTION.md"
+    }
+  ]
+}

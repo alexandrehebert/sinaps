@@ -1,0 +1,74 @@
+{
+  "id": "r24-16-charlie-artwork-cohesion-v1",
+  "order": "24.16",
+  "date": "2026-11-29",
+  "title": "Charlie gameplay-art body proportions, rounded scales and stronger subtle motion",
+  "summary": "Thicken the body at unchanged head scale, reuse the actual gameplay-board scale paint, soften the rear-skull join and increase deterministic texture/body wobble.",
+  "status": "review-pending",
+  "details": [
+    "Alexandre identified that the prototype body was thinner than the same original artwork's in-game snake, making the head appear oversized, over-elevated and disconnected. Normal body diameter increases22.5\u219226px at unchanged48px head width and6px/32px local head rise. The gameplay reference is compared1:1 at similar head size; the source body measures approximately25px. No bandana, head rotation, rigid neck or gameplay path change is introduced. Two independent agents owned texture/motion and geometry/native review; the coordinator integrated runtime/head material, docs, archival and delivery.",
+    "The first thicker-body trial still showed broad stripes from the retained profile strip. Final v2 instead crops the original gameplay-board body at(1290,419,48,28), samples green rows4.5\u201323.5 and cream25.5\u201327.5, and repeats over48px. This retains the source rounded diamond pattern without painting new artwork. A private head-led skin shader preserves previous renderer materials. A green-only body-pigment feather at the rear skull softens the join while preserving original alpha, amber eyes, cream jaw and dark ink. Original source artwork remains byte-identical.",
+    "The deterministic body/tail wave increases to0.55px plus0.20tailpx with0.7%width variation; measured maximum0.723px. The tip and final24px beneath the skull remain anchored. Body green pigment shifts are bounded0.50sourcepx longitudinal/0.30crosswise; crown elasticity rises0.35\u21920.60sourcepx times its bounded turn/wave envelope. All phases derive from travelled distance, with exact pause/seek and no wall-clockTIME. Ground timing, yaw correction, local lift and adaptive tail contract remain intact.",
+    "Final native before/after uses an exact frozen previous-round runtime. Eight-second768\u00d7384/24fps movie shows previous left/current right, native above/4\u00d7 below through double-left and tight-S routes. Independent geometry passes7,685,533assertions/7,566poses/3,134,424triangles with zero projected and ground folds and exact ground/attachment/tip/effectiveheight errors. Native final v2 covers32headings,ninebends,fullUI,exactpause/sourcehashes,zeroalphaerrors and8,671GPU-classifiedprotectedfacepixels with zero differences. Screenshot-RGB and CPU-alignment diagnostics initially misclassified semi-transparent pixels; retained GPU-mask probes establish source-feature protection without waiving those pixels.",
+    "Pure motion checks pass105,516assertions; all18requiredEpsilon suites pass after final integration.72protected artwork/path/height/tail/shared-material states match the starting baseline. H264duration/dimensions/decodedproof and all384sourcePNGCRC/SHA checks pass. Native macOSGodot4.6.3Compatibility/M1Pro workshop process88887 and clean startup were observed. Earlier strip trial, tile studies, component diagnostic failures and all media are retained separately from final evidence. An independent native texture-only probe changes851pigmentpixels while vertices remain identical and alpha unchanged.",
+    "Final artistic approval remains open. The head still reads darker/finer in some yaw views; the rear feather improves rather than perfectly eliminates that stylistic difference. The48px body tile repeats visibly at enlargement. Exact all-angle likeness, production material flow, original tail-tip paint, collision/feeding clearance, arena lighting and Web/phone acceptance remain separate. No commit,push,deployment or external messages were performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/head_led_organic_motion.gd",
+    "epsilon/presentation/charlie2d/head_led_skin.gdshader",
+    "epsilon/tests/test_artwork_cohesion.gd",
+    "epsilon/tests/capture_artwork_cohesion.gd",
+    "epsilon/tools/charlie_artwork_cohesion_archive.py",
+    "epsilon/art/previews/round-49-charlie-artwork-cohesion",
+    "epsilon/art/previews/round-49-charlie-artwork-cohesion/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/art/previews/round-01/a-twilight-v1.png",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/snake-rig-v7/*-closed.png",
+    "epsilon/presentation/charlie2d/head_led_height_profile.gd",
+    "epsilon/presentation/charlie2d/head_led_path.gd",
+    "epsilon/presentation/charlie2d/head_led_tail_profile.gd"
+  ],
+  "related": [
+    {
+      "label": "Original gameplay reference and final proportions",
+      "path": "epsilon/art/previews/round-49-charlie-artwork-cohesion/review-original-reference-v2.png"
+    },
+    {
+      "label": "Before/after texture and proportions",
+      "path": "epsilon/art/previews/round-49-charlie-artwork-cohesion/review-before-after-detail-4x-v2.png"
+    },
+    {
+      "label": "Before/after motion",
+      "path": "epsilon/art/previews/round-49-charlie-artwork-cohesion/artwork-cohesion-v2.mp4"
+    },
+    {
+      "label": "Controls,evidence and limitations",
+      "path": "epsilon/art/previews/round-49-charlie-artwork-cohesion/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-artwork-cohesion-v1 --scope (declared runtime/tests/tools/media/docs/history paths)",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_artwork_cohesion.gd -- --revision=v1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_artwork_cohesion.gd -- --revision=v2",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-49-charlie-artwork-cohesion/motion-check-v5.gd",
+      "GPU source-predicate feature mask probes retained in review-feature-probe-*",
+      "Native frozen-geometry texture probe: review-texture-only-v1.gd/json",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-49-charlie-artwork-cohesion/engine-checks-v2 epsilon/tools/check_godot.sh",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-artwork-cohesion-v2 epsilon/art/previews/round-49-charlie-artwork-cohesion/artwork-cohesion-v2.mp4 24",
+      "python3 epsilon/tools/charlie_artwork_cohesion_archive.py v1; python3 epsilon/tools/charlie_artwork_cohesion_archive.py v2",
+      "SHA256comparison72protectedstates to originalfactorybaseline",
+      "epsilon/tools/launchers/Launch-charlie-2d.command; clean log and process88887 verified",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-artwork-cohesion-v1"
+    ],
+    "outcome": "PASS:7,685,533geometryassertions/7,566poses/3,134,424triangles with zero folds and exact attachment/ground errors;105,516motionassertions;8671GPUprotectedfacepixels and alpha unchanged;851texture-onlypixelchanges with fixed geometry;32headings/ninebends/pause/sourcehashes;18requiredsuites;72protectedstates;H264decodedproof and384frameCRC/SHAchecks. Native macOS workshop process88887 and clean log verified. History/scopedfactoryPASS:130pages,4650immutablefiles,all150changedmaintainedstates covered. Final artistic approval, someyawhead/bodypigmentdifference,48pxrepeat,collision/feeding and Web/phone acceptance remain open."
+  }
+}

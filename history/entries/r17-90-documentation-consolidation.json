@@ -1,0 +1,25 @@
+{
+  "id": "r17-90-documentation-consolidation",
+  "order": "17.90",
+  "title": "Consolidate the documentation in English",
+  "summary": "Replace scattered and stale guides with the current English documentation and roadmap.",
+  "details": [
+    "The cleanup consolidated the guides, renamed documents in English, repaired references and made Epsilon’s current plan explicit. Earlier concepts remain historical evidence rather than current implementation requirements.",
+    "A surviving pre-cleanup Markdown backup is preserved as a downloadable source archive. It includes older language and instructions and is historical material; current English guides remain authoritative."
+  ],
+  "status": "documentation",
+  "date": "2026-11-28",
+  "include": [
+    "history/inbox/documentation/markdown-before-cleanup.tar.gz"
+  ],
+  "related": [
+    {
+      "label": "Current overview",
+      "path": "README.md"
+    },
+    {
+      "label": "Current plan",
+      "path": "epsilon/PLAN.md"
+    }
+  ]
+}

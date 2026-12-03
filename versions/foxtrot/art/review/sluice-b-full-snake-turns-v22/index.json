@@ -1,0 +1,186 @@
+{
+  "straight": {
+    "east": "straight-east",
+    "south": "straight-south",
+    "west": "straight-west",
+    "north": "straight-north"
+  },
+  "turns": {
+    "east-to-north": [
+      {
+        "artwork": "straight-east",
+        "gaze_degrees": 0.0
+      },
+      {
+        "artwork": "east-to-north-02",
+        "gaze_degrees": -22.5
+      },
+      {
+        "artwork": "east-to-north-03",
+        "gaze_degrees": -45.0
+      },
+      {
+        "artwork": "east-to-north-04",
+        "gaze_degrees": -67.5
+      },
+      {
+        "artwork": "straight-north",
+        "gaze_degrees": -90.0
+      }
+    ],
+    "east-to-south": [
+      {
+        "artwork": "straight-east",
+        "gaze_degrees": 0.0
+      },
+      {
+        "artwork": "east-to-south-02",
+        "gaze_degrees": 22.5
+      },
+      {
+        "artwork": "east-to-south-03",
+        "gaze_degrees": 45.0
+      },
+      {
+        "artwork": "east-to-south-04",
+        "gaze_degrees": 67.5
+      },
+      {
+        "artwork": "straight-south",
+        "gaze_degrees": 90.0
+      }
+    ],
+    "south-to-east": [
+      {
+        "artwork": "straight-south",
+        "gaze_degrees": 90.0
+      },
+      {
+        "artwork": "south-to-east-02",
+        "gaze_degrees": 67.5
+      },
+      {
+        "artwork": "south-to-east-03",
+        "gaze_degrees": 45.0
+      },
+      {
+        "artwork": "south-to-east-04",
+        "gaze_degrees": 22.5
+      },
+      {
+        "artwork": "straight-east",
+        "gaze_degrees": 0.0
+      }
+    ],
+    "south-to-west": [
+      {
+        "artwork": "straight-south",
+        "gaze_degrees": 90.0
+      },
+      {
+        "artwork": "south-to-west-02",
+        "gaze_degrees": 112.5
+      },
+      {
+        "artwork": "south-to-west-03",
+        "gaze_degrees": 135.0
+      },
+      {
+        "artwork": "south-to-west-04",
+        "gaze_degrees": 157.5
+      },
+      {
+        "artwork": "straight-west",
+        "gaze_degrees": -180.0
+      }
+    ],
+    "west-to-south": [
+      {
+        "artwork": "straight-west",
+        "gaze_degrees": -180.0
+      },
+      {
+        "artwork": "west-to-south-02",
+        "gaze_degrees": 157.5
+      },
+      {
+        "artwork": "west-to-south-03",
+        "gaze_degrees": 135.0
+      },
+      {
+        "artwork": "west-to-south-04",
+        "gaze_degrees": 112.5
+      },
+      {
+        "artwork": "straight-south",
+        "gaze_degrees": 90.0
+      }
+    ],
+    "west-to-north": [
+      {
+        "artwork": "straight-west",
+        "gaze_degrees": -180.0
+      },
+      {
+        "artwork": "west-to-north-02",
+        "gaze_degrees": -157.5
+      },
+      {
+        "artwork": "west-to-north-03",
+        "gaze_degrees": -135.0
+      },
+      {
+        "artwork": "west-to-north-04",
+        "gaze_degrees": -112.5
+      },
+      {
+        "artwork": "straight-north",
+        "gaze_degrees": -90.0
+      }
+    ],
+    "north-to-west": [
+      {
+        "artwork": "straight-north",
+        "gaze_degrees": -90.0
+      },
+      {
+        "artwork": "north-to-west-02",
+        "gaze_degrees": -112.5
+      },
+      {
+        "artwork": "north-to-west-03",
+        "gaze_degrees": -135.0
+      },
+      {
+        "artwork": "north-to-west-04",
+        "gaze_degrees": -157.5
+      },
+      {
+        "artwork": "straight-west",
+        "gaze_degrees": -180.0
+      }
+    ],
+    "north-to-east": [
+      {
+        "artwork": "straight-north",
+        "gaze_degrees": -90.0
+      },
+      {
+        "artwork": "north-to-east-02",
+        "gaze_degrees": -67.5
+      },
+      {
+        "artwork": "north-to-east-03",
+        "gaze_degrees": -45.0
+      },
+      {
+        "artwork": "north-to-east-04",
+        "gaze_degrees": -22.5
+      },
+      {
+        "artwork": "straight-east",
+        "gaze_degrees": 0.0
+      }
+    ]
+  }
+}

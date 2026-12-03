@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "banana",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "beetle_tropical",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "coconut",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "katydid_tropical",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "mango",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "papaya",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "passion_fruit",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "pineapple",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    }
+  ],
+  "result": "passed",
+  "scope": "PNG decoded alpha/bounds; does not grant artistic or native biome-floor approval"
+}

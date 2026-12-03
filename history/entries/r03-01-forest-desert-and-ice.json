@@ -1,0 +1,24 @@
+{
+  "id": "r03-01-forest-desert-and-ice",
+  "order": "03.01",
+  "title": "Forest, Desert and Ice biome studies",
+  "summary": "Expanded the atmosphere studies from forest into desert and frozen environments.",
+  "details": [
+    "Three concept images explored palette, terrain, foliage and environmental identity while retaining the 2D Snake view.",
+    "These boards proposed how maps could change the mood of SINAPS. They are concept illustrations, not produced Godot maps or proof of an implemented biome system."
+  ],
+  "status": "concept",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-03-biomes/**/*",
+    "epsilon/art/source/round-03-biomes/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food and biomes",
+      "path": "epsilon/FOOD-AND-BIOMES.md"
+    }
+  ]
+}

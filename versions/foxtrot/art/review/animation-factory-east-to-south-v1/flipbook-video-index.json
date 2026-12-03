@@ -1,0 +1,50 @@
+[
+  {
+    "file": "corner-01-flipbook.mp4",
+    "source_frames": 12,
+    "encoded_frames": 12,
+    "frame_hold": 1,
+    "fps": 4,
+    "viewport": [
+      240,
+      208
+    ],
+    "interpolation": "none"
+  },
+  {
+    "file": "corner-01-before-after.mp4",
+    "source_frames": 12,
+    "encoded_frames": 12,
+    "frame_hold": 1,
+    "fps": 4,
+    "viewport": [
+      480,
+      208
+    ],
+    "interpolation": "none"
+  },
+  {
+    "file": "corner-02-flipbook.mp4",
+    "source_frames": 12,
+    "encoded_frames": 12,
+    "frame_hold": 1,
+    "fps": 4,
+    "viewport": [
+      240,
+      208
+    ],
+    "interpolation": "none"
+  },
+  {
+    "file": "corner-02-before-after.mp4",
+    "source_frames": 12,
+    "encoded_frames": 12,
+    "frame_hold": 1,
+    "fps": 4,
+    "viewport": [
+      480,
+      208
+    ],
+    "interpolation": "none"
+  }
+]

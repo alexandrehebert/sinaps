@@ -1,0 +1,29 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://turn_gallery.gd" id="1"]
+[ext_resource type="Script" path="res://snake_renderer.gd" id="2"]
+
+[node name="TurnGallery" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="SnakeRenderer" type="Node2D" parent="."]
+script = ExtResource("2")
+neutral_b_art = true
+
+[node name="Heading" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 4.0
+offset_right = 466.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="Controls" type="Label" parent="."]
+offset_left = 14.0
+offset_top = 279.0
+offset_right = 466.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(0.88, 0.73, 0.58, 1)
+theme_override_font_sizes/font_size = 11
+text = "← →  Turn     Space  Pause     R  Replay     B  Bandana     G  Grid cells"

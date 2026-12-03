@@ -1,0 +1,192 @@
+{
+  "cell_size" : 48,
+  "collision_masks" : "not_delivered",
+  "decor_source" : "art\/source\/round-11-reference\/terrain\/decor-source-v2.png",
+  "engine_review" : "not_run_by_exporter",
+  "floor_source" : "art\/source\/round-11-reference\/terrain\/floor-source-v1.png",
+  "frames" : {
+    "floor_0" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "image" : "floor_0.png",
+      "opaque" : true,
+      "role" : "floor",
+      "size" : [
+        48,
+        48
+      ],
+      "source_rect" : [
+        0,
+        0,
+        627,
+        627
+      ]
+    },
+    "floor_1" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "image" : "floor_1.png",
+      "opaque" : true,
+      "role" : "floor",
+      "size" : [
+        48,
+        48
+      ],
+      "source_rect" : [
+        627,
+        0,
+        627,
+        627
+      ]
+    },
+    "floor_2" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "image" : "floor_2.png",
+      "opaque" : true,
+      "role" : "floor",
+      "size" : [
+        48,
+        48
+      ],
+      "source_rect" : [
+        0,
+        627,
+        627,
+        627
+      ]
+    },
+    "floor_3" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "image" : "floor_3.png",
+      "opaque" : true,
+      "role" : "floor",
+      "size" : [
+        48,
+        48
+      ],
+      "source_rect" : [
+        627,
+        627,
+        627,
+        627
+      ]
+    },
+    "foliage" : {
+      "alpha_cutoff" : 200,
+      "anchor" : [
+        48,
+        94
+      ],
+      "collision" : "not_defined",
+      "drawn_rect" : [
+        2,
+        42,
+        92,
+        52
+      ],
+      "image" : "foliage.png",
+      "role" : "decor",
+      "size" : [
+        96,
+        96
+      ],
+      "source_rect" : [
+        922,
+        142,
+        442,
+        252
+      ]
+    },
+    "lantern" : {
+      "alpha_cutoff" : 200,
+      "anchor" : [
+        24,
+        94
+      ],
+      "collision" : "not_defined",
+      "drawn_rect" : [
+        2,
+        39,
+        44,
+        55
+      ],
+      "image" : "lantern.png",
+      "role" : "decor",
+      "size" : [
+        48,
+        96
+      ],
+      "source_rect" : [
+        1020,
+        599,
+        271,
+        340
+      ]
+    },
+    "rock_flowers" : {
+      "alpha_cutoff" : 200,
+      "anchor" : [
+        48,
+        94
+      ],
+      "collision" : "not_defined",
+      "drawn_rect" : [
+        2,
+        45,
+        92,
+        49
+      ],
+      "image" : "rock_flowers.png",
+      "role" : "decor",
+      "size" : [
+        96,
+        96
+      ],
+      "source_rect" : [
+        180,
+        687,
+        440,
+        236
+      ]
+    },
+    "wall" : {
+      "alpha_cutoff" : 200,
+      "anchor" : [
+        48,
+        46
+      ],
+      "collision" : "not_defined",
+      "drawn_rect" : [
+        2,
+        18,
+        92,
+        28
+      ],
+      "image" : "wall.png",
+      "role" : "decor",
+      "size" : [
+        96,
+        48
+      ],
+      "source_rect" : [
+        170,
+        227,
+        452,
+        136
+      ]
+    }
+  },
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "status" : "static_art_review_pending"
+}

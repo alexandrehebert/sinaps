@@ -1,0 +1,27 @@
+{
+  "id": "r24-24-charlie-body-shadow-review-notes",
+  "order": "24.241",
+  "title": "Body-shadow review contract and evidence notes",
+  "summary": "Preserve the explicit review README accompanying the body-shadow footprint correction.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "The main body-shadow entry snapshots the renderer, tests, updated design guides, captures and movie. The history directory include omits Markdown, so this new supplemental entry explicitly preserves the review README without altering the already frozen artifact bindings. It records the artwork-like visible body shadow, unchanged map palette/pixels, before/after evidence and platform/artistic limits."
+  ],
+  "include": [
+    "epsilon/art/previews/round-55-charlie-body-shadow/README.md"
+  ],
+  "related": [
+    {
+      "label": "Body-shadow implementation and comparison",
+      "path": "history/changes/r24-24-charlie-body-shadow-v1.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-body-shadow-footprint-v1"
+    ],
+    "outcome": "Documentation snapshot accompanying the native verification recorded in r24-24-charlie-body-shadow-v1; no additional rendering change. Native artistic approval and Web/phone checks remain open."
+  }
+}

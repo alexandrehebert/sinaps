@@ -1,0 +1,23 @@
+{
+  "id": "r14-02-arena-charlie-v2",
+  "order": "14.02",
+  "title": "Arena East master — v2",
+  "summary": "Revised Charlie for the 48 px arena and an approximately 30 px body.",
+  "details": [
+    "The arena export uses a 412 × 56 px canvas with anchor [393,30]. This source was later refined again in round 17 while retaining that canvas and registration."
+  ],
+  "status": "historical-study",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-14-arena/charlie/master-east-v2.png",
+    "epsilon/art/source/round-14-arena/charlie/prompt-east-v2.txt"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Coordination contract",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

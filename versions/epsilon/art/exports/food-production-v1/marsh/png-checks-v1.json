@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "crayfish_ochre",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "cricket_olive",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "dragonfly_copper",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "leech_plum",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "marsh_berry",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "slug_reed",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "snail_pond",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "water_beetle",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    }
+  ],
+  "result": "passed",
+  "scope": "PNG decoded alpha/bounds; does not grant artistic or native biome-floor approval"
+}

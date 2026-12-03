@@ -1,0 +1,24 @@
+{
+  "id": "r05-01-more-biome-atmospheres",
+  "order": "05.01",
+  "title": "Marsh, Crystal Cave, Volcano and Sunken Ruins",
+  "summary": "Proposed four more biome identities for future maps.",
+  "details": [
+    "A combined board explored wet marsh growth, an indigo crystal cave, volcanic stone and turquoise sunken ruins.",
+    "The new settings informed later biome-specific food sets. Their presence in this board does not mean that their complete terrain libraries or campaign maps were implemented."
+  ],
+  "status": "concept",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/previews/round-05-biomes/**/*",
+    "epsilon/art/source/round-05-biomes/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food and biomes",
+      "path": "epsilon/FOOD-AND-BIOMES.md"
+    }
+  ]
+}

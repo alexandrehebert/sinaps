@@ -1,0 +1,47 @@
+{
+  "id": "foxtrot-01-first-slice",
+  "order": "25.04",
+  "title": "Foxtrot opens the playable Moonwell Clearing",
+  "summary": "Start a separate Godot Snake prototype with original moonlit artwork, a continuous textured Charlie, eight head views, and a fitted coral bandana.",
+  "date": "2026-11-30",
+  "status": "review-pending",
+  "details": [
+    "Foxtrot uses Godot 4.6 Compatibility, a 480 × 300 world raster and a 12 × 9 grid. The initial replay demonstrates steering, eating, growth and tight turns. Keyboard input takes over into play, with restart, pause, cloth toggle, wall and self collision. Swipe handling is available for later device checks.",
+    "The built-in image generator produced an original Moonwell concept, unoccupied arena plate and eight-direction Charlie guide inspired by Sea of Stars' pixel clusters, cool ambient color and warm lights. Exact prompts and raw outputs are retained. The registered arena plate is used in play. The character uses its own native-pixel head paintings, geometry and material. The original concept and turnaround serve as art targets.",
+    "The same distance-sampled rail drives the flexible body and raised neck. Tapered textured skin, a shared silhouette outline and two stepped footprint bands provide continuity through bends. The latest scale coordinates are anchored by distance behind the head, preserving the existing texture phase when extending the tail. The second cloth pass widens the folded triangle and moves the wrap closer to the jaw. Initial and revised native fit captures are retained. The third review capture includes the final scale coordinates.",
+    "The first review is for the visual prototype at one camera scale. The generated artwork remains ahead of the runtime character in finish. Head transitions, jaw and belly paint, and cloth likeness remain open for artistic review, along with responsive lantern lighting, Web export and physical phone checks."
+  ],
+  "include": [
+    "foxtrot",
+    "foxtrot/.gitignore",
+    "foxtrot/art/source/.gdignore",
+    "foxtrot/art/review/.gdignore",
+    "foxtrot/README.md",
+    "foxtrot/PLAN.md",
+    "docs/decisions/0005-foxtrot-snake.md"
+  ],
+  "related": [
+    {"label": "Play and review Foxtrot", "path": "foxtrot/README.md"},
+    {"label": "Architecture decision", "path": "docs/decisions/0005-foxtrot-snake.md"},
+    {"label": "Native replay", "path": "foxtrot/art/review/moonwell-replay-v3.mp4"},
+    {"label": "Eight runtime headings", "path": "foxtrot/art/review/charlie-runtime-directions-v3.png"},
+    {"label": "Bandana at the same turn pose", "path": "foxtrot/art/review/bandana-fit-v3.png"}
+  ],
+  "diagram": "flowchart LR\n    A[Grid and replay] --> B[Distance-sampled rail]\n    B --> C[Body, head, and cloth]\n    B --> D[Ground shadow]\n    C --> E[Native pixel composition]\n    D --> E\n    F[Registered Moonwell art] --> E",
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start foxtrot-first-slice --scope 'foxtrot/**' --scope 'docs/decisions/0005-foxtrot-snake.md' --scope 'history/entries/foxtrot-01-first-slice.json' --scope 'history/**' --scope CHANGELOG.md",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/prepare_moonwell.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --editor --import --quit",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/check_game.gd",
+      "foxtrot/tools/Launch-foxtrot.command --headless --script res://tools/snake_rig_check.gd",
+      "foxtrot/tools/Launch-foxtrot.command --resolution 480x300 --disable-vsync --script res://tools/capture.gd -- /private/tmp/foxtrot-replay-v3 v3",
+      "swift -module-cache-path /private/tmp/foxtrot-swift-cache epsilon/tools/encode_coordination_video.swift /private/tmp/foxtrot-replay-v3 foxtrot/art/review/moonwell-replay-v3.mp4 30",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session foxtrot-first-slice"
+    ],
+    "outcome": "Godot 4.6.3 macOS Compatibility passed 720 gameplay frames, eight heading sectors, seven replay meals, keyboard dispatch, pause, cloth toggle, growth and collisions. The rig passed 816 turn fixtures for skin and shadow winding and preserved material coordinates during growth. Native v3 captured 360 frames at 30 fps and eight heading crops. The matched cloth toggle changed 170 pixels local to the neck. The H.264 MP4 was decoded and verified for dimensions, frame rate and duration. History and factory unit tests passed. Artistic approval, Web and real-phone checks remain pending."
+  }
+}

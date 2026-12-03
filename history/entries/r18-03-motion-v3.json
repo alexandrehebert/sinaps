@@ -1,0 +1,26 @@
+{
+  "id": "r18-03-motion-v3",
+  "order": "18.03",
+  "title": "Motion v3: growth texture correction, intermediate recording",
+  "summary": "Anchor existing scales during growth and expose two cells of resumed tail movement.",
+  "details": [
+    "The previous tail hold let the body texture advance, making skin slide past a stationary tip. Tail-relative coordinates now anchor the old body during its one-cell growth interval.",
+    "The study moves at 72 px/s and extends for 96 px after growth so the tail visibly resumes. This internal output is preserved before the follow-up body-relative digestion correction in v4."
+  ],
+  "status": "intermediate-study",
+  "date": "2026-11-28",
+  "date_note": "Date follows the recorded implementation session. Motion studies remain separate from artistic approval of the fixed arena.",
+  "include": [
+    "epsilon/art/previews/round-18-motion/*-v3.*"
+  ],
+  "related": [
+    {
+      "label": "Motion study and reproduction",
+      "path": "epsilon/art/previews/round-18-motion/README.md"
+    },
+    {
+      "label": "Coordination rules",
+      "path": "epsilon/COORDINATION.md"
+    }
+  ]
+}

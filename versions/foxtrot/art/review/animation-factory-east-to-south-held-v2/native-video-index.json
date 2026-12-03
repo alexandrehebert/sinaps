@@ -1,0 +1,50 @@
+[
+  {
+    "file": "native-clean-60fps.mp4",
+    "source_frames": 313,
+    "encoded_frames": 313,
+    "frame_hold": 1,
+    "fps": 60,
+    "viewport": [
+      528,
+      568
+    ],
+    "interpolation": "none"
+  },
+  {
+    "file": "native-clean-quarter-speed.mp4",
+    "source_frames": 313,
+    "encoded_frames": 1252,
+    "frame_hold": 4,
+    "fps": 60,
+    "viewport": [
+      528,
+      568
+    ],
+    "interpolation": "none"
+  },
+  {
+    "file": "native-guided-60fps.mp4",
+    "source_frames": 313,
+    "encoded_frames": 313,
+    "frame_hold": 1,
+    "fps": 60,
+    "viewport": [
+      528,
+      568
+    ],
+    "interpolation": "none"
+  },
+  {
+    "file": "native-guided-quarter-speed.mp4",
+    "source_frames": 313,
+    "encoded_frames": 1252,
+    "frame_hold": 4,
+    "fps": 60,
+    "viewport": [
+      528,
+      568
+    ],
+    "interpolation": "none"
+  }
+]

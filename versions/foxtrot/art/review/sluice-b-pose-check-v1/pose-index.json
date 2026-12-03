@@ -1,0 +1,290 @@
+[
+	{
+		"expected_gaze_degrees": 0.0,
+		"godot_gaze_degrees": 0.296178133309498,
+		"pose": 1,
+		"socket": [
+			300.0,
+			227.0
+		],
+		"sprite_index": 1,
+		"travel_degrees": 0.0,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 8.18181818181818,
+		"godot_gaze_degrees": 8.1817640784478,
+		"pose": 2,
+		"socket": [
+			313.117340087891,
+			227.0
+		],
+		"sprite_index": 15,
+		"travel_degrees": 0.0,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 16.3636363636364,
+		"godot_gaze_degrees": 16.3635913361454,
+		"pose": 3,
+		"socket": [
+			318.162475585938,
+			227.000152587891
+		],
+		"sprite_index": 30,
+		"travel_degrees": 0.0305019573066241,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 24.5454545454545,
+		"godot_gaze_degrees": 24.5454305466741,
+		"pose": 4,
+		"socket": [
+			322.1455078125,
+			227.054763793945
+		],
+		"sprite_index": 45,
+		"travel_degrees": 2.32580299612464,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 32.7272727272727,
+		"godot_gaze_degrees": 32.7272441439934,
+		"pose": 5,
+		"socket": [
+			326.038513183594,
+			227.435317993164
+		],
+		"sprite_index": 60,
+		"travel_degrees": 9.52139554734543,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 40.9090909090909,
+		"godot_gaze_degrees": 40.9090560337654,
+		"pose": 6,
+		"socket": [
+			329.507690429688,
+			228.274826049805
+		],
+		"sprite_index": 75,
+		"travel_degrees": 17.6994294887328,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 49.0909090909091,
+		"godot_gaze_degrees": 49.0908815839157,
+		"pose": 7,
+		"socket": [
+			332.820220947266,
+			229.59912109375
+		],
+		"sprite_index": 90,
+		"travel_degrees": 25.8815845955105,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 57.2727272727273,
+		"godot_gaze_degrees": 57.2727105491606,
+		"pose": 8,
+		"socket": [
+			335.922790527344,
+			231.389862060547
+		],
+		"sprite_index": 105,
+		"travel_degrees": 34.0978821104019,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 65.4545454545455,
+		"godot_gaze_degrees": 65.4544951181759,
+		"pose": 9,
+		"socket": [
+			338.789337158203,
+			233.652587890625
+		],
+		"sprite_index": 120,
+		"travel_degrees": 42.4744056179381,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 73.6363636363636,
+		"godot_gaze_degrees": 73.6363240834208,
+		"pose": 10,
+		"socket": [
+			341.425170898438,
+			236.468475341797
+		],
+		"sprite_index": 135,
+		"travel_degrees": 51.3220824046108,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 81.8181818181818,
+		"godot_gaze_degrees": 81.8181257279091,
+		"pose": 11,
+		"socket": [
+			343.964324951172,
+			240.321960449219
+		],
+		"sprite_index": 150,
+		"travel_degrees": 61.9124887882015,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 90.0,
+		"godot_gaze_degrees": 89.9999478629648,
+		"pose": 12,
+		"socket": [
+			346.974548339844,
+			252.783477783203
+		],
+		"sprite_index": 165,
+		"travel_degrees": 88.661900144181,
+		"turn": "east_to_south"
+	},
+	{
+		"expected_gaze_degrees": 90.0,
+		"godot_gaze_degrees": 89.9999478629648,
+		"pose": 1,
+		"socket": [
+			346.974548339844,
+			252.783477783203
+		],
+		"sprite_index": 165,
+		"travel_degrees": 88.661900144181,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 98.1818181818182,
+		"godot_gaze_degrees": 98.1817631678314,
+		"pose": 2,
+		"socket": [
+			347.0,
+			377.117340087891
+		],
+		"sprite_index": 15,
+		"travel_degrees": 90.0000025044782,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 106.363636363636,
+		"godot_gaze_degrees": 106.363619453833,
+		"pose": 3,
+		"socket": [
+			346.999847412109,
+			382.162506103516
+		],
+		"sprite_index": 30,
+		"travel_degrees": 90.0305061293114,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 114.545454545455,
+		"godot_gaze_degrees": 114.545407437943,
+		"pose": 4,
+		"socket": [
+			346.945251464844,
+			386.1455078125
+		],
+		"sprite_index": 45,
+		"travel_degrees": 92.3257843697051,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 122.727272727273,
+		"godot_gaze_degrees": 122.727229572999,
+		"pose": 5,
+		"socket": [
+			346.564697265625,
+			390.038513183594
+		],
+		"sprite_index": 60,
+		"travel_degrees": 99.5213749999351,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 130.909090909091,
+		"godot_gaze_degrees": 130.909044877865,
+		"pose": 6,
+		"socket": [
+			345.725189208984,
+			393.507690429688
+		],
+		"sprite_index": 75,
+		"travel_degrees": 107.69942004038,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 139.090909090909,
+		"godot_gaze_degrees": 139.090901163867,
+		"pose": 7,
+		"socket": [
+			344.40087890625,
+			396.820220947266
+		],
+		"sprite_index": 90,
+		"travel_degrees": 115.881604175462,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 147.272727272727,
+		"godot_gaze_degrees": 147.272675487598,
+		"pose": 8,
+		"socket": [
+			342.610137939453,
+			399.922790527344
+		],
+		"sprite_index": 105,
+		"travel_degrees": 124.097843633745,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 155.454545454545,
+		"godot_gaze_degrees": 155.454504452843,
+		"pose": 9,
+		"socket": [
+			340.347412109375,
+			402.789337158203
+		],
+		"sprite_index": 120,
+		"travel_degrees": 132.474414952605,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 163.636363636364,
+		"godot_gaze_degrees": 163.636347078467,
+		"pose": 10,
+		"socket": [
+			337.531524658203,
+			405.425170898438
+		],
+		"sprite_index": 135,
+		"travel_degrees": 141.322105399657,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 171.818181818182,
+		"godot_gaze_degrees": 171.818135062576,
+		"pose": 11,
+		"socket": [
+			333.678039550781,
+			407.964324951172
+		],
+		"sprite_index": 150,
+		"travel_degrees": 151.912518613436,
+		"turn": "south_to_west"
+	},
+	{
+		"expected_gaze_degrees": 180.0,
+		"godot_gaze_degrees": 179.999991348578,
+		"pose": 12,
+		"socket": [
+			218.0,
+			411.0
+		],
+		"sprite_index": 165,
+		"travel_degrees": 179.999991348578,
+		"turn": "south_to_west"
+	}
+]

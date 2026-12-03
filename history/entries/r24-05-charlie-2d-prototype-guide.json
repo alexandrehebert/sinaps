@@ -1,0 +1,33 @@
+{
+  "id": "r24-05-charlie-2d-prototype-guide",
+  "order": "24.05",
+  "title": "Charlie 2D prototype guide: review controls, source provenance and acceptance limits",
+  "summary": "Archive the new turn-study guide alongside its previously frozen source and native evidence.",
+  "details": [
+    "The first 2D turn delivery freezes its implementation, artwork and native evidence in r24-04. Its directory snapshot did not include the study README, which the factory source-coverage gate correctly identified. This follow-up records that maintained guide explicitly without changing any existing artifact binding or snapshot bytes.",
+    "The guide explains how to open and review the eight-pose bare-neck turn, the corrected North-facing dorsal visibility, normal and quarter-speed captures, all three generated candidates and exact prompts, whole-front registration and common-posterior assembly. It separates native paint preservation from likeness, eye occlusion, scale flow, exact simulation-rail conformity, production shape-library work and gameplay/platform acceptance.",
+    "No new runtime or artwork change is introduced by this record. The existing 18-suite,64-component-check and final native/video/archive evidence remains the applicable verification. The original factory baseline is preserved; final history build and scoped verification cover both new entries together."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/art/previews/round-40-charlie-2d-master/README.md"
+  ],
+  "related": [
+    {
+      "label": "Prototype implementation and all media",
+      "path": "history/changes/r24-04-charlie-2d-master-v1.md"
+    },
+    {
+      "label": "Working prototype guide",
+      "path": "epsilon/art/previews/round-40-charlie-2d-master/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-2d-master-v1"
+    ],
+    "outcome": "PASS history and scoped factory delivery:119 generated pages,3526 immutable files,all135 changed maintained states covered. Existing immutable artifact bindings are preserved. The guide records actual component/native evidence and the remaining artistic,path and platform limits; it introduces no runtime/art change."
+  }
+}

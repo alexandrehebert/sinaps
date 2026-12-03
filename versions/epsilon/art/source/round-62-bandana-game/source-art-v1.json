@@ -1,0 +1,22 @@
+{
+  "revision": "in-game-v6",
+  "new_generation": false,
+  "master": "versions/epsilon/art/source/round-61-bandana-study/assembled-cloth-v2.png",
+  "master_sha256": "7ba62a25d17b916aefb5cecdf7cd90b29a3a2302f64907296ac57cc640cf5298",
+  "original_prompts": [
+    "versions/epsilon/art/source/round-61-bandana-study/prompt-assembled-v1.txt",
+    "versions/epsilon/art/source/round-61-bandana-study/prompt-assembled-v2.txt"
+  ],
+  "method": "Deterministic hue-based cloth extraction, enclosed-crease retention, nearest resampling and sampled fold pigment using tools/pack_bandana_assembled.gd. Runtime uses continuous neck transforms and actual painted wrap/triangle overlap, with one compact opposite knot. Three new material textures, not32new authored directional paintings.",
+  "source_sha256": {
+    "versions/epsilon/art/source/round-62-bandana-game/knot-extracted-v1.png": "a0991a665cbbc098bd17373e20ce506bb0f0eadba8a422f1df9a8efa5df3edec",
+    "versions/epsilon/art/source/round-62-bandana-game/triangle-extracted-v1.png": "f75a335151fd20fcfa415e320981ac0d763f1fad6448856bf03b2fac60fe3e4d",
+    "versions/epsilon/art/source/round-62-bandana-game/wrap-fold-sampled-v1.png": "e8c8273ffb07c3b0e967bfcad41d739f67c2a24dce5662bca8c04886cec74def"
+  },
+  "iterations": [
+    "v6a: triangle silhouette remained inside collar; retained native trial",
+    "v6b: point extends2nativepx below profile belly; retained trial",
+    "native-v1: actual junction passes; off-center triangle paint misses declared diagonal ray by up to2.8px",
+    "native-v2: triangle source pivot shifts2nativepx toward painted center; strict acceptance thresholds retained"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "id": "r25-02-raised-head-original-gameplay-v1",
+  "order": "25.02",
+  "title": "Raised head on the original Twilight gameplay board",
+  "summary": "Made the original arena crop the working reference for a raised-neck Charlie study and composed a static East pose at Epsilon game scale.",
+  "details": [
+    "The exact source extracts retain both the illustrated board and the full gameplay panel. The new silhouette comes from a local generated patch on the original board. The native playfield measures 672 × 576 at 48 px per tile, and the full viewport measures 1200 × 900.",
+    "The short upright neck keeps the body grounded. Turn review should carry a single bandana knot on a continuous anatomical attachment. This delivery covers a still-image mockup and does not exercise live motion."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-30",
+  "include": [
+    "art/raised-head-original-gameplay-v1/**/*",
+    "art/raised-head-original-gameplay-v1/README.md",
+    "epsilon/PLAN.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "/tmp/sinaps-snake-directions.7C2R3G/gameplay-crop epsilon/art/previews/round-01/a-twilight-v1.png epsilon/art/previews/round-14-arena/audit/original-arena-v1.png art/raised-head-original-gameplay-v1",
+      "/tmp/sinaps-snake-directions.7C2R3G/gameplay-preview art/raised-head-original-gameplay-v1",
+      "sips -g pixelWidth -g pixelHeight art/raised-head-original-gameplay-v1/*.png",
+      "Visual review of the exact gameplay panel, native playfield and full viewport mockup",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s tools -p 'test_*.py'"
+    ],
+    "outcome": "Both reference crops match the original pixels, all changes to the source composition are bounded to the local snake patch before scaling, and the viewport playfield equals the native mockup pixel for pixel. All 27 history and factory unit tests passed. Motion, direction registration and live rendering were not tested."
+  }
+}

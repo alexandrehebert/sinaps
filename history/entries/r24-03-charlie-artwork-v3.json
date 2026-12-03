@@ -1,0 +1,75 @@
+{
+  "id": "r24-03-charlie-artwork-v3",
+  "order": "24.03",
+  "title": "Charlie artwork v3: original painted scales, cream belly and bare neck",
+  "summary": "Replace procedural paint and the generic face with the retained artwork, remove every runtime bandana element, and compare the inferred 3D head against its source.",
+  "details": [
+    "Alexandre required fidelity to the original scales, cream-white belly and head, explicitly deferred the bandana, and requested implementation. The continuous 3D workshop now samples actual source paintings rather than generating a similar procedural pattern. The approved full East artwork provides body scales/highlights/scutes; the exact retained approved East head provides the eyes, muzzle and cream jaw. Original source art bytes, earlier iterations, the main scene and existing 2D renderer remain untouched. No new bitmap artwork or image-generation prompts were created.",
+    "The same closed ring surface continues from tapered tail through body, bare neck and snout. The head profile is inferred from alpha-column bounds in the painting and extends 64/48 cells. Nearest filtering and an unshaded material retain authored colors. Tail-relative body phase and head-relative skull topology/UVs preserve growth attachment. The belly sampling raises the original scutes onto the visible lower flank. The experimental camera and nominal body radius remain unchanged.",
+    "Generic geometric face parts and the garment are removed. Cloth/outline meshes remain null and invisible for compatibility; no knot is created, even when a legacy caller sets the bandana flag. The toggle and B shortcut are gone. Painted head mapping is calibrated to the fixed-camera profile projection. A continuous camera-relative crown projection avoids repeating the profile eye on the away-facing crown; it is an illustrative treatment, not a complete physically authored UV atlas.",
+    "An independent worker owned the bare-neck/UV regression; the coordinator integrated runtime art sampling, native proof, comparisons and history. The regression passes 3360 poses and 11680512 triangle examinations with zero reversed/degenerate faces, including absence of garment meshes/knot and invariant skull UVs during held growth. The 18 existing Epsilon suites pass on the final sources. Native final4 review passes painted/plain turn and short states, identical paused pixels and unchanged runtime/source-art hashes.",
+    "The straight-snake native readback contains 5024 green pixels: 4966 (98.85%) match an original-art palette color within 2/255; 1795 cream candidate pixels establish a visible belly. The held-tail growth readback has zero RGB change across 30 points; 25 match the source-head palette and 14 are green. The sanity check was adapted from generic-green coverage to actual source-palette coverage because valid painted cream/gold fall under the sampling points. Palette/area checks are not certification of exact pattern alignment, silhouette or expression.",
+    "The final replay is 30 seconds at 24 fps and 744x640, encoded from 720 native PNGs and independently decoded for proof, duration and dimensions. All 2160 PNGs across the three completed recordings are CRC/hash-verified in retained ZIPs. The source/native comparison shows unretouched 1:1 body views and 3x nearest head crops. The workshop was restarted on final sources; process PID11197 and clean native startup were checked on the completed bare-neck runtime.",
+    "Intermediate failures remain distinct: v3-check printed PASS after a fixture food-array script error and is invalid; clearing old food nodes fixes it. The first final replay duplicates a far eye; v3e loses the face and fails a green sanity check; final2 still stretches the eye too low. V3g calibrates the face but triggers the obsolete green-only coverage assumption; v3h validates full source-palette coverage. Final3 stalls waiting for frame_post_draw and its premature Swift comparison fails on the missing readback; it is stopped without accepted replay evidence. Final4 uses the established repository force_draw pattern and completes cleanly. All useful logs/media are retained under separate names.",
+    "Actual artwork sampling and bandana removal are implemented; exact all-angle likeness is not established. The inferred head and projection still alter the painting and need artistic review before gameplay integration. The painted mouth stays closed after removing the generic jaw; source-faithful opening animation requires its own pass. Production mesh/UV artwork, camera/shadow matching, steering/collisions, packaged Web, phones and performance remain open. No commit, push, deployment or external message was performed."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/charlie3d/charlie_3d.gd",
+    "epsilon/presentation/charlie3d/charlie_rig_3d.gd",
+    "epsilon/presentation/charlie3d/charlie_skin.gdshader",
+    "epsilon/tests/test_charlie3d.gd",
+    "epsilon/tests/capture_charlie3d.gd",
+    "epsilon/art/previews/round-39-charlie-artwork",
+    "epsilon/art/previews/round-39-charlie-artwork/README.md",
+    "epsilon/art/previews/round-38-charlie-3d/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png",
+    "epsilon/art/exports/snake-rig-v7/e-closed.png",
+    "epsilon/presentation/motion/east_study_art.gd"
+  ],
+  "related": [
+    {
+      "label": "Artwork mapping, replay, comparison and limits",
+      "path": "epsilon/art/previews/round-39-charlie-artwork/README.md"
+    },
+    {
+      "label": "Source/native comparison",
+      "path": "epsilon/art/previews/round-39-charlie-artwork/reference-comparison-artwork-v3-final4.png"
+    },
+    {
+      "label": "Open the native artwork workshop",
+      "path": "epsilon/tools/launchers/Launch-charlie-3d.command"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --revision=artwork-v3a > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3a.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --revision=artwork-v3b > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3b.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --revision=artwork-v3c > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3c.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --revision=artwork-v3d > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3d.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --revision=artwork-v3-check > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3-check.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --record --revision=artwork-v3-final > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3-final.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --revision=artwork-v3e > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3e.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --revision=artwork-v3f > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3f.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --record --revision=artwork-v3-final2 > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3-final2.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --revision=artwork-v3g > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3g.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --revision=artwork-v3h > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3h.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --record --revision=artwork-v3-final3 > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3-final3.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_charlie3d.gd --audio-driver Dummy -- --review --record --revision=artwork-v3-final4 > epsilon/art/previews/round-39-charlie-artwork/native-artwork-v3-final4.txt 2>&1",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_charlie3d.gd > epsilon/art/previews/round-39-charlie-artwork/geometry-artwork-v3-final2.txt 2>&1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-39-charlie-artwork/engine-checks-final4 epsilon/tools/check_godot.sh > epsilon/art/previews/round-39-charlie-artwork/suites-artwork-v3-final4.txt 2>&1",
+      "SWIFT_MODULECACHE_PATH=/tmp/sinaps-charlie3d-swift-cache swift -module-cache-path /tmp/sinaps-charlie3d-swift-cache epsilon/art/previews/round-39-charlie-artwork/compare-artwork-v3-final4.swift > epsilon/art/previews/round-39-charlie-artwork/compare-artwork-v3-final4.txt 2>&1",
+      "SWIFT_MODULECACHE_PATH=/tmp/sinaps-charlie3d-swift-cache swift -module-cache-path /tmp/sinaps-charlie3d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-charlie3d-artwork-v3-final4 epsilon/art/previews/round-39-charlie-artwork/turns-artwork-v3-final4.mp4 24 > epsilon/art/previews/round-39-charlie-artwork/encode-artwork-v3-final4.txt 2>&1",
+      "python3 epsilon/art/previews/round-39-charlie-artwork/archive-frames-artwork-v3-final4.py > epsilon/art/previews/round-39-charlie-artwork/archive-frames-artwork-v3-final4.txt 2>&1",
+      "epsilon/tools/godot.sh --path epsilon --resolution 1200x940 presentation/charlie3d/charlie_3d.tscn > /tmp/sinaps-charlie-artwork-v3-final4-interactive.txt 2>&1",
+      "ps -axo pid,etime,args | rg 'Godot.*charlie3d/charlie_3d.tscn'",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-artwork-v3"
+    ],
+    "outcome": "All 18 existing suites and independent 3360-pose/11680512-triangle geometry regression passed. Final4 native turns, short/plain states, pause pixels and source hashes pass; 98.85% of 5024 green native pixels match a source-art palette color within 2/255 and 1795 cream candidate pixels are visible. Thirty held-growth samples have zero RGB change, including 25 source-head palette samples and 14 green. Final H.264 readback passes 744x640,24fps,30seconds and decoded proof; 2160 retained native frames pass ZIP CRC and all source SHA256 checks. Native macOS Godot4.6.3 Compatibility/M1Pro workshop startup/process was verified. Exact all-angle likeness, art approval, a source-faithful opening jaw and gameplay/Web/phone/performance acceptance remain open. History build and scoped factory gate passed: 117 generated pages, 3394 immutable files and all 285 changed maintained file states verified; prior immutable snapshot bindings remain preserved."
+  }
+}

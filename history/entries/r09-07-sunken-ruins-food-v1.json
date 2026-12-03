@@ -1,0 +1,26 @@
+{
+  "id": "r09-07-sunken-ruins-food-v1",
+  "order": "09.07",
+  "title": "Sunken Ruins food set v1",
+  "summary": "Added eight distinct foods for the Sunken Ruins biome.",
+  "details": [
+    "Ochre crab, coral shrimp, turquoise fish, ribbon eel, cream cockle, hermit crab, sea slug and sea grapes.",
+    "The source sheet uses a transparent four-column by two-row arrangement. The archived atlas, individual sprites and calculated-grid review record the export for this version.",
+    "This is fixed food artwork for visual review. Biome terrain integration, idle movement and artistic approval are separate milestones."
+  ],
+  "status": "review-pending",
+  "date": null,
+  "date_note": "Exact generation date was not retained; sequence follows archived rounds and version names.",
+  "include": [
+    "epsilon/art/source/round-09-biome-food/sunken_ruins/*-v1.*",
+    "epsilon/art/previews/round-09-biome-food/sunken_ruins/food-check-v1.png",
+    "epsilon/art/exports/sunken_ruins-food-v1/**/*"
+  ],
+  "exclude": [],
+  "related": [
+    {
+      "label": "Food library",
+      "path": "epsilon/art/previews/round-09-biome-food/README.md"
+    }
+  ]
+}

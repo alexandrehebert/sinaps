@@ -1,0 +1,75 @@
+{
+  "id": "r24-14-charlie-higher-posture-v1",
+  "order": "24.14",
+  "title": "Charlie higher head posture with a longer flexible rise",
+  "summary": "Raise the normal default head lift from six to twelve pixels using a gentler up-to-two-cell body rise, preserving the original artwork and exact ground path.",
+  "date": "2026-11-29",
+  "status": "review-pending",
+  "details": [
+    "Alexandre again noted that Charlie carries its head higher above the floor in the original artwork. The current prototype now requests 12 px by default, with 0/6/10/12 comparison controls. Original head pixels, the corrected southwest pose sequence, tiny organic motion and adaptive tail are preserved. Separate agents owned the height-profile module and independent geometry/native review; the coordinator integrated rendering, requested/effective height, UI, documentation and recorded delivery. No bandana is present and no new raster artwork was generated.",
+    "The former shorter rise could fold at 10 px. The new helper spreads cubic height over min(96, body_length) px and limits actual lift to min(requested, 12, body_length*0.125). One-cell stress bodies therefore cap at 6 px; normal two-cell-and-longer snakes can reach 12 px. Maximum slope stays 0.1875, matching the steepest old 6-over-48 profile while spreading curvature and retaining at least 81.25% south-facing projected longitudinal speed before organic displacement. Ground head/heading and cell timing remain exact; only the continuous displayed body and skull projection change. There is no rigid neck or rotated face. The workshop shows requested versus effective lift when they differ.",
+    "All six/ten/twelve-pixel comparisons use the same new long-rise profile; the six-pixel column is not an exact replay of the former shorter rise. Native side/diagonal sheets, short bodies, 32 headings, nine tight bends and full 1360×920 workshop review support the higher posture. The eight-second 768×384 / 24 fps movie compares six left and twelve right through double-left and tight S routes, with native views above and 4× detail below. Simulation runs at 0.65/0.4 speed in its two four-second segments. H264 duration/dimensions/decoded proof pass; all 192 authoritative PNGs are retained in a CRC/source-SHA256-verified ZIP.",
+    "Profile math passes 34,972 assertions; the initial diagnostic type-annotation error/script remains separately retained. A renderer probe passes 2,272 poses/959,944 triangles at each requested 6/10/12 height with zero folds. Final independent integration passes 3,203,338 assertions across 7,566 poses and 3,134,424 actual triangles, zero reversed/degenerate triangles and exact 0 px ground/attachment/tail-height errors. Effective-height error is at most 0.00000446 px. Native pause and source hashes remain exact; 74 protected artwork/path/shader/tail files match the original task baseline. All 18 required Epsilon suites pass. Native macOS Godot 4.6.3 Compatibility / M1 Pro startup and process 78752 are verified.",
+    "This is a higher 2D presentation posture, not final artistic approval or changed collision height. The one-cell cap is a stress-case safety bound, not a new gameplay minimum. Full head/wall/self clearance, feeding contact at the elevated nose, exact original all-angle likeness, continuous head/body scale phase, original tip-paint extraction, arena lighting and Web/phone behavior remain open. Earlier short-rise failures and immutable source snapshots are preserved rather than relabeled. No commit, push, deployment or external message was performed."
+  ],
+  "include": [
+    "epsilon/presentation/charlie2d/head_led_height_profile.gd",
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/head_led_workshop.gd",
+    "epsilon/tests/test_higher_posture.gd",
+    "epsilon/tests/capture_higher_posture.gd",
+    "epsilon/tools/charlie_higher_posture_archive.py",
+    "epsilon/art/previews/round-47-charlie-higher-posture",
+    "epsilon/art/previews/round-47-charlie-higher-posture/README.md",
+    "epsilon/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/ART-DIRECTION.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/presentation/charlie2d/head_led_path.gd",
+    "epsilon/presentation/charlie2d/head_led_heading_views.gd",
+    "epsilon/presentation/charlie2d/head_led_organic_motion.gd",
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/head_led_tail_profile.gd",
+    "epsilon/presentation/charlie2d/perspective_skin.gdshader",
+    "epsilon/art/exports/snake-rig-v7/manifest.json",
+    "epsilon/art/exports/snake-rig-v7/*-closed.png",
+    "epsilon/art/previews/round-01/a-twilight-v1.png",
+    "epsilon/tools/encode_coordination_video.swift"
+  ],
+  "related": [
+    {
+      "label": "Open higher-posture prototype",
+      "path": "epsilon/tools/launchers/Launch-charlie-2d.command"
+    },
+    {
+      "label": "Six/ten/twelve pixel posture comparison",
+      "path": "epsilon/art/previews/round-47-charlie-higher-posture/review-height-detail-4x-v1.png"
+    },
+    {
+      "label": "Six versus twelve in motion",
+      "path": "epsilon/art/previews/round-47-charlie-higher-posture/higher-posture-v1.mp4"
+    },
+    {
+      "label": "Controls, geometry, evidence and limits",
+      "path": "epsilon/art/previews/round-47-charlie-higher-posture/README.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "python3 tools/factory.py start charlie-higher-posture-v1 --scope 'epsilon/presentation/charlie2d/head_led*' --scope 'epsilon/tests/*higher_posture*' --scope 'epsilon/tools/charlie_higher_posture*' --scope 'epsilon/art/previews/round-47-charlie-higher-posture/**' --scope 'epsilon/README.md' --scope 'epsilon/PLAN.md' --scope 'epsilon/ART-DIRECTION.md' --scope 'epsilon/COORDINATION.md' --scope 'epsilon/PRODUCTION.md' --scope 'history/entries/r24-14-charlie-higher-posture-v1.json'",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-47-charlie-higher-posture/profile-math-check-v2.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://art/previews/round-47-charlie-higher-posture/profile-mesh-check-v1.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_higher_posture.gd -- --revision=v1",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_higher_posture.gd -- --revision=v1",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-47-charlie-higher-posture/engine-checks-v1 epsilon/tools/check_godot.sh > epsilon/art/previews/round-47-charlie-higher-posture/suites-v1.txt 2>&1",
+      "swift -module-cache-path /tmp/sinaps-2d-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-higher-posture-v1 epsilon/art/previews/round-47-charlie-higher-posture/higher-posture-v1.mp4 24",
+      "python3 epsilon/tools/charlie_higher_posture_archive.py",
+      "epsilon/tools/launchers/Launch-charlie-2d.command > epsilon/art/previews/round-47-charlie-higher-posture/interactive-v1.txt 2>&1",
+      "ps -axo pid,etime,args | rg head_led_workshop.tscn; process78752 and clean native startup verified",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session charlie-higher-posture-v1"
+    ],
+    "outcome": "PASS: profile math 34,972 assertions; renderer probe 2,272 poses/959,944 triangles at each requested6/10/12 height; independent integration 3,203,338 checks/7,566 poses/3,134,424 triangles with zero folds/degeneracy and exact ground/attachment/tail-height errors, effective-height error<=0.00000446px. Native6/10/12 comparisons,32headings/ninetightbends, exact pause/source hashes and fullUI pass. All18existing Epsilon suites pass;74protected earlier states unchanged;8-second encoding duration/dimensions/decoded proof and all192frame CRC/SHA256 checks pass. Native macOS Godot4.6.3 Compatibility/M1Pro startup/process78752 verified. History build and scoped factory pass:128 pages,4374 immutable files and all64 changed maintained states covered, preserving original baseline and immutable bindings. Final artistic likeness, raised-silhouette collision/feeding clearance, lighting and Web/phone acceptance remain open."
+  }
+}

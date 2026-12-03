@@ -1,0 +1,25 @@
+{
+  "id": "r21-12-snake-skull-collar-replay",
+  "order": "21.12",
+  "title": "Snake v11: dressed and bare turn replay",
+  "summary": "Record the skull-fitted collar alongside the bare neck through both turn routes.",
+  "details": [
+    "Record the skull-fitted collar alongside the bare neck through both turn routes."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/art/previews/round-30-skull-collar",
+    "epsilon/art/previews/round-30-skull-collar/README.md"
+  ],
+  "related": [],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_snake_head_only.gd --audio-driver Dummy -- --record",
+      "/tmp/sinaps-turn-encode /tmp/sinaps-head-only-v11 epsilon/art/previews/round-30-skull-collar/skull-collar-turns-v11.mp4 24",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session snake-skull-collar-replay"
+    ],
+    "outcome": "Native Godot confirmed 32 authored angles and 64 dressed and bare turn samples. The native encoder verified the 876-frame H.264 replay at 640 × 320 and 24 fps, with a decoded duration of 36.5 seconds. The video records the v11 visual state for review."
+  }
+}

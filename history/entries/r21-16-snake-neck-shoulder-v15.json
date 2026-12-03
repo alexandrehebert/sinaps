@@ -1,0 +1,62 @@
+{
+  "id": "r21-16-snake-neck-shoulder-v15",
+  "order": "21.16",
+  "title": "Snake v15: round the shoulder join beneath the head",
+  "summary": "Seat the neck in a covered skull section, tuck its ribbon under the painted contour, and retain bulk through tight bends.",
+  "details": [
+    "Alexandre identified an angular neck below right/up-facing heads and green fragments beside the bandana. Static straight-rail reproduction ruled out turn speed as the cause of that shoulder shape. At 315 degrees the old landmark's skull section spanned transverse -21 to +1 px while the body spanned -14 to +15.5 px, exposing 45 opaque body pixels in the intended overlap. The opposite 150-degree pose had none.",
+    "Preserve the artwork landmark as authored_socket and derive a covered shoulder section 6-12 px farther inside the skull. Apply the smallest transverse correction that contains the neck width; centering the whole tall profile cranium would move the belly away from the throat. Exact authored head paintings remain in their original positions. A registered skull-alpha mask tucks the body under the posterior contour over the last four pixels before the original landmark. It is independent of bandana visibility.",
+    "The moving neck uses a cubic curve with a continuous analytic entrance handle and section frames derived from its nominal derivative. Its start is at most 68 px behind the head and never behind the held tail/body join; the existing skin-color calibration remains within the final 50 px. Tight bends compress only the inner half and shift the projected section outward, preserving outer bulk. Straight sections, the entrance, the covered seat and held join retain full width. Head direction timing, source distance, growth texture phase and approved source pixels are preserved.",
+    "Independent testing rejected several broader curve fixes: the first derivative-correct cubic folded exposed skin, symmetric curvature caps created thin necks, and candidate-handle searches risked temporal switching. The selected runtime has no discrete or soft per-frame winner search. The final full-opaque-edge audit finds zero exposed reversals, with seven reversed quads remaining at the masked skull port. The minimum tested exposed projected width is 0.739 of nominal, about 22 px, rather than the roughly 14-17 px of rejected symmetric candidates. Reports retain those distinctions.",
+    "V15 garment exports remove 510 green-hue/edge pixels and 122 disconnected non-gold pixels from the v14 extraction. All 975 original gold-class pixels and every kept fabric RGBA value are retained. No original head, cloth painting or prompt was redrawn. The first cleanup lost two disconnected gold pixels and is retained as a failed trial; the final cleanup preserves them. Raw layer reconstruction checks all 819,200 RGBA pixels within one byte.",
+    "All 18 Godot suites pass. The new regression checks 3,648 source-alpha samples, 1,212 poses, 29,972 width sections and 379 nearby-time frame/growth pairs. Maximum nominal frame/end-tangent errors are 0.130/0.124 degrees. Entrance width step is zero; the maximum sampled nominal point step is 0.013464 px and exposed width step 0.000990. A separate width reset at the masked port is explicitly covered. The full runner caught a typed-array fixture error despite Godot returning zero; the fixture was corrected and the complete suite rerun without script or engine errors.",
+    "Final native readback covers 187 combined authored/midpoint, curved, feeding and short-body poses, with no changes across 128,886 protected face/muzzle samples. Across 32 static headings, the same original authored overlap regions now contain zero protruding opaque body pixels, including the 315-degree reduction from 45 to zero. Profile cream boundaries and centers remain within 2 px. Matched right/left comparisons, isolated layers, four former worst bend states, representative replay frames and the decoded movie proof were inspected at the approved 48 px cell scale. The 876-frame replay covers both turn orders with feeding, growth and the stopped hold.",
+    "Independent workers handled garment provenance/cleanup and geometry regression, with a separate read-only review of the curve contract. The coordinator integrated the result, ran native and full-suite checks, and owns documentation/history. Two accessible feedback screenshots are retained; the third attachment's temporary path was unavailable by recording time. Temporary movie frames are encoding intermediates; source sheets, useful trial reports, final native PNGs, movie, proof and verification reports are retained. Artistic approval, arbitrary live steering/collision integration, packaged Web and real-phone validation remain open. No commit, push or deployment was requested or performed."
+  ],
+  "status": "review-pending",
+  "date": "2026-11-29",
+  "include": [
+    "epsilon/presentation/snake_rig.gd",
+    "epsilon/presentation/snake_skin.gdshader",
+    "epsilon/tests/test_snake_skin_cloth.gd",
+    "epsilon/tests/test_neck_shoulder.gd",
+    "epsilon/tests/capture_neck_shoulder.gd",
+    "epsilon/tests/capture_neck_shoulder_diagnosis.gd",
+    "epsilon/tests/capture_neck_shoulder_profile.gd",
+    "epsilon/tests/capture_neck_shoulder_worst.gd",
+    "epsilon/tools/clean_neck_shoulder_cloth.gd",
+    "epsilon/tools/inspect_neck_shoulder_cloth.gd",
+    "epsilon/tools/compare_neck_shoulder.gd",
+    "epsilon/tools/check_godot.sh",
+    "epsilon/art/exports/snake-bandana-v15",
+    "epsilon/art/source/round-34-neck-shoulder",
+    "epsilon/art/previews/round-34-neck-shoulder",
+    "epsilon/art/previews/round-34-neck-shoulder/README.md",
+    "epsilon/PLAN.md",
+    "epsilon/COORDINATION.md",
+    "epsilon/PRODUCTION.md",
+    "epsilon/README.md"
+  ],
+  "related": [
+    {"label": "Shoulder comparisons, commands and limits", "path": "epsilon/art/previews/round-34-neck-shoulder/README.md"}
+  ],
+  "verification": {
+    "commands": [
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/clean_neck_shoulder_cloth.gd",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/inspect_neck_shoulder_cloth.gd -- --verify-v15",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tests/test_neck_shoulder.gd",
+      "SINAPS_CHECK_REPORT_DIR=epsilon/art/previews/round-34-neck-shoulder/engine-checks epsilon/tools/check_godot.sh > /tmp/sinaps-neck-shoulder-suite-v15.txt 2>&1",
+      "SINAPS_SHOULDER_REVISION=final-v15 epsilon/tools/godot.sh --path epsilon --script res://tests/capture_neck_shoulder_diagnosis.gd --audio-driver Dummy",
+      "SINAPS_NECK_CAPTURE_REVISION=final-v15 epsilon/tools/godot.sh --path epsilon --script res://tests/capture_neck_shoulder_profile.gd --audio-driver Dummy",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_neck_shoulder_worst.gd --audio-driver Dummy",
+      "epsilon/tools/godot.sh --path epsilon --script res://tests/capture_neck_shoulder.gd --audio-driver Dummy -- --record",
+      "epsilon/tools/godot.sh --headless --path epsilon --script res://tools/compare_neck_shoulder.gd",
+      "SWIFT_MODULECACHE_PATH=/tmp/sinaps-bandana-swift-cache swift -module-cache-path /tmp/sinaps-bandana-swift-cache epsilon/tools/encode_coordination_video.swift /tmp/sinaps-neck-shoulder-v15 epsilon/art/previews/round-34-neck-shoulder/neck-shoulder-turns-v15.mp4 24",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py' > epsilon/art/previews/round-34-neck-shoulder/history-tool-tests.txt 2>&1",
+      "python3 -m unittest discover -s tools -p 'test_*.py' > epsilon/art/previews/round-34-neck-shoulder/factory-tool-tests.txt 2>&1",
+      "python3 history/tools/history.py build",
+      "python3 tools/factory.py verify --session neck-shoulder-fit-v15"
+    ],
+    "outcome": "All 18 Godot suites, 187 native combined poses, 32 static shoulder headings, 32 profile headings, four former worst-bend closeups and 27 history/factory tooling tests passed. The full-opaque-edge audit has zero exposed folds and seven covered-port geometric reversals, explicitly distinguished. Original overlap exposure is zero over all 32 headings; approved East source pixels and original head turn timing remain checked. Profile light boundaries/centers remain within 2 px. The 640 x 320 H.264 movie has 876 frames at 24 fps, 36.5 seconds, with dimensions/duration/decoded proof verified. Native checks ran on macOS Godot 4.6.3 at 48 px cells outside the sandbox. History build and the scoped factory gate passed. Artistic approval and gameplay/Web/phone acceptance remain open."
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "matching_alpha_masks": 24,
+  "matching_below_crown": 24,
+  "west_crown_sample": [
+    {
+      "west_pose": 1,
+      "before": {
+        "dark_second_row": 40,
+        "n": 41,
+        "mean_second_row": 14.24
+      },
+      "after": {
+        "dark_second_row": 0,
+        "n": 41,
+        "mean_second_row": 70.23
+      }
+    },
+    {
+      "west_pose": 3,
+      "before": {
+        "dark_second_row": 27,
+        "n": 42,
+        "mean_second_row": 47.48
+      },
+      "after": {
+        "dark_second_row": 0,
+        "n": 42,
+        "mean_second_row": 74.25
+      }
+    },
+    {
+      "west_pose": 5,
+      "before": {
+        "dark_second_row": 32,
+        "n": 42,
+        "mean_second_row": 43.67
+      },
+      "after": {
+        "dark_second_row": 0,
+        "n": 42,
+        "mean_second_row": 74.98
+      }
+    },
+    {
+      "west_pose": 7,
+      "before": {
+        "dark_second_row": 35,
+        "n": 41,
+        "mean_second_row": 34.84
+      },
+      "after": {
+        "dark_second_row": 0,
+        "n": 41,
+        "mean_second_row": 75.13
+      }
+    },
+    {
+      "west_pose": 8,
+      "before": {
+        "dark_second_row": 40,
+        "n": 42,
+        "mean_second_row": 33.48
+      },
+      "after": {
+        "dark_second_row": 0,
+        "n": 42,
+        "mean_second_row": 74.76
+      }
+    },
+    {
+      "west_pose": 9,
+      "before": {
+        "dark_second_row": 34,
+        "n": 43,
+        "mean_second_row": 39.12
+      },
+      "after": {
+        "dark_second_row": 0,
+        "n": 43,
+        "mean_second_row": 75.69
+      }
+    },
+    {
+      "west_pose": 12,
+      "before": {
+        "dark_second_row": 47,
+        "n": 47,
+        "mean_second_row": 18.28
+      },
+      "after": {
+        "dark_second_row": 0,
+        "n": 47,
+        "mean_second_row": 68.21
+      }
+    }
+  ]
+}

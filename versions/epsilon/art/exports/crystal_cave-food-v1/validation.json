@@ -1,0 +1,145 @@
+{
+  "animations" : "not_delivered",
+  "cell_size" : 48,
+  "checks" : [
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        15,
+        28,
+        18
+      ],
+      "id" : "larva_cave",
+      "source_rect" : [
+        98,
+        164,
+        282,
+        180
+      ],
+      "visible_pixels" : 392
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        21
+      ],
+      "id" : "cricket_cave",
+      "source_rect" : [
+        527,
+        145,
+        273,
+        200
+      ],
+      "visible_pixels" : 430
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        19
+      ],
+      "id" : "beetle_amber",
+      "source_rect" : [
+        962,
+        155,
+        287,
+        197
+      ],
+      "visible_pixels" : 407
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        13,
+        28,
+        21
+      ],
+      "id" : "moth_cave",
+      "source_rect" : [
+        1395,
+        144,
+        280,
+        213
+      ],
+      "visible_pixels" : 468
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        20
+      ],
+      "id" : "snail_pearl",
+      "source_rect" : [
+        106,
+        579,
+        270,
+        195
+      ],
+      "visible_pixels" : 467
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        28,
+        27
+      ],
+      "id" : "mushroom_moon",
+      "source_rect" : [
+        547,
+        551,
+        238,
+        228
+      ],
+      "visible_pixels" : 579
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        12,
+        10,
+        24,
+        28
+      ],
+      "id" : "crystal_berry",
+      "source_rect" : [
+        1002,
+        551,
+        200,
+        229
+      ],
+      "visible_pixels" : 552
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        15,
+        28,
+        18
+      ],
+      "id" : "worm_pale",
+      "source_rect" : [
+        1414,
+        581,
+        257,
+        169
+      ],
+      "visible_pixels" : 309
+    }
+  ],
+  "engine_review" : "not_run",
+  "frame_count" : 8,
+  "max_envelope" : 28
+}

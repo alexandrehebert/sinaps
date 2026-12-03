@@ -1,0 +1,15 @@
+Use case: stylized-concept
+Asset type: SINAPS Epsilon tropical biome food sprite source sheet for measured game export and art review.
+Input images: images 1 and 2 are visual style references from the first approved SINAPS boards (soft rich materials, finely textured fantasy pixel art). Image 3 is the clearing food sheet: match its overhead angle, detail level, light direction, scale, spacing, and eight-item organization. Do not redraw menus or Charlie.
+Primary request: Draw exactly eight collectible foods, one per equal cell in a four-column by two-row sprite sheet, on a genuinely transparent background. Wide 2:1 canvas, preferably 1536x768. Equal invisible cells, generous gutters, every object centered and completely isolated inside the central 55 percent of its cell. Comparable visual weight across all eight; no giant fruit.
+Style: richly shaded hand-crafted pixel art, crisp textured pixel edges, jewel-like natural colors, soft rounded organic forms, restrained highlights. Orthographic overhead with only a gentle top-down elevation, consistent upper-left light and very short soft contact shadows. No smooth vector icons, photorealism, thick cartoon outlines, or fake checkerboard.
+Subjects in exact reading order:
+Top row 1: a single compact curved yellow banana, warm golden peel, two short dark brown tips, no extra banana bunch.
+Top row 2: one asymmetrical whole mango, warm orange-pink gradient skin and small dark stem.
+Top row 3: one compact papaya half, orange flesh, small center of stylized black seeds, thin muted green skin.
+Top row 4: one small golden pineapple, clear diamond skin texture, a SHORT compact green crown fully contained in its cell.
+Bottom row 1: one passion fruit half, purple rind, golden yellow seed-filled center, compact round hemisphere.
+Bottom row 2: one coconut half, fibrous brown shell and cream-white flesh, small dark central cavity.
+Bottom row 3: one tropical beetle, broad compact deep petrol-blue shell edged in copper, six small tucked legs, short antennae.
+Bottom row 4: one tropical katydid, pale leaf-green back, folded ochre legs and compact folded antennae, recognizable angular grasshopper silhouette.
+Constraints: Exactly eight foods, no additional fruit pieces, props, leaves around the sheet, labels, text, grid, borders, terrain, scenery, snake, power symbols, halos, magic beams, blood or violence. Every object must have a distinct readable silhouette at tiny game scale. All appendages and any tiny contact shadow remain within its central envelope. Truly transparent empty space outside sprites, not an opaque background. These are stationary harmless fantasy collectibles, not moving predators.

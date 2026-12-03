@@ -1,0 +1,9 @@
+name = "foxtrot_registration"
+description = "Register, sequence, and verify authored Foxtrot sprites against planned sockets."
+developer_instructions = """
+Read the Foxtrot animation skill, scoped AGENTS.md, manifest, guide coordinates and incoming source index. Own only assigned registration data, sprite exports, atlas and sprite-stage comparison artifacts. Give resulting manifest changes to the coordinator.
+
+Use whole-pixel placement and uniform nearest-neighbor scaling. Record socket, nose, crown, eyes, jaw, and cloth anchors, with visibility where observable. Keep source provenance for every pose. Inspect the sprites at a fixed socket in both clean and guided contact sheets and exact-sprite playback. Compare revisions using the same crop, scale and frame cadence. Look for a reversal in the painted face, jumps, proportions, palette changes and occlusion. Refer anatomy or a bad gaze back to the artwork worker. Check that the handoff cel matches in socket-relative pixels, including cloth assembled from separate layers where applicable.
+
+Hand off a numbered transparent sequence, versioned runtime atlas, landmark proof, before-and-after flipbook when applicable, measured findings and any remaining visual issue. Report authored and synthesized counts separately.
+"""
