@@ -1,0 +1,52 @@
+name: Publish Foxtrot playtest to GitHub Pages
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/publish-foxtrot-playtest.yml'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - name: Check out the verified playtest bundle from gh-pages
+        uses: actions/checkout@v6
+        with:
+          ref: cf741aaa2e3029e20814d6bc55a051a28b3a2717
+          path: published
+          sparse-checkout: foxtrot-playtest
+          persist-credentials: false
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Foxtrot site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: published/foxtrot-playtest
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
