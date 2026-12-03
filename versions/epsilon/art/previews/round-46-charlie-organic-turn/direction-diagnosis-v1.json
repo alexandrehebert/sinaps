@@ -1,0 +1,36 @@
+{
+  "diagnosis": "An inserted occlusion painting points back toward the preceding frontal pose while requested heading continues toward West.",
+  "affected_source": "versions/epsilon/art/exports/snake-rig-v7/view-255-closed.png",
+  "affected_manifest_angle_degrees": 127.5,
+  "sequence_before": [
+    "view-210@105",
+    "view-240@120",
+    "view-255@127.5",
+    "view-270@135",
+    "view-300@150"
+  ],
+  "sequence_after": [
+    "view-210@105",
+    "view-240@120",
+    "view-270@135",
+    "view-300@150"
+  ],
+  "repair": "Bypass only the misoriented inserted painting in current head-led presentation. Preserve all source PNGs/manifest and exact cardinals; no image rotation, face crossfade, animation lag or direction-history trick.",
+  "visual_proof": "direction-order-before-after-v2.png",
+  "silhouette_principal_axis_proxy": {
+    "view-240": 133.876080101288,
+    "view-255": 129.820287417765,
+    "view-270": 146.40434049361
+  },
+  "proxy_note": "The alpha-mask principal axis also retreats by4.06deg at the inserted painting. This is a silhouette proxy, not certified anatomical yaw; the source drawings are visually reviewed.",
+  "selection": "static select(views:Array[Dictionary],angle:float)->Dictionary",
+  "retained_selectable_drawings": 31,
+  "original_loaded_drawings": 32,
+  "worst_standard_angular_gap_degrees": 15,
+  "tie_rule": "Tiny1e-7rad guard retains the earlier ordered candidate at a numerical midpoint tie.",
+  "checks": "direction-selection-checks-v1.json:14439 checks,7201requested headings,cardinals and source-hash stability pass.",
+  "limits": [
+    "Other source poses retain their original drawing differences. This is a targeted correction of the demonstrated sector, not a certification of all-angle artistic continuity.",
+    "Numerical requested-angle monotonicity alone could not detect the original painted reversal; native source strip is the primary evidence."
+  ]
+}

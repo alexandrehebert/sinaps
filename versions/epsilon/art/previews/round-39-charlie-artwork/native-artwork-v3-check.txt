@@ -1,0 +1,13 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.RctkSg
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+SCRIPT ERROR: Out of bounds get index '0' (on base: 'Array[Dictionary]')
+          at: refresh (res://presentation/charlie3d/charlie_3d.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] refresh (res://presentation/charlie3d/charlie_3d.gd:260)
+              [1] seek (res://presentation/charlie3d/charlie_3d.gd:250)
+              [2] _artwork_readback (res://tests/capture_charlie3d.gd:191)
+              [3] _review (res://tests/capture_charlie3d.gd:105)
+              [4] _draw (res://tests/capture_charlie3d.gd:18)
+PASS native 3D Charlie review · 24 painted/plain turn states, 16 short/plain states, pause pixels

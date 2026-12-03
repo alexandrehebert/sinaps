@@ -1,0 +1,17 @@
+{
+	"alpha_changes": 0,
+	"comparison_states": 19,
+	"failures": [],
+	"headings_alpha_checked": 32,
+	"limits": "Native macOS material comparison; artistic approval, Web and phone acceptance remain separate. Tail shape comes from the concurrent task and is not edited here.",
+	"native_tile_px": 48,
+	"passed": true,
+	"renderer": "Apple M1 Pro",
+	"rgb_changes": 11571,
+	"source_sha256": {
+		"head_led_palette.gdshader": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+		"head_led_rig.gd": "bfd8060c7552e3137dd904d3d2939f8e34c8d2f23295d929e88dc14fe4fc9692",
+		"head_led_skin.gdshader": "10f0a615f4736dd6a2a15c8e5221f8d718ad3379c18676720a5a29fdbbd4a5d4",
+		"head_led_tail_profile.gd": "a83ad3c631636b79a74b0f249868cfbbab56fe512c40d3609cba47d0a30f976c"
+	}
+}

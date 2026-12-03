@@ -1,0 +1,80 @@
+{
+	"limits": "GPU-source-classified green-region unpremultiplied mean is a relative pose-pair continuity diagnostic, not pixel-perfect reference matching or a lighting invariant. Shape/yaw legitimately differ between15degree views.",
+	"new_green_mean_distance_rgb": 0.0186819490045309,
+	"old_green_mean_distance_rgb": 0.0596849881112576,
+	"passed": true,
+	"rows": [
+		{
+			"bounds": [
+				57,
+				46,
+				46,
+				28
+			],
+			"degrees": -15,
+			"green_mean": [
+				0.401167839765549,
+				0.476358592510223,
+				0.293863922357559
+			],
+			"green_samples": 571,
+			"opaque_pixels": 899,
+			"state": "previous",
+			"view": "view-690"
+		},
+		{
+			"bounds": [
+				56,
+				44,
+				48,
+				32
+			],
+			"degrees": 0,
+			"green_mean": [
+				0.346302300691605,
+				0.483102232217789,
+				0.271356284618378
+			],
+			"green_samples": 551,
+			"opaque_pixels": 1135,
+			"state": "previous",
+			"view": "e"
+		},
+		{
+			"bounds": [
+				57,
+				46,
+				46,
+				28
+			],
+			"degrees": -15,
+			"green_mean": [
+				0.398558676242828,
+				0.525322735309601,
+				0.316590249538422
+			],
+			"green_samples": 571,
+			"opaque_pixels": 899,
+			"state": "current",
+			"view": "view-690"
+		},
+		{
+			"bounds": [
+				56,
+				45,
+				48,
+				29
+			],
+			"degrees": 0,
+			"green_mean": [
+				0.385163903236389,
+				0.513847053050995,
+				0.310433626174927
+			],
+			"green_samples": 619,
+			"opaque_pixels": 986,
+			"state": "current",
+			"view": "e"
+		}
+	]
+}

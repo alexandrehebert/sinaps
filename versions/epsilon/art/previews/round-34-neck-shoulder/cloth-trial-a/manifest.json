@@ -1,0 +1,364 @@
+{
+	"canvas": [
+		160.0,
+		160.0
+	],
+	"extraction_revision": "v15 skin-hue exclusion and largest connected garment mask; retained fabric RGBA and shared registration unchanged",
+	"previous": "res://art/exports/snake-bandana-v14/manifest.json",
+	"registration": "Each assembled source head registers to the original head canvas; extracted cloth retains its pose relationship. Original head pixels remain unchanged.",
+	"source": "res://art/source/round-33-bandana-master/assembled-32-v14.png",
+	"views": [
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.0,
+			"head": "res://art/exports/snake-rig-v7/e-closed.png",
+			"id": "e",
+			"image": "cloth-e.png",
+			"master": "master-e.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.261799387799149,
+			"head": "res://art/exports/snake-rig-v7/view-030-closed.png",
+			"id": "view-030",
+			"image": "cloth-view-030.png",
+			"master": "master-view-030.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.523598775598299,
+			"head": "res://art/exports/snake-rig-v7/view-060-closed.png",
+			"id": "view-060",
+			"image": "cloth-view-060.png",
+			"master": "master-view-060.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.785398163397448,
+			"head": "res://art/exports/snake-rig-v7/view-090-closed.png",
+			"id": "view-090",
+			"image": "cloth-view-090.png",
+			"master": "master-view-090.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 0.916297857297023,
+			"head": "res://art/exports/snake-rig-v7/view-105-closed.png",
+			"id": "view-105",
+			"image": "cloth-view-105.png",
+			"master": "master-view-105.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.0471975511966,
+			"head": "res://art/exports/snake-rig-v7/view-120-closed.png",
+			"id": "view-120",
+			"image": "cloth-view-120.png",
+			"master": "master-view-120.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.17809724509617,
+			"head": "res://art/exports/snake-rig-v7/view-135-closed.png",
+			"id": "view-135",
+			"image": "cloth-view-135.png",
+			"master": "master-view-135.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.30899693899575,
+			"head": "res://art/exports/snake-rig-v7/view-150-closed.png",
+			"id": "view-150",
+			"image": "cloth-view-150.png",
+			"master": "master-view-150.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.5707963267949,
+			"head": "res://art/exports/snake-rig-v7/view-180-closed.png",
+			"id": "view-180",
+			"image": "cloth-view-180.png",
+			"master": "master-view-180.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.70169602069447,
+			"head": "res://art/exports/snake-rig-v7/view-195-closed.png",
+			"id": "view-195",
+			"image": "cloth-view-195.png",
+			"master": "master-view-195.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 1.83259571459405,
+			"head": "res://art/exports/snake-rig-v7/view-210-closed.png",
+			"id": "view-210",
+			"image": "cloth-view-210.png",
+			"master": "master-view-210.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.0943951023932,
+			"head": "res://art/exports/snake-rig-v7/view-240-closed.png",
+			"id": "view-240",
+			"image": "cloth-view-240.png",
+			"master": "master-view-240.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.22529479629277,
+			"head": "res://art/exports/snake-rig-v7/view-255-closed.png",
+			"id": "view-255",
+			"image": "cloth-view-255.png",
+			"master": "master-view-255.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.35619449019234,
+			"head": "res://art/exports/snake-rig-v7/view-270-closed.png",
+			"id": "view-270",
+			"image": "cloth-view-270.png",
+			"master": "master-view-270.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.61799387799149,
+			"head": "res://art/exports/snake-rig-v7/view-300-closed.png",
+			"id": "view-300",
+			"image": "cloth-view-300.png",
+			"master": "master-view-300.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 2.87979326579064,
+			"head": "res://art/exports/snake-rig-v7/view-330-closed.png",
+			"id": "view-330",
+			"image": "cloth-view-330.png",
+			"master": "master-view-330.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 3.14159265358979,
+			"head": "res://art/exports/snake-rig-v7/view-360-closed.png",
+			"id": "view-360",
+			"image": "cloth-view-360.png",
+			"master": "master-view-360.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 3.40339204138894,
+			"head": "res://art/exports/snake-rig-v7/view-390-closed.png",
+			"id": "view-390",
+			"image": "cloth-view-390.png",
+			"master": "master-view-390.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 3.66519142918809,
+			"head": "res://art/exports/snake-rig-v7/view-420-closed.png",
+			"id": "view-420",
+			"image": "cloth-view-420.png",
+			"master": "master-view-420.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 3.92699081698724,
+			"head": "res://art/exports/snake-rig-v7/view-450-closed.png",
+			"id": "view-450",
+			"image": "cloth-view-450.png",
+			"master": "master-view-450.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.05789051088682,
+			"head": "res://art/exports/snake-rig-v7/view-465-closed.png",
+			"id": "view-465",
+			"image": "cloth-view-465.png",
+			"master": "master-view-465.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.18879020478639,
+			"head": "res://art/exports/snake-rig-v7/view-480-closed.png",
+			"id": "view-480",
+			"image": "cloth-view-480.png",
+			"master": "master-view-480.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.31968989868597,
+			"head": "res://art/exports/snake-rig-v7/view-495-closed.png",
+			"id": "view-495",
+			"image": "cloth-view-495.png",
+			"master": "master-view-495.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.45058959258554,
+			"head": "res://art/exports/snake-rig-v7/view-510-closed.png",
+			"id": "view-510",
+			"image": "cloth-view-510.png",
+			"master": "master-view-510.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.71238898038469,
+			"head": "res://art/exports/snake-rig-v7/view-540-closed.png",
+			"id": "view-540",
+			"image": "cloth-view-540.png",
+			"master": "master-view-540.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 4.97418836818384,
+			"head": "res://art/exports/snake-rig-v7/view-570-closed.png",
+			"id": "view-570",
+			"image": "cloth-view-570.png",
+			"master": "master-view-570.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.10508806208341,
+			"head": "res://art/exports/snake-rig-v7/view-585-closed.png",
+			"id": "view-585",
+			"image": "cloth-view-585.png",
+			"master": "master-view-585.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.23598775598299,
+			"head": "res://art/exports/snake-rig-v7/view-600-closed.png",
+			"id": "view-600",
+			"image": "cloth-view-600.png",
+			"master": "master-view-600.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.36688744988256,
+			"head": "res://art/exports/snake-rig-v7/view-615-closed.png",
+			"id": "view-615",
+			"image": "cloth-view-615.png",
+			"master": "master-view-615.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.49778714378214,
+			"head": "res://art/exports/snake-rig-v7/view-630-closed.png",
+			"id": "view-630",
+			"image": "cloth-view-630.png",
+			"master": "master-view-630.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 5.75958653158129,
+			"head": "res://art/exports/snake-rig-v7/view-660-closed.png",
+			"id": "view-660",
+			"image": "cloth-view-660.png",
+			"master": "master-view-660.png"
+		},
+		{
+			"anchor": [
+				96.0,
+				80.0
+			],
+			"angle": 6.02138591938044,
+			"head": "res://art/exports/snake-rig-v7/view-690-closed.png",
+			"id": "view-690",
+			"image": "cloth-view-690.png",
+			"master": "master-view-690.png"
+		}
+	]
+}

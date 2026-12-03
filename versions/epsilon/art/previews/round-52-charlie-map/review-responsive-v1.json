@@ -1,0 +1,21 @@
+{
+	"limits": "Native resizeddesktopwindow layoutprobe only, not a browser or real-phone acceptance check.",
+	"passed": true,
+	"states": [
+		{
+			"board_size": "(366.0, 384.0)",
+			"dimensions": "(390, 844)",
+			"outside": []
+		},
+		{
+			"board_size": "(820.0, 135.0)",
+			"dimensions": "(844, 390)",
+			"outside": []
+		},
+		{
+			"board_size": "(1176.0, 661.0)",
+			"dimensions": "(1200, 900)",
+			"outside": []
+		}
+	]
+}

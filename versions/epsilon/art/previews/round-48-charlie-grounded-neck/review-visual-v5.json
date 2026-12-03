@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "reference": "Only the Charlie inside the right-hand GAMEPLAY BOARD of round-01/a-twilight-v1.png is authoritative for this comparison; large bottom-left and central character profile art are excluded.",
+  "final_default_px": 6,
+  "rise_px": 32,
+  "visual_review": [
+    "The exact gameplay-board crop shows a modest head/body height difference. Six native pixels is closer to this gameplay pose than the 12,24 or40 pixel trials.",
+    "Final East reference comparison shows the body resting on its horizontal baseline with the rise restricted to the final32px under the skull; three-cell body has112px at exactly zero geometric elevation.",
+    "Inspected all32 static heading tiles at12px stress height, the9 bend comparisons at6/10/12, the6px default workshop, and source movie frames0048/0144 at6left/12right. No visible disconnection or polygon inversion in these reviewed captures.",
+    "The back-of-head views cover the throat, and the body follows the travelled curve; there is no fixed painted neck appended to the head.",
+    "Final native workshop visibly selects Head raised6px. Its viewport and guide labels fit1360x920."
+  ],
+  "geometry": {
+    "checks": 7685533,
+    "poses": 7566,
+    "triangles": 3134424,
+    "projected_reversed_overlap": 0,
+    "projected_degenerate_overlap": 0,
+    "ground_reversed": 0,
+    "ground_degenerate": 0,
+    "minimum_signed_double_area": 1.1537469625473,
+    "minimum_ground_signed_double_area": 1.1537469625473,
+    "max_ground_error_px": 0.0,
+    "max_attachment_error_px": 0.0,
+    "max_tail_height_error_px": 0.0,
+    "max_effective_height_error_px": 0.0
+  },
+  "provenance": "Geometry v4 exercised6/10/12 explicitly before the default-only change to6px. Native v5 captures and hashes the final6px-default runtime; no geometry implementation changed between these runs.",
+  "native": {
+    "report": "review-native-v5.json",
+    "headings": 32,
+    "heading_height_px": 12,
+    "bend_states": 9,
+    "bend_heights_px": [
+      6,
+      10,
+      12
+    ],
+    "movie_frames": 192,
+    "source_frames": "/tmp/sinaps-grounded-neck-v5",
+    "movie_layout": "6px left/12px right, both FINAL32px local rise; native top/4x detail bottom",
+    "pause_pixels_equal": true
+  },
+  "retained_trials": [
+    "v1 native original-reference composition failed RGB/RGBA blit; v2 corrected it. The v1 local-height renders are valid individual frames but its comparison composition is not accepted.",
+    "v1/v2 geometry covered safe24px lift with60px rise: zero projected folds; rejected as a visual match.",
+    "v3 explored40px/36px based on the wrong large-profile reference. Its ground-space surface passed but projection had24950 reversed overlapping triangles. It is a rejected trial, not a zero-fold result or final acceptance.",
+    "v4 corrected the reference to gameplay-only and restored a modest zero-fold lift. v5 records the final6px-default native scene."
+  ],
+  "limits": "Independent code/native visual review is not Alexandre artistic approval. Reference crop retains its historical bandana; runtime has no bandana. Pose shapes, camera grid spacing and textures are not exact all-angle artwork matches. Collision/feeding clearance, arena lighting, Web and real-phone behavior remain unverified."
+}

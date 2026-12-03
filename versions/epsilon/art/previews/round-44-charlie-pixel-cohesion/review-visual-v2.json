@@ -1,0 +1,28 @@
+{
+  "reviewer": "independent visual/material review",
+  "inspected_native_images": [
+    "detail-4x-v1.png",
+    "detail-4x-v2.png",
+    "directions-v2.png"
+  ],
+  "observations": [
+    "The v2 head uses broader native-pixel green patches than the old finely shaded skull, reducing the head/body detail-density difference.",
+    "The stricter v2 green family removes the cream-contaminated top pigment present in v1. Body-derived teal shadows and yellow-green highlights visibly bring the head closer to the body.",
+    "Amber eye, cream jaw and dark mouth outline remain legible in the inspected side and diagonal views. North remains crown/back-facing without a fabricated profile eye or exposed cream jaw.",
+    "No painted neck was added. The drawn head silhouette remains the same shape; the body continues under it.",
+    "The 32-direction sheet preserves readable head orientation under the fixed camera."
+  ],
+  "remaining_limits": [
+    "This is a palette/pigment-grid correction, not a newly authored set of larger anatomical head scales. Some original fine contour/ink details remain, and broad quantized patches can look flatter.",
+    "Fine amber/cream/ink features are deliberately protected rather than forced onto the same green-pigment block grid.",
+    "Static views do not establish absence of temporal popping or shimmer. The turn clip needs moving artistic review.",
+    "No exact Octopath asset resolution, original-art likeness or artistic approval is established. The body/map are the project comparison references."
+  ],
+  "evidence": {
+    "material_check": "review-material-checks-v3.json",
+    "material_check_log": "review-material-run-v3.txt",
+    "preservation": "review-preservation-v1.json",
+    "native_alpha": "native-checks-v2.json reports zero alpha error over eight headings; capture source inspected"
+  },
+  "acceptance": "The inspected v2 images support a narrower palette/detail-density mismatch while preserving the head-led structure. Final artistic approval remains pending."
+}

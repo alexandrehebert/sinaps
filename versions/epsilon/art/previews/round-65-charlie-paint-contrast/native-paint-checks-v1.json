@@ -1,0 +1,114 @@
+{
+	"counts": {
+		"actor_alpha_pixels": 256728,
+		"amber_detail_pixels": 1172,
+		"changed_skin_pixels": 184523,
+		"exposed_bandana_pixels": 162,
+		"heading_poses": 64,
+		"outer_ink_pixels": 21011,
+		"outside_actor_map_pixels": 561364,
+		"tight_turns": 3
+	},
+	"east_rec709_luma_0_255": {
+		"body": {
+			"cream": {
+				"after": {
+					"median": 184,
+					"p10": 115,
+					"p90": 189,
+					"p90_p10": 74,
+					"pixels": 42
+				},
+				"before": {
+					"median": 194,
+					"p10": 127,
+					"p90": 198,
+					"p90_p10": 72,
+					"pixels": 42
+				},
+				"original": {
+					"median": 188,
+					"p10": 123,
+					"p90": 198,
+					"p90_p10": 76,
+					"pixels": 35
+				}
+			},
+			"green": {
+				"after": {
+					"median": 111,
+					"p10": 68,
+					"p90": 195,
+					"p90_p10": 128,
+					"pixels": 725
+				},
+				"before": {
+					"median": 128,
+					"p10": 79,
+					"p90": 195,
+					"p90_p10": 116,
+					"pixels": 725
+				},
+				"original": {
+					"median": 109,
+					"p10": 64,
+					"p90": 190,
+					"p90_p10": 126,
+					"pixels": 926
+				}
+			}
+		},
+		"head": {
+			"cream": {
+				"after": {
+					"median": 187,
+					"p10": 128,
+					"p90": 219,
+					"p90_p10": 91,
+					"pixels": 71
+				},
+				"before": {
+					"median": 175,
+					"p10": 121,
+					"p90": 210,
+					"p90_p10": 89,
+					"pixels": 71
+				},
+				"original": {
+					"median": 197,
+					"p10": 130,
+					"p90": 214,
+					"p90_p10": 84,
+					"pixels": 138
+				}
+			},
+			"green": {
+				"after": {
+					"median": 115,
+					"p10": 53,
+					"p90": 176,
+					"p90_p10": 123,
+					"pixels": 260
+				},
+				"before": {
+					"median": 135,
+					"p10": 70,
+					"p90": 178,
+					"p90_p10": 108,
+					"pixels": 260
+				},
+				"original": {
+					"median": 121,
+					"p10": 55,
+					"p90": 180,
+					"p90_p10": 125,
+					"pixels": 659
+				}
+			}
+		}
+	},
+	"failures": [],
+	"grid_cell_px": 48,
+	"passed": true,
+	"renderer": "Apple M1 Pro"
+}

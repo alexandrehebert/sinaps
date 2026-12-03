@@ -1,0 +1,8 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.Vjicyq
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Shoulder measurements · 3648 opaque head/neck coverage samples, 1212 poses, 29972 actual width-normal samples; max normal/end tangent errors 0.19340/0.09442 degrees, authored-transform error 0.000097 px, 0 folded visible-width triangles
+Geometric folds before skull occlusion: 0; sample states: []
+Tightest exposed fold: {}
+Minimum bend scales · all 0.4077, exposed-center 0.4581; narrowest state {"along":50.0,"curvature":0.12005678943073,"length":2,"route":1,"scale":0.4581165318579,"seconds":3.58277357313368}
+PASS neck shoulder · full-width skull coverage, unchanged head direction timing and authored paintings, derivative-aligned width sections, matched endpoint tangents and no visible-width foldovers

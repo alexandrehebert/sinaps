@@ -1,0 +1,6606 @@
+{
+	"dense": false,
+	"failures": [
+		"colored belly connects to anterior jaw at length 1 route 0 t15.150",
+		"colored belly connects to anterior jaw at length 2 route 0 t14.700",
+		"colored belly connects to anterior jaw at length 3 route 0 t14.025",
+		"colored belly connects to anterior jaw at length 6 route 0 t12.025"
+	],
+	"method": "Native same-camera bare/dressed turn samples in 296.25..345 degrees. Default: five headings near 300/307.5/315/330/345 on both turn-order routes at lengths 1/2/3/6 (40 states). Optional --dense captures every five-degree bin and turn sign on all three routes. Cream connectivity is diagnostic with one-pixel shadow tolerance; generic checks assert opaque overlap, cloth and protected face pixels.",
+	"source_sha256": {
+		"res://presentation/snake_neck.gdshader": "835c712643916eec1f46deaa586dd70411bc1e8abd6879d7bbeb003d727b0f27",
+		"res://presentation/snake_rig.gd": "93236f9e34f1b3d1ed97960cabdf817e2a6801a5d67c592d1b66b2c4714bffdc",
+		"res://presentation/snake_skin.gdshader": "832d446ca90fe6965f3c0f81f79dba4a36deb0eb0285b852ce77520be487643f"
+	},
+	"states": [
+		{
+			"angle": -1.04811275005341,
+			"bare_join": {
+				"shared_pixels": 416,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-600",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 1259,
+			"route": 0,
+			"seconds": 14.925,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 20.3997917175293,
+					"connected_to_painted_jaw": 187,
+					"exposed_body_cream_pixels_in_rear_24px": 195,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 472,
+				"painted_cream_pixels": 166,
+				"painted_throat_posterior": -31.6192779541016,
+				"sections": [
+					{
+						"body_cream": [
+							12.5,
+							19.5
+						],
+						"body_opaque": [
+							-9.0,
+							22.5
+						],
+						"combined_cream": [
+							12.5,
+							19.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							20.5
+						],
+						"body_opaque": [
+							-10.5,
+							20.5
+						],
+						"combined_cream": [
+							8.5,
+							20.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							7.5,
+							19.0
+						],
+						"body_opaque": [
+							-10.5,
+							19.0
+						],
+						"combined_cream": [
+							7.5,
+							19.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							11.0,
+							19.0
+						],
+						"body_opaque": [
+							-10.5,
+							19.0
+						],
+						"combined_cream": [
+							11.0,
+							19.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							7.0,
+							16.0
+						],
+						"body_opaque": [
+							-10.5,
+							18.0
+						],
+						"combined_cream": [
+							7.0,
+							16.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							7.0,
+							8.0
+						]
+					},
+					{
+						"body_cream": [
+							9.5,
+							18.0
+						],
+						"body_opaque": [
+							-10.5,
+							18.0
+						],
+						"combined_cream": [
+							9.5,
+							18.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							9.5,
+							9.5
+						]
+					},
+					{
+						"body_cream": [
+							8.0,
+							18.0
+						],
+						"body_opaque": [
+							-10.5,
+							18.0
+						],
+						"combined_cream": [
+							8.0,
+							18.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							8.0,
+							10.0
+						]
+					},
+					{
+						"body_cream": [
+							8.0,
+							15.5
+						],
+						"body_opaque": [
+							-11.5,
+							15.5
+						],
+						"combined_cream": [
+							12.5,
+							15.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							12.5,
+							15.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 632
+		},
+		{
+			"angle": -0.884574770927429,
+			"bare_join": {
+				"shared_pixels": 443,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-615",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 1141,
+			"route": 0,
+			"seconds": 14.975,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 16.2395629882812,
+					"connected_to_painted_jaw": 114,
+					"exposed_body_cream_pixels_in_rear_24px": 121,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 485,
+				"painted_cream_pixels": 219,
+				"painted_throat_posterior": -30.6472053527832,
+				"sections": [
+					{
+						"body_cream": [
+							14.0,
+							25.0
+						],
+						"body_opaque": [
+							-13.5,
+							25.0
+						],
+						"combined_cream": [
+							14.0,
+							25.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							13.0,
+							20.5
+						],
+						"body_opaque": [
+							-15.5,
+							20.5
+						],
+						"combined_cream": [
+							13.0,
+							20.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							17.0
+						],
+						"body_opaque": [
+							-16.0,
+							17.0
+						],
+						"combined_cream": [
+							8.5,
+							17.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							7.0,
+							15.5
+						],
+						"body_opaque": [
+							-17.5,
+							15.5
+						],
+						"combined_cream": [
+							7.0,
+							15.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							6.0,
+							14.0
+						],
+						"body_opaque": [
+							-18.0,
+							14.0
+						],
+						"combined_cream": [
+							0.0,
+							14.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							0.0,
+							1.0
+						]
+					},
+					{
+						"body_cream": [
+							5.0,
+							12.0
+						],
+						"body_opaque": [
+							-18.5,
+							12.0
+						],
+						"combined_cream": [
+							2.5,
+							12.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							2.5,
+							5.0
+						]
+					},
+					{
+						"body_cream": [
+							5.0,
+							10.5
+						],
+						"body_opaque": [
+							-20.0,
+							10.5
+						],
+						"combined_cream": [
+							3.0,
+							10.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							3.0,
+							6.0
+						]
+					},
+					{
+						"body_cream": [
+							4.0,
+							9.0
+						],
+						"body_opaque": [
+							-20.5,
+							9.0
+						],
+						"combined_cream": [
+							4.0,
+							9.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							4.0,
+							9.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 713
+		},
+		{
+			"angle": -0.796484887599945,
+			"bare_join": {
+				"shared_pixels": 383,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-630",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 879,
+			"route": 0,
+			"seconds": 15.0,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 11.6736221313477,
+					"connected_to_painted_jaw": 112,
+					"exposed_body_cream_pixels_in_rear_24px": 120,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 385,
+				"painted_cream_pixels": 261,
+				"painted_throat_posterior": -32.496940612793,
+				"sections": [
+					{
+						"body_cream": [
+							28.5,
+							29.0
+						],
+						"body_opaque": [
+							-17.5,
+							29.5
+						],
+						"combined_cream": [
+							28.5,
+							29.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							15.0,
+							24.0
+						],
+						"body_opaque": [
+							-19.5,
+							24.0
+						],
+						"combined_cream": [
+							15.0,
+							24.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.0,
+							19.0
+						],
+						"body_opaque": [
+							-21.0,
+							19.0
+						],
+						"combined_cream": [
+							8.0,
+							19.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							5.0,
+							14.0
+						],
+						"body_opaque": [
+							-22.0,
+							17.0
+						],
+						"combined_cream": [
+							5.0,
+							14.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							3.0,
+							13.5
+						],
+						"body_opaque": [
+							-22.5,
+							13.5
+						],
+						"combined_cream": [
+							-5.5,
+							13.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-5.5,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							1.0,
+							10.0
+						],
+						"body_opaque": [
+							-23.0,
+							10.0
+						],
+						"combined_cream": [
+							-3.5,
+							10.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							-1.0
+						]
+					},
+					{
+						"body_cream": [
+							-2.5,
+							8.0
+						],
+						"body_opaque": [
+							-23.5,
+							8.0
+						],
+						"combined_cream": [
+							-3.0,
+							8.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-3.0,
+							1.5
+						]
+					},
+					{
+						"body_cream": [
+							-1.0,
+							5.5
+						],
+						"body_opaque": [
+							-23.0,
+							5.5
+						],
+						"combined_cream": [
+							-1.5,
+							5.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-1.5,
+							5.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 663
+		},
+		{
+			"angle": -0.526041984558105,
+			"bare_join": {
+				"shared_pixels": 448,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-660",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 704,
+			"route": 0,
+			"seconds": 15.075,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 3.12387847900391,
+					"connected_to_painted_jaw": 35,
+					"exposed_body_cream_pixels_in_rear_24px": 64,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 489,
+				"painted_cream_pixels": 307,
+				"painted_throat_posterior": -36.4143676757812,
+				"sections": [
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-10.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-15.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-16.5,
+							36.5
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							9.0,
+							20.0
+						],
+						"body_opaque": [
+							-18.0,
+							33.5
+						],
+						"combined_cream": [
+							9.0,
+							20.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							30.0
+						],
+						"body_opaque": [
+							-20.0,
+							30.0
+						],
+						"combined_cream": [
+							-7.5,
+							30.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-7.5,
+							-6.5
+						]
+					},
+					{
+						"body_cream": [
+							1.0,
+							26.5
+						],
+						"body_opaque": [
+							-21.0,
+							26.5
+						],
+						"combined_cream": [
+							-8.0,
+							26.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-8.0,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							-0.5,
+							21.0
+						],
+						"body_opaque": [
+							-22.0,
+							21.0
+						],
+						"combined_cream": [
+							-6.5,
+							21.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-6.5,
+							0.5
+						]
+					},
+					{
+						"body_cream": [
+							-5.5,
+							14.0
+						],
+						"body_opaque": [
+							-23.5,
+							14.0
+						],
+						"combined_cream": [
+							-5.0,
+							14.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-5.0,
+							3.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 769
+		},
+		{
+			"angle": -0.281270325183868,
+			"bare_join": {
+				"shared_pixels": 443,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-690",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 610,
+			"route": 0,
+			"seconds": 15.15,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 0.0,
+					"connected_to_painted_jaw": 0,
+					"exposed_body_cream_pixels_in_rear_24px": 41,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 503,
+				"painted_cream_pixels": 311,
+				"painted_throat_posterior": -39.4599800109863,
+				"sections": [
+					{
+						"body_cream": [
+							6.0,
+							9.0
+						],
+						"body_opaque": [
+							-6.0,
+							40.0
+						],
+						"combined_cream": [
+							6.0,
+							9.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-12.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-17.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-19.0,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-19.5,
+							40.0
+						],
+						"combined_cream": [
+							-3.0,
+							-2.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-3.0,
+							-2.5
+						]
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-21.0,
+							40.0
+						],
+						"combined_cream": [
+							-3.5,
+							0.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							0.5
+						]
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-21.5,
+							40.0
+						],
+						"combined_cream": [
+							-1.5,
+							2.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-1.5,
+							2.0
+						]
+					},
+					{
+						"body_cream": [
+							-6.5,
+							28.0
+						],
+						"body_opaque": [
+							-23.5,
+							29.0
+						],
+						"combined_cream": [
+							-2.5,
+							28.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-2.5,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 846
+		},
+		{
+			"angle": -0.312113106250763,
+			"bare_join": {
+				"shared_pixels": 433,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-690",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 603,
+			"route": 1,
+			"seconds": 3.875,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9773330688477,
+					"connected_to_painted_jaw": 161,
+					"exposed_body_cream_pixels_in_rear_24px": 164,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 476,
+				"painted_cream_pixels": 305,
+				"painted_throat_posterior": -38.4796447753906,
+				"sections": [
+					{
+						"body_cream": [
+							0.0,
+							8.0
+						],
+						"body_opaque": [
+							-22.0,
+							8.0
+						],
+						"combined_cream": [
+							0.0,
+							8.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-0.5,
+							7.0
+						],
+						"body_opaque": [
+							-22.0,
+							7.0
+						],
+						"combined_cream": [
+							-0.5,
+							7.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.5,
+							3.0
+						],
+						"body_opaque": [
+							-21.5,
+							7.5
+						],
+						"combined_cream": [
+							1.5,
+							3.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.5,
+							6.0
+						],
+						"body_opaque": [
+							-22.0,
+							7.0
+						],
+						"combined_cream": [
+							-1.0,
+							6.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-0.5,
+							6.5
+						],
+						"body_opaque": [
+							-23.5,
+							6.5
+						],
+						"combined_cream": [
+							-3.5,
+							6.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-3.5,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							-4.0,
+							6.0
+						],
+						"body_opaque": [
+							-22.5,
+							6.0
+						],
+						"combined_cream": [
+							-4.0,
+							6.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-4.0,
+							1.0
+						]
+					},
+					{
+						"body_cream": [
+							-4.0,
+							6.0
+						],
+						"body_opaque": [
+							-23.0,
+							6.0
+						],
+						"combined_cream": [
+							-2.0,
+							6.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-2.0,
+							2.5
+						]
+					},
+					{
+						"body_cream": [
+							-20.0,
+							6.0
+						],
+						"body_opaque": [
+							-23.0,
+							6.0
+						],
+						"combined_cream": [
+							-3.0,
+							6.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-3.0,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 839
+		},
+		{
+			"angle": -0.525293469429016,
+			"bare_join": {
+				"shared_pixels": 424,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-660",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 727,
+			"route": 1,
+			"seconds": 3.95,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.7344093322754,
+					"connected_to_painted_jaw": 209,
+					"exposed_body_cream_pixels_in_rear_24px": 215,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 467,
+				"painted_cream_pixels": 310,
+				"painted_throat_posterior": -35.7443046569824,
+				"sections": [
+					{
+						"body_cream": [
+							-5.5,
+							5.5
+						],
+						"body_opaque": [
+							-25.0,
+							5.5
+						],
+						"combined_cream": [
+							-5.5,
+							5.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.0,
+							0.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-1.0,
+							0.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-5.5,
+							5.5
+						],
+						"body_opaque": [
+							-22.5,
+							5.5
+						],
+						"combined_cream": [
+							-5.5,
+							5.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-3.0,
+							5.5
+						],
+						"body_opaque": [
+							-22.5,
+							5.5
+						],
+						"combined_cream": [
+							-3.0,
+							5.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-5.0,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-7.0,
+							5.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-7.0,
+							-6.0
+						]
+					},
+					{
+						"body_cream": [
+							-3.0,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-7.5,
+							5.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-7.5,
+							-1.5
+						]
+					},
+					{
+						"body_cream": [
+							-5.5,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-6.0,
+							5.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-6.0,
+							1.0
+						]
+					},
+					{
+						"body_cream": [
+							-3.0,
+							2.0
+						],
+						"body_opaque": [
+							-22.5,
+							5.5
+						],
+						"combined_cream": [
+							-4.0,
+							2.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-4.0,
+							2.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 769
+		},
+		{
+			"angle": -0.777033686637878,
+			"bare_join": {
+				"shared_pixels": 379,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-630",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 865,
+			"route": 1,
+			"seconds": 4.025,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.3751068115234,
+					"connected_to_painted_jaw": 178,
+					"exposed_body_cream_pixels_in_rear_24px": 184,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 382,
+				"painted_cream_pixels": 263,
+				"painted_throat_posterior": -32.62060546875,
+				"sections": [
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-28.5,
+							3.5
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-3.5,
+							4.5
+						],
+						"body_opaque": [
+							-27.0,
+							4.5
+						],
+						"combined_cream": [
+							-3.5,
+							4.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.0,
+							4.5
+						],
+						"body_opaque": [
+							-24.0,
+							4.5
+						],
+						"combined_cream": [
+							-1.0,
+							4.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.5,
+							5.0
+						],
+						"body_opaque": [
+							-24.5,
+							5.0
+						],
+						"combined_cream": [
+							-1.5,
+							5.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.0,
+							5.5
+						],
+						"body_opaque": [
+							-25.0,
+							5.5
+						],
+						"combined_cream": [
+							-5.5,
+							5.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-5.5,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							-3.0,
+							5.0
+						],
+						"body_opaque": [
+							-24.5,
+							5.0
+						],
+						"combined_cream": [
+							-3.5,
+							5.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							0.5
+						]
+					},
+					{
+						"body_cream": [
+							-1.0,
+							2.5
+						],
+						"body_opaque": [
+							-24.0,
+							4.5
+						],
+						"combined_cream": [
+							-3.0,
+							1.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-3.0,
+							1.5
+						]
+					},
+					{
+						"body_cream": [
+							-2.0,
+							5.0
+						],
+						"body_opaque": [
+							-22.5,
+							5.0
+						],
+						"combined_cream": [
+							-1.5,
+							5.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-1.5,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 663
+		},
+		{
+			"angle": -0.957256197929382,
+			"bare_join": {
+				"shared_pixels": 437,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-615",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 1119,
+			"route": 1,
+			"seconds": 4.075,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9636688232422,
+					"connected_to_painted_jaw": 216,
+					"exposed_body_cream_pixels_in_rear_24px": 232,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 485,
+				"painted_cream_pixels": 216,
+				"painted_throat_posterior": -32.1828536987305,
+				"sections": [
+					{
+						"body_cream": [
+							-26.0,
+							5.5
+						],
+						"body_opaque": [
+							-37.5,
+							5.5
+						],
+						"combined_cream": [
+							-26.0,
+							5.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.0,
+							7.5
+						],
+						"body_opaque": [
+							-32.0,
+							7.5
+						],
+						"combined_cream": [
+							1.0,
+							7.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.5,
+							10.0
+						],
+						"body_opaque": [
+							-24.5,
+							10.0
+						],
+						"combined_cream": [
+							2.5,
+							10.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.5,
+							10.5
+						],
+						"body_opaque": [
+							-23.5,
+							10.5
+						],
+						"combined_cream": [
+							2.5,
+							10.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.5,
+							8.0
+						],
+						"body_opaque": [
+							-22.5,
+							10.5
+						],
+						"combined_cream": [
+							2.5,
+							8.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							2.5,
+							3.5
+						]
+					},
+					{
+						"body_cream": [
+							8.0,
+							8.0
+						],
+						"body_opaque": [
+							-19.5,
+							11.5
+						],
+						"combined_cream": [
+							4.5,
+							8.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							4.5,
+							4.5
+						]
+					},
+					{
+						"body_cream": [
+							3.0,
+							10.5
+						],
+						"body_opaque": [
+							-19.0,
+							11.0
+						],
+						"combined_cream": [
+							5.5,
+							10.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							5.5,
+							7.0
+						]
+					},
+					{
+						"body_cream": [
+							4.0,
+							12.0
+						],
+						"body_opaque": [
+							-17.0,
+							12.0
+						],
+						"combined_cream": [
+							6.5,
+							12.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							6.5,
+							9.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 703
+		},
+		{
+			"angle": -1.04780030250549,
+			"bare_join": {
+				"shared_pixels": 441,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-600",
+			"jaw_open": false,
+			"length": 1,
+			"protected_face_pixels": 1223,
+			"route": 1,
+			"seconds": 4.1,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9128608703613,
+					"connected_to_painted_jaw": 333,
+					"exposed_body_cream_pixels_in_rear_24px": 351,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 517,
+				"painted_cream_pixels": 182,
+				"painted_throat_posterior": -35.3770790100098,
+				"sections": [
+					{
+						"body_cream": [
+							-11.0,
+							6.5
+						],
+						"body_opaque": [
+							-40.0,
+							6.5
+						],
+						"combined_cream": [
+							-11.0,
+							6.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-28.0,
+							9.5
+						],
+						"body_opaque": [
+							-40.0,
+							9.5
+						],
+						"combined_cream": [
+							-28.0,
+							9.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-2.5,
+							12.5
+						],
+						"body_opaque": [
+							-35.0,
+							12.5
+						],
+						"combined_cream": [
+							-2.5,
+							12.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.5,
+							13.5
+						],
+						"body_opaque": [
+							-31.5,
+							14.0
+						],
+						"combined_cream": [
+							2.5,
+							13.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							3.5,
+							13.5
+						],
+						"body_opaque": [
+							-26.0,
+							14.5
+						],
+						"combined_cream": [
+							4.0,
+							13.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							2.5,
+							3.5
+						]
+					},
+					{
+						"body_cream": [
+							3.5,
+							12.0
+						],
+						"body_opaque": [
+							-23.0,
+							15.0
+						],
+						"combined_cream": [
+							3.5,
+							12.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							3.5,
+							7.0
+						]
+					},
+					{
+						"body_cream": [
+							3.5,
+							12.5
+						],
+						"body_opaque": [
+							-21.0,
+							16.5
+						],
+						"combined_cream": [
+							5.0,
+							12.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							5.0,
+							5.5
+						]
+					},
+					{
+						"body_cream": [
+							5.5,
+							17.0
+						],
+						"body_opaque": [
+							-14.5,
+							17.0
+						],
+						"combined_cream": [
+							11.5,
+							17.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							11.5,
+							13.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 632
+		},
+		{
+			"angle": -1.04867660999298,
+			"bare_join": {
+				"shared_pixels": 421,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-600",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 1250,
+			"route": 0,
+			"seconds": 14.425,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 22.1678199768066,
+					"connected_to_painted_jaw": 193,
+					"exposed_body_cream_pixels_in_rear_24px": 193,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 479,
+				"painted_cream_pixels": 166,
+				"painted_throat_posterior": -29.5718002319336,
+				"sections": [
+					{
+						"body_cream": [
+							9.5,
+							21.5
+						],
+						"body_opaque": [
+							-8.0,
+							21.5
+						],
+						"combined_cream": [
+							9.5,
+							21.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							20.5
+						],
+						"body_opaque": [
+							-9.0,
+							20.5
+						],
+						"combined_cream": [
+							8.5,
+							20.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							9.5,
+							19.0
+						],
+						"body_opaque": [
+							-11.5,
+							19.0
+						],
+						"combined_cream": [
+							9.5,
+							19.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							9.5,
+							18.5
+						],
+						"body_opaque": [
+							-11.5,
+							18.5
+						],
+						"combined_cream": [
+							9.5,
+							18.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							7.0,
+							18.0
+						],
+						"body_opaque": [
+							-11.5,
+							18.0
+						],
+						"combined_cream": [
+							7.0,
+							18.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							7.0,
+							10.0
+						]
+					},
+					{
+						"body_cream": [
+							8.0,
+							18.0
+						],
+						"body_opaque": [
+							-11.5,
+							18.0
+						],
+						"combined_cream": [
+							8.0,
+							18.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							8.0,
+							11.5
+						]
+					},
+					{
+						"body_cream": [
+							6.0,
+							17.0
+						],
+						"body_opaque": [
+							-10.5,
+							18.0
+						],
+						"combined_cream": [
+							11.5,
+							17.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							11.5,
+							14.5
+						]
+					},
+					{
+						"body_cream": [
+							6.0,
+							17.0
+						],
+						"body_opaque": [
+							-11.5,
+							17.0
+						],
+						"combined_cream": [
+							14.0,
+							17.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-2.5,
+							17.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 632
+		},
+		{
+			"angle": -0.90357631444931,
+			"bare_join": {
+				"shared_pixels": 439,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-615",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 1118,
+			"route": 0,
+			"seconds": 14.475,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 17.94895362854,
+					"connected_to_painted_jaw": 99,
+					"exposed_body_cream_pixels_in_rear_24px": 101,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 479,
+				"painted_cream_pixels": 214,
+				"painted_throat_posterior": -29.7827892303467,
+				"sections": [
+					{
+						"body_cream": [
+							20.0,
+							23.0
+						],
+						"body_opaque": [
+							-12.0,
+							25.5
+						],
+						"combined_cream": [
+							20.0,
+							23.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							11.5,
+							21.0
+						],
+						"body_opaque": [
+							-15.0,
+							21.0
+						],
+						"combined_cream": [
+							11.5,
+							21.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							18.0
+						],
+						"body_opaque": [
+							-17.0,
+							18.0
+						],
+						"combined_cream": [
+							8.5,
+							18.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							16.5
+						],
+						"body_opaque": [
+							-17.5,
+							16.5
+						],
+						"combined_cream": [
+							8.5,
+							16.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.0,
+							13.5
+						],
+						"body_opaque": [
+							-18.0,
+							13.5
+						],
+						"combined_cream": [
+							1.5,
+							13.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							1.5,
+							2.5
+						]
+					},
+					{
+						"body_cream": [
+							6.0,
+							12.0
+						],
+						"body_opaque": [
+							-18.0,
+							12.0
+						],
+						"combined_cream": [
+							2.5,
+							12.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							2.5,
+							5.0
+						]
+					},
+					{
+						"body_cream": [
+							4.5,
+							12.0
+						],
+						"body_opaque": [
+							-17.0,
+							12.0
+						],
+						"combined_cream": [
+							3.5,
+							12.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							3.5,
+							7.5
+						]
+					},
+					{
+						"body_cream": [
+							3.5,
+							10.0
+						],
+						"body_opaque": [
+							-19.5,
+							10.0
+						],
+						"combined_cream": [
+							5.0,
+							10.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							5.0,
+							10.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 698
+		},
+		{
+			"angle": -0.749793946743011,
+			"bare_join": {
+				"shared_pixels": 385,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-630",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 867,
+			"route": 0,
+			"seconds": 14.525,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 11.7633743286133,
+					"connected_to_painted_jaw": 97,
+					"exposed_body_cream_pixels_in_rear_24px": 98,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 378,
+				"painted_cream_pixels": 259,
+				"painted_throat_posterior": -32.0874252319336,
+				"sections": [
+					{
+						"body_cream": [
+							22.5,
+							23.0
+						],
+						"body_opaque": [
+							-15.5,
+							33.5
+						],
+						"combined_cream": [
+							22.5,
+							23.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							28.5,
+							29.5
+						],
+						"body_opaque": [
+							-20.0,
+							29.5
+						],
+						"combined_cream": [
+							28.5,
+							29.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							6.5,
+							22.0
+						],
+						"body_opaque": [
+							-22.5,
+							23.5
+						],
+						"combined_cream": [
+							6.5,
+							22.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							6.0,
+							20.0
+						],
+						"body_opaque": [
+							-23.5,
+							20.0
+						],
+						"combined_cream": [
+							6.0,
+							20.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.0,
+							18.0
+						],
+						"body_opaque": [
+							-24.0,
+							18.0
+						],
+						"combined_cream": [
+							-5.0,
+							18.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-5.0,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							1.5,
+							14.5
+						],
+						"body_opaque": [
+							-23.5,
+							14.5
+						],
+						"combined_cream": [
+							-3.0,
+							14.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.0,
+							2.0
+						]
+					},
+					{
+						"body_cream": [
+							-6.5,
+							2.5
+						],
+						"body_opaque": [
+							-24.5,
+							2.5
+						],
+						"combined_cream": [
+							-2.5,
+							2.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-2.5,
+							1.0
+						]
+					},
+					{
+						"body_cream": [
+							-1.5,
+							5.0
+						],
+						"body_opaque": [
+							-22.0,
+							5.0
+						],
+						"combined_cream": [
+							-1.5,
+							5.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-1.5,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 660
+		},
+		{
+			"angle": -0.527219951152802,
+			"bare_join": {
+				"shared_pixels": 426,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-660",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 721,
+			"route": 0,
+			"seconds": 14.6,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 4.22034072875977,
+					"connected_to_painted_jaw": 22,
+					"exposed_body_cream_pixels_in_rear_24px": 40,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 470,
+				"painted_cream_pixels": 309,
+				"painted_throat_posterior": -35.702823638916,
+				"sections": [
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-8.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-13.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							23.5,
+							25.0
+						],
+						"body_opaque": [
+							-18.0,
+							39.0
+						],
+						"combined_cream": [
+							23.5,
+							25.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							10.5,
+							24.0
+						],
+						"body_opaque": [
+							-20.5,
+							35.5
+						],
+						"combined_cream": [
+							10.5,
+							24.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							6.0,
+							23.0
+						],
+						"body_opaque": [
+							-21.0,
+							32.0
+						],
+						"combined_cream": [
+							-7.0,
+							23.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-7.0,
+							-6.0
+						]
+					},
+					{
+						"body_cream": [
+							1.5,
+							29.0
+						],
+						"body_opaque": [
+							-22.5,
+							29.0
+						],
+						"combined_cream": [
+							-8.0,
+							29.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-8.0,
+							-2.5
+						]
+					},
+					{
+						"body_cream": [
+							2.0,
+							23.0
+						],
+						"body_opaque": [
+							-23.0,
+							23.5
+						],
+						"combined_cream": [
+							-6.0,
+							23.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-6.0,
+							0.0
+						]
+					},
+					{
+						"body_cream": [
+							-8.0,
+							14.5
+						],
+						"body_opaque": [
+							-23.0,
+							14.5
+						],
+						"combined_cream": [
+							-4.5,
+							14.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-4.5,
+							3.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 769
+		},
+		{
+			"angle": -0.292179703712463,
+			"bare_join": {
+				"shared_pixels": 446,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-690",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 607,
+			"route": 0,
+			"seconds": 14.7,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 0.0,
+					"connected_to_painted_jaw": 0,
+					"exposed_body_cream_pixels_in_rear_24px": 32,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 495,
+				"painted_cream_pixels": 308,
+				"painted_throat_posterior": -39.0477714538574,
+				"sections": [
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-6.0,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-12.0,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-18.0,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-19.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-21.0,
+							40.0
+						],
+						"combined_cream": [
+							-3.0,
+							-2.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-3.0,
+							-2.5
+						]
+					},
+					{
+						"body_cream": [
+							21.5,
+							23.0
+						],
+						"body_opaque": [
+							-22.5,
+							40.0
+						],
+						"combined_cream": [
+							-3.5,
+							23.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							0.0
+						]
+					},
+					{
+						"body_cream": [
+							22.0,
+							23.5
+						],
+						"body_opaque": [
+							-23.0,
+							40.0
+						],
+						"combined_cream": [
+							-2.0,
+							23.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-2.0,
+							1.5
+						]
+					},
+					{
+						"body_cream": [
+							-5.0,
+							27.5
+						],
+						"body_opaque": [
+							-24.0,
+							27.5
+						],
+						"combined_cream": [
+							-3.0,
+							27.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-3.0,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 846
+		},
+		{
+			"angle": -0.289965748786926,
+			"bare_join": {
+				"shared_pixels": 440,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-690",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 606,
+			"route": 1,
+			"seconds": 3.35,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9407768249512,
+					"connected_to_painted_jaw": 171,
+					"exposed_body_cream_pixels_in_rear_24px": 174,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 485,
+				"painted_cream_pixels": 316,
+				"painted_throat_posterior": -39.1438102722168,
+				"sections": [
+					{
+						"body_cream": [
+							2.0,
+							5.5
+						],
+						"body_opaque": [
+							-21.0,
+							7.5
+						],
+						"combined_cream": [
+							2.0,
+							5.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.0,
+							8.0
+						],
+						"body_opaque": [
+							-21.5,
+							8.0
+						],
+						"combined_cream": [
+							1.0,
+							8.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							0.0,
+							7.0
+						],
+						"body_opaque": [
+							-22.0,
+							7.0
+						],
+						"combined_cream": [
+							0.0,
+							7.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-18.0,
+							6.5
+						],
+						"body_opaque": [
+							-22.0,
+							6.5
+						],
+						"combined_cream": [
+							-18.0,
+							6.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-19.5,
+							7.0
+						],
+						"body_opaque": [
+							-21.5,
+							7.0
+						],
+						"combined_cream": [
+							-19.5,
+							7.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-3.0,
+							-1.5
+						]
+					},
+					{
+						"body_cream": [
+							0.0,
+							6.5
+						],
+						"body_opaque": [
+							-22.0,
+							6.5
+						],
+						"combined_cream": [
+							-3.5,
+							6.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							1.5
+						]
+					},
+					{
+						"body_cream": [
+							-1.5,
+							3.0
+						],
+						"body_opaque": [
+							-22.5,
+							6.0
+						],
+						"combined_cream": [
+							-1.5,
+							3.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-1.5,
+							2.0
+						]
+					},
+					{
+						"body_cream": [
+							-5.5,
+							6.5
+						],
+						"body_opaque": [
+							-22.5,
+							6.5
+						],
+						"combined_cream": [
+							-2.5,
+							6.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-2.5,
+							5.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 847
+		},
+		{
+			"angle": -0.524417161941528,
+			"bare_join": {
+				"shared_pixels": 433,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-660",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 721,
+			"route": 1,
+			"seconds": 3.45,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9573287963867,
+					"connected_to_painted_jaw": 205,
+					"exposed_body_cream_pixels_in_rear_24px": 211,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 477,
+				"painted_cream_pixels": 309,
+				"painted_throat_posterior": -35.9237823486328,
+				"sections": [
+					{
+						"body_cream": [
+							-5.5,
+							5.0
+						],
+						"body_opaque": [
+							-25.0,
+							5.0
+						],
+						"combined_cream": [
+							-5.5,
+							5.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-3.0,
+							5.5
+						],
+						"body_opaque": [
+							-23.0,
+							5.5
+						],
+						"combined_cream": [
+							-3.0,
+							5.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-5.5,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-5.5,
+							5.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-19.5,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-19.5,
+							5.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-3.0,
+							2.0
+						],
+						"body_opaque": [
+							-23.0,
+							5.5
+						],
+						"combined_cream": [
+							-7.0,
+							2.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-7.0,
+							-6.0
+						]
+					},
+					{
+						"body_cream": [
+							-4.5,
+							5.5
+						],
+						"body_opaque": [
+							-23.0,
+							5.5
+						],
+						"combined_cream": [
+							-8.0,
+							5.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-8.0,
+							-1.5
+						]
+					},
+					{
+						"body_cream": [
+							-4.5,
+							5.5
+						],
+						"body_opaque": [
+							-23.0,
+							5.5
+						],
+						"combined_cream": [
+							-6.0,
+							5.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-6.0,
+							1.0
+						]
+					},
+					{
+						"body_cream": [
+							-5.0,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-4.5,
+							5.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-4.5,
+							3.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 769
+		},
+		{
+			"angle": -0.823626816272736,
+			"bare_join": {
+				"shared_pixels": 381,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-630",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 858,
+			"route": 1,
+			"seconds": 3.55,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9159660339355,
+					"connected_to_painted_jaw": 183,
+					"exposed_body_cream_pixels_in_rear_24px": 191,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 375,
+				"painted_cream_pixels": 254,
+				"painted_throat_posterior": -31.1952095031738,
+				"sections": [
+					{
+						"body_cream": [
+							-6.0,
+							3.5
+						],
+						"body_opaque": [
+							-31.5,
+							3.5
+						],
+						"combined_cream": [
+							-6.0,
+							3.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-4.5,
+							2.0
+						],
+						"body_opaque": [
+							-28.5,
+							5.0
+						],
+						"combined_cream": [
+							-4.5,
+							2.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-19.0,
+							6.0
+						],
+						"body_opaque": [
+							-24.5,
+							6.0
+						],
+						"combined_cream": [
+							-19.0,
+							6.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.5,
+							6.0
+						],
+						"body_opaque": [
+							-23.5,
+							6.0
+						],
+						"combined_cream": [
+							-1.5,
+							6.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-2.0,
+							6.0
+						],
+						"body_opaque": [
+							-22.5,
+							6.0
+						],
+						"combined_cream": [
+							-3.5,
+							6.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-3.5,
+							-1.5
+						]
+					},
+					{
+						"body_cream": [
+							-1.5,
+							6.5
+						],
+						"body_opaque": [
+							-22.0,
+							6.5
+						],
+						"combined_cream": [
+							-2.5,
+							6.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-2.5,
+							4.0
+						]
+					},
+					{
+						"body_cream": [
+							-10.0,
+							3.0
+						],
+						"body_opaque": [
+							-23.0,
+							3.0
+						],
+						"combined_cream": [
+							-2.0,
+							3.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-2.0,
+							3.0
+						]
+					},
+					{
+						"body_cream": [
+							2.0,
+							5.0
+						],
+						"body_opaque": [
+							-21.5,
+							6.0
+						],
+						"combined_cream": [
+							0.0,
+							6.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							0.0,
+							6.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 639
+		},
+		{
+			"angle": -0.900466024875641,
+			"bare_join": {
+				"shared_pixels": 443,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-615",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 1123,
+			"route": 1,
+			"seconds": 3.575,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9885292053223,
+					"connected_to_painted_jaw": 202,
+					"exposed_body_cream_pixels_in_rear_24px": 209,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 494,
+				"painted_cream_pixels": 218,
+				"painted_throat_posterior": -30.2159461975098,
+				"sections": [
+					{
+						"body_cream": [
+							-4.5,
+							5.0
+						],
+						"body_opaque": [
+							-33.5,
+							6.0
+						],
+						"combined_cream": [
+							-4.5,
+							5.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.0,
+							6.0
+						],
+						"body_opaque": [
+							-30.5,
+							7.0
+						],
+						"combined_cream": [
+							1.0,
+							6.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.0,
+							8.0
+						],
+						"body_opaque": [
+							-23.5,
+							8.0
+						],
+						"combined_cream": [
+							2.0,
+							8.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.5,
+							9.0
+						],
+						"body_opaque": [
+							-22.5,
+							9.0
+						],
+						"combined_cream": [
+							1.5,
+							9.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-17.0,
+							9.5
+						],
+						"body_opaque": [
+							-22.0,
+							9.5
+						],
+						"combined_cream": [
+							1.0,
+							9.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							1.0,
+							3.5
+						]
+					},
+					{
+						"body_cream": [
+							3.5,
+							9.5
+						],
+						"body_opaque": [
+							-19.5,
+							9.5
+						],
+						"combined_cream": [
+							2.0,
+							9.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							2.0,
+							5.5
+						]
+					},
+					{
+						"body_cream": [
+							3.0,
+							10.0
+						],
+						"body_opaque": [
+							-18.5,
+							10.0
+						],
+						"combined_cream": [
+							3.0,
+							10.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							3.0,
+							7.0
+						]
+					},
+					{
+						"body_cream": [
+							6.0,
+							6.0
+						],
+						"body_opaque": [
+							-19.0,
+							10.5
+						],
+						"combined_cream": [
+							4.5,
+							8.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							4.5,
+							8.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 697
+		},
+		{
+			"angle": -1.04564142227173,
+			"bare_join": {
+				"shared_pixels": 416,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-600",
+			"jaw_open": false,
+			"length": 2,
+			"protected_face_pixels": 1256,
+			"route": 1,
+			"seconds": 3.625,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9677734375,
+					"connected_to_painted_jaw": 354,
+					"exposed_body_cream_pixels_in_rear_24px": 371,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 488,
+				"painted_cream_pixels": 183,
+				"painted_throat_posterior": -34.6627731323242,
+				"sections": [
+					{
+						"body_cream": [
+							-37.0,
+							6.0
+						],
+						"body_opaque": [
+							-40.0,
+							6.0
+						],
+						"combined_cream": [
+							-37.0,
+							6.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-8.5,
+							5.0
+						],
+						"body_opaque": [
+							-40.0,
+							9.5
+						],
+						"combined_cream": [
+							-8.5,
+							5.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.5,
+							13.0
+						],
+						"body_opaque": [
+							-35.5,
+							13.0
+						],
+						"combined_cream": [
+							-1.5,
+							13.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.0,
+							14.0
+						],
+						"body_opaque": [
+							-32.0,
+							14.0
+						],
+						"combined_cream": [
+							2.0,
+							14.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.5,
+							15.0
+						],
+						"body_opaque": [
+							-30.5,
+							15.0
+						],
+						"combined_cream": [
+							1.5,
+							15.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							2.0,
+							3.0
+						]
+					},
+					{
+						"body_cream": [
+							3.0,
+							16.5
+						],
+						"body_opaque": [
+							-27.0,
+							16.5
+						],
+						"combined_cream": [
+							3.0,
+							16.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							3.0,
+							6.5
+						]
+					},
+					{
+						"body_cream": [
+							4.5,
+							16.0
+						],
+						"body_opaque": [
+							-21.5,
+							16.0
+						],
+						"combined_cream": [
+							4.5,
+							16.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							4.5,
+							8.5
+						]
+					},
+					{
+						"body_cream": [
+							5.5,
+							16.5
+						],
+						"body_opaque": [
+							-16.5,
+							16.5
+						],
+						"combined_cream": [
+							11.0,
+							16.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							11.0,
+							12.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 632
+		},
+		{
+			"angle": -1.07062125205994,
+			"bare_join": {
+				"shared_pixels": 425,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-600",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 1250,
+			"route": 0,
+			"seconds": 13.75,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 18.5804100036621,
+					"connected_to_painted_jaw": 150,
+					"exposed_body_cream_pixels_in_rear_24px": 150,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 493,
+				"painted_cream_pixels": 169,
+				"painted_throat_posterior": -32.4755783081055,
+				"sections": [
+					{
+						"body_cream": [
+							11.5,
+							22.0
+						],
+						"body_opaque": [
+							-9.0,
+							22.5
+						],
+						"combined_cream": [
+							11.5,
+							22.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							9.5,
+							21.5
+						],
+						"body_opaque": [
+							-9.0,
+							21.5
+						],
+						"combined_cream": [
+							9.5,
+							21.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							17.0
+						],
+						"body_opaque": [
+							-11.0,
+							19.5
+						],
+						"combined_cream": [
+							8.5,
+							17.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							18.0
+						],
+						"body_opaque": [
+							-11.0,
+							19.5
+						],
+						"combined_cream": [
+							8.5,
+							18.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							7.5,
+							18.0
+						],
+						"body_opaque": [
+							-11.0,
+							18.0
+						],
+						"combined_cream": [
+							7.5,
+							18.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							7.5,
+							8.5
+						]
+					},
+					{
+						"body_cream": [
+							10.5,
+							17.0
+						],
+						"body_opaque": [
+							-11.0,
+							18.5
+						],
+						"combined_cream": [
+							10.5,
+							17.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							7.5,
+							16.0
+						],
+						"body_opaque": [
+							-11.0,
+							18.0
+						],
+						"combined_cream": [
+							8.5,
+							16.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							8.5,
+							10.5
+						]
+					},
+					{
+						"body_cream": [
+							8.5,
+							17.5
+						],
+						"body_opaque": [
+							-12.0,
+							17.5
+						],
+						"combined_cream": [
+							13.0,
+							17.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							13.0,
+							14.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 650
+		},
+		{
+			"angle": -0.929535448551178,
+			"bare_join": {
+				"shared_pixels": 438,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-615",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 1125,
+			"route": 0,
+			"seconds": 13.8,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 15.8573093414307,
+					"connected_to_painted_jaw": 94,
+					"exposed_body_cream_pixels_in_rear_24px": 94,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 478,
+				"painted_cream_pixels": 213,
+				"painted_throat_posterior": -29.4445552825928,
+				"sections": [
+					{
+						"body_cream": [
+							17.5,
+							21.0
+						],
+						"body_opaque": [
+							-13.5,
+							24.5
+						],
+						"combined_cream": [
+							17.5,
+							21.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							13.5,
+							20.5
+						],
+						"body_opaque": [
+							-15.0,
+							20.5
+						],
+						"combined_cream": [
+							13.5,
+							20.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							10.5,
+							17.5
+						],
+						"body_opaque": [
+							-16.0,
+							17.5
+						],
+						"combined_cream": [
+							10.5,
+							17.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							6.5,
+							16.0
+						],
+						"body_opaque": [
+							-16.0,
+							16.0
+						],
+						"combined_cream": [
+							6.5,
+							16.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							6.0,
+							12.0
+						],
+						"body_opaque": [
+							-17.5,
+							14.5
+						],
+						"combined_cream": [
+							1.0,
+							12.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							1.0,
+							2.0
+						]
+					},
+					{
+						"body_cream": [
+							7.0,
+							13.0
+						],
+						"body_opaque": [
+							-18.0,
+							13.0
+						],
+						"combined_cream": [
+							2.0,
+							13.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							2.0,
+							5.0
+						]
+					},
+					{
+						"body_cream": [
+							4.5,
+							9.0
+						],
+						"body_opaque": [
+							-19.0,
+							11.5
+						],
+						"combined_cream": [
+							3.0,
+							9.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							3.0,
+							7.5
+						]
+					},
+					{
+						"body_cream": [
+							5.0,
+							11.0
+						],
+						"body_opaque": [
+							-18.5,
+							11.0
+						],
+						"combined_cream": [
+							5.0,
+							11.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							5.0,
+							11.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 691
+		},
+		{
+			"angle": -0.775542259216309,
+			"bare_join": {
+				"shared_pixels": 400,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-630",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 867,
+			"route": 0,
+			"seconds": 13.85,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 8.15035629272461,
+					"connected_to_painted_jaw": 71,
+					"exposed_body_cream_pixels_in_rear_24px": 79,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 399,
+				"painted_cream_pixels": 262,
+				"painted_throat_posterior": -32.944206237793,
+				"sections": [
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-13.0,
+							33.5
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							28.5,
+							29.5
+						],
+						"body_opaque": [
+							-20.0,
+							29.5
+						],
+						"combined_cream": [
+							28.5,
+							29.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							11.5,
+							24.0
+						],
+						"body_opaque": [
+							-21.5,
+							24.0
+						],
+						"combined_cream": [
+							11.5,
+							24.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.0,
+							19.0
+						],
+						"body_opaque": [
+							-22.0,
+							20.5
+						],
+						"combined_cream": [
+							8.0,
+							19.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							3.0,
+							18.5
+						],
+						"body_opaque": [
+							-22.5,
+							18.5
+						],
+						"combined_cream": [
+							-5.5,
+							18.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-5.5,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							-13.0,
+							15.0
+						],
+						"body_opaque": [
+							-23.0,
+							15.0
+						],
+						"combined_cream": [
+							-3.5,
+							15.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							-1.0
+						]
+					},
+					{
+						"body_cream": [
+							-14.0,
+							11.5
+						],
+						"body_opaque": [
+							-24.0,
+							11.5
+						],
+						"combined_cream": [
+							-3.0,
+							11.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-3.0,
+							3.0
+						]
+					},
+					{
+						"body_cream": [
+							-4.5,
+							6.0
+						],
+						"body_opaque": [
+							-24.0,
+							6.0
+						],
+						"combined_cream": [
+							-2.0,
+							6.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-2.0,
+							6.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 663
+		},
+		{
+			"angle": -0.550472497940063,
+			"bare_join": {
+				"shared_pixels": 443,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-660",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 720,
+			"route": 0,
+			"seconds": 13.925,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 1.08674621582031,
+					"connected_to_painted_jaw": 4,
+					"exposed_body_cream_pixels_in_rear_24px": 14,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 489,
+				"painted_cream_pixels": 310,
+				"painted_throat_posterior": -36.3956146240234,
+				"sections": [
+					{
+						"body_cream": [
+							37.0,
+							37.0
+						],
+						"body_opaque": [
+							-10.5,
+							40.0
+						],
+						"combined_cream": [
+							37.0,
+							37.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-15.0,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-18.0,
+							39.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-19.0,
+							35.5
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							12.0,
+							19.5
+						],
+						"body_opaque": [
+							-20.5,
+							32.5
+						],
+						"combined_cream": [
+							-7.0,
+							19.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-7.0,
+							-6.0
+						]
+					},
+					{
+						"body_cream": [
+							3.0,
+							29.0
+						],
+						"body_opaque": [
+							-22.0,
+							29.0
+						],
+						"combined_cream": [
+							-8.0,
+							29.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-8.0,
+							-2.5
+						]
+					},
+					{
+						"body_cream": [
+							-0.5,
+							21.0
+						],
+						"body_opaque": [
+							-22.0,
+							24.0
+						],
+						"combined_cream": [
+							-6.0,
+							21.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-6.0,
+							1.0
+						]
+					},
+					{
+						"body_cream": [
+							-8.0,
+							15.5
+						],
+						"body_opaque": [
+							-24.0,
+							15.5
+						],
+						"combined_cream": [
+							-4.5,
+							15.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-4.5,
+							3.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 771
+		},
+		{
+			"angle": -0.308968126773834,
+			"bare_join": {
+				"shared_pixels": 442,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-690",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 604,
+			"route": 0,
+			"seconds": 14.025,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 0.0,
+					"connected_to_painted_jaw": 0,
+					"exposed_body_cream_pixels_in_rear_24px": 16,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 485,
+				"painted_cream_pixels": 306,
+				"painted_throat_posterior": -38.7266235351562,
+				"sections": [
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-9.0,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-11.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-17.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							35.5,
+							38.0
+						],
+						"body_opaque": [
+							-20.0,
+							40.0
+						],
+						"combined_cream": [
+							35.5,
+							38.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-20.5,
+							40.0
+						],
+						"combined_cream": [
+							-2.5,
+							-2.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-2.5,
+							-2.0
+						]
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-21.0,
+							40.0
+						],
+						"combined_cream": [
+							-3.0,
+							0.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.0,
+							0.5
+						]
+					},
+					{
+						"body_cream": [
+							15.5,
+							17.0
+						],
+						"body_opaque": [
+							-22.5,
+							39.0
+						],
+						"combined_cream": [
+							-2.5,
+							17.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-2.5,
+							1.5
+						]
+					},
+					{
+						"body_cream": [
+							-6.5,
+							26.5
+						],
+						"body_opaque": [
+							-23.0,
+							26.5
+						],
+						"combined_cream": [
+							-3.5,
+							26.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-3.5,
+							4.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 840
+		},
+		{
+			"angle": -0.273735016584396,
+			"bare_join": {
+				"shared_pixels": 443,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-690",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 609,
+			"route": 1,
+			"seconds": 2.675,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.8841896057129,
+					"connected_to_painted_jaw": 179,
+					"exposed_body_cream_pixels_in_rear_24px": 188,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 499,
+				"painted_cream_pixels": 314,
+				"painted_throat_posterior": -39.4253807067871,
+				"sections": [
+					{
+						"body_cream": [
+							-18.5,
+							8.0
+						],
+						"body_opaque": [
+							-22.0,
+							8.0
+						],
+						"combined_cream": [
+							-18.5,
+							8.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							0.0,
+							6.0
+						],
+						"body_opaque": [
+							-20.5,
+							8.0
+						],
+						"combined_cream": [
+							0.0,
+							6.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.0,
+							7.0
+						],
+						"body_opaque": [
+							-22.5,
+							7.0
+						],
+						"combined_cream": [
+							-1.0,
+							7.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-16.0,
+							7.5
+						],
+						"body_opaque": [
+							-23.0,
+							7.5
+						],
+						"combined_cream": [
+							-16.0,
+							7.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-0.5,
+							7.0
+						],
+						"body_opaque": [
+							-22.5,
+							7.0
+						],
+						"combined_cream": [
+							-3.0,
+							7.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-3.0,
+							-2.5
+						]
+					},
+					{
+						"body_cream": [
+							-3.5,
+							6.5
+						],
+						"body_opaque": [
+							-23.0,
+							6.5
+						],
+						"combined_cream": [
+							-3.5,
+							6.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							1.5
+						]
+					},
+					{
+						"body_cream": [
+							1.5,
+							7.0
+						],
+						"body_opaque": [
+							-22.5,
+							7.0
+						],
+						"combined_cream": [
+							-1.5,
+							7.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-1.5,
+							2.0
+						]
+					},
+					{
+						"body_cream": [
+							-6.0,
+							6.0
+						],
+						"body_opaque": [
+							-22.5,
+							6.0
+						],
+						"combined_cream": [
+							-2.5,
+							6.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-2.5,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 848
+		},
+		{
+			"angle": -0.502284228801727,
+			"bare_join": {
+				"shared_pixels": 430,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-660",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 723,
+			"route": 1,
+			"seconds": 2.775,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9610252380371,
+					"connected_to_painted_jaw": 223,
+					"exposed_body_cream_pixels_in_rear_24px": 230,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 483,
+				"painted_cream_pixels": 313,
+				"painted_throat_posterior": -36.5679626464844,
+				"sections": [
+					{
+						"body_cream": [
+							-3.0,
+							2.0
+						],
+						"body_opaque": [
+							-25.0,
+							5.5
+						],
+						"combined_cream": [
+							-3.0,
+							2.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-21.5,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-21.5,
+							5.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-4.5,
+							5.5
+						],
+						"body_opaque": [
+							-23.0,
+							5.5
+						],
+						"combined_cream": [
+							-4.5,
+							5.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-18.0,
+							6.0
+						],
+						"body_opaque": [
+							-24.0,
+							6.0
+						],
+						"combined_cream": [
+							-18.0,
+							6.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-4.5,
+							6.5
+						],
+						"body_opaque": [
+							-24.0,
+							6.5
+						],
+						"combined_cream": [
+							-7.5,
+							6.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-7.5,
+							-6.0
+						]
+					},
+					{
+						"body_cream": [
+							1.0,
+							1.0
+						],
+						"body_opaque": [
+							-23.0,
+							6.5
+						],
+						"combined_cream": [
+							-8.0,
+							1.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-8.0,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							-4.5,
+							5.0
+						],
+						"body_opaque": [
+							-23.0,
+							5.5
+						],
+						"combined_cream": [
+							-6.5,
+							5.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-6.5,
+							0.5
+						]
+					},
+					{
+						"body_cream": [
+							-3.0,
+							6.0
+						],
+						"body_opaque": [
+							-23.0,
+							6.0
+						],
+						"combined_cream": [
+							-4.5,
+							6.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-4.5,
+							3.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 771
+		},
+		{
+			"angle": -0.79788213968277,
+			"bare_join": {
+				"shared_pixels": 392,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-630",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 862,
+			"route": 1,
+			"seconds": 2.875,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9691352844238,
+					"connected_to_painted_jaw": 191,
+					"exposed_body_cream_pixels_in_rear_24px": 193,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 396,
+				"painted_cream_pixels": 264,
+				"painted_throat_posterior": -32.8945045471191,
+				"sections": [
+					{
+						"body_cream": [
+							-6.5,
+							3.0
+						],
+						"body_opaque": [
+							-32.0,
+							3.0
+						],
+						"combined_cream": [
+							-6.5,
+							3.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-4.5,
+							4.5
+						],
+						"body_opaque": [
+							-28.0,
+							4.5
+						],
+						"combined_cream": [
+							-4.5,
+							4.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-2.5,
+							2.0
+						],
+						"body_opaque": [
+							-26.5,
+							5.0
+						],
+						"combined_cream": [
+							-2.5,
+							2.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.0,
+							4.5
+						],
+						"body_opaque": [
+							-24.5,
+							5.0
+						],
+						"combined_cream": [
+							1.0,
+							4.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.0,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-5.5,
+							5.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-5.5,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							-0.5,
+							4.5
+						],
+						"body_opaque": [
+							-23.5,
+							4.5
+						],
+						"combined_cream": [
+							-3.5,
+							4.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							0.5
+						]
+					},
+					{
+						"body_cream": [
+							-1.0,
+							5.5
+						],
+						"body_opaque": [
+							-23.5,
+							5.5
+						],
+						"combined_cream": [
+							-3.0,
+							5.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-3.0,
+							3.0
+						]
+					},
+					{
+						"body_cream": [
+							-0.5,
+							5.0
+						],
+						"body_opaque": [
+							-24.5,
+							5.0
+						],
+						"combined_cream": [
+							-1.5,
+							5.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-1.5,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 653
+		},
+		{
+			"angle": -0.950734078884125,
+			"bare_join": {
+				"shared_pixels": 451,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-615",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 1117,
+			"route": 1,
+			"seconds": 2.925,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9449253082275,
+					"connected_to_painted_jaw": 206,
+					"exposed_body_cream_pixels_in_rear_24px": 211,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 494,
+				"painted_cream_pixels": 213,
+				"painted_throat_posterior": -29.5576152801514,
+				"sections": [
+					{
+						"body_cream": [
+							-4.5,
+							6.0
+						],
+						"body_opaque": [
+							-37.0,
+							7.5
+						],
+						"combined_cream": [
+							-4.5,
+							6.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-2.0,
+							7.5
+						],
+						"body_opaque": [
+							-29.5,
+							8.0
+						],
+						"combined_cream": [
+							-2.0,
+							7.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-20.5,
+							10.0
+						],
+						"body_opaque": [
+							-26.0,
+							10.0
+						],
+						"combined_cream": [
+							-20.5,
+							10.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-14.5,
+							10.0
+						],
+						"body_opaque": [
+							-23.0,
+							10.0
+						],
+						"combined_cream": [
+							4.5,
+							10.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							4.0,
+							11.0
+						],
+						"body_opaque": [
+							-20.0,
+							11.0
+						],
+						"combined_cream": [
+							3.0,
+							11.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							3.0,
+							5.0
+						]
+					},
+					{
+						"body_cream": [
+							5.0,
+							11.5
+						],
+						"body_opaque": [
+							-19.0,
+							11.5
+						],
+						"combined_cream": [
+							4.0,
+							11.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							4.0,
+							7.0
+						]
+					},
+					{
+						"body_cream": [
+							4.0,
+							10.5
+						],
+						"body_opaque": [
+							-18.0,
+							10.5
+						],
+						"combined_cream": [
+							5.0,
+							10.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							5.0,
+							9.0
+						]
+					},
+					{
+						"body_cream": [
+							4.5,
+							11.5
+						],
+						"body_opaque": [
+							-17.5,
+							11.5
+						],
+						"combined_cream": [
+							6.5,
+							11.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							6.5,
+							11.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 690
+		},
+		{
+			"angle": -1.0226948261261,
+			"bare_join": {
+				"shared_pixels": 425,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-600",
+			"jaw_open": false,
+			"length": 3,
+			"protected_face_pixels": 1241,
+			"route": 1,
+			"seconds": 2.95,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.8795280456543,
+					"connected_to_painted_jaw": 320,
+					"exposed_body_cream_pixels_in_rear_24px": 328,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 506,
+				"painted_cream_pixels": 173,
+				"painted_throat_posterior": -34.0916290283203,
+				"sections": [
+					{
+						"body_cream": [
+							-8.0,
+							6.5
+						],
+						"body_opaque": [
+							-40.0,
+							6.5
+						],
+						"combined_cream": [
+							-8.0,
+							6.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-5.5,
+							8.0
+						],
+						"body_opaque": [
+							-40.0,
+							9.5
+						],
+						"combined_cream": [
+							-5.5,
+							8.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-1.0,
+							12.5
+						],
+						"body_opaque": [
+							-33.5,
+							12.5
+						],
+						"combined_cream": [
+							-1.0,
+							12.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							3.5,
+							13.5
+						],
+						"body_opaque": [
+							-30.0,
+							13.5
+						],
+						"combined_cream": [
+							3.5,
+							13.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-20.0,
+							14.5
+						],
+						"body_opaque": [
+							-27.0,
+							14.5
+						],
+						"combined_cream": [
+							-20.0,
+							14.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							2.5,
+							3.5
+						]
+					},
+					{
+						"body_cream": [
+							-19.0,
+							14.5
+						],
+						"body_opaque": [
+							-25.5,
+							14.5
+						],
+						"combined_cream": [
+							-19.0,
+							14.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							5.0,
+							6.5
+						]
+					},
+					{
+						"body_cream": [
+							-10.5,
+							15.5
+						],
+						"body_opaque": [
+							-22.0,
+							15.5
+						],
+						"combined_cream": [
+							6.5,
+							15.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							6.5,
+							8.0
+						]
+					},
+					{
+						"body_cream": [
+							5.5,
+							16.5
+						],
+						"body_opaque": [
+							-15.5,
+							16.5
+						],
+						"combined_cream": [
+							11.5,
+							16.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							11.5,
+							14.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 631
+		},
+		{
+			"angle": -1.07062125205994,
+			"bare_join": {
+				"shared_pixels": 426,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-600",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 1250,
+			"route": 0,
+			"seconds": 11.75,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 18.5804100036621,
+					"connected_to_painted_jaw": 161,
+					"exposed_body_cream_pixels_in_rear_24px": 172,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 490,
+				"painted_cream_pixels": 173,
+				"painted_throat_posterior": -32.4755783081055,
+				"sections": [
+					{
+						"body_cream": [
+							-8.0,
+							22.0
+						],
+						"body_opaque": [
+							-9.0,
+							22.5
+						],
+						"combined_cream": [
+							-8.0,
+							22.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							9.5,
+							21.5
+						],
+						"body_opaque": [
+							-9.0,
+							21.5
+						],
+						"combined_cream": [
+							9.5,
+							21.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							16.0
+						],
+						"body_opaque": [
+							-10.0,
+							19.5
+						],
+						"combined_cream": [
+							8.5,
+							16.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							18.0
+						],
+						"body_opaque": [
+							-11.0,
+							19.5
+						],
+						"combined_cream": [
+							8.5,
+							18.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							7.5,
+							18.0
+						],
+						"body_opaque": [
+							-12.0,
+							18.0
+						],
+						"combined_cream": [
+							7.5,
+							18.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							7.5,
+							8.5
+						]
+					},
+					{
+						"body_cream": [
+							7.5,
+							18.5
+						],
+						"body_opaque": [
+							-12.0,
+							18.5
+						],
+						"combined_cream": [
+							8.5,
+							18.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							8.5,
+							10.0
+						]
+					},
+					{
+						"body_cream": [
+							7.5,
+							18.0
+						],
+						"body_opaque": [
+							-12.0,
+							18.0
+						],
+						"combined_cream": [
+							8.0,
+							18.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							8.0,
+							10.5
+						]
+					},
+					{
+						"body_cream": [
+							6.5,
+							16.0
+						],
+						"body_opaque": [
+							-10.5,
+							17.5
+						],
+						"combined_cream": [
+							13.0,
+							16.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							13.0,
+							14.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 650
+		},
+		{
+			"angle": -0.929535448551178,
+			"bare_join": {
+				"shared_pixels": 438,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-615",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 1125,
+			"route": 0,
+			"seconds": 11.8,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 15.8573093414307,
+					"connected_to_painted_jaw": 103,
+					"exposed_body_cream_pixels_in_rear_24px": 116,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 474,
+				"painted_cream_pixels": 214,
+				"painted_throat_posterior": -29.4445552825928,
+				"sections": [
+					{
+						"body_cream": [
+							17.5,
+							21.0
+						],
+						"body_opaque": [
+							-12.5,
+							24.5
+						],
+						"combined_cream": [
+							17.5,
+							21.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							11.0,
+							20.5
+						],
+						"body_opaque": [
+							-15.5,
+							20.5
+						],
+						"combined_cream": [
+							11.0,
+							20.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							10.5,
+							17.5
+						],
+						"body_opaque": [
+							-17.0,
+							17.5
+						],
+						"combined_cream": [
+							10.5,
+							17.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							6.5,
+							16.0
+						],
+						"body_opaque": [
+							-17.5,
+							16.0
+						],
+						"combined_cream": [
+							6.5,
+							16.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							6.0,
+							12.0
+						],
+						"body_opaque": [
+							-17.5,
+							14.5
+						],
+						"combined_cream": [
+							1.0,
+							12.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							1.0,
+							2.0
+						]
+					},
+					{
+						"body_cream": [
+							4.5,
+							13.0
+						],
+						"body_opaque": [
+							-18.0,
+							13.0
+						],
+						"combined_cream": [
+							2.0,
+							13.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							2.0,
+							5.5
+						]
+					},
+					{
+						"body_cream": [
+							4.5,
+							11.5
+						],
+						"body_opaque": [
+							-18.0,
+							11.5
+						],
+						"combined_cream": [
+							3.0,
+							11.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							3.0,
+							7.5
+						]
+					},
+					{
+						"body_cream": [
+							4.0,
+							9.5
+						],
+						"body_opaque": [
+							-18.5,
+							9.5
+						],
+						"combined_cream": [
+							5.0,
+							9.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							5.0,
+							9.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 691
+		},
+		{
+			"angle": -0.775542259216309,
+			"bare_join": {
+				"shared_pixels": 394,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-630",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 867,
+			"route": 0,
+			"seconds": 11.85,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 8.15035629272461,
+					"connected_to_painted_jaw": 71,
+					"exposed_body_cream_pixels_in_rear_24px": 86,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 397,
+				"painted_cream_pixels": 263,
+				"painted_throat_posterior": -32.944206237793,
+				"sections": [
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-14.5,
+							33.5
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							28.5,
+							29.5
+						],
+						"body_opaque": [
+							-20.0,
+							29.5
+						],
+						"combined_cream": [
+							28.5,
+							29.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							11.5,
+							24.0
+						],
+						"body_opaque": [
+							-22.0,
+							24.0
+						],
+						"combined_cream": [
+							11.5,
+							24.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.0,
+							19.0
+						],
+						"body_opaque": [
+							-23.0,
+							20.5
+						],
+						"combined_cream": [
+							8.0,
+							19.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							4.5,
+							18.5
+						],
+						"body_opaque": [
+							-23.5,
+							18.5
+						],
+						"combined_cream": [
+							-5.5,
+							18.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-5.5,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							-0.5,
+							15.0
+						],
+						"body_opaque": [
+							-24.5,
+							15.0
+						],
+						"combined_cream": [
+							-3.5,
+							15.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							0.0
+						]
+					},
+					{
+						"body_cream": [
+							-5.5,
+							11.5
+						],
+						"body_opaque": [
+							-24.0,
+							11.5
+						],
+						"combined_cream": [
+							-3.0,
+							11.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-3.0,
+							3.0
+						]
+					},
+					{
+						"body_cream": [
+							-4.5,
+							4.5
+						],
+						"body_opaque": [
+							-24.0,
+							6.0
+						],
+						"combined_cream": [
+							-2.0,
+							4.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-2.0,
+							4.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 663
+		},
+		{
+			"angle": -0.550472497940063,
+			"bare_join": {
+				"shared_pixels": 442,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-660",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 720,
+			"route": 0,
+			"seconds": 11.925,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 1.41593170166016,
+					"connected_to_painted_jaw": 7,
+					"exposed_body_cream_pixels_in_rear_24px": 31,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 487,
+				"painted_cream_pixels": 310,
+				"painted_throat_posterior": -36.3956146240234,
+				"sections": [
+					{
+						"body_cream": [
+							-8.5,
+							40.0
+						],
+						"body_opaque": [
+							-8.5,
+							40.0
+						],
+						"combined_cream": [
+							-8.5,
+							40.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-13.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-18.0,
+							39.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							15.0,
+							15.0
+						],
+						"body_opaque": [
+							-20.0,
+							35.5
+						],
+						"combined_cream": [
+							15.0,
+							15.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							8.5,
+							19.5
+						],
+						"body_opaque": [
+							-21.0,
+							32.5
+						],
+						"combined_cream": [
+							-7.0,
+							19.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-7.0,
+							-6.0
+						]
+					},
+					{
+						"body_cream": [
+							4.0,
+							29.0
+						],
+						"body_opaque": [
+							-22.0,
+							29.0
+						],
+						"combined_cream": [
+							-8.0,
+							29.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-8.0,
+							-2.5
+						]
+					},
+					{
+						"body_cream": [
+							-0.5,
+							20.0
+						],
+						"body_opaque": [
+							-23.0,
+							24.0
+						],
+						"combined_cream": [
+							-6.0,
+							20.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-6.0,
+							1.0
+						]
+					},
+					{
+						"body_cream": [
+							-8.0,
+							15.5
+						],
+						"body_opaque": [
+							-24.0,
+							15.5
+						],
+						"combined_cream": [
+							-4.5,
+							15.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-4.5,
+							3.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 771
+		},
+		{
+			"angle": -0.308968126773834,
+			"bare_join": {
+				"shared_pixels": 438,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-690",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 604,
+			"route": 0,
+			"seconds": 12.025,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 0.0,
+					"connected_to_painted_jaw": 0,
+					"exposed_body_cream_pixels_in_rear_24px": 47,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 480,
+				"painted_cream_pixels": 303,
+				"painted_throat_posterior": -38.7266235351562,
+				"sections": [
+					{
+						"body_cream": [
+							-2.5,
+							-1.5
+						],
+						"body_opaque": [
+							-6.5,
+							40.0
+						],
+						"combined_cream": [
+							-2.5,
+							-1.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-11.5,
+							40.0
+						],
+						"combined_cream": null,
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							40.0,
+							40.0
+						],
+						"body_opaque": [
+							-17.5,
+							40.0
+						],
+						"combined_cream": [
+							40.0,
+							40.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							38.5,
+							39.0
+						],
+						"body_opaque": [
+							-20.0,
+							40.0
+						],
+						"combined_cream": [
+							38.5,
+							39.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-20.5,
+							40.0
+						],
+						"combined_cream": [
+							-2.5,
+							-2.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-2.5,
+							-2.0
+						]
+					},
+					{
+						"body_cream": null,
+						"body_opaque": [
+							-22.0,
+							40.0
+						],
+						"combined_cream": [
+							-3.0,
+							0.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.0,
+							0.5
+						]
+					},
+					{
+						"body_cream": [
+							14.5,
+							17.0
+						],
+						"body_opaque": [
+							-23.0,
+							39.0
+						],
+						"combined_cream": [
+							-2.5,
+							17.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-2.5,
+							1.5
+						]
+					},
+					{
+						"body_cream": [
+							-7.5,
+							26.5
+						],
+						"body_opaque": [
+							-24.5,
+							26.5
+						],
+						"combined_cream": [
+							-3.5,
+							26.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-3.5,
+							4.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 840
+		},
+		{
+			"angle": -0.273735016584396,
+			"bare_join": {
+				"shared_pixels": 438,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-690",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 609,
+			"route": 1,
+			"seconds": 0.675,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.3102989196777,
+					"connected_to_painted_jaw": 178,
+					"exposed_body_cream_pixels_in_rear_24px": 186,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 498,
+				"painted_cream_pixels": 313,
+				"painted_throat_posterior": -39.4253807067871,
+				"sections": [
+					{
+						"body_cream": [
+							1.0,
+							8.0
+						],
+						"body_opaque": [
+							-20.5,
+							8.0
+						],
+						"combined_cream": [
+							1.0,
+							8.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							0.0,
+							8.0
+						],
+						"body_opaque": [
+							-21.5,
+							8.0
+						],
+						"combined_cream": [
+							0.0,
+							8.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							4.5,
+							5.0
+						],
+						"body_opaque": [
+							-21.5,
+							7.0
+						],
+						"combined_cream": [
+							4.5,
+							5.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-0.5,
+							6.5
+						],
+						"body_opaque": [
+							-21.0,
+							7.5
+						],
+						"combined_cream": [
+							-0.5,
+							6.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-0.5,
+							7.0
+						],
+						"body_opaque": [
+							-21.5,
+							7.0
+						],
+						"combined_cream": [
+							-3.0,
+							7.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-3.0,
+							-2.5
+						]
+					},
+					{
+						"body_cream": [
+							-3.5,
+							6.5
+						],
+						"body_opaque": [
+							-22.0,
+							6.5
+						],
+						"combined_cream": [
+							-3.5,
+							6.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							1.5
+						]
+					},
+					{
+						"body_cream": [
+							-3.5,
+							7.0
+						],
+						"body_opaque": [
+							-23.5,
+							7.0
+						],
+						"combined_cream": [
+							-1.5,
+							7.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-1.5,
+							2.0
+						]
+					},
+					{
+						"body_cream": [
+							-6.0,
+							6.0
+						],
+						"body_opaque": [
+							-23.5,
+							6.0
+						],
+						"combined_cream": [
+							-2.5,
+							6.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-2.5,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 848
+		},
+		{
+			"angle": -0.502284228801727,
+			"bare_join": {
+				"shared_pixels": 427,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-660",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 723,
+			"route": 1,
+			"seconds": 0.775,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9610252380371,
+					"connected_to_painted_jaw": 223,
+					"exposed_body_cream_pixels_in_rear_24px": 232,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 477,
+				"painted_cream_pixels": 313,
+				"painted_throat_posterior": -36.5679626464844,
+				"sections": [
+					{
+						"body_cream": [
+							-5.5,
+							5.5
+						],
+						"body_opaque": [
+							-23.5,
+							5.5
+						],
+						"combined_cream": [
+							-5.5,
+							5.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-5.5,
+							2.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-5.5,
+							2.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-4.5,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-4.5,
+							5.5
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-4.5,
+							6.0
+						],
+						"body_opaque": [
+							-22.5,
+							6.0
+						],
+						"combined_cream": [
+							-4.5,
+							6.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-4.5,
+							6.5
+						],
+						"body_opaque": [
+							-23.0,
+							6.5
+						],
+						"combined_cream": [
+							-7.5,
+							6.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-7.5,
+							-6.0
+						]
+					},
+					{
+						"body_cream": [
+							-4.5,
+							6.5
+						],
+						"body_opaque": [
+							-23.5,
+							6.5
+						],
+						"combined_cream": [
+							-8.0,
+							6.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-8.0,
+							-1.5
+						]
+					},
+					{
+						"body_cream": [
+							-4.5,
+							5.5
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-6.5,
+							5.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-6.5,
+							0.5
+						]
+					},
+					{
+						"body_cream": [
+							-3.5,
+							6.0
+						],
+						"body_opaque": [
+							-24.0,
+							6.0
+						],
+						"combined_cream": [
+							-4.5,
+							6.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-4.5,
+							3.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 771
+		},
+		{
+			"angle": -0.79788213968277,
+			"bare_join": {
+				"shared_pixels": 385,
+				"skull_alpha_at_tip": 0.988235294818878
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-630",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 862,
+			"route": 1,
+			"seconds": 0.875,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9691352844238,
+					"connected_to_painted_jaw": 207,
+					"exposed_body_cream_pixels_in_rear_24px": 216,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 391,
+				"painted_cream_pixels": 262,
+				"painted_throat_posterior": -32.8945045471191,
+				"sections": [
+					{
+						"body_cream": [
+							-26.0,
+							2.0
+						],
+						"body_opaque": [
+							-32.0,
+							3.0
+						],
+						"combined_cream": [
+							-26.0,
+							2.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-4.5,
+							4.5
+						],
+						"body_opaque": [
+							-29.5,
+							4.5
+						],
+						"combined_cream": [
+							-4.5,
+							4.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-3.0,
+							5.0
+						],
+						"body_opaque": [
+							-25.5,
+							5.0
+						],
+						"combined_cream": [
+							-3.0,
+							5.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-3.0,
+							5.0
+						],
+						"body_opaque": [
+							-24.5,
+							5.0
+						],
+						"combined_cream": [
+							-3.0,
+							5.0
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-2.5,
+							5.5
+						],
+						"body_opaque": [
+							-23.5,
+							5.5
+						],
+						"combined_cream": [
+							-5.5,
+							5.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							-5.5,
+							-3.0
+						]
+					},
+					{
+						"body_cream": [
+							-2.0,
+							4.5
+						],
+						"body_opaque": [
+							-24.0,
+							4.5
+						],
+						"combined_cream": [
+							-3.5,
+							4.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							-3.5,
+							0.5
+						]
+					},
+					{
+						"body_cream": [
+							-6.5,
+							4.0
+						],
+						"body_opaque": [
+							-24.0,
+							5.5
+						],
+						"combined_cream": [
+							-3.0,
+							4.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							-3.0,
+							3.0
+						]
+					},
+					{
+						"body_cream": [
+							-2.0,
+							5.0
+						],
+						"body_opaque": [
+							-23.0,
+							5.0
+						],
+						"combined_cream": [
+							-1.5,
+							5.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							-1.5,
+							5.0
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 653
+		},
+		{
+			"angle": -0.950734078884125,
+			"bare_join": {
+				"shared_pixels": 449,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-615",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 1117,
+			"route": 1,
+			"seconds": 0.925,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.9449234008789,
+					"connected_to_painted_jaw": 238,
+					"exposed_body_cream_pixels_in_rear_24px": 247,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 489,
+				"painted_cream_pixels": 213,
+				"painted_throat_posterior": -30.7197875976562,
+				"sections": [
+					{
+						"body_cream": [
+							-26.5,
+							5.5
+						],
+						"body_opaque": [
+							-37.0,
+							5.5
+						],
+						"combined_cream": [
+							-26.5,
+							5.5
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-24.5,
+							8.0
+						],
+						"body_opaque": [
+							-32.5,
+							8.0
+						],
+						"combined_cream": [
+							-24.5,
+							8.0
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.5,
+							10.0
+						],
+						"body_opaque": [
+							-27.5,
+							10.0
+						],
+						"combined_cream": [
+							1.5,
+							10.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.5,
+							9.5
+						],
+						"body_opaque": [
+							-23.0,
+							9.5
+						],
+						"combined_cream": [
+							2.5,
+							9.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							2.5,
+							9.5
+						],
+						"body_opaque": [
+							-22.0,
+							10.5
+						],
+						"combined_cream": [
+							2.5,
+							9.5
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							2.5,
+							3.5
+						]
+					},
+					{
+						"body_cream": [
+							6.0,
+							8.0
+						],
+						"body_opaque": [
+							-20.5,
+							11.5
+						],
+						"combined_cream": [
+							3.5,
+							8.0
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							3.5,
+							6.5
+						]
+					},
+					{
+						"body_cream": [
+							-2.5,
+							11.0
+						],
+						"body_opaque": [
+							-19.0,
+							11.5
+						],
+						"combined_cream": [
+							4.5,
+							11.0
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							4.5,
+							7.5
+						]
+					},
+					{
+						"body_cream": [
+							5.5,
+							11.5
+						],
+						"body_opaque": [
+							-16.5,
+							11.5
+						],
+						"combined_cream": [
+							6.5,
+							11.5
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							6.5,
+							11.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 690
+		},
+		{
+			"angle": -1.0226948261261,
+			"bare_join": {
+				"shared_pixels": 426,
+				"skull_alpha_at_tip": 0.992156863212585
+			},
+			"changed_face_pixels": 0,
+			"direction": "view-600",
+			"jaw_open": false,
+			"length": 6,
+			"protected_face_pixels": 1241,
+			"route": 1,
+			"seconds": 0.95,
+			"surface": {
+				"cream_connection": {
+					"connected_rear_reach_px": 23.8795318603516,
+					"connected_to_painted_jaw": 348,
+					"exposed_body_cream_pixels_in_rear_24px": 359,
+					"jaw_seed_min_forward_from_posterior_px": 12,
+					"max_shadow_gap_tolerance_px": 1
+				},
+				"opaque_overlap": 503,
+				"painted_cream_pixels": 178,
+				"painted_throat_posterior": -34.6126937866211,
+				"sections": [
+					{
+						"body_cream": [
+							-11.0,
+							6.0
+						],
+						"body_opaque": [
+							-40.0,
+							6.0
+						],
+						"combined_cream": [
+							-11.0,
+							6.0
+						],
+						"from_painted_throat_start": -12.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-3.0,
+							9.5
+						],
+						"body_opaque": [
+							-40.0,
+							9.5
+						],
+						"combined_cream": [
+							-3.0,
+							9.5
+						],
+						"from_painted_throat_start": -8.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-26.5,
+							13.0
+						],
+						"body_opaque": [
+							-34.0,
+							13.0
+						],
+						"combined_cream": [
+							-26.5,
+							13.0
+						],
+						"from_painted_throat_start": -4.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							-23.5,
+							12.5
+						],
+						"body_opaque": [
+							-33.0,
+							12.5
+						],
+						"combined_cream": [
+							-23.5,
+							12.5
+						],
+						"from_painted_throat_start": -2.0,
+						"head_cream": null
+					},
+					{
+						"body_cream": [
+							1.5,
+							14.0
+						],
+						"body_opaque": [
+							-29.5,
+							14.0
+						],
+						"combined_cream": [
+							1.5,
+							14.0
+						],
+						"from_painted_throat_start": 0.0,
+						"head_cream": [
+							1.5,
+							2.5
+						]
+					},
+					{
+						"body_cream": [
+							4.0,
+							11.5
+						],
+						"body_opaque": [
+							-26.5,
+							15.0
+						],
+						"combined_cream": [
+							-15.0,
+							11.5
+						],
+						"from_painted_throat_start": 2.0,
+						"head_cream": [
+							4.0,
+							6.0
+						]
+					},
+					{
+						"body_cream": [
+							4.0,
+							11.5
+						],
+						"body_opaque": [
+							-21.0,
+							15.0
+						],
+						"combined_cream": [
+							4.0,
+							11.5
+						],
+						"from_painted_throat_start": 4.0,
+						"head_cream": [
+							4.0,
+							7.0
+						]
+					},
+					{
+						"body_cream": [
+							-1.0,
+							16.0
+						],
+						"body_opaque": [
+							-16.5,
+							16.0
+						],
+						"combined_cream": [
+							12.0,
+							16.0
+						],
+						"from_painted_throat_start": 8.0,
+						"head_cream": [
+							12.0,
+							13.5
+						]
+					}
+				]
+			},
+			"visible_cloth_pixels": 631
+		}
+	]
+}

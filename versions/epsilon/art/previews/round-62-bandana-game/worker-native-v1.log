@@ -1,0 +1,19 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+Web review ready · locale=en_CA
+FAIL assembled cloth native:32headpositions,31headboundaries,18motionposes,112junctions,144recordedframes
+ERROR: actual rendered cloth stays within2.5px of its declared attachment
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/capture_bandana_assembled.gd:150)
+       [1] film (res://tests/capture_bandana_assembled.gd:62)
+       [2] film (res://tests/capture_bandana_directional.gd:281)
+       [3] settle (res://tests/capture_bandana_directional.gd:27)
+ERROR: both cloth landmarks retain actual coral paint in every recorded frame
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/capture_bandana_assembled.gd:150)
+       [1] film (res://tests/capture_bandana_assembled.gd:62)
+       [2] film (res://tests/capture_bandana_directional.gd:281)
+       [3] settle (res://tests/capture_bandana_directional.gd:27)

@@ -1,0 +1,37 @@
+{
+  "godot-pose-grid-v10.png" : {
+    "changed_pixels" : 3183,
+    "identical_outside_bottom_receiver" : true,
+    "top_wall_unchanged" : true
+  },
+  "godot-pose-no-shadows-v10.png" : {
+    "changed_pixels" : 3183,
+    "identical_outside_bottom_receiver" : true,
+    "top_wall_unchanged" : true
+  },
+  "godot-pose-v10.png" : {
+    "changed_pixels" : 3183,
+    "identical_outside_bottom_receiver" : true,
+    "top_wall_unchanged" : true
+  },
+  "shade_comparison" : {
+    "bottom_after_mean_rgb" : [
+      55.657499999999985,
+      36.379999999999974,
+      62.919999999999959
+    ],
+    "bottom_before_mean_rgb" : [
+      42.610000000000035,
+      29.434999999999985,
+      54.242499999999879
+    ],
+    "luma_gap_after" : 2.7911430000000124,
+    "luma_gap_before" : 11.158620999999997,
+    "note" : "0–255 sRGB sample values; residual variation comes from distinct painted floor tiles.",
+    "top_mean_rgb" : [
+      59.485000000000021,
+      38.922499999999978,
+      65.122500000000002
+    ]
+  }
+}

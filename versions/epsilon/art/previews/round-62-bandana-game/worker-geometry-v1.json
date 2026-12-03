@@ -1,0 +1,57 @@
+{
+	"actual_triangles": 1555740,
+	"checks": 2784884,
+	"coverage": "Actual new assembled-study templates and provenance;360degree×2lengths×3lifts;31headboundaries;495fullmapposes plus dense garment samples across3routes×5lengths×3lifts;pause/seek/toggle;continuous shared junction.",
+	"degenerate_triangles": 0,
+	"direct_garment_poses": 11052,
+	"duration_seconds": 24.352,
+	"failures": [
+		"actual garment meshes have no zero-area or folded triangles"
+	],
+	"folded_triangles": 23220,
+	"full_rig_poses": 563,
+	"head_boundaries": 31,
+	"limits": "Geometry/source checks do not establish a visible cloth connection. Native wrap+triangle alpha union and overlapping paint at the junction are required separately. Three new projected templates are not32new authored drawings. Artistic and Web/phone approval remain separate.",
+	"maximum_boundary_mesh_vertex_step_px": 0.00013647876039613,
+	"maximum_center_error_px": 0.0,
+	"maximum_junction_error_px": 0.0000431583721365314,
+	"maximum_root_error_px": 0.0,
+	"native_cell_px": 48,
+	"passed": false,
+	"poses": 11610,
+	"source_templates": {
+		"knot": {
+			"components": [
+				255,
+				1,
+				1
+			],
+			"pixels": 257,
+			"size": [
+				24,
+				18
+			]
+		},
+		"triangle": {
+			"components": [
+				650,
+				1
+			],
+			"pixels": 651,
+			"size": [
+				42,
+				33
+			]
+		},
+		"wrap": {
+			"components": [
+				2106
+			],
+			"pixels": 2106,
+			"size": [
+				27,
+				78
+			]
+		}
+	}
+}

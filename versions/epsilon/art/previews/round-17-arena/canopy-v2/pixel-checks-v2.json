@@ -1,0 +1,43 @@
+{
+  "central_duplicate_fully_transparent" : true,
+  "export" : {
+    "bounds_xywh" : [
+      294,
+      56,
+      62,
+      50
+    ],
+    "changed_pixels" : 1124,
+    "identical_outside_removed_clump_and_shadow" : true
+  },
+  "godot-pose-grid-v10.png" : {
+    "bounds_xywh" : [
+      294,
+      56,
+      62,
+      64
+    ],
+    "changed_pixels" : 2039,
+    "identical_outside_removed_clump_and_shadow" : true
+  },
+  "godot-pose-no-shadows-v10.png" : {
+    "bounds_xywh" : [
+      294,
+      56,
+      62,
+      50
+    ],
+    "changed_pixels" : 1114,
+    "identical_outside_removed_clump_and_shadow" : true
+  },
+  "godot-pose-v10.png" : {
+    "bounds_xywh" : [
+      294,
+      56,
+      62,
+      64
+    ],
+    "changed_pixels" : 2039,
+    "identical_outside_removed_clump_and_shadow" : true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "status": "intermediate-correction-required",
+  "supersedes_delivery_status": "review-visual-v4.json was written after native review but before the full final geometry/material sweep completed. Its separate geometry report is authoritative and fails. v4 is not final delivery.",
+  "geometry": "All7,566poses/3,134,424triangles retain zero folds and exact ground/attachment/height, but actual mesh material colors fail the newly added belly bounds/locality checks.",
+  "material_diagnosis": {
+    "mesh_color_encoding": "8bit vertex colors",
+    "max_distant_excess": 0.00376471251249313,
+    "max_vertical_excess": 0.00376470610499382,
+    "max_excess": 0.0807843244075775,
+    "cause": "Absolute baseline-plus-fit belly width in COLOR.b is independently quantized from heading visibility in COLOR.r. This produces a small unintended baseline mismatch even outside the fit region. It is not a remaining smoothing-locality bug."
+  },
+  "correction": "Send only fitted extra exposure in COLOR.b, floor-quantized to <=0.08. Shader adds it to its existing local0.24*visibility baseline, preserving exact zero extra away from jaw/vertical head.",
+  "next_evidence": "review-native-v5.json and review-checks-v5.json are the final protocol verification."
+}

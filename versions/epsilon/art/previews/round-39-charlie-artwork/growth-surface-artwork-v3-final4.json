@@ -1,0 +1,13 @@
+{
+	"cosmetic_bite_disabled": true,
+	"green_skull_samples": 14,
+	"held_tail": 214.0,
+	"maximum_rgb_difference": 0.0,
+	"samples": 30,
+	"source_head_palette_samples": 25,
+	"times_after_contact": [
+		0.1,
+		0.4
+	],
+	"tolerance": 0.00784313725490196
+}

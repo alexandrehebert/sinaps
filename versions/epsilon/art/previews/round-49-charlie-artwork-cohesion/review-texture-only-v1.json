@@ -1,0 +1,11 @@
+{
+	"alpha_changes": 0,
+	"changed_texture_pixels": 851,
+	"geometry_identical": true,
+	"limits": "FrozenGeometry subclass removes lateral/width geometry wave only. Shader receives normal travelphase; changed native pixels demonstrate texture-only scale motion independently of geometry. Artistic approval remains separate.",
+	"passed": true,
+	"travel_phase_samples_px": [
+		24,
+		66
+	]
+}

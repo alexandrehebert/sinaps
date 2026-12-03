@@ -1,0 +1,29 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.IVAH9j
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: actual source paint covers the actual mesh posterior interior · yaw-015
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:85)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:59)
+ERROR: actual source paint covers the actual mesh posterior interior · yaw-060
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:85)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:59)
+ERROR: actual source paint covers the actual mesh posterior interior · yaw-075
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:85)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:59)
+ERROR: actual source paint covers the actual mesh posterior interior · yaw-300
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:85)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:59)
+ERROR: advertised route/length loads · north · 10 cells · ["Initial body length must fit the route and be greater than zero."]
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:85)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:59)
+FAIL Charlie 2D perspective independent · 9879321 checks, 5723 poses, 1643596 actual triangles, 0 reversed/0 degenerate, port error 0.00000000 px, 24 authored views and 8 ordered turns

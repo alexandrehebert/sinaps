@@ -1,0 +1,10 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.OxLUvE
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+FAIL native artwork-cohesion: 6/10/12 heights,32headings,9tight bends,192frames
+ERROR: opaque eye jaw ink samples unchanged across32headings
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/capture_artwork_cohesion.gd:235)
+       [1] draw_frame (res://tests/capture_artwork_cohesion.gd:31)

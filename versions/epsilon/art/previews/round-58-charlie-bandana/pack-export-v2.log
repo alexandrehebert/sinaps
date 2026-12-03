@@ -1,0 +1,703 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.y3qrQY
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (15 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[   6% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  12% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  18% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  25% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  31% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  37% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  43% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  56% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  62% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  68% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  75% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  81% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  87% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (60 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | bib.png[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | bow.png[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | wrap.png[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | desktop-bandana-control-v2.png[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | headings-dressed-above-bare-v2.png[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | map-route-0-bare-v2.png[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | map-route-0-dressed-v2.png[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | map-route-1-bare-v2.png[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | map-route-1-dressed-v2.png[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | map-route-2-bare-v2.png[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | map-route-2-dressed-v2.png[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | map-tight-length-1-v2.png[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | map-tight-length-2-v2.png[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | map-tight-length-6-v2.png[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | map-tight-length-10-v2.png[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | comparison-frame-048-v2.png[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | comparison-frame-048-v3.png[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | comparison-motion-strip-v2.png[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | comparison-motion-strip-v3.png[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | map-clean-after-v3.png[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | map-guides-after-v2.png[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | map-guides-after-v3.png[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | native-detail-after-v3.png[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | tail-driven-before-after-v1.proof.png[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | tail-motion-strip-after-v2.png[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | tail-motion-strip-after-v3.png[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | bandana-triangle-v2.proof.png[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | desktop-bandana-control-final-v1.png[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | desktop-bandana-control-trial-v1.png[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | east-detail-4x-v1.png[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | headings-dressed-above-bare-final-v1.png[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | headings-dressed-above-bare-trial-v1.png[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | map-route-0-bare-final-v1.png[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | map-route-0-bare-trial-v1.png[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | map-route-0-dressed-final-v1.png[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | map-route-0-dressed-trial-v1.png[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | map-route-1-bare-final-v1.png[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | map-route-1-bare-trial-v1.png[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | map-route-1-dressed-final-v1.png[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | map-route-1-dressed-trial-v1.png[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | map-route-2-bare-final-v1.png[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | map-route-2-bare-trial-v1.png[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | map-route-2-dressed-final-v1.png[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | map-route-2-dressed-trial-v1.png[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | map-tight-length-1-final-v1.png[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | map-tight-length-1-trial-v1.png[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | map-tight-length-2-final-v1.png[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | map-tight-length-2-trial-v1.png[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | map-tight-length-6-final-v1.png[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | map-tight-length-6-trial-v1.png[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | map-tight-length-10-final-v1.png[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | map-tight-length-10-trial-v1.png[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | reference-previous-revised-4x-v1.png[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | comparison-route-0-after-v1.png[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | comparison-route-1-after-v1.png[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | map-route-0-after-v1.png[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | map-route-0-before.png[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | map-route-1-after-v1.png[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | map-route-1-before.png[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | slither-before-after-v1.proof.png[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (60 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   1% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  11% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  19% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  24% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  26% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  34% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  36% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  42% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  44% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  47% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  49% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  52% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  57% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  73% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  78% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  80% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  88% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  90% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | headings-dressed-above-bare-final-v1.png[39m[0m
+[   1% ] [90m[1mreimport[22m | headings-dressed-above-bare-trial-v1.png[39m[0m
+[   3% ] [90m[1mreimport[22m | map-route-0-bare-final-v1.png[39m[0m
+[   4% ] [90m[1mreimport[22m | map-route-0-bare-trial-v1.png[39m[0m
+[   6% ] [90m[1mreimport[22m | map-route-0-dressed-final-v1.png[39m[0m
+[   8% ] [90m[1mreimport[22m | map-route-0-dressed-trial-v1.png[39m[0m
+[   9% ] [90m[1mreimport[22m | map-route-1-bare-final-v1.png[39m[0m
+[  11% ] [90m[1mreimport[22m | map-route-1-bare-trial-v1.png[39m[0m
+[  13% ] [90m[1mreimport[22m | map-route-1-dressed-final-v1.png[39m[0m
+[  14% ] [90m[1mreimport[22m | map-route-1-dressed-trial-v1.png[39m[0m
+[  16% ] [90m[1mreimport[22m | map-route-2-bare-final-v1.png[39m[0m
+[  18% ] [90m[1mreimport[22m | map-route-2-bare-trial-v1.png[39m[0m
+[  19% ] [90m[1mreimport[22m | map-route-2-dressed-final-v1.png[39m[0m
+[  21% ] [90m[1mreimport[22m | map-route-2-dressed-trial-v1.png[39m[0m
+[  22% ] [90m[1mreimport[22m | map-tight-length-1-final-v1.png[39m[0m
+[  24% ] [90m[1mreimport[22m | map-tight-length-1-trial-v1.png[39m[0m
+[  26% ] [90m[1mreimport[22m | map-tight-length-2-final-v1.png[39m[0m
+[  27% ] [90m[1mreimport[22m | map-tight-length-2-trial-v1.png[39m[0m
+[  29% ] [90m[1mreimport[22m | map-tight-length-6-final-v1.png[39m[0m
+[  31% ] [90m[1mreimport[22m | map-tight-length-6-trial-v1.png[39m[0m
+[  32% ] [90m[1mreimport[22m | map-tight-length-10-final-v1.png[39m[0m
+[  34% ] [90m[1mreimport[22m | map-tight-length-10-trial-v1.png[39m[0m
+[  36% ] [90m[1mreimport[22m | reference-previous-revised-4x-v1.png[39m[0m
+[  37% ] [90m[1mreimport[22m | comparison-route-0-after-v1.png[39m[0m
+[  39% ] [90m[1mreimport[22m | comparison-route-1-after-v1.png[39m[0m
+[  40% ] [90m[1mreimport[22m | map-route-0-after-v1.png[39m[0m
+[  42% ] [90m[1mreimport[22m | map-route-0-before.png[39m[0m
+[  44% ] [90m[1mreimport[22m | map-route-1-after-v1.png[39m[0m
+[  45% ] [90m[1mreimport[22m | map-route-1-before.png[39m[0m
+[  47% ] [90m[1mreimport[22m | slither-before-after-v1.proof.png[39m[0m
+[  49% ] [90m[1mreimport[22m | bib.png[39m[0m
+[  50% ] [90m[1mreimport[22m | bow.png[39m[0m
+[  52% ] [90m[1mreimport[22m | wrap.png[39m[0m
+[  54% ] [90m[1mreimport[22m | desktop-bandana-control-v2.png[39m[0m
+[  55% ] [90m[1mreimport[22m | headings-dressed-above-bare-v2.png[39m[0m
+[  57% ] [90m[1mreimport[22m | map-route-0-bare-v2.png[39m[0m
+[  59% ] [90m[1mreimport[22m | map-route-0-dressed-v2.png[39m[0m
+[  60% ] [90m[1mreimport[22m | map-route-1-bare-v2.png[39m[0m
+[  62% ] [90m[1mreimport[22m | map-route-1-dressed-v2.png[39m[0m
+[  63% ] [90m[1mreimport[22m | map-route-2-bare-v2.png[39m[0m
+[  65% ] [90m[1mreimport[22m | map-route-2-dressed-v2.png[39m[0m
+[  67% ] [90m[1mreimport[22m | map-tight-length-1-v2.png[39m[0m
+[  68% ] [90m[1mreimport[22m | map-tight-length-2-v2.png[39m[0m
+[  70% ] [90m[1mreimport[22m | map-tight-length-6-v2.png[39m[0m
+[  72% ] [90m[1mreimport[22m | map-tight-length-10-v2.png[39m[0m
+[  73% ] [90m[1mreimport[22m | comparison-frame-048-v2.png[39m[0m
+[  75% ] [90m[1mreimport[22m | comparison-frame-048-v3.png[39m[0m
+[  77% ] [90m[1mreimport[22m | comparison-motion-strip-v2.png[39m[0m
+[  78% ] [90m[1mreimport[22m | comparison-motion-strip-v3.png[39m[0m
+[  80% ] [90m[1mreimport[22m | map-clean-after-v3.png[39m[0m
+[  81% ] [90m[1mreimport[22m | map-guides-after-v2.png[39m[0m
+[  83% ] [90m[1mreimport[22m | map-guides-after-v3.png[39m[0m
+[  85% ] [90m[1mreimport[22m | native-detail-after-v3.png[39m[0m
+[  86% ] [90m[1mreimport[22m | tail-driven-before-after-v1.proof.png[39m[0m
+[  88% ] [90m[1mreimport[22m | tail-motion-strip-after-v2.png[39m[0m
+[  90% ] [90m[1mreimport[22m | tail-motion-strip-after-v3.png[39m[0m
+[  91% ] [90m[1mreimport[22m | bandana-triangle-v2.proof.png[39m[0m
+[  93% ] [90m[1mreimport[22m | desktop-bandana-control-final-v1.png[39m[0m
+[  95% ] [90m[1mreimport[22m | desktop-bandana-control-trial-v1.png[39m[0m
+[  96% ] [90m[1mreimport[22m | east-detail-4x-v1.png[39m[0m
+[  98% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (60 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-50cf3c7a6445df290986ba6a00df0626-charlie_map_review.scn[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie_map_review.gdc[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-331587b0897a0587849a3fd1a49009ee-charlie_map_arena.scn[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie_map_arena.gdc[39m[0m
+[   2% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-941a77d6bddf9d3a75c1bd5916f975fc-web_review.scn[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://presentation/web_review.gdc[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-8038f3e9620fd4deffa6e5fb76ab3447-arena_review_v4.scn[39m[0m
+[   3% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review_v4.gdc[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-10c70f5a51608f95a9b3d91372c6b024-arena_motion_review.scn[39m[0m
+[   4% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_review.gdc[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/turnaround-24-v1.png-edd90737b65c0df8b539570cfb972098.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://art/source/round-26-snake-heads/turnaround-24-v1.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/charlie-east.png-3a54c30bee3374ad6c6853aaa304b14e.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/charlie-east.png.import[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/brick-face.png-f1c723e34617c6fb7ce87fce7e999611.ctex[39m[0m
+[   5% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/brick-face.png.import[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/charlie-east.json[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/brick-top.png-c20ce093583860d31bd9ab58734b5bb8.ctex[39m[0m
+[   6% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/brick-top.png.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-14.png-f8b684a22f7ce54de84f128c098e1068.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-14.png.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-00.png-d5a20e56a35844eca5526e32df3f9d2d.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-00.png.import[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-01.png-cae465daec79749a5444c2d1506f3f53.ctex[39m[0m
+[   7% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-01.png.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-15.png-0dd188174e061ea0989ea00745c1610b.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-15.png.import[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/one-cell-passage.png-45014b2b4000f27a0185dbdd907ba06a.ctex[39m[0m
+[   8% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/one-cell-passage.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-03.png-52bd334967483f68988bb765da60c497.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-03.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-02.png-b28add73face1349520557d8c530d2cc.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-02.png.import[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-06.png-05fac1929672ae3d87cc54896ef77d93.ctex[39m[0m
+[   9% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-06.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/corner-outer.png-31746a6857894b9ca1d833b9193c6198.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/corner-outer.png.import[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-12.png-8169ddd43ba780021a22a57f5449e9d8.ctex[39m[0m
+[  10% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-12.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-13.png-9cff957402cc4b063665a143bfbce352.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-13.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-07.png-6c383ff14dc3385efd641f4f167f29bc.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-07.png.import[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-11.png-f5420360675e2fcef05d218a87191687.ctex[39m[0m
+[  11% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-11.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-05.png-901526dfcf71955e5f55e53993b46245.ctex[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-05.png.import[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-04.png-6d582cf8329d6f96008a4d2b259b85fd.ctex[39m[0m
+[  12% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-04.png.import[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-10.png-bfd8aa74512ea2e617191f46a3254713.ctex[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-10.png.import[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/corner-inner.png-fa825fd9214f01660e6279e5f59f2bff.ctex[39m[0m
+[  13% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/corner-inner.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/block.png-4c6d860f3f462988cb71de0b490e5d0b.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/block.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/vertical-2.png-ed192f13e82ac3997c817ffee02b2737.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/vertical-2.png.import[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/vertical-3.png-ba05fbb212d2e9243242a59ddea705fa.ctex[39m[0m
+[  14% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/vertical-3.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/horizontal-3.png-5829373cceb2ac6add5f7a45d256c397.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/horizontal-3.png.import[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-09.png-f3294a0df3f9f3071cf1f99e80d0b179.ctex[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-09.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-08.png-c51ba1df5a7518242cf930f1640ed1b0.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/neighbors-08.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/horizontal-2.png-fa0418b4320ad890cb09afe498899a9f.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v1/walls/horizontal-2.png.import[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/bow.png-31c032b287f38162e000e5e7a18f5ae0.ctex[39m[0m
+[  16% ] [90m[1msavepack[22m | Storing File: res://art/exports/charlie-bandana-v2/bow.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/bib.png-99b1720848fc02b2cba77b9d45da80e3.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://art/exports/charlie-bandana-v2/bib.png.import[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wrap.png-dba47cce184d04f431d58cb235050ff1.ctex[39m[0m
+[  17% ] [90m[1msavepack[22m | Storing File: res://art/exports/charlie-bandana-v2/wrap.png.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://art/exports/charlie-bandana-v2/manifest.json[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/west.png-6c24a089d1035da661c6b1b5ec0d9a43.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://art/exports/directional-charlie-v1/west.png.import[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/north.png-80297e01a72bfb2ed4251a7f8286045c.ctex[39m[0m
+[  18% ] [90m[1msavepack[22m | Storing File: res://art/exports/directional-charlie-v1/north.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/east.png-5b46bd8d306cf36010a7e10598fe8c02.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://art/exports/directional-charlie-v1/east.png.import[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/south.png-62896e41c626670deb416e30cfe50a53.ctex[39m[0m
+[  19% ] [90m[1msavepack[22m | Storing File: res://art/exports/directional-charlie-v1/south.png.import[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://art/exports/directional-charlie-v1/validation.json[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://art/exports/directional-charlie-v1/manifest.json[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-135-open.png-b76cc9ac8ac35cc2051a343416a9ac1b.ctex[39m[0m
+[  20% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-135-open.png.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-195-closed.png-05f993e880939b413a7d80feeae057ce.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-195-closed.png.import[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-090-open.png-ff01d89a8afc81ca036e88aa9b728cd5.ctex[39m[0m
+[  21% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-090-open.png.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-420-closed.png-c52d5c2070214d3c9e78f9d9d246956d.ctex[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-420-closed.png.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-270-closed.png-ffa7aa4ab0e4fd45e537fa1af02c0014.ctex[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-270-closed.png.import[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-570-closed.png-6584618dbb549da03768d94cc6656875.ctex[39m[0m
+[  22% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-570-closed.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-090-closed.png-c9267f9ab0bcef285ce80db2af7accf6.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-090-closed.png.import[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-105-closed.png-61e5164bb7f9d232342451212da1e6c3.ctex[39m[0m
+[  23% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-105-closed.png.import[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-150-closed.png-969dc71ec5734b5090d55db130abaa00.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-150-closed.png.import[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-540-open.png-d18e0881c9ca563a4e18a9cfa6a426ab.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-540-open.png.import[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-600-closed.png-41ff205c7eafea0447e7692bc16768bf.ctex[39m[0m
+[  24% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-600-closed.png.import[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-690-closed.png-761ecfa2909954f7e90f48c604bcdeaf.ctex[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-690-closed.png.import[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-060-closed.png-684c9062e57061cc1dec0a2a39e0284d.ctex[39m[0m
+[  25% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-060-closed.png.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-495-open.png-3f40fc38536ee6c8d2605558e2d40b68.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-495-open.png.import[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-660-open.png-82cb2af4b4005df702a61231e5eb5d42.ctex[39m[0m
+[  26% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-660-open.png.import[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-300-open.png-7f8e0b228406c85355541144c830f3dd.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-300-open.png.import[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-630-closed.png-4ca5fecc1ddc7f6b4a6123a036b3a0fa.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-630-closed.png.import[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-240-open.png-61a70cbbd72dd13a4bfe1e594f72f841.ctex[39m[0m
+[  27% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-240-open.png.import[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-510-closed.png-ca19d18939e0bc0a6037dc0d6be738f5.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-510-closed.png.import[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-210-closed.png-7b755b3e099335339bf2bfe14d0f743b.ctex[39m[0m
+[  28% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-210-closed.png.import[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-480-closed.png-ff98ea170ba24d433508c50d8347fce7.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-480-closed.png.import[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-600-open.png-1ef64c1d8814b0afaea0189a98a04989.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-600-open.png.import[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-660-closed.png-ab5b0129c7c547ff724af3bbd6b0dd92.ctex[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-660-closed.png.import[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-135-closed.png-80cc0d5b4077b78d57e3cf112446d57b.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-135-closed.png.import[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/e-open.png-be0943ab1d31956f62b46429a6dace1c.ctex[39m[0m
+[  30% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/e-open.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-240-closed.png-4b17be1b821fe89bded3ae9c5e900585.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-240-closed.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-540-closed.png-8b2235b05bac6fb5390ab150caff2687.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-540-closed.png.import[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-030-open.png-bef97f5c30fd6f95b72e9b8bd13b6be3.ctex[39m[0m
+[  31% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-030-open.png.import[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-195-open.png-eba3cad38c2a8f4a5976ff20618f55a4.ctex[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-195-open.png.import[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-360-open.png-49da82abb35cc851188988eec9f8d1f8.ctex[39m[0m
+[  32% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-360-open.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-030-closed.png-ca59ec873238cddebf62fed230fe3ce5.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-030-closed.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-585-closed.png-9b96fd5c7214acd59c8df47d57603eaf.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-585-closed.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-360-closed.png-405ba46d99c14c0a0ea1f3b115178c15.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-360-closed.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-180-closed.png-15f7e6d85d5cb3739f39362be5bd2be8.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-180-closed.png.import[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-120-open.png-dfbb4050c2249079fe19c00f4d3e406c.ctex[39m[0m
+[  33% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-120-open.png.import[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-060-open.png-6f26767c20687f1bf15a3b8a743661cb.ctex[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-060-open.png.import[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-270-open.png-c2c7452dac00dc34474c08a8a4ecc4fe.ctex[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-270-open.png.import[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-330-open.png-f69a879d8a003c450325fab4e316e47e.ctex[39m[0m
+[  34% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-330-open.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-615-closed.png-e341d842ac9a634b13494f6df08255aa.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-615-closed.png.import[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-420-open.png-7763df6a231666a740ec51b4922637f1.ctex[39m[0m
+[  35% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-420-open.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-630-open.png-72b5157dd545c9ef1b6ae2a3f311519b.ctex[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-630-open.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-585-open.png-b2b78c5f9eda2699a391850f69bc5e81.ctex[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-585-open.png.import[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-210-open.png-35f8bdad0c5957c076b9c6651dd8df74.ctex[39m[0m
+[  36% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-210-open.png.import[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/manifest.json[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/e-closed.png-fd02ffd7aa00dd252518f11ec9b4ca42.ctex[39m[0m
+[  37% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/e-closed.png.import[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-330-closed.png-40aca675b42a23868bfeb6c4d3730e41.ctex[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-330-closed.png.import[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-465-closed.png-3d88115f4c08f458b4dad15fd6504715.ctex[39m[0m
+[  38% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-465-closed.png.import[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-255-open.png-8344ab3ad8204554fc7d0dadf135b2d8.ctex[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-255-open.png.import[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-450-open.png-f8a04ce91747df571016ad7d42ad8b9e.ctex[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-450-open.png.import[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-300-closed.png-ca4732a6edb3c5cb688dfdaa37193a77.ctex[39m[0m
+[  39% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-300-closed.png.import[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-105-open.png-46c9599d8e108e903ba1b8b6f39a65d8.ctex[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-105-open.png.import[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-510-open.png-b4d377646f0591737df0747ea153f4b8.ctex[39m[0m
+[  40% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-510-open.png.import[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-465-open.png-324c7faa9151df4930e715a01a5411f2.ctex[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-465-open.png.import[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-690-open.png-7e2df81e7a371a36906d802388bcd674.ctex[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-690-open.png.import[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-390-closed.png-8b5776bc5e87455140915b89046d26e2.ctex[39m[0m
+[  41% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-390-closed.png.import[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-480-open.png-2ba206f5c7813cc4e8020f34201dbb88.ctex[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-480-open.png.import[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-390-open.png-19d7125d4328bc6056a0a0bf584f9951.ctex[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-390-open.png.import[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-255-closed.png-95ddb617a9def03eeb5483242c6e159e.ctex[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-255-closed.png.import[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-570-open.png-da5b75604a9930248f2780abdc180954.ctex[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-570-open.png.import[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-120-closed.png-b838b0fdea83c51da898fda0efe0842f.ctex[39m[0m
+[  43% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-120-closed.png.import[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-180-open.png-7f10e517721819e39f6e1faf87a6e173.ctex[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-180-open.png.import[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-495-closed.png-f824f6b810c08d1a4a09ec371cfb3217.ctex[39m[0m
+[  44% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-495-closed.png.import[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-615-open.png-7ef126bb8245f87db64e3990bd833a25.ctex[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-615-open.png.import[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-150-open.png-3ef4b8cc55108f1d10f50f02ea761188.ctex[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-150-open.png.import[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/view-450-closed.png-113bbaf19b36cb3ffaeb29073d5134d6.ctex[39m[0m
+[  45% ] [90m[1msavepack[22m | Storing File: res://art/exports/snake-rig-v7/view-450-closed.png.import[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/brick-face.png-df80b8d9c83f2c3357c5fb04f1706de5.ctex[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/brick-face.png.import[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/brick-top.png-ed3a3b55c31aa26c60f5cd36f2933756.ctex[39m[0m
+[  46% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/brick-top.png.import[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest-rim.png-156ad68931e42f2ea7e30d0c5bdc2054.ctex[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/forest-rim.png.import[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-14.png-5722a57e5e6ea81a14940c7c5feb110e.ctex[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-14.png.import[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-00.png-e8263166442ba901f181e2b826e95bf4.ctex[39m[0m
+[  47% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-00.png.import[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-01.png-2fe2e508932c55f279bebe01486e07e1.ctex[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-01.png.import[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-15.png-e81544c2c59d0f1a5403822b6b2ec862.ctex[39m[0m
+[  48% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-15.png.import[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/one-cell-passage.png-6a19317a3b7aaefe6af3865a6eb73630.ctex[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/one-cell-passage.png.import[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-03.png-cb8063cf771cbe0f9a16dd1d350dfec8.ctex[39m[0m
+[  49% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-03.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-02.png-2ff27dc52af1641872628f7dab78cee6.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-02.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-06.png-5cd8ca2c72faa026f34804dc5a235c1f.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-06.png.import[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/corner-outer.png-104eca261e1fcc825948869251a2c419.ctex[39m[0m
+[  50% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/corner-outer.png.import[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-12.png-1812d43dd8db962355b70898e7697c22.ctex[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-12.png.import[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-13.png-167ce3ebd4444c25e188171798ea14f4.ctex[39m[0m
+[  51% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-13.png.import[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-07.png-0bf1545df83d939700315f9079976ef0.ctex[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-07.png.import[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-11.png-91abbb47a9957dfc10884e0ad1ff4ab7.ctex[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-11.png.import[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-05.png-3ab836cadb594e053bce13eb374f6c16.ctex[39m[0m
+[  52% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-05.png.import[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-04.png-bacbfd3b054f38401408266829ddfb7b.ctex[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-04.png.import[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-10.png-b24cd88990df853437c7b85c10105051.ctex[39m[0m
+[  53% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-10.png.import[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/corner-inner.png-89b967cbd570fde5226bb8b76c9164cb.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/corner-inner.png.import[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/block.png-f886b625af40389c33df3fd7fbd92827.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/block.png.import[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/vertical-2.png-3d8e75c0905f10efc8bc630b85f1833b.ctex[39m[0m
+[  54% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/vertical-2.png.import[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/vertical-3.png-1c1a4ec3dc72f41316893fe034ad9a1c.ctex[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/vertical-3.png.import[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/horizontal-3.png-7691c96cf76854b9e1b523be17566c60.ctex[39m[0m
+[  55% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/horizontal-3.png.import[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-09.png-a480e3826c2ce71751c96c8923cc8eea.ctex[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-09.png.import[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/neighbors-08.png-c503b3cff2feca441eaf3c2520f3b81b.ctex[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/neighbors-08.png.import[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/horizontal-2.png-e01fda0dbbdcf8ed15977f26a3596c9b.ctex[39m[0m
+[  56% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/walls/horizontal-2.png.import[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_2.png-807cc7021e1a6e1d5a5a7ac45ab98ac2.ctex[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_2.png.import[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_3.png-6cb0831a0f4a43f6a43696a60786d8e0.ctex[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_3.png.import[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_1.png-4032c520bbe1f7f0819655586aae1764.ctex[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_1.png.import[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_0.png-baac49440a7ff40766fb384507a09a97.ctex[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_0.png.import[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_4.png-17b34d80596a7cfdf7950b3e05370cf4.ctex[39m[0m
+[  58% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_4.png.import[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_5.png-98d4aedd278319e8d9eff8973e1df20a.ctex[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_5.png.import[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_7.png-717bbd103522d6e660a67e0b5160fb8b.ctex[39m[0m
+[  59% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_7.png.import[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_6.png-583c66e0e5f8b8c37c33f6c05351a88c.ctex[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_6.png.import[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_atlas.png-e4d8f86ff14d1d124e2aca3e9e394699.ctex[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v2/tiles/floor_atlas.png.import[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/charlie-east-finish-v1.png-46306d7fb22b54389cba31061a599797.ctex[39m[0m
+[  60% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/charlie-east-finish-v1.png.import[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest-canopy.png-15567ce8a36bcb1bf25f509ca8cd1457.ctex[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/forest-canopy.png.import[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest-canopy-leaves.png-511301b0f2c08335913c686caa8e9e7c.ctex[39m[0m
+[  61% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/forest-canopy-leaves.png.import[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/forest-canopy-leaves-v2.png-8055cb7203bc960a640f0444b1d56d55.ctex[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/forest-canopy-leaves-v2.png.import[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/moss-atlas.png-b50ebfe3c7bbd30176cc1f7efb61738b.ctex[39m[0m
+[  62% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/moss/moss-atlas.png.import[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-1x1-a-v2.png-c4421b92234694d411a826fa111dffb8.ctex[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-1x1-a-v2.png.import[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-1x1-a.png-dbb2b5a6e00d82d87d94b1cea980fc2d.ctex[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-1x1-a.png.import[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-corner-left-v2.png-d1661572d86f564cd056ed0d73d128e8.ctex[39m[0m
+[  63% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-corner-left-v2.png.import[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-1x1-b.png-a7b624f02996f6a1ec1a2e6ac993c6bf.ctex[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-1x1-b.png.import[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-2x1-b.png-5b25525a7a11176d12f0f6bd5a1abb9f.ctex[39m[0m
+[  64% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-2x1-b.png.import[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-2x1-b-v2.png-55b8664b6027903224e35495c6cdea67.ctex[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-2x1-b-v2.png.import[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-2x1-a.png-6d257c54f08a76562bd8cfd0aa8d38d5.ctex[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-2x1-a.png.import[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-1x1-b-v2.png-00f344f60d004aa65606f9cb9e6f9726.ctex[39m[0m
+[  65% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-1x1-b-v2.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-corner-right.png-32136fae99cb4d5e8c9e8d84de5b1092.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-corner-right.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-corner-right-v2.png-be12f225064cb3e00eb17ace520ce63c.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-corner-right-v2.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-corner-left.png-4df363c440d8b585970868ec545747ee.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-corner-left.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wall-2x1-a-v2.png-91a49e85a80f7c040077a336ff1e5926.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/walls/wall-2x1-a-v2.png.import[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_2.png-09e1d4537a14f2553ba51a1390e418bf.ctex[39m[0m
+[  66% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_2.png.import[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_3.png-bf94001e8b47179328f491c73f884db3.ctex[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_3.png.import[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_1.png-107b2aaa8e7a15abf9ec9d0ef30636e1.ctex[39m[0m
+[  67% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_1.png.import[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_0.png-920a06e18abadfe4fb567a79768ebddf.ctex[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_0.png.import[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_4.png-11bb858a86d965bbed197f482ca00e57.ctex[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_4.png.import[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_5.png-027d4068751426295d5c7f6bbe573f00.ctex[39m[0m
+[  68% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_5.png.import[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_7.png-f3cc04a7755592699027048b1d326e84.ctex[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_7.png.import[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_6.png-7cc85f9083d95d6268c174527da0a9d3.ctex[39m[0m
+[  69% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_6.png.import[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_atlas.png-f855245c25bafe306400f7436b0154e9.ctex[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/tiles/floor_atlas.png.import[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/blueberry-v2.png-9935f6eb97ce5231403a9f4d24993fd8.ctex[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/food/blueberry-v2.png.import[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/slug_amber-v2.png-0ee425f06dc939e70aaded30760d7bdb.ctex[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/food/slug_amber-v2.png.import[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/rosehip-v2.png-048b0e884841faceae0f7d100580dc43.ctex[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v4/food/rosehip-v2.png.import[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/border-top-shadow.png-9bc08516e26454ed6ed5ce0d4990174f.ctex[39m[0m
+[  71% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/walls/border-top-shadow.png.import[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/border-bottom-shadow.png-2df75ea64b52f642a7e9bb6b8bc9fcae.ctex[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/walls/border-bottom-shadow.png.import[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/border-bottom.png-e345c661b2ca2d93e9e01a1fdcfb79b5.ctex[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/walls/border-bottom.png.import[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/border-top.png-df5a90359ed5cd546a9ac7a4599bbb78.ctex[39m[0m
+[  72% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/walls/border-top.png.import[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_2.png-2febf52e43bda5b0ea69ae55e3fab9bb.ctex[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_2.png.import[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_3.png-9c2ee3b9dbcb8bad2cbccf53c7035259.ctex[39m[0m
+[  73% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_3.png.import[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_1.png-882296ed26abfd9bd415e65a29b1ecf7.ctex[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_1.png.import[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_0.png-4708d00551289f98aad74ac604111838.ctex[39m[0m
+[  74% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_0.png.import[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_4.png-f7fbf65a0decfb2adc927976052ce13d.ctex[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_4.png.import[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_5.png-cca160ef3ce4995d79fcd1cc7c422a84.ctex[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_5.png.import[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_7.png-3227e7dc538c2e4bcb5ea5a176b9355b.ctex[39m[0m
+[  75% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_7.png.import[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_6.png-1411b64464f4d70aea28b7ba564e1e5e.ctex[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_6.png.import[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/floor_atlas.png-c03fba7e9d5f87d2d34dd2a4216818ff.ctex[39m[0m
+[  76% ] [90m[1msavepack[22m | Storing File: res://art/exports/arena-review-v3/tiles/floor_atlas.png.import[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/cockchafer_bronze.png-4e331bd6e5cd53c1d30e9b5f4bbc964d.ctex[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/cockchafer_bronze.png.import[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/food-atlas.json[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/slug_amber.png-5add6872bc806f73270281611a018c2b.ctex[39m[0m
+[  77% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/slug_amber.png.import[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/blueberry.png-1949b04a1e85dc14b173cfbe46b2c5e7.ctex[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/blueberry.png.import[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/moth_ivory.png-810b3d19d6357ac640cf60465ac80315.ctex[39m[0m
+[  78% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/moth_ivory.png.import[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/woodlouse_slate.png-a92ccab81749f58dbbd627177c9141f7.ctex[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/woodlouse_slate.png.import[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/mouse_chestnut.png-daa36108299377df82717f42b423a95d.ctex[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/mouse_chestnut.png.import[39m[0m
+[  79% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/validation.json[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/shrew_russet.png-847e19355880558860bf41227a192da7.ctex[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/shrew_russet.png.import[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/food-atlas.png-0a0dafc318f42340fd405cc90fc95932.ctex[39m[0m
+[  80% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/food-atlas.png.import[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/rosehip.png-0f3f415699a2f3dd796105381cda19e4.ctex[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://art/exports/twilight_forest-food-v2/rosehip.png.import[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/end-short.png-9e98bfd11d114647de18c9233b842f70.ctex[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://art/exports/charlie-bandana-v1/end-short.png.import[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/knot.png-19a12d6089006a81f6ba9ebf60de4968.ctex[39m[0m
+[  81% ] [90m[1msavepack[22m | Storing File: res://art/exports/charlie-bandana-v1/knot.png.import[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/wrap.png-f2ac1fd75ad8b05632210a9afa436843.ctex[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://art/exports/charlie-bandana-v1/wrap.png.import[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/end-long.png-6b2f08223ec3a6f76b4e429734f9915e.ctex[39m[0m
+[  82% ] [90m[1msavepack[22m | Storing File: res://art/exports/charlie-bandana-v1/end-long.png.import[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://.godot/imported/a-twilight-v1.png-ababa0386e60bb682c74ab89997faf0b.ctex[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://art/previews/round-01/a-twilight-v1.png.import[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://data/design/food-catalogue.json[39m[0m
+[  83% ] [90m[1msavepack[22m | Storing File: res://presentation/motion_contact_calibration.gdc[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://presentation/directional_review.gdc[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_comparison_pose.gdc[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_neck.gdshader[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_body.gdshader[39m[0m
+[  85% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_body.gdc[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://presentation/food_library.gdc[39m[0m
+[  86% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_path.gdc[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review_v2.gdc[39m[0m
+[  87% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review_v3.gdc[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_composite.gdshader[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review.gdc[39m[0m
+[  88% ] [90m[1msavepack[22m | Storing File: res://presentation/motion/grid_study_route.gdc[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://presentation/motion/ribbon_mesh.gdc[39m[0m
+[  89% ] [90m[1msavepack[22m | Storing File: res://presentation/motion/east_study_art.gdc[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_skin.gdshader[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_tail_dynamics.gdc[39m[0m
+[  90% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_workshop.gdc[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_palette.gdc[39m[0m
+[  91% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_height_profile.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_heading_views.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_organic_motion.gdc[39m[0m
+[  92% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_bandana.gdc[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_path.gdc[39m[0m
+[  93% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/map_shadow.gdshader[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_bandana_hem.gdshader[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_view_finish.gdc[39m[0m
+[  94% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_palette.gdshader[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/map_shadow.gdc[39m[0m
+[  95% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_tail_profile.gdc[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/whole_snake_outline.gdshader[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_rig.gdc[39m[0m
+[  96% ] [90m[1msavepack[22m | Storing File: res://presentation/arena/arena_raster.gdc[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://presentation/arena/twilight_forest_review_layout.gdc[39m[0m
+[  97% ] [90m[1msavepack[22m | Storing File: res://presentation/assets/texture_loader.gdc[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/assets/food_atlas_manifest.gdc[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://localization/fr.po[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie_map_review.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie_map_review.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie_map_arena.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie_map_arena.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/web_review.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/web_review.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review_v4.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review_v4.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_review.tscn.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_review.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/motion_contact_calibration.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/directional_review.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_comparison_pose.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_body.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/food_library.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_motion_path.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review_v2.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review_v3.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena_review.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/motion/grid_study_route.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/motion/ribbon_mesh.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/motion/east_study_art.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_tail_dynamics.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_workshop.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_palette.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_height_profile.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_heading_views.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_organic_motion.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_bandana.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_path.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_view_finish.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/map_shadow.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_tail_profile.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/charlie2d/head_led_rig.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena/arena_raster.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/arena/twilight_forest_review_layout.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/assets/texture_loader.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://presentation/assets/food_atlas_manifest.gd.remap[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  98% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m

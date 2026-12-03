@@ -1,0 +1,60 @@
+{
+  "artifacts": [
+    {
+      "bytes": 2973,
+      "gzip_bytes": 1161,
+      "path": "index.audio.position.worklet.js",
+      "sha256": "be33985bc7160d6bf9646f259cd86b259cd67b02ccb297ee5c44f8ac84327bc8"
+    },
+    {
+      "bytes": 7298,
+      "gzip_bytes": 2194,
+      "path": "index.audio.worklet.js",
+      "sha256": "5b476a9c9ce642c0ee4256436d1bc31d9c38f868aca0f9a8e2a57c18d2dec2a3"
+    },
+    {
+      "bytes": 5096,
+      "gzip_bytes": 2192,
+      "path": "index.html",
+      "sha256": "67dcabf36aaac7a8a8960e5bab6d41d3b18d751a446e1750889298cf04244225"
+    },
+    {
+      "bytes": 315759,
+      "gzip_bytes": 78364,
+      "path": "index.js",
+      "sha256": "e3f56ee40e6f84371053db06692cfac15e2c8659547b11c6b2dfa1996dabd981"
+    },
+    {
+      "bytes": 5205836,
+      "gzip_bytes": 4436001,
+      "path": "index.pck",
+      "sha256": "81035c816bc0ffd75e5e1c1cefaa74c56f6b5f2fd614879b1bcbe07c43ad6841"
+    },
+    {
+      "bytes": 21443,
+      "gzip_bytes": 19328,
+      "path": "index.png",
+      "sha256": "3cb4495c0b98dfbe4b663cbf2b6836473572339beb66d902367893162a70be0e"
+    },
+    {
+      "bytes": 37700666,
+      "gzip_bytes": 9382282,
+      "path": "index.wasm",
+      "sha256": "26b61ce95247012ab3dca3ff51e96d1cdbff44ee91a8c20a83e150afca83f1b6"
+    }
+  ],
+  "engine_version": "4.6.3.stable.official.7d41c59c4",
+  "gzip_note": "Deterministic gzip size estimates; hosting must enable compression.",
+  "gzip_total_bytes": 13921522,
+  "preset": "Web proof",
+  "release_template_sha256": "1446f79dc12f60ce5d244c39fb6628ec298337ca5c4f91a16491feea72aa1bc9",
+  "schema_version": 1,
+  "texture_import": {
+    "normalized_count": 0,
+    "normalized_files": [],
+    "process/fix_alpha_border": false
+  },
+  "thread_support": false,
+  "total_bytes": 43259071,
+  "verification": "Export structure and toolchain only; browser and device checks are separate."
+}

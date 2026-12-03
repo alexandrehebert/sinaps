@@ -1,0 +1,183 @@
+{
+	"alpha_changes": 0,
+	"comparison_states": 19,
+	"failures": [],
+	"head_changes": 13913,
+	"headings": [
+		{
+			"head_changed_pixels": 378,
+			"heading": 0,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 399,
+			"heading": 1,
+			"tail_tip_changed_pixels": 23
+		},
+		{
+			"head_changed_pixels": 394,
+			"heading": 2,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 486,
+			"heading": 3,
+			"tail_tip_changed_pixels": 21
+		},
+		{
+			"head_changed_pixels": 474,
+			"heading": 4,
+			"tail_tip_changed_pixels": 20
+		},
+		{
+			"head_changed_pixels": 510,
+			"heading": 5,
+			"tail_tip_changed_pixels": 20
+		},
+		{
+			"head_changed_pixels": 444,
+			"heading": 6,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 382,
+			"heading": 7,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 365,
+			"heading": 8,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 375,
+			"heading": 9,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 398,
+			"heading": 10,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 499,
+			"heading": 11,
+			"tail_tip_changed_pixels": 20
+		},
+		{
+			"head_changed_pixels": 451,
+			"heading": 12,
+			"tail_tip_changed_pixels": 20
+		},
+		{
+			"head_changed_pixels": 374,
+			"heading": 13,
+			"tail_tip_changed_pixels": 21
+		},
+		{
+			"head_changed_pixels": 374,
+			"heading": 14,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 366,
+			"heading": 15,
+			"tail_tip_changed_pixels": 23
+		},
+		{
+			"head_changed_pixels": 380,
+			"heading": 16,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 388,
+			"heading": 17,
+			"tail_tip_changed_pixels": 21
+		},
+		{
+			"head_changed_pixels": 448,
+			"heading": 18,
+			"tail_tip_changed_pixels": 19
+		},
+		{
+			"head_changed_pixels": 459,
+			"heading": 19,
+			"tail_tip_changed_pixels": 20
+		},
+		{
+			"head_changed_pixels": 567,
+			"heading": 20,
+			"tail_tip_changed_pixels": 20
+		},
+		{
+			"head_changed_pixels": 610,
+			"heading": 21,
+			"tail_tip_changed_pixels": 21
+		},
+		{
+			"head_changed_pixels": 514,
+			"heading": 22,
+			"tail_tip_changed_pixels": 21
+		},
+		{
+			"head_changed_pixels": 433,
+			"heading": 23,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 442,
+			"heading": 24,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 462,
+			"heading": 25,
+			"tail_tip_changed_pixels": 22
+		},
+		{
+			"head_changed_pixels": 528,
+			"heading": 26,
+			"tail_tip_changed_pixels": 21
+		},
+		{
+			"head_changed_pixels": 570,
+			"heading": 27,
+			"tail_tip_changed_pixels": 21
+		},
+		{
+			"head_changed_pixels": 406,
+			"heading": 28,
+			"tail_tip_changed_pixels": 20
+		},
+		{
+			"head_changed_pixels": 341,
+			"heading": 29,
+			"tail_tip_changed_pixels": 20
+		},
+		{
+			"head_changed_pixels": 340,
+			"heading": 30,
+			"tail_tip_changed_pixels": 19
+		},
+		{
+			"head_changed_pixels": 356,
+			"heading": 31,
+			"tail_tip_changed_pixels": 21
+		}
+	],
+	"headings_alpha_checked": 32,
+	"interior_changes": 0,
+	"limits": "Native macOS complete-snake contour comparison; artistic approval, Web and phone acceptance remain separate. Tail geometry and original art are unchanged.",
+	"native_tile_px": 48,
+	"passed": true,
+	"renderer": "Apple M1 Pro",
+	"rgb_changes": 28553,
+	"source_sha256": {
+		"head_led_palette.gdshader": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+		"head_led_rig.gd": "10ab9cfec502bb84b9f5e102b3f9ac4c0579eb851bce3245b0db9aad1d9dac10",
+		"head_led_skin.gdshader": "a8a9d3b8e44d323cf4accc2b970c4976b4f6c6030dd6737295be4d6c7fc38e9c",
+		"head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+		"whole_snake_outline.gdshader": "ea1f730e2b413d017ff65e6c41f719ef05d67389a7c024371a39fe186ddec139"
+	},
+	"tail_tip_changes": 676
+}

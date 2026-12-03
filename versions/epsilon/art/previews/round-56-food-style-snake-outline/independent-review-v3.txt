@@ -1,0 +1,6 @@
+Independent read-only agent review
+
+Reviewed shared outline constants and shader, rig binding, food draw order, native v1 report/log, focused head/tail images and a turn comparison.
+No blocking issue found. The GPU pass matches food silhouette_ink(): outer four-neighbor ink at alpha cutoff 0.55, shared plum #211426, side/top 0.60 and underside 0.84, with original paint composited over ink. Combined alpha excludes internal head/body collars and includes the rounded tail cap.
+Native v1 passes 32 headings, including explicit head and tip additions, zero interior changes and zero unexpected pixels. Maximum CPU food-oracle error is below one RGBA8 byte for alpha and RGB.
+Scope distinction: original partially transparent head paint remains intact. This matches the food outline algorithm, without converting the head's source artwork to binary alpha. Artistic likeness and platform acceptance remain visual/device review.

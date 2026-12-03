@@ -1,0 +1,54 @@
+{
+  "status": "implementation-visually-reviewed-artistic-approval-open",
+  "reviewed": [
+    "review-east-diagonal-4x-v4.png",
+    "review-east-down-4x-v4.png",
+    "review-cardinals-4x-v4.png",
+    "review-bent-diagonal-3x-v4.png",
+    "review-height12-4x-v4.png",
+    "review-tight-bends-v4.png",
+    "review-native-v4.json"
+  ],
+  "observations": [
+    "The posterior drawn outline no longer forms a dark collar across the continuous body in the tested East/diagonal/West views. Real outer silhouette and anterior eyes/muzzle/jaw remain intact.",
+    "The limited jaw-aware belly adjustment brings the warm ventral paint toward the rear jaw contact. It avoids the conspicuous broad beige patch seen in v2.",
+    "Ascending/descending diagonals and six real tight-bend poses retain a flexible body under the skull. North/South body continues to read as green dorsal skin, with no long vertical cream stripe.",
+    "Small tonal variation between the warmer body ventral paint and cooler shaded jaw remains. The finite authored view changes and large repeating body scale tile are retained limits."
+  ],
+  "native_checks": {
+    "headings": 32,
+    "anterior_face_samples": 15970,
+    "anterior_rgba_errors": 0,
+    "anterior_alpha_errors": 0,
+    "head_neck_composite_alpha_errors": 0,
+    "composite_checked_native_region": [
+      512,
+      128,
+      160,
+      128
+    ],
+    "focused_bent_states": 13,
+    "tight_bends": 6,
+    "heights_px": [
+      6,
+      12
+    ],
+    "lengths_cells": [
+      1,
+      2,
+      3
+    ],
+    "exact_pause": true,
+    "runtime_source_hashes_stable": true,
+    "movie_frames": 192,
+    "movie_frame_size": [
+      768,
+      384
+    ]
+  },
+  "geometry_checks": "Separate final review-checks-v4.json is authoritative for mesh, band bounds, locality and vertical occlusion.",
+  "limits": [
+    "This is independent configured native macOS Godot4.6.3 Compatibility visual review, not final artistic approval, exact all-angle artwork likeness or gameplay/Web/phone validation.",
+    "Anterior preservation compares with the frozen prior runtime, not unmodified original artwork. Posterior alpha intentionally changes inside the real ribbon overlap."
+  ]
+}

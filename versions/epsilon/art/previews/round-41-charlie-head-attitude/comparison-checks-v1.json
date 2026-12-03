@@ -1,0 +1,148 @@
+{
+  "current_crop" : [
+    196,
+    98,
+    80,
+    55
+  ],
+  "current_head_source" : "epsilon\/art\/exports\/charlie-2d-master-v1\/assembled-v3-000.png",
+  "limits" : "Headings are the requested targets, not measured pose angles. One uniform nearest scale per generated sheet; individual crops only remove empty matte. No independently fitted pose scale or altered character pixels. Concept scale is normalized for review and does not certify native pixel size, landmark registration, animation continuity or artistic approval.",
+  "original_crop" : [
+    51,
+    54,
+    64,
+    43
+  ],
+  "original_head_source" : "epsilon\/art\/exports\/snake-rig-v7\/e-closed.png",
+  "output_size" : [
+    1160,
+    1200
+  ],
+  "reference_scale" : 3,
+  "requested_headings_are_measured" : false,
+  "requested_headings_degrees" : [
+    0,
+    35,
+    70,
+    90
+  ],
+  "rows" : [
+    {
+      "cell_bounds" : [
+        [
+          81,
+          183,
+          462,
+          363
+        ],
+        [
+          0,
+          169,
+          543,
+          391
+        ],
+        [
+          94,
+          142,
+          408,
+          418
+        ],
+        [
+          106,
+          128,
+          329,
+          432
+        ]
+      ],
+      "interpolation" : "nearest",
+      "no_anatomy_repainting" : true,
+      "no_pose_warping" : true,
+      "path" : "epsilon\/art\/sources\/charlie-head-attitude-v1\/attempt-a-v1.png",
+      "sha256" : "b6b9e2f64d62d7242e586c62a76286e4e342d3d4d5ed916b87c4ac09624ccb48",
+      "source_size" : [
+        2172,
+        724
+      ],
+      "uniform_scale_per_sheet" : 0.42725598526703501,
+      "variant" : "A"
+    },
+    {
+      "cell_bounds" : [
+        [
+          68,
+          169,
+          475,
+          413
+        ],
+        [
+          0,
+          155,
+          543,
+          425
+        ],
+        [
+          0,
+          128,
+          543,
+          454
+        ],
+        [
+          107,
+          114,
+          361,
+          479
+        ]
+      ],
+      "interpolation" : "nearest",
+      "no_anatomy_repainting" : true,
+      "no_pose_warping" : true,
+      "path" : "epsilon\/art\/sources\/charlie-head-attitude-v1\/attempt-b-v1.png",
+      "sha256" : "d27eaa4a513dcfaf0ee2d61e1ab42652954a84e7517b7dac9f9e43c6b5e4bb7f",
+      "source_size" : [
+        2172,
+        724
+      ],
+      "uniform_scale_per_sheet" : 0.42725598526703501,
+      "variant" : "B"
+    },
+    {
+      "cell_bounds" : [
+        [
+          64,
+          156,
+          479,
+          397
+        ],
+        [
+          0,
+          151,
+          543,
+          407
+        ],
+        [
+          92,
+          136,
+          423,
+          422
+        ],
+        [
+          96,
+          104,
+          368,
+          424
+        ]
+      ],
+      "interpolation" : "nearest",
+      "no_anatomy_repainting" : true,
+      "no_pose_warping" : true,
+      "path" : "epsilon\/art\/sources\/charlie-head-attitude-v1\/attempt-c-v1.png",
+      "sha256" : "c096dded1e212891657c4f3412620ac28f1935c5a94b6ce09dcd2e1187383867",
+      "source_size" : [
+        2172,
+        724
+      ],
+      "uniform_scale_per_sheet" : 0.42725598526703501,
+      "variant" : "C"
+    }
+  ]
+}

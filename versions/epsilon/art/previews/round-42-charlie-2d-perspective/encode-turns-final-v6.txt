@@ -1,0 +1,9 @@
+ENCODE 1/480
+ENCODE 120/480
+ENCODE 240/480
+ENCODE 360/480
+ENCODE 480/480
+PASS: 480 PNG → MP4 H.264 744×640, 24 fps, 20.000 s; duration/dimensions/decoded proof verified.
+OUTPUT /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-42-charlie-2d-perspective/turns-final-v6.mp4
+REPORT /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-42-charlie-2d-perspective/turns-final-v6.json
+PROOF /Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-42-charlie-2d-perspective/turns-final-v6.proof.png

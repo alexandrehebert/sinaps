@@ -1,0 +1,23 @@
+[
+  {
+    "revision": "styled-v3",
+    "frames": 720,
+    "archive": "native-frames-styled-v3.zip",
+    "sha256": "6eea5ba767f591a185f0d0c40c644f0ed133548b136874918ed83783c0f585d0",
+    "all_frame_hashes_verified": true
+  },
+  {
+    "revision": "styled-v4",
+    "frames": 720,
+    "archive": "native-frames-styled-v4.zip",
+    "sha256": "9f59c00b6a73756f3472fea65b188063764ca3de10b18b1dc5dcaaa6138f6d3f",
+    "all_frame_hashes_verified": true
+  },
+  {
+    "revision": "final-v1",
+    "frames": 720,
+    "archive": "native-frames-final-v1.zip",
+    "sha256": "e16cb27cacf20eb48192330845d298c601126bb20b01d22f21560dd7ebf17580",
+    "all_frame_hashes_verified": true
+  }
+]

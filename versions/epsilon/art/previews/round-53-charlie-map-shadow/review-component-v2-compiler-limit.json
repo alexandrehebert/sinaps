@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "checks_passed": true,
+  "checks": 3844,
+  "poses": 384,
+  "reason": "Headless dummy shader compiler emits custom sampler builtin diagnostics even though native Compatibility renderer compiles and all native checks pass. This is not accepted as a clean component run.",
+  "log": "review-checks-v2.txt",
+  "native_report": "review-native-v2.json",
+  "next": "Use an explicit uniform sampler to avoid builtin sampler argument compiler path; rerun with new revision."
+}

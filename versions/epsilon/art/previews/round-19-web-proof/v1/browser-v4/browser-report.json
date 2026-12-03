@@ -1,0 +1,89 @@
+{
+  "browser": "158.0.8127.18",
+  "url": "http://127.0.0.1:8765/",
+  "checks": [
+    "Pause preserves rendered board pixels",
+    "Explicit resume advances the rendered board",
+    "Browser blur pauses; focus return preserves the paused pose",
+    "Guide and shadow controls alter rendered pixels",
+    "Restart responds in packaged motion scene (reset invariants covered by Godot suite)",
+    "Packaged French catalogue and 320px/390px portrait plus landscape captures",
+    "Aborted engine JS and PCK downloads show localized retry; touch retry loads the scene"
+  ],
+  "console": [
+    {
+      "type": "log",
+      "text": "Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org"
+    },
+    {
+      "type": "log",
+      "text": "OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL"
+    },
+    {
+      "type": "log",
+      "text": "Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support."
+    },
+    {
+      "type": "log",
+      "text": "Web review ready · locale=en"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x13c0084c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x13c0084c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x13c0084c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warning",
+      "text": "[.WebGL-0x13c0084c200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "desktop-en.png",
+    "desktop-fr.png",
+    "motion-paused-fr.png",
+    "motion-guides-fr.png",
+    "motion-restarted-fr.png",
+    "portrait-fr.png",
+    "narrow-fr.png",
+    "landscape-fr.png",
+    "loader-index-js-failed.png",
+    "loader-index-js-retry-ready.png",
+    "loader-index-pck-failed.png",
+    "loader-index-pck-retry-ready.png"
+  ],
+  "start_to_ready_ms": 2136,
+  "loader_cases": [
+    {
+      "resource": "index.js",
+      "locale": "fr-CA",
+      "failure_retry": "PASS",
+      "retry_start_to_ready_ms": 3334,
+      "expectedErrors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Error: Échec du téléchargement.\n    at script.onerror (http://127.0.0.1:8765/:60:35)"
+      ]
+    },
+    {
+      "resource": "index.pck",
+      "locale": "en-CA",
+      "failure_retry": "PASS",
+      "retry_start_to_ready_ms": 3236,
+      "expectedErrors": [
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "Failed to load resource: net::ERR_FAILED",
+        "TypeError: Failed to fetch\n    at loadFetch (http://127.0.0.1:8765/index.js:145:10)\n    at retry (http://127.0.0.1:8765/index.js:168:10)\n    at http://127.0.0.1:8765/index.js:164:6"
+      ]
+    }
+  ],
+  "outcome": "PASS"
+}

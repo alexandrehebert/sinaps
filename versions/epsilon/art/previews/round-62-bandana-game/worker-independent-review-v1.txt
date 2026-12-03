@@ -1,0 +1,53 @@
+Independent review — assembled bandana in game v6
+
+Viewed the final worker native 32-pose dressed/bare atlas, all three map-route
+images, and original comparison movie frames 0,36,71,72,108,143 from native v2.
+
+Visual findings
+The North triangle now visibly joins the wrap instead of reading as the old
+separate tag with a green slit. The coral folds overlap as one garment. The
+new tie is much smaller than the rejected v4 knot and remains opposite the
+triangle. No duplicate tie, obvious disappearance or face crossing was found
+in these views. Both turn senses show the cloth staying with the flexible neck
+while the head changes its drawn direction. The compact triangular point is
+visible near the belly edge in profiles without the earlier large hanging bib.
+
+At whole-map scale it still reads primarily as a compact coral collar; the
+triangular fold and tiny gold accent are clearer in the nearest-enlarged
+closeups. That balance remains an artistic decision for the user. These checks
+do not establish approval of the new appearance.
+
+Actual verification
+- Final geometry v3: 11,610 poses, 2,784,884 checks, 1,555,740 actual triangles;
+  no degeneracy/folds. Maximum head-boundary vertex step 0.00013648 px; center
+  and opposite-root errors 0 px. Source textures/provenance match the new study.
+- Final native v2: 32 rendered retained head positions, 31 head-boundary pairs,
+  18 curved short/normal/long poses, and 112 actual cloth-junction checks.
+  With the outer outline disabled, wrap+triangle form one connected paint
+  component in every tested case. At least 8 opaque pixels are shared around
+  the junction. The connection is actual overlapping paint, not outline ink.
+- Final visible triangle/knot contributions are at least 63/28 pixels.
+  East/West triangle overlaps replace 50/64 cream pixels. Actual root-paint
+  distance is at most 1.22438 px. Head-frame changes move the actual painted
+  centroid by 0 px because cloth no longer swaps head-indexed textures.
+- Protected face/iris/muzzle: 34,589 comparisons, zero changed pixels.
+  Pause reproduces exact native snake/garment pixels.
+- The 144 recorded native frames contain both opposite-turn routes. A CPU
+  postcheck tracks all 288 actual coral/gold landmark neighborhoods: maximum
+  distance 1.42687 px and maximum consecutive raster residual step 1.34638 px.
+  Both landmarks stay on their opposite sides. Failed earlier captures remain
+  retained; pixel thresholds were not relaxed for the passing calibration.
+
+Source scope and limits
+worker-source-fingerprints-v1.json records post-v1, immediately pre-v2, and
+post-v2 on-disk observations. The bandana runtime scripts and owned worker
+scripts were stable during v2. head_led_skin.gdshader changed concurrently
+during that run; therefore this review does not claim the whole scene matches
+the final on-disk source state or that all renderer files match the task
+baseline. The other task's changes were preserved, not attributed to this work.
+
+The renderer uses three newly extracted templates with continuous projection,
+not 32 newly authored garment drawings. Thirty-two retained head poses were
+rendered for review; the existing production selector still skips view-255.
+Verified replay fixtures do not establish arbitrary steering, all possible
+cloth silhouettes, Web/phone behavior, artistic approval or 3D cloth physics.

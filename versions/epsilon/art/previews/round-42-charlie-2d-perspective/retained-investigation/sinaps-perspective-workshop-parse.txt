@@ -1,0 +1,783 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.T2n2FM
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_width' on a null value.
+          at: _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+          GDScript backtrace (most recent call first):
+              [0] _head_crop (res://tests/capture_charlie2d_perspective.gd:54)
+              [1] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Cannot blit_rect an image: invalid source Image object.
+   at: blit_rect (core/io/image.cpp:3107)
+   GDScript backtrace (most recent call first):
+       [0] _directions (res://tests/capture_charlie2d_perspective.gd:107)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _matrix (res://tests/capture_charlie2d_perspective.gd:133)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _matrix (res://tests/capture_charlie2d_perspective.gd:133)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_size' on a null value.
+          at: _matrix (res://tests/capture_charlie2d_perspective.gd:134)
+          GDScript backtrace (most recent call first):
+              [0] _matrix (res://tests/capture_charlie2d_perspective.gd:134)
+              [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _native (res://tests/capture_charlie2d_perspective.gd:47)
+       [1] _pause_and_growth (res://tests/capture_charlie2d_perspective.gd:157)
+       [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'convert' on a null value.
+          at: _native (res://tests/capture_charlie2d_perspective.gd:48)
+          GDScript backtrace (most recent call first):
+              [0] _native (res://tests/capture_charlie2d_perspective.gd:48)
+              [1] _pause_and_growth (res://tests/capture_charlie2d_perspective.gd:157)
+              [2] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'get_data' on a null value.
+          at: _pause_and_growth (res://tests/capture_charlie2d_perspective.gd:161)
+          GDScript backtrace (most recent call first):
+              [0] _pause_and_growth (res://tests/capture_charlie2d_perspective.gd:161)
+              [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+ERROR: Parameter "t" is null.
+   at: texture_2d_get (./servers/rendering/dummy/storage/texture_storage.h:106)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/capture_charlie2d_perspective.gd:85)
+       [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)
+SCRIPT ERROR: Cannot call method 'save_png' on a null value.
+          at: _run (res://tests/capture_charlie2d_perspective.gd:85)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/capture_charlie2d_perspective.gd:85)
+              [1] _draw (res://tests/capture_charlie2d_perspective.gd:29)

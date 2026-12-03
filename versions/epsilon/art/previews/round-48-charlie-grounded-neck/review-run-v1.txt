@@ -1,0 +1,6 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.CKuHmG
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1028)
+PASS grounded-neck: 4359625 checks / 7566 poses / 3134424 triangles / 0 reversed / 0 degenerate; heights[12.0, 18.0, 24.0] ground0.00000000px attachment0.00000000px

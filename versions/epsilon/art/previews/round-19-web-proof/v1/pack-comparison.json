@@ -1,0 +1,391 @@
+{
+  "clean_pack": {
+    "bytes": 1261308,
+    "engine_version": [
+      4,
+      6,
+      3
+    ],
+    "pack_version": 3,
+    "path": ".tools/web-clean-proof-v1/index.pck",
+    "resource_count": 293,
+    "sha256": "8a3e33af492e70b03e61a8a873b1dd1cea0210935f2caf18336305002e5dec8c"
+  },
+  "conclusion": "Both packs list the same 293 resource paths. Recorded directory sizes and MD5 values match for packed artwork texture payloads, scripts and shaders, JSON catalogues and manifests, and the French translation. The differing entries are three serialized scenes, the generated UID cache and nine texture-import metadata files. The pack bytes differ; this comparison does not establish bit-for-bit reproducibility.",
+  "differing_directory_entry_count": 13,
+  "differing_entries": [
+    {
+      "clean": {
+        "bytes": 745,
+        "flags": 0,
+        "recorded_md5": "e65856c7ce47790588145480202c4a23"
+      },
+      "normal": {
+        "bytes": 745,
+        "flags": 0,
+        "recorded_md5": "ae6f5f7f08a3da3c4178275a7b9e61d3"
+      },
+      "path": ".godot/exported/133200997/export-10c70f5a51608f95a9b3d91372c6b024-arena_motion_review.scn",
+      "type": "serialized_scene"
+    },
+    {
+      "clean": {
+        "bytes": 737,
+        "flags": 0,
+        "recorded_md5": "78078a45a3040d45bfc2b7979004252d"
+      },
+      "normal": {
+        "bytes": 737,
+        "flags": 0,
+        "recorded_md5": "5cec539d46d390d62e8db05212983574"
+      },
+      "path": ".godot/exported/133200997/export-8038f3e9620fd4deffa6e5fb76ab3447-arena_review_v4.scn",
+      "type": "serialized_scene"
+    },
+    {
+      "clean": {
+        "bytes": 882,
+        "flags": 0,
+        "recorded_md5": "3be116530db9270941b2e151e3530b6f"
+      },
+      "normal": {
+        "bytes": 882,
+        "flags": 0,
+        "recorded_md5": "f15fb14ad3e66d34a605641de0e871ab"
+      },
+      "path": ".godot/exported/133200997/export-941a77d6bddf9d3a75c1bd5916f975fc-web_review.scn",
+      "type": "serialized_scene"
+    },
+    {
+      "clean": {
+        "bytes": 9043,
+        "flags": 0,
+        "recorded_md5": "c53af5f94e46495fbb887f0e2a7700bb"
+      },
+      "normal": {
+        "bytes": 81167,
+        "flags": 0,
+        "recorded_md5": "c948b5cdbf6195fa10a587fa9691ced2"
+      },
+      "path": ".godot/uid_cache.bin",
+      "type": "generated_uid_cache"
+    },
+    {
+      "clean": {
+        "bytes": 198,
+        "flags": 0,
+        "recorded_md5": "f905d0ef7a40bffecb3860bbd8efbf20"
+      },
+      "normal": {
+        "bytes": 197,
+        "flags": 0,
+        "recorded_md5": "44e5f2c194384d719b94cd0d8841bcaa"
+      },
+      "path": "art/exports/twilight_forest-food-v2/blueberry.png.import",
+      "type": "texture_import_metadata"
+    },
+    {
+      "clean": {
+        "bytes": 206,
+        "flags": 0,
+        "recorded_md5": "638043b16393e8fbd6b93230dc6b014d"
+      },
+      "normal": {
+        "bytes": 204,
+        "flags": 0,
+        "recorded_md5": "6a8e2b640869102e65beb3889dd638d5"
+      },
+      "path": "art/exports/twilight_forest-food-v2/cockchafer_bronze.png.import",
+      "type": "texture_import_metadata"
+    },
+    {
+      "clean": {
+        "bytes": 199,
+        "flags": 0,
+        "recorded_md5": "0eedea4ec35c6cfaaa1f0b58182f9913"
+      },
+      "normal": {
+        "bytes": 199,
+        "flags": 0,
+        "recorded_md5": "919970585ad9c4e4df118279665558a4"
+      },
+      "path": "art/exports/twilight_forest-food-v2/food-atlas.png.import",
+      "type": "texture_import_metadata"
+    },
+    {
+      "clean": {
+        "bytes": 198,
+        "flags": 0,
+        "recorded_md5": "fc45d5eec0dc5a6808b996387b2f6ba3"
+      },
+      "normal": {
+        "bytes": 199,
+        "flags": 0,
+        "recorded_md5": "4ef491c738721fc9fe664588c0bd9a33"
+      },
+      "path": "art/exports/twilight_forest-food-v2/moth_ivory.png.import",
+      "type": "texture_import_metadata"
+    },
+    {
+      "clean": {
+        "bytes": 203,
+        "flags": 0,
+        "recorded_md5": "40d325da74e8e07d6ef0c4b7c6433627"
+      },
+      "normal": {
+        "bytes": 203,
+        "flags": 0,
+        "recorded_md5": "63e273b0d9ca526a88587d4130362748"
+      },
+      "path": "art/exports/twilight_forest-food-v2/mouse_chestnut.png.import",
+      "type": "texture_import_metadata"
+    },
+    {
+      "clean": {
+        "bytes": 196,
+        "flags": 0,
+        "recorded_md5": "e584b8c1f6fc380b6f9f0c6d441728c1"
+      },
+      "normal": {
+        "bytes": 196,
+        "flags": 0,
+        "recorded_md5": "70b7fe762acd439f5f20ec4ea984485b"
+      },
+      "path": "art/exports/twilight_forest-food-v2/rosehip.png.import",
+      "type": "texture_import_metadata"
+    },
+    {
+      "clean": {
+        "bytes": 201,
+        "flags": 0,
+        "recorded_md5": "052406b086629a2edcf1ae5416797702"
+      },
+      "normal": {
+        "bytes": 201,
+        "flags": 0,
+        "recorded_md5": "f76223a4add42804c6c3ceba1dfc2245"
+      },
+      "path": "art/exports/twilight_forest-food-v2/shrew_russet.png.import",
+      "type": "texture_import_metadata"
+    },
+    {
+      "clean": {
+        "bytes": 199,
+        "flags": 0,
+        "recorded_md5": "d53cf1348e21cd4b88088f7291a606b4"
+      },
+      "normal": {
+        "bytes": 199,
+        "flags": 0,
+        "recorded_md5": "3143807ce7159122f2eb9bb1bff69058"
+      },
+      "path": "art/exports/twilight_forest-food-v2/slug_amber.png.import",
+      "type": "texture_import_metadata"
+    },
+    {
+      "clean": {
+        "bytes": 203,
+        "flags": 0,
+        "recorded_md5": "28eed14e8784b1e34972fbe708b67ba2"
+      },
+      "normal": {
+        "bytes": 204,
+        "flags": 0,
+        "recorded_md5": "246bd228946c005f3dab5a1159808a4d"
+      },
+      "path": "art/exports/twilight_forest-food-v2/woodlouse_slate.png.import",
+      "type": "texture_import_metadata"
+    }
+  ],
+  "identical_path_count": 293,
+  "limits": "Per-entry MD5 values are recorded pack-directory metadata; individual resource payload MD5 values were not independently recomputed. This is a resource-directory comparison, not browser, artistic or device validation.",
+  "matching_categories": {
+    "json_catalogues_and_manifests": {
+      "all_recorded_sizes_and_md5_match": true,
+      "entry_count": 6,
+      "paths": [
+        "art/exports/arena-review-v1/charlie-east.json",
+        "art/exports/directional-charlie-v1/manifest.json",
+        "art/exports/directional-charlie-v1/validation.json",
+        "art/exports/twilight_forest-food-v2/food-atlas.json",
+        "art/exports/twilight_forest-food-v2/validation.json",
+        "data/design/food-catalogue.json"
+      ]
+    },
+    "packed_art_texture_payloads": {
+      "all_recorded_sizes_and_md5_match": true,
+      "entry_count": 118,
+      "paths": [
+        ".godot/imported/block.png-4c6d860f3f462988cb71de0b490e5d0b.ctex",
+        ".godot/imported/block.png-f886b625af40389c33df3fd7fbd92827.ctex",
+        ".godot/imported/blueberry-v2.png-9935f6eb97ce5231403a9f4d24993fd8.ctex",
+        ".godot/imported/blueberry.png-1949b04a1e85dc14b173cfbe46b2c5e7.ctex",
+        ".godot/imported/border-bottom-shadow.png-2df75ea64b52f642a7e9bb6b8bc9fcae.ctex",
+        ".godot/imported/border-bottom.png-e345c661b2ca2d93e9e01a1fdcfb79b5.ctex",
+        ".godot/imported/border-top-shadow.png-9bc08516e26454ed6ed5ce0d4990174f.ctex",
+        ".godot/imported/border-top.png-df5a90359ed5cd546a9ac7a4599bbb78.ctex",
+        ".godot/imported/brick-face.png-df80b8d9c83f2c3357c5fb04f1706de5.ctex",
+        ".godot/imported/brick-face.png-f1c723e34617c6fb7ce87fce7e999611.ctex",
+        ".godot/imported/brick-top.png-c20ce093583860d31bd9ab58734b5bb8.ctex",
+        ".godot/imported/brick-top.png-ed3a3b55c31aa26c60f5cd36f2933756.ctex",
+        ".godot/imported/charlie-east-finish-v1.png-46306d7fb22b54389cba31061a599797.ctex",
+        ".godot/imported/charlie-east.png-3a54c30bee3374ad6c6853aaa304b14e.ctex",
+        ".godot/imported/cockchafer_bronze.png-4e331bd6e5cd53c1d30e9b5f4bbc964d.ctex",
+        ".godot/imported/corner-inner.png-89b967cbd570fde5226bb8b76c9164cb.ctex",
+        ".godot/imported/corner-inner.png-fa825fd9214f01660e6279e5f59f2bff.ctex",
+        ".godot/imported/corner-outer.png-104eca261e1fcc825948869251a2c419.ctex",
+        ".godot/imported/corner-outer.png-31746a6857894b9ca1d833b9193c6198.ctex",
+        ".godot/imported/east.png-5b46bd8d306cf36010a7e10598fe8c02.ctex",
+        ".godot/imported/floor_0.png-4708d00551289f98aad74ac604111838.ctex",
+        ".godot/imported/floor_0.png-920a06e18abadfe4fb567a79768ebddf.ctex",
+        ".godot/imported/floor_0.png-baac49440a7ff40766fb384507a09a97.ctex",
+        ".godot/imported/floor_1.png-107b2aaa8e7a15abf9ec9d0ef30636e1.ctex",
+        ".godot/imported/floor_1.png-4032c520bbe1f7f0819655586aae1764.ctex",
+        ".godot/imported/floor_1.png-882296ed26abfd9bd415e65a29b1ecf7.ctex",
+        ".godot/imported/floor_2.png-09e1d4537a14f2553ba51a1390e418bf.ctex",
+        ".godot/imported/floor_2.png-2febf52e43bda5b0ea69ae55e3fab9bb.ctex",
+        ".godot/imported/floor_2.png-807cc7021e1a6e1d5a5a7ac45ab98ac2.ctex",
+        ".godot/imported/floor_3.png-6cb0831a0f4a43f6a43696a60786d8e0.ctex",
+        ".godot/imported/floor_3.png-9c2ee3b9dbcb8bad2cbccf53c7035259.ctex",
+        ".godot/imported/floor_3.png-bf94001e8b47179328f491c73f884db3.ctex",
+        ".godot/imported/floor_4.png-11bb858a86d965bbed197f482ca00e57.ctex",
+        ".godot/imported/floor_4.png-17b34d80596a7cfdf7950b3e05370cf4.ctex",
+        ".godot/imported/floor_4.png-f7fbf65a0decfb2adc927976052ce13d.ctex",
+        ".godot/imported/floor_5.png-027d4068751426295d5c7f6bbe573f00.ctex",
+        ".godot/imported/floor_5.png-98d4aedd278319e8d9eff8973e1df20a.ctex",
+        ".godot/imported/floor_5.png-cca160ef3ce4995d79fcd1cc7c422a84.ctex",
+        ".godot/imported/floor_6.png-1411b64464f4d70aea28b7ba564e1e5e.ctex",
+        ".godot/imported/floor_6.png-583c66e0e5f8b8c37c33f6c05351a88c.ctex",
+        ".godot/imported/floor_6.png-7cc85f9083d95d6268c174527da0a9d3.ctex",
+        ".godot/imported/floor_7.png-3227e7dc538c2e4bcb5ea5a176b9355b.ctex",
+        ".godot/imported/floor_7.png-717bbd103522d6e660a67e0b5160fb8b.ctex",
+        ".godot/imported/floor_7.png-f3cc04a7755592699027048b1d326e84.ctex",
+        ".godot/imported/floor_atlas.png-c03fba7e9d5f87d2d34dd2a4216818ff.ctex",
+        ".godot/imported/floor_atlas.png-e4d8f86ff14d1d124e2aca3e9e394699.ctex",
+        ".godot/imported/floor_atlas.png-f855245c25bafe306400f7436b0154e9.ctex",
+        ".godot/imported/food-atlas.png-0a0dafc318f42340fd405cc90fc95932.ctex",
+        ".godot/imported/forest-canopy-leaves-v2.png-8055cb7203bc960a640f0444b1d56d55.ctex",
+        ".godot/imported/forest-canopy-leaves.png-511301b0f2c08335913c686caa8e9e7c.ctex",
+        ".godot/imported/forest-canopy.png-15567ce8a36bcb1bf25f509ca8cd1457.ctex",
+        ".godot/imported/forest-rim.png-156ad68931e42f2ea7e30d0c5bdc2054.ctex",
+        ".godot/imported/horizontal-2.png-e01fda0dbbdcf8ed15977f26a3596c9b.ctex",
+        ".godot/imported/horizontal-2.png-fa0418b4320ad890cb09afe498899a9f.ctex",
+        ".godot/imported/horizontal-3.png-5829373cceb2ac6add5f7a45d256c397.ctex",
+        ".godot/imported/horizontal-3.png-7691c96cf76854b9e1b523be17566c60.ctex",
+        ".godot/imported/moss-atlas.png-b50ebfe3c7bbd30176cc1f7efb61738b.ctex",
+        ".godot/imported/moth_ivory.png-810b3d19d6357ac640cf60465ac80315.ctex",
+        ".godot/imported/mouse_chestnut.png-daa36108299377df82717f42b423a95d.ctex",
+        ".godot/imported/neighbors-00.png-d5a20e56a35844eca5526e32df3f9d2d.ctex",
+        ".godot/imported/neighbors-00.png-e8263166442ba901f181e2b826e95bf4.ctex",
+        ".godot/imported/neighbors-01.png-2fe2e508932c55f279bebe01486e07e1.ctex",
+        ".godot/imported/neighbors-01.png-cae465daec79749a5444c2d1506f3f53.ctex",
+        ".godot/imported/neighbors-02.png-2ff27dc52af1641872628f7dab78cee6.ctex",
+        ".godot/imported/neighbors-02.png-b28add73face1349520557d8c530d2cc.ctex",
+        ".godot/imported/neighbors-03.png-52bd334967483f68988bb765da60c497.ctex",
+        ".godot/imported/neighbors-03.png-cb8063cf771cbe0f9a16dd1d350dfec8.ctex",
+        ".godot/imported/neighbors-04.png-6d582cf8329d6f96008a4d2b259b85fd.ctex",
+        ".godot/imported/neighbors-04.png-bacbfd3b054f38401408266829ddfb7b.ctex",
+        ".godot/imported/neighbors-05.png-3ab836cadb594e053bce13eb374f6c16.ctex",
+        ".godot/imported/neighbors-05.png-901526dfcf71955e5f55e53993b46245.ctex",
+        ".godot/imported/neighbors-06.png-05fac1929672ae3d87cc54896ef77d93.ctex",
+        ".godot/imported/neighbors-06.png-5cd8ca2c72faa026f34804dc5a235c1f.ctex",
+        ".godot/imported/neighbors-07.png-0bf1545df83d939700315f9079976ef0.ctex",
+        ".godot/imported/neighbors-07.png-6c383ff14dc3385efd641f4f167f29bc.ctex",
+        ".godot/imported/neighbors-08.png-c503b3cff2feca441eaf3c2520f3b81b.ctex",
+        ".godot/imported/neighbors-08.png-c51ba1df5a7518242cf930f1640ed1b0.ctex",
+        ".godot/imported/neighbors-09.png-a480e3826c2ce71751c96c8923cc8eea.ctex",
+        ".godot/imported/neighbors-09.png-f3294a0df3f9f3071cf1f99e80d0b179.ctex",
+        ".godot/imported/neighbors-10.png-b24cd88990df853437c7b85c10105051.ctex",
+        ".godot/imported/neighbors-10.png-bfd8aa74512ea2e617191f46a3254713.ctex",
+        ".godot/imported/neighbors-11.png-91abbb47a9957dfc10884e0ad1ff4ab7.ctex",
+        ".godot/imported/neighbors-11.png-f5420360675e2fcef05d218a87191687.ctex",
+        ".godot/imported/neighbors-12.png-1812d43dd8db962355b70898e7697c22.ctex",
+        ".godot/imported/neighbors-12.png-8169ddd43ba780021a22a57f5449e9d8.ctex",
+        ".godot/imported/neighbors-13.png-167ce3ebd4444c25e188171798ea14f4.ctex",
+        ".godot/imported/neighbors-13.png-9cff957402cc4b063665a143bfbce352.ctex",
+        ".godot/imported/neighbors-14.png-5722a57e5e6ea81a14940c7c5feb110e.ctex",
+        ".godot/imported/neighbors-14.png-f8b684a22f7ce54de84f128c098e1068.ctex",
+        ".godot/imported/neighbors-15.png-0dd188174e061ea0989ea00745c1610b.ctex",
+        ".godot/imported/neighbors-15.png-e81544c2c59d0f1a5403822b6b2ec862.ctex",
+        ".godot/imported/north.png-80297e01a72bfb2ed4251a7f8286045c.ctex",
+        ".godot/imported/one-cell-passage.png-45014b2b4000f27a0185dbdd907ba06a.ctex",
+        ".godot/imported/one-cell-passage.png-6a19317a3b7aaefe6af3865a6eb73630.ctex",
+        ".godot/imported/rosehip-v2.png-048b0e884841faceae0f7d100580dc43.ctex",
+        ".godot/imported/rosehip.png-0f3f415699a2f3dd796105381cda19e4.ctex",
+        ".godot/imported/shrew_russet.png-847e19355880558860bf41227a192da7.ctex",
+        ".godot/imported/slug_amber-v2.png-0ee425f06dc939e70aaded30760d7bdb.ctex",
+        ".godot/imported/slug_amber.png-5add6872bc806f73270281611a018c2b.ctex",
+        ".godot/imported/south.png-62896e41c626670deb416e30cfe50a53.ctex",
+        ".godot/imported/vertical-2.png-3d8e75c0905f10efc8bc630b85f1833b.ctex",
+        ".godot/imported/vertical-2.png-ed192f13e82ac3997c817ffee02b2737.ctex",
+        ".godot/imported/vertical-3.png-1c1a4ec3dc72f41316893fe034ad9a1c.ctex",
+        ".godot/imported/vertical-3.png-ba05fbb212d2e9243242a59ddea705fa.ctex",
+        ".godot/imported/wall-1x1-a-v2.png-c4421b92234694d411a826fa111dffb8.ctex",
+        ".godot/imported/wall-1x1-a.png-dbb2b5a6e00d82d87d94b1cea980fc2d.ctex",
+        ".godot/imported/wall-1x1-b-v2.png-00f344f60d004aa65606f9cb9e6f9726.ctex",
+        ".godot/imported/wall-1x1-b.png-a7b624f02996f6a1ec1a2e6ac993c6bf.ctex",
+        ".godot/imported/wall-2x1-a-v2.png-91a49e85a80f7c040077a336ff1e5926.ctex",
+        ".godot/imported/wall-2x1-a.png-6d257c54f08a76562bd8cfd0aa8d38d5.ctex",
+        ".godot/imported/wall-2x1-b-v2.png-55b8664b6027903224e35495c6cdea67.ctex",
+        ".godot/imported/wall-2x1-b.png-5b25525a7a11176d12f0f6bd5a1abb9f.ctex",
+        ".godot/imported/wall-corner-left-v2.png-d1661572d86f564cd056ed0d73d128e8.ctex",
+        ".godot/imported/wall-corner-left.png-4df363c440d8b585970868ec545747ee.ctex",
+        ".godot/imported/wall-corner-right-v2.png-be12f225064cb3e00eb17ace520ce63c.ctex",
+        ".godot/imported/wall-corner-right.png-32136fae99cb4d5e8c9e8d84de5b1092.ctex",
+        ".godot/imported/west.png-6c24a089d1035da661c6b1b5ec0d9a43.ctex",
+        ".godot/imported/woodlouse_slate.png-a92ccab81749f58dbbd627177c9141f7.ctex"
+      ]
+    },
+    "scripts_and_shaders": {
+      "all_recorded_sizes_and_md5_match": true,
+      "entry_count": 22,
+      "paths": [
+        "presentation/arena/arena_raster.gdc",
+        "presentation/arena/twilight_forest_review_layout.gdc",
+        "presentation/arena_comparison_pose.gdc",
+        "presentation/arena_motion_body.gdc",
+        "presentation/arena_motion_body.gdshader",
+        "presentation/arena_motion_composite.gdshader",
+        "presentation/arena_motion_neck.gdshader",
+        "presentation/arena_motion_path.gdc",
+        "presentation/arena_motion_review.gdc",
+        "presentation/arena_review.gdc",
+        "presentation/arena_review_v2.gdc",
+        "presentation/arena_review_v3.gdc",
+        "presentation/arena_review_v4.gdc",
+        "presentation/assets/food_atlas_manifest.gdc",
+        "presentation/assets/texture_loader.gdc",
+        "presentation/directional_review.gdc",
+        "presentation/food_library.gdc",
+        "presentation/motion/east_study_art.gdc",
+        "presentation/motion/grid_study_route.gdc",
+        "presentation/motion/ribbon_mesh.gdc",
+        "presentation/motion_contact_calibration.gdc",
+        "presentation/web_review.gdc"
+      ]
+    },
+    "translation": {
+      "all_recorded_sizes_and_md5_match": true,
+      "entry_count": 1,
+      "paths": [
+        "localization/fr.po"
+      ]
+    }
+  },
+  "matching_directory_entry_count": 280,
+  "normal_pack": {
+    "bytes": 1333420,
+    "engine_version": [
+      4,
+      6,
+      3
+    ],
+    "pack_version": 3,
+    "path": ".tools/web-proof-v1/index.pck",
+    "resource_count": 293,
+    "sha256": "77aa7321ef7d4835e2f6ca300a08388f8eadcf3ccb6573e83849fa267940331f"
+  },
+  "resource_path_sets_identical": true,
+  "schema_version": 1,
+  "verification_method": "Godot PCK v3 directory parsed from each file header and directory offset. Compared resource paths, recorded sizes, directory MD5 values and entry flags. Full-pack SHA-256 values were computed from the actual pack bytes."
+}

@@ -1,0 +1,11 @@
+{
+	"failures": [],
+	"isolated_states": 61,
+	"limits": "Native macOS rendering only; visual approval and Web/phone validation remain separate.",
+	"native_tile_px": 48,
+	"passed": true,
+	"paused_pixels_exact": true,
+	"renderer": "Apple M1 Pro",
+	"rig_sha256": "09aa3b7958f47c5c311dcb5be8c4bc503642593185e9e129e241257ba12466a2",
+	"tail_sha256": "0fe6881c1fe5465e04e3f8d21abad5950493a6bcfaed716e4dff54de354fe502"
+}

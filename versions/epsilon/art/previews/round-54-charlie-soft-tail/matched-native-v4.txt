@@ -1,0 +1,8 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.xJgB4I
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "filename" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://art/previews/round-54-charlie-soft-tail/capture-matched-pair.gd:35)
+ERROR: Failed to load script "res://art/previews/round-54-charlie-soft-tail/capture-matched-pair.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)

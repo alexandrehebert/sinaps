@@ -1,0 +1,51 @@
+{
+	"limits": "Probe overrides only display height against the current renderer; parent integration must validate actual drawn-head attachment and native appearance.",
+	"passed": true,
+	"rows": [
+		{
+			"degenerate": 0,
+			"minimum_signed_double_area": 1.09319269657135,
+			"poses": 2272,
+			"requested_lift_px": 6.0,
+			"reversed": 0,
+			"triangles": 959944,
+			"worst": {
+				"area": 1.09319269657135,
+				"cells": 1,
+				"route": 6,
+				"time": 28.6494589121226,
+				"triangle": 6
+			}
+		},
+		{
+			"degenerate": 0,
+			"minimum_signed_double_area": 1.09319269657135,
+			"poses": 2272,
+			"requested_lift_px": 10.0,
+			"reversed": 0,
+			"triangles": 959944,
+			"worst": {
+				"area": 1.09319269657135,
+				"cells": 1,
+				"route": 6,
+				"time": 28.6494589121226,
+				"triangle": 6
+			}
+		},
+		{
+			"degenerate": 0,
+			"minimum_signed_double_area": 1.09319269657135,
+			"poses": 2272,
+			"requested_lift_px": 12.0,
+			"reversed": 0,
+			"triangles": 959944,
+			"worst": {
+				"area": 1.09319269657135,
+				"cells": 1,
+				"route": 6,
+				"time": 28.6494589121226,
+				"triangle": 6
+			}
+		}
+	]
+}
