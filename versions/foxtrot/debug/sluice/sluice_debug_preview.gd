@@ -5,6 +5,8 @@ extends SubViewport
 const Game := preload("res://game/sluice/sluice_turn_demo.gd")
 const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
+const Motion := preload("res://game/sluice/sluice_movement.gd")
+const Wobble := preload("res://game/sluice/presentation/body/snake_wobble.gd")
 const DiagonalReference := preload("res://debug/sluice/sluice_diagonal_reference.gd")
 const DIAGONAL_FRAME := 40
 enum Mode { PLAY, ENTRY, DIAGONAL, EXIT }
@@ -14,6 +16,8 @@ var native_region := Rect2i(Game.PLAY_ORIGIN, Game.PANEL_SIZE)
 var artwork: Texture2D
 var reconstruction: Texture2D
 var mode := Mode.PLAY
+var _movement := Motion.Mode.SMOOTH
+var wobble_mode := Wobble.Mode.RETRO
 var _revision := 0
 var _diagonal_layers: Node2D
 
@@ -42,6 +46,8 @@ func show_mode(next: Mode, frame: int) -> bool:
 	var revision := _revision
 	_clear_diagonal()
 	mode = next
+	game.set_movement(_movement if mode == Mode.PLAY else Motion.Mode.SMOOTH)
+	game.set_wobble(wobble_mode if mode == Mode.PLAY else Wobble.Mode.OFF)
 	artwork = null
 	reconstruction = null
 	match next:
@@ -88,6 +94,18 @@ func _clear_diagonal() -> void:
 
 func seek(frame: int) -> void:
 	game.seek_frame(clampi(frame, 0, last_frame()))
+
+
+func set_movement(movement: Motion.Mode) -> void:
+	_movement = movement
+	if mode == Mode.PLAY:
+		game.set_movement(movement)
+
+
+func set_wobble(wobble: Wobble.Mode) -> void:
+	wobble_mode = wobble
+	if mode == Mode.PLAY:
+		game.set_wobble(wobble)
 
 
 func play() -> void:

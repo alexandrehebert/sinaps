@@ -25,6 +25,7 @@ var _forage_time := 0.0
 
 @onready var snake: Snake = $Board/Snake
 @onready var _board: Control = $Board
+@onready var _forage: Sprite2D = $Board/ForageOutline/Forage
 @onready var _score: Label = $Score
 @onready var _status: Label = $Status
 
@@ -36,7 +37,15 @@ func _ready() -> void:
 	snake.setup(session)
 	snake.render_pose()
 	_refresh_status()
-	queue_redraw()
+	_forage.texture = FORAGE
+	_clip_outline_to_board(_forage.get_parent().material)
+	_refresh_forage()
+
+
+func _clip_outline_to_board(ink: ShaderMaterial) -> void:
+	var bounds := _board.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _board.size)
+	# CanvasGroup can draw its rim past the Control's child clip.
+	ink.set_shader_parameter("clip_rect", Vector4(bounds.position.x, bounds.position.y, bounds.end.x, bounds.end.y))
 
 
 func _physics_process(delta: float) -> void:
@@ -44,11 +53,15 @@ func _physics_process(delta: float) -> void:
 
 
 func step(delta: float) -> void:
+	if session.phase == Session.Phase.READY or session.phase == Session.Phase.RUNNING:
+		snake.advance_face(delta)
 	if session.phase != Session.Phase.RUNNING:
 		return
 	var last_score := session.score
 	var last_frame := _forage_frame()
 	session.advance(delta)
+	if session.phase != Session.Phase.RUNNING:
+		snake.reset_face()
 	snake.render_pose()
 	if last_score != session.score:
 		_forage_time = 0.0
@@ -57,7 +70,7 @@ func step(delta: float) -> void:
 	if last_score != session.score or session.phase != Session.Phase.RUNNING:
 		_refresh_status()
 	if last_frame != _forage_frame() or last_score != session.score:
-		queue_redraw()
+		_refresh_forage()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -66,9 +79,10 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	match event.physical_keycode:
 		KEY_R:
 			session.reset()
+			snake.reset_face()
 			_forage_time = 0.0
 			snake.render_pose()
-			queue_redraw()
+			_refresh_forage()
 		KEY_SPACE:
 			session.toggle_pause()
 		KEY_F1:
@@ -78,7 +92,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_:
 			for direction in Steering.STEERING_ACTIONS:
 				if event.is_action_pressed(Steering.STEERING_ACTIONS[direction]):
-					session.steer(CONTROLS[direction])
+					if session.steer(CONTROLS[direction]):
+						snake.render_pose()
 					_refresh_status()
 					get_viewport().set_input_as_handled()
 					return
@@ -92,14 +107,14 @@ func _draw() -> void:
 	if _board == null:
 		return
 	draw_texture(Art.BOARD, _board.position)
-	if session.fruit == Session.NO_FRUIT:
+
+
+func _refresh_forage() -> void:
+	_forage.visible = session.fruit != Session.NO_FRUIT
+	if not _forage.visible:
 		return
-	var at := (_board.position + Session.cell_center(session.fruit)).round()
-	var size := Vector2(FORAGE_CEL)
-	var footprint := Rect2(at - size * 0.5, size)
-	var visible := footprint.intersection(Rect2(_board.position, Art.BOARD.get_size()))
-	var source := Vector2(_forage_frame() * FORAGE_CEL) + visible.position - footprint.position
-	draw_texture_rect_region(FORAGE, visible, Rect2(source, visible.size))
+	_forage.position = Session.cell_center(session.fruit).round()
+	_forage.region_rect = Rect2(_forage_frame() * FORAGE_CEL, FORAGE_CEL)
 
 
 func _forage_frame() -> Vector2i:

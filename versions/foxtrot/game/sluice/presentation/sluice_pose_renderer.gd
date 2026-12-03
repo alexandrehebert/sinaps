@@ -8,7 +8,11 @@ const PLAY_ORIGIN := Layout.PLAY_ORIGIN
 const COMPARISON_RIGHT := Layout.COMPARISON_RIGHT
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const TurnBody := preload("res://game/sluice/presentation/body/route_body.gd")
+const Wobble := preload("res://game/sluice/presentation/body/snake_wobble.gd")
+const Cel := Routes.Cel
 const Art := preload("res://game/sluice/presentation/sluice_art.gd")
+const Blink := preload("res://game/sluice/presentation/sluice_blink.gd")
+const Tongue := preload("res://game/sluice/presentation/sluice_tongue.gd")
 const HEAD_SOCKET := Vector2(54, 83)
 const HEAD_EYE_ROWS := [66.0, 52.0, 49.0]
 const DIAGONAL_SOCKET_X := 47.0
@@ -18,16 +22,6 @@ const LEFT_PROFILE_EYE_X := 39.0
 const RIGHT_PROFILE_EYE_X := 105.0
 const RIGHT_PLAY_SOCKET_X := RIGHT_PROFILE_EYE_X - (HEAD_SOCKET.x - LEFT_PROFILE_EYE_X)
 const SHADOW := Color(76.0 / 255, 38.0 / 255, 33.0 / 255, 0.60)
-const FACE_EYES := {
-	"right": [Vector2i(104, 47)],
-	"down-right": [Vector2i(101, 52), Vector2i(132, 52)],
-	"down": [Vector2i(33, 66), Vector2i(75, 66)],
-	"down-left": [Vector2i(12, 51), Vector2i(44, 51)],
-	"left": [Vector2i(40, 49)],
-}
-const FACE_DARK := Color("29352b")
-const FACE_GOLD := Color("d99a31")
-
 # Tail, bend and neck landmarks traced in the 495 px source panel coordinates.
 const REFERENCE_RAILS := {
 	View.ENTRY: [
@@ -61,16 +55,13 @@ var route: Routes.Id
 var view := View.ENTRY
 var pose: Dictionary
 var head_cel := -1
+var wobble_mode := Wobble.Mode.OFF
 var _facings: Array
 var _body_material: ShaderMaterial
 var _body_outline: ShaderMaterial
 var _head_base_texture: Texture2D
-var _face_textures: Dictionary = {}
-var _face_rng := RandomNumberGenerator.new()
-var _face_gaze := 0
-var _face_gaze_timer := 0.0
-var _face_blink_timer := 0.0
-var _face_blink_left := 0.0
+var _blink := Blink.new()
+var _bandana_ink: ShaderMaterial
 var _bandana_material: ShaderMaterial
 var _approach_edges := PackedVector2Array()
 
@@ -78,20 +69,21 @@ var _approach_edges := PackedVector2Array()
 @onready var _outline: CanvasGroup = $Outline
 @onready var _body: TurnBody = $Outline/Body
 @onready var _head: Sprite2D = $Outline/Head
-@onready var _bandana: Sprite2D = $Bandana
+@onready var _tongue: Tongue = $TongueOutline/Tongue
+@onready var _bandana_group: CanvasGroup = $BandanaOutline
+@onready var _bandana: Sprite2D = $BandanaOutline/Bandana
 
 
 func setup(turn: Routes.Id, bandana_color: Color) -> void:
 	route = turn
 	_facings = Routes.ROUTES[route].facings
-	_face_rng.seed = 82461 + int(route) * 37
-	_face_gaze_timer = _face_rng.randf_range(0.35, 0.8)
-	_face_blink_timer = _face_rng.randf_range(1.0, 1.8)
 	_shadow.color = SHADOW
 	_body_outline = ShaderMaterial.new()
 	_body_outline.shader = Art.INK_SHADER
 	_body_outline.set_shader_parameter("source_body_ink", true)
 	_outline.material = _body_outline
+	_bandana_ink = Art.bandana_outline(_body_outline)
+	_bandana_group.material = _bandana_ink
 	_body.match_profile_neck = true
 	_body.use_full_body_paint = true
 	_body.vertical_half_width_reduction = 2.0
@@ -110,7 +102,7 @@ func setup(turn: Routes.Id, bandana_color: Color) -> void:
 	_body_material.set_shader_parameter("source_back_paint", Art.BODY_BACK)
 
 	_bandana_material = ShaderMaterial.new()
-	_bandana_material.shader = Art.BANDANA_SHADER
+	_bandana_material.shader = Art.HEAD_LAYER_SHADER
 	_bandana_material.set_shader_parameter("bandana_color", bandana_color)
 	_bandana.material = _bandana_material
 
@@ -119,19 +111,26 @@ func set_bandana_color(color: Color) -> void:
 	_bandana_material.set_shader_parameter("bandana_color", color)
 
 
-func relax_face() -> void:
-	_face_gaze = 0
-	_face_blink_left = 0.0
-	_apply_face()
+func reset_face() -> void:
+	_blink.reset()
+	_tongue.reset()
+	_head.texture = _head_base_texture
 
 
-func render_pose(station: float, cel: int) -> void:
+func render_pose(station: float, cel: int, playback_station: float) -> void:
 	_body.station = station
+	_body.wobble.sample(wobble_mode if view == View.PLAY else Wobble.Mode.OFF,
+		playback_station - TurnBody.START, playback_station, playback_station - TurnBody.BODY_LENGTH,
+		_body._rail_tangent)
 	var ground := _body._rail_point(_body._travel_distance(0.0))
 	var facing := _cel_facing(cel)
 	_show_head_cel(cel, facing)
 	_head.position = _registered_head_position(ground, facing)
 	_bandana.position = _head.position
+	_bandana_ink.set_shader_parameter("head_origin", _head.position)
+	_tongue.align_to(_head.position, facing)
+	_bandana_material.set_shader_parameter("cloth_flutter",
+		_body.wobble.bandana_flutter(-1.0 if _mirrors_body() else 1.0))
 	_fit_body_to_head(ground, facing)
 	_update_shadow()
 
@@ -141,100 +140,26 @@ func _show_head_cel(next_cel: int, facing: String) -> void:
 		return
 	Art.set_head_layers(_head, _bandana, _bandana_material, facing)
 	_head_base_texture = _head.texture
+	_bandana_ink.set_shader_parameter("head_mask", _head_base_texture)
 	head_cel = next_cel
-	_face_gaze = 0
-	_face_blink_left = 0.0
-	_apply_face()
+	_head.texture = _blink.texture_for(facing, _head_base_texture)
 
 
 func advance_face(delta: float) -> void:
-	if _face_blink_left > 0.0:
-		_face_blink_left = maxf(0.0, _face_blink_left - delta)
-	else:
-		_face_blink_timer -= delta
-		if _face_blink_timer <= 0.0:
-			_face_blink_left = 0.11
-			_face_blink_timer = _face_rng.randf_range(1.7, 3.1)
-	_face_gaze_timer -= delta
-	if _face_gaze_timer <= 0.0:
-		var choices := [-1, 0, 0, 1]
-		_face_gaze = choices[_face_rng.randi_range(0, choices.size() - 1)]
-		_face_gaze_timer = _face_rng.randf_range(0.42, 0.9)
-	_apply_face()
-
-
-func _apply_face() -> void:
-	if _head_base_texture == null or head_cel < 0:
-		return
-	var facing := _cel_facing(head_cel)
-	if FACE_EYES.get(facing, []).is_empty():
-		_head.texture = _head_base_texture
-		return
-	var blinking := _face_blink_left > 0.0
-	if not blinking and _face_gaze == 0:
-		_head.texture = _head_base_texture
-		return
-	var key := "%s:%d:%s" % [facing, _face_gaze, "blink" if blinking else "open"]
-	if not _face_textures.has(key):
-		_face_textures[key] = _make_face_variant(_head_base_texture, facing, _face_gaze, blinking)
-	_head.texture = _face_textures[key]
-
-
-func _make_face_variant(source: Texture2D, facing: String, gaze: int, blinking: bool) -> Texture2D:
-	var eyes: Array = FACE_EYES.get(facing, [])
-	if eyes.is_empty():
-		return source
-	var face := source.get_image()
-	for eye_value in eyes:
-		var eye: Vector2i = eye_value
-		if blinking:
-			var lid := _nearby_skin_color(face, eye + Vector2i(0, -5))
-			face.fill_rect(Rect2i(eye + Vector2i(-5, -2), Vector2i(11, 5)), lid)
-			face.fill_rect(Rect2i(eye + Vector2i(-4, 0), Vector2i(9, 1)), FACE_DARK)
-		else:
-			# The art already has a gold iris and dark pupil. Restore the small
-			# pupil pocket to gold, then redraw it one native pixel to either side.
-			var iris := _nearby_iris_color(face, eye)
-			face.fill_rect(Rect2i(eye + Vector2i(-1, -2), Vector2i(3, 5)), iris)
-			face.fill_rect(Rect2i(eye + Vector2i(gaze - 1, -1), Vector2i(2, 4)), FACE_DARK)
-	return ImageTexture.create_from_image(face)
-
-
-func _nearby_iris_color(image: Image, center: Vector2i) -> Color:
-	var best := FACE_GOLD
-	var best_distance := 1000000
-	for y in range(center.y - 5, center.y + 6):
-		for x in range(center.x - 6, center.x + 7):
-			if x < 0 or y < 0 or x >= image.get_width() or y >= image.get_height():
-				continue
-			var color := image.get_pixel(x, y)
-			if color.a < 0.8 or color.r < 0.48 or color.g < 0.2 or color.b > 0.42:
-				continue
-			var distance := Vector2i(x, y).distance_squared_to(center)
-			if distance < best_distance:
-				best = color
-				best_distance = distance
-	return best
-
-
-func _nearby_skin_color(image: Image, center: Vector2i) -> Color:
-	for radius in range(0, 6):
-		for x in range(center.x - radius, center.x + radius + 1):
-			for y in [center.y - radius, center.y + radius]:
-				if x < 0 or y < 0 or x >= image.get_width() or y >= image.get_height():
-					continue
-				var color := image.get_pixel(x, y)
-				if color.a > 0.8 and color.g > color.r * 0.88 and color.g > color.b * 1.05:
-					return color
-	return Color("687744")
+	_blink.advance(delta)
+	_tongue.advance(delta)
+	_head.texture = _blink.texture_for(_cel_facing(head_cel), _head_base_texture)
 
 
 func _registered_head_position(ground: Vector2, facing: String) -> Vector2:
+	if head_cel in [Cel.EARLY, Cel.LATE]:
+		var socket: Vector2 = Art.SOCKETS[facing]
+		return (board_point(ground) - socket).round()
 	var head_position := board_point(ground) - HEAD_SOCKET
 	if view == View.PLAY:
 		# Register each drawing to the same eye line for every travel direction.
 		head_position.y += HEAD_EYE_ROWS[2] - head_eye_row()
-		if head_cel == 1:
+		if head_cel == Cel.DIAGONAL:
 			var socket_x := 144.0 - DIAGONAL_SOCKET_X if facing == "down-right" else DIAGONAL_SOCKET_X
 			head_position.x += HEAD_SOCKET.x - socket_x
 		elif facing == "right":
@@ -254,9 +179,12 @@ func _registered_head_position(ground: Vector2, facing: String) -> Vector2:
 
 func _fit_body_to_head(ground: Vector2, facing: String) -> void:
 	var seat: Rect2 = Art.SKIN_SEATS[facing]
+	if route == Routes.Id.DOWN_LEFT and head_cel == Cel.LATE:
+		# On this approach the bend enters the profile under the cheek.
+		seat = Rect2(61, 67, 6, 2)
 	var side_to_down := view == View.PLAY and horizontal_approach() and exit_facing() == "down"
 	var board_seat := Rect2(_head.position + seat.position, seat.size)
-	if side_to_down:
+	if side_to_down and head_cel not in [Cel.EARLY, Cel.LATE]:
 		var shared_x := -1.0 if route == Routes.Id.RIGHT_DOWN else -7.0
 		var shared_width := 6.0 if route == Routes.Id.RIGHT_DOWN else 7.0
 		var shared := Rect2(board_point(ground).round() + Vector2(shared_x, -19.0),
@@ -345,11 +273,11 @@ func _update_shadow() -> void:
 
 
 func entry_facing() -> String:
-	return _cel_facing(0)
+	return _facings[0]
 
 
 func exit_facing() -> String:
-	return _cel_facing(2)
+	return _facings[2]
 
 
 func horizontal_approach() -> bool:
@@ -373,11 +301,21 @@ func reference_facing(target: View) -> String:
 
 
 func _cel_facing(cel: int) -> String:
-	return _facings[cel]
+	match cel:
+		Cel.ENTRY:
+			return entry_facing()
+		Cel.EXIT:
+			return exit_facing()
+		Cel.DIAGONAL:
+			return _facings[1]
+		_:
+			return Routes.inbetween_facing(entry_facing(), exit_facing(), cel as Routes.Cel)
 
 
 func gaze_direction() -> Vector2:
-	return Routes.GAZE[_cel_facing(head_cel)]
+	var entry: Vector2 = Routes.GAZE[entry_facing()]
+	var exit: Vector2 = Routes.GAZE[exit_facing()]
+	return entry.rotated(entry.angle_to(exit) * (head_cel / 4.0))
 
 
 func _mirrors_body() -> bool:
@@ -393,14 +331,19 @@ func board_direction(direction: Vector2) -> Vector2:
 
 
 func head_eye_row() -> float:
+	if head_cel in [Cel.EARLY, Cel.LATE]:
+		return Art.SOCKETS[_cel_facing(head_cel)].y - HEAD_SOCKET.y + HEAD_EYE_ROWS[2]
+	var key := head_cel >> 1
 	if route == Routes.Id.RIGHT_DOWN:
-		return [47.0, 52.0, 66.0][head_cel]
+		return [47.0, 52.0, 66.0][key]
 	if route == Routes.Id.LEFT_DOWN:
-		return HEAD_EYE_ROWS[2 - head_cel]
-	return 47.0 if route == Routes.Id.DOWN_RIGHT and head_cel == 2 else HEAD_EYE_ROWS[head_cel]
+		return HEAD_EYE_ROWS[2 - key]
+	return 47.0 if route == Routes.Id.DOWN_RIGHT and head_cel == Cel.EXIT else HEAD_EYE_ROWS[key]
 
 
 func up_route_head_socket() -> Vector2:
+	if head_cel in [Cel.EARLY, Cel.LATE]:
+		return Art.SOCKETS[_cel_facing(head_cel)]
 	match _cel_facing(head_cel):
 		"up":
 			return Vector2(44, 51)
@@ -429,6 +372,8 @@ func set_shadow_visible(active: bool) -> void:
 
 func set_outline_visible(active: bool) -> void:
 	_outline.material = _body_outline if active else null
+	_bandana_ink.set_shader_parameter("draw_outline", active)
+	_tongue.set_outline_visible(active)
 
 
 func set_cream_visible(active: bool) -> void:

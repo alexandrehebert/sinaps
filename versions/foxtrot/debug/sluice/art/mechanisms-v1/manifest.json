@@ -1,0 +1,1393 @@
+{
+  "tile_size": 62,
+  "cell_canvas": [
+    176,
+    144
+  ],
+  "source_alpha_cutoff": 165,
+  "aperture_width": 88,
+  "frames": [
+    {
+      "id": "spikes-idle",
+      "label": "Spike grate \u00b7 Idle",
+      "section": "traps",
+      "region": [
+        0,
+        0,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        93,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "spikes-warning",
+      "label": "Spike grate \u00b7 Warning",
+      "section": "traps",
+      "region": [
+        176,
+        0,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        90,
+        116,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "spikes-active",
+      "label": "Spike grate \u00b7 Active",
+      "section": "traps",
+      "region": [
+        352,
+        0,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        87,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "spikes-retreat",
+      "label": "Spike grate \u00b7 Retreat",
+      "section": "traps",
+      "region": [
+        528,
+        0,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        93,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "briar-idle",
+      "label": "Snapping briar \u00b7 Idle",
+      "section": "traps",
+      "region": [
+        0,
+        144,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        60,
+        79,
+        116,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "briar-warning",
+      "label": "Snapping briar \u00b7 Warning",
+      "section": "traps",
+      "region": [
+        176,
+        144,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        60,
+        77,
+        116,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "briar-active",
+      "label": "Snapping briar \u00b7 Active",
+      "section": "traps",
+      "region": [
+        352,
+        144,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        60,
+        69,
+        116,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "briar-retreat",
+      "label": "Snapping briar \u00b7 Retreat",
+      "section": "traps",
+      "region": [
+        528,
+        144,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        60,
+        78,
+        116,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "steam-idle",
+      "label": "Steam vent \u00b7 Idle",
+      "section": "traps",
+      "region": [
+        0,
+        288,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        62,
+        91,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "steam-warning",
+      "label": "Steam vent \u00b7 Warning",
+      "section": "traps",
+      "region": [
+        176,
+        288,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        62,
+        84,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "steam-active",
+      "label": "Steam vent \u00b7 Active",
+      "section": "traps",
+      "region": [
+        352,
+        288,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        64,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "steam-retreat",
+      "label": "Steam vent \u00b7 Retreat",
+      "section": "traps",
+      "region": [
+        528,
+        288,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        62,
+        80,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "teal-waygate-1",
+      "label": "Teal circle \u00b7 Dormant",
+      "section": "portals",
+      "region": [
+        0,
+        432,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        14,
+        10,
+        162,
+        129
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "teal-waygate-2",
+      "label": "Teal circle \u00b7 Charging",
+      "section": "portals",
+      "region": [
+        176,
+        432,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        14,
+        10,
+        162,
+        129
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "teal-waygate-3",
+      "label": "Teal circle \u00b7 Open",
+      "section": "portals",
+      "region": [
+        352,
+        432,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        14,
+        10,
+        162,
+        129
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "teal-waygate-4",
+      "label": "Teal circle \u00b7 Open alternate",
+      "section": "portals",
+      "region": [
+        528,
+        432,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        14,
+        10,
+        162,
+        129
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "ember-waygate-1",
+      "label": "Ember triangle \u00b7 Dormant",
+      "section": "portals",
+      "region": [
+        0,
+        576,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        8,
+        7,
+        166,
+        128
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "ember-waygate-2",
+      "label": "Ember triangle \u00b7 Charging",
+      "section": "portals",
+      "region": [
+        176,
+        576,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        8,
+        7,
+        166,
+        128
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "ember-waygate-3",
+      "label": "Ember triangle \u00b7 Open",
+      "section": "portals",
+      "region": [
+        352,
+        576,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        8,
+        7,
+        166,
+        128
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "ember-waygate-4",
+      "label": "Ember triangle \u00b7 Open alternate",
+      "section": "portals",
+      "region": [
+        528,
+        576,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        8,
+        7,
+        166,
+        128
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "campaign-exit-1",
+      "label": "Campaign exit \u00b7 Locked",
+      "section": "portals",
+      "region": [
+        0,
+        720,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        12,
+        5,
+        164,
+        129
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "campaign-exit-2",
+      "label": "Campaign exit \u00b7 Unlocking",
+      "section": "portals",
+      "region": [
+        176,
+        720,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        12,
+        5,
+        164,
+        129
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "campaign-exit-3",
+      "label": "Campaign exit \u00b7 Open",
+      "section": "portals",
+      "region": [
+        352,
+        720,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        12,
+        5,
+        164,
+        129
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "campaign-exit-4",
+      "label": "Campaign exit \u00b7 Open lit",
+      "section": "portals",
+      "region": [
+        528,
+        720,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        12,
+        5,
+        164,
+        129
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "plate-raised",
+      "label": "Plate raised",
+      "section": "controls",
+      "region": [
+        0,
+        864,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        83,
+        115,
+        132
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "plate-held",
+      "label": "Plate held",
+      "section": "controls",
+      "region": [
+        176,
+        864,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        62,
+        85,
+        115,
+        132
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "toggle-off",
+      "label": "Diamond switch off",
+      "section": "controls",
+      "region": [
+        352,
+        864,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        83,
+        115,
+        132
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "toggle-on",
+      "label": "Diamond switch on",
+      "section": "controls",
+      "region": [
+        528,
+        864,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        62,
+        83,
+        115,
+        132
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "gate-closed",
+      "label": "Diamond gate barred",
+      "section": "controls",
+      "region": [
+        0,
+        1008,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        13,
+        40,
+        162,
+        117
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "gate-open",
+      "label": "Diamond gate clear",
+      "section": "controls",
+      "region": [
+        176,
+        1008,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        13,
+        31,
+        162,
+        117
+      ],
+      "placement_cells": [
+        3,
+        2
+      ],
+      "threshold": {
+        "y": 112,
+        "opening": [
+          44,
+          132
+        ],
+        "front": [
+          0,
+          112,
+          176,
+          32
+        ]
+      }
+    },
+    {
+      "id": "bridge-folded",
+      "label": "Bridge folded",
+      "section": "controls",
+      "region": [
+        352,
+        1008,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        66,
+        116,
+        129
+      ],
+      "placement_cells": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "bridge-deployed",
+      "label": "Bridge deployed",
+      "section": "controls",
+      "region": [
+        528,
+        1008,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        63,
+        18,
+        114,
+        129
+      ],
+      "placement_cells": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "groove-clear",
+      "label": "Rolling groove clear",
+      "section": "controls",
+      "region": [
+        0,
+        1152,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        40,
+        83,
+        136,
+        133
+      ],
+      "placement_cells": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "groove-boulder",
+      "label": "Boulder in groove",
+      "section": "controls",
+      "region": [
+        176,
+        1152,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        40,
+        80,
+        136,
+        133
+      ],
+      "placement_cells": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "lock-closed",
+      "label": "Sluice lock shut",
+      "section": "controls",
+      "region": [
+        352,
+        1152,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        59,
+        79,
+        118,
+        133
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "lock-open",
+      "label": "Sluice lock open",
+      "section": "controls",
+      "region": [
+        528,
+        1152,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        59,
+        79,
+        118,
+        133
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "barrier",
+      "label": "Sandstone barrier",
+      "section": "scenery",
+      "region": [
+        0,
+        1296,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        90,
+        116,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "wall",
+      "label": "Mossy wall",
+      "section": "scenery",
+      "region": [
+        176,
+        1296,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        47,
+        89,
+        130,
+        131
+      ],
+      "placement_cells": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "lantern",
+      "label": "Lantern plinth",
+      "section": "scenery",
+      "region": [
+        352,
+        1296,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        67,
+        70,
+        110,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "drain",
+      "label": "Drain cover",
+      "section": "scenery",
+      "region": [
+        528,
+        1296,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        62,
+        86,
+        114,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "corner-post",
+      "label": "Corner post",
+      "section": "scenery",
+      "region": [
+        0,
+        1440,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        69,
+        69,
+        108,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "reeds",
+      "label": "Reed planter",
+      "section": "scenery",
+      "region": [
+        176,
+        1440,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        66,
+        77,
+        110,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "rubble",
+      "label": "Rubble",
+      "section": "scenery",
+      "region": [
+        352,
+        1440,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        88,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "basin",
+      "label": "Water basin",
+      "section": "scenery",
+      "region": [
+        528,
+        1440,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        61,
+        87,
+        116,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "marker",
+      "label": "Trail marker",
+      "section": "scenery",
+      "region": [
+        0,
+        1584,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        68,
+        93,
+        108,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "label": "Checkpoint shrine",
+      "section": "scenery",
+      "region": [
+        176,
+        1584,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        62,
+        77,
+        115,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "key",
+      "label": "Brass key",
+      "section": "scenery",
+      "region": [
+        352,
+        1584,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        69,
+        102,
+        107,
+        121
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "chest",
+      "label": "Supply chest",
+      "section": "scenery",
+      "region": [
+        528,
+        1584,
+        176,
+        144
+      ],
+      "anchor": [
+        88,
+        112
+      ],
+      "art_bounds": [
+        60,
+        89,
+        117,
+        131
+      ],
+      "placement_cells": [
+        1,
+        1
+      ]
+    }
+  ]
+}

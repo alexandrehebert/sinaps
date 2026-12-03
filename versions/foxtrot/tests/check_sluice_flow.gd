@@ -26,6 +26,8 @@ func _run() -> void:
 		if route == Routes.Id.DOWN_LEFT:
 			if not await _check_layers():
 				return
+			_check_movement_picker()
+			_check_wobble_picker()
 			_press(KEY_R)
 		_press(KEY_BRACKETRIGHT)
 		_require(current_scene.get("_play_frame") == 1, "Debug must step a frame.")
@@ -54,6 +56,7 @@ func _run() -> void:
 	game_button.pressed.emit()
 	if not await _wait_for_scene(SceneFlow.PLAYER_SCENE):
 		return
+	_require(current_scene.get_node_or_null("Movement") == null, "The smaller Game window must omit the Debug movement menu.")
 	_press(KEY_RIGHT)
 	_require(current_scene.session.phase == current_scene.session.Phase.RUNNING, "Game must start continuous steering.")
 	_press(KEY_F1)
@@ -82,9 +85,83 @@ func _check_steering(game: Node, turn: Dictionary) -> void:
 			cels.append(game.renderer.head_cel)
 		if game.has_finished():
 			break
-	_require(cels == [0, 1, 2] and game.tail_clear, "Steering must show each head cel and clear the tail.")
+	var expected := [Routes.Cel.ENTRY, Routes.Cel.EARLY, Routes.Cel.DIAGONAL, Routes.Cel.LATE, Routes.Cel.EXIT]
+	_require(cels == expected and game.tail_clear, "Steering must show each head cel and clear the tail.")
 	game.seek_frame(40)
-	_require(game.current_frame() == 40 and game.renderer.head_cel == 1 and not game.moving, "Seeking must pause on the diagonal.")
+	_require(game.current_frame() == 40 and game.renderer.head_cel == Routes.Cel.DIAGONAL and not game.moving, "Seeking must pause on the diagonal.")
+
+
+func _check_movement_picker() -> void:
+	var menu := current_scene.find_child("Movement", true, false) as OptionButton
+	if menu == null or menu.item_count != 3:
+		_fail("Debug playback must offer all three movement modes.")
+		return
+	var timeline := current_scene.find_child("PlaybackFrame", true, false) as HSlider
+	var preview := current_scene.get_node("Preview")
+	timeline.value = 0
+	var start: Vector2 = preview.game.renderer.pose.ground
+	timeline.value = 15
+	var smooth: Vector2 = preview.game.renderer.pose.ground
+	menu.select(1)
+	menu.item_selected.emit(1)
+	var quick: Vector2 = preview.game.renderer.pose.ground
+	_require(quick.distance_to(start) > smooth.distance_to(start), "Quick glide must lead smooth glide.")
+	timeline.value = 17
+	var early_travel := quick.distance_to(preview.game.renderer.pose.ground)
+	timeline.value = 28
+	var near_end: Vector2 = preview.game.renderer.pose.ground
+	timeline.value = 30
+	var late: Vector2 = preview.game.renderer.pose.ground
+	var late_travel := near_end.distance_to(late)
+	_require(late_travel > 0.0 and late_travel < early_travel, "Quick glide must slow down while still moving.")
+	menu.select(2)
+	menu.item_selected.emit(2)
+	_require(timeline.value == 30 and start.is_equal_approx(preview.game.renderer.pose.ground),
+		"Hard snap must hold the pose without changing the current frame.")
+	timeline.value = 32
+	_require(start.distance_to(preview.game.renderer.pose.ground) > start.distance_to(late),
+		"Hard snap must land at the next step.")
+	menu.select(0)
+	menu.item_selected.emit(0)
+
+
+func _check_wobble_picker() -> void:
+	var menu := current_scene.find_child("Wobble", true, false) as OptionButton
+	if menu == null or menu.item_count != 3:
+		_fail("Debug playback must offer Off, Smooth, and Retro wobble.")
+		return
+	var timeline := current_scene.find_child("PlaybackFrame", true, false) as HSlider
+	var renderer: Node = current_scene.get_node("Preview").game.renderer
+	timeline.value = 25
+	var ground: Vector2 = renderer.pose.ground
+	var retro: Vector2 = renderer.pose.tail
+	var cloth: Vector2 = renderer._bandana_material.get_shader_parameter("cloth_flutter")
+	menu.select(0)
+	menu.item_selected.emit(0)
+	var rail_tail: Vector2 = renderer.pose.tail
+	_require(ground.is_equal_approx(renderer.pose.ground) and timeline.value == 25,
+		"Changing wobble must preserve travel and the current frame.")
+	_require(not retro.is_equal_approx(rail_tail) and not cloth.is_zero_approx(),
+		"Retro must move the tail and the bandana.")
+	menu.select(2)
+	menu.item_selected.emit(2)
+	timeline.value = 26
+	var same_cloth: Vector2 = renderer._bandana_material.get_shader_parameter("cloth_flutter")
+	var held_offset: Vector2 = renderer.pose.tail - retro
+	var travel: Vector2 = renderer.pose.ground - ground
+	_require(not travel.is_zero_approx() and held_offset.is_equal_approx(travel) and same_cloth == cloth,
+		"Retro must hold the secondary pose while the snake glides.")
+	timeline.value = 31
+	var next_cloth: Vector2 = renderer._bandana_material.get_shader_parameter("cloth_flutter")
+	_require(next_cloth != cloth, "Retro must advance to the next held pose.")
+	menu.select(1)
+	menu.item_selected.emit(1)
+	var smooth_cloth: Vector2 = renderer._bandana_material.get_shader_parameter("cloth_flutter")
+	timeline.value = 32
+	_require(renderer._bandana_material.get_shader_parameter("cloth_flutter") != smooth_cloth,
+		"Smooth wobble must update between consecutive frames.")
+	menu.select(2)
+	menu.item_selected.emit(2)
 
 
 func _check_layers() -> bool:

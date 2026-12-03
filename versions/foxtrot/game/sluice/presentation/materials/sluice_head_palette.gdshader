@@ -3,8 +3,10 @@ render_mode unshaded;
 
 uniform sampler2D bandana_shades : filter_nearest, repeat_disable;
 uniform vec4 bandana_color : source_color = vec4(0.88, 0.57, 0.22, 1.0);
-const vec4 INK = vec4(0.0745, 0.0824, 0.0627, 1.0);
-const int OUTLINE_WIDTH = 3;
+uniform bool ink_skin = false;
+uniform vec2 cloth_tip = vec2(0.0);
+uniform vec2 cloth_flutter = vec2(0.0);
+const vec4 SKIN_INK = vec4(0.1176, 0.1333, 0.0980, 1.0);
 
 float coverage(sampler2D paint, vec2 point) {
 	if (any(lessThan(point, vec2(0.0))) || any(greaterThanEqual(point, vec2(1.0)))) {
@@ -27,20 +29,22 @@ bool is_outline(sampler2D paint, vec2 uv, vec2 texel, int radius) {
 }
 
 void fragment() {
-	vec4 paint = texture(TEXTURE, UV);
+	vec2 paint_uv = UV;
+	if (!ink_skin && cloth_flutter != vec2(0.0)) {
+		vec2 from_tip = UV / TEXTURE_PIXEL_SIZE - cloth_tip;
+		float flex = smoothstep(-28.0, -2.0, from_tip.y);
+		flex *= 1.0 - smoothstep(10.0, 24.0, abs(from_tip.x));
+		paint_uv -= cloth_flutter * flex * TEXTURE_PIXEL_SIZE;
+	}
+	vec4 paint = texture(TEXTURE, paint_uv);
 	if (paint.a < 0.5) {
 		COLOR = vec4(0.0);
+	} else if (ink_skin) {
+		// Ink the head before it covers the body in the shared silhouette.
+		COLOR = is_outline(TEXTURE, UV, TEXTURE_PIXEL_SIZE, 2) ? SKIN_INK : paint;
 	} else {
-		vec4 cloth = texture(bandana_shades, UV);
+		vec4 cloth = texture(bandana_shades, paint_uv);
 		vec3 fill = cloth.a > 0.5 ? bandana_color.rgb * (cloth.r * 255.0 / 128.0) : paint.rgb;
-		// The optional mask overrides rim coverage for an authored cloth edge.
-		// Otherwise the same native outline follows the entire silhouette.
-		bool edge = cloth.g > 0.5 ? cloth.b > 0.5
-			: is_outline(TEXTURE, UV, TEXTURE_PIXEL_SIZE, OUTLINE_WIDTH);
-		if (edge) {
-			COLOR = INK;
-		} else {
-			COLOR = vec4(fill, 1.0);
-		}
+		COLOR = vec4(fill, 1.0);
 	}
 }

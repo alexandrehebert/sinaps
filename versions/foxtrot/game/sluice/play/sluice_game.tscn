@@ -1,8 +1,16 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://game/sluice/play/sluice_game.gd" id="1"]
 [ext_resource type="Script" path="res://game/sluice/play/session_snake.gd" id="2"]
 [ext_resource type="Script" path="res://game/sluice/play/session_body.gd" id="3"]
+[ext_resource type="Script" path="res://game/sluice/presentation/sluice_tongue.gd" id="4"]
+[ext_resource type="Material" path="res://game/sluice/presentation/materials/sluice_tongue_ink.tres" id="5"]
+[ext_resource type="Shader" path="res://game/sluice/presentation/materials/sluice_outline.gdshader" id="6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_forage"]
+resource_local_to_scene = true
+shader = ExtResource("6")
+shader_parameter/source_body_ink = true
 
 [node name="FoxtrotGame" type="Node2D"]
 texture_filter = 1
@@ -34,10 +42,24 @@ offset_right = 511.0
 offset_bottom = 533.0
 mouse_filter = 2
 
+[node name="ForageOutline" type="CanvasGroup" parent="Board"]
+material = SubResource("ShaderMaterial_forage")
+fit_margin = 3.0
+
+[node name="Forage" type="Sprite2D" parent="Board/ForageOutline"]
+region_enabled = true
+
 [node name="Snake" type="Node2D" parent="Board"]
 script = ExtResource("2")
 
 [node name="Shadow" type="Polygon2D" parent="Board/Snake"]
+
+[node name="TongueOutline" type="CanvasGroup" parent="Board/Snake"]
+material = ExtResource("5")
+fit_margin = 4.0
+
+[node name="Tongue" type="Sprite2D" parent="Board/Snake/TongueOutline"]
+script = ExtResource("4")
 
 [node name="Outline" type="CanvasGroup" parent="Board/Snake"]
 fit_margin = 3.0
@@ -49,7 +71,11 @@ script = ExtResource("3")
 [node name="Head" type="Sprite2D" parent="Board/Snake/Outline"]
 centered = false
 
-[node name="Bandana" type="Sprite2D" parent="Board/Snake"]
+[node name="BandanaOutline" type="CanvasGroup" parent="Board/Snake"]
+fit_margin = 3.0
+clear_margin = 4.0
+
+[node name="Bandana" type="Sprite2D" parent="Board/Snake/BandanaOutline"]
 centered = false
 
 [node name="Status" type="Label" parent="."]

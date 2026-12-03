@@ -13,6 +13,8 @@ enum Id {
 	UP_RIGHT = 7,
 }
 
+enum Cel { ENTRY, EARLY, DIAGONAL, LATE, EXIT }
+
 const DIAGONAL_START := 0.25
 const EXIT_START := 0.625
 const ROUTES := {
@@ -56,6 +58,15 @@ const GAZE := {
 	"down-left": Vector2(-0.70710678, 0.70710678),
 	"down-right": Vector2(0.70710678, 0.70710678),
 }
+
+
+static func inbetween_facing(entry: String, exit: String, cel: Cel) -> String:
+	# Both directions through a quadrant share its profile-side and vertical-side art.
+	var horizontal_entry := entry in ["left", "right"]
+	var horizontal := entry if horizontal_entry else exit
+	var vertical := exit if horizontal_entry else entry
+	var near_profile := (cel == Cel.EARLY) == horizontal_entry
+	return "%s-%s-%s" % [horizontal, vertical, "early" if near_profile else "late"]
 
 
 static func title(turn: Dictionary) -> String:

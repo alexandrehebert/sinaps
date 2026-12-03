@@ -4,6 +4,8 @@ extends SceneTree
 const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const Session := preload("res://game/sluice/play/sluice_session.gd")
 const Game := preload("res://game/sluice/play/sluice_game.gd")
+const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
+const Steering := preload("res://game/sluice/sluice_turn_input.gd")
 const STEP := 1.0 / Session.STEPS_PER_SECOND
 
 var _failed := false
@@ -44,7 +46,18 @@ func _run() -> void:
 		"The straight body must repeat its painted diamonds every 49 native pixels.")
 
 	_press(KEY_D)
-	game.step(STEP)
+	var start_head := session.head_station()
+	var start_tail := session.tail_station()
+	game.step(STEP * 0.25)
+	var early_travel := session.head_station() - start_head
+	_check(is_equal_approx(early_travel, Session.CELL_SIZE * 0.34375)
+		and is_equal_approx(session.tail_station() - start_tail, early_travel),
+		"Game must default to Quick glide for both the head and tail.")
+	game.step(STEP * 0.5)
+	var late_start := session.head_station()
+	game.step(STEP * 0.25)
+	_check(is_equal_approx(session.head_station() - late_start, Session.CELL_SIZE * 0.15625),
+		"Quick glide must ease into the next tile.")
 	_check(session.cells[0] == Vector2i(4, 5), "WASD must start play on the same board.")
 	var tail_before_food := session.tail_station()
 	game.step(STEP)
@@ -57,9 +70,18 @@ func _run() -> void:
 
 	# Fix the next fruit away from the test path after checking random placement.
 	session.fruit = Vector2i(6, 2)
+	var head := snake.get_node("Outline/Head") as Sprite2D
+	var bandana := snake.get_node("BandanaOutline/Bandana") as Sprite2D
+	var before_turn := session.head_station()
 	_press(KEY_UP)
+	_check(snake._facing == "right-up-early" and head.transform.is_equal_approx(bandana.transform)
+		and session.head_station() == before_turn,
+		"Steering up must immediately show the first Right to Up drawing.")
 	_press(KEY_LEFT)
-	game.step(STEP * 0.5)
+	_check(snake._facing == "right-up-early", "A second queued turn must keep the first drawing.")
+	var corner_midpoint := _quick_time_at(0.5)
+	game.step(corner_midpoint)
+	_check(snake._facing == "up-right", "The first drawing must lead into the registered diagonal.")
 	_check(session.direction_at(session.head_station()).is_equal_approx(Vector2(1, -1).normalized()),
 		"The head must follow the arc through the first corner.")
 	var midway := session.head_station()
@@ -68,7 +90,7 @@ func _run() -> void:
 	_check(session.phase == Session.Phase.PAUSED and session.head_station() == midway,
 		"Pause must freeze the snake inside the corner.")
 	_press(KEY_SPACE)
-	game.step(STEP * 1.5)
+	game.step(STEP * 2.0 - corner_midpoint)
 	_check(session.cells[0] == Vector2i(4, 4) and session.heading == Vector2i.LEFT,
 		"The second queued turn must follow the first without a scene change.")
 	_check(current_scene == game and game.session == session and game.snake == snake,
@@ -102,6 +124,22 @@ func _run() -> void:
 	_check(current_scene == game and game.snake == snake, "Restart and collisions must not reload the scene.")
 
 	_press(KEY_R)
+	_press(KEY_D)
+	game.step(STEP * 0.5)
+	var approach := session.head_station()
+	var profile_texture := head.texture
+	_press(KEY_S)
+	_check(head.texture != profile_texture and snake._facing == "right-down-early"
+		and session.head_station() == approach,
+		"Down must immediately show the first Right to Down drawing before the snake moves.")
+	game.step(STEP * 0.5)
+	_check(snake._facing == "right-down-early", "The first drawing must hold through the straight approach.")
+	var down_cels := ["right-down-early", "down-right", "right-down-late", "down"]
+	for index in down_cels.size():
+		game.step(_quick_time_at((index + 1) * 0.25) - _quick_time_at(index * 0.25))
+		_check(snake._facing == down_cels[index], "Right to Down must show %s in sequence." % down_cels[index])
+	_check_all_turn_cels(game)
+	_press(KEY_R)
 	_press(KEY_S)
 	game.set_physics_process(true)
 	for tick in range(5):
@@ -120,7 +158,7 @@ func _run() -> void:
 	_check(game._forage_frame() == Vector2i(0, 3), "The scarab must spawn in its resting pose.")
 	# Keep the test pickup away from the snake so only its poses change the crop.
 	session.fruit = Vector2i(4, 2)
-	game.queue_redraw()
+	game._refresh_forage()
 	var resting := await _pickup_pixels(game)
 	game.step(game.INSECT_POSE_SECONDS * 2.1)
 	var walking := await _pickup_pixels(game)
@@ -135,10 +173,10 @@ func _run() -> void:
 	session.score = 7
 	session.fruit = Vector2i.ZERO
 	game._forage_time = game.INSECT_POSE_SECONDS * 2.1
-	game.queue_redraw()
+	game._refresh_forage()
 	var with_moth := await _pickup_pixels(game)
 	session.fruit = Session.NO_FRUIT
-	game.queue_redraw()
+	game._refresh_forage()
 	var without_moth := await _viewport_pixels()
 	var board := game.get_node("Board") as Control
 	var board_origin := Vector2i(board.position)
@@ -148,9 +186,136 @@ func _run() -> void:
 	_check(with_moth.get_data() != plain_cel.get_data(), "The open moth must remain visible at the edge.")
 	_check(with_moth.get_region(margin).get_data() == plain_cel.get_region(margin).get_data(),
 		"An oversized pickup must stay inside the outer board edge.")
+	await _check_head_overlap(game)
+	_check_late_steering(game)
 	if not _failed:
-		print("PASS: player pack verified turns, growth, collisions, restart, and animated forage.")
+		print("PASS: player pack verified turns, late steering, growth, collisions, restart, forage, and head overlap ink.")
 	quit(int(_failed))
+
+
+func _check_all_turn_cels(game: Game) -> void:
+	var head := game.snake.get_node("Outline/Head") as Sprite2D
+	var cloth := game.snake.get_node("BandanaOutline/Bandana") as Sprite2D
+	for route in Routes.ROUTES.values():
+		var entry: String = route.facings[0]
+		var exit: String = route.facings[2]
+		_press(KEY_R)
+		game.session.fruit = Session.NO_FRUIT
+		_press(KEY_RIGHT)
+		game.step(STEP * 2.0)
+		if entry == "left":
+			_press(KEY_UP)
+			game.step(STEP)
+		if entry != "right":
+			_press(Steering.DIRECTION_KEYS[entry])
+			game.step(STEP * 2.0)
+		_press(Steering.DIRECTION_KEYS[exit])
+		var cels := [
+			Routes.inbetween_facing(entry, exit, Routes.Cel.EARLY), route.facings[1],
+			Routes.inbetween_facing(entry, exit, Routes.Cel.LATE), exit,
+		]
+		for index in cels.size():
+			game.step(_quick_time_at((index + 1) * 0.25) - _quick_time_at(index * 0.25))
+			_check(game.snake._facing == cels[index] and head.texture != null and cloth.texture != null,
+				"%s must render the head and bandana for %s." % [route.name, cels[index]])
+
+
+func _quick_time_at(distance_fraction: float) -> float:
+	# Invert the Quick glide curve to sample a specific position on the rail.
+	return STEP * (1.5 - sqrt(2.25 - 2.0 * distance_fraction))
+
+
+func _check_late_steering(game: Game) -> void:
+	var session := game.session
+	_press(KEY_R)
+	session.fruit = Vector2i(4, 5)
+	_press(KEY_RIGHT)
+	var start_tail := session.tail_station()
+	var late_press := _quick_time_at(0.18)
+	var midway := _quick_time_at(0.5)
+	game.step(late_press)
+	var station := session.head_station()
+	var ground := session.point_at(station)
+	_press(KEY_DOWN)
+	_check(session.point_at(station).is_equal_approx(ground)
+		and session.tail_station() == start_tail,
+		"A late turn must preserve the current rail position and tail position.")
+	_press(KEY_LEFT)
+	game.step(midway - late_press)
+	_check(session.direction_at(session.head_station()).is_equal_approx(Vector2(1, 1).normalized()),
+		"The head must travel through the tighter corner on the current step.")
+	game.step(STEP - midway)
+	_check(session.cells[0] == Vector2i(3, 6) and session.score == 0
+		and is_equal_approx(session.tail_station(), start_tail + Session.CELL_SIZE),
+		"A late turn must take the current corner and update the predicted pickup.")
+	game.step(STEP)
+	_check(session.cells[0] == Vector2i(2, 6), "The next queued turn must follow the late corner.")
+
+	_press(KEY_R)
+	session.fruit = Vector2i(3, 6)
+	_press(KEY_RIGHT)
+	game.step(late_press)
+	var moving_tail := session.tail_station()
+	_press(KEY_DOWN)
+	game.step(STEP - late_press)
+	_check(session.cells[0] == Vector2i(3, 6) and session.score == 1
+		and is_equal_approx(session.tail_station(), moving_tail),
+		"A late turn into food must grow without moving the tail backward.")
+	session.fruit = Session.NO_FRUIT
+	game.step(STEP)
+	_check(is_equal_approx(session.head_station() - session.tail_station(),
+		(session.cells.size() - 1) * Session.CELL_SIZE),
+		"After a late pickup, the rendered body must settle at the new grid length.")
+
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 0.5)
+	_press(KEY_DOWN)
+	game.step(STEP * 0.5)
+	_check(session.cells[0] == Vector2i(4, 5), "A press after the turn window must finish the straight step.")
+	game.step(STEP)
+	_check(session.cells[0] == Vector2i(4, 6), "A press after the turn window must take the next corner.")
+
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 4.0 + late_press)
+	_press(KEY_UP)
+	game.step(STEP - late_press)
+	_check(session.cells[0] == Vector2i(7, 4) and session.phase == Session.Phase.RUNNING,
+		"A turn within the window must still avoid the wall.")
+
+
+func _check_head_overlap(game: Game) -> void:
+	_press(KEY_R)
+	var moves: Array[Key] = [KEY_RIGHT, KEY_RIGHT, KEY_UP, KEY_LEFT, KEY_LEFT, KEY_LEFT, KEY_DOWN, KEY_RIGHT]
+	var pickups := {0: Session.FIRST_FRUIT, 1: Session.FIRST_FRUIT, 2: Vector2i(5, 4), 3: Vector2i(4, 4)}
+	# Grow into the upper row, then follow it east on the row immediately below.
+	for index in range(moves.size()):
+		game.session.fruit = pickups.get(index, Session.NO_FRUIT)
+		_press(moves[index])
+		game.step(STEP)
+	_check(game.session.cells[0] == Vector2i(3, 5) and game.session.phase == Session.Phase.RUNNING,
+		"The hairpin must place the head in front of the parallel body segment.")
+
+	var head := game.snake.get_node("Outline/Head") as Sprite2D
+	var crown := Vector2i(head.global_position) + Vector2i(98, 15)
+	var image := await _viewport_pixels()
+	var ink := Color8(30, 34, 25)
+	_check(image.get_pixelv(crown).is_equal_approx(ink)
+		and image.get_pixelv(crown + Vector2i.DOWN).is_equal_approx(ink)
+		and not image.get_pixelv(crown + Vector2i(0, 4)).is_equal_approx(ink),
+		"The crown must retain its two-pixel outline where the head covers the body.")
+	var body := game.snake.get_node("Outline/Body") as CanvasItem
+	head.hide()
+	var body_only := await _viewport_pixels()
+	body.hide()
+	var without_body := await _viewport_pixels()
+	body.show()
+	head.show()
+	_check(not body_only.get_pixelv(crown).is_equal_approx(without_body.get_pixelv(crown)),
+		"The sampled crown edge must overlap the painted trail.")
 
 
 func _pickup_pixels(game: Game) -> Image:
@@ -172,11 +337,16 @@ func _body_diamonds(game: Game) -> Array[int]:
 	var image := root.get_texture().get_image()
 	var board := game.get_node("Board") as Control
 	var tail: Vector2 = board.position + game.snake.pose.tail
-	var y := floori(tail.y) - 3
+	var centerline: PackedVector2Array = game.snake.pose.centerline
+	var length: float = game.snake.pose.length
 	var starts: Array[int] = []
 	var was_gold := false
 	# Sample the middle of the straight flank, beyond the tail taper and before the collar.
 	for offset in range(55, 141):
+		var section := float(offset) / length * (centerline.size() - 1)
+		var index := floori(section)
+		var center_y := lerpf(centerline[index].y, centerline[index + 1].y, section - index)
+		var y := floori(board.position.y + center_y) - 3
 		var pixel := image.get_pixel(floori(tail.x) + offset, y)
 		var is_gold := pixel.r8 >= 135 and pixel.r8 > pixel.g8 + 13 and pixel.r8 > pixel.b8 + 40
 		if is_gold and not was_gold:

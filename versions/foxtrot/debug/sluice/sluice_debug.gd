@@ -4,6 +4,7 @@ extends Control
 const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const Preview := preload("res://debug/sluice/sluice_debug_preview.gd")
+const Motion := preload("res://game/sluice/sluice_movement.gd")
 const DIFF_SHADER := preload("res://debug/sluice/sluice_debug_diff.gdshader")
 const ComparisonExport := preload("res://debug/sluice/sluice_comparison_export.gd")
 const Mode := Preview.Mode
@@ -29,6 +30,8 @@ var _view_picker: OptionButton
 var _layout_picker: OptionButton
 var _zoom_picker: OptionButton
 var _gain_picker: OptionButton
+var _movement_picker: OptionButton
+var _wobble_picker: OptionButton
 var _timeline: HSlider
 var _frame_label: Label
 var _status: Label
@@ -97,6 +100,9 @@ func _build_interface() -> void:
 	_text(transport, "Speed")
 	var speed_picker := _options(transport, ["⅛×", "¼×", "½×", "1×", "2×", "4×"], _select_speed)
 	speed_picker.select(3)
+	_movement_picker = _options(transport, Motion.LABELS, _select_movement)
+	_movement_picker.name = "Movement"
+	_movement_picker.tooltip_text = "Movement style for route playback. All styles use the selected speed."
 	_loop = _toggle(transport, "Loop", false, _ignore_toggle)
 	_timeline = HSlider.new()
 	_timeline.name = "PlaybackFrame"
@@ -124,9 +130,15 @@ func _build_interface() -> void:
 	_outline.tooltip_text = "Show the generated body and head outline"
 	_cream = _toggle(layers, "Cream", true, _toggle_layer)
 	_button(layers, "Reset layers", _reset_layers)
-	_spacer(layers)
-	_text(layers, "Diff gain")
-	_gain_picker = _options(layers, ["1×", "3×", "8×", "16×"], _select_gain)
+	var preview_settings := _row(_column)
+	_text(preview_settings, "Wobble")
+	_wobble_picker = _options(preview_settings, Preview.Wobble.LABELS, _select_wobble)
+	_wobble_picker.name = "Wobble"
+	_wobble_picker.select(_preview.wobble_mode)
+	_wobble_picker.tooltip_text = "Body, tail, and bandana motion. Retro holds each pose for several frames."
+	_spacer(preview_settings)
+	_text(preview_settings, "Diff gain")
+	_gain_picker = _options(preview_settings, ["1×", "3×", "8×", "16×"], _select_gain)
 	_gain_picker.select(1)
 
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -335,6 +347,8 @@ func _sync_transport() -> void:
 			_frame_label.text = "Frame %d / %d" % [frame, _preview.last_frame()]
 	_play_button.text = "Pause" if _playing else "Play"
 	_play_button.disabled = not _ready_to_render
+	_movement_picker.disabled = _mode != Mode.PLAY
+	_wobble_picker.disabled = _mode != Mode.PLAY
 
 
 func _show_status() -> void:
@@ -350,6 +364,14 @@ func _show_status() -> void:
 
 func _select_speed(index: int) -> void:
 	_speed = SPEEDS[index]
+
+
+func _select_movement(index: int) -> void:
+	_preview.set_movement(index as Motion.Mode)
+
+
+func _select_wobble(index: int) -> void:
+	_preview.set_wobble(index as Preview.Wobble.Mode)
 
 
 func _select_gain(index: int) -> void:

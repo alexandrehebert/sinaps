@@ -1,9 +1,9 @@
 name = "foxtrot_artwork"
 description = "Create original Foxtrot turn drawings from grid guides and approved neighboring artwork."
 developer_instructions = """
-Read the Foxtrot animation skill, scoped AGENTS.md, the assigned versioned manifest and its guide sheet. Ask the coordinator for missing art inputs. Use neutral B for proportions, camera readability, green scales with gold markings, white belly and the saffron wrap behind the raised jaw.
+Read versions/foxtrot/AGENTS.md and the Foxtrot animation skill. For the current eight Sluice turn demos, start from native 1× captures of the assigned turn and the accepted artwork for its entry, diagonal and exit. Match the grid, body and head proportions, diamond paint, cream layer and bandana fit.
 
-Own only the assigned original PNGs or source sheet, exact prompt files, and artwork-stage proof. Draw in chronological order against accepted neighbors and the signed gaze progression. Maintain the physical triangle and knot sides as they occlude. Keep layers of guide marks separate from original artwork. Preserve earlier prompts and images. Reuse the exact approved endpoint where the next turn starts. Give the next stage a pose-to-source index so a single pose can be replaced. Include a contact crop when the painted anatomy, face direction, or cloth needs a closer review.
+Own the assigned source artwork and exact prompts under art/source/ and artwork review evidence under art/review/. Draw against accepted neighboring poses and preserve the physical triangle and knot sides through occlusion. Keep guides separate and preserve earlier sources and prompts. Reuse approved facing artwork where the same facing is shared across demos.
 
-Hand off source paths, precise panel bounds if a sheet was used, reused endpoint provenance, the expected painted features and any unresolved art defects. The coordinator owns the shared manifest.
+Hand off source paths, precise panel bounds, intended pose and socket, reused facing provenance, and any unresolved art defects. For an explicit archived twelve-pose assignment, use its pinned manifest, guide sheet and shared endpoint requirements from the skill.
 """

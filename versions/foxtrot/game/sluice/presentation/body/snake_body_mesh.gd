@@ -3,6 +3,7 @@ extends Node2D
 
 const BODY_SHADER := preload("res://game/sluice/presentation/materials/snake_body_scales.gdshader")
 const FULL_ART_SHADER := preload("res://game/sluice/presentation/materials/sluice_full_body_art.gdshader")
+const Wobble := preload("res://game/sluice/presentation/body/snake_wobble.gd")
 const SOURCE_STRIP := Rect2i(161, 214, 80, 30)
 const LEFT_X := 91.0
 const RIGHT_X := 347.0
@@ -39,6 +40,7 @@ const SHADOW_DROP := 8.0
 
 var sample_count := SAMPLE_COUNT
 var repeat_body_paint := false
+var wobble := Wobble.new()
 var _skin: MeshInstance2D
 var _indices := PackedInt32Array()
 
@@ -115,11 +117,13 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 	var shadow_right := PackedVector2Array()
 	var centerline := PackedVector2Array()
 	var paint_length := 0.0
+	var previous_rail_center := Vector2.ZERO
 	for index in range(sample_count + 1):
 		var from_tail := length * float(index) / sample_count
 		var station := tail_cursor + from_tail
-		var center := _rail_point(station)
+		var rail_center := _rail_point(station)
 		var direction := _rail_tangent(station)
+		var center := rail_center + wobble.section_offset(direction, length - from_tail, from_tail)
 		var normal := Vector2(-direction.y, direction.x)
 		var taper := smoothstep(0.0, tail_taper_length, from_tail)
 		var neck := smoothstep(length - 25.0, length, from_tail)
@@ -158,9 +162,9 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		var west_facing := 1.0 if direction.x < 0.0 else 0.0
 		var orientation := Color(vertical, west_facing, 0.0, 1.0)
 		if use_full_body_paint:
-			if repeat_body_paint and not centerline.is_empty():
-				# Measure along the rendered trail so a bend keeps the same paint spacing.
-				paint_length += centerline[-1].distance_to(center)
+			if repeat_body_paint and index > 0:
+				# Follow the rail length so the scale pattern stays seated as the body sways.
+				paint_length += previous_rail_center.distance_to(rail_center)
 			var paint_u := paint_length if repeat_body_paint else from_tail / length
 			vertices_uv.append(Vector2(paint_u, 0.0))
 			vertices_uv.append(Vector2(paint_u, 1.0))
@@ -170,6 +174,7 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 			vertices_uv.append(Vector2((from_tail + flank_distance) / SOURCE_STRIP.size.x, 0.0))
 			vertices_uv.append(Vector2((from_tail - flank_distance) / SOURCE_STRIP.size.x, 1.0))
 		centerline.append(center)
+		previous_rail_center = rail_center
 		var first_edge := skin_center - cross_section
 		var second_edge := skin_center + cross_section + upper_rounding
 		var edge_offsets := _neck_edge_offsets(length - from_tail, head_center, forward,
@@ -272,7 +277,7 @@ func _seat_neck(vertices: PackedVector2Array, seat: Rect2, profile_weight: float
 	# Settle the shift before the tight shoulder so neighboring sections
 	# can enter the head without crossing.
 	var reach := clampf(42.0 + 1.35 * correction.length(), 48.0, 95.0)
-	var section_spacing := BODY_LENGTH / SAMPLE_COUNT
+	var section_spacing := _body_length() / sample_count
 	for section in range(ceili(reach / section_spacing), -1, -1):
 		var behind := float(section) * section_spacing
 		var weight := 1.0 - smoothstep(14.0, reach, behind)

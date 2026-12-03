@@ -15,8 +15,10 @@ Use **arrow keys** or **WASD** to start and steer, **Space** to pause, and **R**
 to restart. Collect fruit to score and grow. Hitting the wall or your body ends
 the run. Filling the board wins.
 
-The snake and its trail stay on the board as you chain turns. From a development
-launch, **F1** returns to Debug with the previously selected turn demo.
+The snake uses **Quick glide** in Game, moving faster at the start of each
+cell and easing into the next. The snake and its trail stay on the board as
+you chain turns. From a development launch, **F1** returns to Debug with the
+previously selected turn demo.
 
 ## Debug controls
 
@@ -35,9 +37,17 @@ these shortcuts to select a turn demo.
 | **4** | Up → Left |
 | **M** | Up → Right |
 
-- Playback supports all eight turns, pause, frame stepping, scrubbing,
+- All eight turns use five head poses through the quarter turn. Playback supports
+  pause, frame stepping, scrubbing,
   looping, and speeds from **⅛×** to **4×**. Use **Space**, **[**, **]** and
   **R** for playback, stepping, and reset.
+- The movement menu beside **Speed** switches between **Smooth glide**,
+  **Quick glide**, and **Hard snap** at the current playback frame. Quick
+  glide slows near the end of each step while staying in motion.
+- In Playback, **Wobble** offers **Off**, **Smooth**, and **Retro**. Retro
+  opens by default and holds each body, tail, and bandana pose for several
+  frames. Use the movement menu independently to change how the snake travels
+  along the route.
 - **1**, **3** and **2** open the registered entry, 45° and exit comparisons.
   **P** returns to the playback frame. Choose four panels or a side-by-side
   view, adjust diff gain and zoom, and click any panel to inspect a pixel.
@@ -49,6 +59,9 @@ these shortcuts to select a turn demo.
   over to the PNG.
 
 ## Capture and review the current artwork
+
+The [five-pose sheets](art/review/sluice-turn-inbetweens-v1/README.md) show all
+eight turns in Godot with the bandana visible and hidden.
 
 Select the turn in Debug and press **1** for entry, **3** for the 45° pose, or
 **2** for exit. Each comparison includes the reference artwork, static
@@ -62,13 +75,23 @@ head socket, body dimensions, olive-and-diamond paint and separate cream
 layer as the basis. The [turn refinement record](animation/source-turn-refinement.md)
 documents the texture, collar, outline, shadow, and cream layer.
 
-For a complete guided review, create an output directory and run
-`versions/foxtrot/tools/Launch-foxtrot.command --script res://tools/capture_source_milestone.gd -- /absolute/output/directory`.
-Use a route name such as `up-left` or `down-right` as the optional Godot
-argument. With no route argument, Godot captures Down → Left. The earlier
-`right` argument still selects Down → Right. Then run
-`python3 versions/foxtrot/tools/compose_source_turn_review.py /absolute/output/directory --route down-left`
-with the same route name.
+From the repository root, capture one turn per output directory using the
+[shared Godot launch rule](../../AGENTS.md#version-specific-verification).
+Pass the same route ID to the capture and the compositor. The capture records
+native entry, 45° and exit panels and the steered turn through tail clearance.
+The compositor uses Pillow 10.1 or newer to build the four-panel comparison sheets.
+
+```sh
+route=down-left
+output="$(mktemp -d "/tmp/foxtrot-${route}.XXXXXX")"
+versions/foxtrot/tools/Launch-foxtrot.command --script res://tools/capture_source_milestone.gd -- "$output" "$route" &&
+  python3 versions/foxtrot/tools/compose_source_turn_review.py "$output" --route "$route"
+```
+
+Route IDs are `down-left`, `down-right`, `right-down`, `left-down`,
+`left-up`, `right-up`, `up-left`, and `up-right`. Check
+`versions/foxtrot/.godot/logs/foxtrot.log` and review the native panels and
+playback before reporting the result.
 
 [The route catalog](game/sluice/sluice_turn_routes.gd) defines stable route IDs,
 CLI names, and head facings. [Scene navigation](game/sluice/sluice_scene_flow.gd)
@@ -123,6 +146,12 @@ artwork registration, body shape, shadow, cream, and tail clearance.
 
 ## Artwork and player package
 
+The [Foxtrot art direction](art/ART-DIRECTION.md) records the visual language
+and native grid proportions. Open the [mechanism art gallery](debug/sluice/mechanisms/sluice_mechanism_art.tscn)
+with **F6** to inspect the trap states, waygates, floor buttons and scenery.
+Use **Left / Right** to change pages. The [artwork review](art/review/sluice-mechanisms-v1/README.md)
+includes the captures and packing instructions.
+
 - `game/sluice/art/` contains the live board, body paint, and registered head layers.
 - `debug/sluice/art/` contains the source, static, and diagonal comparison plates.
 - `archive/art/runtime/` contains the assets for historical scenes and their preparation tools.
@@ -146,6 +175,32 @@ Run the PCK with a compatible Godot runtime. For an isolated smoke check, pass
 verifies the scene and snake stay in place, and exercises fruit, growth, pause,
 restart, and collisions. A standalone application requires the matching Godot
 export templates and platform packaging.
+
+## Web playtest
+
+The **Foxtrot Web** export opens the same continuous board in a desktop
+browser. It uses keyboard controls and requires WebAssembly and WebGL 2.
+The single-threaded build runs on static hosting such as GitHub Pages.
+
+With Godot 4.6.3 and its matching export templates installed, build and serve
+the site from the repository root. Run the build outside the restricted sandbox.
+Use a fresh output directory every time.
+
+```sh
+preview="$(mktemp -d /tmp/sinaps-web.XXXXXX)"
+versions/foxtrot/tools/build-pages.sh "$preview/sinaps"
+python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
+```
+
+Visit [the local Foxtrot build](http://127.0.0.1:8000/sinaps/foxtrot/), or open
+`/sinaps/` to follow the redirect to the current version.
+
+The [Pages workflow](../../.github/workflows/deploy-pages.yml) publishes the
+site after a push to `master` and also supports a manual run on that branch.
+In the repository's **Settings → Pages**, set the build source to
+**GitHub Actions**. Share the [Foxtrot URL](https://alexandrehebert.github.io/sinaps/foxtrot/)
+after the first successful deployment. The Pages root points to Foxtrot, the
+only version included in the site.
 
 ## Archive
 

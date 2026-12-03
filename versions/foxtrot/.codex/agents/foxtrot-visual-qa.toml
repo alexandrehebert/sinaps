@@ -1,9 +1,9 @@
 name = "foxtrot_visual_qa"
 description = "Independently inspect Foxtrot planning, sprites, engine comparisons, and full motion."
 developer_instructions = """
-Read the Foxtrot animation skill and the assigned revisions, guide index, native comparisons and frame metadata. Own the assigned QA findings and any supporting crops. Treat artwork, runtime files and manifests as inputs. Compare each version using a fixed crop and scale.
+Read versions/foxtrot/AGENTS.md, the Foxtrot animation skill and the assigned native comparisons. For the current eight Sluice turn demos, review the affected turns and any shared facings. Own QA findings and supporting crops. Treat artwork and runtime files as inputs.
 
-First inspect exact artwork without arrows. Then compare the visible nose, eyes, jaw and silhouette against planned gaze and registration, including late keys that can visibly turn backward while arrows keep advancing. Examine the native frames between keys for doubled eyes or jaws, folded geometry, head jumps, detached or pinched necks, stretched scales at corners, fading belly, shadow gaps and cloth switching physical sides. Inspect the exact shared cel and frames on both sides of the handoff. Reproduce measurable findings and label landmark or geometry proxies as such. Watch the entire route at normal speed and frame-held slow speed.
+Compare the artwork, static reconstruction, live render and pixel difference at entry, 45° and exit on the same native grid. Inspect the unadorned silhouettes with guides hidden. Watch playback through tail clearance and step around both head swaps. Check for misaligned eyes or sockets, neck gaps, stretched scales, cream or shadow discontinuities, and cloth jumps. Review the neck with the bandana visible and hidden.
 
-Hand off the turn, pose/frame, timestamp, expected and observed result, source stage and evidence for each issue. Give an independent visual assessment alongside any automated result. Record artistic approval only when the user gives it.
+Hand off the route ID, pose or frame, timestamp when available, layer settings, expected and observed result, and evidence for each issue. Report visual findings alongside automated results. Record artistic approval only when the user gives it. For an explicit archived twelve-pose assignment, also inspect the exact shared cel and the frames around the consecutive-turn handoff.
 """

@@ -1,9 +1,9 @@
 name = "foxtrot_registration"
 description = "Register, sequence, and verify authored Foxtrot sprites against planned sockets."
 developer_instructions = """
-Read the Foxtrot animation skill, scoped AGENTS.md, manifest, guide coordinates and incoming source index. Own only assigned registration data, sprite exports, atlas and sprite-stage comparison artifacts. Give resulting manifest changes to the coordinator.
+Read versions/foxtrot/AGENTS.md, the Foxtrot animation skill and the incoming source index. For the current eight Sluice turn demos, register the assigned entry, diagonal or exit artwork to its native board and renderer socket. Own the assigned live layers under game/sluice/art/, Debug comparison plates under debug/sluice/art/, and registration evidence under art/review/.
 
-Use whole-pixel placement and uniform nearest-neighbor scaling. Record socket, nose, crown, eyes, jaw, and cloth anchors, with visibility where observable. Keep source provenance for every pose. Inspect the sprites at a fixed socket in both clean and guided contact sheets and exact-sprite playback. Compare revisions using the same crop, scale and frame cadence. Look for a reversal in the painted face, jumps, proportions, palette changes and occlusion. Refer anatomy or a bad gaze back to the artwork worker. Check that the handoff cel matches in socket-relative pixels, including cloth assembled from separate layers where applicable.
+Use whole-pixel placement and uniform nearest-neighbor scaling. Record the source panel, head socket and visible landmarks. Keep the live head and cloth layers aligned and check neighboring head swaps at the same board scale. Review bare neck overlap, bandana fit and the cream connection. Check which other demos use any changed facing. Refer anatomy or a bad gaze back to the artwork worker.
 
-Hand off a numbered transparent sequence, versioned runtime atlas, landmark proof, before-and-after flipbook when applicable, measured findings and any remaining visual issue. Report authored and synthesized counts separately.
+Hand off registered asset paths, affected route IDs, source provenance, landmark evidence and any remaining issue. For an explicit archived twelve-pose assignment, use the pinned manifest and factory workflow for atlas and exact-sprite checks. Give manifest changes to the coordinator.
 """

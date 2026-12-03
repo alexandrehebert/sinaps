@@ -97,7 +97,7 @@ func _run() -> void:
 		_require(scene.renderer.board_point(scene.renderer.pose.ground).is_equal_approx(landmarks[0])
 			and scene.renderer.board_point(scene.renderer.pose.tail).is_equal_approx(landmarks[1]),
 			"%s live comparison must use the registered source head and tail positions." % face)
-		_require(scene.renderer.head_cel == (0 if is_entry else 2), "Live comparison must use the original facing drawing.")
+		_require(scene.renderer.head_cel == (Routes.Cel.ENTRY if is_entry else Routes.Cel.EXIT), "Live comparison must use the original facing drawing.")
 		_save(live, output.path_join("%s-live-native.png" % face))
 		_require(_neck_cap_is_covered(scene), "The aligned comparison needs the same bare skin overlap.")
 		if face in ["up", "down"]:
@@ -124,7 +124,7 @@ func _run() -> void:
 		"Changing the timeline must seek while leaving playback paused.")
 	timeline.value = 40.0
 	var scrubbed_station: float = scene.station()
-	_require(scene.renderer.head_cel == 1 and scene.guide_socket() == scene.renderer.board_point(scene.renderer.pose.ground),
+	_require(scene.renderer.head_cel == Routes.Cel.DIAGONAL and scene.guide_socket() == scene.renderer.board_point(scene.renderer.pose.ground),
 		"Seeking the diagonal frame must update the head and motion guides.")
 	_save(await _capture(), output.path_join("timeline-frame-40.png"))
 	await _capture_diagonal(scene, output)
@@ -159,7 +159,7 @@ func _run() -> void:
 	await _press(forward_key)
 	for step in range(60):
 		scene.advance(STEP)
-	_require(is_zero_approx(scene.station()) and scene.renderer.head_cel == 0,
+	_require(is_zero_approx(scene.station()) and scene.renderer.head_cel == Routes.Cel.ENTRY,
 		"Forward input must wait at the corner for the requested steering command.")
 	if horizontal_approach:
 		_require(scene.renderer.pose.ground.is_equal_approx(Vector2(121 if from_left else 377, 412 if turns_up else 94)),
@@ -181,7 +181,7 @@ func _run() -> void:
 	var previous_ground: Vector2 = scene.renderer.pose.ground
 	var previous_eye_y := -INF
 	var head_cels: Array[int] = []
-	var bend_frames := [0, 0, 0]
+	var bend_frames := [0, 0, 0, 0, 0]
 	var max_step_error := 0.0
 	var captured := 0
 	for frame in range(300):
@@ -204,17 +204,17 @@ func _run() -> void:
 				"Head's eye line jumped at frame %d: %.0f to %.0f." % [frame, previous_eye_y, eye_y])
 		previous_eye_y = eye_y
 		if horizontal_approach:
-			if scene.renderer.head_cel == 0:
+			if scene.renderer.head_cel == Routes.Cel.ENTRY:
 				var eye_x: float = Renderer.LEFT_PROFILE_EYE_X if from_left else Renderer.RIGHT_PROFILE_EYE_X
 				var eye_offset: float = scene.renderer.head_position().x + eye_x - scene.renderer.pose.ground.x
 				_require(absf(eye_offset - (-15.0 if from_left else 15.0)) <= 0.51,
 					"The profile eye must lead its guide by 15 px.")
-			if scene.renderer.head_cel == 2:
+			if scene.renderer.head_cel == Routes.Cel.EXIT:
 				var socket_x: float = scene.renderer.up_route_head_socket().x if turns_up else Renderer.HEAD_SOCKET.x
 				_require(absf(scene.renderer.head_position().x + socket_x - scene.renderer.pose.ground.x) <= 0.51,
 					"The vertical head must center independently of its bandana knot.")
 			_require(scene.renderer.head_scale() == Vector2.ONE, "The head must stay at its native scale.")
-		elif scene.renderer.head_cel == 2:
+		elif scene.renderer.head_cel == Routes.Cel.EXIT:
 			var eye_x: float = Renderer.RIGHT_PROFILE_EYE_X if exits_right else Renderer.LEFT_PROFILE_EYE_X
 			var socket_x: float = scene.renderer.board_point(scene.renderer.pose.ground).x
 			var eye_offset: float = (scene.renderer.head_position().x + eye_x - socket_x) * (1.0 if exits_right else -1.0)
@@ -239,8 +239,8 @@ func _run() -> void:
 			max_step_error = maxf(max_step_error, absf(previous_ground.distance_to(scene.renderer.pose.ground) - distance))
 		previous_station = scene.station()
 		previous_ground = scene.renderer.pose.ground
-	_require(head_cels == [0, 1, 2], "The player must show the three gaze cels once, in order.")
-	_require(bend_frames == [6, 9, 9], "At 60 Hz the turn should hold the three cels for 6, 9 and 9 frames.")
+	_require(head_cels == [0, 1, 2, 3, 4], "The player must show the five gaze cels once, in order.")
+	_require(bend_frames == [3, 6, 6, 6, 3], "At 60 Hz the turn should hold the five cels for 3, 6, 6, 6 and 3 frames.")
 	_require(max_step_error < 0.01, "World-space head travel must be uniform to within 0.01 px per step.")
 	_require(scene.tail_clear, "The snake must finish with the entire tail past the arc.")
 	var clearance: float = scene.station() - TurnBody.BODY_LENGTH - scene.renderer.exit_station()
@@ -265,7 +265,7 @@ func _run() -> void:
 		root.gui_disable_input = false
 		await _check_route_switches()
 	if not _failed:
-		print("PASS: Two native static/live comparisons with matched head and tail registration, keyboard steering, all three source head cels in order, %d native frames, %.1f px tail clearance."
+		print("PASS: Two native static/live comparisons with matched head and tail registration, keyboard steering, all five head cels in order, %d native frames, %.1f px tail clearance."
 			% [captured, clearance])
 		print("PASS: %s bend frames by cel, %.3f px per tick, maximum screen-space socket chord error %.4f px."
 			% [bend_frames, pixels_per_tick, max_step_error])

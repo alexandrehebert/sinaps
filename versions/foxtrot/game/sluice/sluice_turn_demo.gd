@@ -6,6 +6,7 @@ const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const TurnBody := preload("res://game/sluice/presentation/body/route_body.gd")
 const Layout := preload("res://game/sluice/sluice_turn_layout.gd")
 const Playback := preload("res://game/sluice/sluice_turn_playback.gd")
+const Motion := preload("res://game/sluice/sluice_movement.gd")
 const PoseRenderer := preload("res://game/sluice/presentation/sluice_pose_renderer.gd")
 const BOARD := preload("res://game/sluice/art/board.png")
 const Guides := preload("res://game/sluice/presentation/turn_guides.gd")
@@ -38,6 +39,7 @@ var tail_clear: bool:
 	get:
 		return _playback.tail_clear()
 var _playback: Playback
+var _movement := Motion.Mode.SMOOTH
 var _references: RefCounted
 var _live_reference := false
 var _debug_available := false
@@ -73,10 +75,12 @@ func _physics_process(delta: float) -> void:
 
 func advance(delta: float) -> void:
 	if view != View.PLAY or not moving:
-		renderer.relax_face()
 		return
-	renderer.advance_face(delta)
 	_playback.advance(delta)
+	if moving:
+		renderer.advance_face(delta)
+	else:
+		renderer.reset_face()
 	_update_pose()
 
 
@@ -89,18 +93,30 @@ func seek_frame(frame: float) -> void:
 	if view != View.PLAY:
 		return
 	_playback.seek(frame)
+	renderer.reset_face()
 	_update_pose()
 
 
 func _update_pose() -> void:
-	var cel := _playback.head_cel() if view == View.PLAY else (2 if view == View.EXIT else 0)
-	renderer.render_pose(_playback.station, cel)
+	var displayed := _playback.display_station(_movement) if view == View.PLAY else _playback.station
+	var cel := _playback.head_cel(displayed) if view == View.PLAY else (Routes.Cel.EXIT if view == View.EXIT else Routes.Cel.ENTRY)
+	renderer.render_pose(displayed, cel, _playback.station)
 	if view == View.PLAY:
 		if _debug_available:
 			_guides.show_pose(renderer.board_point(renderer.pose.ground),
 				renderer.board_direction(renderer.pose.forward), renderer.gaze_direction())
 		_timeline.set_value_no_signal(_playback.current_frame())
 	queue_redraw()
+
+
+func set_movement(movement: Motion.Mode) -> void:
+	_movement = movement
+	_update_pose()
+
+
+func set_wobble(wobble: PoseRenderer.Wobble.Mode) -> void:
+	renderer.wobble_mode = wobble
+	_update_pose()
 
 
 func steer(direction: String) -> void:
@@ -209,6 +225,7 @@ func set_view(next: Layout.View) -> void:
 		var reference_script := load(SceneFlow.REFERENCE_BOARD) as Script
 		_references = reference_script.new(route)
 	view = next
+	renderer.reset_face()
 	_timeline.visible = view == View.PLAY
 	_bandana_picker.visible = view == View.PLAY
 	show_live_reference(false)

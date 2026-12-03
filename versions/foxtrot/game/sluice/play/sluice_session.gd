@@ -1,13 +1,17 @@
 extends RefCounted
 ## One grid run and the continuous path left behind by its head.
 
+const Motion := preload("res://game/sluice/sluice_movement.gd")
 const BOARD_SIZE := Vector2i(8, 8)
-const CELL_SIZE := 62.0
+const CELL_SIZE := Motion.CELL_SIZE
 const STEPS_PER_SECOND := 2.2
 const NO_FRUIT := Vector2i(-1, -1)
 const START_CELLS: Array[Vector2i] = [Vector2i(3, 5), Vector2i(2, 5), Vector2i(1, 5), Vector2i(0, 5)]
 const FIRST_FRUIT := Vector2i(5, 5)
 const MAX_BUFFERED_TURNS := 2
+# Leave room for the inside edge of the body on a late bend.
+const MIN_TURN_RADIUS := 18.0
+const LATEST_TURN_PROGRESS := 0.5 - MIN_TURN_RADIUS / CELL_SIZE
 
 enum Phase { READY, RUNNING, PAUSED, LOST, WON }
 enum Collision { NONE, WALL, TAIL }
@@ -18,22 +22,30 @@ class RailSegment:
 	var _entry: Vector2
 	var _exit: Vector2
 	var _angle: float
+	var _bend_start: float
+	var _bend_end: float
 
-	func _init(center: Vector2, entry: Vector2i, exit: Vector2i) -> void:
+	func _init(center: Vector2, entry: Vector2i, exit: Vector2i, bend_start := 0.0) -> void:
 		_center = center
 		_entry = Vector2(entry)
 		_exit = Vector2(exit)
 		_angle = _entry.cross(_exit) * PI * 0.5
+		_bend_start = bend_start
+		_bend_end = 1.0 - bend_start
 
 	func point_at(fraction: float) -> Vector2:
-		var radius := CELL_SIZE * 0.5
-		var start := _center - _entry * radius
-		if is_zero_approx(_angle):
-			return start + _entry * (CELL_SIZE * fraction)
-		return start + (_exit - _exit.rotated(_angle * fraction)) * radius
+		if is_zero_approx(_angle) or fraction <= _bend_start:
+			return _center + _entry * (CELL_SIZE * (fraction - 0.5))
+		if fraction >= _bend_end:
+			return _center + _exit * (CELL_SIZE * (fraction - 0.5))
+		var radius := CELL_SIZE * (0.5 - _bend_start)
+		return _center - _entry * radius + (_exit - _exit.rotated(_angle_at(fraction))) * radius
 
 	func direction_at(fraction: float) -> Vector2:
-		return _entry.rotated(_angle * fraction)
+		return _entry.rotated(_angle_at(fraction))
+
+	func _angle_at(fraction: float) -> float:
+		return _angle * clampf(inverse_lerp(_bend_start, _bend_end, fraction), 0.0, 1.0)
 
 
 var cells: Array[Vector2i]
@@ -48,8 +60,10 @@ var _rng := RandomNumberGenerator.new()
 var _rail: Array[RailSegment] = []
 var _rail_start := 0
 var _segment_index := 0
+var _segment_elapsed := 0.0
 var _segment_progress := 0.0
 var _tail_progress := 0.0
+var _tail_speed := 1.0
 var _segment_active := false
 var _next_cell := Vector2i.ZERO
 var _next_heading := Vector2i.RIGHT
@@ -72,6 +86,7 @@ func reset() -> void:
 	_turns.clear()
 	_rail.clear()
 	_segment_index = 0
+	_segment_elapsed = 0.0
 	_segment_progress = 0.0
 	_segment_active = false
 	_rail_start = 1 - cells.size()
@@ -80,18 +95,34 @@ func reset() -> void:
 		_rail.append(RailSegment.new(cell_center(cells[index]), heading, heading))
 
 
-func steer(request: Vector2i) -> void:
+func steer(request: Vector2i) -> bool:
 	if request.length_squared() != 1 or phase in [Phase.LOST, Phase.WON, Phase.PAUSED]:
-		return
+		return false
 	if phase == Phase.READY:
 		if request == -heading:
-			return
+			return false
 		phase = Phase.RUNNING
 	var previous := _next_heading if _segment_active else heading
 	if not _turns.is_empty():
 		previous = _turns.back()
 	if request != previous and request != -previous and _turns.size() < MAX_BUFFERED_TURNS:
-		_turns.append(request)
+		if _segment_active and _next_heading == heading and _turns.is_empty() \
+				and _segment_progress <= LATEST_TURN_PROGRESS:
+			# The traveled portion is still straight. Replace only the route ahead.
+			_rail.pop_back()
+			_plan_step(request)
+		else:
+			_turns.append(request)
+		return true
+	return false
+
+
+func upcoming_turn() -> Vector2i:
+	if phase != Phase.RUNNING:
+		return Vector2i.ZERO
+	if _segment_active and _next_heading != heading:
+		return _next_heading
+	return Vector2i.ZERO if _turns.is_empty() else _turns.front()
 
 
 func toggle_pause() -> void:
@@ -106,11 +137,14 @@ func advance(delta: float) -> void:
 	while remaining > 0.000001 and phase == Phase.RUNNING:
 		if not _segment_active:
 			_prepare_step()
+		# The grid advances on a fixed clock. The head and tail share
+		# the eased distance along the rail within each step.
+		var step := minf(remaining, 1.0 - _segment_elapsed)
+		_segment_elapsed += step
 		var end := 1.0 if _next_collision == Collision.NONE else 0.5
-		var step := minf(remaining, end - _segment_progress)
-		_segment_progress += step
-		if not _eating:
-			_tail_progress += step
+		var progress := minf(Motion.fraction_at(_segment_elapsed, Motion.Mode.QUICK), end)
+		_tail_progress += (progress - _segment_progress) * _tail_speed
+		_segment_progress = progress
 		remaining -= step
 		if is_equal_approx(_segment_progress, end):
 			_finish_step()
@@ -145,7 +179,12 @@ func _segment_at(progress: float) -> int:
 
 
 func _prepare_step() -> void:
-	_next_heading = heading if _turns.is_empty() else _turns.pop_front()
+	_plan_step(heading if _turns.is_empty() else _turns.pop_front())
+	_segment_active = true
+
+
+func _plan_step(exit: Vector2i) -> void:
+	_next_heading = exit
 	_next_cell = cells[0] + _next_heading
 	_eating = _next_cell == fruit
 	_next_collision = Collision.NONE
@@ -156,8 +195,12 @@ func _prepare_step() -> void:
 		if occupied >= 0 and (_eating or occupied != cells.size() - 1):
 			_next_collision = Collision.TAIL
 	var travel := _next_heading if _next_collision == Collision.NONE else heading
-	_rail.append(RailSegment.new(cell_center(cells[0]), heading, travel))
-	_segment_active = true
+	_rail.append(RailSegment.new(cell_center(cells[0]), heading, travel, _segment_progress))
+	# Keep tail motion continuous if a late turn changes the predicted pickup.
+	# If it already advanced toward newly chosen food, hold it until it can
+	# catch up to the new length without moving backward.
+	var tail_end := float(_segment_index + 2 - cells.size() - int(_eating))
+	_tail_speed = maxf(0.0, tail_end - _tail_progress) / (1.0 - _segment_progress)
 
 
 func _finish_step() -> void:
@@ -175,6 +218,7 @@ func _finish_step() -> void:
 		cells.pop_back()
 
 	_segment_index += 1
+	_segment_elapsed = 0.0
 	_segment_progress = 0.0
 	_segment_active = false
 	# Keep the segment just behind the tail for interpolation at a boundary.

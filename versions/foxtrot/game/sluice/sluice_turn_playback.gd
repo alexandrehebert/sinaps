@@ -2,6 +2,7 @@ extends RefCounted
 ## Fixed-speed playback of one route, in pixels along its rail.
 
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
+const Motion := preload("res://game/sluice/sluice_movement.gd")
 const SPEED := 119.0
 
 var station: float
@@ -46,13 +47,17 @@ func seek(frame: float) -> void:
 	turn_queued = station > 0.0
 
 
-func head_cel() -> int:
-	var progress := station / _exit_station
-	if progress >= Routes.EXIT_START:
-		return 2
-	if progress >= Routes.DIAGONAL_START:
-		return 1
-	return 0
+func display_station(movement: Motion.Mode) -> float:
+	if movement == Motion.Mode.SMOOTH or has_finished():
+		return station
+	var interval_start := _start_station + floorf((station - _start_station) / Motion.CELL_SIZE) * Motion.CELL_SIZE
+	var interval_length := minf(Motion.CELL_SIZE, _finish_station - interval_start)
+	var elapsed := (station - interval_start) / interval_length
+	return interval_start + interval_length * Motion.fraction_at(elapsed, movement)
+
+
+func head_cel(displayed: float) -> Routes.Cel:
+	return clampi(roundi(4.0 * displayed / _exit_station), Routes.Cel.ENTRY, Routes.Cel.EXIT) as Routes.Cel
 
 
 func current_frame() -> int:
