@@ -108,9 +108,62 @@ func _run() -> void:
 		await physics_frame
 	_check(session.head_station() > 0.0 and session.phase == Session.Phase.RUNNING,
 		"Normal physics processing must advance the game after a steering key.")
+	game.set_physics_process(false)
+	_press(KEY_R)
+	_press(KEY_D)
+	game.step(STEP * 2.0)
+	# Put the second pickup on the remaining straightaway to reach the scarab.
+	session.fruit = Vector2i(6, 5)
+	game.step(STEP)
+	_check(session.score == 2 and session.cells.size() == initial_cells.size() + 2,
+		"Collecting the second food must still score and grow the snake.")
+	_check(game._forage_frame() == Vector2i(0, 3), "The scarab must spawn in its resting pose.")
+	# Keep the test pickup away from the snake so only its poses change the crop.
+	session.fruit = Vector2i(4, 2)
+	game.queue_redraw()
+	var resting := await _pickup_pixels(game)
+	game.step(game.INSECT_POSE_SECONDS * 2.1)
+	var walking := await _pickup_pixels(game)
+	_check(game._forage_frame() == Vector2i(1, 3) and walking.get_data() != resting.get_data(),
+		"The packaged scarab must draw a different sprite in its first stride.")
+	_press(KEY_SPACE)
+	game.step(game.INSECT_POSE_SECONDS * 4.0)
+	var paused := await _pickup_pixels(game)
+	_check(paused.get_data() == walking.get_data(), "Pause must hold the current insect pose.")
+	_press(KEY_R)
+	_check(game._forage_frame() == Vector2i.ZERO, "Restart must bring back the first apple.")
+	session.score = 7
+	session.fruit = Vector2i.ZERO
+	game._forage_time = game.INSECT_POSE_SECONDS * 2.1
+	game.queue_redraw()
+	var with_moth := await _pickup_pixels(game)
+	session.fruit = Session.NO_FRUIT
+	game.queue_redraw()
+	var without_moth := await _viewport_pixels()
+	var board := game.get_node("Board") as Control
+	var board_origin := Vector2i(board.position)
+	var cell_center := board_origin + Vector2i(Session.cell_center(Vector2i.ZERO).round())
+	var plain_cel := without_moth.get_region(Rect2i(cell_center - game.FORAGE_CEL / 2, game.FORAGE_CEL))
+	var margin := Rect2i(0, 0, game.FORAGE_CEL.x / 2 - (cell_center.x - board_origin.x), game.FORAGE_CEL.y)
+	_check(with_moth.get_data() != plain_cel.get_data(), "The open moth must remain visible at the edge.")
+	_check(with_moth.get_region(margin).get_data() == plain_cel.get_region(margin).get_data(),
+		"An oversized pickup must stay inside the outer board edge.")
 	if not _failed:
-		print("PASS: player pack verified chained turns, repeating body paint through growth, restart, and collisions.")
+		print("PASS: player pack verified turns, growth, collisions, restart, and animated forage.")
 	quit(int(_failed))
+
+
+func _pickup_pixels(game: Game) -> Image:
+	var board := game.get_node("Board") as Control
+	var at := Vector2i((board.position + Session.cell_center(game.session.fruit)).round())
+	var image := await _viewport_pixels()
+	return image.get_region(Rect2i(at - game.FORAGE_CEL / 2, game.FORAGE_CEL))
+
+
+func _viewport_pixels() -> Image:
+	await process_frame
+	await RenderingServer.frame_post_draw
+	return root.get_texture().get_image()
 
 
 func _body_diamonds(game: Game) -> Array[int]:
