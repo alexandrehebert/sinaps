@@ -9,35 +9,31 @@ packages are preserved in the [art archive](art/archive/README.md).
 
 ## Current Godot build
 
-Open `versions/foxtrot/project.godot` and press **F5**, or run
-`versions/foxtrot/tools/Launch-foxtrot.command`. Foxtrot starts in the full
-[Debug interface](debug/sluice/sluice_debug.tscn), with route selection, playback,
-layer controls, export, and artwork comparisons. The default route is
-[Down → Left](game/sluice/routes/down_to_left.tscn). Use **Game** to open the
-eight-route steering demo; **F1** returns to Debug on that route.
+Open `versions/foxtrot/project.godot` and press **F5**, then choose **Game**
+to play on the continuous board. The player package opens this board directly.
+Use **arrow keys** or **WASD** to start and steer, **Space** to pause, and **R**
+to restart. Collect fruit to score and grow. Hitting the wall or your body ends
+the run. Filling the board wins.
 
-| Key | Turn | Steer around the bend |
-| --- | --- | --- |
-| **7** | Down → Left | **←** |
-| **8** | Down → Right | **→** |
-| **9** | Right → Down | **↓** |
-| **0** | Left → Down | **↓** |
-| **6** | Left → Up | **↑** |
-| **5** | Right → Up | **↑** |
-| **4** | Up → Left | **←** |
-| **M** | Up → Right | **→** |
-
-The steering key queues the turn and starts playback. Use **R** to reset and
-the frame slider to scrub until the tail clears. Press **B** to toggle the
-bandana. The color picker applies one fabric color to all three head drawings
-for the selected turn.
+The snake and its trail stay on the board as you chain turns. From a development
+launch, **F1** returns to Debug with the previously selected turn demo.
 
 ## Debug controls
 
-Debug is the default F5 scene. Press **F1** from any game route to open it on
-that turn. The **Game** button returns to the selected route. To launch a game
-route directly, run `versions/foxtrot/tools/Launch-foxtrot.command` with its
-scene path, such as `res://game/sluice/routes/down_to_left.tscn`.
+The [Debug workspace](debug/sluice/sluice_debug.tscn) opens on
+[Down → Left](game/sluice/routes/down_to_left.tscn). Use the route picker or
+these shortcuts to select a turn demo.
+
+| Key | Turn demo |
+| --- | --- |
+| **7** | Down → Left |
+| **8** | Down → Right |
+| **9** | Right → Down |
+| **0** | Left → Down |
+| **6** | Left → Up |
+| **5** | Right → Up |
+| **4** | Up → Left |
+| **M** | Up → Right |
 
 - Playback supports all eight turns, pause, frame stepping, scrubbing,
   looping, and speeds from **⅛×** to **4×**. Use **Space**, **[**, **]** and
@@ -54,10 +50,12 @@ scene path, such as `res://game/sluice/routes/down_to_left.tscn`.
 
 ## Capture and review the current artwork
 
-Press **1** or **2** for the native source and static reconstruction of the
-entry or exit pose. Press **3** to show the live snake at the same registered
-position and **P** to return to Play. Source comparisons follow the painted
-reference path. Play uses the fixed-length gameplay path.
+Select the turn in Debug and press **1** for entry, **3** for the 45° pose, or
+**2** for exit. Each comparison includes the reference artwork, static
+reconstruction, live render and pixel difference on the same grid. Press
+**P** to return to playback. To steer a single demo directly, pass its scene
+path to the launcher, such as `res://game/sluice/routes/down_to_left.tscn`.
+**F1** returns from the standalone demo to Debug.
 
 For new artwork, capture the matching pose from this build at 1×. Use its
 head socket, body dimensions, olive-and-diamond paint and separate cream
@@ -105,7 +103,8 @@ record the body and motion baseline.
 
 ## Code layout and verification
 
-- `game/sluice/` contains the live steering scene, route scenes, playback, and presentation.
+- `game/sluice/play/` contains the continuous board, gameplay session, and snake renderer.
+- `game/sluice/routes/` contains the individual turn demo scenes used by Debug and capture.
 - `debug/sluice/` contains the F5 workspace, viewport preview, comparisons, and PNG export.
 - `archive/` contains runnable Moonwell scenes, earlier turn experiments, and the turn gallery.
 - `tools/` contains the launcher, capture scripts, art preparation, and the archived animation factory.
@@ -117,10 +116,10 @@ From the repository root, run the graphical check for all eight routes:
 versions/foxtrot/tools/Launch-foxtrot.command --script res://tests/check_sluice_flow.gd
 ```
 
-It checks the configured Debug launch, stepping and comparison exports,
-steering and scrubbing in Game, and the F1 return on the same route. Use
-the native capture command above to check artwork registration, body shape,
-shadow and cream layers, and tail clearance frame by frame.
+It checks stepping, comparisons, and standalone steering for all eight
+Debug demos. It also checks the **Game** button and **F1** return on the
+last selected demo. Use the native capture command above to check demo
+artwork registration, body shape, shadow, cream, and tail clearance.
 
 ## Artwork and player package
 
@@ -132,9 +131,9 @@ shadow and cream layers, and tail clearance frame by frame.
 The live board is the clean 495 × 495 floor from the accepted Down → Left baseline.
 The historical source sheet stays with its archive scene.
 
-F5 starts Debug in development. The **Foxtrot Player** export opens Down → Left and
-includes all eight route scenes and their live artwork. It hides motion guides and
-excludes Debug, archive, and art-production content. Build a PCK from the repository root with Godot 4.6.
+The **Foxtrot Player** export opens the [continuous board](game/sluice/play/sluice_game.tscn).
+The package excludes Debug, the eight turn demos, archive scenes, and art-production
+content. Build a PCK from the repository root with Godot 4.6.
 
 ```sh
 versions/foxtrot/tools/Launch-foxtrot.command --headless --editor --import --quit
@@ -143,8 +142,10 @@ versions/foxtrot/tools/Launch-foxtrot.command --headless --export-pack "Foxtrot 
 
 Run the PCK with a compatible Godot runtime. For an isolated smoke check, pass
 `--main-pack /tmp/foxtrot-player.pck` and the absolute path to
-`tests/check_player_pack.gd` with `--script`. A standalone platform application
-requires the matching Godot export templates and platform packaging.
+`tests/check_player_pack.gd` with `--script`. The check drives successive turns,
+verifies the scene and snake stay in place, and exercises fruit, growth, pause,
+restart, and collisions. A standalone application requires the matching Godot
+export templates and platform packaging.
 
 ## Archive
 

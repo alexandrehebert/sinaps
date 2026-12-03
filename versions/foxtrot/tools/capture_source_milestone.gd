@@ -52,7 +52,7 @@ func _run() -> void:
 	var horizontal_approach := entry_facing in ["left", "right"]
 	var exits_right := exit_facing == "right"
 	var turn_key: Key = Steering.DIRECTION_KEYS[exit_facing]
-	var scene_path: String = SceneFlow.GAME_SCENES[selected]
+	var scene_path: String = SceneFlow.DEMO_SCENES[selected]
 	var scene_resource: PackedScene = load(scene_path)
 	if scene_resource == null:
 		printerr("Could not load Foxtrot route: ", scene_path)
@@ -429,7 +429,7 @@ func _check_route_switches() -> void:
 		await _press(SceneFlow.SHORTCUTS[route])
 		for frame in range(4):
 			await process_frame
-		_require(current_scene != null and current_scene.scene_file_path == SceneFlow.GAME_SCENES[route]
+		_require(current_scene != null and current_scene.scene_file_path == SceneFlow.DEMO_SCENES[route]
 			and current_scene.guides_visible(), "The route key must open its guided Play view.")
 
 

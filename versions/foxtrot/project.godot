@@ -12,7 +12,7 @@ config_version=5
 
 config/name="SINAPS Foxtrot"
 run/main_scene="res://debug/sluice/sluice_debug.tscn"
-run/main_scene.foxtrot_player="res://game/sluice/routes/down_to_left.tscn"
+run/main_scene.foxtrot_player="res://game/sluice/play/sluice_game.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [display]

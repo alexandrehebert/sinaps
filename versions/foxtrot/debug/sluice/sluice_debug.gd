@@ -22,6 +22,7 @@ var _gain := 3.0
 var _revision := 0
 var _ready_to_render := false
 var _playing := false
+var _game_requested := false
 
 var _route_picker: OptionButton
 var _view_picker: OptionButton
@@ -217,6 +218,8 @@ func _show_mode(mode: Mode, resume := false) -> void:
 	_show_status()
 	if resume:
 		_start_playback()
+	if _game_requested:
+		_open_game_when_ready.call_deferred()
 
 
 func _change_layout(_index: int) -> void:
@@ -422,7 +425,14 @@ func export_image() -> Image:
 
 
 func _return_to_game() -> void:
-	SceneFlow.open_game(get_tree(), _route)
+	_game_requested = true
+	_open_game_when_ready.call_deferred()
+
+
+func _open_game_when_ready() -> void:
+	if _game_requested and _ready_to_render:
+		_game_requested = false
+		SceneFlow.open_game(get_tree(), _route)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

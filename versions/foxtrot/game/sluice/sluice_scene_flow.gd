@@ -2,6 +2,7 @@ extends RefCounted
 ## Scene changes and the route handed from Game back to its Debug inspector.
 
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
+const PLAYER_SCENE := "res://game/sluice/play/sluice_game.tscn"
 const DEBUG := "res://debug/sluice/sluice_debug.tscn"
 const REFERENCE_BOARD := "res://debug/sluice/sluice_reference_board.gd"
 const ROUTE_META := &"foxtrot_debug_route"
@@ -15,7 +16,7 @@ const SHORTCUTS := {
 	Routes.Id.UP_LEFT: KEY_4,
 	Routes.Id.UP_RIGHT: KEY_M,
 }
-const GAME_SCENES := {
+const DEMO_SCENES := {
 	Routes.Id.DOWN_LEFT: "res://game/sluice/routes/down_to_left.tscn",
 	Routes.Id.DOWN_RIGHT: "res://game/sluice/routes/down_to_right.tscn",
 	Routes.Id.RIGHT_DOWN: "res://game/sluice/routes/right_to_down.tscn",
@@ -35,7 +36,12 @@ static func open_debug(tree: SceneTree, route: Routes.Id) -> void:
 	if not supports_debug():
 		return
 	tree.set_meta(ROUTE_META, route)
-	tree.change_scene_to_file(DEBUG)
+	return_to_debug(tree)
+
+
+static func return_to_debug(tree: SceneTree) -> void:
+	if supports_debug():
+		tree.change_scene_to_file(DEBUG)
 
 
 static func take_debug_route(tree: SceneTree) -> Routes.Id:
@@ -44,9 +50,18 @@ static func take_debug_route(tree: SceneTree) -> Routes.Id:
 	return route
 
 
-static func open_game(tree: SceneTree, route: Routes.Id) -> void:
+static func open_game(tree: SceneTree, debug_route: Routes.Id) -> void:
+	tree.set_meta(ROUTE_META, debug_route)
+	_open_game_window(tree, PLAYER_SCENE)
+
+
+static func open_demo(tree: SceneTree, route: Routes.Id) -> void:
+	_open_game_window(tree, DEMO_SCENES[route])
+
+
+static func _open_game_window(tree: SceneTree, target: String) -> void:
 	var window := tree.root
 	window.title = "SINAPS Foxtrot"
 	window.min_size = Vector2i.ZERO
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
-	tree.change_scene_to_file(GAME_SCENES[route])
+	tree.change_scene_to_file(target)

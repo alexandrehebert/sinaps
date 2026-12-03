@@ -36,23 +36,34 @@ func _run() -> void:
 		_press(KEY_P)
 		if not await _wait_for_debug_export(Vector2i(495, 495)):
 			return
-		var game_button := _find_button(current_scene, "Game")
-		if game_button == null:
-			_fail("Debug Game button is missing.")
+		SceneFlow.open_demo(self, route)
+		if not await _wait_for_scene(SceneFlow.DEMO_SCENES[route]):
 			return
-		game_button.pressed.emit()
-		if not await _wait_for_scene(SceneFlow.GAME_SCENES[route]):
-			return
-		_require(current_scene.route == route, "Game must open the selected route.")
+		_require(current_scene.route == route, "Open the selected turn demo.")
 		_check_steering(current_scene, turn)
 		_press(KEY_F1)
 		if not await _wait_for_scene(debug_path):
 			return
 		_require(current_scene.get("_route") == route, "F1 must restore the selected Debug route.")
 		if not _failed:
-			print("PASS: %s Debug, step, comparison exports, steering, scrub, F1." % turn.name)
+			print("PASS: Debug demo %s playback, scrub, comparison exports, and F1." % turn.name)
+	var game_button := _find_button(current_scene, "Game")
+	if game_button == null:
+		_fail("Debug Game button is missing.")
+		return
+	game_button.pressed.emit()
+	if not await _wait_for_scene(SceneFlow.PLAYER_SCENE):
+		return
+	_press(KEY_RIGHT)
+	_require(current_scene.session.phase == current_scene.session.Phase.RUNNING, "Game must start continuous steering.")
+	_press(KEY_F1)
+	if not await _wait_for_scene(debug_path):
+		return
+	_require(current_scene.get("_route") == Routes.Id.UP_RIGHT, "F1 from Game must restore the last demo.")
 	if not await _wait_for_debug_export(Vector2i(495, 495)):
 		return
+	if not _failed:
+		print("PASS: Debug Game button opens continuous Game and F1 restores the selected demo.")
 	quit(1 if _failed else 0)
 
 

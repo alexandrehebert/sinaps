@@ -8,20 +8,8 @@ const PLAY_ORIGIN := Layout.PLAY_ORIGIN
 const COMPARISON_RIGHT := Layout.COMPARISON_RIGHT
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const TurnBody := preload("res://game/sluice/presentation/body/route_body.gd")
-const ART := "res://game/sluice/art/body/"
-const HEAD_ART := "res://game/sluice/art/heads/"
-const BODY_PAINT := preload("res://game/sluice/presentation/materials/sluice_body_paint.gdshader")
-const INK := preload("res://game/sluice/presentation/materials/sluice_outline.gdshader")
-const BANDANA_PALETTE := preload("res://game/sluice/presentation/materials/sluice_head_palette.gdshader")
+const Art := preload("res://game/sluice/presentation/sluice_art.gd")
 const HEAD_SOCKET := Vector2(54, 83)
-## Each region lies inside solid native skin with room for the whole neck cap.
-## Profile caps tuck inside the cream jaw. The body supplies the throat.
-const SKIN_SEATS := {
-	"up": Rect2(32, 37, 23, 16), "up-right": Rect2(31, 39, 20, 12),
-	"right": Rect2(89, 62, 6, 2), "down-right": Rect2(81, 53, 23, 9),
-	"down": Rect2(42, 78, 26, 13), "down-left": Rect2(42, 56, 21, 11),
-	"left": Rect2(47, 63, 7, 2), "up-left": Rect2(42, 39, 18, 12),
-}
 const HEAD_EYE_ROWS := [66.0, 52.0, 49.0]
 const DIAGONAL_SOCKET_X := 47.0
 # The two side drawings have different framing. Match their eye-to-rail
@@ -101,7 +89,7 @@ func setup(turn: Routes.Id, bandana_color: Color) -> void:
 	_face_blink_timer = _face_rng.randf_range(1.0, 1.8)
 	_shadow.color = SHADOW
 	_body_outline = ShaderMaterial.new()
-	_body_outline.shader = INK
+	_body_outline.shader = Art.INK_SHADER
 	_body_outline.set_shader_parameter("source_body_ink", true)
 	_outline.material = _body_outline
 	_body.match_profile_neck = true
@@ -116,13 +104,13 @@ func setup(turn: Routes.Id, bandana_color: Color) -> void:
 	_body.goes_up = turns_up()
 	_body.curvature_ramp = 0.08
 	_body._prepare_rail()
-	_body.configure(null, BODY_PAINT)
+	_body.configure(null, Art.BODY_SHADER)
 	_body_material = _body._skin.material as ShaderMaterial
-	_body_material.set_shader_parameter("source_cream", load(ART + "source-cream-paint.png"))
-	_body_material.set_shader_parameter("source_back_paint", load(ART + "source-back-paint.png"))
+	_body_material.set_shader_parameter("source_cream", Art.BODY_CREAM)
+	_body_material.set_shader_parameter("source_back_paint", Art.BODY_BACK)
 
 	_bandana_material = ShaderMaterial.new()
-	_bandana_material.shader = BANDANA_PALETTE
+	_bandana_material.shader = Art.BANDANA_SHADER
 	_bandana_material.set_shader_parameter("bandana_color", bandana_color)
 	_bandana.material = _bandana_material
 
@@ -151,10 +139,8 @@ func render_pose(station: float, cel: int) -> void:
 func _show_head_cel(next_cel: int, facing: String) -> void:
 	if next_cel == head_cel:
 		return
-	_head_base_texture = load(HEAD_ART + facing + "-skin.png") as Texture2D
-	_head.texture = _head_base_texture
-	_bandana.texture = load(HEAD_ART + facing + "-cloth.png") as Texture2D
-	_bandana_material.set_shader_parameter("bandana_shades", load(HEAD_ART + facing + "-dye.png"))
+	Art.set_head_layers(_head, _bandana, _bandana_material, facing)
+	_head_base_texture = _head.texture
 	head_cel = next_cel
 	_face_gaze = 0
 	_face_blink_left = 0.0
@@ -267,7 +253,7 @@ func _registered_head_position(ground: Vector2, facing: String) -> Vector2:
 
 
 func _fit_body_to_head(ground: Vector2, facing: String) -> void:
-	var seat: Rect2 = SKIN_SEATS[facing]
+	var seat: Rect2 = Art.SKIN_SEATS[facing]
 	var side_to_down := view == View.PLAY and horizontal_approach() and exit_facing() == "down"
 	var board_seat := Rect2(_head.position + seat.position, seat.size)
 	if side_to_down:

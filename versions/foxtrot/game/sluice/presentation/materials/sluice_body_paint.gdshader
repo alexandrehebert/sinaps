@@ -2,6 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 uniform bool flip_source_body_paint = false;
+uniform bool use_local_body_orientation = false;
 uniform float source_body_span : hint_range(1.0, 512.0) = 312.0;
 uniform vec2 source_scute_limits = vec2(0.97, 0.77);
 uniform float source_flank_width = 36.0;
@@ -11,15 +12,18 @@ uniform sampler2D source_cream : source_color, filter_nearest, repeat_disable;
 uniform sampler2D source_back_paint : source_color, filter_nearest, repeat_disable;
 
 varying float vertical_view;
+varying float west_facing;
 
 void vertex() {
 	vertical_view = COLOR.r;
+	west_facing = COLOR.g;
 }
 
 vec4 layered_source_paint(vec2 uv) {
 	float station = uv.x * source_body_span;
 	float column = (station + 0.5) / float(textureSize(source_back_paint, 0).x);
-	float row = flip_source_body_paint ? 1.0 - uv.y : uv.y;
+	bool flip_flank = use_local_body_orientation ? west_facing > 0.5 : flip_source_body_paint;
+	float row = flip_flank ? 1.0 - uv.y : uv.y;
 	float cream_top = 1.0 - 8.0 / source_flank_width;
 	float cream_bottom = 1.0 - 3.0 / source_flank_width;
 	// The belly paint fans out inside the cheek overlap, into the jaw.
@@ -43,7 +47,7 @@ vec4 layered_source_paint(vec2 uv) {
 	float green_top = 1.5 / source_flank_width;
 	float green_center = (green_top + cream_top) * 0.5;
 	float back_row = clamp(row + (0.5 - green_center) * side_view * full_flank, 0.0, 1.0);
-	if (flip_source_body_paint) {
+	if (flip_flank) {
 		back_row = 1.0 - back_row;
 	}
 	return texture(source_back_paint, vec2(column, back_row));

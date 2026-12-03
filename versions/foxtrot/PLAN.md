@@ -2,12 +2,13 @@
 
 ## Current launch scene
 
-**F5** opens [Foxtrot Debug](debug/sluice/sluice_debug.tscn). **Game** opens the
-selected route in the [eight-route steering demo](game/sluice/routes/down_to_left.tscn).
-**F1** returns to Debug on that route. Use the native Godot captures and [current comparison procedure](README.md)
-for snake artwork and body changes. All eight routes share the
-milestone body paint and renderer. The twelve-pose replay, Moonwell and the
-generated head studies are archived.
+**F5** opens [Foxtrot Debug](debug/sluice/sluice_debug.tscn) with eight isolated
+turn demos. **Game** opens the [continuous board](game/sluice/play/sluice_game.tscn),
+which also serves as the player package entry point. The player steers one
+snake through successive turns, collects fruit, and restarts in place after a
+collision. **F1** returns from a development game to the selected Debug demo.
+Use the [native comparison procedure](README.md#capture-and-review-the-current-artwork)
+to review changes to the individual turns.
 
 ## Prototype history
 

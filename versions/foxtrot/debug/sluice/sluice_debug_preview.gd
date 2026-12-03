@@ -30,7 +30,7 @@ func use_route(route: Routes.Id) -> void:
 	if game != null:
 		remove_child(game)
 		game.queue_free()
-	var scene: PackedScene = load(SceneFlow.GAME_SCENES[route])
+	var scene: PackedScene = load(SceneFlow.DEMO_SCENES[route])
 	game = scene.instantiate()
 	game.embedded_preview = true
 	add_child(game)

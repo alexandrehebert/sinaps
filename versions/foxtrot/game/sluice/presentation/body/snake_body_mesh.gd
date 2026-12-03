@@ -37,6 +37,7 @@ const SHADOW_DROP := 8.0
 @export var neck_blend_length := NECK_BLEND_LENGTH
 @export var neck_rise := NECK_RISE
 
+var sample_count := SAMPLE_COUNT
 var _skin: MeshInstance2D
 var _indices := PackedInt32Array()
 
@@ -58,7 +59,7 @@ func configure(pose_atlas: Texture2D, full_paint_shader: Shader = FULL_ART_SHADE
 	_skin.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_skin.material = skin_material
 	add_child(_skin)
-	for index in range(SAMPLE_COUNT):
+	for index in range(sample_count):
 		var vertex := index * 2
 		_indices.append_array(PackedInt32Array(
 			[vertex, vertex + 1, vertex + 2, vertex + 1, vertex + 3, vertex + 2]))
@@ -90,10 +91,15 @@ func _neck_edge_offsets(_behind: float, _head: Vector2, _head_direction: Vector2
 func _outer_edge(_cursor: float, _section: float, edge: Vector2) -> Vector2:
 	return edge
 
+func _body_length() -> float:
+	return BODY_LENGTH
+
+
 func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		approach_edges := PackedVector2Array()) -> Dictionary:
+	var length := _body_length()
 	var cursor := _travel_distance(progress)
-	var tail_cursor := cursor - BODY_LENGTH
+	var tail_cursor := cursor - length
 	var head_center := _rail_point(cursor)
 	var forward := _rail_tangent(cursor)
 	var profile := _neck_profile(forward)
@@ -107,19 +113,19 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 	var shadow_left := PackedVector2Array()
 	var shadow_right := PackedVector2Array()
 	var centerline := PackedVector2Array()
-	for index in range(SAMPLE_COUNT + 1):
-		var from_tail := BODY_LENGTH * float(index) / SAMPLE_COUNT
+	for index in range(sample_count + 1):
+		var from_tail := length * float(index) / sample_count
 		var station := tail_cursor + from_tail
 		var center := _rail_point(station)
 		var direction := _rail_tangent(station)
 		var normal := Vector2(-direction.y, direction.x)
 		var taper := smoothstep(0.0, tail_taper_length, from_tail)
-		var neck := smoothstep(BODY_LENGTH - 25.0, BODY_LENGTH, from_tail)
+		var neck := smoothstep(length - 25.0, length, from_tail)
 		var vertical := absf(direction.y)
 		var section_half_width := max_half_width - vertical_half_width_reduction * smoothstep(0.45, 0.98, vertical)
 		var body_half_width := lerpf(0.85, section_half_width, taper)
 		var half_width := body_half_width - neck * 3.0
-		var neck_phase := clampf(1.0 - (BODY_LENGTH - from_tail) / neck_blend_length, 0.0, 1.0)
+		var neck_phase := clampf(1.0 - (length - from_tail) / neck_blend_length, 0.0, 1.0)
 		var arc_x := neck_phase * arc_sine
 		var arc_y := sqrt(1.0 - arc_x * arc_x)
 		# A circular rise meets the rail horizontally and reaches the jaw
@@ -151,7 +157,7 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		var orientation := Color(vertical, west_facing, 0.0, 1.0)
 		if use_full_body_paint:
 			# Register the complete painted body from tail to neck exactly once.
-			var paint_u := from_tail / BODY_LENGTH
+			var paint_u := from_tail / length
 			vertices_uv.append(Vector2(paint_u, 0.0))
 			vertices_uv.append(Vector2(paint_u, 1.0))
 		else:
@@ -162,7 +168,7 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		centerline.append(center)
 		var first_edge := skin_center - cross_section
 		var second_edge := skin_center + cross_section + upper_rounding
-		var edge_offsets := _neck_edge_offsets(BODY_LENGTH - from_tail, head_center, forward,
+		var edge_offsets := _neck_edge_offsets(length - from_tail, head_center, forward,
 			direction, Vector2(first_edge.y, second_edge.y))
 		first_edge.y += edge_offsets.x
 		second_edge.y += edge_offsets.y
@@ -202,7 +208,7 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		"ground": centerline[-1],
 		"forward": forward,
 		"tail": centerline[0],
-		"length": BODY_LENGTH,
+		"length": length,
 		"travel": cursor - START_DISTANCE,
 		"centerline": centerline,
 		"shadow": shadow_left,
@@ -210,7 +216,7 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 
 
 func _round_descent_collar(vertices: PackedVector2Array, bend_weight: float) -> void:
-	var spacing := BODY_LENGTH / SAMPLE_COUNT
+	var spacing := _body_length() / sample_count
 	var end := vertices.size() - 2
 	var original := vertices.duplicate()
 	# Round the fitted centerline over a few sections on each side. Keep the

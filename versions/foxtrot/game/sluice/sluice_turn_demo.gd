@@ -175,7 +175,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	for route_id in Routes.ROUTES:
 		if event.physical_keycode == SceneFlow.SHORTCUTS[route_id]:
 			get_viewport().set_input_as_handled()
-			SceneFlow.open_game(get_tree(), route_id)
+			SceneFlow.open_demo(get_tree(), route_id)
 			return
 	match event.physical_keycode:
 		KEY_1:
