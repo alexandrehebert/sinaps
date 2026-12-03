@@ -1,0 +1,9 @@
+Independent read-only agent review
+
+Reviewed the CanvasGroup shader, rig ownership changes, body shader, capture source, native report/log and East/head montage images.
+No blocking implementation issue found. The combined alpha union excludes covered head/body joins, preserves silhouette alpha and reaches the head and rounded tail cap. Native v1 reports visible head/tip changes at all 32 headings and zero alpha/opaque-interior changes.
+
+Evidence fixes requested: remove vertical distortion from the head montage; tighten East comparison; run current map integration regression.
+Coordinator resolution: v2 uses square 64x64 head crops at exact 2x scale and adds separate head/tail comparisons at 6x. Existing v1 captures and source remain retained. The current map test is copied without behavioral changes into this review directory, changing only its report destination, and run with revision outline-v2.
+
+The native production shader did not change after the review. Artistic approval, Web/phone acceptance and performance benchmarking remain separate.

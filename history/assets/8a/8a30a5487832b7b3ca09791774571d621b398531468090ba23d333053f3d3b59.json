@@ -1,0 +1,72 @@
+{
+  "status": "implementation-visually-reviewed-artistic-approval-open",
+  "reviewed": [
+    "review-east-diagonal-4x-v5.png",
+    "review-east-down-4x-v5.png",
+    "review-cardinals-4x-v5.png",
+    "review-bent-diagonal-3x-v5.png",
+    "review-height12-4x-v5.png",
+    "review-tight-bends-v5.png",
+    "review-native-v5.json",
+    "review-checks-v5.json"
+  ],
+  "observations": [
+    "The posterior drawn outline no longer forms a dark collar across the continuous body in the tested East/diagonal/West views. Real outer silhouette and anterior eyes/muzzle/jaw remain intact.",
+    "The limited jaw-aware belly adjustment brings the warm ventral paint toward the rear jaw contact. It avoids the conspicuous broad beige patch seen in v2.",
+    "Ascending/descending diagonals and six real tight-bend poses retain a flexible body under the skull. North/South body continues to read as green dorsal skin, with no long vertical cream stripe.",
+    "Small tonal variation between the warmer body ventral paint and cooler shaded jaw remains. The finite authored view changes and large repeating body scale tile are retained limits."
+  ],
+  "native_checks": {
+    "headings": 32,
+    "anterior_face_samples": 15970,
+    "anterior_rgba_errors": 0,
+    "anterior_alpha_errors": 0,
+    "head_neck_composite_alpha_errors": 0,
+    "composite_checked_native_region": [
+      512,
+      128,
+      160,
+      128
+    ],
+    "focused_bent_states": 13,
+    "tight_bends": 6,
+    "heights_px": [
+      6,
+      12
+    ],
+    "lengths_cells": [
+      1,
+      2,
+      3
+    ],
+    "exact_pause": true,
+    "runtime_source_hashes_stable": true,
+    "movie_frames": 192,
+    "movie_frame_size": [
+      768,
+      384
+    ]
+  },
+  "geometry_checks": {
+    "passed": true,
+    "checks": 14110027,
+    "poses": 7566,
+    "triangles": 3134424,
+    "projected_reversed_overlap": 0,
+    "projected_degenerate_overlap": 0,
+    "ground_reversed": 0,
+    "ground_degenerate": 0,
+    "max_ground_error_px": 0.0,
+    "max_attachment_error_px": 0.0,
+    "max_jaw_band": 0.318431375324726,
+    "max_jaw_excess": 0.0784313753247261,
+    "max_distant_excess": 0.0,
+    "max_vertical_excess": 0.0
+  },
+  "limits": [
+    "This is independent configured native macOS Godot4.6.3 Compatibility visual review, not final artistic approval, exact all-angle artwork likeness or gameplay/Web/phone validation.",
+    "Anterior preservation compares with the frozen prior runtime, not unmodified original artwork. Posterior alpha intentionally changes inside the real ribbon overlap.",
+    "Small warmer body-cream versus shaded jaw differences remain; improved attachment is not a claim of exact artwork likeness."
+  ],
+  "protocol_review": "Final COLOR.b carries only the floor-quantized fitted extra exposure; shader retains its original local baseline. Actual mesh readback verifies bounded extra and exact zero correction outside44px and with a vertical head. This resolves the v4 RGBA8 duplicate-baseline failure."
+}

@@ -1,0 +1,533 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="814" viewBox="0 0 720 814">
+<title>Charlie grid calibration — four exact grids</title>
+<desc>Vector guide with 32 px cells, a 14 px body and a 26 by 20 px head. Wave amplitude is zero.</desc>
+<rect width="720" height="814" fill="#0e1d29"/>
+<g font-family="sans-serif" fill="#f4eed9">
+<text x="16" y="25" font-size="18">SINAPS — exact grid calibration</text>
+<text x="16" y="46" font-size="12">T = 32 px · body 14 · head 26 × 20 · wave amplitude 0 px</text>
+<g transform="translate(16,64)">
+<rect x="0" y="0" width="336" height="338" rx="8" fill="#172b39" stroke="#a6b7bc"/>
+<text x="168" y="23" text-anchor="middle" font-size="14">CLEARING — NORTH</text>
+<g transform="translate(52,58)">
+<rect width="256" height="256" fill="#254b57"/>
+<rect x="64" y="160" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="64" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="96" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="96" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="64" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<path d="M 0 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 0 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 32 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 32 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 64 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 64 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 96 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 96 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 128 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 128 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 160 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 160 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 192 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 192 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 224 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 224 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 256 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 256 H 256" stroke="#142831" stroke-width="1"/>
+<text x="16.0" y="-10" text-anchor="middle" font-size="12">A</text>
+<text x="-15" y="20.0" text-anchor="middle" font-size="12">1</text>
+<circle cx="16.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="48.0" y="-10" text-anchor="middle" font-size="12">B</text>
+<text x="-15" y="52.0" text-anchor="middle" font-size="12">2</text>
+<circle cx="48.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="80.0" y="-10" text-anchor="middle" font-size="12">C</text>
+<text x="-15" y="84.0" text-anchor="middle" font-size="12">3</text>
+<circle cx="80.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="112.0" y="-10" text-anchor="middle" font-size="12">D</text>
+<text x="-15" y="116.0" text-anchor="middle" font-size="12">4</text>
+<circle cx="112.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="144.0" y="-10" text-anchor="middle" font-size="12">E</text>
+<text x="-15" y="148.0" text-anchor="middle" font-size="12">5</text>
+<circle cx="144.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="176.0" y="-10" text-anchor="middle" font-size="12">F</text>
+<text x="-15" y="180.0" text-anchor="middle" font-size="12">6</text>
+<circle cx="176.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="208.0" y="-10" text-anchor="middle" font-size="12">G</text>
+<text x="-15" y="212.0" text-anchor="middle" font-size="12">7</text>
+<circle cx="208.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="240.0" y="-10" text-anchor="middle" font-size="12">H</text>
+<text x="-15" y="244.0" text-anchor="middle" font-size="12">8</text>
+<circle cx="240.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<polyline points="80,176 80,144 112,144 144,144 144,112 144,80" fill="none" stroke="#a8d5ff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.48"/>
+<polyline points="80,144 112,144 144,144 144,112 144,80" fill="none" stroke="#11976b" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="81,176 79,176 73,144 87,144" fill="#11976b"/>
+<g transform="translate(144,80) rotate(-90)">
+<rect x="-16" y="-6.0" width="16" height="12" fill="#11976b"/>
+<polygon points="-13,-10 6,-10 13,-5 13,5 6,10 -13,10" fill="#35ba82" stroke="#07553d" stroke-width="0.7"/>
+<rect x="-12" y="-11" width="4" height="22" fill="#f27a68"/>
+<circle cx="4" cy="-5" r="2" fill="#ffdc86"/><circle cx="4" cy="5" r="2" fill="#ffdc86"/>
+<circle cx="4" cy="-5" r="0.7" fill="#142831"/><circle cx="4" cy="5" r="0.7" fill="#142831"/>
+</g>
+<path d="M 78 176 h 4 M 80 174 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 78 144 h 4 M 80 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 110 144 h 4 M 112 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 144 h 4 M 144 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 112 h 4 M 144 110 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 80 h 4 M 144 78 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<circle cx="144" cy="80" r="3" fill="none" stroke="#fff0a3" stroke-width="1"/>
+<circle cx="144" cy="48" r="6" fill="#f8cf74" stroke="#694a15"/>
+</g>
+</g>
+<g transform="translate(360,64)">
+<rect x="0" y="0" width="336" height="338" rx="8" fill="#172b39" stroke="#a6b7bc"/>
+<text x="168" y="23" text-anchor="middle" font-size="14">DESERT — EAST</text>
+<g transform="translate(52,58)">
+<rect width="256" height="256" fill="#826a43"/>
+<rect x="64" y="64" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="96" y="64" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="96" y="96" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="96" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="160" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="192" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<path d="M 0 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 0 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 32 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 32 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 64 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 64 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 96 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 96 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 128 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 128 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 160 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 160 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 192 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 192 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 224 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 224 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 256 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 256 H 256" stroke="#142831" stroke-width="1"/>
+<text x="16.0" y="-10" text-anchor="middle" font-size="12">A</text>
+<text x="-15" y="20.0" text-anchor="middle" font-size="12">1</text>
+<circle cx="16.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="48.0" y="-10" text-anchor="middle" font-size="12">B</text>
+<text x="-15" y="52.0" text-anchor="middle" font-size="12">2</text>
+<circle cx="48.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="80.0" y="-10" text-anchor="middle" font-size="12">C</text>
+<text x="-15" y="84.0" text-anchor="middle" font-size="12">3</text>
+<circle cx="80.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="112.0" y="-10" text-anchor="middle" font-size="12">D</text>
+<text x="-15" y="116.0" text-anchor="middle" font-size="12">4</text>
+<circle cx="112.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="144.0" y="-10" text-anchor="middle" font-size="12">E</text>
+<text x="-15" y="148.0" text-anchor="middle" font-size="12">5</text>
+<circle cx="144.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="176.0" y="-10" text-anchor="middle" font-size="12">F</text>
+<text x="-15" y="180.0" text-anchor="middle" font-size="12">6</text>
+<circle cx="176.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="208.0" y="-10" text-anchor="middle" font-size="12">G</text>
+<text x="-15" y="212.0" text-anchor="middle" font-size="12">7</text>
+<circle cx="208.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="240.0" y="-10" text-anchor="middle" font-size="12">H</text>
+<text x="-15" y="244.0" text-anchor="middle" font-size="12">8</text>
+<circle cx="240.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<polyline points="80,80 112,80 112,112 112,144 144,144 176,144 208,144" fill="none" stroke="#a8d5ff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.48"/>
+<polyline points="112,80 112,112 112,144 144,144 176,144 208,144" fill="none" stroke="#11976b" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="80,81 80,79 112,73 112,87" fill="#11976b"/>
+<g transform="translate(208,144) rotate(0)">
+<rect x="-16" y="-6.0" width="16" height="12" fill="#11976b"/>
+<polygon points="-13,-10 6,-10 13,-5 13,5 6,10 -13,10" fill="#35ba82" stroke="#07553d" stroke-width="0.7"/>
+<rect x="-12" y="-11" width="4" height="22" fill="#f27a68"/>
+<circle cx="4" cy="-5" r="2" fill="#ffdc86"/><circle cx="4" cy="5" r="2" fill="#ffdc86"/>
+<circle cx="4" cy="-5" r="0.7" fill="#142831"/><circle cx="4" cy="5" r="0.7" fill="#142831"/>
+</g>
+<path d="M 78 80 h 4 M 80 78 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 110 80 h 4 M 112 78 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 110 112 h 4 M 112 110 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 110 144 h 4 M 112 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 144 h 4 M 144 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 174 144 h 4 M 176 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 206 144 h 4 M 208 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<circle cx="208" cy="144" r="3" fill="none" stroke="#fff0a3" stroke-width="1"/>
+<circle cx="240" cy="144" r="6" fill="#f8cf74" stroke="#694a15"/>
+</g>
+</g>
+<g transform="translate(16,410)">
+<rect x="0" y="0" width="336" height="338" rx="8" fill="#172b39" stroke="#a6b7bc"/>
+<text x="168" y="23" text-anchor="middle" font-size="14">ICE — SOUTH</text>
+<g transform="translate(52,58)">
+<rect width="256" height="256" fill="#476779"/>
+<rect x="64" y="64" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="96" y="64" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="64" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="96" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="160" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="192" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<path d="M 0 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 0 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 32 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 32 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 64 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 64 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 96 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 96 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 128 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 128 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 160 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 160 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 192 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 192 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 224 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 224 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 256 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 256 H 256" stroke="#142831" stroke-width="1"/>
+<text x="16.0" y="-10" text-anchor="middle" font-size="12">A</text>
+<text x="-15" y="20.0" text-anchor="middle" font-size="12">1</text>
+<circle cx="16.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="48.0" y="-10" text-anchor="middle" font-size="12">B</text>
+<text x="-15" y="52.0" text-anchor="middle" font-size="12">2</text>
+<circle cx="48.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="80.0" y="-10" text-anchor="middle" font-size="12">C</text>
+<text x="-15" y="84.0" text-anchor="middle" font-size="12">3</text>
+<circle cx="80.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="112.0" y="-10" text-anchor="middle" font-size="12">D</text>
+<text x="-15" y="116.0" text-anchor="middle" font-size="12">4</text>
+<circle cx="112.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="144.0" y="-10" text-anchor="middle" font-size="12">E</text>
+<text x="-15" y="148.0" text-anchor="middle" font-size="12">5</text>
+<circle cx="144.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="176.0" y="-10" text-anchor="middle" font-size="12">F</text>
+<text x="-15" y="180.0" text-anchor="middle" font-size="12">6</text>
+<circle cx="176.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="208.0" y="-10" text-anchor="middle" font-size="12">G</text>
+<text x="-15" y="212.0" text-anchor="middle" font-size="12">7</text>
+<circle cx="208.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="240.0" y="-10" text-anchor="middle" font-size="12">H</text>
+<text x="-15" y="244.0" text-anchor="middle" font-size="12">8</text>
+<circle cx="240.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<polyline points="80,80 112,80 144,80 144,112 144,144 144,176 144,208" fill="none" stroke="#a8d5ff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.48"/>
+<polyline points="112,80 144,80 144,112 144,144 144,176 144,208" fill="none" stroke="#11976b" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="80,81 80,79 112,73 112,87" fill="#11976b"/>
+<g transform="translate(144,208) rotate(90)">
+<rect x="-16" y="-6.0" width="16" height="12" fill="#11976b"/>
+<polygon points="-13,-10 6,-10 13,-5 13,5 6,10 -13,10" fill="#35ba82" stroke="#07553d" stroke-width="0.7"/>
+<rect x="-12" y="-11" width="4" height="22" fill="#f27a68"/>
+<circle cx="4" cy="-5" r="2" fill="#ffdc86"/><circle cx="4" cy="5" r="2" fill="#ffdc86"/>
+<circle cx="4" cy="-5" r="0.7" fill="#142831"/><circle cx="4" cy="5" r="0.7" fill="#142831"/>
+</g>
+<path d="M 78 80 h 4 M 80 78 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 110 80 h 4 M 112 78 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 80 h 4 M 144 78 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 112 h 4 M 144 110 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 144 h 4 M 144 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 176 h 4 M 144 174 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 208 h 4 M 144 206 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<circle cx="144" cy="208" r="3" fill="none" stroke="#fff0a3" stroke-width="1"/>
+<circle cx="144" cy="240" r="6" fill="#f8cf74" stroke="#694a15"/>
+</g>
+</g>
+<g transform="translate(360,410)">
+<rect x="0" y="0" width="336" height="338" rx="8" fill="#172b39" stroke="#a6b7bc"/>
+<text x="168" y="23" text-anchor="middle" font-size="14">TROPICAL — WEST</text>
+<g transform="translate(52,58)">
+<rect width="256" height="256" fill="#315f58"/>
+<rect x="192" y="64" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="192" y="96" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="192" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="160" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="128" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="96" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<rect x="64" y="128" width="32" height="32" fill="#77c490" fill-opacity="0.18"/>
+<path d="M 0 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 0 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 32 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 32 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 64 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 64 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 96 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 96 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 128 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 128 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 160 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 160 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 192 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 192 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 224 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 224 H 256" stroke="#142831" stroke-width="1"/>
+<path d="M 256 0 V 256" stroke="#142831" stroke-width="1"/>
+<path d="M 0 256 H 256" stroke="#142831" stroke-width="1"/>
+<text x="16.0" y="-10" text-anchor="middle" font-size="12">A</text>
+<text x="-15" y="20.0" text-anchor="middle" font-size="12">1</text>
+<circle cx="16.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="16.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="48.0" y="-10" text-anchor="middle" font-size="12">B</text>
+<text x="-15" y="52.0" text-anchor="middle" font-size="12">2</text>
+<circle cx="48.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="48.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="80.0" y="-10" text-anchor="middle" font-size="12">C</text>
+<text x="-15" y="84.0" text-anchor="middle" font-size="12">3</text>
+<circle cx="80.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="80.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="112.0" y="-10" text-anchor="middle" font-size="12">D</text>
+<text x="-15" y="116.0" text-anchor="middle" font-size="12">4</text>
+<circle cx="112.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="112.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="144.0" y="-10" text-anchor="middle" font-size="12">E</text>
+<text x="-15" y="148.0" text-anchor="middle" font-size="12">5</text>
+<circle cx="144.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="144.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="176.0" y="-10" text-anchor="middle" font-size="12">F</text>
+<text x="-15" y="180.0" text-anchor="middle" font-size="12">6</text>
+<circle cx="176.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="176.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="208.0" y="-10" text-anchor="middle" font-size="12">G</text>
+<text x="-15" y="212.0" text-anchor="middle" font-size="12">7</text>
+<circle cx="208.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="208.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<text x="240.0" y="-10" text-anchor="middle" font-size="12">H</text>
+<text x="-15" y="244.0" text-anchor="middle" font-size="12">8</text>
+<circle cx="240.0" cy="16.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="48.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="80.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="112.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="144.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="176.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="208.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<circle cx="240.0" cy="240.0" r="1" fill="#bcd0d7" fill-opacity="0.55"/>
+<polyline points="208,80 208,112 208,144 176,144 144,144 112,144 80,144" fill="none" stroke="#a8d5ff" stroke-width="18" stroke-linejoin="round" stroke-linecap="round" stroke-opacity="0.48"/>
+<polyline points="208,112 208,144 176,144 144,144 112,144 80,144" fill="none" stroke="#11976b" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="207,80 209,80 215,112 201,112" fill="#11976b"/>
+<g transform="translate(80,144) rotate(180)">
+<rect x="-16" y="-6.0" width="16" height="12" fill="#11976b"/>
+<polygon points="-13,-10 6,-10 13,-5 13,5 6,10 -13,10" fill="#35ba82" stroke="#07553d" stroke-width="0.7"/>
+<rect x="-12" y="-11" width="4" height="22" fill="#f27a68"/>
+<circle cx="4" cy="-5" r="2" fill="#ffdc86"/><circle cx="4" cy="5" r="2" fill="#ffdc86"/>
+<circle cx="4" cy="-5" r="0.7" fill="#142831"/><circle cx="4" cy="5" r="0.7" fill="#142831"/>
+</g>
+<path d="M 206 80 h 4 M 208 78 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 206 112 h 4 M 208 110 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 206 144 h 4 M 208 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 174 144 h 4 M 176 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 142 144 h 4 M 144 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 110 144 h 4 M 112 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<path d="M 78 144 h 4 M 80 142 v 4" fill="none" stroke="#fff0a3" stroke-width="0.8"/>
+<circle cx="80" cy="144" r="3" fill="none" stroke="#fff0a3" stroke-width="1"/>
+<circle cx="48" cy="144" r="6" fill="#f8cf74" stroke="#694a15"/>
+</g>
+</g>
+<text x="16" y="774" font-size="12">Tinted cells show occupancy, yellow crosses show path centers, and the circle marks the head anchor</text>
+<text x="16" y="794" font-size="12">Pale blue marks the ±2 px envelope. The guide silhouettes show zero wave amplitude.</text>
+</g>
+</svg>

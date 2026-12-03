@@ -1,0 +1,18 @@
+# Working in Epsilon
+
+These rules supplement the [repository instructions](../AGENTS.md). Epsilon is the current Godot project; [PLAN.md](PLAN.md) is its current roadmap.
+
+## Visual and gameplay contracts
+
+- **Twilight Forest v10 is the approved fixed reference.** Use its camera, pose and grid scale for matched comparisons. Fixed art, moving studies, game rules, artistic approval and platform verification remain separate milestones. [Approved reference](art/previews/round-17-arena/reference-pose/README.md)
+- The world is 2D with a grid and dynamic joystick. Customization changes the bandana. Clearing and Twilight Forest are separate biomes. [Game design](GAME-DESIGN.md)
+- Follow the first illustration for Charlie's anatomy and the approved Godot scene for rendering. Fit head, neck, bandana, body and tail on a shared master before separating layers. Check the joins in motion and midway through turns. [Coordination](COORDINATION.md)
+- Center food by the bounding rectangle of its main volume. Leaves, feelers, outlines and shadows are excluded. Allow visual overflow. Ordinary food occupies one logical cell, scores one point and grows one segment. Keep eight appearances per produced biome. [Food and biomes](FOOD-AND-BIOMES.md)
+- Use the project image-generation workflow for new bitmap artwork and retouching. Preserve exact prompts and original outputs. Use export scripts for crops, calibration, packing and comparisons. [Art direction](ART-DIRECTION.md) · [Art archive](art/README.md)
+
+## Verification
+
+- Run `epsilon/tools/check_godot.sh` from the repository root after changing Epsilon scripts or exports. Record new native captures for rendering changes and include them in the change entry.
+- For graphical launches from Codex on macOS, run the repository launcher outside the restricted sandbox. An earlier restricted launch aborted during macOS application initialization. Check the live process and log before reporting success or opening a duplicate.
+- Logs belong in the launcher's project log directory. If headless verification hits the macOS system CA access error in the restricted sandbox, retry through the permitted outside-sandbox launcher. [Production notes](PRODUCTION.md#verification)
+- Engine checks do not prove artistic approval or phone behavior. Report the actual scene, captures and platform checked.

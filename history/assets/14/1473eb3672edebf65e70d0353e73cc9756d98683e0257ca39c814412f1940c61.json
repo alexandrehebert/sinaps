@@ -1,0 +1,37 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "mode": "precise-object-edit",
+  "purpose": "Assembled concept preview only; no runtime replacement",
+  "versions": [
+    {
+      "output": "assembled-cloth-v1.png",
+      "prompt": "prompt-assembled-v1.txt",
+      "inputs": [
+        "epsilon/art/previews/round-60-bandana-directional/east-detail-nearest4x-v1.png",
+        "epsilon/art/source/round-61-bandana-study/user-north-straight-v1.png"
+      ],
+      "original_output": "/Users/axoune/.codex/generated_images/01a22aac-3755-7423-a79c-4d6f9bf4cb86/exec-e402c1bb-1e99-4fde-8042-7c0e2a18aa39.png"
+    },
+    {
+      "output": "assembled-cloth-v2.png",
+      "prompt": "prompt-assembled-v2.txt",
+      "inputs": [
+        "epsilon/art/source/round-61-bandana-study/assembled-cloth-v1.png"
+      ],
+      "original_output": "/Users/axoune/.codex/generated_images/01a22aac-3755-7423-a79c-4d6f9bf4cb86/exec-26883bd4-5528-4cc7-9351-70b2aa7990ef.png"
+    }
+  ],
+  "sha256": {
+    "user-north-straight-v1.png": "9d1dd27f02f83f09f15ee1d0d555cb12a0fcc3b241195cef0ce6aeead5363a30",
+    "user-north-bend-v1.png": "cf03976bd442e032d2ac5b0dc333dc2484915fb239cb6ef0e99cb32d54926ac8",
+    "assembled-cloth-v1.png": "204f1d4b3d3d5e1f34786bc6d1b9416c7def774f0763586968a242f58ac20d51",
+    "assembled-cloth-v2.png": "7ba62a25d17b916aefb5cecdf7cd90b29a3a2302f64907296ac57cc640cf5298",
+    "prompt-assembled-v1.txt": "21d0c0d001bf6d504a0307ffe80f429e9bbd3f53c9619a9d0a2582cfd89734c3",
+    "prompt-assembled-v2.txt": "f1b8ffd0af500a05a8535d5e51c14d3ecec6caeffe00df00a84998148d7a5013"
+  },
+  "limits": [
+    "AI-edited concept may alter original anatomy or pixels",
+    "Two static poses only",
+    "No registration, extraction or motion evidence"
+  ]
+}

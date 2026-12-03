@@ -1,0 +1,10 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.qFANpW
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Condition "!actions.custom_samplers.has(function->arguments[j].tex_builtin)" is true. Continuing.
+   at: _dump_node_code (servers/rendering/shader_compiler.cpp:1294)
+   GDScript backtrace (most recent call first):
+       [0] _build (res://presentation/charlie2d/map_shadow.gd:48)
+       [1] refresh (res://presentation/charlie2d/map_shadow.gd:56)
+       [2] run (res://tests/test_map_shadow.gd:39)
+PASS map shadow: 3844 checks / 384 poses

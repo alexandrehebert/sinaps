@@ -1,0 +1,316 @@
+{
+	"enlargement": 2,
+	"native_cell_px": 48,
+	"purpose": "Current native bare head/neck/body references for directional assembled-cloth concepts; every retained head view has one corresponding slot.",
+	"sheets": [
+		{
+			"entries": [
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "e",
+					"heading_degrees": 0.0,
+					"slot": 0
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-030",
+					"heading_degrees": 15.0,
+					"slot": 1
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-060",
+					"heading_degrees": 30.0,
+					"slot": 2
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-090",
+					"heading_degrees": 45.0,
+					"slot": 3
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-105",
+					"heading_degrees": 52.5,
+					"slot": 4
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-120",
+					"heading_degrees": 60.0000000000001,
+					"slot": 5
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-135",
+					"heading_degrees": 67.4999999999999,
+					"slot": 6
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-150",
+					"heading_degrees": 75.0000000000002,
+					"slot": 7
+				}
+			],
+			"file": "bare-masters-01.png"
+		},
+		{
+			"entries": [
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-180",
+					"heading_degrees": 90.0000000000002,
+					"slot": 0
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-195",
+					"heading_degrees": 97.4999999999999,
+					"slot": 1
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-210",
+					"heading_degrees": 105.0,
+					"slot": 2
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-240",
+					"heading_degrees": 120.0,
+					"slot": 3
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-255",
+					"heading_degrees": 127.5,
+					"slot": 4
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-270",
+					"heading_degrees": 135.0,
+					"slot": 5
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-300",
+					"heading_degrees": 150.0,
+					"slot": 6
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-330",
+					"heading_degrees": 165.0,
+					"slot": 7
+				}
+			],
+			"file": "bare-masters-02.png"
+		},
+		{
+			"entries": [
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-360",
+					"heading_degrees": 180.0,
+					"slot": 0
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-390",
+					"heading_degrees": 195.0,
+					"slot": 1
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-420",
+					"heading_degrees": 210.0,
+					"slot": 2
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-450",
+					"heading_degrees": 225.0,
+					"slot": 3
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-465",
+					"heading_degrees": 232.5,
+					"slot": 4
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-480",
+					"heading_degrees": 240.0,
+					"slot": 5
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-495",
+					"heading_degrees": 247.5,
+					"slot": 6
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-510",
+					"heading_degrees": 255.0,
+					"slot": 7
+				}
+			],
+			"file": "bare-masters-03.png"
+		},
+		{
+			"entries": [
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-540",
+					"heading_degrees": 270.0,
+					"slot": 0
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-570",
+					"heading_degrees": 285.0,
+					"slot": 1
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-585",
+					"heading_degrees": 292.5,
+					"slot": 2
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-600",
+					"heading_degrees": 300.0,
+					"slot": 3
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-615",
+					"heading_degrees": 307.5,
+					"slot": 4
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-630",
+					"heading_degrees": 315.0,
+					"slot": 5
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-660",
+					"heading_degrees": 330.0,
+					"slot": 6
+				},
+				{
+					"head_center_native": [
+						96,
+						96
+					],
+					"head_id": "view-690",
+					"heading_degrees": 345.0,
+					"slot": 7
+				}
+			],
+			"file": "bare-masters-04.png"
+		}
+	],
+	"sprite_reference_tile_px": 192
+}

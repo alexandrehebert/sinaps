@@ -1,0 +1,395 @@
+{
+	"atlas_layout": "16headings in22.5degree increments;4columns×4pairedrows; dressed160×112 crop above same bare crop. No enlarged resampling.",
+	"failures": [],
+	"headings": [
+		{
+			"along": 119.0,
+			"angle_degrees": 0.0,
+			"center": [
+				311.0,
+				286.947113037109
+			],
+			"changed_pixels": 296,
+			"head_view": "e",
+			"knot": [
+				311.0,
+				273.447113037109
+			],
+			"side": -1.0,
+			"tangent": [
+				1.0,
+				0.0
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 22.5,
+			"center": [
+				312.903015136719,
+				277.380035400391
+			],
+			"changed_pixels": 254,
+			"head_view": "view-030",
+			"knot": [
+				318.069244384766,
+				264.907653808594
+			],
+			"side": -1.0,
+			"tangent": [
+				0.923879504203796,
+				0.382683455944061
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 45.0,
+			"center": [
+				318.322326660156,
+				269.269439697266
+			],
+			"changed_pixels": 283,
+			"head_view": "view-090",
+			"knot": [
+				327.868255615234,
+				259.723510742188
+			],
+			"side": -1.0,
+			"tangent": [
+				0.70710676908493,
+				0.70710676908493
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 67.5,
+			"center": [
+				326.432922363281,
+				263.850128173828
+			],
+			"changed_pixels": 325,
+			"head_view": "view-135",
+			"knot": [
+				338.905303955078,
+				258.683898925781
+			],
+			"side": -1.0,
+			"tangent": [
+				0.382683426141739,
+				0.923879504203796
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 90.0,
+			"center": [
+				336.0,
+				261.947113037109
+			],
+			"changed_pixels": 374,
+			"head_view": "view-180",
+			"knot": [
+				349.5,
+				261.947113037109
+			],
+			"side": -1.0,
+			"tangent": [
+				-0.0000000437113882867379,
+				1.0
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 112.5,
+			"center": [
+				345.567077636719,
+				263.850128173828
+			],
+			"changed_pixels": 374,
+			"head_view": "view-210",
+			"knot": [
+				358.039459228516,
+				269.016357421875
+			],
+			"side": -1.0,
+			"tangent": [
+				-0.382683396339417,
+				0.923879563808441
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 135.0,
+			"center": [
+				353.677673339844,
+				269.269439697266
+			],
+			"changed_pixels": 333,
+			"head_view": "view-270",
+			"knot": [
+				363.223602294922,
+				278.815368652344
+			],
+			"side": -1.0,
+			"tangent": [
+				-0.70710676908493,
+				0.70710676908493
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 157.5,
+			"center": [
+				359.096984863281,
+				277.380035400391
+			],
+			"changed_pixels": 364,
+			"head_view": "view-300",
+			"knot": [
+				364.263214111328,
+				289.852416992188
+			],
+			"side": -1.0,
+			"tangent": [
+				-0.923879504203796,
+				0.382683485746384
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 180.0,
+			"center": [
+				361.0,
+				286.947113037109
+			],
+			"changed_pixels": 391,
+			"head_view": "view-360",
+			"knot": [
+				361.0,
+				300.447113037109
+			],
+			"side": -1.0,
+			"tangent": [
+				-1.0,
+				-0.0000000874227765734759
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 202.5,
+			"center": [
+				359.096984863281,
+				296.514190673828
+			],
+			"changed_pixels": 396,
+			"head_view": "view-420",
+			"knot": [
+				353.930755615234,
+				308.986572265625
+			],
+			"side": -1.0,
+			"tangent": [
+				-0.923879504203796,
+				-0.382683426141739
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 225.0,
+			"center": [
+				353.677673339844,
+				304.624786376953
+			],
+			"changed_pixels": 415,
+			"head_view": "view-450",
+			"knot": [
+				344.131744384766,
+				314.170715332031
+			],
+			"side": -1.0,
+			"tangent": [
+				-0.707106828689575,
+				-0.707106709480286
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 247.5,
+			"center": [
+				345.567077636719,
+				310.044097900391
+			],
+			"changed_pixels": 409,
+			"head_view": "view-495",
+			"knot": [
+				333.094696044922,
+				315.210327148438
+			],
+			"side": -1.0,
+			"tangent": [
+				-0.382683575153351,
+				-0.923879504203796
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 270.0,
+			"center": [
+				336.0,
+				311.947113037109
+			],
+			"changed_pixels": 389,
+			"head_view": "view-540",
+			"knot": [
+				322.5,
+				311.947113037109
+			],
+			"side": -1.0,
+			"tangent": [
+				0.0000000119248806385031,
+				-1.0
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 292.5,
+			"center": [
+				326.432922363281,
+				310.044097900391
+			],
+			"changed_pixels": 390,
+			"head_view": "view-585",
+			"knot": [
+				313.960540771484,
+				304.877868652344
+			],
+			"side": -1.0,
+			"tangent": [
+				0.382683604955673,
+				-0.923879444599152
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 315.0,
+			"center": [
+				318.322326660156,
+				304.624786376953
+			],
+			"changed_pixels": 366,
+			"head_view": "view-630",
+			"knot": [
+				308.776397705078,
+				295.078857421875
+			],
+			"side": -1.0,
+			"tangent": [
+				0.707106649875641,
+				-0.70710688829422
+			]
+		},
+		{
+			"along": 119.0,
+			"angle_degrees": 337.5,
+			"center": [
+				312.903015136719,
+				296.514190673828
+			],
+			"changed_pixels": 334,
+			"head_view": "view-660",
+			"knot": [
+				307.736785888672,
+				284.041809082031
+			],
+			"side": -1.0,
+			"tangent": [
+				0.923879563808441,
+				-0.382683426141739
+			]
+		}
+	],
+	"limits": "Native macOS map evidence. Artwork approval, arbitrary playable steering, Web and phone acceptance remain separate.",
+	"map_turns": [
+		{
+			"along": 119.0,
+			"center": [
+				425.849548339844,
+				406.947601318359
+			],
+			"head_view": "view-630",
+			"knot": [
+				425.849548339844,
+				393.447601318359
+			],
+			"route": 0,
+			"side": -1.0,
+			"tangent": [
+				1.0,
+				0.0
+			],
+			"time": 2.59513272113248
+		},
+		{
+			"along": 119.0,
+			"center": [
+				150.150451660156,
+				406.946624755859
+			],
+			"head_view": "view-450",
+			"knot": [
+				150.150451660156,
+				420.446624755859
+			],
+			"route": 1,
+			"side": -1.0,
+			"tangent": [
+				-1.0,
+				0.0
+			],
+			"time": 2.59513272113248
+		},
+		{
+			"along": 119.0,
+			"center": [
+				329.849548339844,
+				406.947540283203
+			],
+			"head_view": "view-630",
+			"knot": [
+				329.849548339844,
+				393.447418212891
+			],
+			"route": 2,
+			"side": -1.0,
+			"tangent": [
+				1.0,
+				0.0
+			],
+			"time": 1.26179938779915
+		}
+	],
+	"minimum_changed_pixels": 254,
+	"movie": {
+		"directory": "/tmp/sinaps-charlie-bandana-v1",
+		"fps": 24,
+		"frames": 144,
+		"height": 764,
+		"seconds": 6,
+		"segments": [
+			{
+				"route": 0,
+				"simulation_rate": 0.7,
+				"start": 1.89513272113248
+			},
+			{
+				"route": 1,
+				"simulation_rate": 0.7,
+				"start": 1.89513272113248
+			}
+		],
+		"width": 744
+	},
+	"native_cell_px": 48,
+	"passed": true,
+	"paused_pixels_exact": true,
+	"renderer": "Apple M1 Pro"
+}

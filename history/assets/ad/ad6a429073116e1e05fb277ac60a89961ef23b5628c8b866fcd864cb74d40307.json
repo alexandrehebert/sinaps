@@ -1,0 +1,29 @@
+{
+	"checks": 76519,
+	"failures": [],
+	"headings": 32,
+	"lengths": [
+		1,
+		2,
+		3,
+		10
+	],
+	"lifts": [
+		0,
+		6,
+		12
+	],
+	"limits": "Shadow metadata/geometry invariants only. Native alpha/appearance/pause require graphical capture; artistic approval remains separate.",
+	"maximum_ground_projection_error_px": 0.000030517578125,
+	"passed": true,
+	"poses": 384,
+	"source_sha256": {
+		"res://presentation/charlie2d/head_led_palette.gdshader": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+		"res://presentation/charlie2d/head_led_path.gd": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e",
+		"res://presentation/charlie2d/head_led_rig.gd": "ac3980994625ca3835a2a37db81ed0c7f51d6b3f146075dec5abd4be5d1646e0",
+		"res://presentation/charlie2d/head_led_skin.gdshader": "a8a9d3b8e44d323cf4accc2b970c4976b4f6c6030dd6737295be4d6c7fc38e9c",
+		"res://presentation/charlie2d/head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+		"res://presentation/charlie2d/map_shadow.gd": "45a776337178ff145898dc99b1cf9a37a39a046804f81074a28b033928d7fb4a",
+		"res://presentation/charlie2d/map_shadow.gdshader": "b093ab81261b805da2094da9c6c941d9d8f7ee9d42855c84f9c7661b5d806bff"
+	}
+}

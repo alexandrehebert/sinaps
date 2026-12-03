@@ -1,0 +1,26 @@
+# Foxtrot prototype plan
+
+## First slice implemented
+
+- New original Moonwell visual target, eight-direction expression study, and arena plate. Exact ImageGen prompts and raw outputs are preserved, and the runtime plate is registered to the gameplay grid.
+- Playable board with keyboard steering, grid collision, fruit, growth, restart, pause and a deterministic replay.
+- Original Charlie pixel artwork on a flexible neck, body and tail, with one coral wrap fitted to the neck and a ground shadow derived from the same moving pose.
+- Captured at 480 × 300 with a full-board replay, matched bare and dressed stills, and all eight heading sectors. Artistic approval, Web export and physical-device checks remain open.
+
+## Next art decisions
+
+1. Compare the native movement and directional strip to the original Foxtrot concepts. Retouch the eye, muzzle, cream scutes or bandana where the close-up changes character between adjacent poses.
+2. Review both turn senses, the shortest intended play length, and the first growth in native pixels. Check scale pattern stability and the cream connection before adding stronger secondary motion.
+3. If the shapes pass review, try one local lantern light reacting to Charlie’s distance. Compare color separation and pixel edges at normal game size.
+4. Verify browser and phone presentation and controls before choosing any platform or renderer change.
+
+## Painted turnaround and feeding revision
+
+- The original Foxtrot turnaround now provides the registered runtime head and cloth layers. The original concept supplies the body scale and cream-scute paint.
+- The display raises Charlie’s neck at rest, lowers the muzzle onto approved fruit pickups, and lifts it again through recovery. Grid timing stays authoritative.
+- Use the new native direction strip and raised-to-contact sequence for artistic review. Evaluate face transitions and the painted-to-flexible neck join at normal speed.
+
+## Throat wrap on the original artwork
+
+The original twelve-second replay is the visual reference for this fit. The default scene restores its head drawings, scale paint and travel posture, and uses the shared fruit plunge. The curved wrap follows the fitted throat edges. One triangle and one opposed knot pass behind the neck according to the view. The [fit decision](../docs/decisions/0007-foxtrot-throat-wrap.md) records the drawing order and attachment.
+The full replay checks tight bends beyond the two paired review clips. The final hem draws as small facets so it stays visible on those bends.

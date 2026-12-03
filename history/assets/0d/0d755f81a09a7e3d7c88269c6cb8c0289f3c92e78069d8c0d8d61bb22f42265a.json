@@ -1,0 +1,20 @@
+{
+  "status": "intermediate-review",
+  "reviewed": [
+    "review-east-diagonal-4x-v1.png",
+    "review-east-down-4x-v1.png",
+    "review-cardinals-4x-v1.png",
+    "review-bent-diagonal-3x-v1.png"
+  ],
+  "observations": [
+    "Posterior black collar is substantially reduced in East and ascending diagonal native renders. The painted head sits more naturally into the flexible green ribbon.",
+    "Front eye, muzzle and front cream jaw remain visually unchanged, supported by 15,970 native anterior samples with zero RGBA errors.",
+    "Full composite alpha is identical at all32 tested headings.",
+    "The posterior cream jaw and independently positioned belly still have a small step in East/West and diagonal views; on bent nearly vertical neck the exposed belly is very narrow and does not yet align smoothly under the jaw. Alpha overlap alone is insufficient to claim the cream issue corrected."
+  ],
+  "decision": "Keep v1 as intermediate evidence. Add a localized jaw-aware belly material boundary before final delivery.",
+  "limits": [
+    "No artistic approval inferred.",
+    "Review concerns configured native macOS Compatibility rendering; no Web/phone acceptance."
+  ]
+}

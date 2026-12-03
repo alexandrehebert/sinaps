@@ -1,0 +1,12 @@
+{
+  "passed": false,
+  "native_appearance_checks_passed": true,
+  "changed_during_capture": [
+    {
+      "path": "res://presentation/charlie2d/head_led_tail_profile.gd",
+      "capture_start": "0cbdb5ab2d76554dc2d913e06e3e1971b8a735165b78d69889de61e953385628",
+      "current": "a27dfccbc94a32602fb3c2e1ea6cd39430caa937e11eaa844d01ad4662a8c008"
+    }
+  ],
+  "limit": "Concurrent task source changes mean v3 is not accepted as the final source-stable capture. Use a new revision after those edits settle."
+}

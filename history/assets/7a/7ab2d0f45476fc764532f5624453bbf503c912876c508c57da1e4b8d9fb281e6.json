@@ -1,0 +1,28 @@
+{
+  "method": "Pillow decoded full RGBA comparison at native 744x764 panel resolution",
+  "checks": [
+    {
+      "new": "epsilon/art/previews/round-19-web-proof/v1/native-v4/fixed-panel.png",
+      "reference": "epsilon/art/previews/round-17-arena/wall-shadow-v11/after/godot-pose-v10.png",
+      "dimensions": [
+        744,
+        764
+      ],
+      "changed_rgba_pixels": 0,
+      "new_png_sha256": "ee548a72e12a036072aceb43561296cb84974cf2e3f14680058cb11a7b1b6fe1",
+      "reference_png_sha256": "ee548a72e12a036072aceb43561296cb84974cf2e3f14680058cb11a7b1b6fe1"
+    },
+    {
+      "new": "epsilon/art/previews/round-19-web-proof/v1/native-v4/fixed-panel-guides.png",
+      "reference": "epsilon/art/previews/round-17-arena/wall-shadow-v11/after/godot-pose-grid-v10.png",
+      "dimensions": [
+        744,
+        764
+      ],
+      "changed_rgba_pixels": 0,
+      "new_png_sha256": "25c6598c658be7f53e6d55a035c1e0383f41be18b77a0ad868c64b2418ab2f20",
+      "reference_png_sha256": "25c6598c658be7f53e6d55a035c1e0383f41be18b77a0ad868c64b2418ab2f20"
+    }
+  ],
+  "outcome": "PASS; clean and guide panels match the retained wall-shadow-v11 current-reference captures exactly. This establishes rendering fidelity, not new artistic approval."
+}

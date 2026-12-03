@@ -1,0 +1,19 @@
+# Contributing to SINAPS
+
+Epsilon is the current project. Read its [overview](epsilon/README.md) and [plan](epsilon/PLAN.md) before selecting work. The separate Zeta prototype has its own [instructions](zeta/AGENTS.md).
+
+The [factory workflow](docs/engineering/FACTORY.md) defines acceptance, implementation, verification, change history and delivery. Coding agents start with [AGENTS.md](AGENTS.md) and the repository delivery skill linked there.
+
+Start a local task baseline before edits:
+
+```sh
+python3 tools/factory.py start task-name
+```
+
+Complete a coherent change, run the relevant checks, and record a new illustrated entry in the [development history](history/README.md). Then run:
+
+```sh
+python3 tools/factory.py verify --session task-name
+```
+
+Include the change-page link and checks in the review. Preserve prior artwork and immutable snapshots. Record lasting architectural choices in [decision records](docs/decisions/0001-evidence-based-delivery.md). Publishing and deployment remain explicit user decisions.

@@ -1,0 +1,11 @@
+{
+	"checks": 105516,
+	"failures": [
+		"Analytic local derivative remains correct"
+	],
+	"limits": "Pure deterministic component math. Actual mesh corners and native appearance require parent integration checks.",
+	"max_local_derivative_error": 0.000015270124422144,
+	"max_offset_px": 0.722979585101452,
+	"max_width_fraction": 0.00699999323187328,
+	"passed": false
+}

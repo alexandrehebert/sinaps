@@ -1,0 +1,31 @@
+{
+	"canvas_used_bounds": [
+		51,
+		53,
+		64,
+		39
+	],
+	"frame0_alpha_atleast_threshold": 11316,
+	"frame0_alpha_below_threshold": 54220,
+	"green_count": 1094,
+	"green_mean": [
+		0.372663885354996,
+		0.441613972187042,
+		0.271630257368088
+	],
+	"notes": "Identical alpha.55trim+Lanczos64px packing convention to original v7 turnaround. Middle shows candidate frame0 without color calibration.",
+	"resized_size": [
+		64,
+		39
+	],
+	"source_sheet_size": [
+		1536,
+		1024
+	],
+	"trim_bounds": [
+		62,
+		89,
+		160,
+		97
+	]
+}

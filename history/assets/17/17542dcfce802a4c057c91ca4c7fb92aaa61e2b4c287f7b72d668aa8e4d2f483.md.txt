@@ -1,0 +1,39 @@
+# Working in SINAPS
+
+## Project boundaries
+
+- All retained project folders live under `versions/`: Alpha, Beta, Charlie, Delta, Epsilon, Foxtrot and Zeta. Shared artwork, history, documentation and repository tooling stay at the root.
+- **Epsilon is the current version.** Use [its README](versions/epsilon/README.md), [plan](versions/epsilon/PLAN.md) and [scoped instructions](versions/epsilon/AGENTS.md) unless Alexandre names another version. Zeta is a separate Phaser prototype with its own [instructions](versions/zeta/AGENTS.md).
+- The SINAPS delivery skill, factory baseline, history-entry requirement and local delivery gate apply only to Epsilon work, including changes to its delivery workflow. For Foxtrot work, use the [Foxtrot README](versions/foxtrot/README.md) and [prototype plan](versions/foxtrot/PLAN.md).
+- Preserve previous versions, exact source artwork and prompts, immutable history, and changes from other tasks. Commit, push, deploy and send external messages only when requested.
+- User instructions take precedence. Apply the nearest scoped `AGENTS.md` in addition to these repository rules.
+
+## Start substantive Epsilon work
+
+1. Use the [SINAPS delivery skill](.agents/skills/sinaps-delivery/SKILL.md) for changes to code, artwork, tools, configuration or documentation. Read-only questions and status reports do not create a change record.
+2. Before edits, run `python3 tools/factory.py start <task-id>`. When tasks share a checkout, declare owned paths with repeated `--scope` globs, covering related code, docs and generated media. Keep the original starting hashes in `.factory/work/`; do not reset a baseline after editing. Local scopes separate concurrent work, while CI always checks the full commit.
+3. Identify the intended result, acceptance checks and affected files from the current plan. Keep the work within the user's request. Create a short architecture decision record only when a lasting cross-cutting choice needs its rationale preserved.
+
+## Epsilon completion contract
+
+- A significant change requires a **new** English [history entry](history/entries/) and its generated page in [the main changelog](CHANGELOG.md). Gameplay, animation and visual changes require an entry even when the fix is small. Typos, formatting and broken-link repairs in existing Markdown can use the [documentation housekeeping exception](docs/engineering/FACTORY.md#documentation-housekeeping).
+- Snapshot all changed maintained sources and generated images, movies, prompts and useful reports in that new entry. Record deleted paths in `removed`, and the actual checks and limits in `verification.commands` and `verification.outcome`. Keep concepts, passing tests, artistic approval and platform verification separate.
+- Record a prefix relocation in the new history entry's `relocations` field when moving a maintained directory without changing its files. The gate verifies the old and new bytes; this preserves prior source paths without duplicating archive snapshots.
+- Update the affected design documentation and plan status. Use new version names for visual iterations. Never rewrite an older snapshot or reassign its recorded asset bytes to a newer state.
+- Run appropriate component checks, then `python3 history/tools/history.py build` and `python3 tools/factory.py verify --session <task-id>`. A failing gate means delivery is incomplete. Fix the issue or report the concrete remaining blocker; do not claim completion.
+- Include the result, checks actually run, any material limitation and the new change-page link in the final response. Do not wait for extra permission to complete these routine steps.
+
+## Delegation and integration
+
+- Delegate independent lots with distinct file ownership. Workers report changed files, actual checks and unresolved issues. They do not regenerate shared history or edit shared manifests unless assigned that ownership.
+- The coordinator integrates the result, reviews shared contracts, owns indexes/manifests and records the complete change. A worker's successful check does not replace integration checks or visual review.
+- Use an independent review for cross-cutting contracts or complex changes when it adds confidence. Routine small edits do not require a fixed number of agents or repeated test runs.
+
+## Verification and workflow
+
+- For Epsilon and Foxtrot, run every Godot invocation from Codex outside the restricted sandbox on the first attempt. This includes editors, previews, captures, headless tests, imports, exports and scripts that start Godot. When using `exec_command`, set `sandbox_permissions: "require_escalated"` and explain why the launch needs it. If outside-sandbox execution is unavailable or denied, report the blocker and skip the launch.
+- Use the [Epsilon Godot wrapper](versions/epsilon/tools/godot.sh) or the [Foxtrot launcher](versions/foxtrot/tools/Launch-foxtrot.command) for direct launches. On macOS, restricted launches have aborted during application registration before loading a scene. For a graphical launch intended to stay open, check its process and log before reporting success or starting another instance.
+- [Epsilon instructions](versions/epsilon/AGENTS.md) define Godot checks and native captures. [Zeta instructions](versions/zeta/AGENTS.md) define its asset, test and build commands.
+- Run `python3 -m unittest discover -s history/tools -p 'test_*.py'` for history tooling and `python3 -m unittest discover -s tools -p 'test_*.py'` for factory tooling.
+- The [factory guide](docs/engineering/FACTORY.md) is the canonical delivery workflow and phased roadmap. The [history guide](history/README.md) explains recording and rebuilding pages.
+- Pull-request CI runs the delivery gate. Remote merge blocking additionally needs the named check required in repository rules; do not claim those settings are active without checking them.

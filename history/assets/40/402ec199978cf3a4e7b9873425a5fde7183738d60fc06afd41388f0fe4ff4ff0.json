@@ -1,0 +1,61 @@
+{
+  "native_revision": "worker-native-v2",
+  "observations": {
+    "post_v1": {
+      "observed_at_utc": "2026-12-01T01:57:25.275944+00:00",
+      "sha256": {
+        "epsilon/presentation/charlie2d/head_led_rig.gd": "48995e5b85cd7832a4db68f91c519690ff4cee84e557a8f3d057f9d6fa2b6d9a",
+        "epsilon/presentation/charlie2d/map_shadow.gd": "9e18eba44e036e2d654bddd1d0ad7fae08e4b02c7458d6e1c19b5d32d1563b8d",
+        "epsilon/presentation/charlie2d/whole_snake_outline.gdshader": "55f84ab0570ffc275a74e88a9dbe3a4f0cc6e1df445aaf2a159848d747d09e2d",
+        "epsilon/presentation/charlie2d/head_led_bandana.gd": "426091205d14186de62af98fede3c4ebfeaec5e4dc2a2ce6cce93ceaf25a67ca",
+        "epsilon/presentation/charlie2d/head_led_bandana_assembled_layout.gd": "15413b75e317c207356460d85b9df1262dbc0ee4ddc9b82c182f9d77012c124e",
+        "epsilon/presentation/charlie2d/head_led_skin.gdshader": "a8a9d3b8e44d323cf4accc2b970c4976b4f6c6030dd6737295be4d6c7fc38e9c",
+        "epsilon/presentation/charlie2d/head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+        "epsilon/presentation/charlie2d/head_led_organic_motion.gd": "33b409bdfc7239b492f6b54ae3edbbe097cab442c5cf16e2530dede1779aa9e1"
+      }
+    },
+    "pre_v2": {
+      "observed_at_utc": "2026-12-01T01:58:14.019803+00:00",
+      "sha256": {
+        "epsilon/presentation/charlie2d/head_led_rig.gd": "48995e5b85cd7832a4db68f91c519690ff4cee84e557a8f3d057f9d6fa2b6d9a",
+        "epsilon/presentation/charlie2d/map_shadow.gd": "9e18eba44e036e2d654bddd1d0ad7fae08e4b02c7458d6e1c19b5d32d1563b8d",
+        "epsilon/presentation/charlie2d/whole_snake_outline.gdshader": "55f84ab0570ffc275a74e88a9dbe3a4f0cc6e1df445aaf2a159848d747d09e2d",
+        "epsilon/presentation/charlie2d/head_led_bandana.gd": "426091205d14186de62af98fede3c4ebfeaec5e4dc2a2ce6cce93ceaf25a67ca",
+        "epsilon/presentation/charlie2d/head_led_bandana_assembled_layout.gd": "a4a3cbb9658b60332eea1baf8b06857af48f9d73ce6b132201051f0c1c891e1c",
+        "epsilon/presentation/charlie2d/head_led_skin.gdshader": "a8a9d3b8e44d323cf4accc2b970c4976b4f6c6030dd6737295be4d6c7fc38e9c",
+        "epsilon/presentation/charlie2d/head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+        "epsilon/presentation/charlie2d/head_led_organic_motion.gd": "33b409bdfc7239b492f6b54ae3edbbe097cab442c5cf16e2530dede1779aa9e1",
+        "epsilon/tests/test_bandana_assembled.gd": "d145a67daf8e7a87fd32b642336e6220beb3196c34e3a3e7dfc43b83c45bcdc5",
+        "epsilon/tests/capture_bandana_assembled.gd": "426cc8cb35d7d5c05cba7ec1f1925c7459965c281e4c339dde7cc9c81ded3c31"
+      }
+    },
+    "post_v2": {
+      "observed_at_utc": "2026-12-01T01:59:46.568271+00:00",
+      "sha256": {
+        "epsilon/presentation/charlie2d/head_led_rig.gd": "48995e5b85cd7832a4db68f91c519690ff4cee84e557a8f3d057f9d6fa2b6d9a",
+        "epsilon/presentation/charlie2d/map_shadow.gd": "9e18eba44e036e2d654bddd1d0ad7fae08e4b02c7458d6e1c19b5d32d1563b8d",
+        "epsilon/presentation/charlie2d/whole_snake_outline.gdshader": "55f84ab0570ffc275a74e88a9dbe3a4f0cc6e1df445aaf2a159848d747d09e2d",
+        "epsilon/presentation/charlie2d/head_led_bandana.gd": "426091205d14186de62af98fede3c4ebfeaec5e4dc2a2ce6cce93ceaf25a67ca",
+        "epsilon/presentation/charlie2d/head_led_bandana_assembled_layout.gd": "a4a3cbb9658b60332eea1baf8b06857af48f9d73ce6b132201051f0c1c891e1c",
+        "epsilon/presentation/charlie2d/head_led_skin.gdshader": "1f2841ac9aaf9081b7356b8a9261a09bd73be10ceb91accf6461c0f34970d56c",
+        "epsilon/presentation/charlie2d/head_led_tail_profile.gd": "7eb49f2abb22d8e595f3447bdd35d1a3899ebd9ce1851f2947a566af53dbbf0e",
+        "epsilon/presentation/charlie2d/head_led_organic_motion.gd": "33b409bdfc7239b492f6b54ae3edbbe097cab442c5cf16e2530dede1779aa9e1",
+        "epsilon/tests/test_bandana_assembled.gd": "d145a67daf8e7a87fd32b642336e6220beb3196c34e3a3e7dfc43b83c45bcdc5",
+        "epsilon/tests/capture_bandana_assembled.gd": "426cc8cb35d7d5c05cba7ec1f1925c7459965c281e4c339dde7cc9c81ded3c31"
+      }
+    }
+  },
+  "stable_during_v2": false,
+  "changed_during_v2": [
+    "epsilon/presentation/charlie2d/head_led_skin.gdshader"
+  ],
+  "changes_between_post_v1_and_pre_v2": [
+    "epsilon/presentation/charlie2d/head_led_bandana_assembled_layout.gd"
+  ],
+  "coordinator_reported_concurrent_changes": [
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/map_shadow.gd",
+    "epsilon/presentation/charlie2d/whole_snake_outline.gdshader"
+  ],
+  "limits": "The first observation was after failed native v1 completed; it is not a v1 start hash. The deliberate triangle pivot change appears between post-v1 and pre-v2. Pre/post v2 hashes prove the listed on-disk files were stable over that run; they do not establish that the whole rig is unchanged from the task baseline. The coordinator reported concurrent changes in the three listed files, which this worker preserved. Source modules are loaded at engine startup; no runtime reload or historical baseline identity is inferred."
+}

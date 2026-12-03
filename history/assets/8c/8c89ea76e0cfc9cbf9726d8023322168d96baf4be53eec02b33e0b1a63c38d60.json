@@ -1,0 +1,337 @@
+{
+  "biome_id": "marsh",
+  "cell_size": 48.0,
+  "frame_size": 56.0,
+  "frames": {
+    "crayfish_ochre": {
+      "anchor": [
+        35.0,
+        27.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        24.0,
+        19.0,
+        22.0,
+        16.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "crayfish_ochre.png",
+      "paint_bounds": [
+        3.0,
+        12.0,
+        49.0,
+        32.0
+      ],
+      "rect": [
+        168.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "crayfish_ochre-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        1350.0,
+        562.0,
+        342.0,
+        220.0
+      ]
+    },
+    "cricket_olive": {
+      "anchor": [
+        28.0,
+        30.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        12.0,
+        22.0,
+        32.0,
+        17.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "cricket_olive.png",
+      "paint_bounds": [
+        3.0,
+        9.0,
+        49.0,
+        39.0
+      ],
+      "rect": [
+        56.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "cricket_olive-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        521.0,
+        545.0,
+        292.0,
+        232.0
+      ]
+    },
+    "dragonfly_copper": {
+      "anchor": [
+        25.5,
+        32.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        6.0,
+        26.0,
+        39.0,
+        12.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "dragonfly_copper.png",
+      "paint_bounds": [
+        3.0,
+        11.0,
+        49.0,
+        34.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "dragonfly_copper-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        86.0,
+        147.0,
+        321.0,
+        223.0
+      ]
+    },
+    "leech_plum": {
+      "anchor": [
+        27.0,
+        28.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        5.0,
+        16.0,
+        44.0,
+        24.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "leech_plum.png",
+      "paint_bounds": [
+        3.0,
+        15.0,
+        49.0,
+        26.0
+      ],
+      "rect": [
+        112.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "leech_plum-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        960.0,
+        177.0,
+        292.0,
+        157.0
+      ]
+    },
+    "marsh_berry": {
+      "anchor": [
+        28.0,
+        37.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        6.0,
+        22.0,
+        44.0,
+        30.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "marsh_berry.png",
+      "paint_bounds": [
+        4.0,
+        4.0,
+        48.0,
+        49.0
+      ],
+      "rect": [
+        112.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "marsh_berry-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        989.0,
+        546.0,
+        231.0,
+        238.0
+      ]
+    },
+    "slug_reed": {
+      "anchor": [
+        27.0,
+        31.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        7.0,
+        22.0,
+        40.0,
+        18.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "slug_reed.png",
+      "paint_bounds": [
+        3.0,
+        12.0,
+        49.0,
+        32.0
+      ],
+      "rect": [
+        168.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "slug_reed-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        1390.0,
+        151.0,
+        300.0,
+        198.0
+      ]
+    },
+    "snail_pond": {
+      "anchor": [
+        26.0,
+        28.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        6.0,
+        14.0,
+        40.0,
+        29.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "snail_pond.png",
+      "paint_bounds": [
+        3.0,
+        12.0,
+        49.0,
+        32.0
+      ],
+      "rect": [
+        0.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "snail_pond-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        83.0,
+        574.0,
+        309.0,
+        203.0
+      ]
+    },
+    "water_beetle": {
+      "anchor": [
+        26.0,
+        27.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        9.0,
+        13.0,
+        34.0,
+        28.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "water_beetle.png",
+      "paint_bounds": [
+        3.0,
+        9.0,
+        49.0,
+        39.0
+      ],
+      "rect": [
+        56.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "water_beetle-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        527.0,
+        137.0,
+        299.0,
+        238.0
+      ]
+    }
+  },
+  "image": "food-atlas.png",
+  "max_silhouette": 49.0,
+  "pivot_rule": "center_of_main_edible_body_rectangle",
+  "runtime_ready": false,
+  "schema_version": 1.0,
+  "shadow": "separate_runtime_layer_not_baked",
+  "shadow_palette_status": "forest_reference_plum_pending_each_biome_light_review",
+  "shadow_recipe": "presentation/arena/arena_raster.gd: food_ground_shadow + shadow_texture",
+  "source": "art/source/round-19-preproduction/marsh/source-v1.png",
+  "status": "production_finish_static_review_pending"
+}

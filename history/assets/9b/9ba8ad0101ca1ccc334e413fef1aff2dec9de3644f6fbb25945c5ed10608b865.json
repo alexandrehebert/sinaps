@@ -1,0 +1,145 @@
+{
+  "animations" : "not_delivered",
+  "cell_size" : 48,
+  "checks" : [
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        15,
+        28,
+        18
+      ],
+      "id" : "crab_ochre",
+      "source_rect" : [
+        89,
+        145,
+        296,
+        194
+      ],
+      "visible_pixels" : 495
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        10,
+        28,
+        28
+      ],
+      "id" : "shrimp_coral",
+      "source_rect" : [
+        544,
+        123,
+        232,
+        231
+      ],
+      "visible_pixels" : 767
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        16,
+        28,
+        16
+      ],
+      "id" : "fish_turquoise",
+      "source_rect" : [
+        943,
+        154,
+        304,
+        173
+      ],
+      "visible_pixels" : 425
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        14,
+        28,
+        19
+      ],
+      "id" : "eel_ribbon",
+      "source_rect" : [
+        1395,
+        151,
+        291,
+        196
+      ],
+      "visible_pixels" : 507
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        11,
+        28,
+        25
+      ],
+      "id" : "cockle_cream",
+      "source_rect" : [
+        113,
+        563,
+        242,
+        213
+      ],
+      "visible_pixels" : 694
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        11,
+        28,
+        25
+      ],
+      "id" : "hermit_crab",
+      "source_rect" : [
+        535,
+        551,
+        257,
+        233
+      ],
+      "visible_pixels" : 690
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        10,
+        15,
+        28,
+        18
+      ],
+      "id" : "sea_slug",
+      "source_rect" : [
+        943,
+        582,
+        295,
+        186
+      ],
+      "visible_pixels" : 487
+    },
+    {
+      "contained" : true,
+      "fitted_box" : [
+        13,
+        10,
+        21,
+        28
+      ],
+      "id" : "sea_grapes",
+      "source_rect" : [
+        1443,
+        520,
+        203,
+        265
+      ],
+      "visible_pixels" : 534
+    }
+  ],
+  "engine_review" : "not_run",
+  "frame_count" : 8,
+  "max_envelope" : 28
+}

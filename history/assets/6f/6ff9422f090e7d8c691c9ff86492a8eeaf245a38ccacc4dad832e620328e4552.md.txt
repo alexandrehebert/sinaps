@@ -1,0 +1,50 @@
+# Epsilon production and verification
+
+## Delivered work
+
+| Deliverable | Evidence and status |
+| --- | --- |
+| Twilight Forest v10 | Alexandre approved the fixed Godot arena on November 28, 2026. Review it at 48 px per tile on a 14 × 12 board. The original layout includes two continuous walls and Charlie's bent profile pose. [Approved comparison](art/previews/round-17-arena/reference-pose/README.md) |
+| Approved-art movement study | The East painting moves with a continuous body and tail on a grid-centered presentation rail, with grid-centered food, one contact, 48 px growth, digestion and pause/restart. V7 keeps existing scales anchored during growth, extends body texture movement to the bandana and fixes the bulge at the original rosehip cell. Two and a half cells of resumed movement lead into a two-second stationary hold. Twelve suites pass, with native coverage, held-scale and protected head/cloth pixel checks and a recorded sequence. Short bodies, other head directions and opening-jaw art remain open. [Motion study](art/previews/round-18-motion/README.md) |
+| Arena assets | Two continuous wall runs, six smaller pieces, registered tiles, eight moss variants on a separate layer, foreground foliage, and independent ground shadows. The arena's approved shadow settings are documented with the art direction. [Art direction](ART-DIRECTION.md) · [Arena exports](art/exports/arena-review-v4/) |
+| Food | Nine sets of eight fixed sprites. The Godot lab loads the 72 current exports and their originals. The approved arena uses three retouched sprites with individually measured main-volume rectangles. [Food and biomes](FOOD-AND-BIOMES.md) · [Catalogue review](art/previews/round-09-biome-food/README.md) |
+| Charlie and rig studies | The pilot supplies 34 frames. Later reviews supply a fitted master, measured joints, an animated rail demo, and four separately painted views. The final directional and animated art remains open. [Coordination](COORDINATION.md) · [Native rig video](art/previews/round-12-coordination/engine/coordination-v2.mp4) |
+| Interface and portraits | Five mobile and desktop screen concepts plus bandana and portrait studies. The asset lab presents the actual art exports. The complete selection-to-game flow remains a milestone. [Interface review](art/previews/round-10-interface/README.md) |
+
+The [art archive](art/README.md) indexes the visual studies and actual engine captures. The [roadmap](PLAN.md) distinguishes delivered work from prototypes and future checks.
+
+## Launch and capture
+
+Run these from the repository root. The launcher uses `GODOT_BIN` when supplied and can find the local Godot 4.6.3 installation.
+
+```sh
+# Approved arena and comparison mode
+epsilon/tools/godot.sh --path epsilon presentation/arena_review_v4.tscn
+
+# Sprite gallery and animated coordination demo
+epsilon/tools/godot.sh --path epsilon presentation/sprite_lab.tscn
+epsilon/tools/godot.sh --path epsilon presentation/coordination_scene.tscn
+
+# Native comparison, guide overlay, and a frame without calculated shadows
+epsilon/tools/godot.sh --path epsilon --script res://tests/capture_arena_review.gd --audio-driver Dummy -- --v4 --reference-pose
+```
+
+The [comparison guide](art/previews/round-17-arena/reference-pose/README.md) links to the resulting images. From `epsilon/`, use the comparison assembler to normalize the first illustration to the Godot grid. Choose an unused output filename.
+
+```sh
+swift art/previews/round-14-arena/audit/assemble_comparison.swift \
+  art/previews/round-17-arena/reference-pose/godot-pose-v10.png \
+  0 0 744 764 /tmp/sinaps-comparison.png
+```
+
+## Verification
+
+Run `epsilon/tools/check_godot.sh` from the repository root. Twelve suites pass with Godot 4.6.3. They cover the pilot sprite lab, food catalogue, continuous-body study, head and collar, joint coordination, directional art, four arena revisions, and the approved-art motion path and scene. The script requires an explicit pass and checks engine errors in the log. [Recorded logs](art/exports/engine-validation/)
+
+The presentation refactor passed all twelve suites on Godot 4.6.3. Native captures of the three Twilight Forest v10 variants and eleven V6 motion states matched their archived PNGs byte for byte. The motion capture also verified body coverage, stationary scales during the growth hold, and the fitted neck, head and bandana pixels. Set `SINAPS_CHECK_REPORT_DIR` and `SINAPS_CAPTURE_DIR` to fresh directories to retain the archived evidence when repeating these checks.
+
+Motion v7 passed the twelve suites and native capture checks on Godot 4.6.3. The bulge mesh remains at the original rosehip cell while the body moves, and stopped snake pixels are identical 1.5 seconds apart. The native capture also checks body coverage, held scales and protected head/cloth pixels. The new 110-frame H.264 recording is 744 × 764 at 24 fps (4.583 seconds), with dimensions, duration, frame rate and a decoded proof verified. [V7 evidence](art/previews/round-18-motion/README.md) · [Suite and capture reports](art/exports/engine-validation/motion-v7/)
+
+The coordination study checked 181 rigid states, 61 curved constraints, and 900 sampled states in the integrated scene. Its body-to-neck and body-to-tail seams use a common source. These tests establish the measured joins in the study. Animated production assets, complete collision rules, Web export, and real-device validation are tracked separately. [Coordination guide](COORDINATION.md) · [Roadmap](PLAN.md)
+
+On macOS the repository launcher puts each run's log in `epsilon/.godot/launcher-logs/`. A restricted graphical launch from Codex previously aborted during macOS application initialization, before loading the scene. Use the permitted outside-sandbox launch for native captures and verify the new process and log. Headless checks can also require that launch path if macOS denies system CA access. Keep explicit settings such as `--log-file` when diagnosing launcher issues.

@@ -1,0 +1,23 @@
+{
+	"actual_triangles": 278064,
+	"checks": 789588,
+	"coverage": "Fullcircle1degree×2lengths×3lifts;31actualheadframeboundaries;495fullmaprigposes across3routes×5lengths×3lifts;denseactualgarmentarc/boundarysamples;originalRGBA/gold/triangularpoint;screen-downbib;pause/seek/toggle/mapmode.",
+	"degenerate_triangles": 0,
+	"direct_garment_poses": 11028,
+	"duration_seconds": 9.509,
+	"failures": [],
+	"full_rig_poses": 563,
+	"head_frame_boundary_pairs": 31,
+	"inconsistent_winding": 0,
+	"limits": "Geometry, original-art and control checks; native appearance, artistic approval and Web/phone verification are separate. Dense samples refresh garment directly rather than rebuilding body.",
+	"maximum_center_error_px": 0.0,
+	"maximum_head_frame_vertex_step_px": 0.00013647876039613,
+	"maximum_knot_error_px": 0.0,
+	"maximum_neighbor_visibility_step": 0.124122987820406,
+	"minimum_absolute_double_area_px2": 0.0695387870073318,
+	"native_cell_px": 48,
+	"original_bib_gold_pixels": 73,
+	"original_bib_opaque_pixels": 919,
+	"passed": true,
+	"poses": 11586
+}

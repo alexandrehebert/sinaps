@@ -1,0 +1,632 @@
+{
+	"cases": [
+		{
+			"axis": [
+				0.960703670978546,
+				-0.277576297521591
+			],
+			"case": [
+				1,
+				0,
+				15.15
+			],
+			"center": [
+				205.118133544922,
+				168.0
+			],
+			"posterior": -39.4599800109863,
+			"strict": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 41,
+				"jaw_seed_min_forward_from_posterior_px": 12,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"variants": [
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 41,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.005
+				}
+			]
+		},
+		{
+			"axis": [
+				0.957618355751038,
+				-0.28804025053978
+			],
+			"case": [
+				2,
+				0,
+				14.7
+			],
+			"center": [
+				204.719223022461,
+				168.0
+			],
+			"posterior": -39.0477714538574,
+			"strict": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 32,
+				"jaw_seed_min_forward_from_posterior_px": 12,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"variants": [
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 32,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.005
+				}
+			]
+		},
+		{
+			"axis": [
+				0.952647864818573,
+				-0.304075807332993
+			],
+			"case": [
+				3,
+				0,
+				14.025
+			],
+			"center": [
+				204.119262695312,
+				168.000015258789
+			],
+			"posterior": -38.7266235351562,
+			"strict": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 16,
+				"jaw_seed_min_forward_from_posterior_px": 12,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"variants": [
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 16,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.005
+				}
+			]
+		},
+		{
+			"axis": [
+				0.952647864818573,
+				-0.304075807332993
+			],
+			"case": [
+				6,
+				0,
+				12.025
+			],
+			"center": [
+				204.119262695312,
+				168.000015258789
+			],
+			"posterior": -38.7266235351562,
+			"strict": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 47,
+				"jaw_seed_min_forward_from_posterior_px": 12,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"variants": [
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 47,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 53,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 55,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.35,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 47,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 53,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 55,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.3,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 47,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 53,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 55,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.25,
+					"min_rg": 0.005
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 47,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.025
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 53,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.015
+				},
+				{
+					"connection": {
+						"connected_rear_reach_px": 0.0,
+						"connected_to_painted_jaw": 0,
+						"exposed_body_cream_pixels_in_rear_24px": 55,
+						"jaw_seed_min_forward_from_posterior_px": 12,
+						"max_shadow_gap_tolerance_px": 1
+					},
+					"min_r": 0.2,
+					"min_rg": 0.005
+				}
+			]
+		}
+	]
+}

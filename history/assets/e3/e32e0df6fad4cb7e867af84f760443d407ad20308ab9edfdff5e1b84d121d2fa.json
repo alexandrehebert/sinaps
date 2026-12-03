@@ -1,0 +1,337 @@
+{
+  "biome_id": "tropical",
+  "cell_size": 48.0,
+  "frame_size": 56.0,
+  "frames": {
+    "banana": {
+      "anchor": [
+        27.5,
+        32.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        9.0,
+        16.0,
+        37.0,
+        33.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "banana.png",
+      "paint_bounds": [
+        3.0,
+        4.0,
+        49.0,
+        48.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "banana-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        135.0,
+        138.0,
+        255.0,
+        251.0
+      ]
+    },
+    "beetle_tropical": {
+      "anchor": [
+        27.5,
+        32.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        12.0,
+        17.0,
+        31.0,
+        31.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "beetle_tropical.png",
+      "paint_bounds": [
+        4.0,
+        4.0,
+        47.0,
+        49.0
+      ],
+      "rect": [
+        112.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "beetle_tropical-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        929.0,
+        492.0,
+        293.0,
+        303.0
+      ]
+    },
+    "coconut": {
+      "anchor": [
+        28.0,
+        30.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        7.0,
+        10.0,
+        42.0,
+        40.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "coconut.png",
+      "paint_bounds": [
+        3.0,
+        5.0,
+        49.0,
+        47.0
+      ],
+      "rect": [
+        56.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "coconut-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        516.0,
+        509.0,
+        291.0,
+        280.0
+      ]
+    },
+    "katydid_tropical": {
+      "anchor": [
+        28.0,
+        27.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        7.0,
+        17.0,
+        42.0,
+        21.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "katydid_tropical.png",
+      "paint_bounds": [
+        3.0,
+        9.0,
+        49.0,
+        39.0
+      ],
+      "rect": [
+        168.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "katydid_tropical-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        1354.0,
+        534.0,
+        307.0,
+        243.0
+      ]
+    },
+    "mango": {
+      "anchor": [
+        27.0,
+        30.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        5.0,
+        11.0,
+        44.0,
+        39.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "mango.png",
+      "paint_bounds": [
+        3.0,
+        4.0,
+        49.0,
+        49.0
+      ],
+      "rect": [
+        56.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "mango-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        539.0,
+        132.0,
+        259.0,
+        260.0
+      ]
+    },
+    "papaya": {
+      "anchor": [
+        27.0,
+        28.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        5.0,
+        7.0,
+        44.0,
+        43.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "papaya.png",
+      "paint_bounds": [
+        3.0,
+        4.0,
+        49.0,
+        48.0
+      ],
+      "rect": [
+        112.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "papaya-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        948.0,
+        122.0,
+        278.0,
+        275.0
+      ]
+    },
+    "passion_fruit": {
+      "anchor": [
+        27.0,
+        27.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        5.0,
+        6.0,
+        44.0,
+        42.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "passion_fruit.png",
+      "paint_bounds": [
+        3.0,
+        5.0,
+        49.0,
+        47.0
+      ],
+      "rect": [
+        0.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "passion_fruit-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        125.0,
+        528.0,
+        259.0,
+        251.0
+      ]
+    },
+    "pineapple": {
+      "anchor": [
+        28.5,
+        37.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        13.0,
+        25.0,
+        31.0,
+        25.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "pineapple.png",
+      "paint_bounds": [
+        11.0,
+        4.0,
+        33.0,
+        49.0
+      ],
+      "rect": [
+        168.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "pineapple-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        1395.0,
+        95.0,
+        214.0,
+        314.0
+      ]
+    }
+  },
+  "image": "food-atlas.png",
+  "max_silhouette": 49.0,
+  "pivot_rule": "center_of_main_edible_body_rectangle",
+  "runtime_ready": false,
+  "schema_version": 1.0,
+  "shadow": "separate_runtime_layer_not_baked",
+  "shadow_palette_status": "forest_reference_plum_pending_each_biome_light_review",
+  "shadow_recipe": "presentation/arena/arena_raster.gd: food_ground_shadow + shadow_texture",
+  "source": "art/source/round-19-preproduction/tropical/source-v1.png",
+  "status": "production_finish_static_review_pending"
+}

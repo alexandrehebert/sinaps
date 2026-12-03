@@ -1,0 +1,71 @@
+{
+  "animations" : "not_delivered",
+  "checks" : [
+    {
+      "id" : "head_e",
+      "proportional" : true,
+      "size" : [
+        48,
+        48
+      ],
+      "source_rect" : [
+        148,
+        242,
+        384,
+        215
+      ],
+      "visible_pixels" : 671
+    },
+    {
+      "id" : "body_ribbon",
+      "proportional" : true,
+      "size" : [
+        140,
+        26
+      ],
+      "source_rect" : [
+        667,
+        295,
+        543,
+        101
+      ],
+      "visible_pixels" : 3631
+    },
+    {
+      "id" : "tail_e",
+      "proportional" : true,
+      "size" : [
+        124,
+        28
+      ],
+      "source_rect" : [
+        99,
+        878,
+        466,
+        104
+      ],
+      "visible_pixels" : 2291
+    },
+    {
+      "id" : "bandana_e",
+      "proportional" : true,
+      "size" : [
+        26,
+        15
+      ],
+      "source_rect" : [
+        770,
+        829,
+        327,
+        189
+      ],
+      "visible_pixels" : 278
+    }
+  ],
+  "engine_review" : "not_run_by_exporter",
+  "frame_count" : 4,
+  "source_size" : [
+    1261,
+    1247
+  ]
+}

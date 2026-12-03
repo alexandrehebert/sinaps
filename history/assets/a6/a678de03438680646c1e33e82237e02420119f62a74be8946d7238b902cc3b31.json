@@ -1,0 +1,326 @@
+{
+	"failures": [],
+	"frames": [
+		{
+			"gold_pixels_after": 56,
+			"gold_pixels_before": 56,
+			"green_remaining": 0,
+			"id": "e",
+			"removed_disconnected_pixels": 1,
+			"removed_green_hue_pixels": 45,
+			"retained_pixels": 801,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 31,
+			"gold_pixels_before": 31,
+			"green_remaining": 0,
+			"id": "view-030",
+			"removed_disconnected_pixels": 2,
+			"removed_green_hue_pixels": 6,
+			"retained_pixels": 681,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 34,
+			"gold_pixels_before": 34,
+			"green_remaining": 0,
+			"id": "view-060",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 17,
+			"retained_pixels": 749,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 30,
+			"gold_pixels_before": 30,
+			"green_remaining": 0,
+			"id": "view-090",
+			"removed_disconnected_pixels": 1,
+			"removed_green_hue_pixels": 5,
+			"retained_pixels": 654,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 28,
+			"gold_pixels_before": 28,
+			"green_remaining": 0,
+			"id": "view-105",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 11,
+			"retained_pixels": 618,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 26,
+			"gold_pixels_before": 26,
+			"green_remaining": 0,
+			"id": "view-120",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 12,
+			"retained_pixels": 713,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 26,
+			"gold_pixels_before": 26,
+			"green_remaining": 0,
+			"id": "view-135",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 10,
+			"retained_pixels": 561,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 12,
+			"gold_pixels_before": 12,
+			"green_remaining": 0,
+			"id": "view-150",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 12,
+			"retained_pixels": 421,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 7,
+			"gold_pixels_before": 7,
+			"green_remaining": 0,
+			"id": "view-180",
+			"removed_disconnected_pixels": 2,
+			"removed_green_hue_pixels": 18,
+			"retained_pixels": 390,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 0,
+			"gold_pixels_before": 0,
+			"green_remaining": 0,
+			"id": "view-195",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 3,
+			"retained_pixels": 376,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 0,
+			"gold_pixels_before": 0,
+			"green_remaining": 0,
+			"id": "view-210",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 11,
+			"retained_pixels": 282,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 23,
+			"gold_pixels_before": 23,
+			"green_remaining": 0,
+			"id": "view-240",
+			"removed_disconnected_pixels": 2,
+			"removed_green_hue_pixels": 16,
+			"retained_pixels": 643,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 18,
+			"gold_pixels_before": 18,
+			"green_remaining": 0,
+			"id": "view-255",
+			"removed_disconnected_pixels": 1,
+			"removed_green_hue_pixels": 14,
+			"retained_pixels": 542,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 32,
+			"gold_pixels_before": 32,
+			"green_remaining": 0,
+			"id": "view-270",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 14,
+			"retained_pixels": 515,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 39,
+			"gold_pixels_before": 39,
+			"green_remaining": 0,
+			"id": "view-300",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 10,
+			"retained_pixels": 480,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 28,
+			"gold_pixels_before": 28,
+			"green_remaining": 0,
+			"id": "view-330",
+			"removed_disconnected_pixels": 5,
+			"removed_green_hue_pixels": 11,
+			"retained_pixels": 524,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 47,
+			"gold_pixels_before": 47,
+			"green_remaining": 0,
+			"id": "view-360",
+			"removed_disconnected_pixels": 1,
+			"removed_green_hue_pixels": 5,
+			"retained_pixels": 467,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 45,
+			"gold_pixels_before": 45,
+			"green_remaining": 0,
+			"id": "view-390",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 6,
+			"retained_pixels": 492,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 36,
+			"gold_pixels_before": 36,
+			"green_remaining": 0,
+			"id": "view-420",
+			"removed_disconnected_pixels": 7,
+			"removed_green_hue_pixels": 13,
+			"retained_pixels": 475,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 29,
+			"gold_pixels_before": 29,
+			"green_remaining": 0,
+			"id": "view-450",
+			"removed_disconnected_pixels": 0,
+			"removed_green_hue_pixels": 8,
+			"retained_pixels": 665,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 31,
+			"gold_pixels_before": 31,
+			"green_remaining": 0,
+			"id": "view-465",
+			"removed_disconnected_pixels": 5,
+			"removed_green_hue_pixels": 19,
+			"retained_pixels": 659,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 31,
+			"gold_pixels_before": 31,
+			"green_remaining": 0,
+			"id": "view-480",
+			"removed_disconnected_pixels": 5,
+			"removed_green_hue_pixels": 13,
+			"retained_pixels": 659,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 30,
+			"gold_pixels_before": 30,
+			"green_remaining": 0,
+			"id": "view-495",
+			"removed_disconnected_pixels": 12,
+			"removed_green_hue_pixels": 22,
+			"retained_pixels": 635,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 34,
+			"gold_pixels_before": 34,
+			"green_remaining": 0,
+			"id": "view-510",
+			"removed_disconnected_pixels": 5,
+			"removed_green_hue_pixels": 32,
+			"retained_pixels": 659,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 36,
+			"gold_pixels_before": 36,
+			"green_remaining": 0,
+			"id": "view-540",
+			"removed_disconnected_pixels": 7,
+			"removed_green_hue_pixels": 24,
+			"retained_pixels": 613,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 33,
+			"gold_pixels_before": 33,
+			"green_remaining": 0,
+			"id": "view-570",
+			"removed_disconnected_pixels": 4,
+			"removed_green_hue_pixels": 23,
+			"retained_pixels": 633,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 37,
+			"gold_pixels_before": 37,
+			"green_remaining": 0,
+			"id": "view-585",
+			"removed_disconnected_pixels": 10,
+			"removed_green_hue_pixels": 18,
+			"retained_pixels": 697,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 33,
+			"gold_pixels_before": 33,
+			"green_remaining": 0,
+			"id": "view-600",
+			"removed_disconnected_pixels": 7,
+			"removed_green_hue_pixels": 25,
+			"retained_pixels": 632,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 37,
+			"gold_pixels_before": 37,
+			"green_remaining": 0,
+			"id": "view-615",
+			"removed_disconnected_pixels": 6,
+			"removed_green_hue_pixels": 29,
+			"retained_pixels": 696,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 27,
+			"gold_pixels_before": 27,
+			"green_remaining": 0,
+			"id": "view-630",
+			"removed_disconnected_pixels": 13,
+			"removed_green_hue_pixels": 23,
+			"retained_pixels": 663,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 49,
+			"gold_pixels_before": 49,
+			"green_remaining": 0,
+			"id": "view-660",
+			"removed_disconnected_pixels": 20,
+			"removed_green_hue_pixels": 21,
+			"retained_pixels": 769,
+			"retained_rgba_changes": 0
+		},
+		{
+			"gold_pixels_after": 50,
+			"gold_pixels_before": 50,
+			"green_remaining": 0,
+			"id": "view-690",
+			"removed_disconnected_pixels": 6,
+			"removed_green_hue_pixels": 14,
+			"retained_pixels": 849,
+			"retained_rgba_changes": 0
+		}
+	],
+	"method": "Only alpha mask extraction: remove green/yellow-green skin hues from 55 to 175 degrees and retain the largest 8-connected garment component plus original gold pixels. Gold motif hues 25 to 55 degrees are protected, including two disconnected single pixels. No retained fabric color or alpha changes."
+}

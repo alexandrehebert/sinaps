@@ -1,0 +1,92 @@
+# Sprite and Level Coordination
+
+Use an assembled master pose for connected artwork before extracting layers. A shared transform keeps attachments together, and the fitted drawing defines the shape, overlap and cut. The [approved Twilight Forest v10 comparison](art/previews/round-17-arena/reference-pose/README.md) defines the desired fixed appearance. The [coordination experiment](art/previews/round-12-coordination/README.md) demonstrates a rig and timed ingestion on a predefined route. Carry the accepted finish into movement and check the joins again.
+
+## One movement source
+
+Simulation provides successive grid states, the ordered cardinal path, length, portal breaks and accepted events. Presentation uses the same interpolated path for head, neck, cloth, body, tail, shadow and effects. A shared presentation clock drives cosmetic motion. Collision, growth and activation remain simulation events.
+
+Work in a common master coordinate space for cuts, anchors and pivots. Apply one scale through extraction and retain the original positions when cropping transparent margins. Keep the ground projection, face center and mouth separate when the head lifts. Fit the body to the ground projection and align the visual bite to the food's painted envelope.
+
+## Head, neck, cloth and tail
+
+- Build and verify an authored master with the bandana on the neck. Save the body–neck cut, head pivot, skin-to-cloth attachment and knot and tail roots as separate landmarks. Document any source restoration of anatomy covered by fabric.
+- Author the head, neck and bandana together for each pose, then split registered layers on the same canvas and pivot. Use the head's frame and transform for the fabric. Select one authored directional frame while the socket geometry interpolates; do not alpha-crossfade the painted heads. Compose skin and cloth within the pose, with any future neighboring blend applied only afterward. The v14 review has no separate collar fit or sway; restore secondary cloth motion only after the fit is accepted. Recolor only the fabric.
+- Draw and export the body and tail from one section convention. The common sample has one center, tangent, width and pair of edges. Align the cream belly and texture phase through that sample. Overlap only where it helps with extraction fringing. Check for caps, abrupt seams or a shift in scale density.
+- Move the tail tip along the actual path, tapering the width down to it. At one, two and three cells, use compatible shortened poses or a deliberately reduced visible section. Check that the head and tail connect and the tail appears once.
+- Follow each heading's authored view and the biome's world lighting. On vertical sections reveal the back. On side profiles show the cream belly with one lower edge. Keep body shade and collar fitted through bite and recovery. [Character art](ART-DIRECTION.md#character-and-portrait)
+
+## Grid and pose checks
+
+The gameplay cell center is `((x + 0.5) × T, (y + 0.5) × T)` in grid-local coordinates. Keep anchors, collision extents and the apparent drawing scale separate. Head direction and animations leave the occupied history intact. Render around a cut using the same section on each side of the bend.
+
+The review arena is 14 × 12 at 48 px per cell, with a 30 px body in the fixed East master. Current native and browser Arena placement uses logical cell centers, with the same rounded body path, fitted head and tail as the initial Motion study frame. Food main volumes are centered on their cells. Arena holds this initial state without advancing contact, growth or digestion; Motion study advances that same state. Original illustration coordinates are retained only in historical comparison tools. This calibration is local to the visual review. Earlier 32 px pilots used a 14 px body, 12 px neck, 26 × 20 px head, 22 px fabric envelope and a 21 px maximum bulge as exploration values. Final path clearance depends on the moving silhouette and collision rules.
+
+Use cell-center axes for the moving body route. Do not reuse fractional centerlines measured from an illustration for movement. Keep rounded turns inside their designated corner cells and allow continuous progress between cell centers during interpolation. Ground alignment checks apply to the sampled centerline; painted scales, the tail taper and the digestive bulge can vary around it. The motion study's guide overlay shows this centerline and the route cell centers.
+
+Construct rounded corners from the cardinal history and check the full drawn outline where it passes a wall. Keep the body nearly straight on long runs. A subtle wave travels along path distance and falls off near attachment points or constrained corners. Reduce it around a bulge as needed. For modular pieces preserve common ports. For a continuous strip check texture phase and scale density around the inside and outside of bends.
+
+Build matching views with clean and technical overlays. Cover all four directions, all corner types, L, U and S paths, short lengths, normal and raised head, bite and recovery, and a bulge through a turn or joint. Check the start, middle and end of a tick. Use the same camera and image scale across frames, including a phone-scale review.
+
+## Ingestion and digestion
+
+An accepted consumption event records its identity, tick, cell, item and shared effect. Time the mouth's anticipation to the real approach and synchronize disappearance with visible contact. The presentation triggers its reaction only from that accepted event and keeps the item's logical cell and growth cost intact.
+
+For ordinary one-cell growth, keep the head moving at its normal speed and retain the tail position for one movement step. Existing body scales stay anchored to the tail during this hold; reveal the added length behind the neck instead of scrolling the skin past a stationary tip. Once the head has advanced one cell, resume the tail at normal speed. Growth and the digestive bulge are separate effects. Do not pause the whole snake or wait for the tail to pass the bulge before resuming movement.
+
+Carry those body texture coordinates through every exposed patch of neck behind the bandana. The cloth covers the transition to the head's fitted paint. Avoid a head-locked strip or RGB blend before the cloth, which makes part of the body appear to freeze during growth. Use the measured cloth contour to protect the original fabric, head and outer silhouette. Check texture flow relative to the bandana as well as the body on the ground.
+
+After contact and a brief swallow delay, retain the eaten food's position on the ordered path. The body moves over that fixed place, making the bulge appear to progress toward the tail relative to Charlie. A stopped snake retains the bulge in place; elapsed idle time must not move or expire it. Retire it after the tail has passed, with the width fading through the shared body–tail taper. Track concurrent bulges by event identity and path occurrence, and constrain their combined amplitude. Preserve the ordered path occurrence through geometry changes and portal breaks; a later visit to the same board cell must not duplicate the effect.
+
+## Lighting, pause and transitions
+
+Twilight Forest v10 has southward world shadows with a small lateral extension and discrete 3 × 3 px steps. Keep the contact shadow coherent under connected seams and allow the lifted head to change the cast without moving the ground anchor. The fabric follows the anatomy and the shadow follows the world. [Approved arena](art/previews/round-17-arena/reference-pose/comparison-v10.png)
+
+Portals and exits share a threshold for body, head, cloth, bulge, tip and shadow. In a portal break, show two separate pieces along their own local tangents, with a single tail following the head and body. At an exit the existing body follows the already validated path and the tail completes the transition. Bridges and pressure plates read occupancy of the whole body. Hazards use the path and state from the same simulation tick. [Mechanism rules](GAME-DESIGN.md#hazards-and-switches) · [Portal sequence](GAME-DESIGN.md#portal-transit)
+
+Pause freezes interpolation, cloth motion, shadows, pending bite, digestion, transition, circuits and hazards. Resume continues those states once. Restart restores the initial movement, food, seed behavior, mechanism state and effects. Reduced motion lowers cosmetic movement while preserving collisions, attachment and transit order.
+
+## Skull and neck fit v4
+
+The [v4 turn study](art/previews/round-22-snake-turn-fit/README.md) keeps the approved East source artwork and all eight directional paintings. The rig displays the rigid skull at 85% scale. The face aims along the line from a neck sample 38 px behind the head to the presentation anchor. The painted view follows this same axis. This keeps the rear of the skull seated as the snake enters and leaves a corner.
+
+The continuous body ribbon supplies the visible neck. Its final 21 px turn and taper into the skull while keeping the same lengthwise material coordinates as the body. The collar sits 48 px behind the head, with both cloth tips rooted on the same neck surface. The Bandana toggle controls cloth visibility. Pause and stopping freeze cloth motion, and reduced motion removes its sway. The fixed short-snake presentation lead leaves room for the collar and tail. Logical occupancy still follows the grid route.
+
+The [v5 continuity study](art/previews/round-24-snake-continuity/README.md) blends adjacent head paintings around the same ground anchor and skull axis. The blend is driven directly by the current heading, so reversing a turn, seeking or pausing produces the pose for that heading. Both samples carry the same jaw state. The tail tapers into the body painting before the geometric join. Both strips sample the same texture phase at the join, with color and opacity blended together through the preceding tail section.
+
+The [v6 turn rig](art/previews/round-25-snake-head-turn/README.md) replaces the v5 crossfade between unwarped faces. Each view supplies positions for the muzzle, eye sockets, lower jaw and crown. Interpolate those positions in head-local coordinates, then map each painted surface onto the intermediate pose. The sampled scale pattern moves with that surface. Keep the rear pinned to the body attachment and preserve the authored view at its exact heading. An eye entering or leaving view is handled by samples from the adjacent artwork.
+
+The [v7 head-only rig](art/previews/round-26-snake-heads/README.md) assigns visible neck skin to the body ribbon. The ribbon follows the rail and extends under the posterior skull socket. Skull sprites carry only head and jaw pixels, with poses registered to the posterior socket and muzzle. The full turn uses 24 base headings plus eight extra views around eye occlusion. The exact approved East pose draws at 1×. The collar follows the body surface at a 43 px path offset, 5 px closer than v6.
+
+In the [v8 neck and collar fit](art/previews/round-27-snake-collar/README.md), the exposed ribbon retains its local body width up to the skull socket. Its tapered end sits beneath the skull. As the view becomes more overhead, the collar's center reaches forward while its sides curve back, following the neck cross-section. Both fabric tips use the same projection at their attachment vertices.
+
+The [v9 bandana](art/previews/round-28-bandana/README.md) uses 16 complete paintings of the collar, knot and trailing ends. Its center follows the body ribbon at the collar distance. The local neck tangent selects the direction, and the opening is registered across neighboring paintings. Small trailing motion holds the wrap stationary on the skin.
+
+The [v10 rear fit](art/previews/round-29-rear-join/README.md) uses the body texture's phase across the central skull overlap in rear views and blends the nearby neck palette toward the crown. The collar uses a geometric opening mask and advances toward the skull in overhead rear views. Preserve the skull silhouette and fade the treatment out toward the side views.
+
+The [v11 collar](art/previews/round-30-skull-collar/README.md) measures the alpha silhouette just inside the rear skull socket for each head painting. In rear views, its center overlaps that socket and its width interpolates with the head pose. The sides of the rim curve forward around the shoulders. Side views ease back to the neck-path attachment, and the body ribbon remains centered at the skull socket with the bandana off.
+
+In [v12](art/previews/round-31-front-seam/README.md), the overhead scale row comes directly from the body's transverse UV. Profile shading can still change sides as the tangent turns through vertical. Keeping the overhead coordinate independent prevents intermediate samples from reading outside the opaque scale paint.
+
+The [v13 bandana attachment](art/previews/round-32-head-locked-bandana/README.md) used the interpolated skull socket, heading and width, with a separate fitted collar. Alexandre rejected its appearance: the numerical attachment checks did not catch the garment crossing the skull or wrapping poorly around the neck.
+
+The [v14 shared masters](art/previews/round-33-bandana-master/README.md) are generated as assembled head/neck/bandana poses and split into 32 registered cloth layers. Each cloth layer uses the corresponding head's 160 × 160 canvas, pivot and transform. Skin and cloth assemble within one selected authored frame. The socket/muzzle geometry remains smooth, while artwork changes discretely with direction; a rejected crossfade trial made the intermediate heads muddy. Runtime collar offsets, width fitting, rim deformation and sway are removed. The body ribbon remains the visible neck, including with the bandana off; local shading at the join fits the belly light toward the throat and corrects the pale rear rim without freezing scale movement. In native East/West profile checks, cream-band boundaries and center differ by at most 2 px, with an exact lower edge in East. This does not establish perfect joins in every pose. [Pose contract](../docs/decisions/0002-shared-charlie-poses.md)
+
+The [v15 shoulder fit](art/previews/round-34-neck-shoulder/README.md) retains each original artwork landmark as `authored_socket` and derives a separate covered attachment 6–12 px farther inside the skull. Use the smallest transverse shift that contains the neck width; centering on the entire tall profile cranium would lift the belly away from the throat. At exact authored headings the source painting remains in its original position. A registered skull-alpha mask tucks the body ribbon beneath the actual posterior contour, independently of bandana visibility, rather than leaving a rectangular or triangular strip under the jaw.
+
+The [v16 right/up study](art/previews/round-35-right-neck-study/README.md) clarifies the visual target for the still-problematic 300–345° poses: retain the body's thickness and extend it beneath the jaw, letting the head hide the front end. Do not solve that join with a thin throat bridge. The current isolated-skull alpha can pinch the visible body before the intended overlap, so a zero-leak measurement inside the later socket is insufficient. Compare the full composed silhouette before, through and under the jaw; fit local throat visibility to the painted head. Target B is a paint reference, not an implemented or approved renderer revision.
+
+Fit the moving neck with a smooth nominal bend curve and derive its section frame from the curve derivative. V15 starts that curve at most 68 px behind the head, clamped ahead of the held tail/body join, while the skin-color calibration remains within the final 50 px. Its entrance-safe tangent handle is analytic and continuous. When a tight bend would invert the ribbon, compress the inner side and shift the projected section outward, preserving the outer profile rather than shrinking both sides into a stalk. Keep straight skin, the curve entrance, the covered seat and the held join at full width. Check actual opaque triangle orientation, source phase, and nearby-time continuity as separate invariants. The head-heading clock is unchanged. V15 cloth cleanup removes green-hue contamination and disconnected non-gold specks while retaining every kept fabric RGBA value and the gold embroidery.
+
+The next feeding pass should lift the head and progressively open the jaw as the snake closes on valid prey, then pounce at accepted contact. Keep the neck attachment on the shared body path as the face lifts. If prey disappears before contact, blend back from the current lift and jaw pose without triggering consumption or growth.
+
+## Review checklist
+
+- Recompose extracted layers at their original scale and compare against the master. For numeric attachment comparisons, compare representations of the same point of skin or fabric. Inspect the body width, elbow, collar cover and texture continuity in actual frames.
+- Check the frame at maximum bend and at full lift. Review the neck envelope, fabric root and body-to-tail taper. Measure join anchors and tangents and inspect the visible edges independently.
+- Test one accepted bite, disappearance at contact and one growth effect, as well as pause immediately before and after. Check two simultaneous fixed food bulges, a stopped snake, tail clearance and a continuous tail taper.
+- Check the four directional views and lighting in motion. Inspect lengths one and two, near-wall turns, a bulge beside a wall and collision during digestion. When a level wraps, inspect both axes and a corner passage for stray links across the board.
+- Check both portal directions and all supported orientations at entry, across the break and at tail release. Exercise blocked exits and delayed deactivation. Verify the campaign transition and single completion record.
+- Check swept hazard crossings and swaps, the traversable groove and warning time for the entire body. Exercise pressure plate release, door closure, pause and reset.
+
+The round 12 geometry checks used fixed demonstration paths. Their results help calibrate the rig and leave the final silhouette, full directional animation and real-game collisions to the next play studies. [Coordination review](art/previews/round-12-coordination/README.md) · [Production evidence](PRODUCTION.md)

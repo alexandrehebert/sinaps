@@ -1,0 +1,10 @@
+{
+	"checks": 206751,
+	"failures": [],
+	"limits": "Local math only; actual projected tube normals must include varying curvature and native geometry/visual integration requires separate checks. No ground path or time state modified.",
+	"max_derivative": 0.026777441229412,
+	"max_derivative_finite_difference_error": 0.00001200318602744,
+	"max_offset_px": 0.407840399667107,
+	"max_width_scale_delta": 0.00399999487104163,
+	"passed": true
+}

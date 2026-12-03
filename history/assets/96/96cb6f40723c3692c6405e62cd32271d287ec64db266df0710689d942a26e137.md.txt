@@ -1,0 +1,34 @@
+# SINAPS Epsilon
+
+**Epsilon is the current version of SINAPS.** Its [roadmap](PLAN.md) is the default project plan. The separate Zeta browser prototype does not replace it.
+
+Epsilon is the Godot project for the 2D Snake design, art production, and visual review. **Twilight Forest v10 is the approved visual reference**, recorded on November 28, 2026. The approval covers the fixed arena, Charlie's bent profile pose, and the rendered materials and shadows. The animated rig, playable solo, and Web and mobile tests are upcoming milestones. [Approved comparison](art/previews/round-17-arena/reference-pose/comparison-v10.png)
+
+## Open the review
+
+The [motion study](art/previews/round-18-motion/README.md) is available from the arena's **Motion study** button or the [dedicated launcher](tools/launchers/Launch-motion-study.command). It carries the approved East painting into movement, growth and digestion on a predefined route.
+
+Run the [macOS arena launcher](Launch-arena.command), or use:
+
+```sh
+epsilon/tools/godot.sh --path epsilon presentation/arena_review_v4.tscn
+```
+
+Choose **Comparison · original pose** to see the measured setup of the original illustration. The **Arena** mode shows the normal grid placements. **G** toggles guides and **O** toggles the rendered shadows.
+
+The root launcher opens the current arena. The [review launchers](tools/launchers/) hold shortcuts for earlier scenes and individual studies. Godot also opens the current arena when you run the project.
+
+## Documentation
+
+The [main changelog](../CHANGELOG.md) links each retained iteration to its own page with images, videos and source files. [Development history and recording workflow](../history/README.md)
+
+| Guide | Scope |
+| --- | --- |
+| [Roadmap](PLAN.md) | Current status, implementation order, and milestone checks |
+| [Game design](GAME-DESIGN.md) | Core rules, dynamic joystick, arcade, campaign, hazards, portals, and duel |
+| [Art direction](ART-DIRECTION.md) | Character, portraits, tiles, lighting, and review criteria |
+| [Food and biomes](FOOD-AND-BIOMES.md) | Biome identity, food catalogue, placement, and production |
+| [Coordination](COORDINATION.md) | Grid scale, rig joins, animation, ingestion, and shared timing |
+| [Technical stack](STACK.md) | Engine, architecture, authoring tools, and platform targets |
+| [Production and verification](PRODUCTION.md) | Delivered studies, launch commands, and test evidence |
+| [Art archive](art/README.md) | Concepts, source assets, exports, and historical review captures |

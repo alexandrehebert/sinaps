@@ -1,0 +1,16 @@
+Use case: stylized-concept
+Asset type: SINAPS Epsilon ICE biome food source sheet, exactly 8 isolated food sprites on transparent background.
+Reference images: the first two SINAPS boards are style references (soft natural volumes, detailed pixel-art game atmosphere); the third image, Clairière food sheet, is the direct material/detail and layout reference. Do not reproduce snake, UI or scenery.
+Draw a wide 2:1 canvas (about 1536x768), invisible uniform 4 columns × 2 rows, one centered small object per cell, generous transparent gutters. Each whole object with appendages and restrained contact shadow fits central 55% of cell. No labels/text, no actual grid/background/checkerboard, no props.
+Style: sophisticated hand-crafted pixel-art fantasy RPG food collectibles, natural materials, rich but readable pixels, soft volumes, upper-left light; orthographic gently elevated top view, consistent small scale. Dark restrained contours for legibility on blue-white icy stone. No photorealism or flat vector icons. All are stylized fantasy stationary collectibles, no violence, blood or bite damage.
+Strict row 1 left to right:
+1 SILVER FISH: compact silver fusiform fish, dark eye, clearly open forked tail, tiny warm-gray fins, no splash or water;
+2 PINK SHRIMP: pale pink segmented crescent shrimp, compact tail fan, antennae folded close;
+3 FROST MOTH: deep midnight blue moth wings bordered cream, folded triangular silhouette, short antennae;
+4 TUNDRA VOLE: small stocky warm-brown rodent, very short round ears, cream belly, calm resting living pose, tucked feet, short tail tight to body.
+Strict row 2 left to right:
+5 IVORY GRUB: clearly C-shaped white-cream plump segmented larva with small brown head, compact tiny feet;
+6 LINGONBERRY: one bright red round berry with a tiny dark green leaf, warm highlighted skin;
+7 CLOUDBERRY: one compact amber-orange aggregate berry with a few LARGE rounded drupelets and tiny muted green calyx, visibly different from the single red berry;
+8 FROST CRAB (fantasy): compact indigo shell, TWO pale cream claws, short tucked legs, no ice spikes, not a rock.
+Constraints: exactly eight objects in prescribed order, no duplication, no ninth object. Similar visual weight, tiny prey not huge. Food does not glow and no magic halos, stars, crystals, health icons or snow piles. Truly transparent output. Clear silhouette and detailed texture in the same visual family as Clairière.

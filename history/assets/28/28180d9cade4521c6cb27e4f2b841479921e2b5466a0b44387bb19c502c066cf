@@ -1,0 +1,15 @@
+*.class
+.mtj.tmp/
+*.jar
+*.war
+*.ear
+hs_err_pid*
+.idea
+target
+*~
+.DS_Store
+node_modules
+dist
+.factory/
+__pycache__/
+*.pyc

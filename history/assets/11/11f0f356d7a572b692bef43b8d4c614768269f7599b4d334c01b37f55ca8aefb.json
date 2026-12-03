@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "visual_review": [
+    "Inspected native focused actual bent-rail transitions at -22.5,-15,-8,-7.51,-7.49,-1,0,+1,+7.49,+7.51,+15,+22.5 degrees. The old reference abruptly changes from the smaller rounded turnaround head to the larger high-contrast approved East head. The current sequence keeps a consistent drawn head family and visibly reduces the head-to-neck pop.",
+    "The focused -7.51/-7.49 degree before/after 3x sheet shows no newly disconnected head/neck. Current East lower jaw and rear-skull shape seat more naturally in the flexible ribbon than the old East drawing. Head size/height remains similar to the adjacent turnaround view.",
+    "Inspected all32 static heading states at12px stress lift, nine tight-bend comparisons at6/10/12, final workshop and gameplay-only original-art comparison. No visible attachment gap or polygon inversion in those reviewed captures. Head sprite is not rotated or crossfaded.",
+    "Current head greens read closer to the gameplay artwork/body. Source-style detail and direction silhouettes still differ somewhat; this is not a newly painted all-angle anatomical master or exact reference reproduction.",
+    "The original gameplay crop is1:1 at a comparable ~48px head width. Its historical bandana is reference-only; runtime has none."
+  ],
+  "geometry": {
+    "checks": 7685533,
+    "poses": 7566,
+    "triangles": 3134424,
+    "projected_reversed_overlap": 0,
+    "projected_degenerate_overlap": 0,
+    "ground_reversed": 0,
+    "ground_degenerate": 0,
+    "minimum_signed_double_area": 0.663301825523376,
+    "max_ground_error_px": 0.0,
+    "max_attachment_error_px": 0.0,
+    "max_tail_height_error_px": 0.0,
+    "max_effective_height_error_px": 0.0
+  },
+  "native": {
+    "report": "review-native-v2.json",
+    "protected_face_samples": 8454,
+    "protected_face_errors": 0,
+    "head_alpha_errors": 0,
+    "headings": 32,
+    "east_threshold_states": 12,
+    "tight_bend_states": 9,
+    "pause_pixels_equal": true,
+    "source_hashes_stable": true,
+    "movie_frames": 192,
+    "source_frames": "/tmp/sinaps-east-turn-join-v2",
+    "movie_layout": "Exact frozen round49 previous left/current right, both6px head lift; native above/4x below. First4sec East/North/East at.65simrate, next4sec East/South/East at.4simrate, focused around second turn returning East."
+  },
+  "head_pair_diagnostic": {
+    "report": "review-head-pair-metrics-v2.json",
+    "old_rendered_green_mean_RGB_distance": 0.0596849881112576,
+    "current_rendered_green_mean_RGB_distance": 0.0186819490045309,
+    "old_neighbor_East_height_px": [
+      28,
+      32
+    ],
+    "current_neighbor_East_height_px": [
+      28,
+      29
+    ],
+    "method": "GPU classifies original source green texels before compositing, alpha>.85 and same green/luma predicate as runtime; rendered RGB is unpremultiplied for mean measurement. Nearest -15 and0deg poses, organic disabled. Relative pose-pair diagnostic, not exact lighting/reference similarity."
+  },
+  "retained_diagnostics": [
+    "Native capture v1 failed at a typed ternary Array assignment in the new focused-route helper. Partial captured images, log and reconstructed exact failed helper remain; no native v1 pass is claimed. Native v2 fixes typed array setup with Array.assign and has clean PASS log.",
+    "Optional pair-metrics v1 used only screenshot-opaque green pixels; varying source alpha biased sampling and it reported a worse pose-pair mean. It remains a failed diagnostic. Corrected v2 uses a GPU original-source green mask and unpremultiplication: color distance decreases0.059685\u21920.018682. This refinement does not waive alpha or protected-feature checks."
+  ],
+  "limits": "Independent code/native visual review is not Alexandre artistic approval. Some scale texture/head pigment detail still differs by yaw; small authored directional changes remain visible. Collision/feeding clearance, arena lighting, Web and real-phone validation remain unverified."
+}

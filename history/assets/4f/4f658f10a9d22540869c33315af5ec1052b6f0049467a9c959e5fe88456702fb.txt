@@ -1,0 +1,712 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.BVetER
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS · atlas, anchors, connection ports and 10 calibration paths
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.cFBpIG
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS · 9 biomes, 72 current and original foods, alpha, anchors, atlases and two scenes
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.oMuVOs
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS · reference, 3 poses and 24 phases, path, silhouette, anchors, walls, food and assets
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.1tkoo9
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS · head, neck and bandana share a canvas, 181 rigid states, 61 curved constraints, pause, reset and master recomposition
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.14DYtN
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+INFO ingestion_count=1 contact_surface_gap=2.968 max_neck_center_to_rail=10.099
+PASS · coordination, matching pixels at both joins, 900 states, collar, neck and loose ends, contact to digestion, pause and 30/60/120 Hz
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.rHEbPX
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS · directional review, four distinct cardinal paintings, grid anchors, native scale, no exact rotation or mirror of East, and pause
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.TPO6xI
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-00.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-01.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-02.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-03.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-04.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-05.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-06.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-07.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-08.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-09.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-10.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-11.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-12.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-13.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-14.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/neighbors-15.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/block.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/horizontal-2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/horizontal-3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/vertical-2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/vertical-3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/corner-outer.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/corner-inner.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v1/walls/one-cell-passage.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+PASS arena review · 14 × 12 grid at 48 px, 16 connections, 8 PNG pieces, 3 outlines, 4 directions, ground-aligned shadows, guides and gallery
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.UV0VXT
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-00.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-01.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-02.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-03.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-04.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-05.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-06.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-07.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-08.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-09.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-10.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-11.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-12.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-13.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-14.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-15.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/block.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/horizontal-2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/horizontal-3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/vertical-2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/vertical-3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/corner-outer.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/corner-inner.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/one-cell-passage.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _run (res://tests/test_arena_review.gd:154)
+PASS arena review v2 · 14 × 12 grid, 8 tiles, continuous border, 24 brick PNGs, 3 opaque outlines and 4 head shadows distinct from the body
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.MeJgGB
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-00.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-01.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-02.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-03.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-04.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-05.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-06.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-07.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-08.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-09.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-10.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-11.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-12.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-13.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-14.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-15.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/block.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/horizontal-2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/horizontal-3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/vertical-2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/vertical-3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/corner-outer.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/corner-inner.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/one-cell-passage.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v3/walls/border-top.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v3.gd:47)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v3/walls/border-bottom.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v3.gd:47)
+         [1] _run (res://tests/test_arena_review.gd:154)
+PASS arena review v3 · 8 tiles, 2 painted wall runs across 9 cells, 3 centered 49 px foods with overflow and complete outlines, generic gallery and shadows
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.Gyu5Ib
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_0.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_floor (res://tests/test_arena_review_v4.gd:19)
+         [1] _run (res://tests/test_arena_review.gd:153)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_1.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_floor (res://tests/test_arena_review_v4.gd:19)
+         [1] _run (res://tests/test_arena_review.gd:153)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_floor (res://tests/test_arena_review_v4.gd:19)
+         [1] _run (res://tests/test_arena_review.gd:153)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_floor (res://tests/test_arena_review_v4.gd:19)
+         [1] _run (res://tests/test_arena_review.gd:153)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_4.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_floor (res://tests/test_arena_review_v4.gd:19)
+         [1] _run (res://tests/test_arena_review.gd:153)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_5.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_floor (res://tests/test_arena_review_v4.gd:19)
+         [1] _run (res://tests/test_arena_review.gd:153)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_6.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_floor (res://tests/test_arena_review_v4.gd:19)
+         [1] _run (res://tests/test_arena_review.gd:153)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_7.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_floor (res://tests/test_arena_review_v4.gd:19)
+         [1] _run (res://tests/test_arena_review.gd:153)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-00.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-01.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-02.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-03.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-04.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-05.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-06.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-07.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-08.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-09.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-10.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-11.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-12.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-13.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-14.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/neighbors-15.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:51)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/block.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/horizontal-2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/horizontal-3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/vertical-2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/vertical-3.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/corner-outer.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/corner-inner.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v2/walls/one-cell-passage.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review.gd:61)
+         [1] _check_walls (res://tests/test_arena_review_v3.gd:33)
+         [2] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [3] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v3/walls/border-top.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v3.gd:47)
+         [1] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v3/walls/border-bottom.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v3.gd:47)
+         [1] _check_walls (res://tests/test_arena_review_v4.gd:49)
+         [2] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/walls/wall-1x1-a-v2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v4.gd:55)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/walls/wall-2x1-a-v2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v4.gd:55)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/walls/wall-corner-left-v2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v4.gd:55)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/walls/wall-1x1-b-v2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v4.gd:55)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/walls/wall-2x1-b-v2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v4.gd:55)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/walls/wall-corner-right-v2.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_walls (res://tests/test_arena_review_v4.gd:55)
+         [1] _run (res://tests/test_arena_review.gd:154)
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/charlie-east-finish-v1.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _check_reference_pose (res://tests/test_arena_review_v4.gd:211)
+         [1] _check_controls (res://tests/test_arena_review_v4.gd:189)
+         [2] _run (res://tests/test_arena_review.gd:157)
+PASS arena review v4 · tiles, walls, foreground, centered main food volume and stepped shadows
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.1deZWA
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS arena motion path · grid-centered rail and rounded turns, single ingestion, 48 px growth, board-fixed bulge, stopped hold, tail clearance, pause/reset and 30/60/120 Hz
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.bKDWbP
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS arena motion review · fitted head/collar, shared cut, moving surfaces, pause/reset and shadows
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.Mfwrik
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Web review ready · locale=en_CA
+PASS Web grid arena · centered food/head/tail, rendered grid path, frozen/moving shared pose, responsive locales and focus pause
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.sOXjuY
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS directional snake motion path · cardinal and rounded routes, short lengths, contact, queued growth, concurrent fixed bulges, revisited cells, stopped hold, pause/reset/seek and 30/60/120 Hz
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.A0vsqR
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS directional snake rig · 1081 mesh states, eight authored views, short lengths, registered jaw/cloth, shared sockets, held materials, food contact, pause/reduced motion and stopped pose

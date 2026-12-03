@@ -1,0 +1,54 @@
+{
+  "passed": false,
+  "comparisons": [
+    {
+      "file": "desktop-bandana-control-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "headings-dressed-above-bare-v2.png",
+      "png_bytes_identical": true
+    },
+    {
+      "file": "map-route-0-bare-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-route-0-dressed-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-route-1-bare-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-route-1-dressed-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-route-2-bare-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-route-2-dressed-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-tight-length-1-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-tight-length-10-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-tight-length-2-v2.png",
+      "png_bytes_identical": false
+    },
+    {
+      "file": "map-tight-length-6-v2.png",
+      "png_bytes_identical": false
+    }
+  ],
+  "scope": "Before/after loader change, exact generated native PNG bytes."
+}

@@ -1,0 +1,8 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.jw2iGU
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FAIL raised-head/tail: 1525728 checks / 2432 poses / 1027528 triangles / 601 reversed / 0 degenerate; ground 0.00000000px attachment 0.00000000px
+ERROR: projected body mesh has no reversed or degenerate faces
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (res://tests/test_raised_head_tail.gd:124)

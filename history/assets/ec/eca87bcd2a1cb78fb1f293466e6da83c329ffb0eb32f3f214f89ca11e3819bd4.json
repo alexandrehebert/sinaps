@@ -1,0 +1,179 @@
+{
+  "biome_id" : "marsh",
+  "cell_size" : 48,
+  "frames" : {
+    "crayfish_ochre" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "crayfish_ochre.png",
+      "rect" : [
+        144,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1368,
+        583,
+        309,
+        174
+      ]
+    },
+    "cricket_olive" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "cricket_olive.png",
+      "rect" : [
+        48,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        544,
+        572,
+        239,
+        185
+      ]
+    },
+    "dragonfly_copper" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "dragonfly_copper.png",
+      "rect" : [
+        0,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        87,
+        156,
+        300,
+        204
+      ]
+    },
+    "leech_plum" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "leech_plum.png",
+      "rect" : [
+        96,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        982,
+        190,
+        256,
+        134
+      ]
+    },
+    "marsh_berry" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "marsh_berry.png",
+      "rect" : [
+        96,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1012,
+        562,
+        188,
+        194
+      ]
+    },
+    "slug_reed" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "slug_reed.png",
+      "rect" : [
+        144,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        1410,
+        178,
+        265,
+        154
+      ]
+    },
+    "snail_pond" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "snail_pond.png",
+      "rect" : [
+        0,
+        48,
+        48,
+        48
+      ],
+      "source_rect" : [
+        100,
+        605,
+        263,
+        153
+      ]
+    },
+    "water_beetle" : {
+      "anchor" : [
+        24,
+        24
+      ],
+      "animation" : "static_only",
+      "effect_id" : "standard_growth",
+      "image" : "water_beetle.png",
+      "rect" : [
+        48,
+        0,
+        48,
+        48
+      ],
+      "source_rect" : [
+        544,
+        157,
+        249,
+        203
+      ]
+    }
+  },
+  "image" : "food-atlas.png",
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "source" : "art\/source\/round-09-biome-food\/marsh\/source-v2.png",
+  "status" : "static_export_art_review_pending"
+}

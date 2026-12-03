@@ -1,0 +1,337 @@
+{
+  "biome_id": "desert",
+  "cell_size": 48.0,
+  "frame_size": 56.0,
+  "frames": {
+    "beetle_copper": {
+      "anchor": [
+        27.5,
+        32.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        15.0,
+        17.0,
+        25.0,
+        30.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "beetle_copper.png",
+      "paint_bounds": [
+        5.0,
+        4.0,
+        46.0,
+        49.0
+      ],
+      "rect": [
+        0.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "beetle_copper-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        69.0,
+        66.0,
+        307.0,
+        327.0
+      ]
+    },
+    "date": {
+      "anchor": [
+        27.5,
+        28.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        6.0,
+        10.0,
+        43.0,
+        36.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "date.png",
+      "paint_bounds": [
+        3.0,
+        7.0,
+        49.0,
+        42.0
+      ],
+      "rect": [
+        56.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "date-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        530.0,
+        549.0,
+        289.0,
+        246.0
+      ]
+    },
+    "fig_desert": {
+      "anchor": [
+        27.5,
+        32.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        12.0,
+        15.0,
+        31.0,
+        35.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "fig_desert.png",
+      "paint_bounds": [
+        9.0,
+        4.0,
+        38.0,
+        49.0
+      ],
+      "rect": [
+        168.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "fig_desert-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        1426.0,
+        511.0,
+        247.0,
+        317.0
+      ]
+    },
+    "gecko_dune": {
+      "anchor": [
+        24.0,
+        25.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        6.0,
+        9.0,
+        36.0,
+        32.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "gecko_dune.png",
+      "paint_bounds": [
+        3.0,
+        4.0,
+        49.0,
+        49.0
+      ],
+      "rect": [
+        0.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "gecko_dune-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        69.0,
+        506.0,
+        336.0,
+        337.0
+      ]
+    },
+    "locust_pale": {
+      "anchor": [
+        25.5,
+        30.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        6.0,
+        23.0,
+        39.0,
+        14.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "locust_pale.png",
+      "paint_bounds": [
+        3.0,
+        11.0,
+        49.0,
+        35.0
+      ],
+      "rect": [
+        56.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "locust_pale-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        497.0,
+        117.0,
+        348.0,
+        246.0
+      ]
+    },
+    "mealworm_sand": {
+      "anchor": [
+        27.5,
+        28.0
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        5.0,
+        13.0,
+        45.0,
+        30.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "mealworm_sand.png",
+      "paint_bounds": [
+        3.0,
+        11.0,
+        49.0,
+        35.0
+      ],
+      "rect": [
+        112.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "mealworm_sand-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        982.0,
+        145.0,
+        265.0,
+        190.0
+      ]
+    },
+    "mouse_sand": {
+      "anchor": [
+        29.5,
+        33.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        12.0,
+        23.0,
+        35.0,
+        21.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "mouse_sand.png",
+      "paint_bounds": [
+        4.0,
+        8.0,
+        48.0,
+        40.0
+      ],
+      "rect": [
+        168.0,
+        0.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "mouse_sand-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        1372.0,
+        88.0,
+        336.0,
+        275.0
+      ]
+    },
+    "prickly_pear": {
+      "anchor": [
+        26.5,
+        31.5
+      ],
+      "animation": "static_only",
+      "approved_forest_copy": false,
+      "body_bounds_reviewed": true,
+      "body_rect": [
+        7.0,
+        14.0,
+        39.0,
+        35.0
+      ],
+      "effect_id": "standard_growth",
+      "image": "prickly_pear.png",
+      "paint_bounds": [
+        4.0,
+        4.0,
+        47.0,
+        48.0
+      ],
+      "rect": [
+        112.0,
+        56.0,
+        56.0,
+        56.0
+      ],
+      "shadow_image": "prickly_pear-shadow.png",
+      "shadow_offset": [
+        -6,
+        -6
+      ],
+      "source_rect": [
+        966.0,
+        522.0,
+        281.0,
+        293.0
+      ]
+    }
+  },
+  "image": "food-atlas.png",
+  "max_silhouette": 49.0,
+  "pivot_rule": "center_of_main_edible_body_rectangle",
+  "runtime_ready": false,
+  "schema_version": 1.0,
+  "shadow": "separate_runtime_layer_not_baked",
+  "shadow_palette_status": "forest_reference_plum_pending_each_biome_light_review",
+  "shadow_recipe": "presentation/arena/arena_raster.gd: food_ground_shadow + shadow_texture",
+  "source": "art/source/round-19-preproduction/desert/source-v2.png",
+  "status": "production_finish_static_review_pending"
+}

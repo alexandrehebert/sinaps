@@ -1,0 +1,50 @@
+extends SceneTree
+const OUT:="/Users/axoune/Projects/axoon/sinaps/epsilon/art/source/round-59-bandana-masters/"
+const Rig:=preload("res://presentation/charlie2d/head_led_rig.gd")
+const Path:=preload("res://presentation/charlie2d/head_led_path.gd")
+const Routes:=preload("res://presentation/charlie2d/perspective_routes.gd")
+var viewport: SubViewport
+var rig
+func _initialize() -> void: call_deferred("run")
+func run() -> void:
+ root.size=Vector2i(768,768)
+ viewport=SubViewport.new()
+ viewport.size=Vector2i(192,192)
+ viewport.transparent_bg=true
+ viewport.disable_3d=true
+ viewport.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+ root.add_child(viewport)
+ var path:=Path.new()
+ path.configure(Routes.cells(0),144.0)
+ rig=Rig.new()
+ viewport.add_child(rig)
+ rig.configure(path)
+ rig.show_bandana=false
+ rig.show_guides=false
+ rig.show_ground_shadow=false
+ var manifest:={"purpose":"Current native bare head/neck/body references for directional assembled-cloth concepts; every retained head view has one corresponding slot.","native_cell_px":48,"sprite_reference_tile_px":192,"enlargement":2,"sheets":[]}
+ for group in range(4):
+  var sheet:=Image.create(768,384,false,Image.FORMAT_RGBA8)
+  sheet.fill(Color(0.14,0.12,0.18,1.0))
+  var entries:=[]
+  for slot in range(8):
+   var index:=group*8+slot
+   var view: Dictionary=rig.views[index]
+   rig.set_pose_override(view.angle,96.0,Vector2(96,96))
+   # Retain all32drawings, including the omitted runtime occlusion study.
+   rig.legacy_heading_views=true
+   rig.refresh()
+   for frame in range(3):
+    await process_frame
+    RenderingServer.force_draw(false)
+   var image:=viewport.get_texture().get_image()
+   image.convert(Image.FORMAT_RGBA8)
+   sheet.blend_rect(image,Rect2i(Vector2i.ZERO,image.get_size()),Vector2i(slot%4*192,slot/4*192))
+   entries.append({"slot":slot,"head_id":view.id,"heading_degrees":rad_to_deg(view.angle),"head_center_native":[96,96]})
+  sheet.resize(1536,768,Image.INTERPOLATE_NEAREST)
+  var filename:="bare-masters-%02d.png"%(group+1)
+  sheet.save_png(OUT+filename)
+  manifest.sheets.append({"file":filename,"entries":entries})
+ FileAccess.open(OUT+"reference-manifest.json",FileAccess.WRITE).store_string(JSON.stringify(manifest,"\t")+"\n")
+ print("PASS32nativebaremasters,4sheets,nearest2x,48pxgrid")
+ quit()

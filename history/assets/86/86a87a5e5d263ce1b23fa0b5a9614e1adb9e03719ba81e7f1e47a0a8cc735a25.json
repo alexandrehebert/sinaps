@@ -1,0 +1,60 @@
+{
+  "reviewer": "Independent raised-head/tail reviewer",
+  "sources_inspected": [
+    "epsilon/art/previews/round-01/a-twilight-v1.png",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png"
+  ],
+  "native_images_inspected": [
+    "review-workshop-v4.png",
+    "review-head-lift-comparison-v4.png",
+    "review-minimum-2-vs-3-cells-2x-v4.png",
+    "review-directions-v4.png"
+  ],
+  "observations": [
+    "Original head-only detail is restored rather than forcing broad two-pixel pigment blocks or six-color posterization. Amber eye, cream lower jaw and darker green scale shapes remain visible.",
+    "Six-pixel lift creates a subtle raised posture resembling the original arena-scale reference. The ground reference remains separate from the projected skull; the neck rises along the flexible trail rather than moving as a rigid painted part. The final workshop supports floor0px or raised6px only.",
+    "The longer taper is visibly more graceful than the old short point. It occupies48px at two-cell length,72px at three cells and96px on long snakes, without adding another tail or extra occupied length.",
+    "The three-cell comparison retains an identifiable midbody between the head and taper. Two cells remains coherent but compact; the difference is clearest in consecutive short bends.",
+    "Full workshop controls fit the1360x920 native frame. Height picker, long-tail toggle, gentle-tint comparison and movement guides are legible. Overlay now displays the ground and raised-head markers over the artwork.",
+    "Directional sheet retains camera-correct North crown/back and hidden profile eye/underside, rather than pitching a right-looking face upward.",
+    "An independent10px full-matrix experiment found601reversed triangles. That option was removed; the runtime clamps requested elevation to0..6px. Final checks explicitly verify10->6 andnegative->0, and the6pxmatrix passes with0folds. Earlier10px static images are rejected as production movement evidence, not silently accepted."
+  ],
+  "recommendation": {
+    "default_minimum_cells": 3,
+    "two_cells": "Retain as a supported compact/challenge/review option, not an automatically finalized game rule.",
+    "head_lift_px": 6,
+    "tail": "Keep one continuous length-adaptive taper, capped at two cells for longer bodies.",
+    "supported_heights_px": [
+      0,
+      6
+    ],
+    "rejected_height_px": 10
+  },
+  "limits": [
+    "The tail continues to sample the retained body paint; it is a new geometric taper, not an exact extraction of the original painted tip.",
+    "Original scale/cream phase differences at the body/skull boundary remain; arbitrary all-view likeness and artistic approval are not established by numerical tests.",
+    "The shadow is a presentation treatment, not physical 3D lighting or collision height. Projection does not alter the logical ground route.",
+    "The two/three-cell scenes are configured presentation comparisons; actual gameplay steering/collision, feeding, phone/Web acceptance and final minimum-length game design are separate.",
+    "The10px experiment is retained only as rejected evidence; it is absent from the final UI and cannot be enabled through the public lift setter."
+  ],
+  "checks": {
+    "report": "review-checks-v4.json",
+    "checks": 1525731,
+    "poses": 2432,
+    "triangles": 1027528,
+    "reversed": 0,
+    "degenerate": 0,
+    "max_ground_error_px": 0,
+    "max_projected_attachment_error_px": 0,
+    "native": "review-native-v4.json",
+    "native_movie_frames": 192,
+    "source_preservation": "review-preservation-v1.json",
+    "preserved_source_count": 97,
+    "requested_lift_px": 6,
+    "actual_matrix_lift_px": 6,
+    "height_clamp_verified": true,
+    "unsafe_trial": "review-checks-lift10-v3.json",
+    "unsafe_trial_reversed_triangles": 601
+  },
+  "acceptance": "Independent configured geometry and native visual review support the raised-head/flexible-neck and elongated-tail changes; final artistic approval remains open."
+}

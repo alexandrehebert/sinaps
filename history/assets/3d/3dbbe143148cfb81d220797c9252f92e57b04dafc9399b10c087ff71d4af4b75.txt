@@ -1,0 +1,9 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.Hfltfw
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/snake-rig-v7/view-690-closed.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] run (res://art/previews/round-50-charlie-east-turn-join/diagnosis-frame0-v1.gd:69)
+PASS native frame0 diagnostic [P: (51, 53), S: (64, 39)] green(0.372664, 0.441614, 0.27163)

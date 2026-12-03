@@ -1,0 +1,188 @@
+{
+	"alpha_probe_region": [
+		240,
+		240,
+		240,
+		120
+	],
+	"alpha_samples": 80994,
+	"authored_view_independence": true,
+	"failures": [],
+	"headings": [
+		{
+			"degrees": 0.0,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 11.25,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 22.5,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 33.75,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 45.0,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 56.25,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 67.5,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 78.75,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 90.0,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 101.25,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 112.5,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 123.75,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 135.0,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 146.25,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 157.5,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 168.75,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 180.0,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 191.25,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 202.5,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 213.75,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 225.0,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 236.25,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 247.5,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 258.75,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 270.0,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 281.25,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 292.5,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 303.75,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 315.0,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 326.25,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 337.5,
+			"maximum_alpha": 0.321568638086319
+		},
+		{
+			"degrees": 348.75,
+			"maximum_alpha": 0.321568638086319
+		}
+	],
+	"limits": "Native configured pose/opacity evidence only; final shadow appearance and cream continuity remain artistic review.",
+	"maximum_shadow_alpha": 0.321568638086319,
+	"movie": {
+		"fps": 24,
+		"frames": 192,
+		"height": 384,
+		"layout": "Previous left /reworked right, nativeupper /3x lower; actualforest map.",
+		"seconds": 8,
+		"segments": [
+			{
+				"rate": 0.65,
+				"route": 0,
+				"seconds": 4,
+				"start": 1.88333333333333
+			},
+			{
+				"rate": 0.65,
+				"route": 1,
+				"seconds": 4,
+				"start": 1.88333333333333
+			}
+		],
+		"width": 768
+	},
+	"native_pause_equal": true,
+	"passed": true,
+	"shadow_off_actor_unchanged": true,
+	"source_sha256": {
+		"res://presentation/charlie2d/head_led_heading_views.gd": "5692433145e995df566492e854d3b06638caa0d449b432148989661fa1020486",
+		"res://presentation/charlie2d/head_led_height_profile.gd": "aea186f6588dd8ba1f754ae1092e7ae0127b01f969ddd0f7bf5edc08145cc25e",
+		"res://presentation/charlie2d/head_led_organic_motion.gd": "22e435b5c7ba42398e0caf0ee0f1b8a1858ade173660618bc1fd20e44986f8b2",
+		"res://presentation/charlie2d/head_led_palette.gd": "794dee464e30dbb4207c9caa3e54bebeb355c75865043c75b95502b66f22f44a",
+		"res://presentation/charlie2d/head_led_palette.gdshader": "15cc1aa2914a275b4c271f53d7341dd9283f15a8c8c0f5f52d311a6e3a3c2ae4",
+		"res://presentation/charlie2d/head_led_path.gd": "b7fdfd332cd41cbad28d72f789c0c12ef8dd65f50c2097a7793a38875d988d5e",
+		"res://presentation/charlie2d/head_led_rig.gd": "3c13bbee88d73daf8a8ce4f63d856165d1d8a018b19681838bf97e0132ba3a9f",
+		"res://presentation/charlie2d/head_led_skin.gdshader": "c9b1a095febbe4c30d9447d8359487cb2bfef172cf35cc66465b953c80767147",
+		"res://presentation/charlie2d/head_led_tail_profile.gd": "a27dfccbc94a32602fb3c2e1ea6cd39430caa937e11eaa844d01ad4662a8c008",
+		"res://presentation/charlie2d/head_led_view_finish.gd": "811c58b44162eb57644caa854592e7e7de84d5803054df41a635dbbcbffb3726",
+		"res://presentation/charlie2d/head_led_workshop.gd": "943b8a317f8265632b91dee5e84fb638846162898fee80200eb7e02029cc3125",
+		"res://presentation/charlie2d/head_led_workshop.tscn": "745b9a51b50f05e1d613a9694cbf3a2f85e431aba21f8be99e4a57cacd2dbdfc",
+		"res://presentation/charlie2d/map_shadow.gd": "137ba527d51bcb858477aca5c463338c8dfedee644d94379b9be78390ccf5df3",
+		"res://presentation/charlie2d/map_shadow.gdshader": "c70be8ca5253d6aba7acbf210246781d0bef08ca38592c1d9f99bda9056c521a",
+		"res://presentation/charlie_map_arena.gd": "0d93fbe4f74cf8463c82462017a2f3ce453de359a88ef4e640532527bbe49b4c",
+		"res://presentation/charlie_map_arena.tscn": "c5b8f3e605b10f0e10763bbd0d48ae96e28e81cc3938edb451a9b9fe8b0d199f",
+		"res://presentation/charlie_map_review.gd": "aa571635f97ce0d76838ad24f6069f11a29f4b4ebad94822dff660e37cd72c71",
+		"res://presentation/charlie_map_review.tscn": "0aa677fb28b2607d789cccb3eb8ba20ba7e3530f0644547122d72217beab0629"
+	}
+}

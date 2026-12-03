@@ -1,0 +1,34 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.dh7O2Y
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: actual source paint covers the actual overlapping mesh terminal interior · yaw-285
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:87)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:60)
+ERROR: actual source paint covers the actual overlapping mesh terminal interior · yaw-330
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:87)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:60)
+ERROR: actual body terminal is covered inside the authored front at quantized intermediate headings · yaw-285
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:87)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:60)
+ERROR: actual body terminal is covered inside the authored front at quantized intermediate headings · yaw-300
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:87)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:60)
+ERROR: actual body terminal is covered inside the authored front at quantized intermediate headings · yaw-315
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:87)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:60)
+ERROR: actual body terminal is covered inside the authored front at quantized intermediate headings · yaw-330
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _finish (res://tests/test_charlie2d_perspective.gd:87)
+       [1] _run (res://tests/test_charlie2d_perspective.gd:60)
+FAIL Charlie 2D perspective independent · 10249250 checks, 5820 poses, 1705870 actual triangles, 0 reversed/0 degenerate, port error 0.00000000 px, 24 authored views and 8 ordered turns

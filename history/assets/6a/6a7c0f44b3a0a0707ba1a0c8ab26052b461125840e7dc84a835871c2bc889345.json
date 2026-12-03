@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "cockle_cream",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "crab_ochre",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "eel_ribbon",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "fish_turquoise",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "hermit_crab",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "sea_grapes",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "sea_slug",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "shrimp_coral",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    }
+  ],
+  "result": "passed",
+  "scope": "PNG decoded alpha/bounds; does not grant artistic or native biome-floor approval"
+}

@@ -1,0 +1,2030 @@
+{
+	"actual_raster_landmarks": 288,
+	"failures": [
+		"actual rendered cloth stays within2.5px of its declared attachment",
+		"both cloth landmarks retain actual coral paint in every recorded frame"
+	],
+	"frames": 144,
+	"limits": "CPU inspection of recorded native coral/gold pixels near known opposite landmarks. Full cloth connectivity is verified from isolated GPU paint separately; no new render or artistic approval inferred.",
+	"maximum_consecutive_raster_residual_step_px": 1.70222401618958,
+	"maximum_root_pixel_distance_px": 2.79381847381592,
+	"observations": [
+		{
+			"frame": 0,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.0,
+				"root_distance_px": 0.389129281044006
+			},
+			"source_sha256": "30d1638508b00e1a7f90b8d4daf3ccd17ac8b5676a13a2fbaaab253c9e31c703",
+			"triangle": {
+				"paint_pixels_near_root": 71,
+				"residual_step_px": 0.0,
+				"root_distance_px": 0.487926483154297
+			}
+		},
+		{
+			"frame": 1,
+			"knot": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.100607752799988,
+				"root_distance_px": 0.477179616689682
+			},
+			"source_sha256": "b50829817497c17536a7123914073755572b8682b9bf61f8cfcd5a34ea057f32",
+			"triangle": {
+				"paint_pixels_near_root": 71,
+				"residual_step_px": 0.100601106882095,
+				"root_distance_px": 0.570565700531006
+			}
+		},
+		{
+			"frame": 2,
+			"knot": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.900033295154572,
+				"root_distance_px": 0.475260406732559
+			},
+			"source_sha256": "b42771ec8cd6930035faf9fbfd7a8fa98a4317c59cb2d38b6efa83237957ffd1",
+			"triangle": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.900031089782715,
+				"root_distance_px": 0.576329588890076
+			}
+		},
+		{
+			"frame": 3,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.1001365929842,
+				"root_distance_px": 0.379622250795364
+			},
+			"source_sha256": "6d22629f2f5c0678930805db501805bc440ac659ff8b7f5f68fe5b8e0c1bdc14",
+			"triangle": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.100113287568092,
+				"root_distance_px": 0.50585263967514
+			}
+		},
+		{
+			"frame": 4,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.100076012313366,
+				"root_distance_px": 0.28842768073082
+			},
+			"source_sha256": "04637ba5d26aa4962d1345bdf07d884888452d01ef081fef1fa1a9d0736cbca5",
+			"triangle": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.100060746073723,
+				"root_distance_px": 0.44427877664566
+			}
+		},
+		{
+			"frame": 5,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.0999757051467896,
+				"root_distance_px": 0.207740515470505
+			},
+			"source_sha256": "e6fa8bd361c5294da5b2088b570305cb235afadeda0a882529696a8d46fab578",
+			"triangle": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.0999789834022522,
+				"root_distance_px": 0.395855337381363
+			}
+		},
+		{
+			"frame": 6,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.100054539740086,
+				"root_distance_px": 0.154811754822731
+			},
+			"source_sha256": "caf655038636aedab00f2a6696d6d5ffc1a253c69c6dfadf0592898536d51e75",
+			"triangle": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.100087203085423,
+				"root_distance_px": 0.365618377923965
+			}
+		},
+		{
+			"frame": 7,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.100192181766033,
+				"root_distance_px": 0.160318657755852
+			},
+			"source_sha256": "e0d98d227ee25ae08df96f04335c1654173ff80e1bbb9da742d4102a8114423c",
+			"triangle": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.100256413221359,
+				"root_distance_px": 0.358483910560608
+			}
+		},
+		{
+			"frame": 8,
+			"knot": {
+				"paint_pixels_near_root": 76,
+				"residual_step_px": 0.100410506129265,
+				"root_distance_px": 0.22009602189064
+			},
+			"source_sha256": "2338be2467cfb8471eb7b3cf8055c172fb05dd3f070718d395e14f89eaf91ec5",
+			"triangle": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.100514963269234,
+				"root_distance_px": 0.375970631837845
+			}
+		},
+		{
+			"frame": 9,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.100667178630829,
+				"root_distance_px": 0.303786605596542
+			},
+			"source_sha256": "a1910704f85946e0d3c51afdb6752783b681614e946915dd88aed2ce5f9bc68b",
+			"triangle": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.100817315280437,
+				"root_distance_px": 0.415277361869812
+			}
+		},
+		{
+			"frame": 10,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.101042486727238,
+				"root_distance_px": 0.396748006343842
+			},
+			"source_sha256": "6e626464d8b956bdf3629ec3da0f19431d76a3226293b79e52216c14dec55c3a",
+			"triangle": {
+				"paint_pixels_near_root": 71,
+				"residual_step_px": 0.101233541965485,
+				"root_distance_px": 0.471360921859741
+			}
+		},
+		{
+			"frame": 11,
+			"knot": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.101409919559956,
+				"root_distance_px": 0.493881314992905
+			},
+			"source_sha256": "bcbbce437c1305f045559b3cfba83448c0ec44ad1beed7237620049127bcd224",
+			"triangle": {
+				"paint_pixels_near_root": 71,
+				"residual_step_px": 0.10165211558342,
+				"root_distance_px": 0.539356708526611
+			}
+		},
+		{
+			"frame": 12,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.900196671485901,
+				"root_distance_px": 0.502885341644287
+			},
+			"source_sha256": "6e7fb5ab3b4c7c50782b576b99c971bf7b25f5fb4b2efa184bc8f79038ee0c98",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.900227546691895,
+				"root_distance_px": 0.529055714607239
+			}
+		},
+		{
+			"frame": 13,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.10219894349575,
+				"root_distance_px": 0.427389472723007
+			},
+			"source_sha256": "358eda4a299fa4a5a046ef78d07ac9a2d3add68879a1d0e4c69d6b281b49d1a9",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.102510780096054,
+				"root_distance_px": 0.43337681889534
+			}
+		},
+		{
+			"frame": 14,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.102514646947384,
+				"root_distance_px": 0.366328477859497
+			},
+			"source_sha256": "6b96c80b50809db43f8ae52bd2d49e9d6202d1ec229b5181947a0efc8a205d73",
+			"triangle": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.102848574519157,
+				"root_distance_px": 0.340608090162277
+			}
+		},
+		{
+			"frame": 15,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.102856792509556,
+				"root_distance_px": 0.327931493520737
+			},
+			"source_sha256": "c58dbdff8cc0fc135a3f4b397f0274a8945a99c3514d5816c3b6f7bdf0a25566",
+			"triangle": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.103194028139114,
+				"root_distance_px": 0.254593789577484
+			}
+		},
+		{
+			"frame": 16,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.103096894919872,
+				"root_distance_px": 0.320432484149933
+			},
+			"source_sha256": "fa8e8f1c76a7fd14ad4c84d0495fa0e80bb51ac821884ce742d1f6a6cd9de2af",
+			"triangle": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.103447020053864,
+				"root_distance_px": 0.185899838805199
+			}
+		},
+		{
+			"frame": 17,
+			"knot": {
+				"paint_pixels_near_root": 76,
+				"residual_step_px": 0.103231772780418,
+				"root_distance_px": 0.345612943172455
+			},
+			"source_sha256": "a32fdd184ee2ef80f3d1f35214fed218302d6d743f70fa5f403eab846df94a98",
+			"triangle": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.103588879108429,
+				"root_distance_px": 0.159796342253685
+			}
+		},
+		{
+			"frame": 18,
+			"knot": {
+				"paint_pixels_near_root": 76,
+				"residual_step_px": 0.10331553965807,
+				"root_distance_px": 0.397215515375137
+			},
+			"source_sha256": "5a959944b49661aecd3257af3913356e5c0b8c6350784d53b4a6a72b3a44be51",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.103644780814648,
+				"root_distance_px": 0.194727972149849
+			}
+		},
+		{
+			"frame": 19,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.103263050317764,
+				"root_distance_px": 0.466232657432556
+			},
+			"source_sha256": "01bd30140afabfbba681d97fa34b5854b23cf7d39578e7b35fe23de25373f8b4",
+			"triangle": {
+				"paint_pixels_near_root": 71,
+				"residual_step_px": 0.103559419512749,
+				"root_distance_px": 0.26798141002655
+			}
+		},
+		{
+			"frame": 20,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.103171490132809,
+				"root_distance_px": 0.545805692672729
+			},
+			"source_sha256": "78b3302637b74f991027c232571f1ef7ff82e26c5ad86c4a5148eaf49f8459e7",
+			"triangle": {
+				"paint_pixels_near_root": 70,
+				"residual_step_px": 0.103447020053864,
+				"root_distance_px": 0.356731653213501
+			}
+		},
+		{
+			"frame": 21,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.10297204554081,
+				"root_distance_px": 0.631657779216766
+			},
+			"source_sha256": "a579e701a4dab29433eb3e618395f75bf5b8160339841f103fdf81208303fbb7",
+			"triangle": {
+				"paint_pixels_near_root": 70,
+				"residual_step_px": 0.103194028139114,
+				"root_distance_px": 0.451879054307938
+			}
+		},
+		{
+			"frame": 22,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.900295853614807,
+				"root_distance_px": 0.648862838745117
+			},
+			"source_sha256": "aae76077bdbf4e5c991e54300cde3b8949b8ce5c5909c2e8840edbb5eb7de089",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.900318384170532,
+				"root_distance_px": 0.450957357883453
+			}
+		},
+		{
+			"frame": 23,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.102358862757683,
+				"root_distance_px": 0.601488709449768
+			},
+			"source_sha256": "1e32b69101b600ecd2a0922ff9ad0ee2362d4d57c581981912e1e230620b0a4d",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.102490700781345,
+				"root_distance_px": 0.350434303283691
+			}
+		},
+		{
+			"frame": 24,
+			"knot": {
+				"paint_pixels_near_root": 68,
+				"residual_step_px": 0.985127627849579,
+				"root_distance_px": 0.55135041475296
+			},
+			"source_sha256": "af7affc769db5aaaf474500bb25f10a3c0fa7c0a48951b4295fb792e74a1f1ee",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.102057278156281,
+				"root_distance_px": 0.251364558935165
+			}
+		},
+		{
+			"frame": 25,
+			"knot": {
+				"paint_pixels_near_root": 69,
+				"residual_step_px": 0.101587116718292,
+				"root_distance_px": 0.496663600206375
+			},
+			"source_sha256": "589d8663e09fbeabcc78801e83bc8d6474d27cec577c02a5137350d280b9a42e",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.101641193032265,
+				"root_distance_px": 0.155547872185707
+			}
+		},
+		{
+			"frame": 26,
+			"knot": {
+				"paint_pixels_near_root": 69,
+				"residual_step_px": 0.101046852767467,
+				"root_distance_px": 0.461626887321472
+			},
+			"source_sha256": "880c415aa5aa65d67230f5f17251eec808aec7bf2ee5babd50908098b72a57ec",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.101064398884773,
+				"root_distance_px": 0.0739533081650734
+			}
+		},
+		{
+			"frame": 27,
+			"knot": {
+				"paint_pixels_near_root": 70,
+				"residual_step_px": 0.100296698510647,
+				"root_distance_px": 0.453946441411972
+			},
+			"source_sha256": "14bf08c6813e83af1e14e32ca5b3caa8c8a614e2d9c6e660b84a78ece04e802c",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.100269511342049,
+				"root_distance_px": 0.0788599029183388
+			}
+		},
+		{
+			"frame": 28,
+			"knot": {
+				"paint_pixels_near_root": 71,
+				"residual_step_px": 0.100006565451622,
+				"root_distance_px": 0.475085258483887
+			},
+			"source_sha256": "cc5bf7952c9b2812c05a6730bc6decd83c51b12cb0f1d98f3f368c2edafb1116",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.100007295608521,
+				"root_distance_px": 0.161471843719482
+			}
+		},
+		{
+			"frame": 29,
+			"knot": {
+				"paint_pixels_near_root": 69,
+				"residual_step_px": 0.10017304867506,
+				"root_distance_px": 0.520880281925201
+			},
+			"source_sha256": "e525c7c8c974d3ec731400d0c5ac6c5b6684195048f0ea1d94487fc06ed7b472",
+			"triangle": {
+				"paint_pixels_near_root": 71,
+				"residual_step_px": 0.100247994065285,
+				"root_distance_px": 0.25520583987236
+			}
+		},
+		{
+			"frame": 30,
+			"knot": {
+				"paint_pixels_near_root": 64,
+				"residual_step_px": 0.100669220089912,
+				"root_distance_px": 0.584731221199036
+			},
+			"source_sha256": "111bf047e0b3dadb6e2ef5ddbeb2f717ced61bc13ff7bb21c5f762e0ec5e4b46",
+			"triangle": {
+				"paint_pixels_near_root": 70,
+				"residual_step_px": 0.100816391408443,
+				"root_distance_px": 0.351911038160324
+			}
+		},
+		{
+			"frame": 31,
+			"knot": {
+				"paint_pixels_near_root": 59,
+				"residual_step_px": 0.101158887147903,
+				"root_distance_px": 0.660555958747864
+			},
+			"source_sha256": "d4233133ca4b5f8a116e7a42e13882aaf2fab3993d49d5ac7d39d02a1dfba955",
+			"triangle": {
+				"paint_pixels_near_root": 70,
+				"residual_step_px": 0.101369723677635,
+				"root_distance_px": 0.450202077627182
+			}
+		},
+		{
+			"frame": 32,
+			"knot": {
+				"paint_pixels_near_root": 55,
+				"residual_step_px": 0.749064266681671,
+				"root_distance_px": 0.515629708766937
+			},
+			"source_sha256": "d3b1abf071bc1f96d736b1ab62df6e70e9056422368c3f31e4b1bc9eb92814ac",
+			"triangle": {
+				"paint_pixels_near_root": 71,
+				"residual_step_px": 0.112653292715549,
+				"root_distance_px": 0.3790263235569
+			}
+		},
+		{
+			"frame": 33,
+			"knot": {
+				"paint_pixels_near_root": 54,
+				"residual_step_px": 0.321706682443619,
+				"root_distance_px": 0.205439418554306
+			},
+			"source_sha256": "26ded01c6cffa8da4ce65b652f3167630c8a01ce197bc2e80d537b5b6185b48b",
+			"triangle": {
+				"paint_pixels_near_root": 67,
+				"residual_step_px": 0.283591121435165,
+				"root_distance_px": 0.466503620147705
+			}
+		},
+		{
+			"frame": 34,
+			"knot": {
+				"paint_pixels_near_root": 57,
+				"residual_step_px": 0.446990996599197,
+				"root_distance_px": 0.245223551988602
+			},
+			"source_sha256": "f974c9296cc01a875a708e8a61f921272ebcfd85df78dd7776243256b4f6d611",
+			"triangle": {
+				"paint_pixels_near_root": 70,
+				"residual_step_px": 0.54766321182251,
+				"root_distance_px": 0.227759554982185
+			}
+		},
+		{
+			"frame": 35,
+			"knot": {
+				"paint_pixels_near_root": 54,
+				"residual_step_px": 0.479413032531738,
+				"root_distance_px": 0.404547840356827
+			},
+			"source_sha256": "29419f6c703b4c95313634f611dd41f979c3e2ea412dafd3887519d57a533204",
+			"triangle": {
+				"paint_pixels_near_root": 63,
+				"residual_step_px": 0.685046851634979,
+				"root_distance_px": 0.4969502389431
+			}
+		},
+		{
+			"frame": 36,
+			"knot": {
+				"paint_pixels_near_root": 58,
+				"residual_step_px": 0.73319274187088,
+				"root_distance_px": 0.67333596944809
+			},
+			"source_sha256": "109a694e06a4723da92bc7dad5c1557b12c653d6ff671c9332647a0802d26307",
+			"triangle": {
+				"paint_pixels_near_root": 62,
+				"residual_step_px": 0.312890201807022,
+				"root_distance_px": 0.456399857997894
+			}
+		},
+		{
+			"frame": 37,
+			"knot": {
+				"paint_pixels_near_root": 56,
+				"residual_step_px": 0.903314888477325,
+				"root_distance_px": 0.546346068382263
+			},
+			"source_sha256": "d1c55ddcff617ce87cb48fbc658f310ccc8ac00a05594328d5e202910a2a3f09",
+			"triangle": {
+				"paint_pixels_near_root": 61,
+				"residual_step_px": 0.620011210441589,
+				"root_distance_px": 0.490737110376358
+			}
+		},
+		{
+			"frame": 38,
+			"knot": {
+				"paint_pixels_near_root": 54,
+				"residual_step_px": 0.0559291951358318,
+				"root_distance_px": 0.526683449745178
+			},
+			"source_sha256": "b7d6da859ba18ca93cc0132762894996e52351de68ef7ae037acf0c66d70c2ba",
+			"triangle": {
+				"paint_pixels_near_root": 65,
+				"residual_step_px": 0.942635416984558,
+				"root_distance_px": 0.460864841938019
+			}
+		},
+		{
+			"frame": 39,
+			"knot": {
+				"paint_pixels_near_root": 46,
+				"residual_step_px": 0.836922764778137,
+				"root_distance_px": 0.597361266613007
+			},
+			"source_sha256": "8f23a3bcf6b57b5eb240c819cb67f7850cc884cfe878d0b0935f71d17fe4cab0",
+			"triangle": {
+				"paint_pixels_near_root": 61,
+				"residual_step_px": 0.504715919494629,
+				"root_distance_px": 0.158198997378349
+			}
+		},
+		{
+			"frame": 40,
+			"knot": {
+				"paint_pixels_near_root": 48,
+				"residual_step_px": 0.303180932998657,
+				"root_distance_px": 0.488900661468506
+			},
+			"source_sha256": "3bfe68a2e9880bd027a60c67dfdde14fc601d60b5d534110214a765f4ebe3ae0",
+			"triangle": {
+				"paint_pixels_near_root": 58,
+				"residual_step_px": 0.552297294139862,
+				"root_distance_px": 0.577255666255951
+			}
+		},
+		{
+			"frame": 41,
+			"knot": {
+				"paint_pixels_near_root": 48,
+				"residual_step_px": 0.940670073032379,
+				"root_distance_px": 0.457054704427719
+			},
+			"source_sha256": "7863ae0f87b3df6245db4ad3a87f7676968199f82a1e00392befc1c535e02941",
+			"triangle": {
+				"paint_pixels_near_root": 59,
+				"residual_step_px": 0.336522817611694,
+				"root_distance_px": 0.355228185653687
+			}
+		},
+		{
+			"frame": 42,
+			"knot": {
+				"paint_pixels_near_root": 46,
+				"residual_step_px": 0.533514022827148,
+				"root_distance_px": 0.278032839298248
+			},
+			"source_sha256": "e93ed98ff0d3484a7d6db8dc7cc362dabee22c8744806e6929efc9d65eecca7f",
+			"triangle": {
+				"paint_pixels_near_root": 58,
+				"residual_step_px": 0.28727987408638,
+				"root_distance_px": 0.147283673286438
+			}
+		},
+		{
+			"frame": 43,
+			"knot": {
+				"paint_pixels_near_root": 52,
+				"residual_step_px": 0.699509382247925,
+				"root_distance_px": 0.423216372728348
+			},
+			"source_sha256": "ee2c749e4d5335860e75b2ca962b984fac81a61f5fa344b1772766a3452df09b",
+			"triangle": {
+				"paint_pixels_near_root": 53,
+				"residual_step_px": 0.418868511915207,
+				"root_distance_px": 0.323425531387329
+			}
+		},
+		{
+			"frame": 44,
+			"knot": {
+				"paint_pixels_near_root": 48,
+				"residual_step_px": 0.651229739189148,
+				"root_distance_px": 0.416560471057892
+			},
+			"source_sha256": "a26c5a7ca6c524ab5c53a29193d56dcb663c0deda8ea8e0bd18ea24fbf037605",
+			"triangle": {
+				"paint_pixels_near_root": 53,
+				"residual_step_px": 0.36819252371788,
+				"root_distance_px": 0.179034397006035
+			}
+		},
+		{
+			"frame": 45,
+			"knot": {
+				"paint_pixels_near_root": 42,
+				"residual_step_px": 0.561434745788574,
+				"root_distance_px": 0.170151561498642
+			},
+			"source_sha256": "dd905ba6ffa343d1c6ea9fc6405e963e4b9bafea17ae4ad2f72f8f1f08b517d1",
+			"triangle": {
+				"paint_pixels_near_root": 51,
+				"residual_step_px": 0.164795964956284,
+				"root_distance_px": 0.233664020895958
+			}
+		},
+		{
+			"frame": 46,
+			"knot": {
+				"paint_pixels_near_root": 41,
+				"residual_step_px": 0.41765284538269,
+				"root_distance_px": 0.402205020189285
+			},
+			"source_sha256": "53b6d0707fdcf336940826628066229a1dcec21869a8f749fa97aa5346857b51",
+			"triangle": {
+				"paint_pixels_near_root": 46,
+				"residual_step_px": 0.192163839936256,
+				"root_distance_px": 0.156821429729462
+			}
+		},
+		{
+			"frame": 47,
+			"knot": {
+				"paint_pixels_near_root": 40,
+				"residual_step_px": 0.727476119995117,
+				"root_distance_px": 0.604137063026428
+			},
+			"source_sha256": "b63016bc556f3643f458eebe498466973ce172ba95fb34b3df14a88d0cf40f57",
+			"triangle": {
+				"paint_pixels_near_root": 38,
+				"residual_step_px": 0.410751134157181,
+				"root_distance_px": 0.388489544391632
+			}
+		},
+		{
+			"frame": 48,
+			"knot": {
+				"paint_pixels_near_root": 40,
+				"residual_step_px": 0.19725289940834,
+				"root_distance_px": 0.563514292240143
+			},
+			"source_sha256": "7c245e752f45ea42644728b0bdd344e9da041479c83cc6c1671d00fe384de755",
+			"triangle": {
+				"paint_pixels_near_root": 37,
+				"residual_step_px": 0.847926020622253,
+				"root_distance_px": 0.466471821069717
+			}
+		},
+		{
+			"frame": 49,
+			"knot": {
+				"paint_pixels_near_root": 48,
+				"residual_step_px": 0.938160836696625,
+				"root_distance_px": 0.479346185922623
+			},
+			"source_sha256": "e934b596517078cb4883a01866c7064b0b005e1ac3c6a6ac2e093d57d4afd6f5",
+			"triangle": {
+				"paint_pixels_near_root": 33,
+				"residual_step_px": 0.746537983417511,
+				"root_distance_px": 1.20843946933746
+			}
+		},
+		{
+			"frame": 50,
+			"knot": {
+				"paint_pixels_near_root": 39,
+				"residual_step_px": 0.899080157279968,
+				"root_distance_px": 0.491985142230988
+			},
+			"source_sha256": "5949babcbae84c930ca2ada32c1f614c64cfe2b58c9fb36b73e435b47a216d6b",
+			"triangle": {
+				"paint_pixels_near_root": 29,
+				"residual_step_px": 0.900021731853485,
+				"root_distance_px": 2.09395575523376
+			}
+		},
+		{
+			"frame": 51,
+			"knot": {
+				"paint_pixels_near_root": 39,
+				"residual_step_px": 0.103607445955276,
+				"root_distance_px": 0.389772713184357
+			},
+			"source_sha256": "c66f9cb74faf391dad99606b15239ec176d89a4bd00263c53ff445dfa46a7b4f",
+			"triangle": {
+				"paint_pixels_near_root": 25,
+				"residual_step_px": 0.982232570648193,
+				"root_distance_px": 2.06869268417358
+			}
+		},
+		{
+			"frame": 52,
+			"knot": {
+				"paint_pixels_near_root": 42,
+				"residual_step_px": 0.103541322052479,
+				"root_distance_px": 0.288735032081604
+			},
+			"source_sha256": "2e56bfc09c263b8a5ccaed95a06bca448b3930feafbb55f9bb76d331d71e0705",
+			"triangle": {
+				"paint_pixels_near_root": 22,
+				"residual_step_px": 0.103053249418736,
+				"root_distance_px": 1.96615648269653
+			}
+		},
+		{
+			"frame": 53,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.103090718388557,
+				"root_distance_px": 0.191715940833092
+			},
+			"source_sha256": "db498c004bccfc608b425d24b8cf62669fb85e9b1cd2ea9f1d23b5035798e4c6",
+			"triangle": {
+				"paint_pixels_near_root": 19,
+				"residual_step_px": 1.35953342914581,
+				"root_distance_px": 2.79381847381592
+			}
+		},
+		{
+			"frame": 54,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.102329812943935,
+				"root_distance_px": 0.11041084676981
+			},
+			"source_sha256": "f51b9a1f27919b288c632f009f7626b3cc1c441b67d66519b5926704509c84a9",
+			"triangle": {
+				"paint_pixels_near_root": 19,
+				"residual_step_px": 0.102236062288284,
+				"root_distance_px": 2.69608736038208
+			}
+		},
+		{
+			"frame": 55,
+			"knot": {
+				"paint_pixels_near_root": 45,
+				"residual_step_px": 0.101579613983631,
+				"root_distance_px": 0.0973386615514755
+			},
+			"source_sha256": "e493ce137422e9a9d3772d78c5332c07636ea470cbe243f740c62e05db4d37e5",
+			"triangle": {
+				"paint_pixels_near_root": 18,
+				"residual_step_px": 0.101739443838596,
+				"root_distance_px": 2.59751844406128
+			}
+		},
+		{
+			"frame": 56,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.101245686411858,
+				"root_distance_px": 0.167157903313637
+			},
+			"source_sha256": "c8c22d7283cfbda00c48886c5cf97a544e06425dcecc14f4aaecd20b3cfc89d1",
+			"triangle": {
+				"paint_pixels_near_root": 26,
+				"residual_step_px": 0.10159070789814,
+				"root_distance_px": 2.49844026565552
+			}
+		},
+		{
+			"frame": 57,
+			"knot": {
+				"paint_pixels_near_root": 46,
+				"residual_step_px": 0.101064965128899,
+				"root_distance_px": 0.259385496377945
+			},
+			"source_sha256": "a9c5ac9abc7ac94998dd29096c14645a9bebedd40b1d44fbe80df6ea72617bb5",
+			"triangle": {
+				"paint_pixels_near_root": 25,
+				"residual_step_px": 0.1014743745327,
+				"root_distance_px": 2.3990478515625
+			}
+		},
+		{
+			"frame": 58,
+			"knot": {
+				"paint_pixels_near_root": 47,
+				"residual_step_px": 0.100983843207359,
+				"root_distance_px": 0.356985658407211
+			},
+			"source_sha256": "6e0efa46f1c6daefea783b19534c59b3562c822b736fe1c6e1d9b65e6ebba946",
+			"triangle": {
+				"paint_pixels_near_root": 25,
+				"residual_step_px": 0.101532146334648,
+				"root_distance_px": 2.29921770095825
+			}
+		},
+		{
+			"frame": 59,
+			"knot": {
+				"paint_pixels_near_root": 47,
+				"residual_step_px": 0.100914373993874,
+				"root_distance_px": 0.456420600414276
+			},
+			"source_sha256": "9e1e7a44e00f4e96a16680743f284267dc5c9c585734cc54113ae152748eac82",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.101605631411076,
+				"root_distance_px": 2.19896960258484
+			}
+		},
+		{
+			"frame": 60,
+			"knot": {
+				"paint_pixels_near_root": 40,
+				"residual_step_px": 0.899182677268982,
+				"root_distance_px": 0.457209199666977
+			},
+			"source_sha256": "79fdb52c99192393333802b5b84d3de6e3ef6de1679475a6987844e0ae5f47ca",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.101722702383995,
+				"root_distance_px": 2.09829616546631
+			}
+		},
+		{
+			"frame": 61,
+			"knot": {
+				"paint_pixels_near_root": 40,
+				"residual_step_px": 0.101028271019459,
+				"root_distance_px": 0.360346734523773
+			},
+			"source_sha256": "971edc6eded1a0a8ee903434619999bd1516ba0cdd2ae90df83f2087bdd4d7ce",
+			"triangle": {
+				"paint_pixels_near_root": 23,
+				"residual_step_px": 1.01337254047394,
+				"root_distance_px": 2.03912568092346
+			}
+		},
+		{
+			"frame": 62,
+			"knot": {
+				"paint_pixels_near_root": 42,
+				"residual_step_px": 0.101074635982513,
+				"root_distance_px": 0.267618358135223
+			},
+			"source_sha256": "26659e9a5cd13406414a9570967964b382d112643e3944290af6d523484c85cf",
+			"triangle": {
+				"paint_pixels_near_root": 20,
+				"residual_step_px": 0.102028377354145,
+				"root_distance_px": 1.94536519050598
+			}
+		},
+		{
+			"frame": 63,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.101273365318775,
+				"root_distance_px": 0.185232192277908
+			},
+			"source_sha256": "dc9b4d8121fba8963db5aa09d70dac383238d14db8be88cb903b4e6b3f604c8f",
+			"triangle": {
+				"paint_pixels_near_root": 18,
+				"residual_step_px": 1.33484768867493,
+				"root_distance_px": 2.77838087081909
+			}
+		},
+		{
+			"frame": 64,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.10138988494873,
+				"root_distance_px": 0.1341572701931
+			},
+			"source_sha256": "eca0e1ce25fc2eae13ce43d5af24d8cc46207c4f0e16d2822cc4b3508f10cae3",
+			"triangle": {
+				"paint_pixels_near_root": 18,
+				"residual_step_px": 0.10245855897665,
+				"root_distance_px": 2.67592310905457
+			}
+		},
+		{
+			"frame": 65,
+			"knot": {
+				"paint_pixels_near_root": 45,
+				"residual_step_px": 0.101564884185791,
+				"root_distance_px": 0.150666743516922
+			},
+			"source_sha256": "95e43622fd7784478c36392240edfb7c4c93306f4f9d18e2cdeb0aba30c7d0d7",
+			"triangle": {
+				"paint_pixels_near_root": 18,
+				"residual_step_px": 0.102649807929993,
+				"root_distance_px": 2.57329440116882
+			}
+		},
+		{
+			"frame": 66,
+			"knot": {
+				"paint_pixels_near_root": 46,
+				"residual_step_px": 0.101700805127621,
+				"root_distance_px": 0.220126688480377
+			},
+			"source_sha256": "fe7b29bb9c84af04bbfc10dcb8fdf5df5da31ab8ad6b9480848ce5eacc37d902",
+			"triangle": {
+				"paint_pixels_near_root": 26,
+				"residual_step_px": 0.102799668908119,
+				"root_distance_px": 2.47055864334106
+			}
+		},
+		{
+			"frame": 67,
+			"knot": {
+				"paint_pixels_near_root": 47,
+				"residual_step_px": 0.101832821965218,
+				"root_distance_px": 0.308644413948059
+			},
+			"source_sha256": "980ffadecfebc9af8fcbeca26bfc1e27aa32eb7f3e2fa1c38ac195a1f955a19b",
+			"triangle": {
+				"paint_pixels_near_root": 25,
+				"residual_step_px": 0.102931179106236,
+				"root_distance_px": 2.36774277687073
+			}
+		},
+		{
+			"frame": 68,
+			"knot": {
+				"paint_pixels_near_root": 49,
+				"residual_step_px": 0.101969569921494,
+				"root_distance_px": 0.403859674930573
+			},
+			"source_sha256": "64554398d67c6529fc60a4bf8eb2b917ef70c26166c8c132b6abf79b28e1c11f",
+			"triangle": {
+				"paint_pixels_near_root": 23,
+				"residual_step_px": 0.103014700114727,
+				"root_distance_px": 2.26489543914795
+			}
+		},
+		{
+			"frame": 69,
+			"knot": {
+				"paint_pixels_near_root": 49,
+				"residual_step_px": 0.101964339613914,
+				"root_distance_px": 0.501847922801971
+			},
+			"source_sha256": "ee278b53edfa2856e4faa4de6b13258112fc985732135282a3411b457391818e",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.103001683950424,
+				"root_distance_px": 2.16210269927979
+			}
+		},
+		{
+			"frame": 70,
+			"knot": {
+				"paint_pixels_near_root": 39,
+				"residual_step_px": 0.900017499923706,
+				"root_distance_px": 0.502618908882141
+			},
+			"source_sha256": "9c22402e104387e537a758432685eeb78ff2d03ec2f36c0b068ed7a5be1c1541",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.102923862636089,
+				"root_distance_px": 2.05941367149353
+			}
+		},
+		{
+			"frame": 71,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.101958625018597,
+				"root_distance_px": 0.427366107702255
+			},
+			"source_sha256": "b595b594a34f85a82937bf1fb9be9ef4b631372c14d735ed71759d6a2611c4ec",
+			"triangle": {
+				"paint_pixels_near_root": 22,
+				"residual_step_px": 0.102780491113663,
+				"root_distance_px": 1.95687448978424
+			}
+		},
+		{
+			"frame": 72,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.0,
+				"root_distance_px": 0.513520300388336
+			},
+			"source_sha256": "cf210303531d27e1c0a049d839f610eb6bfa98777ab489e61ea138787a4ea21c",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.0,
+				"root_distance_px": 0.359276205301285
+			}
+		},
+		{
+			"frame": 73,
+			"knot": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.100952930748463,
+				"root_distance_px": 0.577434182167053
+			},
+			"source_sha256": "a26392ef82f11bd30050ba78427ed647be382a93f23341b001a2c179c4f7b3e6",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.100961282849312,
+				"root_distance_px": 0.454846739768982
+			}
+		},
+		{
+			"frame": 74,
+			"knot": {
+				"paint_pixels_near_root": 79,
+				"residual_step_px": 0.90006548166275,
+				"root_distance_px": 0.571075618267059
+			},
+			"source_sha256": "5f32dd20ebf23eb943bbf6890428369f8b3e5c118c4e3aa47e8638662ec9ffa8",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.900067031383514,
+				"root_distance_px": 0.454121142625809
+			}
+		},
+		{
+			"frame": 75,
+			"knot": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.100373707711697,
+				"root_distance_px": 0.489870756864548
+			},
+			"source_sha256": "ab0e6b39828c21eb49101f1a85cf2d8ebf3db98eb677bcb769eb8b967a51962f",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.100395306944847,
+				"root_distance_px": 0.353817045688629
+			}
+		},
+		{
+			"frame": 76,
+			"knot": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.100188486278057,
+				"root_distance_px": 0.419261932373047
+			},
+			"source_sha256": "b0d38d63fed4e506e74d34224defc5f1be84493d408f06cad01970e5d6351c58",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.1002112403512,
+				"root_distance_px": 0.253989189863205
+			}
+		},
+		{
+			"frame": 77,
+			"knot": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.10004023462534,
+				"root_distance_px": 0.365500867366791
+			},
+			"source_sha256": "2653f0d1caba0addf46ca48a2644cdfd9fd14c27f5d07447897d79fbcadff07b",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.100054576992989,
+				"root_distance_px": 0.155355930328369
+			}
+		},
+		{
+			"frame": 78,
+			"knot": {
+				"paint_pixels_near_root": 79,
+				"residual_step_px": 0.100006267428398,
+				"root_distance_px": 0.33671647310257
+			},
+			"source_sha256": "5c5269546e2fe88d59783f8bb84f25b6ad1a19cc5074acd576275926026acfe0",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.10000878572464,
+				"root_distance_px": 0.0631532073020935
+			}
+		},
+		{
+			"frame": 79,
+			"knot": {
+				"paint_pixels_near_root": 78,
+				"residual_step_px": 0.100044652819633,
+				"root_distance_px": 0.339332103729248
+			},
+			"source_sha256": "f8dce9b6eb5089169ef5cfa46f845e114f590eb98f51ef350816d41ac39d7a16",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.100030913949013,
+				"root_distance_px": 0.0638284459710121
+			}
+		},
+		{
+			"frame": 80,
+			"knot": {
+				"paint_pixels_near_root": 77,
+				"residual_step_px": 0.10017054527998,
+				"root_distance_px": 0.372753381729126
+			},
+			"source_sha256": "72d922cc6057c9548806c12095cda6d7b60290bb580546af1a4b212fcae1c27a",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.100134328007698,
+				"root_distance_px": 0.156272813677788
+			}
+		},
+		{
+			"frame": 81,
+			"knot": {
+				"paint_pixels_near_root": 76,
+				"residual_step_px": 0.100350558757782,
+				"root_distance_px": 0.429929882287979
+			},
+			"source_sha256": "a55c3e337706d479399ef1601a9bcf7dab30fd2cffe80c8c4d952f21e321085f",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.100289955735207,
+				"root_distance_px": 0.255154818296432
+			}
+		},
+		{
+			"frame": 82,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.100658766925335,
+				"root_distance_px": 0.502888143062592
+			},
+			"source_sha256": "e029bf762bfe9430b0fe3f8522822c346775dcfe0f2d3789f5887fa9aa3eda51",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.100571647286415,
+				"root_distance_px": 0.355336248874664
+			}
+		},
+		{
+			"frame": 83,
+			"knot": {
+				"paint_pixels_near_root": 73,
+				"residual_step_px": 0.101003617048264,
+				"root_distance_px": 0.58587634563446
+			},
+			"source_sha256": "ae69d3aa84aad1325e7edf7202b247859dd93f73b8c3324a48cb475b076874c2",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.10088737308979,
+				"root_distance_px": 0.456131339073181
+			}
+		},
+		{
+			"frame": 84,
+			"knot": {
+				"paint_pixels_near_root": 79,
+				"residual_step_px": 0.900147020816803,
+				"root_distance_px": 0.597325444221497
+			},
+			"source_sha256": "10fa0a13247f01e1f2c6e8cdb5baf41f0fce16eb0248c8166edb8ecc47f79006",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.900132715702057,
+				"root_distance_px": 0.459937274456024
+			}
+		},
+		{
+			"frame": 85,
+			"knot": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.101774588227272,
+				"root_distance_px": 0.540262818336487
+			},
+			"source_sha256": "bd7ddcd2cf042872c31ddda11028c2fb8bb358c29431c7476c76519d5999e7c9",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.101608641445637,
+				"root_distance_px": 0.367581367492676
+			}
+		},
+		{
+			"frame": 86,
+			"knot": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102137736976147,
+				"root_distance_px": 0.499437779188156
+			},
+			"source_sha256": "088bb472b988740a1d79f09adfad9c3babff633b57aa79fef4cb75685478ddd2",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.10196627676487,
+				"root_distance_px": 0.282653898000717
+			}
+		},
+		{
+			"frame": 87,
+			"knot": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102530933916569,
+				"root_distance_px": 0.478955775499344
+			},
+			"source_sha256": "02530c40a728e2a73b8df2dd223ca4dd5cf948617c2ffe5329c9b16bf4045c8e",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102345868945122,
+				"root_distance_px": 0.214417070150375
+			}
+		},
+		{
+			"frame": 88,
+			"knot": {
+				"paint_pixels_near_root": 79,
+				"residual_step_px": 0.102856792509556,
+				"root_distance_px": 0.481410086154938
+			},
+			"source_sha256": "f704688f6a9f65a22fadb3d09214a21dc3ac4ccdb0403bd9eca2140091d21e61",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102660372853279,
+				"root_distance_px": 0.183052465319633
+			}
+		},
+		{
+			"frame": 89,
+			"knot": {
+				"paint_pixels_near_root": 77,
+				"residual_step_px": 0.980000078678131,
+				"root_distance_px": 0.49859356880188
+			},
+			"source_sha256": "ab334a537f27775f2a1ae3fe3e740cb4266330303fc970f351f00fd3ca748ef0",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102921351790428,
+				"root_distance_px": 0.206327587366104
+			}
+		},
+		{
+			"frame": 90,
+			"knot": {
+				"paint_pixels_near_root": 76,
+				"residual_step_px": 0.103300236165524,
+				"root_distance_px": 0.493458092212677
+			},
+			"source_sha256": "6017f7b86f922841e1026c815cc189e44225dc68acb38003a397909892989cde",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.103104315698147,
+				"root_distance_px": 0.270486354827881
+			}
+		},
+		{
+			"frame": 91,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.103363066911697,
+				"root_distance_px": 0.509320676326752
+			},
+			"source_sha256": "d7eafcccd36e44280b0fae79f9fd29304970886e25a4983c87c947d6cf85f3a0",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.103179529309273,
+				"root_distance_px": 0.353856772184372
+			}
+		},
+		{
+			"frame": 92,
+			"knot": {
+				"paint_pixels_near_root": 75,
+				"residual_step_px": 0.103384844958782,
+				"root_distance_px": 0.54472827911377
+			},
+			"source_sha256": "54b0ffc8181c4024a1802ae674eb5c758d994775ca0e5034258568997d4a71b3",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.103231772780418,
+				"root_distance_px": 0.445679634809494
+			}
+		},
+		{
+			"frame": 93,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.103307887911797,
+				"root_distance_px": 0.596377551555634
+			},
+			"source_sha256": "76ed4afa8cd9e9f150e7e71d1e1503e11d7ab771e7416821cd106297a1e32edf",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.103156499564648,
+				"root_distance_px": 0.541456758975983
+			}
+		},
+		{
+			"frame": 94,
+			"knot": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.900345146656036,
+				"root_distance_px": 0.580849707126617
+			},
+			"source_sha256": "d397eb16819d3df3cad64b1d5ce7c9464760e776f9143ffa7bb8ddd167789444",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.900331616401672,
+				"root_distance_px": 0.556294023990631
+			}
+		},
+		{
+			"frame": 95,
+			"knot": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102849662303925,
+				"root_distance_px": 0.490158468484879
+			},
+			"source_sha256": "6a2e89cc43e7e465e6320402aca2d21dfacbbeafe959d4d51b7bd66204dabb6c",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102764762938023,
+				"root_distance_px": 0.495350301265717
+			}
+		},
+		{
+			"frame": 96,
+			"knot": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102494440972805,
+				"root_distance_px": 0.406462699174881
+			},
+			"source_sha256": "0a60d5ba43c544618888de4a16a121fcc942b5da5f0f90e0b7557d1e12125a12",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102427631616592,
+				"root_distance_px": 0.448767870664597
+			}
+		},
+		{
+			"frame": 97,
+			"knot": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.102155141532421,
+				"root_distance_px": 0.334974229335785
+			},
+			"source_sha256": "522d831a08749fd2275e5e9805c2230e3cfec263332d902f98eee43b89f0f3a5",
+			"triangle": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.10211793333292,
+				"root_distance_px": 0.420847833156586
+			}
+		},
+		{
+			"frame": 98,
+			"knot": {
+				"paint_pixels_near_root": 79,
+				"residual_step_px": 0.101565733551979,
+				"root_distance_px": 0.28603857755661
+			},
+			"source_sha256": "41de538f90cd8ce99513607c0005afc68338c3ed330493c0640327788492a56c",
+			"triangle": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.101555101573467,
+				"root_distance_px": 0.413792014122009
+			}
+		},
+		{
+			"frame": 99,
+			"knot": {
+				"paint_pixels_near_root": 78,
+				"residual_step_px": 0.10059779882431,
+				"root_distance_px": 0.275160491466522
+			},
+			"source_sha256": "26e5bf996c6fa2e1ca9d5fa4c3acd1c6183d4909d5fe62a7fad206f8547099f9",
+			"triangle": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.100617796182632,
+				"root_distance_px": 0.424685209989548
+			}
+		},
+		{
+			"frame": 100,
+			"knot": {
+				"paint_pixels_near_root": 77,
+				"residual_step_px": 0.10006982088089,
+				"root_distance_px": 0.306116253137589
+			},
+			"source_sha256": "b83cd71e88ff52e8a542fec112ce90a69b640e5e1538598ec78b5d2bab8ec8fd",
+			"triangle": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.100088432431221,
+				"root_distance_px": 0.45134449005127
+			}
+		},
+		{
+			"frame": 101,
+			"knot": {
+				"paint_pixels_near_root": 76,
+				"residual_step_px": 0.100019402801991,
+				"root_distance_px": 0.367693275213242
+			},
+			"source_sha256": "40b37c825237fc98d45266900d2deaf6273098bb328c0d4fd6c5a8e96d9724e1",
+			"triangle": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.100001782178879,
+				"root_distance_px": 0.491598278284073
+			}
+		},
+		{
+			"frame": 102,
+			"knot": {
+				"paint_pixels_near_root": 74,
+				"residual_step_px": 0.100335024297237,
+				"root_distance_px": 0.446722865104675
+			},
+			"source_sha256": "94414122d5641376c7a44cc190faee9fdd751964aef5114d3f9558feee18cb17",
+			"triangle": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.100278429687023,
+				"root_distance_px": 0.543488740921021
+			}
+		},
+		{
+			"frame": 103,
+			"knot": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.100690364837646,
+				"root_distance_px": 0.534914374351501
+			},
+			"source_sha256": "66099a9cbd1b129fc21412b2974949d79951c10685cebbaae366b070e5326d1e",
+			"triangle": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.100601106882095,
+				"root_distance_px": 0.605244576931
+			}
+		},
+		{
+			"frame": 104,
+			"knot": {
+				"paint_pixels_near_root": 80,
+				"residual_step_px": 0.123668529093266,
+				"root_distance_px": 0.558550477027893
+			},
+			"source_sha256": "1afe638ccb07a6ac93b9ff7d88579baba1539c096651baf099d7267f1287147d",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.727267861366272,
+				"root_distance_px": 0.413149058818817
+			}
+		},
+		{
+			"frame": 105,
+			"knot": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.694327533245087,
+				"root_distance_px": 0.439895808696747
+			},
+			"source_sha256": "21b5bcd562640c997cf1b81a5e217bb82bc56e8b29cc842648011786be26adde",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.360888630151749,
+				"root_distance_px": 0.0538402050733566
+			}
+		},
+		{
+			"frame": 106,
+			"knot": {
+				"paint_pixels_near_root": 69,
+				"residual_step_px": 0.51642233133316,
+				"root_distance_px": 0.304344713687897
+			},
+			"source_sha256": "8e2b8cf096ea7756fe238e0deddc5f006157f8ac76f0d7128f0ec62ed62f5581",
+			"triangle": {
+				"paint_pixels_near_root": 81,
+				"residual_step_px": 0.485556989908218,
+				"root_distance_px": 0.431720048189163
+			}
+		},
+		{
+			"frame": 107,
+			"knot": {
+				"paint_pixels_near_root": 58,
+				"residual_step_px": 0.352922886610031,
+				"root_distance_px": 0.100097022950649
+			},
+			"source_sha256": "3535c7d9ca3737c83da92bce1dc75fe32f63d05bea359dcef893354b64463a0f",
+			"triangle": {
+				"paint_pixels_near_root": 79,
+				"residual_step_px": 0.450421392917633,
+				"root_distance_px": 0.393093764781952
+			}
+		},
+		{
+			"frame": 108,
+			"knot": {
+				"paint_pixels_near_root": 51,
+				"residual_step_px": 0.294545590877533,
+				"root_distance_px": 0.312170296907425
+			},
+			"source_sha256": "a4eae3754b231ad7c7f5ecefea0c921946d6ab83042610f0c23cef7b15f36966",
+			"triangle": {
+				"paint_pixels_near_root": 72,
+				"residual_step_px": 0.882262349128723,
+				"root_distance_px": 0.529655396938324
+			}
+		},
+		{
+			"frame": 109,
+			"knot": {
+				"paint_pixels_near_root": 48,
+				"residual_step_px": 0.623092770576477,
+				"root_distance_px": 0.418481439352036
+			},
+			"source_sha256": "52945d4483406327dbad5ec1fe485a7bd3e1636d3d83358f3dc7d4db812b645e",
+			"triangle": {
+				"paint_pixels_near_root": 61,
+				"residual_step_px": 0.145631790161133,
+				"root_distance_px": 0.509094178676605
+			}
+		},
+		{
+			"frame": 110,
+			"knot": {
+				"paint_pixels_near_root": 47,
+				"residual_step_px": 0.555370450019836,
+				"root_distance_px": 0.138678401708603
+			},
+			"source_sha256": "3732d89f0610891e47190f4983bc38f4f729e477430061c3c8492bdafbf8fc1c",
+			"triangle": {
+				"paint_pixels_near_root": 50,
+				"residual_step_px": 0.0677837133407593,
+				"root_distance_px": 0.442193299531937
+			}
+		},
+		{
+			"frame": 111,
+			"knot": {
+				"paint_pixels_near_root": 46,
+				"residual_step_px": 0.518283486366272,
+				"root_distance_px": 0.514034688472748
+			},
+			"source_sha256": "9a168db122d3c5eed6d72f08324dbfe7446ed37a0ab69174e925758fa78daa1f",
+			"triangle": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.81922858953476,
+				"root_distance_px": 1.18911492824554
+			}
+		},
+		{
+			"frame": 112,
+			"knot": {
+				"paint_pixels_near_root": 40,
+				"residual_step_px": 0.491154491901398,
+				"root_distance_px": 0.400121659040451
+			},
+			"source_sha256": "e261b30a5c64ea573df16a4ba07e79359518295e66d643c98639fb749d900197",
+			"triangle": {
+				"paint_pixels_near_root": 38,
+				"residual_step_px": 0.321235060691833,
+				"root_distance_px": 0.924433887004852
+			}
+		},
+		{
+			"frame": 113,
+			"knot": {
+				"paint_pixels_near_root": 43,
+				"residual_step_px": 0.318675756454468,
+				"root_distance_px": 0.502191424369812
+			},
+			"source_sha256": "d483e17ec3ac6a7c9dfdc140a56a5572079f484b2d9f517b0e209d87bdbd6c14",
+			"triangle": {
+				"paint_pixels_near_root": 39,
+				"residual_step_px": 1.01388394832611,
+				"root_distance_px": 1.47942364215851
+			}
+		},
+		{
+			"frame": 114,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.834985375404358,
+				"root_distance_px": 0.525825023651123
+			},
+			"source_sha256": "2b6691ddababdcba4f4f59bc1a04651acda8b550fcf580dcff4842488d8f07bd",
+			"triangle": {
+				"paint_pixels_near_root": 34,
+				"residual_step_px": 1.35786724090576,
+				"root_distance_px": 1.18144583702087
+			}
+		},
+		{
+			"frame": 115,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.428820371627808,
+				"root_distance_px": 0.478912621736526
+			},
+			"source_sha256": "00f1e65d4ac58909c822cf34583bb41345434dfd7cb84bf978c9189b101ec3e5",
+			"triangle": {
+				"paint_pixels_near_root": 35,
+				"residual_step_px": 1.70222401618958,
+				"root_distance_px": 1.51075720787048
+			}
+		},
+		{
+			"frame": 116,
+			"knot": {
+				"paint_pixels_near_root": 43,
+				"residual_step_px": 0.355141699314117,
+				"root_distance_px": 0.449219286441803
+			},
+			"source_sha256": "46bf7d198c28a595b43ff60692dd477afc0dfb72a8099241559820681acfe607",
+			"triangle": {
+				"paint_pixels_near_root": 25,
+				"residual_step_px": 0.517259657382965,
+				"root_distance_px": 1.58272075653076
+			}
+		},
+		{
+			"frame": 117,
+			"knot": {
+				"paint_pixels_near_root": 37,
+				"residual_step_px": 0.905216157436371,
+				"root_distance_px": 0.518892288208008
+			},
+			"source_sha256": "5b2a0caa2c111ef518843d0b970942061e165ca8b0707fd4aa1231b000156861",
+			"triangle": {
+				"paint_pixels_near_root": 27,
+				"residual_step_px": 0.574514806270599,
+				"root_distance_px": 1.73870050907135
+			}
+		},
+		{
+			"frame": 118,
+			"knot": {
+				"paint_pixels_near_root": 40,
+				"residual_step_px": 0.211912542581558,
+				"root_distance_px": 0.312463194131851
+			},
+			"source_sha256": "b80a948eaab9865895673161f7795ef99dc9c448367e243f62b953de5f983345",
+			"triangle": {
+				"paint_pixels_near_root": 23,
+				"residual_step_px": 0.393652707338333,
+				"root_distance_px": 1.91028416156769
+			}
+		},
+		{
+			"frame": 119,
+			"knot": {
+				"paint_pixels_near_root": 45,
+				"residual_step_px": 0.438323199748993,
+				"root_distance_px": 0.28288722038269
+			},
+			"source_sha256": "7e4e1707c435feccd841f65473939259b1fbc55ba96a373a78ef82133105f66d",
+			"triangle": {
+				"paint_pixels_near_root": 27,
+				"residual_step_px": 0.756012141704559,
+				"root_distance_px": 2.0654079914093
+			}
+		},
+		{
+			"frame": 120,
+			"knot": {
+				"paint_pixels_near_root": 45,
+				"residual_step_px": 0.441723942756653,
+				"root_distance_px": 0.198594331741333
+			},
+			"source_sha256": "a02b944bc398eecfe8dde75024912371221c526d5e2d34e1bf1e620971c942a3",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.167384207248688,
+				"root_distance_px": 2.12318205833435
+			}
+		},
+		{
+			"frame": 121,
+			"knot": {
+				"paint_pixels_near_root": 48,
+				"residual_step_px": 0.281264305114746,
+				"root_distance_px": 0.479336947202682
+			},
+			"source_sha256": "b74f3cc52449fb228544b55c6fabf9ba89d5d5e7ae6662e119db36d8ae8598ee",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.0787646025419235,
+				"root_distance_px": 2.18970274925232
+			}
+		},
+		{
+			"frame": 122,
+			"knot": {
+				"paint_pixels_near_root": 39,
+				"residual_step_px": 0.8990797996521,
+				"root_distance_px": 0.491982460021973
+			},
+			"source_sha256": "ef71eda1c84a15f8bcbea8acbbe39ceb787c730eb9bc24422761e587da31d2d1",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.102659448981285,
+				"root_distance_px": 2.09395313262939
+			}
+		},
+		{
+			"frame": 123,
+			"knot": {
+				"paint_pixels_near_root": 39,
+				"residual_step_px": 0.103609062731266,
+				"root_distance_px": 0.389766812324524
+			},
+			"source_sha256": "4ce6cae02537896c2a5548f20e7b815504ce977dffdff77bc5108c36846c80c2",
+			"triangle": {
+				"paint_pixels_near_root": 23,
+				"residual_step_px": 0.982202231884003,
+				"root_distance_px": 2.068687915802
+			}
+		},
+		{
+			"frame": 124,
+			"knot": {
+				"paint_pixels_near_root": 42,
+				"residual_step_px": 0.103538155555725,
+				"root_distance_px": 0.288735032081604
+			},
+			"source_sha256": "fd612514616e2900d9703afc2b0bff2d6f0c5afe939d5e3f7b9b39cbec30ba71",
+			"triangle": {
+				"paint_pixels_near_root": 21,
+				"residual_step_px": 0.103053249418736,
+				"root_distance_px": 1.96615159511566
+			}
+		},
+		{
+			"frame": 125,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.10308787971735,
+				"root_distance_px": 0.191724732518196
+			},
+			"source_sha256": "ed6b1e6004a9c45dc32bb1a807fca2ad8b9587ffdc899785e9ad3781659ea50c",
+			"triangle": {
+				"paint_pixels_near_root": 19,
+				"residual_step_px": 1.35952198505402,
+				"root_distance_px": 2.79381847381592
+			}
+		},
+		{
+			"frame": 126,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.102334283292294,
+				"root_distance_px": 0.110397651791573
+			},
+			"source_sha256": "4e8e91a3e0137f9c1699ea8cd6708c9532e9595058b5e1c10d5a19d3d73ed253",
+			"triangle": {
+				"paint_pixels_near_root": 19,
+				"residual_step_px": 0.102238327264786,
+				"root_distance_px": 2.69608974456787
+			}
+		},
+		{
+			"frame": 127,
+			"knot": {
+				"paint_pixels_near_root": 45,
+				"residual_step_px": 0.101575344800949,
+				"root_distance_px": 0.0973656177520752
+			},
+			"source_sha256": "8f575bb48c260759422e1366e21a04c4fe722faf1cb5aa2a90aa24d1299f3469",
+			"triangle": {
+				"paint_pixels_near_root": 18,
+				"residual_step_px": 0.101738050580025,
+				"root_distance_px": 2.59751844406128
+			}
+		},
+		{
+			"frame": 128,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.10124746710062,
+				"root_distance_px": 0.167157903313637
+			},
+			"source_sha256": "23953383ad82b798436368aebb7343f1fa2f89160599faea573f87e4dba60da2",
+			"triangle": {
+				"paint_pixels_near_root": 26,
+				"residual_step_px": 0.101589053869247,
+				"root_distance_px": 2.49843502044678
+			}
+		},
+		{
+			"frame": 129,
+			"knot": {
+				"paint_pixels_near_root": 46,
+				"residual_step_px": 0.10106448084116,
+				"root_distance_px": 0.259390026330948
+			},
+			"source_sha256": "02541094259a3371512b34e42e0a17fc77dc2f8ff82bb168cd4e2b325593ec77",
+			"triangle": {
+				"paint_pixels_near_root": 25,
+				"residual_step_px": 0.101475171744823,
+				"root_distance_px": 2.3990478515625
+			}
+		},
+		{
+			"frame": 130,
+			"knot": {
+				"paint_pixels_near_root": 47,
+				"residual_step_px": 0.100983917713165,
+				"root_distance_px": 0.356985658407211
+			},
+			"source_sha256": "c953322dbe5703c336de4589ff906bfa585c689b8ad1a6946390e49cbc345d2a",
+			"triangle": {
+				"paint_pixels_near_root": 25,
+				"residual_step_px": 0.101532146334648,
+				"root_distance_px": 2.29921770095825
+			}
+		},
+		{
+			"frame": 131,
+			"knot": {
+				"paint_pixels_near_root": 47,
+				"residual_step_px": 0.100914545357227,
+				"root_distance_px": 0.456421881914139
+			},
+			"source_sha256": "bdb39f9d98a3f7e4e8997f15763bd7a99c46f0e01e9785de06c7d8a5ccc7c44f",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.101606525480747,
+				"root_distance_px": 2.19896364212036
+			}
+		},
+		{
+			"frame": 132,
+			"knot": {
+				"paint_pixels_near_root": 40,
+				"residual_step_px": 0.899182558059692,
+				"root_distance_px": 0.457206428050995
+			},
+			"source_sha256": "56018ef890fd801d4a364068733ab2dc8d8ac6c1c1c771207a62162595d990a8",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.101720996201038,
+				"root_distance_px": 2.09829616546631
+			}
+		},
+		{
+			"frame": 133,
+			"knot": {
+				"paint_pixels_near_root": 40,
+				"residual_step_px": 0.101031005382538,
+				"root_distance_px": 0.360352486371994
+			},
+			"source_sha256": "a114dc7dd75d2e161fbc7cad9d575138265b1d97357fd7678e59139b629e557d",
+			"triangle": {
+				"paint_pixels_near_root": 23,
+				"residual_step_px": 1.01337254047394,
+				"root_distance_px": 2.03912568092346
+			}
+		},
+		{
+			"frame": 134,
+			"knot": {
+				"paint_pixels_near_root": 42,
+				"residual_step_px": 0.101073183119297,
+				"root_distance_px": 0.267621219158173
+			},
+			"source_sha256": "26659e9a5cd13406414a9570967964b382d112643e3944290af6d523484c85cf",
+			"triangle": {
+				"paint_pixels_near_root": 20,
+				"residual_step_px": 0.102028377354145,
+				"root_distance_px": 1.94536519050598
+			}
+		},
+		{
+			"frame": 135,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.101269818842411,
+				"root_distance_px": 0.18521836400032
+			},
+			"source_sha256": "dc9b4d8121fba8963db5aa09d70dac383238d14db8be88cb903b4e6b3f604c8f",
+			"triangle": {
+				"paint_pixels_near_root": 18,
+				"residual_step_px": 1.33485901355743,
+				"root_distance_px": 2.7783830165863
+			}
+		},
+		{
+			"frame": 136,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.101390913128853,
+				"root_distance_px": 0.134142979979515
+			},
+			"source_sha256": "eca0e1ce25fc2eae13ce43d5af24d8cc46207c4f0e16d2822cc4b3508f10cae3",
+			"triangle": {
+				"paint_pixels_near_root": 18,
+				"residual_step_px": 0.10245855897665,
+				"root_distance_px": 2.67592525482178
+			}
+		},
+		{
+			"frame": 137,
+			"knot": {
+				"paint_pixels_near_root": 45,
+				"residual_step_px": 0.1015694886446,
+				"root_distance_px": 0.150681003928185
+			},
+			"source_sha256": "95e43622fd7784478c36392240edfb7c4c93306f4f9d18e2cdeb0aba30c7d0d7",
+			"triangle": {
+				"paint_pixels_near_root": 18,
+				"residual_step_px": 0.102654717862606,
+				"root_distance_px": 2.57329225540161
+			}
+		},
+		{
+			"frame": 138,
+			"knot": {
+				"paint_pixels_near_root": 46,
+				"residual_step_px": 0.101700805127621,
+				"root_distance_px": 0.220137625932693
+			},
+			"source_sha256": "fe7b29bb9c84af04bbfc10dcb8fdf5df5da31ab8ad6b9480848ce5eacc37d902",
+			"triangle": {
+				"paint_pixels_near_root": 26,
+				"residual_step_px": 0.102797009050846,
+				"root_distance_px": 2.47055864334106
+			}
+		},
+		{
+			"frame": 139,
+			"knot": {
+				"paint_pixels_near_root": 47,
+				"residual_step_px": 0.101827464997768,
+				"root_distance_px": 0.308635741472244
+			},
+			"source_sha256": "980ffadecfebc9af8fcbeca26bfc1e27aa32eb7f3e2fa1c38ac195a1f955a19b",
+			"triangle": {
+				"paint_pixels_near_root": 25,
+				"residual_step_px": 0.102931179106236,
+				"root_distance_px": 2.36774277687073
+			}
+		},
+		{
+			"frame": 140,
+			"knot": {
+				"paint_pixels_near_root": 49,
+				"residual_step_px": 0.101969569921494,
+				"root_distance_px": 0.403852313756943
+			},
+			"source_sha256": "64554398d67c6529fc60a4bf8eb2b917ef70c26166c8c132b6abf79b28e1c11f",
+			"triangle": {
+				"paint_pixels_near_root": 23,
+				"residual_step_px": 0.103011772036552,
+				"root_distance_px": 2.26489758491516
+			}
+		},
+		{
+			"frame": 141,
+			"knot": {
+				"paint_pixels_near_root": 49,
+				"residual_step_px": 0.101967200636864,
+				"root_distance_px": 0.501847922801971
+			},
+			"source_sha256": "ee278b53edfa2856e4faa4de6b13258112fc985732135282a3411b457391818e",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.103001683950424,
+				"root_distance_px": 2.16210460662842
+			}
+		},
+		{
+			"frame": 142,
+			"knot": {
+				"paint_pixels_near_root": 39,
+				"residual_step_px": 0.900016963481903,
+				"root_distance_px": 0.502608358860016
+			},
+			"source_sha256": "9c22402e104387e537a758432685eeb78ff2d03ec2f36c0b068ed7a5be1c1541",
+			"triangle": {
+				"paint_pixels_near_root": 24,
+				"residual_step_px": 0.102923862636089,
+				"root_distance_px": 2.05941557884216
+			}
+		},
+		{
+			"frame": 143,
+			"knot": {
+				"paint_pixels_near_root": 44,
+				"residual_step_px": 0.10196290910244,
+				"root_distance_px": 0.427366107702255
+			},
+			"source_sha256": "b595b594a34f85a82937bf1fb9be9ef4b631372c14d735ed71759d6a2611c4ec",
+			"triangle": {
+				"paint_pixels_near_root": 22,
+				"residual_step_px": 0.10278344899416,
+				"root_distance_px": 1.95687448978424
+			}
+		}
+	],
+	"passed": false
+}

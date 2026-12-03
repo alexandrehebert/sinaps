@@ -1,0 +1,100 @@
+{
+	"exact_native_pixels": 529,
+	"failures": [],
+	"frame_count": 16,
+	"frames": [
+		{
+			"exact_native_pixels": 78,
+			"frame": 0,
+			"opaque_source_pixels": 78
+		},
+		{
+			"exact_native_pixels": 34,
+			"frame": 1,
+			"opaque_source_pixels": 34
+		},
+		{
+			"exact_native_pixels": 58,
+			"frame": 2,
+			"opaque_source_pixels": 58
+		},
+		{
+			"exact_native_pixels": 51,
+			"frame": 3,
+			"opaque_source_pixels": 51
+		},
+		{
+			"exact_native_pixels": 8,
+			"frame": 4,
+			"opaque_source_pixels": 8
+		},
+		{
+			"exact_native_pixels": 27,
+			"frame": 5,
+			"opaque_source_pixels": 27
+		},
+		{
+			"exact_native_pixels": 4,
+			"frame": 6,
+			"opaque_source_pixels": 4
+		},
+		{
+			"exact_native_pixels": 25,
+			"frame": 7,
+			"opaque_source_pixels": 25
+		},
+		{
+			"exact_native_pixels": 25,
+			"frame": 8,
+			"opaque_source_pixels": 25
+		},
+		{
+			"exact_native_pixels": 49,
+			"frame": 9,
+			"opaque_source_pixels": 49
+		},
+		{
+			"exact_native_pixels": 14,
+			"frame": 10,
+			"opaque_source_pixels": 14
+		},
+		{
+			"exact_native_pixels": 60,
+			"frame": 11,
+			"opaque_source_pixels": 60
+		},
+		{
+			"exact_native_pixels": 33,
+			"frame": 12,
+			"opaque_source_pixels": 33
+		},
+		{
+			"exact_native_pixels": 41,
+			"frame": 13,
+			"opaque_source_pixels": 41
+		},
+		{
+			"exact_native_pixels": 7,
+			"frame": 14,
+			"opaque_source_pixels": 7
+		},
+		{
+			"exact_native_pixels": 15,
+			"frame": 15,
+			"opaque_source_pixels": 15
+		}
+	],
+	"native_size": [
+		320,
+		320
+	],
+	"opaque_source_pixels": 529,
+	"paused_pixels_identical": true,
+	"revision": "master-v1",
+	"video": {
+		"directory": "/tmp/sinaps-charlie2d-master-v1/",
+		"fps": 24,
+		"frames": 96,
+		"revision": "master-v1"
+	}
+}

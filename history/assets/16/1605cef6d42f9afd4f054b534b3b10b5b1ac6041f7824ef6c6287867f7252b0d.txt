@@ -1,0 +1,14 @@
+Use case: precise-object-edit.
+Edit target: the supplied eight-pose green pixel-art snake sheet. Make an anatomical visibility correction, preserving each complete snake's position, head shape, apparent size and body curve.
+
+The fixed camera looks down from above at a slight angle. Horizontal RIGHT-facing body sections show the cream-white underside along their lower edge. BUT when the body bends away toward the TOP of the screen, its white belly turns underneath and becomes OCCLUDED by the green back. The current sheet is wrong: the right edge of the vertical neck/body carries a white sideways stripe, as if a flat profile had simply been rotated.
+
+Correct every pose as follows:
+- Keep the horizontal belly plates, source green scale style, amber eye and cream lower jaw in side-facing views.
+- Through the turn, the exposed cream band tapers gradually as that part of the body points more upward, and green dorsal scales broaden into view.
+- On a fully UP-facing vertical body or neck, show a rounded BACK covered edge-to-edge in green scales. NO white or beige stripe on either side. The cream underside is entirely hidden beneath this part of the snake.
+- In the final pose the complete upper vertical neck and UP-facing head show green back/crown only, no profile white jaw or side eye. A small amount of underside can remain on the lower horizontal segment, naturally tapering out around the curved elbow.
+- Intermediate poses need a credible camera-view transition, not a green patch painted over a rotated profile. Keep the strong substantial neck/body thickness and flowing dorsal scale rows.
+- Preserve the exact face character, anatomy and size from the edit target; smooth the eye occlusion through intermediate headings without crossfading faces or drawing extra eyes.
+
+Also remove ALL semi-transparent cloudy background noise. Output a truly clean TRANSPARENT background with no colored or gray halo. Keep all 8 complete snakes on the same 4-column by 2-row sheet, their current positions and canvas proportions. Do not resize, center or rearrange any character. No bandana, no clothing, no text, no borders, no scenery, no shadows. Crisp pixel clusters and dark hand-pixel outlines, no smooth 3D rendering. This correction is about the body rolling out of the side view into the dorsal view.

@@ -1,0 +1,167 @@
+{
+  "artistic_approval" : "pending",
+  "bandana" : {
+    "collar" : "bandana-collar.png",
+    "heading" : [
+      1,
+      0
+    ],
+    "master" : "bandana-master.png",
+    "origin" : [
+      31.5,
+      70.200000000000003
+    ],
+    "recomposition" : "exact RGBA match to selected original East fabric pixels",
+    "root_overlap_radius" : 2.25,
+    "size" : [
+      144,
+      144
+    ],
+    "source" : "art\/source\/round-21-snake\/directional-feeding-v1.png",
+    "tips" : [
+      {
+        "image" : "bandana-tip-0.png",
+        "root" : [
+          26.549999999999997,
+          51.75
+        ]
+      },
+      {
+        "image" : "bandana-tip-1.png",
+        "root" : [
+          31.949999999999996,
+          82.799999999999997
+        ]
+      }
+    ]
+  },
+  "canonical_fabric_recomposition_exact" : true,
+  "checks" : [
+    {
+      "cut_center" : -6.625,
+      "cut_width" : 42,
+      "direction" : "e",
+      "mouth_changed_pixels" : 763,
+      "preserved_original_pixels" : 1669,
+      "restoration_offset_source" : [
+        -2,
+        -1
+      ],
+      "restoration_region_pixels" : 3548
+    },
+    {
+      "cut_center" : -12.75,
+      "cut_width" : 36.75,
+      "direction" : "ne",
+      "mouth_changed_pixels" : 951,
+      "preserved_original_pixels" : 1673,
+      "restoration_offset_source" : [
+        1,
+        -1
+      ],
+      "restoration_region_pixels" : 3956
+    },
+    {
+      "cut_center" : -1.125,
+      "cut_width" : 35,
+      "direction" : "n",
+      "mouth_changed_pixels" : 0,
+      "preserved_original_pixels" : 1388,
+      "restoration_offset_source" : [
+        0,
+        -1
+      ],
+      "restoration_region_pixels" : 4200
+    },
+    {
+      "cut_center" : 15.5,
+      "cut_width" : 39.75,
+      "direction" : "nw",
+      "mouth_changed_pixels" : 531,
+      "preserved_original_pixels" : 1519,
+      "restoration_offset_source" : [
+        -3,
+        -1
+      ],
+      "restoration_region_pixels" : 3543
+    },
+    {
+      "cut_center" : 4.125,
+      "cut_width" : 43,
+      "direction" : "w",
+      "mouth_changed_pixels" : 745,
+      "preserved_original_pixels" : 1595,
+      "restoration_offset_source" : [
+        -1,
+        0
+      ],
+      "restoration_region_pixels" : 3361
+    },
+    {
+      "cut_center" : -2.25,
+      "cut_width" : 46.75,
+      "direction" : "sw",
+      "mouth_changed_pixels" : 775,
+      "preserved_original_pixels" : 1578,
+      "restoration_offset_source" : [
+        -1,
+        0
+      ],
+      "restoration_region_pixels" : 2438
+    },
+    {
+      "cut_center" : 1.125,
+      "cut_width" : 45,
+      "direction" : "s",
+      "mouth_changed_pixels" : 738,
+      "preserved_original_pixels" : 1678,
+      "restoration_offset_source" : [
+        0,
+        0
+      ],
+      "restoration_region_pixels" : 4608
+    },
+    {
+      "cut_center" : -2.125,
+      "cut_width" : 41,
+      "direction" : "se",
+      "mouth_changed_pixels" : 623,
+      "preserved_original_pixels" : 1926,
+      "restoration_offset_source" : [
+        0,
+        -1
+      ],
+      "restoration_region_pixels" : 2923
+    }
+  ],
+  "checks_executed" : [
+    "Original face RGBA retained outside restoration regions",
+    "Registered jaw pairs differ only inside original mouth masks",
+    "All eight fixed22px sections have nonempty connected opaque anatomy",
+    "Canonical fabric collar plus two tips exactly recomposes selected original East fabric",
+    "Persisted PNG dimensions\/alpha and protected-pixel readback"
+  ],
+  "fixed_skull_join" : 22,
+  "landmark_coordinate_space" : [
+    1280,
+    1280
+  ],
+  "original_source_size" : [
+    1254,
+    1254
+  ],
+  "output_size" : [
+    144,
+    144
+  ],
+  "restoration_source_size" : [
+    1254,
+    1254
+  ],
+  "scale_in_normalized_source" : 0.45000000000000001,
+  "status" : "export_checks_passed",
+  "tip_pixels" : [
+    276,
+    258
+  ]
+}

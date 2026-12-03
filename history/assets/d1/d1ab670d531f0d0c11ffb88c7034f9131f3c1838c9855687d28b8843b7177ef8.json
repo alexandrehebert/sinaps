@@ -1,0 +1,13 @@
+{
+  "generator": "built-in image_gen",
+  "original_tool_output": "/Users/axoune/.codex/generated_images/01a22590-cc5a-7152-a468-3831966d0080/exec-67312422-15ec-4576-98d5-2508cca70f01.png",
+  "source": "source-v1.png",
+  "sha256": "ea79e6aa2debc19de13d7a302c74f93fbbd2f9870630af0143217bf8fdaeb111",
+  "prompt": "prompt-v1.txt",
+  "reference_images": [
+    "versions/epsilon/art/exports/mechanisms-v1/portal_blue_active-v3.png",
+    "versions/epsilon/art/exports/mechanisms-v1/portal_orange_active-v3.png",
+    "versions/epsilon/art/previews/round-06-mecanismes/mechanisms-v1.png"
+  ],
+  "processing": "Swift crop, uniform fit, binary alpha and aperture clipping; exact existing stone retained"
+}

@@ -1,0 +1,22 @@
+{
+  "animation" : "not_implemented",
+  "artistic_approval" : "pending",
+  "checks" : [
+    {
+      "aperture_only" : true,
+      "below_threshold_pixels" : 0,
+      "center_filled" : true,
+      "energy_pixels" : 2810,
+      "id" : "portal_blue_active",
+      "no_stone_overlap" : true
+    },
+    {
+      "aperture_only" : true,
+      "below_threshold_pixels" : 0,
+      "center_filled" : true,
+      "energy_pixels" : 2811,
+      "id" : "portal_orange_active",
+      "no_stone_overlap" : true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.lXxyNA
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+SCRIPT ERROR: Trying to assign an array of type "Array" to a variable of type "Array[Vector2i]".
+          at: run (res://tests/capture_east_turn_join.gd:129)
+          GDScript backtrace (most recent call first):
+              [0] run (res://tests/capture_east_turn_join.gd:129)
+              [1] draw_frame (res://tests/capture_east_turn_join.gd:32)

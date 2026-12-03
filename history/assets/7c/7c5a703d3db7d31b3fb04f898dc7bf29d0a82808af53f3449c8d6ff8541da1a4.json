@@ -1,0 +1,8026 @@
+{
+	"failures": [],
+	"method": "Cream classification uses opaque warm-neutral pixels (r-g .025..25, g-b .005..25). Sections are measured relative to the posterior-most cream pixel in the isolated painted head, not the calibrated socket. This is diagnostic evidence, not artistic approval.",
+	"poses": [
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 24.0,
+				"connected_to_painted_jaw": 143,
+				"exposed_body_cream_pixels_in_rear_24px": 154,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 0.0,
+			"index": 0,
+			"opaque_overlap": 509,
+			"painted_cream_pixels": 416,
+			"painted_throat_posterior": -40.5,
+			"sections": [
+				{
+					"body_cream": [
+						6.0,
+						10.5
+					],
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": [
+						6.0,
+						10.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						6.0,
+						11.5
+					],
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": [
+						6.0,
+						11.5
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						6.0,
+						12.5
+					],
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": [
+						6.0,
+						12.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-8.0,
+						13.5
+					],
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": [
+						7.0,
+						13.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-8.0,
+						13.5
+					],
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": [
+						7.0,
+						13.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						7.0,
+						8.5
+					]
+				},
+				{
+					"body_cream": [
+						-9.0,
+						11.5
+					],
+					"body_opaque": [
+						-14.0,
+						11.5
+					],
+					"combined_cream": [
+						1.0,
+						10.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						1.0,
+						10.5
+					]
+				},
+				{
+					"body_cream": [
+						8.0,
+						11.5
+					],
+					"body_opaque": [
+						-14.0,
+						13.5
+					],
+					"combined_cream": [
+						1.0,
+						11.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						1.0,
+						11.5
+					]
+				},
+				{
+					"body_cream": [
+						1.0,
+						13.5
+					],
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": [
+						0.0,
+						13.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						0.0,
+						13.5
+					]
+				}
+			],
+			"view": "e"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.9252014160156,
+				"connected_to_painted_jaw": 144,
+				"exposed_body_cream_pixels_in_rear_24px": 154,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 7.49999999999999,
+			"index": 1,
+			"opaque_overlap": 451,
+			"painted_cream_pixels": 359,
+			"painted_throat_posterior": -38.1053657531738,
+			"sections": [
+				{
+					"body_cream": [
+						6.0,
+						11.5
+					],
+					"body_opaque": [
+						-14.5,
+						14.5
+					],
+					"combined_cream": [
+						6.0,
+						11.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						5.5,
+						11.0
+					],
+					"body_opaque": [
+						-16.0,
+						14.0
+					],
+					"combined_cream": [
+						5.5,
+						11.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.5,
+						11.5
+					],
+					"body_opaque": [
+						-16.5,
+						13.5
+					],
+					"combined_cream": [
+						-9.5,
+						11.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						3.5,
+						12.0
+					],
+					"body_opaque": [
+						-14.5,
+						13.0
+					],
+					"combined_cream": [
+						3.5,
+						12.0
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-10.0,
+						11.0
+					],
+					"body_opaque": [
+						-15.0,
+						13.0
+					],
+					"combined_cream": [
+						5.5,
+						11.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						5.5,
+						7.0
+					]
+				},
+				{
+					"body_cream": [
+						6.0,
+						9.5
+					],
+					"body_opaque": [
+						-15.0,
+						9.5
+					],
+					"combined_cream": [
+						-1.0,
+						9.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-1.0,
+						9.0
+					]
+				},
+				{
+					"body_cream": [
+						0.5,
+						11.5
+					],
+					"body_opaque": [
+						-15.5,
+						11.5
+					],
+					"combined_cream": [
+						-1.5,
+						9.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-1.5,
+						9.5
+					]
+				},
+				{
+					"body_cream": [
+						-1.0,
+						12.0
+					],
+					"body_opaque": [
+						-16.0,
+						13.0
+					],
+					"combined_cream": [
+						-2.0,
+						12.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-2.0,
+						12.0
+					]
+				}
+			],
+			"view": "e"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.7692070007324,
+				"connected_to_painted_jaw": 110,
+				"exposed_body_cream_pixels_in_rear_24px": 114,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 15.0,
+			"index": 2,
+			"opaque_overlap": 549,
+			"painted_cream_pixels": 326,
+			"painted_throat_posterior": -37.5763740539551,
+			"sections": [
+				{
+					"body_cream": [
+						4.5,
+						10.0
+					],
+					"body_opaque": [
+						-16.5,
+						13.0
+					],
+					"combined_cream": [
+						4.5,
+						10.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.0,
+						10.0
+					],
+					"body_opaque": [
+						-17.5,
+						13.0
+					],
+					"combined_cream": [
+						4.0,
+						10.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-10.5,
+						10.0
+					],
+					"body_opaque": [
+						-16.5,
+						12.0
+					],
+					"combined_cream": [
+						7.5,
+						10.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						2.5,
+						11.5
+					],
+					"body_opaque": [
+						-17.0,
+						12.5
+					],
+					"combined_cream": [
+						10.0,
+						11.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-12.5,
+						9.0
+					],
+					"body_opaque": [
+						-16.5,
+						12.0
+					],
+					"combined_cream": [
+						8.0,
+						11.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						8.0,
+						10.0
+					]
+				},
+				{
+					"body_cream": [
+						4.5,
+						7.0
+					],
+					"body_opaque": [
+						-17.0,
+						10.5
+					],
+					"combined_cream": [
+						6.5,
+						10.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						6.5,
+						10.0
+					]
+				},
+				{
+					"body_cream": [
+						0.0,
+						9.5
+					],
+					"body_opaque": [
+						-17.0,
+						11.0
+					],
+					"combined_cream": [
+						6.0,
+						11.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						6.0,
+						11.0
+					]
+				},
+				{
+					"body_cream": [
+						-2.0,
+						9.5
+					],
+					"body_opaque": [
+						-18.5,
+						11.0
+					],
+					"combined_cream": [
+						6.0,
+						12.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						6.0,
+						12.0
+					]
+				}
+			],
+			"view": "view-030"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.9280128479004,
+				"connected_to_painted_jaw": 113,
+				"exposed_body_cream_pixels_in_rear_24px": 117,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 22.5,
+			"index": 3,
+			"opaque_overlap": 593,
+			"painted_cream_pixels": 298,
+			"painted_throat_posterior": -37.5156059265137,
+			"sections": [
+				{
+					"body_cream": [
+						4.5,
+						10.5
+					],
+					"body_opaque": [
+						-16.0,
+						14.0
+					],
+					"combined_cream": [
+						4.5,
+						10.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.0,
+						10.0
+					],
+					"body_opaque": [
+						-16.5,
+						13.0
+					],
+					"combined_cream": [
+						4.0,
+						10.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.5,
+						10.5
+					],
+					"body_opaque": [
+						-16.5,
+						12.5
+					],
+					"combined_cream": [
+						7.0,
+						10.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						2.5,
+						11.5
+					],
+					"body_opaque": [
+						-17.0,
+						12.0
+					],
+					"combined_cream": [
+						8.0,
+						11.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-11.5,
+						10.0
+					],
+					"body_opaque": [
+						-16.5,
+						12.0
+					],
+					"combined_cream": [
+						6.0,
+						10.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						6.0,
+						7.5
+					]
+				},
+				{
+					"body_cream": [
+						5.0,
+						8.0
+					],
+					"body_opaque": [
+						-16.5,
+						10.0
+					],
+					"combined_cream": [
+						6.5,
+						9.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						6.5,
+						9.0
+					]
+				},
+				{
+					"body_cream": [
+						0.0,
+						10.5
+					],
+					"body_opaque": [
+						-17.5,
+						10.5
+					],
+					"combined_cream": [
+						6.5,
+						10.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						6.5,
+						10.5
+					]
+				},
+				{
+					"body_cream": [
+						-0.5,
+						11.0
+					],
+					"body_opaque": [
+						-18.0,
+						12.0
+					],
+					"combined_cream": [
+						6.0,
+						11.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						6.0,
+						11.0
+					]
+				}
+			],
+			"view": "view-060"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.918586730957,
+				"connected_to_painted_jaw": 116,
+				"exposed_body_cream_pixels_in_rear_24px": 117,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 30.0,
+			"index": 4,
+			"opaque_overlap": 581,
+			"painted_cream_pixels": 292,
+			"painted_throat_posterior": -37.3599243164062,
+			"sections": [
+				{
+					"body_cream": [
+						5.0,
+						11.0
+					],
+					"body_opaque": [
+						-16.5,
+						13.0
+					],
+					"combined_cream": [
+						5.0,
+						11.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.5,
+						11.0
+					],
+					"body_opaque": [
+						-16.5,
+						13.0
+					],
+					"combined_cream": [
+						4.5,
+						11.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.5,
+						10.0
+					],
+					"body_opaque": [
+						-15.5,
+						13.0
+					],
+					"combined_cream": [
+						8.5,
+						10.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						3.5,
+						11.0
+					],
+					"body_opaque": [
+						-16.0,
+						13.0
+					],
+					"combined_cream": [
+						10.0,
+						11.0
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						3.5,
+						9.0
+					],
+					"body_opaque": [
+						-16.5,
+						12.0
+					],
+					"combined_cream": [
+						7.0,
+						8.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						7.0,
+						8.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-16.5,
+						10.5
+					],
+					"combined_cream": [
+						7.0,
+						10.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						7.0,
+						10.0
+					]
+				},
+				{
+					"body_cream": [
+						6.5,
+						8.0
+					],
+					"body_opaque": [
+						-16.5,
+						11.0
+					],
+					"combined_cream": [
+						7.0,
+						10.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						7.0,
+						10.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-17.5,
+						12.0
+					],
+					"combined_cream": [
+						7.0,
+						11.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						7.0,
+						11.0
+					]
+				}
+			],
+			"view": "view-060"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 24,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 37.5,
+			"index": 5,
+			"opaque_overlap": 600,
+			"painted_cream_pixels": 238,
+			"painted_throat_posterior": -39.5910873413086,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-16.0,
+						13.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						13.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.5,
+						7.5
+					],
+					"body_opaque": [
+						-15.5,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						6.0,
+						7.5
+					],
+					"body_opaque": [
+						-15.0,
+						13.5
+					],
+					"combined_cream": [
+						-8.5,
+						-7.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-8.5,
+						-7.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						13.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						12.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-16.0,
+						13.0
+					],
+					"combined_cream": [
+						9.5,
+						12.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						9.5,
+						12.5
+					]
+				}
+			],
+			"view": "view-090"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 30,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 45.0,
+			"index": 6,
+			"opaque_overlap": 615,
+			"painted_cream_pixels": 242,
+			"painted_throat_posterior": -40.3050842285156,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.5
+					],
+					"combined_cream": [
+						-7.5,
+						-6.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-7.5,
+						-6.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						13.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.0
+					],
+					"combined_cream": [
+						11.5,
+						13.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						11.5,
+						13.5
+					]
+				}
+			],
+			"view": "view-090"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 48.75,
+			"index": 7,
+			"opaque_overlap": 648,
+			"painted_cream_pixels": 259,
+			"painted_throat_posterior": -31.578577041626,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": [
+						15.0,
+						16.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						15.0,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.0
+					],
+					"combined_cream": [
+						15.5,
+						16.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						15.5,
+						16.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.0
+					],
+					"combined_cream": [
+						13.5,
+						16.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						13.5,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.5,
+						8.5
+					],
+					"combined_cream": [
+						10.0,
+						16.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						10.0,
+						16.0
+					]
+				}
+			],
+			"view": "view-105"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 52.5,
+			"index": 8,
+			"opaque_overlap": 640,
+			"painted_cream_pixels": 258,
+			"painted_throat_posterior": -31.4729614257812,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": [
+						15.0,
+						16.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						15.0,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						15.0
+					],
+					"combined_cream": [
+						15.5,
+						16.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						15.5,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						14.0
+					],
+					"combined_cream": [
+						13.0,
+						16.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						13.0,
+						16.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-9.0,
+						8.0
+					],
+					"combined_cream": [
+						9.5,
+						16.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						9.5,
+						16.0
+					]
+				}
+			],
+			"view": "view-105"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 56.2500000000001,
+			"index": 9,
+			"opaque_overlap": 645,
+			"painted_cream_pixels": 254,
+			"painted_throat_posterior": -31.4956111907959,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": [
+						15.0,
+						16.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						15.0,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						15.0
+					],
+					"combined_cream": [
+						15.5,
+						16.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						15.5,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						14.0
+					],
+					"combined_cream": [
+						13.0,
+						16.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						13.0,
+						16.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						9.5
+					],
+					"combined_cream": [
+						10.0,
+						15.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						10.0,
+						15.5
+					]
+				}
+			],
+			"view": "view-105"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 60.0000000000001,
+			"index": 10,
+			"opaque_overlap": 640,
+			"painted_cream_pixels": 185,
+			"painted_throat_posterior": -30.6374969482422,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.5
+					],
+					"combined_cream": [
+						13.5,
+						15.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						13.5,
+						15.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": [
+						12.5,
+						15.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						12.5,
+						15.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						14.0
+					],
+					"combined_cream": [
+						12.5,
+						16.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						12.5,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.0,
+						9.0
+					],
+					"combined_cream": [
+						10.5,
+						15.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						10.5,
+						15.5
+					]
+				}
+			],
+			"view": "view-120"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 63.75,
+			"index": 11,
+			"opaque_overlap": 629,
+			"painted_cream_pixels": 149,
+			"painted_throat_posterior": -25.1921844482422,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						12.5
+					],
+					"combined_cream": [
+						13.0,
+						15.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						13.0,
+						15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						8.5
+					],
+					"combined_cream": [
+						12.0,
+						15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						12.0,
+						15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.0,
+						6.5
+					],
+					"combined_cream": [
+						5.0,
+						15.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						5.0,
+						15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						10.5,
+						14.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						10.5,
+						14.5
+					]
+				}
+			],
+			"view": "view-135"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 67.4999999999999,
+			"index": 12,
+			"opaque_overlap": 621,
+			"painted_cream_pixels": 149,
+			"painted_throat_posterior": -25.1609497070312,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						13.0
+					],
+					"combined_cream": [
+						14.0,
+						15.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						14.0,
+						15.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.0,
+						8.5
+					],
+					"combined_cream": [
+						12.5,
+						15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						12.5,
+						15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.5,
+						6.5
+					],
+					"combined_cream": [
+						4.5,
+						15.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						4.5,
+						15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						10.5,
+						14.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						10.5,
+						14.5
+					]
+				}
+			],
+			"view": "view-135"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 71.25,
+			"index": 13,
+			"opaque_overlap": 625,
+			"painted_cream_pixels": 146,
+			"painted_throat_posterior": -25.6975250244141,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.5,
+						12.0
+					],
+					"combined_cream": [
+						13.5,
+						15.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						13.5,
+						15.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-9.0,
+						8.5
+					],
+					"combined_cream": [
+						12.5,
+						15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						12.5,
+						15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.0,
+						7.0
+					],
+					"combined_cream": [
+						5.0,
+						14.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						5.0,
+						14.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						11.0,
+						14.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						11.0,
+						14.0
+					]
+				}
+			],
+			"view": "view-135"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 75.0000000000002,
+			"index": 14,
+			"opaque_overlap": 603,
+			"painted_cream_pixels": 105,
+			"painted_throat_posterior": -22.3989601135254,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						13.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.5,
+						9.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.0,
+						6.0
+					],
+					"combined_cream": [
+						11.0,
+						12.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						11.0,
+						12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						13.5,
+						14.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						13.5,
+						14.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-16.0,
+						15.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-16.0,
+						15.5
+					]
+				}
+			],
+			"view": "view-150"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 82.5000000000002,
+			"index": 15,
+			"opaque_overlap": 640,
+			"painted_cream_pixels": 100,
+			"painted_throat_posterior": -18.9540939331055,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						13.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.0,
+						8.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-13.5,
+						-13.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-13.5,
+						-13.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						12.0,
+						12.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						12.0,
+						12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-16.5,
+						15.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-16.5,
+						15.5
+					]
+				}
+			],
+			"view": "view-180"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 90.0000000000002,
+			"index": 16,
+			"opaque_overlap": 640,
+			"painted_cream_pixels": 101,
+			"painted_throat_posterior": -18.5,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.5,
+						13.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.5,
+						8.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-13.5,
+						-13.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-13.5,
+						-13.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": 2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-15.5,
+						16.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-15.5,
+						16.0
+					]
+				}
+			],
+			"view": "view-180"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 30,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 93.7500000000001,
+			"index": 17,
+			"opaque_overlap": 651,
+			"painted_cream_pixels": 108,
+			"painted_throat_posterior": -46.3677368164062,
+			"sections": [
+				{
+					"body_cream": [
+						-14.0,
+						13.5
+					],
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": [
+						-14.0,
+						13.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": [
+						3.5,
+						4.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						3.5,
+						4.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 8.0,
+					"head_cream": null
+				}
+			],
+			"view": "view-195"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 33,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 97.4999999999999,
+			"index": 18,
+			"opaque_overlap": 651,
+			"painted_cream_pixels": 107,
+			"painted_throat_posterior": -46.4285049438477,
+			"sections": [
+				{
+					"body_cream": [
+						-14.0,
+						13.5
+					],
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": [
+						-14.0,
+						13.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						15.0
+					],
+					"combined_cream": [
+						3.5,
+						4.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						3.5,
+						4.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 8.0,
+					"head_cream": null
+				}
+			],
+			"view": "view-195"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 32,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 101.25,
+			"index": 19,
+			"opaque_overlap": 653,
+			"painted_cream_pixels": 106,
+			"painted_throat_posterior": -45.6987266540527,
+			"sections": [
+				{
+					"body_cream": [
+						-13.0,
+						-13.0
+					],
+					"body_opaque": [
+						-15.0,
+						15.5
+					],
+					"combined_cream": [
+						-13.0,
+						-13.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.0
+					],
+					"combined_cream": [
+						3.0,
+						3.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						3.0,
+						3.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": 8.0,
+					"head_cream": null
+				}
+			],
+			"view": "view-195"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 105.0,
+			"index": 20,
+			"opaque_overlap": 633,
+			"painted_cream_pixels": 111,
+			"painted_throat_posterior": -22.2094917297363,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.5,
+						12.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						10.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.5,
+						6.5
+					],
+					"combined_cream": [
+						-15.5,
+						-15.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-15.5,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-15.0,
+						-14.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-15.0,
+						-14.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-14.5,
+						-12.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-14.5,
+						-12.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-13.5,
+						21.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-13.5,
+						21.0
+					]
+				}
+			],
+			"view": "view-210"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 112.5,
+			"index": 21,
+			"opaque_overlap": 676,
+			"painted_cream_pixels": 199,
+			"painted_throat_posterior": -29.6218376159668,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.5
+					],
+					"combined_cream": [
+						-15.5,
+						-15.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-15.5,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.5
+					],
+					"combined_cream": [
+						-15.5,
+						-15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-15.5,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.0,
+						12.5
+					],
+					"combined_cream": [
+						-15.0,
+						-15.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-15.0,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.0,
+						5.5
+					],
+					"combined_cream": [
+						-15.5,
+						-10.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-15.5,
+						-10.5
+					]
+				}
+			],
+			"view": "view-240"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 120.0,
+			"index": 22,
+			"opaque_overlap": 685,
+			"painted_cream_pixels": 200,
+			"painted_throat_posterior": -28.905445098877,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.5
+					],
+					"combined_cream": [
+						-15.5,
+						-14.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-15.5,
+						-14.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						15.5
+					],
+					"combined_cream": [
+						-15.5,
+						-14.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-15.5,
+						-14.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-9.0,
+						13.0
+					],
+					"combined_cream": [
+						-15.5,
+						-13.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-15.5,
+						-13.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-15.5,
+						-10.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-15.5,
+						-10.5
+					]
+				}
+			],
+			"view": "view-240"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 123.75,
+			"index": 23,
+			"opaque_overlap": 682,
+			"painted_cream_pixels": 203,
+			"painted_throat_posterior": -28.7215309143066,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.5
+					],
+					"combined_cream": [
+						-15.5,
+						-14.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-15.5,
+						-14.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.0,
+						14.0
+					],
+					"combined_cream": [
+						-15.5,
+						-15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-15.5,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						10.5
+					],
+					"combined_cream": [
+						-15.5,
+						-12.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-15.5,
+						-12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-15.0,
+						-9.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-15.0,
+						-9.5
+					]
+				}
+			],
+			"view": "view-240"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 127.5,
+			"index": 24,
+			"opaque_overlap": 609,
+			"painted_cream_pixels": 220,
+			"painted_throat_posterior": -31.6575546264648,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.0
+					],
+					"combined_cream": [
+						-14.5,
+						-14.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-14.5,
+						-14.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						15.0
+					],
+					"combined_cream": [
+						-15.5,
+						-13.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-15.5,
+						-12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						16.0
+					],
+					"combined_cream": [
+						-16.0,
+						-13.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-16.0,
+						-13.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.5,
+						9.0
+					],
+					"combined_cream": [
+						-16.0,
+						-9.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-16.0,
+						-9.5
+					]
+				}
+			],
+			"view": "view-255"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 131.25,
+			"index": 25,
+			"opaque_overlap": 612,
+			"painted_cream_pixels": 221,
+			"painted_throat_posterior": -31.6710681915283,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						16.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.0
+					],
+					"combined_cream": [
+						-14.5,
+						-13.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-14.5,
+						-13.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						15.0
+					],
+					"combined_cream": [
+						-15.5,
+						-13.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-15.5,
+						-13.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.0
+					],
+					"combined_cream": [
+						-16.0,
+						-13.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-16.0,
+						-13.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.0,
+						9.0
+					],
+					"combined_cream": [
+						-16.0,
+						-10.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-16.0,
+						-10.5
+					]
+				}
+			],
+			"view": "view-255"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 135.0,
+			"index": 26,
+			"opaque_overlap": 631,
+			"painted_cream_pixels": 237,
+			"painted_throat_posterior": -31.1126976013184,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						16.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						16.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						15.5
+					],
+					"combined_cream": [
+						-14.0,
+						-13.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-14.0,
+						-13.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						16.0
+					],
+					"combined_cream": [
+						-14.5,
+						-12.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-14.5,
+						-12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						15.5
+					],
+					"combined_cream": [
+						-15.0,
+						-12.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-15.0,
+						-12.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.5,
+						10.0
+					],
+					"combined_cream": [
+						-14.5,
+						-9.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-14.5,
+						-9.0
+					]
+				}
+			],
+			"view": "view-270"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 142.5,
+			"index": 27,
+			"opaque_overlap": 618,
+			"painted_cream_pixels": 232,
+			"painted_throat_posterior": -30.9584560394287,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						16.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						16.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						15.5
+					],
+					"combined_cream": [
+						-13.5,
+						-12.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-13.5,
+						-12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						15.5
+					],
+					"combined_cream": [
+						-14.5,
+						-12.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-14.5,
+						-12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.5,
+						15.0
+					],
+					"combined_cream": [
+						-15.5,
+						-12.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-15.5,
+						-12.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.0,
+						10.0
+					],
+					"combined_cream": [
+						-15.0,
+						-9.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-15.0,
+						-9.0
+					]
+				}
+			],
+			"view": "view-270"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 66,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 150.0,
+			"index": 28,
+			"opaque_overlap": 547,
+			"painted_cream_pixels": 256,
+			"painted_throat_posterior": -33.4939041137695,
+			"sections": [
+				{
+					"body_cream": [
+						-8.5,
+						-5.5
+					],
+					"body_opaque": [
+						-14.5,
+						15.0
+					],
+					"combined_cream": [
+						-8.5,
+						-5.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-12.0,
+						8.0
+					],
+					"body_opaque": [
+						-14.0,
+						15.5
+					],
+					"combined_cream": [
+						-12.0,
+						-11.5
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-10.0,
+						-5.5
+					],
+					"body_opaque": [
+						-12.0,
+						16.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						15.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-8.5,
+						-8.0
+					],
+					"body_opaque": [
+						-12.0,
+						16.0
+					],
+					"combined_cream": [
+						-13.5,
+						-12.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-13.5,
+						-12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						16.0
+					],
+					"combined_cream": [
+						-13.5,
+						-12.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-13.5,
+						-12.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						16.0
+					],
+					"combined_cream": [
+						-14.5,
+						-11.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-14.5,
+						-11.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.0,
+						14.0
+					],
+					"combined_cream": [
+						-13.5,
+						-8.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-13.5,
+						-8.0
+					]
+				}
+			],
+			"view": "view-300"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 84,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 157.5,
+			"index": 29,
+			"opaque_overlap": 548,
+			"painted_cream_pixels": 259,
+			"painted_throat_posterior": -33.3717460632324,
+			"sections": [
+				{
+					"body_cream": [
+						-11.0,
+						-5.0
+					],
+					"body_opaque": [
+						-13.0,
+						15.5
+					],
+					"combined_cream": [
+						-11.0,
+						-5.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-11.5,
+						8.5
+					],
+					"body_opaque": [
+						-13.5,
+						16.0
+					],
+					"combined_cream": [
+						-11.5,
+						-8.5
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-11.0,
+						-4.0
+					],
+					"body_opaque": [
+						-12.0,
+						16.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.0,
+						-6.0
+					],
+					"body_opaque": [
+						-12.0,
+						16.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-11.5,
+						-2.0
+					],
+					"body_opaque": [
+						-12.5,
+						16.0
+					],
+					"combined_cream": [
+						-12.5,
+						-12.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-12.5,
+						-12.0
+					]
+				},
+				{
+					"body_cream": [
+						-11.5,
+						-1.5
+					],
+					"body_opaque": [
+						-11.5,
+						17.0
+					],
+					"combined_cream": [
+						-13.0,
+						-12.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-13.0,
+						-12.0
+					]
+				},
+				{
+					"body_cream": [
+						-12.0,
+						-1.5
+					],
+					"body_opaque": [
+						-13.0,
+						17.0
+					],
+					"combined_cream": [
+						-13.0,
+						-10.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-13.0,
+						-10.5
+					]
+				},
+				{
+					"body_cream": [
+						-8.0,
+						2.0
+					],
+					"body_opaque": [
+						-8.0,
+						16.5
+					],
+					"combined_cream": [
+						-13.5,
+						-7.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-13.5,
+						-7.5
+					]
+				}
+			],
+			"view": "view-300"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 108,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 165.0,
+			"index": 30,
+			"opaque_overlap": 564,
+			"painted_cream_pixels": 285,
+			"painted_throat_posterior": -36.3516273498535,
+			"sections": [
+				{
+					"body_cream": [
+						-10.5,
+						-5.0
+					],
+					"body_opaque": [
+						-12.5,
+						16.0
+					],
+					"combined_cream": [
+						-10.5,
+						-5.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-12.0,
+						-4.5
+					],
+					"body_opaque": [
+						-12.5,
+						17.0
+					],
+					"combined_cream": [
+						-12.0,
+						-4.5
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-10.5,
+						-4.0
+					],
+					"body_opaque": [
+						-12.5,
+						17.0
+					],
+					"combined_cream": [
+						-10.5,
+						-8.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-10.0,
+						11.0
+					],
+					"body_opaque": [
+						-11.0,
+						17.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.5,
+						-6.0
+					],
+					"body_opaque": [
+						-11.0,
+						17.0
+					],
+					"combined_cream": [
+						-10.5,
+						-9.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-10.5,
+						-9.0
+					]
+				},
+				{
+					"body_cream": [
+						-10.5,
+						-3.0
+					],
+					"body_opaque": [
+						-11.0,
+						17.5
+					],
+					"combined_cream": [
+						-11.0,
+						-8.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-11.0,
+						-8.5
+					]
+				},
+				{
+					"body_cream": [
+						-10.5,
+						0.5
+					],
+					"body_opaque": [
+						-11.5,
+						17.0
+					],
+					"combined_cream": [
+						-10.5,
+						-8.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-10.5,
+						-8.0
+					]
+				},
+				{
+					"body_cream": [
+						-11.5,
+						1.5
+					],
+					"body_opaque": [
+						-12.5,
+						17.0
+					],
+					"combined_cream": [
+						-11.5,
+						-6.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-11.5,
+						-6.0
+					]
+				}
+			],
+			"view": "view-330"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 108,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 172.5,
+			"index": 31,
+			"opaque_overlap": 555,
+			"painted_cream_pixels": 283,
+			"painted_throat_posterior": -35.7308959960938,
+			"sections": [
+				{
+					"body_cream": [
+						-10.0,
+						-4.5
+					],
+					"body_opaque": [
+						-12.0,
+						16.5
+					],
+					"combined_cream": [
+						-10.0,
+						-4.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-11.5,
+						-4.0
+					],
+					"body_opaque": [
+						-12.5,
+						17.0
+					],
+					"combined_cream": [
+						-11.5,
+						-4.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-10.0,
+						11.5
+					],
+					"body_opaque": [
+						-12.0,
+						17.5
+					],
+					"combined_cream": [
+						-10.0,
+						-6.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.0,
+						-1.0
+					],
+					"body_opaque": [
+						-10.0,
+						18.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-7.5,
+						-5.0
+					],
+					"body_opaque": [
+						-10.5,
+						18.0
+					],
+					"combined_cream": [
+						-9.5,
+						-8.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-9.5,
+						-8.0
+					]
+				},
+				{
+					"body_cream": [
+						-10.0,
+						-0.5
+					],
+					"body_opaque": [
+						-10.0,
+						18.5
+					],
+					"combined_cream": [
+						-10.0,
+						-7.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-10.0,
+						-7.5
+					]
+				},
+				{
+					"body_cream": [
+						-10.0,
+						1.5
+					],
+					"body_opaque": [
+						-10.0,
+						18.5
+					],
+					"combined_cream": [
+						-10.0,
+						-6.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-10.0,
+						-6.5
+					]
+				},
+				{
+					"body_cream": [
+						-9.5,
+						4.0
+					],
+					"body_opaque": [
+						-10.5,
+						18.5
+					],
+					"combined_cream": [
+						-11.5,
+						-5.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-11.5,
+						-5.0
+					]
+				}
+			],
+			"view": "view-330"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 24.0,
+				"connected_to_painted_jaw": 136,
+				"exposed_body_cream_pixels_in_rear_24px": 144,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 180.0,
+			"index": 32,
+			"opaque_overlap": 532,
+			"painted_cream_pixels": 322,
+			"painted_throat_posterior": -38.5,
+			"sections": [
+				{
+					"body_cream": [
+						-8.5,
+						-4.0
+					],
+					"body_opaque": [
+						-11.5,
+						17.0
+					],
+					"combined_cream": [
+						-8.5,
+						-4.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.5,
+						-4.0
+					],
+					"body_opaque": [
+						-12.5,
+						18.0
+					],
+					"combined_cream": [
+						-9.5,
+						-4.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-10.5,
+						11.0
+					],
+					"body_opaque": [
+						-11.5,
+						18.0
+					],
+					"combined_cream": [
+						-10.5,
+						-3.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-10.5,
+						-2.0
+					],
+					"body_opaque": [
+						-11.5,
+						19.0
+					],
+					"combined_cream": [
+						-10.5,
+						-5.0
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.5,
+						13.0
+					],
+					"body_opaque": [
+						-10.5,
+						19.0
+					],
+					"combined_cream": [
+						-9.5,
+						-4.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-5.5,
+						-4.0
+					]
+				},
+				{
+					"body_cream": [
+						-7.5,
+						-2.0
+					],
+					"body_opaque": [
+						-7.5,
+						18.0
+					],
+					"combined_cream": [
+						-6.5,
+						-4.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-6.5,
+						-4.0
+					]
+				},
+				{
+					"body_cream": [
+						-3.5,
+						-1.0
+					],
+					"body_opaque": [
+						-8.5,
+						19.0
+					],
+					"combined_cream": [
+						-7.5,
+						-4.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-7.5,
+						-4.0
+					]
+				},
+				{
+					"body_cream": [
+						-8.5,
+						4.0
+					],
+					"body_opaque": [
+						-9.5,
+						19.0
+					],
+					"combined_cream": [
+						-8.5,
+						-4.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-8.5,
+						-4.0
+					]
+				}
+			],
+			"view": "view-360"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 120,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 187.5,
+			"index": 33,
+			"opaque_overlap": 512,
+			"painted_cream_pixels": 282,
+			"painted_throat_posterior": -34.7144546508789,
+			"sections": [
+				{
+					"body_cream": [
+						-9.5,
+						-3.0
+					],
+					"body_opaque": [
+						-10.5,
+						18.0
+					],
+					"combined_cream": [
+						-9.5,
+						-3.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-8.0,
+						11.5
+					],
+					"body_opaque": [
+						-11.5,
+						18.5
+					],
+					"combined_cream": [
+						-8.0,
+						11.5
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-9.0,
+						13.0
+					],
+					"body_opaque": [
+						-11.0,
+						20.0
+					],
+					"combined_cream": [
+						-9.0,
+						-5.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-7.0,
+						-1.5
+					],
+					"body_opaque": [
+						-7.0,
+						18.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-3.0,
+						-2.5
+					],
+					"body_opaque": [
+						-7.5,
+						19.5
+					],
+					"combined_cream": [
+						-7.5,
+						-6.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-7.5,
+						-6.0
+					]
+				},
+				{
+					"body_cream": [
+						-7.5,
+						3.0
+					],
+					"body_opaque": [
+						-8.5,
+						20.0
+					],
+					"combined_cream": [
+						-7.5,
+						-5.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-7.5,
+						-5.0
+					]
+				},
+				{
+					"body_cream": [
+						-8.0,
+						4.0
+					],
+					"body_opaque": [
+						-9.0,
+						20.0
+					],
+					"combined_cream": [
+						-8.0,
+						-5.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-8.0,
+						-5.5
+					]
+				},
+				{
+					"body_cream": [
+						-6.5,
+						5.5
+					],
+					"body_opaque": [
+						-7.5,
+						20.5
+					],
+					"combined_cream": [
+						-9.5,
+						-5.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-9.5,
+						-5.0
+					]
+				}
+			],
+			"view": "view-390"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.9079093933105,
+				"connected_to_painted_jaw": 97,
+				"exposed_body_cream_pixels_in_rear_24px": 99,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 195.0,
+			"index": 34,
+			"opaque_overlap": 512,
+			"painted_cream_pixels": 282,
+			"painted_throat_posterior": -34.886646270752,
+			"sections": [
+				{
+					"body_cream": [
+						-9.0,
+						-3.0
+					],
+					"body_opaque": [
+						-11.0,
+						18.5
+					],
+					"combined_cream": [
+						-9.0,
+						-3.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-3.0,
+						12.5
+					],
+					"body_opaque": [
+						-11.0,
+						19.5
+					],
+					"combined_cream": [
+						-3.0,
+						12.5
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-8.0,
+						-1.0
+					],
+					"body_opaque": [
+						-10.0,
+						20.5
+					],
+					"combined_cream": [
+						-8.0,
+						-4.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-6.0,
+						-0.5
+					],
+					"body_opaque": [
+						-6.0,
+						20.0
+					],
+					"combined_cream": [
+						-6.0,
+						-6.0
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-5.0,
+						-2.5
+					],
+					"body_opaque": [
+						-6.0,
+						20.5
+					],
+					"combined_cream": [
+						-5.0,
+						-4.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-5.0,
+						-4.5
+					]
+				},
+				{
+					"body_cream": [
+						-6.5,
+						2.5
+					],
+					"body_opaque": [
+						-7.5,
+						21.0
+					],
+					"combined_cream": [
+						-6.5,
+						-4.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-6.5,
+						-4.0
+					]
+				},
+				{
+					"body_cream": [
+						-7.0,
+						4.0
+					],
+					"body_opaque": [
+						-7.0,
+						20.5
+					],
+					"combined_cream": [
+						-7.0,
+						-4.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-7.0,
+						-4.5
+					]
+				},
+				{
+					"body_cream": [
+						-5.0,
+						6.0
+					],
+					"body_opaque": [
+						-7.5,
+						20.5
+					],
+					"combined_cream": [
+						-8.0,
+						-3.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-8.0,
+						-3.5
+					]
+				}
+			],
+			"view": "view-390"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 14,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 202.5,
+			"index": 35,
+			"opaque_overlap": 464,
+			"painted_cream_pixels": 256,
+			"painted_throat_posterior": -32.103645324707,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.0,
+						19.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-3.5,
+						-1.0
+					],
+					"body_opaque": [
+						-10.0,
+						19.5
+					],
+					"combined_cream": [
+						-3.5,
+						-1.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-3.0,
+						19.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.0,
+						20.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.0,
+						20.5
+					],
+					"combined_cream": [
+						-6.0,
+						-5.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-6.0,
+						-5.5
+					]
+				},
+				{
+					"body_cream": [
+						-3.5,
+						2.5
+					],
+					"body_opaque": [
+						-8.0,
+						21.0
+					],
+					"combined_cream": [
+						-7.0,
+						-5.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-7.0,
+						-5.0
+					]
+				},
+				{
+					"body_cream": [
+						-7.5,
+						2.5
+					],
+					"body_opaque": [
+						-8.5,
+						21.0
+					],
+					"combined_cream": [
+						-7.5,
+						-5.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-7.5,
+						-5.5
+					]
+				},
+				{
+					"body_cream": [
+						-3.0,
+						4.5
+					],
+					"body_opaque": [
+						-4.0,
+						18.5
+					],
+					"combined_cream": [
+						-9.0,
+						-6.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-9.0,
+						-6.5
+					]
+				}
+			],
+			"view": "view-420"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 210.0,
+			"index": 36,
+			"opaque_overlap": 455,
+			"painted_cream_pixels": 252,
+			"painted_throat_posterior": -31.4676208496094,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.0,
+						19.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						19.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-3.5,
+						20.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.0,
+						20.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.0,
+						21.0
+					],
+					"combined_cream": [
+						-6.0,
+						-5.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-6.0,
+						-5.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						20.5
+					],
+					"combined_cream": [
+						-7.0,
+						-5.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-7.0,
+						-5.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						20.0
+					],
+					"combined_cream": [
+						-8.0,
+						-6.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-8.0,
+						-6.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-4.5,
+						18.0
+					],
+					"combined_cream": [
+						-9.5,
+						-6.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-9.5,
+						-6.5
+					]
+				}
+			],
+			"view": "view-420"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 217.5,
+			"index": 37,
+			"opaque_overlap": 457,
+			"painted_cream_pixels": 255,
+			"painted_throat_posterior": -31.7871589660645,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						18.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.0,
+						18.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.0,
+						17.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						18.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.5,
+						19.0
+					],
+					"combined_cream": [
+						-8.0,
+						-7.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-8.0,
+						-7.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-9.5,
+						19.0
+					],
+					"combined_cream": [
+						-8.5,
+						-6.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-8.5,
+						-6.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						19.5
+					],
+					"combined_cream": [
+						-10.0,
+						-8.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-10.0,
+						-8.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.0,
+						16.5
+					],
+					"combined_cream": [
+						-10.5,
+						-7.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-10.5,
+						-7.0
+					]
+				}
+			],
+			"view": "view-420"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 225.0,
+			"index": 38,
+			"opaque_overlap": 415,
+			"painted_cream_pixels": 185,
+			"painted_throat_posterior": -26.1629486083984,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.0,
+						16.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.5,
+						16.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.5,
+						17.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.0,
+						18.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.0,
+						17.5
+					],
+					"combined_cream": [
+						-12.0,
+						-11.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-12.0,
+						-11.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						15.5
+					],
+					"combined_cream": [
+						-12.5,
+						-11.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-12.5,
+						-11.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-4.5,
+						12.0
+					],
+					"combined_cream": [
+						-13.5,
+						-11.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-13.5,
+						-11.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-15.0,
+						-12.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-15.0,
+						-12.0
+					]
+				}
+			],
+			"view": "view-450"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 228.75,
+			"index": 39,
+			"opaque_overlap": 411,
+			"painted_cream_pixels": 184,
+			"painted_throat_posterior": -26.939380645752,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						17.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						18.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.5,
+						17.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.5,
+						18.5
+					],
+					"combined_cream": [
+						-11.5,
+						-10.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-11.5,
+						-10.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.5,
+						16.0
+					],
+					"combined_cream": [
+						-10.5,
+						-10.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-10.5,
+						-10.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-4.0,
+						14.0
+					],
+					"combined_cream": [
+						-13.0,
+						-10.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-13.0,
+						-10.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-14.5,
+						-11.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-14.5,
+						-11.5
+					]
+				}
+			],
+			"view": "view-450"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 232.5,
+			"index": 40,
+			"opaque_overlap": 363,
+			"painted_cream_pixels": 139,
+			"painted_throat_posterior": -22.5457649230957,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.5,
+						12.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-9.0,
+						18.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						18.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.0,
+						17.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-3.0,
+						12.5
+					],
+					"combined_cream": [
+						-14.5,
+						-14.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-14.5,
+						-14.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-3.0,
+						10.0
+					],
+					"combined_cream": [
+						-15.5,
+						-15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-15.5,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-16.5,
+						-15.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-16.5,
+						-15.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-18.5,
+						-15.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-18.5,
+						-15.0
+					]
+				}
+			],
+			"view": "view-465"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 236.25,
+			"index": 41,
+			"opaque_overlap": 363,
+			"painted_cream_pixels": 135,
+			"painted_throat_posterior": -22.3117256164551,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.0,
+						10.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						17.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.5,
+						17.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.5,
+						16.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-4.0,
+						11.5
+					],
+					"combined_cream": [
+						-15.0,
+						-14.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-15.0,
+						-14.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-3.5,
+						10.5
+					],
+					"combined_cream": [
+						-16.0,
+						-15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-16.0,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-17.5,
+						-16.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-17.5,
+						-16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-19.0,
+						-16.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-19.0,
+						-16.0
+					]
+				}
+			],
+			"view": "view-465"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 240.0,
+			"index": 42,
+			"opaque_overlap": 331,
+			"painted_cream_pixels": 117,
+			"painted_throat_posterior": -23.5657005310059,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.5,
+						15.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-9.0,
+						11.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.0,
+						17.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.0,
+						17.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.5,
+						14.5
+					],
+					"combined_cream": [
+						-14.5,
+						-14.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-14.5,
+						-14.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.5,
+						11.0
+					],
+					"combined_cream": [
+						-15.5,
+						-14.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-15.5,
+						-14.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-3.0,
+						7.5
+					],
+					"combined_cream": [
+						-16.0,
+						-15.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-16.0,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-18.0,
+						-15.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-18.0,
+						-15.5
+					]
+				}
+			],
+			"view": "view-480"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 243.75,
+			"index": 43,
+			"opaque_overlap": 317,
+			"painted_cream_pixels": 123,
+			"painted_throat_posterior": -24.897439956665,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.5,
+						16.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.5,
+						8.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						16.5
+					],
+					"combined_cream": [
+						-13.0,
+						-11.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.0,
+						16.5
+					],
+					"combined_cream": [
+						-15.0,
+						-13.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-15.0,
+						-13.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.5,
+						14.5
+					],
+					"combined_cream": [
+						-16.5,
+						-15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-16.5,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.5,
+						10.5
+					],
+					"combined_cream": [
+						-18.0,
+						-15.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-18.0,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-20.5,
+						-15.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-20.5,
+						-15.5
+					]
+				}
+			],
+			"view": "view-495"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 247.5,
+			"index": 44,
+			"opaque_overlap": 317,
+			"painted_cream_pixels": 125,
+			"painted_throat_posterior": -24.991174697876,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						16.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.5,
+						7.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.0,
+						13.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						15.5
+					],
+					"combined_cream": [
+						-13.0,
+						-12.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-11.0,
+						15.5
+					],
+					"combined_cream": [
+						-15.0,
+						-14.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-15.0,
+						-14.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						13.5
+					],
+					"combined_cream": [
+						-17.0,
+						-15.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-17.0,
+						-15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-5.0,
+						9.5
+					],
+					"combined_cream": [
+						-18.0,
+						-15.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-18.0,
+						-15.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-21.0,
+						-16.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-21.0,
+						-16.5
+					]
+				}
+			],
+			"view": "view-495"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 251.25,
+			"index": 45,
+			"opaque_overlap": 323,
+			"painted_cream_pixels": 6,
+			"painted_throat_posterior": -1.54633975028992,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-6.5,
+						-6.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-6.5,
+						-6.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-18.5,
+						-18.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-18.5,
+						-18.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": 8.0,
+					"head_cream": null
+				}
+			],
+			"view": "view-510"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 255.0,
+			"index": 46,
+			"opaque_overlap": 317,
+			"painted_cream_pixels": 6,
+			"painted_throat_posterior": -1.95723628997803,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-6.5,
+						-6.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-6.5,
+						-6.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						-18.5,
+						-18.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-18.5,
+						-18.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": 4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": null,
+					"from_painted_throat_start": 8.0,
+					"head_cream": null
+				}
+			],
+			"view": "view-510"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 262.5,
+			"index": 47,
+			"opaque_overlap": 314,
+			"painted_cream_pixels": 0,
+			"painted_throat_posterior": null,
+			"sections": [],
+			"view": "view-540"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 270.0,
+			"index": 48,
+			"opaque_overlap": 314,
+			"painted_cream_pixels": 0,
+			"painted_throat_posterior": null,
+			"sections": [],
+			"view": "view-540"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 277.5,
+			"index": 49,
+			"opaque_overlap": 301,
+			"painted_cream_pixels": 36,
+			"painted_throat_posterior": -23.6502628326416,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.5,
+						4.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						12.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-12.0,
+						14.0
+					],
+					"combined_cream": [
+						15.5,
+						16.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						15.5,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-10.0,
+						10.5
+					],
+					"combined_cream": [
+						16.0,
+						17.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						16.0,
+						17.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.0,
+						8.5
+					],
+					"combined_cream": [
+						3.0,
+						19.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						3.0,
+						19.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						19.5,
+						21.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						19.5,
+						21.0
+					]
+				}
+			],
+			"view": "view-570"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 285.0,
+			"index": 50,
+			"opaque_overlap": 304,
+			"painted_cream_pixels": 36,
+			"painted_throat_posterior": -24.3629989624023,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.0,
+						14.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.5,
+						2.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						12.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						13.5
+					],
+					"combined_cream": [
+						15.0,
+						15.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						15.0,
+						15.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.5,
+						11.0
+					],
+					"combined_cream": [
+						16.5,
+						16.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						16.5,
+						16.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-6.5,
+						9.5
+					],
+					"combined_cream": [
+						17.0,
+						18.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						17.0,
+						18.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						19.0,
+						20.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						19.0,
+						20.5
+					]
+				}
+			],
+			"view": "view-570"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 288.75,
+			"index": 51,
+			"opaque_overlap": 333,
+			"painted_cream_pixels": 124,
+			"painted_throat_posterior": -27.4522819519043,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						14.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.5,
+						6.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-16.0,
+						9.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-16.0,
+						12.0
+					],
+					"combined_cream": [
+						10.5,
+						12.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						10.5,
+						12.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						13.5
+					],
+					"combined_cream": [
+						12.5,
+						14.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						12.5,
+						14.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						13.0
+					],
+					"combined_cream": [
+						12.5,
+						16.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						12.5,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.5,
+						6.5
+					],
+					"combined_cream": [
+						14.5,
+						17.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						14.5,
+						17.0
+					]
+				}
+			],
+			"view": "view-585"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 2,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 292.5,
+			"index": 52,
+			"opaque_overlap": 337,
+			"painted_cream_pixels": 127,
+			"painted_throat_posterior": -27.8284702301025,
+			"sections": [
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.5,
+						13.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						12.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-14.5,
+						6.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-16.5,
+						8.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-17.5,
+						11.5
+					],
+					"combined_cream": [
+						9.5,
+						11.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						9.5,
+						11.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-15.0,
+						12.5
+					],
+					"combined_cream": [
+						11.0,
+						13.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						11.0,
+						13.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-13.0,
+						10.5
+					],
+					"combined_cream": [
+						11.0,
+						15.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						11.0,
+						15.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-8.0,
+						4.5
+					],
+					"combined_cream": [
+						14.0,
+						17.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						14.0,
+						17.0
+					]
+				}
+			],
+			"view": "view-585"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 129,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 296.25,
+			"index": 53,
+			"opaque_overlap": 334,
+			"painted_cream_pixels": 123,
+			"painted_throat_posterior": -28.0057544708252,
+			"sections": [
+				{
+					"body_cream": [
+						6.5,
+						13.5
+					],
+					"body_opaque": [
+						-15.5,
+						13.5
+					],
+					"combined_cream": [
+						6.5,
+						13.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						8.5,
+						11.0
+					],
+					"body_opaque": [
+						-15.5,
+						13.0
+					],
+					"combined_cream": [
+						8.5,
+						11.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						6.0,
+						13.5
+					],
+					"body_opaque": [
+						-15.0,
+						13.5
+					],
+					"combined_cream": [
+						7.5,
+						13.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						6.0,
+						9.0
+					],
+					"body_opaque": [
+						-16.0,
+						9.0
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						6.5,
+						11.5
+					],
+					"body_opaque": [
+						-16.0,
+						11.5
+					],
+					"combined_cream": [
+						9.5,
+						11.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						9.5,
+						11.0
+					]
+				},
+				{
+					"body_cream": [
+						6.5,
+						12.5
+					],
+					"body_opaque": [
+						-16.5,
+						12.5
+					],
+					"combined_cream": [
+						11.0,
+						12.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						11.0,
+						12.5
+					]
+				},
+				{
+					"body_cream": [
+						6.0,
+						10.5
+					],
+					"body_opaque": [
+						-13.5,
+						10.5
+					],
+					"combined_cream": [
+						11.0,
+						14.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						11.0,
+						14.5
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": [
+						-7.5,
+						5.0
+					],
+					"combined_cream": [
+						14.0,
+						17.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						14.0,
+						17.5
+					]
+				}
+			],
+			"view": "view-585"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 171,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 300.0,
+			"index": 54,
+			"opaque_overlap": 350,
+			"painted_cream_pixels": 150,
+			"painted_throat_posterior": -25.9317245483398,
+			"sections": [
+				{
+					"body_cream": [
+						2.5,
+						12.5
+					],
+					"body_opaque": [
+						-15.5,
+						13.5
+					],
+					"combined_cream": [
+						2.5,
+						12.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						2.5,
+						10.0
+					],
+					"body_opaque": [
+						-15.0,
+						13.0
+					],
+					"combined_cream": [
+						5.5,
+						10.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						1.5,
+						12.5
+					],
+					"body_opaque": [
+						-16.0,
+						12.5
+					],
+					"combined_cream": [
+						10.5,
+						12.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						1.5,
+						11.5
+					],
+					"body_opaque": [
+						-16.0,
+						11.5
+					],
+					"combined_cream": null,
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						1.5,
+						13.0
+					],
+					"body_opaque": [
+						-16.0,
+						13.0
+					],
+					"combined_cream": [
+						12.0,
+						13.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						12.0,
+						13.0
+					]
+				},
+				{
+					"body_cream": [
+						1.5,
+						10.5
+					],
+					"body_opaque": [
+						-13.0,
+						10.5
+					],
+					"combined_cream": [
+						13.0,
+						14.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						13.0,
+						14.5
+					]
+				},
+				{
+					"body_cream": [
+						0.5,
+						6.5
+					],
+					"body_opaque": [
+						-9.0,
+						8.0
+					],
+					"combined_cream": [
+						14.0,
+						16.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-2.0,
+						16.0
+					]
+				},
+				{
+					"body_cream": null,
+					"body_opaque": null,
+					"combined_cream": [
+						15.0,
+						18.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						15.0,
+						18.0
+					]
+				}
+			],
+			"view": "view-600"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 124,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 303.75,
+			"index": 55,
+			"opaque_overlap": 328,
+			"painted_cream_pixels": 209,
+			"painted_throat_posterior": -29.2544727325439,
+			"sections": [
+				{
+					"body_cream": [
+						4.0,
+						11.5
+					],
+					"body_opaque": [
+						-18.0,
+						11.5
+					],
+					"combined_cream": [
+						4.0,
+						11.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.0,
+						10.0
+					],
+					"body_opaque": [
+						-18.0,
+						10.0
+					],
+					"combined_cream": [
+						4.0,
+						10.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.5,
+						7.5
+					],
+					"body_opaque": [
+						-19.0,
+						10.0
+					],
+					"combined_cream": [
+						4.5,
+						7.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						3.0,
+						9.0
+					],
+					"body_opaque": [
+						-20.0,
+						10.0
+					],
+					"combined_cream": [
+						7.5,
+						9.0
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						3.0,
+						8.0
+					],
+					"body_opaque": [
+						-18.5,
+						8.0
+					],
+					"combined_cream": [
+						5.5,
+						6.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						5.5,
+						6.5
+					]
+				},
+				{
+					"body_cream": [
+						3.0,
+						9.5
+					],
+					"body_opaque": [
+						-20.0,
+						9.5
+					],
+					"combined_cream": [
+						6.5,
+						9.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						6.5,
+						9.5
+					]
+				},
+				{
+					"body_cream": [
+						4.0,
+						9.5
+					],
+					"body_opaque": [
+						-17.5,
+						9.5
+					],
+					"combined_cream": [
+						7.5,
+						10.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						7.5,
+						10.5
+					]
+				},
+				{
+					"body_cream": [
+						1.0,
+						3.0
+					],
+					"body_opaque": [
+						-12.0,
+						3.0
+					],
+					"combined_cream": [
+						8.0,
+						13.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						8.0,
+						13.0
+					]
+				}
+			],
+			"view": "view-615"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 54,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 307.5,
+			"index": 56,
+			"opaque_overlap": 330,
+			"painted_cream_pixels": 208,
+			"painted_throat_posterior": -29.4817199707031,
+			"sections": [
+				{
+					"body_cream": [
+						7.0,
+						9.0
+					],
+					"body_opaque": [
+						-21.0,
+						9.0
+					],
+					"combined_cream": [
+						7.0,
+						9.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						5.0,
+						8.5
+					],
+					"body_opaque": [
+						-21.5,
+						8.5
+					],
+					"combined_cream": [
+						5.0,
+						8.5
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.5,
+						5.5
+					],
+					"body_opaque": [
+						-22.0,
+						6.5
+					],
+					"combined_cream": [
+						4.5,
+						5.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.0,
+						5.0
+					],
+					"body_opaque": [
+						-23.5,
+						6.5
+					],
+					"combined_cream": [
+						4.0,
+						5.0
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						4.0,
+						6.0
+					],
+					"body_opaque": [
+						-22.5,
+						6.0
+					],
+					"combined_cream": [
+						1.5,
+						6.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						1.5,
+						2.5
+					]
+				},
+				{
+					"body_cream": [
+						3.5,
+						5.5
+					],
+					"body_opaque": [
+						-24.0,
+						5.5
+					],
+					"combined_cream": [
+						2.5,
+						5.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						2.5,
+						5.0
+					]
+				},
+				{
+					"body_cream": [
+						3.0,
+						5.5
+					],
+					"body_opaque": [
+						-23.0,
+						5.5
+					],
+					"combined_cream": [
+						3.5,
+						6.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						3.5,
+						6.0
+					]
+				},
+				{
+					"body_cream": [
+						-1.0,
+						0.0
+					],
+					"body_opaque": [
+						-16.0,
+						1.0
+					],
+					"combined_cream": [
+						5.0,
+						9.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						5.0,
+						9.5
+					]
+				}
+			],
+			"view": "view-615"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 107,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 311.25,
+			"index": 57,
+			"opaque_overlap": 326,
+			"painted_cream_pixels": 207,
+			"painted_throat_posterior": -28.4549465179443,
+			"sections": [
+				{
+					"body_cream": [
+						4.0,
+						8.5
+					],
+					"body_opaque": [
+						-21.5,
+						8.5
+					],
+					"combined_cream": [
+						4.0,
+						8.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						1.5,
+						8.0
+					],
+					"body_opaque": [
+						-21.5,
+						8.0
+					],
+					"combined_cream": [
+						1.5,
+						8.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						2.0,
+						3.5
+					],
+					"body_opaque": [
+						-23.0,
+						6.5
+					],
+					"combined_cream": [
+						2.0,
+						3.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						0.5,
+						6.0
+					],
+					"body_opaque": [
+						-23.5,
+						6.0
+					],
+					"combined_cream": [
+						3.5,
+						6.0
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						0.0,
+						3.5
+					],
+					"body_opaque": [
+						-24.0,
+						3.5
+					],
+					"combined_cream": [
+						1.5,
+						2.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						1.5,
+						2.0
+					]
+				},
+				{
+					"body_cream": [
+						0.5,
+						5.5
+					],
+					"body_opaque": [
+						-24.0,
+						5.5
+					],
+					"combined_cream": [
+						2.0,
+						4.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						2.0,
+						4.5
+					]
+				},
+				{
+					"body_cream": [
+						0.5,
+						5.0
+					],
+					"body_opaque": [
+						-22.0,
+						5.0
+					],
+					"combined_cream": [
+						3.0,
+						6.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						3.0,
+						6.5
+					]
+				},
+				{
+					"body_cream": [
+						-3.0,
+						-1.0
+					],
+					"body_opaque": [
+						-15.5,
+						-1.0
+					],
+					"combined_cream": [
+						5.5,
+						10.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						5.5,
+						10.0
+					]
+				}
+			],
+			"view": "view-615"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.3345260620117,
+				"connected_to_painted_jaw": 158,
+				"exposed_body_cream_pixels_in_rear_24px": 158,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 315.0,
+			"index": 58,
+			"opaque_overlap": 386,
+			"painted_cream_pixels": 257,
+			"painted_throat_posterior": -32.526912689209,
+			"sections": [
+				{
+					"body_cream": [
+						4.0,
+						10.5
+					],
+					"body_opaque": [
+						-20.0,
+						10.5
+					],
+					"combined_cream": [
+						4.0,
+						10.5
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						0.5,
+						9.0
+					],
+					"body_opaque": [
+						-21.5,
+						9.0
+					],
+					"combined_cream": [
+						0.5,
+						9.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-1.0,
+						8.0
+					],
+					"body_opaque": [
+						-22.0,
+						8.0
+					],
+					"combined_cream": [
+						-1.0,
+						8.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						1.0,
+						7.5
+					],
+					"body_opaque": [
+						-22.0,
+						7.5
+					],
+					"combined_cream": [
+						1.0,
+						7.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						0.0,
+						1.0
+					],
+					"body_opaque": [
+						-24.0,
+						7.0
+					],
+					"combined_cream": [
+						-5.5,
+						1.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-5.5,
+						-3.0
+					]
+				},
+				{
+					"body_cream": [
+						-2.0,
+						5.0
+					],
+					"body_opaque": [
+						-24.5,
+						6.0
+					],
+					"combined_cream": [
+						-3.5,
+						5.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-3.5,
+						-1.0
+					]
+				},
+				{
+					"body_cream": [
+						-2.5,
+						5.5
+					],
+					"body_opaque": [
+						-24.0,
+						5.5
+					],
+					"combined_cream": [
+						-3.0,
+						5.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-3.0,
+						1.5
+					]
+				},
+				{
+					"body_cream": [
+						-2.0,
+						6.0
+					],
+					"body_opaque": [
+						-24.5,
+						6.0
+					],
+					"combined_cream": [
+						-1.5,
+						5.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-1.5,
+						5.0
+					]
+				}
+			],
+			"view": "view-630"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.8163185119629,
+				"connected_to_painted_jaw": 173,
+				"exposed_body_cream_pixels_in_rear_24px": 174,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 322.5,
+			"index": 59,
+			"opaque_overlap": 492,
+			"painted_cream_pixels": 311,
+			"painted_throat_posterior": -37.2306594848633,
+			"sections": [
+				{
+					"body_cream": [
+						2.0,
+						11.0
+					],
+					"body_opaque": [
+						-19.5,
+						11.5
+					],
+					"combined_cream": [
+						2.0,
+						11.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						3.5,
+						10.5
+					],
+					"body_opaque": [
+						-20.5,
+						10.5
+					],
+					"combined_cream": [
+						3.5,
+						10.5
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						0.0,
+						9.0
+					],
+					"body_opaque": [
+						-20.0,
+						9.0
+					],
+					"combined_cream": [
+						0.0,
+						9.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-1.0,
+						8.5
+					],
+					"body_opaque": [
+						-21.0,
+						8.5
+					],
+					"combined_cream": [
+						-1.0,
+						8.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-2.0,
+						7.5
+					],
+					"body_opaque": [
+						-22.0,
+						7.5
+					],
+					"combined_cream": [
+						-7.0,
+						7.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-7.0,
+						-6.0
+					]
+				},
+				{
+					"body_cream": [
+						-0.5,
+						8.0
+					],
+					"body_opaque": [
+						-21.5,
+						8.0
+					],
+					"combined_cream": [
+						-8.0,
+						8.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-8.0,
+						-3.5
+					]
+				},
+				{
+					"body_cream": [
+						-1.0,
+						3.5
+					],
+					"body_opaque": [
+						-24.0,
+						7.0
+					],
+					"combined_cream": [
+						-6.5,
+						3.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-6.5,
+						-0.5
+					]
+				},
+				{
+					"body_cream": [
+						-3.5,
+						6.5
+					],
+					"body_opaque": [
+						-23.5,
+						6.5
+					],
+					"combined_cream": [
+						-4.5,
+						6.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-4.5,
+						1.5
+					]
+				}
+			],
+			"view": "view-660"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.8923072814941,
+				"connected_to_painted_jaw": 217,
+				"exposed_body_cream_pixels_in_rear_24px": 218,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 330.0,
+			"index": 60,
+			"opaque_overlap": 483,
+			"painted_cream_pixels": 299,
+			"painted_throat_posterior": -36.1278762817383,
+			"sections": [
+				{
+					"body_cream": [
+						0.0,
+						11.0
+					],
+					"body_opaque": [
+						-19.5,
+						11.0
+					],
+					"combined_cream": [
+						0.0,
+						11.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-1.0,
+						10.0
+					],
+					"body_opaque": [
+						-20.5,
+						10.0
+					],
+					"combined_cream": [
+						-1.0,
+						10.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-2.0,
+						9.5
+					],
+					"body_opaque": [
+						-20.0,
+						9.5
+					],
+					"combined_cream": [
+						-2.0,
+						9.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-2.0,
+						9.0
+					],
+					"body_opaque": [
+						-20.5,
+						9.0
+					],
+					"combined_cream": [
+						-2.0,
+						9.0
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-1.0,
+						8.5
+					],
+					"body_opaque": [
+						-21.0,
+						8.5
+					],
+					"combined_cream": [
+						-7.0,
+						8.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-7.0,
+						-6.0
+					]
+				},
+				{
+					"body_cream": [
+						0.0,
+						7.0
+					],
+					"body_opaque": [
+						-22.0,
+						8.0
+					],
+					"combined_cream": [
+						-8.0,
+						7.0
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-8.0,
+						-2.5
+					]
+				},
+				{
+					"body_cream": [
+						-4.0,
+						4.5
+					],
+					"body_opaque": [
+						-23.0,
+						7.5
+					],
+					"combined_cream": [
+						-6.0,
+						4.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-6.0,
+						-1.5
+					]
+				},
+				{
+					"body_cream": [
+						-3.0,
+						6.5
+					],
+					"body_opaque": [
+						-23.0,
+						6.5
+					],
+					"combined_cream": [
+						-4.5,
+						6.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-4.5,
+						2.0
+					]
+				}
+			],
+			"view": "view-660"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.9664764404297,
+				"connected_to_painted_jaw": 180,
+				"exposed_body_cream_pixels_in_rear_24px": 183,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 337.5,
+			"index": 61,
+			"opaque_overlap": 501,
+			"painted_cream_pixels": 315,
+			"painted_throat_posterior": -38.8221702575684,
+			"sections": [
+				{
+					"body_cream": [
+						2.5,
+						9.0
+					],
+					"body_opaque": [
+						-18.5,
+						12.5
+					],
+					"combined_cream": [
+						2.5,
+						9.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						1.5,
+						11.0
+					],
+					"body_opaque": [
+						-20.0,
+						11.0
+					],
+					"combined_cream": [
+						1.5,
+						11.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-12.0,
+						10.0
+					],
+					"body_opaque": [
+						-19.5,
+						10.0
+					],
+					"combined_cream": [
+						-12.0,
+						10.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-0.5,
+						9.5
+					],
+					"body_opaque": [
+						-21.0,
+						9.5
+					],
+					"combined_cream": [
+						-0.5,
+						9.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-0.5,
+						8.5
+					],
+					"body_opaque": [
+						-21.0,
+						8.5
+					],
+					"combined_cream": [
+						-7.0,
+						8.5
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-7.0,
+						-6.5
+					]
+				},
+				{
+					"body_cream": [
+						-2.0,
+						7.5
+					],
+					"body_opaque": [
+						-21.5,
+						7.5
+					],
+					"combined_cream": [
+						-7.5,
+						7.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-7.5,
+						-2.5
+					]
+				},
+				{
+					"body_cream": [
+						0.0,
+						8.0
+					],
+					"body_opaque": [
+						-22.0,
+						8.0
+					],
+					"combined_cream": [
+						-5.5,
+						8.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-5.5,
+						-1.5
+					]
+				},
+				{
+					"body_cream": [
+						-3.0,
+						5.5
+					],
+					"body_opaque": [
+						-23.5,
+						6.5
+					],
+					"combined_cream": [
+						-5.0,
+						5.5
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-5.0,
+						2.0
+					]
+				}
+			],
+			"view": "view-660"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.9772567749023,
+				"connected_to_painted_jaw": 178,
+				"exposed_body_cream_pixels_in_rear_24px": 181,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 345.0,
+			"index": 62,
+			"opaque_overlap": 490,
+			"painted_cream_pixels": 303,
+			"painted_throat_posterior": -39.1292877197266,
+			"sections": [
+				{
+					"body_cream": [
+						5.5,
+						9.0
+					],
+					"body_opaque": [
+						-18.5,
+						12.0
+					],
+					"combined_cream": [
+						5.5,
+						9.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						2.5,
+						11.0
+					],
+					"body_opaque": [
+						-20.5,
+						11.0
+					],
+					"combined_cream": [
+						2.5,
+						11.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-13.5,
+						10.0
+					],
+					"body_opaque": [
+						-20.5,
+						10.0
+					],
+					"combined_cream": [
+						-13.5,
+						10.0
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						0.5,
+						9.5
+					],
+					"body_opaque": [
+						-20.0,
+						9.5
+					],
+					"combined_cream": [
+						0.5,
+						9.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						0.0,
+						8.0
+					],
+					"body_opaque": [
+						-20.5,
+						8.0
+					],
+					"combined_cream": [
+						-3.0,
+						8.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						-3.0,
+						-2.5
+					]
+				},
+				{
+					"body_cream": [
+						-0.5,
+						7.5
+					],
+					"body_opaque": [
+						-21.0,
+						7.5
+					],
+					"combined_cream": [
+						-3.5,
+						7.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-3.5,
+						0.0
+					]
+				},
+				{
+					"body_cream": [
+						1.0,
+						7.0
+					],
+					"body_opaque": [
+						-21.5,
+						7.0
+					],
+					"combined_cream": [
+						-2.0,
+						7.0
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-2.0,
+						1.5
+					]
+				},
+				{
+					"body_cream": [
+						-5.0,
+						5.0
+					],
+					"body_opaque": [
+						-23.5,
+						7.0
+					],
+					"combined_cream": [
+						-3.0,
+						4.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-3.0,
+						4.0
+					]
+				}
+			],
+			"view": "view-690"
+		},
+		{
+			"cream_connection": {
+				"connected_rear_reach_px": 23.977970123291,
+				"connected_to_painted_jaw": 209,
+				"exposed_body_cream_pixels_in_rear_24px": 216,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 352.5,
+			"index": 63,
+			"opaque_overlap": 444,
+			"painted_cream_pixels": 357,
+			"painted_throat_posterior": -37.1666831970215,
+			"sections": [
+				{
+					"body_cream": [
+						3.0,
+						13.0
+					],
+					"body_opaque": [
+						-17.0,
+						13.0
+					],
+					"combined_cream": [
+						3.0,
+						13.0
+					],
+					"from_painted_throat_start": -12.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						3.5,
+						12.0
+					],
+					"body_opaque": [
+						-18.0,
+						12.0
+					],
+					"combined_cream": [
+						3.5,
+						12.0
+					],
+					"from_painted_throat_start": -8.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-11.0,
+						11.5
+					],
+					"body_opaque": [
+						-17.5,
+						11.5
+					],
+					"combined_cream": [
+						-11.0,
+						11.5
+					],
+					"from_painted_throat_start": -4.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						-12.0,
+						11.5
+					],
+					"body_opaque": [
+						-17.0,
+						11.5
+					],
+					"combined_cream": [
+						1.0,
+						11.5
+					],
+					"from_painted_throat_start": -2.0,
+					"head_cream": null
+				},
+				{
+					"body_cream": [
+						2.5,
+						11.0
+					],
+					"body_opaque": [
+						-18.0,
+						11.0
+					],
+					"combined_cream": [
+						1.5,
+						11.0
+					],
+					"from_painted_throat_start": 0.0,
+					"head_cream": [
+						1.5,
+						3.0
+					]
+				},
+				{
+					"body_cream": [
+						3.5,
+						6.5
+					],
+					"body_opaque": [
+						-17.5,
+						11.5
+					],
+					"combined_cream": [
+						-4.5,
+						6.5
+					],
+					"from_painted_throat_start": 2.0,
+					"head_cream": [
+						-4.5,
+						5.0
+					]
+				},
+				{
+					"body_cream": [
+						-2.0,
+						9.5
+					],
+					"body_opaque": [
+						-18.0,
+						10.5
+					],
+					"combined_cream": [
+						-5.0,
+						7.5
+					],
+					"from_painted_throat_start": 4.0,
+					"head_cream": [
+						-5.0,
+						7.5
+					]
+				},
+				{
+					"body_cream": [
+						-3.5,
+						11.0
+					],
+					"body_opaque": [
+						-18.5,
+						11.0
+					],
+					"combined_cream": [
+						-4.5,
+						9.0
+					],
+					"from_painted_throat_start": 8.0,
+					"head_cream": [
+						-4.5,
+						9.0
+					]
+				}
+			],
+			"view": "e"
+		}
+	],
+	"revision": "trial-c-v18"
+}

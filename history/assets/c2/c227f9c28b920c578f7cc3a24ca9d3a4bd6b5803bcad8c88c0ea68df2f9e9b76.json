@@ -1,0 +1,1020 @@
+{
+	"continuity_failures_degrees": [],
+	"method": "Opaque warm-cream pixels connected to painted-jaw cream with a one-pixel shadow/outline gap tolerance. Only exposed body cream in 24px behind painted throat is counted. Classification can miss dark scute shadows or include warm painted details; native visual review is separate.",
+	"minimum_connected_reach_px": 20.0,
+	"poses": [
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 23.0,
+				"connected_to_painted_jaw": 136,
+				"exposed_body_cream_pixels_in_rear_24px": 147,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 0.0,
+			"index": 0,
+			"v18": {
+				"connected_rear_reach_px": 23.0,
+				"connected_to_painted_jaw": 136,
+				"exposed_body_cream_pixels_in_rear_24px": 147,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 23.9252014160157,
+				"connected_to_painted_jaw": 144,
+				"exposed_body_cream_pixels_in_rear_24px": 154,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 7.49999999999999,
+			"index": 1,
+			"v18": {
+				"connected_rear_reach_px": 23.9252014160157,
+				"connected_to_painted_jaw": 144,
+				"exposed_body_cream_pixels_in_rear_24px": 154,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 23.7692070007324,
+				"connected_to_painted_jaw": 110,
+				"exposed_body_cream_pixels_in_rear_24px": 114,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 15.0,
+			"index": 2,
+			"v18": {
+				"connected_rear_reach_px": 23.7692070007324,
+				"connected_to_painted_jaw": 110,
+				"exposed_body_cream_pixels_in_rear_24px": 114,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 23.9280128479004,
+				"connected_to_painted_jaw": 113,
+				"exposed_body_cream_pixels_in_rear_24px": 117,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 22.5,
+			"index": 3,
+			"v18": {
+				"connected_rear_reach_px": 23.9280128479004,
+				"connected_to_painted_jaw": 113,
+				"exposed_body_cream_pixels_in_rear_24px": 117,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 23.9185867309571,
+				"connected_to_painted_jaw": 116,
+				"exposed_body_cream_pixels_in_rear_24px": 117,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 30.0,
+			"index": 4,
+			"v18": {
+				"connected_rear_reach_px": 23.9185867309571,
+				"connected_to_painted_jaw": 116,
+				"exposed_body_cream_pixels_in_rear_24px": 117,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 24,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 37.5,
+			"index": 5,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 24,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 30,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 45.0,
+			"index": 6,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 30,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 48.75,
+			"index": 7,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 52.5,
+			"index": 8,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 56.2500000000001,
+			"index": 9,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 60.0000000000001,
+			"index": 10,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 63.75,
+			"index": 11,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 67.4999999999999,
+			"index": 12,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 71.25,
+			"index": 13,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 75.0000000000002,
+			"index": 14,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 82.5000000000002,
+			"index": 15,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 90.0000000000002,
+			"index": 16,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 29,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 93.7500000000001,
+			"index": 17,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 29,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 32,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 97.4999999999999,
+			"index": 18,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 32,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 30,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 101.25,
+			"index": 19,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 30,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 105.0,
+			"index": 20,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 112.5,
+			"index": 21,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 120.0,
+			"index": 22,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 123.75,
+			"index": 23,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 127.5,
+			"index": 24,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 131.25,
+			"index": 25,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 135.0,
+			"index": 26,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 142.5,
+			"index": 27,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 66,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 150.0,
+			"index": 28,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 66,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 84,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 157.5,
+			"index": 29,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 84,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 108,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 165.0,
+			"index": 30,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 108,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 108,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 172.5,
+			"index": 31,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 108,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 24.0,
+				"connected_to_painted_jaw": 136,
+				"exposed_body_cream_pixels_in_rear_24px": 144,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 180.0,
+			"index": 32,
+			"v18": {
+				"connected_rear_reach_px": 24.0,
+				"connected_to_painted_jaw": 136,
+				"exposed_body_cream_pixels_in_rear_24px": 144,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 120,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 187.5,
+			"index": 33,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 120,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 23.9079093933105,
+				"connected_to_painted_jaw": 97,
+				"exposed_body_cream_pixels_in_rear_24px": 99,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 195.0,
+			"index": 34,
+			"v18": {
+				"connected_rear_reach_px": 23.9079093933105,
+				"connected_to_painted_jaw": 97,
+				"exposed_body_cream_pixels_in_rear_24px": 99,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 14,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 202.5,
+			"index": 35,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 14,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 210.0,
+			"index": 36,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 217.5,
+			"index": 37,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 225.0,
+			"index": 38,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 228.75,
+			"index": 39,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 232.5,
+			"index": 40,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 236.25,
+			"index": 41,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 240.0,
+			"index": 42,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 243.75,
+			"index": 43,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 247.5,
+			"index": 44,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 251.25,
+			"index": 45,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 255.0,
+			"index": 46,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+
+			},
+			"degrees": 262.5,
+			"index": 47,
+			"v18": {
+
+			}
+		},
+		{
+			"before-v18": {
+
+			},
+			"degrees": 270.0,
+			"index": 48,
+			"v18": {
+
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 277.5,
+			"index": 49,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 285.0,
+			"index": 50,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 288.75,
+			"index": 51,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 292.5,
+			"index": 52,
+			"v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 4,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 296.25,
+			"index": 53,
+			"v18": {
+				"connected_rear_reach_px": 23.7240943908691,
+				"connected_to_painted_jaw": 147,
+				"exposed_body_cream_pixels_in_rear_24px": 147,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 300.0,
+			"index": 54,
+			"v18": {
+				"connected_rear_reach_px": 23.9544830322266,
+				"connected_to_painted_jaw": 205,
+				"exposed_body_cream_pixels_in_rear_24px": 206,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 303.75,
+			"index": 55,
+			"v18": {
+				"connected_rear_reach_px": 23.8480339050293,
+				"connected_to_painted_jaw": 180,
+				"exposed_body_cream_pixels_in_rear_24px": 182,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 307.5,
+			"index": 56,
+			"v18": {
+				"connected_rear_reach_px": 23.1172180175781,
+				"connected_to_painted_jaw": 146,
+				"exposed_body_cream_pixels_in_rear_24px": 147,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 311.25,
+			"index": 57,
+			"v18": {
+				"connected_rear_reach_px": 23.5964050292969,
+				"connected_to_painted_jaw": 144,
+				"exposed_body_cream_pixels_in_rear_24px": 144,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 0,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 315.0,
+			"index": 58,
+			"v18": {
+				"connected_rear_reach_px": 23.3345260620117,
+				"connected_to_painted_jaw": 158,
+				"exposed_body_cream_pixels_in_rear_24px": 158,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 17,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 322.5,
+			"index": 59,
+			"v18": {
+				"connected_rear_reach_px": 23.8163185119629,
+				"connected_to_painted_jaw": 173,
+				"exposed_body_cream_pixels_in_rear_24px": 174,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 18,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 330.0,
+			"index": 60,
+			"v18": {
+				"connected_rear_reach_px": 23.8923072814941,
+				"connected_to_painted_jaw": 217,
+				"exposed_body_cream_pixels_in_rear_24px": 218,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 0.0,
+				"connected_to_painted_jaw": 0,
+				"exposed_body_cream_pixels_in_rear_24px": 38,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 337.5,
+			"index": 61,
+			"v18": {
+				"connected_rear_reach_px": 23.9664764404296,
+				"connected_to_painted_jaw": 182,
+				"exposed_body_cream_pixels_in_rear_24px": 185,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 1.74238204956051,
+				"connected_to_painted_jaw": 5,
+				"exposed_body_cream_pixels_in_rear_24px": 79,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 345.0,
+			"index": 62,
+			"v18": {
+				"connected_rear_reach_px": 23.9772567749023,
+				"connected_to_painted_jaw": 177,
+				"exposed_body_cream_pixels_in_rear_24px": 180,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		},
+		{
+			"before-v18": {
+				"connected_rear_reach_px": 23.977970123291,
+				"connected_to_painted_jaw": 150,
+				"exposed_body_cream_pixels_in_rear_24px": 157,
+				"max_shadow_gap_tolerance_px": 1
+			},
+			"degrees": 352.5,
+			"index": 63,
+			"v18": {
+				"connected_rear_reach_px": 23.977970123291,
+				"connected_to_painted_jaw": 210,
+				"exposed_body_cream_pixels_in_rear_24px": 217,
+				"max_shadow_gap_tolerance_px": 1
+			}
+		}
+	],
+	"unaffected_rgba_changed_pixels": 0
+}

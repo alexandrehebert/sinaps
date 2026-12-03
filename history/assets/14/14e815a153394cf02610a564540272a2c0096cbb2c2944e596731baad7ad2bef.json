@@ -1,0 +1,304 @@
+{
+	"alpha_errors": 0,
+	"differences": [
+		{
+			"actual": "3f6f48fd",
+			"heading": 0,
+			"luma": 0.229128638844192,
+			"original": "1a342efd",
+			"skin": false,
+			"xy": [
+				361,
+				180
+			]
+		},
+		{
+			"actual": "3f7048fd",
+			"heading": 0,
+			"luma": 0.217060393612087,
+			"original": "1c362efd",
+			"skin": false,
+			"xy": [
+				361,
+				181
+			]
+		},
+		{
+			"actual": "596b49fc",
+			"heading": 4,
+			"luma": 0.664488645297289,
+			"original": "929857fc",
+			"skin": false,
+			"xy": [
+				379,
+				181
+			]
+		},
+		{
+			"actual": "1d362fe1",
+			"heading": 5,
+			"luma": 0.103709805190563,
+			"original": "1c2a22e1",
+			"skin": true,
+			"xy": [
+				382,
+				165
+			]
+		},
+		{
+			"actual": "3f513cfb",
+			"heading": 8,
+			"luma": 0.798912166696787,
+			"original": "6f7c48fb",
+			"skin": false,
+			"xy": [
+				376,
+				171
+			]
+		},
+		{
+			"actual": "9fa85cfd",
+			"heading": 8,
+			"luma": 0.769452560609579,
+			"original": "adb15efd",
+			"skin": false,
+			"xy": [
+				376,
+				177
+			]
+		},
+		{
+			"actual": "45583df9",
+			"heading": 9,
+			"luma": 0.0851984329529107,
+			"original": "5e6746f9",
+			"skin": true,
+			"xy": [
+				397,
+				173
+			]
+		},
+		{
+			"actual": "566449fd",
+			"heading": 9,
+			"luma": 0.556138063520193,
+			"original": "576548fd",
+			"skin": false,
+			"xy": [
+				376,
+				176
+			]
+		},
+		{
+			"actual": "707b4cfb",
+			"heading": 12,
+			"luma": 0.799210992360115,
+			"original": "949b57fb",
+			"skin": false,
+			"xy": [
+				388,
+				169
+			]
+		},
+		{
+			"actual": "949c5efc",
+			"heading": 12,
+			"luma": 0.714309818798304,
+			"original": "bcc16cfc",
+			"skin": false,
+			"xy": [
+				388,
+				170
+			]
+		},
+		{
+			"actual": "2c5335ff",
+			"heading": 12,
+			"luma": 0.0964329420872033,
+			"original": "1c2d1fff",
+			"skin": true,
+			"xy": [
+				397,
+				170
+			]
+		},
+		{
+			"actual": "2b473ef7",
+			"heading": 18,
+			"luma": 0.0728470608711243,
+			"original": "334334f7",
+			"skin": true,
+			"xy": [
+				396,
+				202
+			]
+		},
+		{
+			"actual": "34584af7",
+			"heading": 19,
+			"luma": 0.0728470608711243,
+			"original": "334334f7",
+			"skin": true,
+			"xy": [
+				396,
+				202
+			]
+		},
+		{
+			"actual": "3b623cff",
+			"heading": 20,
+			"luma": 0.0765058841824532,
+			"original": "1a271cff",
+			"skin": true,
+			"xy": [
+				397,
+				204
+			]
+		},
+		{
+			"actual": "364838f9",
+			"heading": 21,
+			"luma": 0.13532471113354,
+			"original": "44533ff9",
+			"skin": false,
+			"xy": [
+				383,
+				205
+			]
+		},
+		{
+			"actual": "416947f6",
+			"heading": 21,
+			"luma": 0.100884707319736,
+			"original": "38453ef6",
+			"skin": true,
+			"xy": [
+				395,
+				205
+			]
+		},
+		{
+			"actual": "56704bfc",
+			"heading": 23,
+			"luma": 0.468196080327034,
+			"original": "4c6546fc",
+			"skin": false,
+			"xy": [
+				376,
+				184
+			]
+		},
+		{
+			"actual": "305345ff",
+			"heading": 23,
+			"luma": 0.183520788276196,
+			"original": "314337ff",
+			"skin": false,
+			"xy": [
+				380,
+				205
+			]
+		},
+		{
+			"actual": "244038fd",
+			"heading": 24,
+			"luma": 0.0860321591854095,
+			"original": "2f3d32fd",
+			"skin": true,
+			"xy": [
+				379,
+				205
+			]
+		},
+		{
+			"actual": "48603efc",
+			"heading": 24,
+			"luma": 0.11153254982233,
+			"original": "2f3d31fc",
+			"skin": true,
+			"xy": [
+				380,
+				205
+			]
+		},
+		{
+			"actual": "2b443fff",
+			"heading": 25,
+			"luma": 0.168951377379894,
+			"original": "31413aff",
+			"skin": false,
+			"xy": [
+				379,
+				205
+			]
+		},
+		{
+			"actual": "2c453fff",
+			"heading": 25,
+			"luma": 0.161941966032982,
+			"original": "32423bff",
+			"skin": false,
+			"xy": [
+				380,
+				205
+			]
+		},
+		{
+			"actual": "2d5651fb",
+			"heading": 25,
+			"luma": 0.181853337395191,
+			"original": "2e3d37fb",
+			"skin": false,
+			"xy": [
+				384,
+				205
+			]
+		},
+		{
+			"actual": "2d5751fb",
+			"heading": 25,
+			"luma": 0.174010200607777,
+			"original": "2e3e37fb",
+			"skin": false,
+			"xy": [
+				385,
+				205
+			]
+		},
+		{
+			"actual": "345f57fb",
+			"heading": 25,
+			"luma": 0.144588239993155,
+			"original": "2f3d36fb",
+			"skin": false,
+			"xy": [
+				386,
+				205
+			]
+		},
+		{
+			"actual": "355d58fe",
+			"heading": 25,
+			"luma": 0.154381966483593,
+			"original": "324038fe",
+			"skin": false,
+			"xy": [
+				387,
+				205
+			]
+		},
+		{
+			"actual": "365951ff",
+			"heading": 25,
+			"luma": 0.198636081492901,
+			"original": "3a3b2eff",
+			"skin": false,
+			"xy": [
+				388,
+				205
+			]
+		}
+	],
+	"protected_errors": 27,
+	"protected_samples": 8648
+}

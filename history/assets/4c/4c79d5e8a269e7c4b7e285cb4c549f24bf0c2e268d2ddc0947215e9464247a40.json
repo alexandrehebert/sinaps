@@ -1,0 +1,19 @@
+{
+  "status": "intermediate-review",
+  "reviewed": [
+    "review-east-diagonal-4x-v3.png",
+    "review-bent-diagonal-3x-v3.png",
+    "review-native-v3.json",
+    "review-trial-v3-head_led_rig.gd"
+  ],
+  "observations": [
+    "Bounded jaw fit reduces the v2 beige bulge substantially while retaining the posterior contour correction.",
+    "Native v3 completed PASS with stable source hashes;32headings,15,970anterior samples,zero face/alpha errors and192frames.",
+    "Independent source review found the smoothing pass filtered the full baseline belly width rather than only fitted extra exposure. At unrelated corners this could increase belly width away from the head, violating the intended local correction contract."
+  ],
+  "decision": "Use a final excess-only smoothing pass and verify correction locality and vertical occlusion with actual mesh colors.",
+  "limits": [
+    "The full-width smoothing issue was found by source review; no failing v3 locality test was run.",
+    "Artistic approval remains open."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "alpha_cutoff_decor" : 200,
+  "art_review" : "pending",
+  "checks" : [
+    {
+      "all_alpha_255" : true,
+      "id" : "floor_0",
+      "size" : [
+        48,
+        48
+      ]
+    },
+    {
+      "all_alpha_255" : true,
+      "id" : "floor_1",
+      "size" : [
+        48,
+        48
+      ]
+    },
+    {
+      "all_alpha_255" : true,
+      "id" : "floor_2",
+      "size" : [
+        48,
+        48
+      ]
+    },
+    {
+      "all_alpha_255" : true,
+      "id" : "floor_3",
+      "size" : [
+        48,
+        48
+      ]
+    },
+    {
+      "id" : "wall",
+      "proportional_fit" : true,
+      "size" : [
+        96,
+        48
+      ],
+      "transparent" : true,
+      "visible_pixels" : 2345
+    },
+    {
+      "id" : "foliage",
+      "proportional_fit" : true,
+      "size" : [
+        96,
+        96
+      ],
+      "transparent" : true,
+      "visible_pixels" : 3231
+    },
+    {
+      "id" : "rock_flowers",
+      "proportional_fit" : true,
+      "size" : [
+        96,
+        96
+      ],
+      "transparent" : true,
+      "visible_pixels" : 2993
+    },
+    {
+      "id" : "lantern",
+      "proportional_fit" : true,
+      "size" : [
+        48,
+        96
+      ],
+      "transparent" : true,
+      "visible_pixels" : 1084
+    }
+  ],
+  "count" : 8,
+  "engine_review" : "not_run"
+}

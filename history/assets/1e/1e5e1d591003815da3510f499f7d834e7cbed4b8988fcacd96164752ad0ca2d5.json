@@ -1,0 +1,54 @@
+{
+  "checks": [
+    {
+      "id": "beetle_basalt",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "cricket_ash",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "ember_berry",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "gecko_ash",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "larva_amber",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "moth_obsidian",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "smoke_fig",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    },
+    {
+      "id": "snail_rock",
+      "binary_alpha": true,
+      "paint_bounds_match": true,
+      "transparent_border": true
+    }
+  ],
+  "result": "passed",
+  "scope": "PNG decoded alpha/bounds; does not grant artistic or native biome-floor approval"
+}

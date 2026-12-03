@@ -1,0 +1,10 @@
+{
+  "passed": false,
+  "protected_file_count": 220,
+  "changed": [
+    "epsilon/presentation/charlie2d/head_led_rig.gd",
+    "epsilon/presentation/charlie2d/map_shadow.gd",
+    "epsilon/presentation/charlie2d/whole_snake_outline.gdshader"
+  ],
+  "meaning": "Existing Charlie rig, head/body/path/slither/tail presentation and retained head export/source families match original task baseline. Bandana renderer/layout are intentionally excluded."
+}

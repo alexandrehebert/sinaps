@@ -1,0 +1,18 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.5xwif5
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+WARNING: Loaded resource as image file, this will not work on export: 'res://art/exports/arena-review-v4/tiles/floor_0.png'. Instead, import the image file as an Image resource and load it normally as a resource.
+     at: load_from_file (core/io/image.cpp:2766)
+     GDScript backtrace (most recent call first):
+         [0] _build_world (res://presentation/charlie3d/charlie_3d.gd:75)
+         [1] _ready (res://presentation/charlie3d/charlie_3d.gd:35)
+         [2] _run (res://tests/capture_charlie3d.gd:24)
+SCRIPT ERROR: Invalid type in function 'configure' in base 'RefCounted (snake_motion_path.gd)'. The array of argument 1 (Array) does not have the same element type as the expected typed array argument.
+          at: _growth_surface (res://tests/capture_charlie3d.gd:121)
+          GDScript backtrace (most recent call first):
+              [0] _growth_surface (res://tests/capture_charlie3d.gd:121)
+              [1] _review (res://tests/capture_charlie3d.gd:103)
+              [2] _draw (res://tests/capture_charlie3d.gd:17)
+Native frames: /tmp/sinaps-charlie3d-styled-v4/
+PASS native 3D Charlie review · 24 paired turn states, 16 short/plain states, pause pixels

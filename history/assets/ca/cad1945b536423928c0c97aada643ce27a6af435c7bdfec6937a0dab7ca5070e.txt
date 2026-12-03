@@ -1,0 +1,8 @@
+Use case: precise-object-edit
+Asset type: SINAPS Epsilon crystal-cave food source sheet, revision v2.
+Input image 1: exact edit target. Preserve the transparent 4-column × 2-row sheet, same eight cells in same order, organic detailed pixel-art material, lighting from upper left and soft volumes.
+Primary request: edit only three foods.
+Cell 4 (top right), cave moth: fold its cream-and-plum wings together into a narrower compact roof-like resting pose rather than spread-open wings. Keep its antennae, small eyespots and cream furry body. Calm and grounded.
+Cell 7 (bottom row, third column), fantasy crystal berry: replace the strawberry-shaped pink fruit with ONE rounded plump blue-violet berry. Broad clearly readable polygonal facets shade the organic juicy surface; preserve a small green-brown leaf calyx at its top. No strawberry shape or seeds, no pointed mineral shard. Rounded fruit silhouette, not a crystal prop, not glowing.
+Cell 8 (bottom right), pale worm: slightly thinner ivory S-shaped worm, copper ends retained, smooth overall organic silhouette with subtle segmentation, distinctly more slender than cell 1 larva.
+Invariants: leave the other five foods unchanged: cave larva, cave cricket, amber beetle, pearl snail and moon mushroom. Keep exact cell positions and ample transparent margins, isolated foods fully inside cells. Exactly eight foods and no extra objects. No captions, outlines, backgrounds, checkerboard, halos, sparkle symbols, gore or UI. Real transparent alpha background. Preserve handcrafted detailed pixel-art style.

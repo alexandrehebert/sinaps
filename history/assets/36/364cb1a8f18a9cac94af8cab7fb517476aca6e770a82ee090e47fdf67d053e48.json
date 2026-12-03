@@ -1,0 +1,182 @@
+{
+	"failures": [],
+	"tail_attachment": [
+		{
+			"checked_pixels": 63,
+			"length": 1,
+			"transparent_pixels": 0
+		},
+		{
+			"checked_pixels": 63,
+			"length": 3,
+			"transparent_pixels": 0
+		},
+		{
+			"checked_pixels": 63,
+			"length": 6,
+			"transparent_pixels": 0
+		}
+	],
+	"transitions": [
+		{
+			"after_blend": 0.499989995826937,
+			"before_blend": 0.499988659831908,
+			"changed_pixels": 3,
+			"from": "e",
+			"occupied_pixels": 3422,
+			"route": 0,
+			"seconds": 2.73111530303955,
+			"to": "se"
+		},
+		{
+			"after_blend": 0.499990501764255,
+			"before_blend": 0.499988628213282,
+			"changed_pixels": 3,
+			"from": "se",
+			"occupied_pixels": 4093,
+			"route": 0,
+			"seconds": 3.01082332611084,
+			"to": "s"
+		},
+		{
+			"after_blend": 0.499990177643861,
+			"before_blend": 0.499982311871985,
+			"changed_pixels": 2,
+			"from": "s",
+			"occupied_pixels": 3451,
+			"route": 0,
+			"seconds": 5.94528324127197,
+			"to": "sw"
+		},
+		{
+			"after_blend": 0.499986058973931,
+			"before_blend": 0.499989276454069,
+			"changed_pixels": 2,
+			"from": "sw",
+			"occupied_pixels": 3710,
+			"route": 0,
+			"seconds": 6.22499210357666,
+			"to": "w"
+		},
+		{
+			"after_blend": 0.499990225091454,
+			"before_blend": 0.499982264424392,
+			"changed_pixels": 0,
+			"from": "w",
+			"occupied_pixels": 3272,
+			"route": 0,
+			"seconds": 10.4927864456177,
+			"to": "nw"
+		},
+		{
+			"after_blend": 0.499987055058907,
+			"before_blend": 0.499990177643861,
+			"changed_pixels": 3,
+			"from": "nw",
+			"occupied_pixels": 3886,
+			"route": 0,
+			"seconds": 10.7724935531616,
+			"to": "n"
+		},
+		{
+			"after_blend": 0.499986256619821,
+			"before_blend": 0.499996193588563,
+			"changed_pixels": 1,
+			"from": "n",
+			"occupied_pixels": 3830,
+			"route": 0,
+			"seconds": 13.7069591903687,
+			"to": "ne"
+		},
+		{
+			"after_blend": 0.499996248930985,
+			"before_blend": 0.499986912755438,
+			"changed_pixels": 3,
+			"from": "ne",
+			"occupied_pixels": 4134,
+			"route": 0,
+			"seconds": 13.9866680526733,
+			"to": "e"
+		},
+		{
+			"after_blend": 0.499987742813149,
+			"before_blend": 0.49998759261485,
+			"changed_pixels": 3,
+			"from": "e",
+			"occupied_pixels": 3508,
+			"route": 1,
+			"seconds": 2.73111446380615,
+			"to": "ne"
+		},
+		{
+			"after_blend": 0.499989078808178,
+			"before_blend": 0.499990999806744,
+			"changed_pixels": 0,
+			"from": "ne",
+			"occupied_pixels": 4105,
+			"route": 1,
+			"seconds": 3.01082248687744,
+			"to": "n"
+		},
+		{
+			"after_blend": 0.499988754687785,
+			"before_blend": 0.499986106421522,
+			"changed_pixels": 1,
+			"from": "n",
+			"occupied_pixels": 3659,
+			"route": 1,
+			"seconds": 5.94528324127197,
+			"to": "nw"
+		},
+		{
+			"after_blend": 0.499991750798237,
+			"before_blend": 0.499983584629763,
+			"changed_pixels": 1,
+			"from": "nw",
+			"occupied_pixels": 3974,
+			"route": 1,
+			"seconds": 6.22499126434326,
+			"to": "w"
+		},
+		{
+			"after_blend": 0.499994019640992,
+			"before_blend": 0.499983213061777,
+			"changed_pixels": 1,
+			"from": "w",
+			"occupied_pixels": 3332,
+			"route": 1,
+			"seconds": 10.4927838516235,
+			"to": "sw"
+		},
+		{
+			"after_blend": 0.499984209146754,
+			"before_blend": 0.499992549237323,
+			"changed_pixels": 0,
+			"from": "sw",
+			"occupied_pixels": 3901,
+			"route": 1,
+			"seconds": 10.7724927139282,
+			"to": "s"
+		},
+		{
+			"after_blend": 0.499987679575898,
+			"before_blend": 0.499996667907255,
+			"changed_pixels": 1,
+			"from": "s",
+			"occupied_pixels": 3669,
+			"route": 1,
+			"seconds": 13.7069575119019,
+			"to": "se"
+		},
+		{
+			"after_blend": 0.499993877337523,
+			"before_blend": 0.49999319747811,
+			"changed_pixels": 1,
+			"from": "se",
+			"occupied_pixels": 3856,
+			"route": 1,
+			"seconds": 13.9866663742065,
+			"to": "e"
+		}
+	]
+}

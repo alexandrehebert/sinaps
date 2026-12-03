@@ -1,0 +1,12 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.xSPe9p
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Shoulder measurements · 3648 opaque head/neck coverage samples, 1212 poses, 29972 actual width-normal samples; max normal/end tangent errors 0.14643/0.13484 degrees, authored-transform error 0.000097 px, 0 folded visible-width triangles
+Geometric folds before skull occlusion: 4; sample states: [{"along":36.0510101318359,"areas":[0.0792369842529297,-2.27024841308594],"calibrated_socket_distance":36.0510101318359,"center":[493.31201171875,168.178237915039],"exposed_before_skull_tuck":false,"head_distance":64.0,"length":1,"route":1,"seconds":7.41888047960069},{"along":68.0503253936768,"areas":[0.0824871063232422,-2.32607269287109],"calibrated_socket_distance":68.0503253936768,"center":[493.125213623047,168.075408935547],"exposed_before_skull_tuck":false,"head_distance":96.0,"length":2,"route":1,"seconds":6.97698011610243},{"along":116.853832244873,"areas":[1.04820251464844,-38.2159805297852],"calibrated_socket_distance":116.853832244873,"center":[500.372344970703,175.429656982422],"exposed_before_skull_tuck":false,"head_distance":144.0,"length":3,"route":1,"seconds":6.18461235894097},{"along":260.641796112061,"areas":[1.03696060180664,-28.939079284668],"calibrated_socket_distance":260.641796112061,"center":[499.213317871094,173.77116394043],"exposed_before_skull_tuck":false,"head_distance":288.0,"length":6,"route":1,"seconds":4.20940945095486}]
+Tightest exposed fold: {}
+Minimum bend scales · all 0.5370, exposed-center 0.6245; narrowest state {"along":8.64,"curvature":0.0880765029020059,"length":1,"route":0,"scale":0.624457127472388,"seconds":7.61411417643229}
+Largest exposed neck-start width step 0.14732 · {"along":220.0,"length":6,"route":0,"seconds":4.69511054144965}
+ERROR: bend compression joins the exposed body without a width step
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_neck_shoulder.gd:58)

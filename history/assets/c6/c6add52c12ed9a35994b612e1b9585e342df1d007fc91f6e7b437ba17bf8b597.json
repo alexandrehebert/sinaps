@@ -1,0 +1,13 @@
+{
+  "generator": "built-in image_gen",
+  "sources": {
+    "v1": {
+      "source": "source-v1.png",
+      "prompt": "prompt-v1.txt",
+      "original_tool_output": "/Users/axoune/.codex/generated_images/01a22591-9b6b-79a3-bf59-6f106d49956e/exec-4de4c178-29c8-41a8-84a4-a7567a6301b1.png",
+      "sha256": "c09c3e911a59d380faa8cd2abe71465fd6d89a52a7da076d68b9cbdb2b70a6eb"
+    }
+  },
+  "selected_source": "v1",
+  "body_bounds": "layout-v1.json; manual pixel rectangles reviewed on 4\u00d7 nearest-neighbour contact sheets; artistic approval pending"
+}

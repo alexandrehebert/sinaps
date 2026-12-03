@@ -1,0 +1,50 @@
+{
+	"cases": [
+		{
+			"changed_head_pixels": 17,
+			"changed_outside_posterior_range": 0,
+			"changed_without_body_coverage": 0,
+			"composed_alpha_changes": 0,
+			"length": 1,
+			"route": 0,
+			"seconds": 15.1
+		},
+		{
+			"changed_head_pixels": 18,
+			"changed_outside_posterior_range": 0,
+			"changed_without_body_coverage": 0,
+			"composed_alpha_changes": 0,
+			"length": 1,
+			"route": 2,
+			"seconds": 2.75
+		},
+		{
+			"changed_head_pixels": 12,
+			"changed_outside_posterior_range": 0,
+			"changed_without_body_coverage": 0,
+			"composed_alpha_changes": 0,
+			"length": 3,
+			"route": 0,
+			"seconds": 14.0
+		},
+		{
+			"changed_head_pixels": 12,
+			"changed_outside_posterior_range": 0,
+			"changed_without_body_coverage": 0,
+			"composed_alpha_changes": 0,
+			"length": 6,
+			"route": 0,
+			"seconds": 12.025
+		},
+		{
+			"changed_head_pixels": 0,
+			"changed_outside_posterior_range": 0,
+			"changed_without_body_coverage": 0,
+			"composed_alpha_changes": 0,
+			"length": 3,
+			"route": 0,
+			"seconds": 0.0
+		}
+	],
+	"failures": []
+}

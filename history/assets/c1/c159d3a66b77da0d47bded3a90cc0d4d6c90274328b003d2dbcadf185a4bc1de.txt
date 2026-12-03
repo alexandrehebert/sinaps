@@ -1,0 +1,406 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.ddQKv9
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] configure (res://presentation/charlie2d/head_led_rig.gd:82)
+       [2] _ready (res://presentation/charlie_map_arena.gd:38)
+       [3] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [4] _ready (res://presentation/web_review.gd:68)
+       [5] _ready (res://presentation/charlie_map_review.gd:23)
+       [6] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] gameplay_green_mean (res://presentation/charlie2d/head_led_view_finish.gd:42)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:104)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] drawn_east (res://presentation/charlie2d/head_led_view_finish.gd:9)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Condition "buffer_size == 0" is true. Returning: ERR_INVALID_PARAMETER
+   at: _load_from_buffer (core/io/image.cpp:4536)
+   GDScript backtrace (most recent call first):
+       [0] _image (res://presentation/charlie2d/head_led_rig.gd:97)
+       [1] _load_views (res://presentation/charlie2d/head_led_rig.gd:106)
+       [2] configure (res://presentation/charlie2d/head_led_rig.gd:92)
+       [3] _ready (res://presentation/charlie_map_arena.gd:38)
+       [4] set_motion_mode (res://presentation/charlie_map_review.gd:87)
+       [5] _ready (res://presentation/web_review.gd:68)
+       [6] _ready (res://presentation/charlie_map_review.gd:23)
+       [7] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+ERROR: Web review resource failure: ["Cannot load res://art/exports/arena-review-v4/charlie-east-finish-v1.png", "Cannot load res://art/exports/snake-rig-v7/view-030-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-060-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-090-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-105-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-120-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-135-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-150-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-180-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-195-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-210-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-240-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-255-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-270-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-300-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-330-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-360-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-390-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-420-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-450-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-465-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-480-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-495-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-510-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-540-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-570-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-585-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-600-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-615-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-630-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-660-closed.png", "Cannot load res://art/exports/snake-rig-v7/view-690-closed.png"]
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _ready (res://presentation/web_review.gd:75)
+       [1] _ready (res://presentation/charlie_map_review.gd:23)
+       [2] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:18)
+FAIL isolated map resourcepack
+ERROR: raw runtime file res://art/previews/round-01/a-twilight-v1.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:32)
+ERROR: raw runtime file res://art/source/round-26-snake-heads/turnaround-24-v1.png
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:32)
+ERROR: packaged map all resources load
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:32)
+ERROR: head view family loaded frompack
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] run (/Users/axoune/Projects/axoon/sinaps/epsilon/tools/charlie_map_pack_probe.gd:32)
+WARNING: 1 RID of type "CanvasItem" was leaked.
+   at: _free_rids (servers/rendering/renderer_canvas_cull.cpp:2690)
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+   at: cleanup (core/object/object.cpp:2663)
+ERROR: 3 RID allocations of type 'PN13RendererDummy14TextureStorage12DummyTextureE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced22ShapedTextDataAdvancedE' were leaked at exit.
+ERROR: 1 RID allocations of type 'PN18TextServerAdvanced12FontAdvancedE' were leaked at exit.

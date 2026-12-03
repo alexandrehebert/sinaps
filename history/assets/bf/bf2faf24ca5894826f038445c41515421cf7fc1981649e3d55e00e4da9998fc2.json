@@ -1,0 +1,74 @@
+{
+  "status": "pass",
+  "pngs": [
+    {
+      "path": "epsilon/art/source/round-61-bandana-study/assembled-cloth-v1.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "204f1d4b3d3d5e1f34786bc6d1b9416c7def774f0763586968a242f58ac20d51"
+    },
+    {
+      "path": "epsilon/art/source/round-61-bandana-study/assembled-cloth-v2.png",
+      "dimensions": [
+        1774,
+        887
+      ],
+      "sha256": "7ba62a25d17b916aefb5cecdf7cd90b29a3a2302f64907296ac57cc640cf5298"
+    },
+    {
+      "path": "epsilon/art/source/round-61-bandana-study/user-north-bend-v1.png",
+      "dimensions": [
+        420,
+        380
+      ],
+      "sha256": "cf03976bd442e032d2ac5b0dc333dc2484915fb239cb6ef0e99cb32d54926ac8"
+    },
+    {
+      "path": "epsilon/art/source/round-61-bandana-study/user-north-straight-v1.png",
+      "dimensions": [
+        404,
+        394
+      ],
+      "sha256": "9d1dd27f02f83f09f15ee1d0d555cb12a0fcc3b241195cef0ce6aeead5363a30"
+    },
+    {
+      "path": "epsilon/art/previews/round-61-bandana-study/readability-nearest4x-v2.png",
+      "dimensions": [
+        768,
+        384
+      ],
+      "sha256": "832444456a06f482666485377ece390d0d7875485db7ce7ca823b04cf4511883"
+    },
+    {
+      "path": "epsilon/art/previews/round-61-bandana-study/readability-thumbnail-v2.png",
+      "dimensions": [
+        192,
+        96
+      ],
+      "sha256": "dd0fe4d4fd2c4a7347f938003684d278b6f4cc54013b1edd95469470da86f13c"
+    }
+  ],
+  "source_manifest_hashes_match": true,
+  "protected_runtime_file_count": 1537,
+  "changed_runtime_files": [],
+  "thumbnail_readback": {
+    "enlarged_dimensions": [
+      768,
+      384
+    ],
+    "limits": "Approximate small-size concept readability only. Not registered game art, a native engine capture, exact pixel identity or motion evidence.",
+    "method": "Nearest-neighbor whole-board resizing, with exact decoded PNG readback.",
+    "original_dimensions": [
+      1774,
+      887
+    ],
+    "status": "pass",
+    "thumbnail_dimensions": [
+      192,
+      96
+    ]
+  },
+  "limits": "Static concept integrity/readability only. No registered native scene, motion, other directions, Web/phone test or artistic acceptance."
+}

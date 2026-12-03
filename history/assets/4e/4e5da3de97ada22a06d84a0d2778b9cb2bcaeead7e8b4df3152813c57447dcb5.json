@@ -1,0 +1,21 @@
+{
+  "artistic_modifications" : false,
+  "codec" : "H.264",
+  "color_input" : "sRGB BGRA",
+  "compression" : "lossy H.264; native source PNGs retained",
+  "container" : "MP4",
+  "expected_duration_seconds" : 10.666666666666666,
+  "first_source" : "0000.png",
+  "fps" : 24,
+  "frame_count" : 256,
+  "height" : 764,
+  "last_source" : "0255.png",
+  "proof_image" : "motion-v2.proof.png",
+  "proof_method" : "First frame independently decoded from completed MP4 by AVAssetImageGenerator",
+  "readback_duration_seconds" : 10.666666666666666,
+  "readback_fps" : 24,
+  "resized" : false,
+  "source_directory" : "\/tmp\/sinaps-motion-verified-v2",
+  "status" : "encoded_and_read_back",
+  "width" : 744
+}

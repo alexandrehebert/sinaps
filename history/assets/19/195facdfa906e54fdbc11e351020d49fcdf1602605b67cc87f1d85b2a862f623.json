@@ -1,0 +1,173 @@
+{
+  "passed": true,
+  "unchanged_runtime": {
+    "epsilon/presentation/charlie2d/head_led_bandana.gd": true,
+    "epsilon/presentation/charlie2d/head_led_bandana_hem.gdshader": true,
+    "epsilon/presentation/charlie2d/head_led_rig.gd": true,
+    "epsilon/presentation/charlie_map_review.gd": true,
+    "epsilon/presentation/charlie_map_arena.gd": true,
+    "epsilon/export_presets.cfg": true
+  },
+  "png_files": [
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/all32-concepts-native-density-v2.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "96183118a5757def5b4c229c05924dd2b79e0889da086c9014d4bf349a8ffbec"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/masters-01-native-density-v2.png",
+      "width": 768,
+      "height": 384,
+      "sha256": "d7d27ad8e67390c2a220838d3008cdac5371ecd42ed8aaa93885fefa5a593067"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/masters-01-nearest2x-v2.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "2bcaa4dc1dfe471acb0b81db1a53750d5245a13ce3154b9e7739ee77b7545625"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/masters-02-native-density-v2.png",
+      "width": 768,
+      "height": 384,
+      "sha256": "09d30c992f63bf2b38262580307f2b8bbfdabfdbe3042aa4722410e7a210ba67"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/masters-02-nearest2x-v2.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "afe71b25b3bc61cb9656da79ce8a96f47f4ccbef6eaaf810caa00089557fe9b2"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/masters-03-native-density-v2.png",
+      "width": 768,
+      "height": 384,
+      "sha256": "29a76c8edc593d51ca93e30cd3f43eb0b6da810536602227ff3961f615ed9ddc"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/masters-03-nearest2x-v2.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "f126ffa3019dc5a485773ff341b5f905b7d094e9d0866ab266d7e55092af003b"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/masters-04-native-density-v2.png",
+      "width": 768,
+      "height": 384,
+      "sha256": "fec143742929c7785d8780652acc039850ae761a51914176394c454f5e8996b1"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/masters-04-nearest2x-v2.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "6a7f7bfec207bf039fe2351900562cc851b1fc5cde1bf94e000fcac19ddbb58b"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/overview-native-density-v2.png",
+      "width": 768,
+      "height": 384,
+      "sha256": "0128972e2eaedf02f16a4c27a970c7072f4f2c33d53488ac6dba6209fda7c00e"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/overview-nearest2x-v2.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "9b2a89ba280cd8b94b859416e8d1467fb78f2243d31e767ea8e652eda524dd3c"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/placement-options-native-v1.png",
+      "width": 768,
+      "height": 384,
+      "sha256": "8ae5ce1aca51a6685f016b3c7dfbb26e5661d6a225b8d015e8166eb26206f7f1"
+    },
+    {
+      "path": "epsilon/art/previews/round-59-bandana-masters/placement-options-nearest2x-v1.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "95b25f6c401bc9b90d664d395633e114cf4b06f6eaf92f71f94e009eab7949ed"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/assembled-masters-01-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "6302f8a9f1458bf5531f61748e39517ee89aff66d185e10e173df829f2738b00"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/assembled-masters-02-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "056713fa75f43194bd211f813853510399c448fec3287803de5b01d9128255ed"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/assembled-masters-03-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "9b7b410909f60a984cb1de63b64cb4a57c7ee3cdd75bead5e35eb9ec86b31401"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/assembled-masters-03-v2.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "251a30b811355fefdbfb11c1a2febec4cc30469ba3450dba217365a0a3ae8f60"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/assembled-masters-04-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "fe491dded340a597197b061f4f6e7cfff8ee6741b67a3d99c15d19b07bc9ab86"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/assembled-overview-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "0d930fc6090eeda0a87a43bfa4b28e6fedc847303cd7ed1f5f914633e49075e5"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/bare-masters-01.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "54d14308eb77139d4cce7602acb358e62b3d814a15a3889b2476625a023ca150"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/bare-masters-02.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "491ed9aa5f8f6f62d685af90b85e7a3ba9d91a67e6cc074df4e646bc2052e99f"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/bare-masters-03.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "42e2208294a63374a95e5de337be0a9975ba0b9a9239b2389619f4dca4ad96c4"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/bare-masters-04.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "fa440c6846bba5416cb16d7ef73a7ce0e5731c7b4fabc6eee7c87064bde98e0f"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/bare-overview-eight.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "039dceb9cfeac7d908ba3c716402d141b54d849d85280471152b4389d5f41923"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/bare-placement-options.png",
+      "width": 1536,
+      "height": 768,
+      "sha256": "017a131388becbc3ba940952361df713890871a1e2ad2c27fb63a9a1e28d16b0"
+    },
+    {
+      "path": "epsilon/art/source/round-59-bandana-masters/placement-options-v1.png",
+      "width": 1774,
+      "height": 887,
+      "sha256": "a910b895d29721e52a9ba78edeff3a5970e0f4dc4d02f2cf74ac1903e8756da3"
+    }
+  ],
+  "expected_direction_slots": 32,
+  "overview_poses": 8,
+  "placement_option_poses": 8,
+  "limits": "File/provenance and static visual concept checks only. No exact head pixels, measured yaw, cloth registration, continuous motion, gameplay or platform acceptance."
+}

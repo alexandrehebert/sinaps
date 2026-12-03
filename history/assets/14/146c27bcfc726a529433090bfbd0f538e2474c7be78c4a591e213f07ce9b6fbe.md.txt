@@ -1,0 +1,10 @@
+# Charlie soft tail review
+
+This directory contains the separate soft-tail iteration referenced by the current Epsilon design guides. Its source geometry, native captures and test reports are prepared by the parallel tail task. This navigation page restores those documentation links while that delivery is in progress; it does not declare the tail approved.
+
+- [Native map view](map-clean-after-v3.png)
+- [Before/after artwork comparison](reference-before-after-v3.png)
+- [Tail heading review](tail-headings-after-v3.png)
+- [Tail checks](review-checks-v3.json)
+
+Shadow intensity and pixel treatment have their own [shared map-shadow contract](../round-54-charlie-shadow-style/README.md). Refer to the tail task’s eventual history entry for its complete verification and acceptance status.

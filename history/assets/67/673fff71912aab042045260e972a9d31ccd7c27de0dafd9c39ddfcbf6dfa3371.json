@@ -1,0 +1,39 @@
+{
+	"comparisons": [
+		{
+			"all_changes_bounds": [
+				348,
+				487,
+				413,
+				522
+			],
+			"all_map_changed_pixels": 980,
+			"garment_region_changed_pixels": 0,
+			"route": 0
+		},
+		{
+			"all_changes_bounds": [
+				234,
+				487,
+				299,
+				522
+			],
+			"all_map_changed_pixels": 975,
+			"garment_region_changed_pixels": 0,
+			"route": 1
+		},
+		{
+			"all_changes_bounds": [
+				252,
+				489,
+				312,
+				522
+			],
+			"all_map_changed_pixels": 769,
+			"garment_region_changed_pixels": 0,
+			"route": 2
+		}
+	],
+	"limit": "The complete maps can differ due to concurrent tail-motion work. This check compares dressed/bare garment regions only; the complete16-heading atlas is separately byte-identical.",
+	"passed": true
+}

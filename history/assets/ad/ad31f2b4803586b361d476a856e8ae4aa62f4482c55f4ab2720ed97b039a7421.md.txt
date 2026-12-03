@@ -1,0 +1,70 @@
+# Foxtrot prototype plan
+
+## First slice implemented
+
+- New original Moonwell visual target, eight-direction expression study, and arena plate. Exact ImageGen prompts and raw outputs are preserved, and the runtime plate is registered to the gameplay grid.
+- Playable board with keyboard steering, grid collision, fruit, growth, restart, pause and a deterministic replay.
+- Original Charlie pixel artwork on a flexible neck, body and tail, with one coral wrap fitted to the neck and a ground shadow derived from the same moving pose.
+- Captured at 480 × 300 with a full-board replay, matched bare and dressed stills, and all eight heading sectors. Artistic approval, Web export and physical-device checks remain open.
+
+## Next art decisions
+
+1. Compare the native movement and directional strip to the original Foxtrot concepts. Retouch the eye, muzzle, cream scutes or bandana where the close-up changes character between adjacent poses.
+2. Review both turn senses, the shortest intended play length, and the first growth in native pixels. Check scale pattern stability and the cream connection before adding stronger secondary motion.
+3. If the shapes pass review, try one local lantern light reacting to Charlie’s distance. Compare color separation and pixel edges at normal game size.
+4. Verify browser and phone presentation and controls before choosing any platform or renderer change.
+
+## Painted turnaround and feeding revision
+
+- The original Foxtrot turnaround now provides the registered runtime head and cloth layers. The original concept supplies the body scale and cream-scute paint.
+- The display raises Charlie’s neck at rest, lowers the muzzle onto approved fruit pickups, and lifts it again through recovery. Grid timing stays authoritative.
+- Use the new native direction strip and raised-to-contact sequence for artistic review. Evaluate face transitions and the painted-to-flexible neck join at normal speed.
+
+## Throat wrap on the original artwork
+
+The original twelve-second replay is the visual reference for this fit. The default scene restores its head drawings, scale paint and travel posture, and uses the shared fruit plunge. The curved wrap follows the fitted throat edges. One triangle and one opposed knot pass behind the neck according to the view. The [fit decision](../docs/decisions/0007-foxtrot-throat-wrap.md) records the drawing order and attachment.
+The full replay checks tight bends beyond the two paired review clips. The final hem draws as small facets so it stays visible on those bends.
+
+## Flank drape on the original artwork
+
+The narrow throat hem uses muted colors across the top of the neck. The folded triangle extends down the selected flank from behind the jaw, with a broader trailing edge and a smaller knot on the opposite side. Review the original Moonwell turn at quarter speed and check where each part passes behind the neck.
+
+## Neutral B on the grid
+
+- Implemented a turn gallery based on the selected six-pose reference. Five cells
+  advance along one orthogonal rail for each of the eight quarter turns. The head
+  looks into the turn and the corners round off within their tiles.
+- The gold bandana has separate right-flank and left-flank attachments on the
+  fitted neck. The near layer reveals the fabric as it comes into view while
+  the head and body can cover the far layer.
+- Review the native slow-motion reel for head posture, direction changes and
+  bandana occlusion. The gallery keeps the tail on the rail. Tail slingshot
+  motion and changing expressions are later animation studies.
+
+## Neutral B reference paint and jaw fit
+
+- The body now uses the approved pose's painted green and gold scales and white
+  scutes. The texture follows the same five-cell rail around each corner.
+- The wrap sits behind the lower jaw. Its wider drape and visible knot ends
+  extend from their original opposing flanks.
+- Review the matched-scale profile and updated slow-motion reel for art approval.
+
+## Neutral B exact pose review
+
+- Transferred all six approved poses at their original screenshot pixel pitch.
+  The fitted bandana, head, outline and contact shadow are part of each source
+  cel. The player pairs it with the original floor pixels.
+- Verified the six native Godot frames against the full source panel interiors.
+  The six cels cover the illustrated east-to-south turn.
+
+## Neutral B chronological turn reference
+
+- Added a frame-by-frame reference for all eight legal quarter turns. Each next
+  pose advances the previous one by one native pixel along the same five-cell
+  rail.
+- Registered the source-painted head, knot and drape at game scale. The other
+  head angles and the in-between views are derived artwork. Each bandana piece
+  keeps its own attachment and projects from that attachment as the neck turns.
+- Exported the native chronological sheets, attachment diagnostics and frame index
+  for visual review. The six exact screenshot poses remain available at 1× in
+  the keyframe player.

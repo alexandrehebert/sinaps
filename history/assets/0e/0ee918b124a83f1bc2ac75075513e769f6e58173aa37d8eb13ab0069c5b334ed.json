@@ -1,0 +1,31 @@
+{
+	"bib_crop": [
+		18,
+		42,
+		28,
+		55
+	],
+	"bib_tip": [
+		23.5,
+		96.5
+	],
+	"bow_crop": [
+		14,
+		36,
+		20,
+		19
+	],
+	"collar_origin": [
+		31.5,
+		70.2
+	],
+	"gold_pixels": 76,
+	"knot_origin": [
+		26.55,
+		51.75
+	],
+	"method": "Exact collar+tip1 union retains broad triangular bib; tip0 is the upper tied flap. Crops only; no resampling, recoloring or generated replacement paint.",
+	"recomposition_exact": true,
+	"source": "res://art/exports/snake-rig-v2/",
+	"source_master_sha256": "faf81df6cef17eebb9a523922affd9e540b44fda5c3b6e80a629610b029c3ff0"
+}

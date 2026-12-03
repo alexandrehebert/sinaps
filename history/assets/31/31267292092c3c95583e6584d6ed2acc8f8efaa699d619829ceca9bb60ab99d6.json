@@ -1,0 +1,892 @@
+{
+	"average_rgb_distance_after": 0.00962588713446166,
+	"average_rgb_distance_before": 0.0641649526078254,
+	"limits": "CPU prediction of shader green-only multiplicative calibration with channel clamping, using source-green classification. Excludes rear-skull body feather, crown UV stretch, compositing and all-angle art approval. Native final feature/alpha tests belong to independent integration reviewer. Includes omittedview255 for source-complete statistics; runtime selector still excludes it.",
+	"old_approved_east": {
+		"mean_rgb_distance": 0.0900992825627327,
+		"runtime_old_size": [
+			64,
+			43
+		],
+		"source_mean": [
+			0.321812331676483,
+			0.452034592628479,
+			0.255129247903824
+		]
+	},
+	"passed": true,
+	"reference_region": "[P: (1360, 408), S: (60, 39)]",
+	"target_green_mean": [
+		0.372993946075439,
+		0.504853010177612,
+		0.307172864675522
+	],
+	"view_count": 32,
+	"views": [
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				1.0007529258728,
+				1.12171983718872,
+				1.11122190952301
+			],
+			"id": "e",
+			"mean_rgb_distance_after": 0.0108819762244821,
+			"mean_rgb_distance_before": 0.0725435167551041,
+			"predicted_green_mean_after": [
+				0.372944265604019,
+				0.495366007089615,
+				0.301842600107193
+			],
+			"runtime_size": [
+				64,
+				39
+			],
+			"sample_count": 1094,
+			"source": "res://art/source/round-26-snake-heads/turnaround-24-v1.png#frame0",
+			"source_green_mean": [
+				0.372663885354996,
+				0.441613972187042,
+				0.271630257368088
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.971234381198883,
+				1.09867084026337,
+				1.08896422386169
+			],
+			"id": "view-030",
+			"mean_rgb_distance_after": 0.00921615213155746,
+			"mean_rgb_distance_before": 0.0614408478140831,
+			"predicted_green_mean_after": [
+				0.374952554702759,
+				0.496975600719452,
+				0.302808493375778
+			],
+			"runtime_size": [
+				62,
+				40
+			],
+			"sample_count": 1160,
+			"source": "res://art/exports/snake-rig-v7/view-030-closed.png",
+			"source_green_mean": [
+				0.386058926582336,
+				0.452343434095383,
+				0.278069108724594
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.95618748664856,
+				1.0850738286972,
+				1.06332767009735
+			],
+			"id": "view-060",
+			"mean_rgb_distance_after": 0.00818017870187759,
+			"mean_rgb_distance_before": 0.0545368045568466,
+			"predicted_green_mean_after": [
+				0.37603372335434,
+				0.497963398694992,
+				0.303977817296982
+			],
+			"runtime_size": [
+				60,
+				49
+			],
+			"sample_count": 1371,
+			"source": "res://art/exports/snake-rig-v7/view-060-closed.png",
+			"source_green_mean": [
+				0.393264412879944,
+				0.458921074867249,
+				0.285874307155609
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.915153801441193,
+				1.07093024253845,
+				1.03704512119293
+			],
+			"id": "view-090",
+			"mean_rgb_distance_after": 0.00873000454157591,
+			"mean_rgb_distance_before": 0.0581997260451317,
+			"predicted_green_mean_after": [
+				0.379197835922241,
+				0.499020308256149,
+				0.305248200893402
+			],
+			"runtime_size": [
+				58,
+				50
+			],
+			"sample_count": 1366,
+			"source": "res://art/exports/snake-rig-v7/view-090-closed.png",
+			"source_green_mean": [
+				0.414354413747787,
+				0.465969145298004,
+				0.294344574213028
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.92903345823288,
+				1.06241059303284,
+				1.05185925960541
+			],
+			"id": "view-105",
+			"mean_rgb_distance_after": 0.00773531012237072,
+			"mean_rgb_distance_before": 0.0515657141804695,
+			"predicted_green_mean_after": [
+				0.378090351819992,
+				0.499672383069992,
+				0.304522812366486
+			],
+			"runtime_size": [
+				58,
+				56
+			],
+			"sample_count": 1593,
+			"source": "res://art/exports/snake-rig-v7/view-105-closed.png",
+			"source_green_mean": [
+				0.406972080469131,
+				0.470320135354996,
+				0.289509624242783
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.908359885215759,
+				1.0641074180603,
+				1.03459095954895
+			],
+			"id": "view-120",
+			"mean_rgb_distance_after": 0.00878444779664278,
+			"mean_rgb_distance_before": 0.0585610121488571,
+			"predicted_green_mean_after": [
+				0.379754513502121,
+				0.499541521072388,
+				0.305370271205902
+			],
+			"runtime_size": [
+				53,
+				57
+			],
+			"sample_count": 1549,
+			"source": "res://art/exports/snake-rig-v7/view-120-closed.png",
+			"source_green_mean": [
+				0.418066471815109,
+				0.469447076320648,
+				0.295161217451096
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.907819211483002,
+				1.04208946228027,
+				1.03351259231567
+			],
+			"id": "view-135",
+			"mean_rgb_distance_after": 0.00788234453648329,
+			"mean_rgb_distance_before": 0.0525512062013149,
+			"predicted_green_mean_after": [
+				0.379799127578735,
+				0.501280128955841,
+				0.305424898862839
+			],
+			"runtime_size": [
+				48,
+				57
+			],
+			"sample_count": 1495,
+			"source": "res://art/exports/snake-rig-v7/view-135-closed.png",
+			"source_green_mean": [
+				0.418364763259888,
+				0.481033623218536,
+				0.295521467924118
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.918622374534607,
+				1.04863929748535,
+				1.0430246591568
+			],
+			"id": "view-150",
+			"mean_rgb_distance_after": 0.00753812305629253,
+			"mean_rgb_distance_before": 0.0502513609826565,
+			"predicted_green_mean_after": [
+				0.378917992115021,
+				0.500754177570343,
+				0.304952830076218
+			],
+			"runtime_size": [
+				43,
+				56
+			],
+			"sample_count": 1302,
+			"source": "res://art/exports/snake-rig-v7/view-150-closed.png",
+			"source_green_mean": [
+				0.412484526634216,
+				0.477527588605881,
+				0.292373716831207
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.927133202552795,
+				1.05520629882812,
+				1.04725420475006
+			],
+			"id": "view-180",
+			"mean_rgb_distance_after": 0.00739852339029312,
+			"mean_rgb_distance_before": 0.049323845654726,
+			"predicted_green_mean_after": [
+				0.378240257501602,
+				0.50023478269577,
+				0.304746687412262
+			],
+			"runtime_size": [
+				42,
+				56
+			],
+			"sample_count": 1265,
+			"source": "res://art/exports/snake-rig-v7/view-180-closed.png",
+			"source_green_mean": [
+				0.407967180013657,
+				0.474063277244568,
+				0.290995508432388
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.922771275043488,
+				1.07878339290619,
+				1.04765641689301
+			],
+			"id": "view-195",
+			"mean_rgb_distance_after": 0.00886075012385845,
+			"mean_rgb_distance_before": 0.0590704903006554,
+			"predicted_green_mean_after": [
+				0.378584891557693,
+				0.498428881168365,
+				0.304726481437683
+			],
+			"runtime_size": [
+				46,
+				56
+			],
+			"sample_count": 1419,
+			"source": "res://art/exports/snake-rig-v7/view-195-closed.png",
+			"source_green_mean": [
+				0.410269975662231,
+				0.462029218673706,
+				0.29086509346962
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.925054132938385,
+				1.05263614654541,
+				1.04221761226654
+			],
+			"id": "view-210",
+			"mean_rgb_distance_after": 0.00731590902432799,
+			"mean_rgb_distance_before": 0.048773318529129,
+			"predicted_green_mean_after": [
+				0.378403812646866,
+				0.500437021255493,
+				0.304992288351059
+			],
+			"runtime_size": [
+				46,
+				56
+			],
+			"sample_count": 1394,
+			"source": "res://art/exports/snake-rig-v7/view-210-closed.png",
+			"source_green_mean": [
+				0.409061551094055,
+				0.475413113832474,
+				0.292638182640076
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.931225836277008,
+				1.06038331985474,
+				1.0406357049942
+			],
+			"id": "view-240",
+			"mean_rgb_distance_after": 0.00734235998243093,
+			"mean_rgb_distance_before": 0.048947986215353,
+			"predicted_green_mean_after": [
+				0.377919137477875,
+				0.499829888343811,
+				0.305070251226425
+			],
+			"runtime_size": [
+				55,
+				57
+			],
+			"sample_count": 1601,
+			"source": "res://art/exports/snake-rig-v7/view-240-closed.png",
+			"source_green_mean": [
+				0.405829966068268,
+				0.471367448568344,
+				0.293157935142517
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.917500913143158,
+				1.07192695140839,
+				1.03924059867859
+			],
+			"id": "view-255",
+			"mean_rgb_distance_after": 0.0086726313456893,
+			"mean_rgb_distance_before": 0.0578152313828468,
+			"predicted_green_mean_after": [
+				0.379007279872894,
+				0.498943895101547,
+				0.305138975381851
+			],
+			"runtime_size": [
+				54,
+				58
+			],
+			"sample_count": 1599,
+			"source": "res://art/exports/snake-rig-v7/view-255-closed.png",
+			"source_green_mean": [
+				0.413087278604507,
+				0.46546533703804,
+				0.293617904186249
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.95248419046402,
+				1.08019471168518,
+				1.05603718757629
+			],
+			"id": "view-270",
+			"mean_rgb_distance_after": 0.00785592943429947,
+			"mean_rgb_distance_before": 0.0523746088147163,
+			"predicted_green_mean_after": [
+				0.376306176185608,
+				0.498324513435364,
+				0.304322689771652
+			],
+			"runtime_size": [
+				58,
+				49
+			],
+			"sample_count": 1381,
+			"source": "res://art/exports/snake-rig-v7/view-270-closed.png",
+			"source_green_mean": [
+				0.395079255104065,
+				0.461328238248825,
+				0.288174629211426
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.948843002319336,
+				1.07830667495728,
+				1.0609827041626
+			],
+			"id": "view-300",
+			"mean_rgb_distance_after": 0.00794670544564724,
+			"mean_rgb_distance_before": 0.0529809594154358,
+			"predicted_green_mean_after": [
+				0.376576542854309,
+				0.498465090990067,
+				0.304089099168777
+			],
+			"runtime_size": [
+				60,
+				39
+			],
+			"sample_count": 1155,
+			"source": "res://art/exports/snake-rig-v7/view-300-closed.png",
+			"source_green_mean": [
+				0.396880060434341,
+				0.462266474962234,
+				0.286610215902328
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.991847157478333,
+				1.11269867420197,
+				1.08846092224121
+			],
+			"id": "view-330",
+			"mean_rgb_distance_after": 0.00988741870969534,
+			"mean_rgb_distance_before": 0.0659114867448807,
+			"predicted_green_mean_after": [
+				0.373535841703415,
+				0.495986789464951,
+				0.302830338478088
+			],
+			"runtime_size": [
+				62,
+				37
+			],
+			"sample_count": 1071,
+			"source": "res://art/exports/snake-rig-v7/view-330-closed.png",
+			"source_green_mean": [
+				0.376606196165085,
+				0.445752203464508,
+				0.278218239545822
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.986581444740295,
+				1.11241972446442,
+				1.08411335945129
+			],
+			"id": "view-360",
+			"mean_rgb_distance_after": 0.00981236062943935,
+			"mean_rgb_distance_before": 0.0654102861881256,
+			"predicted_green_mean_after": [
+				0.373891204595566,
+				0.496005982160568,
+				0.303024679422379
+			],
+			"runtime_size": [
+				64,
+				38
+			],
+			"sample_count": 1105,
+			"source": "res://art/exports/snake-rig-v7/view-360-closed.png",
+			"source_green_mean": [
+				0.378976672887802,
+				0.445881396532059,
+				0.279513120651245
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.983149886131287,
+				1.11167526245117,
+				1.08918452262878
+			],
+			"id": "view-390",
+			"mean_rgb_distance_after": 0.00988832116127014,
+			"mean_rgb_distance_before": 0.0659151002764702,
+			"predicted_green_mean_after": [
+				0.374124974012375,
+				0.496057897806168,
+				0.30279728770256
+			],
+			"runtime_size": [
+				62,
+				43
+			],
+			"sample_count": 1275,
+			"source": "res://art/exports/snake-rig-v7/view-390-closed.png",
+			"source_green_mean": [
+				0.38053759932518,
+				0.446226537227631,
+				0.278003871440887
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				1.0049877166748,
+				1.12588369846344,
+				1.08860552310944
+			],
+			"id": "view-420",
+			"mean_rgb_distance_after": 0.0106992851942778,
+			"mean_rgb_distance_before": 0.0713206380605698,
+			"predicted_green_mean_after": [
+				0.37266680598259,
+				0.495083421468735,
+				0.302822828292847
+			],
+			"runtime_size": [
+				60,
+				48
+			],
+			"sample_count": 1499,
+			"source": "res://art/exports/snake-rig-v7/view-420-closed.png",
+			"source_green_mean": [
+				0.370818018913269,
+				0.43972972035408,
+				0.278175354003906
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				1.0283807516098,
+				1.1406466960907,
+				1.08444666862488
+			],
+			"id": "view-450",
+			"mean_rgb_distance_after": 0.0116724111139774,
+			"mean_rgb_distance_before": 0.0778030976653099,
+			"predicted_green_mean_after": [
+				0.371185153722763,
+				0.494099974632263,
+				0.303008049726486
+			],
+			"runtime_size": [
+				58,
+				57
+			],
+			"sample_count": 1851,
+			"source": "res://art/exports/snake-rig-v7/view-450-closed.png",
+			"source_green_mean": [
+				0.360942393541336,
+				0.433176696300507,
+				0.279413402080536
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.981993675231934,
+				1.13201248645782,
+				1.07800161838531
+			],
+			"id": "view-465",
+			"mean_rgb_distance_after": 0.0109596783295274,
+			"mean_rgb_distance_before": 0.0730602741241455,
+			"predicted_green_mean_after": [
+				0.374203354120255,
+				0.494672328233719,
+				0.303299158811569
+			],
+			"runtime_size": [
+				55,
+				58
+			],
+			"sample_count": 1941,
+			"source": "res://art/exports/snake-rig-v7/view-465-closed.png",
+			"source_green_mean": [
+				0.381066411733627,
+				0.436985313892365,
+				0.281353980302811
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				1.02890205383301,
+				1.14350247383118,
+				1.08249282836914
+			],
+			"id": "view-480",
+			"mean_rgb_distance_after": 0.0118191177025437,
+			"mean_rgb_distance_before": 0.07878078520298,
+			"predicted_green_mean_after": [
+				0.371152520179749,
+				0.493913292884827,
+				0.303095698356628
+			],
+			"runtime_size": [
+				49,
+				57
+			],
+			"sample_count": 1702,
+			"source": "res://art/exports/snake-rig-v7/view-480-closed.png",
+			"source_green_mean": [
+				0.360728323459625,
+				0.431931525468826,
+				0.279998898506165
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.989450871944427,
+				1.13765501976013,
+				1.07533895969391
+			],
+			"id": "view-495",
+			"mean_rgb_distance_after": 0.0112256426364183,
+			"mean_rgb_distance_before": 0.0748235136270523,
+			"predicted_green_mean_after": [
+				0.373696327209473,
+				0.494296431541443,
+				0.30342048406601
+			],
+			"runtime_size": [
+				51,
+				57
+			],
+			"sample_count": 1751,
+			"source": "res://art/exports/snake-rig-v7/view-495-closed.png",
+			"source_green_mean": [
+				0.377681255340576,
+				0.43448880314827,
+				0.282163560390472
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				1.02745008468628,
+				1.13910150527954,
+				1.07647848129272
+			],
+			"id": "view-510",
+			"mean_rgb_distance_after": 0.0114448945969343,
+			"mean_rgb_distance_before": 0.0762892216444016,
+			"predicted_green_mean_after": [
+				0.371241718530655,
+				0.49420240521431,
+				0.303367614746094
+			],
+			"runtime_size": [
+				44,
+				56
+			],
+			"sample_count": 1643,
+			"source": "res://art/exports/snake-rig-v7/view-510-closed.png",
+			"source_green_mean": [
+				0.361325234174728,
+				0.433853417634964,
+				0.281816512346268
+			]
+		},
+		{
+			"clipped_samples": 1,
+			"green_gain": [
+				1.02139508724213,
+				1.13541221618652,
+				1.07893753051758
+			],
+			"id": "view-540",
+			"mean_rgb_distance_after": 0.0112193925306201,
+			"mean_rgb_distance_before": 0.0746868774294853,
+			"predicted_green_mean_after": [
+				0.371619373559952,
+				0.494429767131805,
+				0.303256064653397
+			],
+			"runtime_size": [
+				47,
+				56
+			],
+			"sample_count": 1760,
+			"source": "res://art/exports/snake-rig-v7/view-540-closed.png",
+			"source_green_mean": [
+				0.36383593082428,
+				0.435477733612061,
+				0.281070530414581
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.978745818138123,
+				1.12768697738647,
+				1.07544946670532
+			],
+			"id": "view-570",
+			"mean_rgb_distance_after": 0.0106782615184784,
+			"mean_rgb_distance_before": 0.071175791323185,
+			"predicted_green_mean_after": [
+				0.37442746758461,
+				0.494961112737656,
+				0.30341511964798
+			],
+			"runtime_size": [
+				49,
+				56
+			],
+			"sample_count": 1698,
+			"source": "res://art/exports/snake-rig-v7/view-570-closed.png",
+			"source_green_mean": [
+				0.382559835910797,
+				0.438918679952621,
+				0.282129883766174
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				1.02395141124725,
+				1.13462936878204,
+				1.07607674598694
+			],
+			"id": "view-585",
+			"mean_rgb_distance_after": 0.0111330710351467,
+			"mean_rgb_distance_before": 0.0742042437195778,
+			"predicted_green_mean_after": [
+				0.371458828449249,
+				0.494496703147888,
+				0.303386628627777
+			],
+			"runtime_size": [
+				52,
+				57
+			],
+			"sample_count": 1833,
+			"source": "res://art/exports/snake-rig-v7/view-585-closed.png",
+			"source_green_mean": [
+				0.362771719694138,
+				0.435823917388916,
+				0.281938761472702
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.978787839412689,
+				1.12751626968384,
+				1.07056593894958
+			],
+			"id": "view-600",
+			"mean_rgb_distance_after": 0.0105889104306698,
+			"mean_rgb_distance_before": 0.0705889686942101,
+			"predicted_green_mean_after": [
+				0.374424308538437,
+				0.494974106550217,
+				0.303639262914658
+			],
+			"runtime_size": [
+				53,
+				57
+			],
+			"sample_count": 1843,
+			"source": "res://art/exports/snake-rig-v7/view-600-closed.png",
+			"source_green_mean": [
+				0.3825404047966,
+				0.43899530172348,
+				0.283626526594162
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				1.02520322799683,
+				1.13835120201111,
+				1.08358478546143
+			],
+			"id": "view-615",
+			"mean_rgb_distance_after": 0.011489856056869,
+			"mean_rgb_distance_before": 0.0765897110104561,
+			"predicted_green_mean_after": [
+				0.371381163597107,
+				0.494251489639282,
+				0.30304691195488
+			],
+			"runtime_size": [
+				58,
+				50
+			],
+			"sample_count": 1636,
+			"source": "res://art/exports/snake-rig-v7/view-615-closed.png",
+			"source_green_mean": [
+				0.362252801656723,
+				0.434182792901993,
+				0.279671370983124
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.994095683097839,
+				1.11658549308777,
+				1.07633817195892
+			],
+			"id": "view-630",
+			"mean_rgb_distance_after": 0.00990042742341757,
+			"mean_rgb_distance_before": 0.065996840596199,
+			"predicted_green_mean_after": [
+				0.373384207487106,
+				0.495718091726303,
+				0.303375571966171
+			],
+			"runtime_size": [
+				58,
+				43
+			],
+			"sample_count": 1255,
+			"source": "res://art/exports/snake-rig-v7/view-630-closed.png",
+			"source_green_mean": [
+				0.37560299038887,
+				0.443959712982178,
+				0.281859189271927
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				1.00024139881134,
+				1.12645554542542,
+				1.09429383277893
+			],
+			"id": "view-660",
+			"mean_rgb_distance_after": 0.0108332987874746,
+			"mean_rgb_distance_before": 0.0722184255719185,
+			"predicted_green_mean_after": [
+				0.372977793216705,
+				0.49504479765892,
+				0.302572965621948
+			],
+			"runtime_size": [
+				60,
+				38
+			],
+			"sample_count": 1042,
+			"source": "res://art/exports/snake-rig-v7/view-660-closed.png",
+			"source_green_mean": [
+				0.372888058423996,
+				0.439472228288651,
+				0.276499688625336
+			]
+		},
+		{
+			"clipped_samples": 0,
+			"green_gain": [
+				0.992384016513824,
+				1.12113606929779,
+				1.08985674381256
+			],
+			"id": "view-690",
+			"mean_rgb_distance_after": 0.0104346945881844,
+			"mean_rgb_distance_before": 0.0695665925741196,
+			"predicted_green_mean_after": [
+				0.373499691486359,
+				0.495406627655029,
+				0.302769124507904
+			],
+			"runtime_size": [
+				62,
+				37
+			],
+			"sample_count": 1016,
+			"source": "res://art/exports/snake-rig-v7/view-690-closed.png",
+			"source_green_mean": [
+				0.376366168260574,
+				0.441879451274872,
+				0.277805030345917
+			]
+		}
+	],
+	"views_improved": 32
+}

@@ -1,0 +1,198 @@
+{
+	"failures": [],
+	"tail_attachment": [
+		{
+			"checked_pixels": 63,
+			"length": 1,
+			"transparent_pixels": 0
+		},
+		{
+			"checked_pixels": 63,
+			"length": 3,
+			"transparent_pixels": 0
+		},
+		{
+			"checked_pixels": 63,
+			"length": 6,
+			"transparent_pixels": 0
+		}
+	],
+	"transitions": [
+		{
+			"after_blend": 0.49999519799693,
+			"before_blend": 0.499994556719315,
+			"changed_pixels": 3,
+			"from": "e",
+			"occupied_pixels": 2885,
+			"pixels_changed_by_warp": 1782,
+			"route": 0,
+			"seconds": 2.73111530303955,
+			"to": "se"
+		},
+		{
+			"after_blend": 0.499995440846842,
+			"before_blend": 0.499994541542375,
+			"changed_pixels": 1,
+			"from": "se",
+			"occupied_pixels": 3532,
+			"pixels_changed_by_warp": 1982,
+			"route": 0,
+			"seconds": 3.01082332611084,
+			"to": "s"
+		},
+		{
+			"after_blend": 0.499995285269053,
+			"before_blend": 0.499991509698552,
+			"changed_pixels": 1,
+			"from": "s",
+			"occupied_pixels": 2951,
+			"pixels_changed_by_warp": 1952,
+			"route": 0,
+			"seconds": 5.94528324127197,
+			"to": "sw"
+		},
+		{
+			"after_blend": 0.499993308307486,
+			"before_blend": 0.499994852697953,
+			"changed_pixels": 1,
+			"from": "sw",
+			"occupied_pixels": 3283,
+			"pixels_changed_by_warp": 1546,
+			"route": 0,
+			"seconds": 6.22499210357666,
+			"to": "w"
+		},
+		{
+			"after_blend": 0.499995308043898,
+			"before_blend": 0.499991486923707,
+			"changed_pixels": 1,
+			"from": "w",
+			"occupied_pixels": 2665,
+			"pixels_changed_by_warp": 1528,
+			"route": 0,
+			"seconds": 10.4927864456177,
+			"to": "nw"
+		},
+		{
+			"after_blend": 0.499993786428275,
+			"before_blend": 0.499995285269053,
+			"changed_pixels": 1,
+			"from": "nw",
+			"occupied_pixels": 3282,
+			"pixels_changed_by_warp": 1575,
+			"route": 0,
+			"seconds": 10.7724935531616,
+			"to": "n"
+		},
+		{
+			"after_blend": 0.499993403177514,
+			"before_blend": 0.49999817292251,
+			"changed_pixels": 0,
+			"from": "n",
+			"occupied_pixels": 2928,
+			"pixels_changed_by_warp": 1843,
+			"route": 0,
+			"seconds": 13.7069591903687,
+			"to": "ne"
+		},
+		{
+			"after_blend": 0.499998199486873,
+			"before_blend": 0.49999371812261,
+			"changed_pixels": 1,
+			"from": "ne",
+			"occupied_pixels": 3323,
+			"pixels_changed_by_warp": 1863,
+			"route": 0,
+			"seconds": 13.9866680526733,
+			"to": "e"
+		},
+		{
+			"after_blend": 0.499994116550311,
+			"before_blend": 0.499994044455128,
+			"changed_pixels": 2,
+			"from": "e",
+			"occupied_pixels": 2744,
+			"pixels_changed_by_warp": 1854,
+			"route": 1,
+			"seconds": 2.73111446380615,
+			"to": "ne"
+		},
+		{
+			"after_blend": 0.499994757827925,
+			"before_blend": 0.499995679907237,
+			"changed_pixels": 0,
+			"from": "ne",
+			"occupied_pixels": 3534,
+			"pixels_changed_by_warp": 1631,
+			"route": 1,
+			"seconds": 3.01082248687744,
+			"to": "n"
+		},
+		{
+			"after_blend": 0.499994602250136,
+			"before_blend": 0.49999333108233,
+			"changed_pixels": 1,
+			"from": "n",
+			"occupied_pixels": 2831,
+			"pixels_changed_by_warp": 1738,
+			"route": 1,
+			"seconds": 5.94528324127197,
+			"to": "nw"
+		},
+		{
+			"after_blend": 0.499996040383154,
+			"before_blend": 0.499992120622285,
+			"changed_pixels": 0,
+			"from": "nw",
+			"occupied_pixels": 3372,
+			"pixels_changed_by_warp": 1544,
+			"route": 1,
+			"seconds": 6.22499126434326,
+			"to": "w"
+		},
+		{
+			"after_blend": 0.499997129427676,
+			"before_blend": 0.499991942269652,
+			"changed_pixels": 1,
+			"from": "w",
+			"occupied_pixels": 2777,
+			"pixels_changed_by_warp": 1651,
+			"route": 1,
+			"seconds": 10.4927838516235,
+			"to": "sw"
+		},
+		{
+			"after_blend": 0.499992420390441,
+			"before_blend": 0.499996423633915,
+			"changed_pixels": 2,
+			"from": "sw",
+			"occupied_pixels": 3507,
+			"pixels_changed_by_warp": 1790,
+			"route": 1,
+			"seconds": 10.7724927139282,
+			"to": "s"
+		},
+		{
+			"after_blend": 0.499994086196431,
+			"before_blend": 0.499998400595483,
+			"changed_pixels": 3,
+			"from": "s",
+			"occupied_pixels": 3020,
+			"pixels_changed_by_warp": 2107,
+			"route": 1,
+			"seconds": 13.7069575119019,
+			"to": "se"
+		},
+		{
+			"after_blend": 0.499997061122011,
+			"before_blend": 0.499996734789493,
+			"changed_pixels": 0,
+			"from": "se",
+			"occupied_pixels": 3422,
+			"pixels_changed_by_warp": 1684,
+			"route": 1,
+			"seconds": 13.9866663742065,
+			"to": "e"
+		}
+	]
+}

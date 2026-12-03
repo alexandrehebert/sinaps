@@ -1,0 +1,76 @@
+{
+  "status": "review-ready",
+  "native_checks_passed": true,
+  "component_checks_passed": true,
+  "reviewed": [
+    "review-east-before-after-4x-v4.png",
+    "review-turn-left-4x-v4.png",
+    "review-turn-right-4x-v4.png",
+    "review-angle-180-4x-v4.png",
+    "review-angle--90-4x-v4.png",
+    "review-angle-90-4x-v4.png",
+    "review-map-before-v4.png",
+    "review-map-after-v4.png",
+    "review-lift-0-4x-v4.png",
+    "review-lift-12-4x-v4.png",
+    "review-length-1-4x-v4.png",
+    "review-length-2-4x-v4.png",
+    "review-length-10-4x-v4.png"
+  ],
+  "observations": [
+    "The old shadow produces a detached, dark stepped slab beneath the head and thick body underside. The revised shadow removes that slab and leaves the floor joints visible through a lighter, closer contact field.",
+    "Grounded body has tight contact. The raised head has a broader, softer nearby cast instead of a separate opaque-looking head-shaped shadow. West/opposite-turn and North/South views keep the same screen-south lighting rule.",
+    "The analytic head footprint ignores authored face texture changes at fixed yaw, so the face-source family no longer drives shadow shape pops. The footprint still changes continuously with actual yaw and height.",
+    "One final opacity pass bounds overlapping head/body coverage, avoiding darker seams where separately rendered translucent layers accumulate.",
+    "The concurrent tail task changed the current actor geometry. Both comparison sides use that same current Charlie: frozen previous shadow module left, revised shadow right. The new floor projection keeps tail floor offsets exactly once; the historical shadow did not know that later offset field."
+  ],
+  "checks": {
+    "component_assertions": 77959,
+    "component_poses": 384,
+    "headings": 32,
+    "lengths": [
+      1,
+      2,
+      3,
+      10
+    ],
+    "requested_lifts": [
+      0,
+      6,
+      12
+    ],
+    "maximum_ground_projection_error_px": 3.0517578125e-05,
+    "maximum_native_joint_shadow_alpha": 0.321568638086319,
+    "native_alpha_samples": 80994,
+    "alpha_probe_region": [
+      240,
+      240,
+      240,
+      120
+    ],
+    "fixed_yaw_authored_view_independence": true,
+    "shadow_off_actor_and_map_unchanged": true,
+    "paused_native_pixels_exact": true,
+    "source_hashes_stable": true,
+    "native_log_clean": true,
+    "headless_log_clean": true,
+    "authoritative_movie_frames": 192,
+    "frame_png_dimensions": [
+      768,
+      384
+    ],
+    "all_frame_headers_checked": true
+  },
+  "retained_intermediates": [
+    "trial1 shader failed because coverage() referenced builtin TEXTURE outside fragment; quick helper assertions were insufficient and its PASS is explicitly rejected by review-quick-trial1-shader-failure.json.",
+    "trial2 corrected native sampler passing and looked good; nativev2 passed, while headless shader compiler emitted builtin sampler argument diagnostics. review-component-v2-compiler-limit.json rejects that as a clean component run.",
+    "v3 uniform sampler fixed the headless compiler. Native appearance checks passed but concurrent head_led_tail_profile.gd changed during capture, so source-stability gate correctly failed; review-source-race-v3.json identifies the actual file.",
+    "v4 uses the explicit uniform sampler and deduplicates the concurrent tail floor-offset integration. Final native/component logs are clean and source-stable."
+  ],
+  "limits": [
+    "Final shadow contrast, softness and relation to map lighting require artistic review. Passing bounds do not prove final appearance approval.",
+    "The continuous cream jaw/belly registration defect remains deferred and is not changed by this shadow work.",
+    "Native macOSGodot4.6.3Compatibility/M1Pro is tested. New browser/WebGL/phone rendering is not established by these captures.",
+    "The shadow rework does not implement steering, feeding, collision envelopes or a new gameplay path."
+  ]
+}

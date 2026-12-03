@@ -1,0 +1,20 @@
+{
+  "recordings": [
+    {
+      "label": "turns-final-v6",
+      "frames": 480,
+      "archive": "epsilon/art/previews/round-42-charlie-2d-perspective/turns-final-v6-native-frames.zip",
+      "archive_sha256": "27ea267595a58eaed8402734294cd4b869b1844044c33a73b7886338af67f05a",
+      "zip_crc_passed": true,
+      "all_native_frame_hashes_match": true
+    },
+    {
+      "label": "case-overview-final-v6",
+      "frames": 672,
+      "archive": "epsilon/art/previews/round-42-charlie-2d-perspective/case-overview-final-v6-native-frames.zip",
+      "archive_sha256": "0f28f79a7bdb7a8f451153b172170325be780edd47c8d35f942cb087d81933a0",
+      "zip_crc_passed": true,
+      "all_native_frame_hashes_match": true
+    }
+  ]
+}

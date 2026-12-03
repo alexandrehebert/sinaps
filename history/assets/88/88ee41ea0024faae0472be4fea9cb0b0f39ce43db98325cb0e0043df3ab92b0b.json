@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "role": "technical-vector-guide-not-production-art",
+  "sourcePrompt": "../../source/round-07-corrections/prompt-pose-scale-v1.txt",
+  "grid": {
+    "columns": 8,
+    "rows": 8,
+    "cellWidth": 32,
+    "cellHeight": 32,
+    "worldWidth": 256,
+    "worldHeight": 256
+  },
+  "dimensions": {
+    "bodyWidth": 14,
+    "neckWidth": 12,
+    "headLength": 26,
+    "headWidth": 20,
+    "bandanaWidth": 22,
+    "tailBaseWidth": 14,
+    "tailTipWidth": 2,
+    "appliedWaveAmplitude": 0,
+    "referenceWaveAmplitude": 2,
+    "waveEnvelopeWidth": 18
+  },
+  "panels": [
+    {
+      "id": "clearing-north",
+      "title": "CLEARING — NORTH",
+      "direction": "N",
+      "svgGridOrigin": [
+        68,
+        122
+      ],
+      "tailToHeadCells": [
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "centerlinePoints": [
+        [
+          80.0,
+          176.0
+        ],
+        [
+          80.0,
+          144.0
+        ],
+        [
+          112.0,
+          144.0
+        ],
+        [
+          144.0,
+          144.0
+        ],
+        [
+          144.0,
+          112.0
+        ],
+        [
+          144.0,
+          80.0
+        ]
+      ],
+      "headCell": [
+        4,
+        2
+      ],
+      "headAnchor": [
+        144.0,
+        80.0
+      ],
+      "headRotationDegrees": -90.0,
+      "foodCell": [
+        4,
+        1
+      ],
+      "foodAnchor": [
+        144.0,
+        48.0
+      ],
+      "headFrameLocalBounds": [
+        -13,
+        -10,
+        13,
+        10
+      ],
+      "headBodyOverlap": true
+    },
+    {
+      "id": "desert-east",
+      "title": "DESERT — EAST",
+      "direction": "E",
+      "svgGridOrigin": [
+        412,
+        122
+      ],
+      "tailToHeadCells": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ]
+      ],
+      "centerlinePoints": [
+        [
+          80.0,
+          80.0
+        ],
+        [
+          112.0,
+          80.0
+        ],
+        [
+          112.0,
+          112.0
+        ],
+        [
+          112.0,
+          144.0
+        ],
+        [
+          144.0,
+          144.0
+        ],
+        [
+          176.0,
+          144.0
+        ],
+        [
+          208.0,
+          144.0
+        ]
+      ],
+      "headCell": [
+        6,
+        4
+      ],
+      "headAnchor": [
+        208.0,
+        144.0
+      ],
+      "headRotationDegrees": 0.0,
+      "foodCell": [
+        7,
+        4
+      ],
+      "foodAnchor": [
+        240.0,
+        144.0
+      ],
+      "headFrameLocalBounds": [
+        -13,
+        -10,
+        13,
+        10
+      ],
+      "headBodyOverlap": true
+    },
+    {
+      "id": "ice-south",
+      "title": "ICE — SOUTH",
+      "direction": "S",
+      "svgGridOrigin": [
+        68,
+        468
+      ],
+      "tailToHeadCells": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          6
+        ]
+      ],
+      "centerlinePoints": [
+        [
+          80.0,
+          80.0
+        ],
+        [
+          112.0,
+          80.0
+        ],
+        [
+          144.0,
+          80.0
+        ],
+        [
+          144.0,
+          112.0
+        ],
+        [
+          144.0,
+          144.0
+        ],
+        [
+          144.0,
+          176.0
+        ],
+        [
+          144.0,
+          208.0
+        ]
+      ],
+      "headCell": [
+        4,
+        6
+      ],
+      "headAnchor": [
+        144.0,
+        208.0
+      ],
+      "headRotationDegrees": 90.0,
+      "foodCell": [
+        4,
+        7
+      ],
+      "foodAnchor": [
+        144.0,
+        240.0
+      ],
+      "headFrameLocalBounds": [
+        -13,
+        -10,
+        13,
+        10
+      ],
+      "headBodyOverlap": true
+    },
+    {
+      "id": "tropical-west",
+      "title": "TROPICAL — WEST",
+      "direction": "W",
+      "svgGridOrigin": [
+        412,
+        468
+      ],
+      "tailToHeadCells": [
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "centerlinePoints": [
+        [
+          208.0,
+          80.0
+        ],
+        [
+          208.0,
+          112.0
+        ],
+        [
+          208.0,
+          144.0
+        ],
+        [
+          176.0,
+          144.0
+        ],
+        [
+          144.0,
+          144.0
+        ],
+        [
+          112.0,
+          144.0
+        ],
+        [
+          80.0,
+          144.0
+        ]
+      ],
+      "headCell": [
+        2,
+        4
+      ],
+      "headAnchor": [
+        80.0,
+        144.0
+      ],
+      "headRotationDegrees": 180.0,
+      "foodCell": [
+        1,
+        4
+      ],
+      "foodAnchor": [
+        48.0,
+        144.0
+      ],
+      "headFrameLocalBounds": [
+        -13,
+        -10,
+        13,
+        10
+      ],
+      "headBodyOverlap": true
+    }
+  ],
+  "validation": {
+    "allCellsInBounds": true,
+    "allPathsCardinalAndContinuous": true,
+    "noRepeatedCells": true,
+    "headAnchorsAtCellCenters": true,
+    "foodOnFreeCellCenters": true,
+    "sameScaleAllPanels": true,
+    "squareCells": true,
+    "headBounds26x20": true,
+    "bodyWidth14": true,
+    "waveAmplitudeZero": true,
+    "referenceEnvelopeAmplitude2": true
+  }
+}

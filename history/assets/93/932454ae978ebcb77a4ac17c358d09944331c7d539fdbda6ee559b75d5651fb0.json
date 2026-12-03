@@ -1,0 +1,1286 @@
+{
+  "cast_shadows" : "separate_runtime_layer_not_baked",
+  "cell_size" : 48,
+  "deferred" : [
+    "smooth_animation",
+    "gameplay_and_cycle_timings",
+    "moving_collision_sweeps",
+    "full_body_portal_transit",
+    "native_directional_art",
+    "patrol",
+    "fragile_ground",
+    "jets"
+  ],
+  "frames" : {
+    "bridge_deployed" : {
+      "anchor" : [
+        28,
+        52
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "bridge",
+      "footprint" : [
+        1,
+        2
+      ],
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "bridge_deployed.png",
+      "paint_bounds" : [
+        4,
+        4,
+        47,
+        96
+      ],
+      "rect" : [
+        304,
+        456,
+        56,
+        104
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        104
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-crossings-v1.png",
+      "source_rect" : [
+        776,
+        85,
+        254,
+        520
+      ],
+      "state" : "deployed"
+    },
+    "bridge_retracted" : {
+      "anchor" : [
+        28,
+        52
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "bridge",
+      "footprint" : [
+        1,
+        2
+      ],
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "bridge_retracted.png",
+      "paint_bounds" : [
+        4,
+        4,
+        47,
+        96
+      ],
+      "rect" : [
+        152,
+        456,
+        56,
+        104
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        104
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-crossings-v1.png",
+      "source_rect" : [
+        204,
+        85,
+        256,
+        520
+      ],
+      "state" : "retracted"
+    },
+    "door_closed" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "circuit_glyph" : "diamond",
+      "draw_offset" : [
+        -48,
+        -86
+      ],
+      "family" : "door",
+      "footprint" : [
+        1,
+        1
+      ],
+      "footprint_kind" : "logical_trigger_not_blocking_art_extent",
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "door_closed-v3.png",
+      "layers" : {
+        "back" : "door_closed-v3-back.png",
+        "front" : "door_closed-v3-front.png",
+        "keep_mask" : "door_closed-v3-keep-mask.png"
+      },
+      "paint_bounds" : [
+        3,
+        5,
+        137,
+        120
+      ],
+      "placement_clearance" : {
+        "collision_and_reserved_level_cells" : "pending_level_design_not_defined_by_art",
+        "logical_trigger_cells" : [
+          1,
+          1
+        ],
+        "visual_canvas_px" : [
+          144,
+          128
+        ]
+      },
+      "rect" : [
+        152,
+        152,
+        144,
+        128
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-traps-v1.png",
+      "source_rect" : [
+        947,
+        519,
+        327,
+        286
+      ],
+      "state" : "closed",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "door_open" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : "static_keypose_only",
+      "aperture_at_threshold" : [
+        40,
+        110,
+        63,
+        1
+      ],
+      "authored_facing" : "south",
+      "circuit_glyph" : "diamond",
+      "draw_offset" : [
+        -48,
+        -86
+      ],
+      "family" : "door",
+      "footprint" : [
+        1,
+        1
+      ],
+      "footprint_kind" : "logical_trigger_not_blocking_art_extent",
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "door_open-v3.png",
+      "layers" : {
+        "back" : "door_open-v3-back.png",
+        "front" : "door_open-v3-front.png",
+        "keep_mask" : "door_open-v3-keep-mask.png"
+      },
+      "minimum_aperture_px" : 56,
+      "minimum_test_silhouette_width_px" : 49,
+      "paint_bounds" : [
+        3,
+        5,
+        137,
+        120
+      ],
+      "placement_clearance" : {
+        "collision_and_reserved_level_cells" : "pending_level_design_not_defined_by_art",
+        "logical_trigger_cells" : [
+          1,
+          1
+        ],
+        "visual_canvas_px" : [
+          144,
+          128
+        ]
+      },
+      "rect" : [
+        304,
+        152,
+        144,
+        128
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-traps-v1.png",
+      "source_rect" : [
+        1389,
+        519,
+        327,
+        286
+      ],
+      "state" : "open",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "exit_locked" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -48,
+        -86
+      ],
+      "family" : "exit",
+      "footprint" : [
+        1,
+        1
+      ],
+      "footprint_kind" : "logical_trigger_not_blocking_art_extent",
+      "hazard_intent" : "not_a_lethal_pose",
+      "identity_glyph" : "double_chevron",
+      "image" : "exit_locked-v3.png",
+      "layers" : {
+        "back" : "exit_locked-v3-back.png",
+        "front" : "exit_locked-v3-front.png",
+        "keep_mask" : "exit_locked-v3-keep-mask.png"
+      },
+      "paint_bounds" : [
+        5,
+        3,
+        134,
+        122
+      ],
+      "placement_clearance" : {
+        "collision_and_reserved_level_cells" : "pending_level_design_not_defined_by_art",
+        "logical_trigger_cells" : [
+          1,
+          1
+        ],
+        "visual_canvas_px" : [
+          144,
+          128
+        ]
+      },
+      "rect" : [
+        304,
+        304,
+        144,
+        128
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-portals-v1.png",
+      "source_rect" : [
+        58,
+        471,
+        375,
+        342
+      ],
+      "state" : "locked",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "exit_open" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : "static_keypose_only",
+      "aperture_at_threshold" : [
+        42,
+        110,
+        59,
+        1
+      ],
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -48,
+        -86
+      ],
+      "family" : "exit",
+      "footprint" : [
+        1,
+        1
+      ],
+      "footprint_kind" : "logical_trigger_not_blocking_art_extent",
+      "hazard_intent" : "not_a_lethal_pose",
+      "identity_glyph" : "double_chevron",
+      "image" : "exit_open-v3.png",
+      "layers" : {
+        "back" : "exit_open-v3-back.png",
+        "front" : "exit_open-v3-front.png",
+        "keep_mask" : "exit_open-v3-keep-mask.png"
+      },
+      "minimum_aperture_px" : 56,
+      "minimum_test_silhouette_width_px" : 49,
+      "paint_bounds" : [
+        5,
+        3,
+        133,
+        122
+      ],
+      "placement_clearance" : {
+        "collision_and_reserved_level_cells" : "pending_level_design_not_defined_by_art",
+        "logical_trigger_cells" : [
+          1,
+          1
+        ],
+        "visual_canvas_px" : [
+          144,
+          128
+        ]
+      },
+      "rect" : [
+        456,
+        304,
+        144,
+        128
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-portals-v1.png",
+      "source_rect" : [
+        487,
+        471,
+        374,
+        342
+      ],
+      "state" : "open",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "groove_crossing" : {
+      "anchor" : [
+        52,
+        52
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "groove",
+      "footprint" : [
+        2,
+        2
+      ],
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "groove_crossing.png",
+      "paint_bounds" : [
+        4,
+        15,
+        96,
+        85
+      ],
+      "rect" : [
+        608,
+        456,
+        104,
+        104
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        104,
+        104
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-crossings-v1.png",
+      "source_rect" : [
+        681,
+        772,
+        438,
+        389
+      ],
+      "state" : "crossable"
+    },
+    "plate_held" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "pressure_plate",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "plate_held.png",
+      "paint_bounds" : [
+        3,
+        6,
+        49,
+        46
+      ],
+      "rect" : [
+        0,
+        456,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-portals-v1.png",
+      "source_rect" : [
+        1369,
+        501,
+        322,
+        303
+      ],
+      "state" : "held"
+    },
+    "plate_released" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "pressure_plate",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "plate_released.png",
+      "paint_bounds" : [
+        3,
+        6,
+        49,
+        46
+      ],
+      "rect" : [
+        608,
+        304,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-portals-v1.png",
+      "source_rect" : [
+        939,
+        501,
+        322,
+        303
+      ],
+      "state" : "released"
+    },
+    "portal_blue_active" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : "static_keypose_only",
+      "aperture_at_threshold" : [
+        42,
+        110,
+        59,
+        1
+      ],
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -48,
+        -86
+      ],
+      "family" : "portal_blue",
+      "footprint" : [
+        1,
+        1
+      ],
+      "footprint_kind" : "logical_trigger_not_blocking_art_extent",
+      "hazard_intent" : "not_a_lethal_pose",
+      "identity_glyph" : "circle",
+      "image" : "portal_blue_active-v3.png",
+      "layers" : {
+        "back" : "portal_blue_active-v3-back.png",
+        "front" : "portal_blue_active-v3-front.png",
+        "keep_mask" : "portal_blue_active-v3-keep-mask.png"
+      },
+      "minimum_aperture_px" : 56,
+      "minimum_test_silhouette_width_px" : 49,
+      "paint_bounds" : [
+        4,
+        3,
+        135,
+        122
+      ],
+      "placement_clearance" : {
+        "collision_and_reserved_level_cells" : "pending_level_design_not_defined_by_art",
+        "logical_trigger_cells" : [
+          1,
+          1
+        ],
+        "visual_canvas_px" : [
+          144,
+          128
+        ]
+      },
+      "rect" : [
+        608,
+        152,
+        144,
+        128
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-portals-v1.png",
+      "source_rect" : [
+        487,
+        42,
+        374,
+        338
+      ],
+      "state" : "active",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "portal_blue_inactive" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : "static_keypose_only",
+      "aperture_at_threshold" : [
+        42,
+        110,
+        60,
+        1
+      ],
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -48,
+        -86
+      ],
+      "family" : "portal_blue",
+      "footprint" : [
+        1,
+        1
+      ],
+      "footprint_kind" : "logical_trigger_not_blocking_art_extent",
+      "hazard_intent" : "not_a_lethal_pose",
+      "identity_glyph" : "circle",
+      "image" : "portal_blue_inactive-v3.png",
+      "layers" : {
+        "back" : "portal_blue_inactive-v3-back.png",
+        "front" : "portal_blue_inactive-v3-front.png",
+        "keep_mask" : "portal_blue_inactive-v3-keep-mask.png"
+      },
+      "minimum_aperture_px" : 56,
+      "minimum_test_silhouette_width_px" : 49,
+      "paint_bounds" : [
+        4,
+        3,
+        136,
+        122
+      ],
+      "placement_clearance" : {
+        "collision_and_reserved_level_cells" : "pending_level_design_not_defined_by_art",
+        "logical_trigger_cells" : [
+          1,
+          1
+        ],
+        "visual_canvas_px" : [
+          144,
+          128
+        ]
+      },
+      "rect" : [
+        456,
+        152,
+        144,
+        128
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-portals-v1.png",
+      "source_rect" : [
+        58,
+        42,
+        375,
+        337
+      ],
+      "state" : "inactive",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "portal_orange_active" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : "static_keypose_only",
+      "aperture_at_threshold" : [
+        42,
+        110,
+        60,
+        1
+      ],
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -48,
+        -86
+      ],
+      "family" : "portal_orange",
+      "footprint" : [
+        1,
+        1
+      ],
+      "footprint_kind" : "logical_trigger_not_blocking_art_extent",
+      "hazard_intent" : "not_a_lethal_pose",
+      "identity_glyph" : "triangle",
+      "image" : "portal_orange_active-v3.png",
+      "layers" : {
+        "back" : "portal_orange_active-v3-back.png",
+        "front" : "portal_orange_active-v3-front.png",
+        "keep_mask" : "portal_orange_active-v3-keep-mask.png"
+      },
+      "minimum_aperture_px" : 56,
+      "minimum_test_silhouette_width_px" : 49,
+      "paint_bounds" : [
+        4,
+        3,
+        136,
+        122
+      ],
+      "placement_clearance" : {
+        "collision_and_reserved_level_cells" : "pending_level_design_not_defined_by_art",
+        "logical_trigger_cells" : [
+          1,
+          1
+        ],
+        "visual_canvas_px" : [
+          144,
+          128
+        ]
+      },
+      "rect" : [
+        152,
+        304,
+        144,
+        128
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-portals-v1.png",
+      "source_rect" : [
+        1344,
+        42,
+        375,
+        337
+      ],
+      "state" : "active",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "portal_orange_inactive" : {
+      "anchor" : [
+        72,
+        110
+      ],
+      "animation" : "static_keypose_only",
+      "aperture_at_threshold" : [
+        42,
+        110,
+        60,
+        1
+      ],
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -48,
+        -86
+      ],
+      "family" : "portal_orange",
+      "footprint" : [
+        1,
+        1
+      ],
+      "footprint_kind" : "logical_trigger_not_blocking_art_extent",
+      "hazard_intent" : "not_a_lethal_pose",
+      "identity_glyph" : "triangle",
+      "image" : "portal_orange_inactive-v3.png",
+      "layers" : {
+        "back" : "portal_orange_inactive-v3-back.png",
+        "front" : "portal_orange_inactive-v3-front.png",
+        "keep_mask" : "portal_orange_inactive-v3-keep-mask.png"
+      },
+      "minimum_aperture_px" : 56,
+      "minimum_test_silhouette_width_px" : 49,
+      "paint_bounds" : [
+        4,
+        3,
+        136,
+        122
+      ],
+      "placement_clearance" : {
+        "collision_and_reserved_level_cells" : "pending_level_design_not_defined_by_art",
+        "logical_trigger_cells" : [
+          1,
+          1
+        ],
+        "visual_canvas_px" : [
+          144,
+          128
+        ]
+      },
+      "rect" : [
+        0,
+        304,
+        144,
+        128
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        144,
+        128
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-portals-v1.png",
+      "source_rect" : [
+        914,
+        42,
+        375,
+        337
+      ],
+      "state" : "inactive",
+      "threshold" : {
+        "directional_art_review" : "pending",
+        "geometry_only_orientations" : {
+          "east" : 270,
+          "north" : 180,
+          "south" : 0,
+          "west" : 90
+        },
+        "mask_semantics" : "white_keeps_silhouette_and_shadow",
+        "normal" : [
+          0,
+          1
+        ],
+        "painted_directions" : [
+          "south"
+        ],
+        "point" : [
+          72,
+          110
+        ],
+        "visible_side" : "south"
+      }
+    },
+    "rolling_boulder" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "rolling_obstacle",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "moving_hazard_sweep_defined_by_simulation",
+      "image" : "rolling_boulder.png",
+      "paint_bounds" : [
+        8,
+        12,
+        40,
+        40
+      ],
+      "rect" : [
+        456,
+        456,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-crossings-v1.png",
+      "source_rect" : [
+        231,
+        865,
+        190,
+        192
+      ],
+      "state" : "static_pose"
+    },
+    "spikes_active" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "spikes",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "lethal_active_pose",
+      "image" : "spikes_active.png",
+      "paint_bounds" : [
+        4,
+        3,
+        47,
+        49
+      ],
+      "rect" : [
+        304,
+        0,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-traps-v1.png",
+      "source_rect" : [
+        973,
+        91,
+        272,
+        284
+      ],
+      "state" : "active"
+    },
+    "spikes_idle" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "spikes",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "spikes_idle.png",
+      "paint_bounds" : [
+        4,
+        3,
+        47,
+        49
+      ],
+      "rect" : [
+        0,
+        0,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-traps-v1.png",
+      "source_rect" : [
+        87,
+        91,
+        271,
+        284
+      ],
+      "state" : "idle"
+    },
+    "spikes_retreat" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "spikes",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "transition_exposure_defined_by_simulation",
+      "image" : "spikes_retreat-v2.png",
+      "paint_bounds" : [
+        4,
+        3,
+        47,
+        49
+      ],
+      "rect" : [
+        456,
+        0,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-traps-v2.png",
+      "source_rect" : [
+        1417,
+        91,
+        271,
+        283
+      ],
+      "state" : "retreat"
+    },
+    "spikes_warning" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "spikes",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "nonlethal_warning_pose",
+      "image" : "spikes_warning.png",
+      "paint_bounds" : [
+        4,
+        3,
+        47,
+        49
+      ],
+      "rect" : [
+        152,
+        0,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-traps-v1.png",
+      "source_rect" : [
+        530,
+        91,
+        271,
+        284
+      ],
+      "state" : "warning"
+    },
+    "switch_off" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "circuit_glyph" : "diamond",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "switch",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "switch_off.png",
+      "paint_bounds" : [
+        4,
+        3,
+        47,
+        49
+      ],
+      "rect" : [
+        608,
+        0,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-traps-v1.png",
+      "source_rect" : [
+        87,
+        534,
+        271,
+        285
+      ],
+      "state" : "off"
+    },
+    "switch_on" : {
+      "anchor" : [
+        28,
+        28
+      ],
+      "animation" : "static_keypose_only",
+      "authored_facing" : "south",
+      "circuit_glyph" : "diamond",
+      "draw_offset" : [
+        -4,
+        -4
+      ],
+      "family" : "switch",
+      "footprint" : [
+        1,
+        1
+      ],
+      "hazard_intent" : "not_a_lethal_pose",
+      "image" : "switch_on.png",
+      "paint_bounds" : [
+        4,
+        3,
+        47,
+        49
+      ],
+      "rect" : [
+        0,
+        152,
+        56,
+        56
+      ],
+      "runtime_ready" : false,
+      "size" : [
+        56,
+        56
+      ],
+      "source" : "art\/source\/round-19-preproduction\/mechanisms\/source-traps-v1.png",
+      "source_rect" : [
+        529,
+        534,
+        272,
+        285
+      ],
+      "state" : "on"
+    }
+  },
+  "image" : "mechanism-atlas.png",
+  "runtime_ready" : false,
+  "schema_version" : 1,
+  "status" : "static_keyposes_review_pending",
+  "transit_mask" : {
+    "anchor" : [
+      72,
+      72
+    ],
+    "image" : "threshold-keep-mask-3x3.png",
+    "normal" : [
+      0,
+      1
+    ],
+    "semantics" : "white_keeps_south_approach; apply_identically_to_body_bandana_bulge_and_shadow",
+    "size" : [
+      144,
+      144
+    ]
+  }
+}

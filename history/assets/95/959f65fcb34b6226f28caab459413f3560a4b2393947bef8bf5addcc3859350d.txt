@@ -1,0 +1,8 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.LWczEw
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+Web review ready · locale=en_CA
+ERROR: native UI hidden and fixed comparison selected
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_web_review.gd:65)

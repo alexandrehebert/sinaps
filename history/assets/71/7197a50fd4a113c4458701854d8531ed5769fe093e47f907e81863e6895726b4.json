@@ -1,0 +1,23 @@
+[
+  {
+    "revision": "artwork-v3-final",
+    "frames": 720,
+    "archive": "native-frames-artwork-v3-final.zip",
+    "sha256": "36b07f06c1b90c6b0beacaa504cc9db3f776424ee017c861e83859c71242a27e",
+    "all_frame_hashes_verified": true
+  },
+  {
+    "revision": "artwork-v3-final2",
+    "frames": 720,
+    "archive": "native-frames-artwork-v3-final2.zip",
+    "sha256": "d83735d2de8b29146de0b6732a8c9243070f7763fb9d7c12fbb97080d7390b9d",
+    "all_frame_hashes_verified": true
+  },
+  {
+    "revision": "artwork-v3-final4",
+    "frames": 720,
+    "archive": "native-frames-artwork-v3-final4.zip",
+    "sha256": "ee02d6bccc9753f16258dc396b12ec2ec9723e341b09af9d80fb9c16c47e2830",
+    "all_frame_hashes_verified": true
+  }
+]

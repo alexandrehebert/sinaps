@@ -1,0 +1,45 @@
+{
+  "reference_images": [
+    "epsilon/art/previews/round-01/a-twilight-v1.png",
+    "epsilon/art/exports/arena-review-v4/charlie-east-finish-v1.png",
+    "epsilon/art/exports/snake-rig-v7/e-closed.png"
+  ],
+  "observations": [
+    "The first board combines detailed original scale shading with crisp source pixels; the preceding forced2px pigment blocks and six-color snapping remove more anatomical detail than this reference supports.",
+    "The portraits emphasize a high neck, but the small gameplay sprite should remain the arena-scale anatomy guide. Use a subtle rise rather than copying the portrait neck height.",
+    "The retained East strip has a long gradual taper and distinct cool-green shadow / warm olive scale highlights. Preserve that shape and palette rather than manufacturing coarse pixel squares."
+  ],
+  "implemented": [
+    "Default shader directly returns the original nearest-filtered source pigment and alpha. No UV quantization, block average, palette snap or contrast expansion remains.",
+    "The existing match_body API is retained as optional12percent continuous body tint only; source detail remains. Amber/cream/dark ink outside eligible green family are protected.",
+    "native_pixel_step, skull_center and head_scale uniforms remain compatible legacy inputs but do not change sampling. Parent integration owns the new rig/UI defaults."
+  ],
+  "head_height_recommendation": {
+    "start_native_px": 5,
+    "review_range_native_px": [
+      4,
+      6
+    ],
+    "transition_distance_native_px": [
+      32,
+      48
+    ],
+    "rule": "Ground skull reference continues to lead the exact grid path; project elevation screen-up through a smoothly rising flexible neck and expose ground/height guides or shadow. Do not add a rigid neck sprite or rotate the face to imply elevation."
+  },
+  "checks": {
+    "palette_helper_parse": "pass",
+    "native_shader_rgba_identity": "all32views exactRGBA versus material-free source",
+    "native_optional_tint_protected_opaque_samples": 1272,
+    "native_optional_tint_alpha_errors": 0,
+    "report": "art-native-check-v1.json"
+  },
+  "limits": [
+    "This restores the retained head-only source detail rather than authoring a new head or proving exact all-angle likeness to the first illustration.",
+    "A subtle elevation proposal needs native assembled turn/neck review, which is parent integration work.",
+    "Exact Octopath pixel density and artistic approval are not established."
+  ],
+  "changed_sources": [
+    "epsilon/presentation/charlie2d/head_led_palette.gdshader",
+    "epsilon/presentation/charlie2d/head_led_palette.gd"
+  ]
+}

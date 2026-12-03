@@ -1,0 +1,57 @@
+{
+  "generations": [
+    {
+      "output": "assembled-overview-v1.png",
+      "exact_prompt": "prompt-overview-v1.txt",
+      "edit_target": "bare-overview-eight.png",
+      "tool": "built-in image_gen.imagegen",
+      "status": "unregistered concept; artistic review pending"
+    },
+    {
+      "output": "assembled-masters-01-v1.png",
+      "exact_prompt": "prompt-masters-01-v1.txt",
+      "edit_target": "bare-masters-01.png",
+      "tool": "built-in image_gen.imagegen",
+      "status": "unregistered concept; artistic review pending"
+    },
+    {
+      "output": "assembled-masters-02-v1.png",
+      "exact_prompt": "prompt-masters-02-v1.txt",
+      "edit_target": "bare-masters-02.png",
+      "tool": "built-in image_gen.imagegen",
+      "status": "unregistered concept; artistic review pending"
+    },
+    {
+      "output": "assembled-masters-03-v1.png",
+      "exact_prompt": "prompt-masters-03-v1.txt",
+      "edit_target": "bare-masters-03.png",
+      "tool": "built-in image_gen.imagegen",
+      "status": "unregistered concept; artistic review pending"
+    },
+    {
+      "output": "assembled-masters-04-v1.png",
+      "exact_prompt": "prompt-masters-04-v1.txt",
+      "edit_target": "bare-masters-04.png",
+      "tool": "built-in image_gen.imagegen",
+      "status": "unregistered concept; artistic review pending"
+    },
+    {
+      "output": "assembled-masters-03-v2.png",
+      "exact_prompt": "prompt-masters-03-v2.txt",
+      "edit_target": "assembled-masters-03-v1.png",
+      "tool": "built-in image_gen.imagegen",
+      "status": "unregistered concept; artistic review pending"
+    },
+    {
+      "output": "placement-options-v1.png",
+      "exact_prompt": "prompt-placement-options-v1.txt",
+      "edit_target": "bare-placement-options.png",
+      "tool": "built-in image_gen.imagegen",
+      "status": "Upper-back versus fixed-flank comparison; current recommendation is upper-back, user selection pending."
+    }
+  ],
+  "retained_head_slots": 32,
+  "runtime_omitted_head_id": "view-255",
+  "note": "All32retaineddrawings have intended concept slots; this does not reenable the omitted127.5degree runtime view. Models approximate directions and repaint some head/scale pixels.",
+  "latest_user_direction": "Questioned hanging bib naturalness and requested opinion on triangle above the body or on one side."
+}

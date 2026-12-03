@@ -1,0 +1,19 @@
+# SINAPS Is Not A Plain Snake
+
+SINAPS is a series of grid-based Snake prototypes. The repository keeps the earlier versions, the Godot visual studies, and the Phaser browser rebuild.
+
+**Epsilon is the current version of SINAPS.** Start with [Epsilon's documentation](epsilon/README.md) and [current plan](epsilon/PLAN.md). Zeta is a separate browser prototype; its roadmap applies when work on Zeta is explicitly requested.
+
+Browse the [main changelog](CHANGELOG.md) for one page per retained change, with artwork, comparisons, videos and source files. The [development history](history/README.md) explains the archive and how to record the next change.
+
+For implementation, follow the [contribution guide](CONTRIBUTING.md) and [factory workflow](docs/engineering/FACTORY.md). Agent instructions, local delivery checks and the CI configuration enforce the connection between significant changes and their history.
+
+| Version | Where to start |
+| --- | --- |
+| Epsilon — current version | Godot project, game design, approved visual reference, and sprite studies. [Documentation](epsilon/README.md) |
+| Zeta — separate prototype | Phaser and TypeScript browser rebuild. [Documentation](zeta/README.md) |
+| Delta | Earlier sprite kit and source art. [Asset guide](delta/assets/README.md) |
+| Alpha | Original 2013 game in `alpha/`, with a browser client and Java server. On a shared keyboard, press a direction to join an offline game. |
+| Beta and Charlie | Intermediate prototypes in `beta/` and `charlie/`. |
+
+The approved visual reference is Epsilon's Twilight Forest v10. [Original illustration and Godot capture](epsilon/art/previews/round-17-arena/reference-pose/comparison-v10.png)

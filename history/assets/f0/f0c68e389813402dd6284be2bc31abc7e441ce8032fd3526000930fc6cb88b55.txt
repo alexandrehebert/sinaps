@@ -1,0 +1,9 @@
+extends SceneTree
+func _initialize() -> void:
+ var source:=Image.load_from_file("/Users/axoune/Projects/axoon/sinaps/epsilon/art/source/round-59-bandana-masters/placement-options-v1.png")
+ source.resize(768,384,Image.INTERPOLATE_NEAREST)
+ source.save_png("/Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-59-bandana-masters/placement-options-native-v1.png")
+ source.resize(1536,768,Image.INTERPOLATE_NEAREST)
+ source.save_png("/Users/axoune/Projects/axoon/sinaps/epsilon/art/previews/round-59-bandana-masters/placement-options-nearest2x-v1.png")
+ print("PASS nearest-only upper-back/fixed-flank concept comparison")
+ quit()

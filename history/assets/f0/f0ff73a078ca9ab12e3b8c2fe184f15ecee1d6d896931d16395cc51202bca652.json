@@ -1,0 +1,13 @@
+{
+	"cream_pixels": 1778,
+	"green_pixels": 5218,
+	"limit": "Palette and visible-area check only; not an exact silhouette or all-angle likeness certification.",
+	"match_fraction": 0.988309697201993,
+	"no_bandana": true,
+	"rgb_tolerance": 0.00784313725490196,
+	"source_images": [
+		"res://art/exports/arena-review-v4/charlie-east-finish-v1.png",
+		"res://art/exports/snake-rig-v7/e-closed.png"
+	],
+	"source_palette_matches": 5157
+}

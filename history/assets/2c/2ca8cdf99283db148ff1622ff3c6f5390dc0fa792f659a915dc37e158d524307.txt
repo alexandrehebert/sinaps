@@ -1,0 +1,4 @@
+Godot log: /Users/axoune/Projects/axoon/sinaps/epsilon/.godot/launcher-logs/godot.OnutKp
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+FAIL motion { "passed": false, "checks": 105516, "max_offset_px": 0.72297958510145, "max_width_fraction": 0.00699999323187, "max_local_derivative_error": 0.00001527012442, "failures": ["Analytic local derivative remains correct"], "limits": "Pure deterministic component math. Actual mesh corners and native appearance require parent integration checks." }
