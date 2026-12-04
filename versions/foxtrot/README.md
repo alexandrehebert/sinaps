@@ -257,6 +257,10 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory "$preview"
 Visit [the local Foxtrot build](http://127.0.0.1:8000/sinaps/foxtrot/), or open
 `/sinaps/` to follow the redirect to the current version.
 
+Publish the entire output directory together. Each export gives its game files
+release-specific names. On page load or reload, Foxtrot checks `release.txt`
+for the current release before starting the game.
+
 The [Pages workflow](../../.github/workflows/deploy-pages.yml) publishes the
 site after a push to `master` and also supports a manual run on that branch.
 In the repository's **Settings → Pages**, set the build source to

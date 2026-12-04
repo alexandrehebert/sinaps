@@ -42,18 +42,60 @@
         }
     </style>
     $GODOT_HEAD_INCLUDE
-    <script src="$GODOT_URL" defer></script>
 </head>
 <body>
     <canvas id="canvas" inert>Your browser does not support canvas.</canvas>
     <div id="status">
-        <img id="status-splash" class="$GODOT_SPLASH_CLASSES" src="$GODOT_SPLASH" alt="" fetchpriority="high" hidden>
+        <img id="status-splash" class="$GODOT_SPLASH_CLASSES" alt="" fetchpriority="high" hidden>
         <progress id="status-progress" aria-label="Loading SINAPS"></progress>
         <div id="status-notice" role="alert" hidden></div>
         <noscript>Enable JavaScript to play SINAPS.</noscript>
     </div>
     <script>
+        const engineUrl = '$GODOT_URL';
+        const releasePattern = /^[a-f0-9]{32}$/;
+
+        async function openLatestRelease() {
+            const current = /^game-([a-f0-9]{32})\.js$/.exec(engineUrl)?.[1];
+            if (!current) return false;
+
+            const page = new URL(location.href);
+            const manifest = new URL('./release.txt', page);
+            const now = Date.now();
+            manifest.searchParams.set('check', now);
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 3000);
+            try {
+                const response = await fetch(manifest, { cache: 'no-store', signal: controller.signal });
+                if (!response.ok) return false;
+                const latest = (await response.text()).trim();
+                if (!releasePattern.test(latest) || latest === current || page.searchParams.get('release') === latest) {
+                    return false;
+                }
+                page.searchParams.set('release', latest);
+                page.searchParams.set('refresh', now);
+                location.replace(page);
+                return true;
+            } catch {
+                return false;
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+
+        function loadEngine() {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = engineUrl;
+                script.onload = resolve;
+                script.onerror = () => reject(new Error('Could not load Foxtrot. Reload the page to try again.'));
+                document.head.append(script);
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
+            if (await openLatestRelease()) return;
+
             const minimumDisplayMs = 1200;
             const canvas = document.getElementById('canvas');
             const status = document.getElementById('status');
@@ -83,6 +125,7 @@
                 event.preventDefault();
             });
 
+            splash.src = '$GODOT_SPLASH';
             const splashDisplay = splash.decode().then(() => {
                 if (status.isConnected && splash.classList.contains('show-image--true')) {
                     splash.hidden = false;
@@ -94,6 +137,7 @@
             }, () => delay(minimumDisplayMs));
 
             try {
+                await loadEngine();
                 const missing = Engine.getMissingFeatures({ threads: $GODOT_THREADS_ENABLED });
                 if (missing.length) {
                     throw new Error('Your browser is missing features required to play SINAPS.\n' + missing.join('\n'));
