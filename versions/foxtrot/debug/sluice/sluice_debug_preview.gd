@@ -20,6 +20,9 @@ var _movement := Motion.Mode.SMOOTH
 var wobble_mode := Wobble.Mode.RETRO
 var _revision := 0
 var _diagonal_layers: Node2D
+var _read_source_art := false
+var _source_textures: Dictionary[String, Texture2D]
+var art_reload_failures := PackedStringArray()
 
 
 func _ready() -> void:
@@ -37,8 +40,36 @@ func use_route(route: Routes.Id) -> void:
 	var scene: PackedScene = load(SceneFlow.DEMO_SCENES[route])
 	game = scene.instantiate()
 	game.embedded_preview = true
+	if _read_source_art:
+		game.texture_loader = _source_texture
 	add_child(game)
 	game.set_physics_process(false)
+
+
+func reload_art(route: Routes.Id) -> void:
+	_read_source_art = true
+	art_reload_failures.clear()
+	for path in _source_textures.keys():
+		_source_textures[path] = _read_png(path, _source_textures[path])
+	use_route(route)
+
+
+func _source_texture(path: String) -> Texture2D:
+	if not _source_textures.has(path):
+		_source_textures[path] = _read_png(path, load(path) as Texture2D)
+	return _source_textures[path]
+
+
+func _read_png(path: String, previous: Texture2D) -> Texture2D:
+	# Read the saved PNG directly so the editor's import timing and runtime
+	# resource cache cannot hide a new source image.
+	var image := Image.new()
+	var bytes := FileAccess.get_file_as_bytes(path)
+	if (bytes.is_empty() or image.load_png_from_buffer(bytes) != OK
+			or Vector2(image.get_size()) != previous.get_size()):
+		art_reload_failures.append(path)
+		return previous
+	return ImageTexture.create_from_image(image)
 
 
 func show_mode(next: Mode, frame: int) -> bool:
@@ -59,7 +90,8 @@ func show_mode(next: Mode, frame: int) -> bool:
 			game.set_view(Game.View.PLAY)
 			seek(DIAGONAL_FRAME)
 			native_region.position = Game.PLAY_ORIGIN
-			var reference := DiagonalReference.new(game.route)
+			var texture_loader := _source_texture if _read_source_art else ResourceLoader.load
+			var reference := DiagonalReference.new(game.route, texture_loader)
 			_diagonal_layers = reference.draw_layers()
 			_diagonal_layers.position = Vector2(Game.PLAY_ORIGIN)
 			game.add_child(_diagonal_layers)

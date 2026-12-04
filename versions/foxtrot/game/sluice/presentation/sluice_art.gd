@@ -1,11 +1,14 @@
 extends RefCounted
 ## Current artwork shared by the continuous game and the turn demos.
 
-const BOARD := preload("res://game/sluice/art/board.png")
+const BOARD_PATH := "res://game/sluice/art/board.png"
+const BOARD := preload(BOARD_PATH)
 const HEAD_ART := "res://game/sluice/art/heads/"
 const BANDANA_ART := HEAD_ART + "bandana/"
-const BODY_BACK := preload("res://game/sluice/art/body/source-back-paint.png")
-const BODY_CREAM := preload("res://game/sluice/art/body/source-cream-paint.png")
+const BODY_BACK_PATH := "res://game/sluice/art/body/source-back-paint.png"
+const BODY_CREAM_PATH := "res://game/sluice/art/body/source-cream-paint.png"
+const BODY_BACK := preload(BODY_BACK_PATH)
+const BODY_CREAM := preload(BODY_CREAM_PATH)
 const BODY_SHADER := preload("res://game/sluice/presentation/materials/sluice_body_paint.gdshader")
 const INK_SHADER := preload("res://game/sluice/presentation/materials/sluice_outline.gdshader")
 const HEAD_LAYER_SHADER := preload("res://game/sluice/presentation/materials/sluice_head_palette.gdshader")
@@ -47,10 +50,11 @@ const SKIN_SEATS := {
 }
 
 
-static func set_head_layers(head: Sprite2D, bandana: Sprite2D, dye: ShaderMaterial, facing: String) -> void:
-	head.texture = load(HEAD_ART + facing + "-skin.png") as Texture2D
-	bandana.texture = load(BANDANA_ART + facing + "-cloth.png") as Texture2D
-	dye.set_shader_parameter("bandana_shades", load(BANDANA_ART + facing + "-dye.png"))
+static func set_head_layers(head: Sprite2D, bandana: Sprite2D, dye: ShaderMaterial, facing: String,
+		texture_loader: Callable = ResourceLoader.load) -> void:
+	head.texture = texture_loader.call(HEAD_ART + facing + "-skin.png") as Texture2D
+	bandana.texture = texture_loader.call(BANDANA_ART + facing + "-cloth.png") as Texture2D
+	dye.set_shader_parameter("bandana_shades", texture_loader.call(BANDANA_ART + facing + "-dye.png"))
 	dye.set_shader_parameter("cloth_tip", BANDANA_TIPS[facing])
 
 

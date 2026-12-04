@@ -12,6 +12,22 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 	return super.set_travel(progress, neck_seat, profile_join, approach_edges)
 
 
+func make_shadow_mesh(outline: PackedVector2Array) -> ArrayMesh:
+	# Pair the shadow rails in tail-to-head order to reuse the skin strip's triangles.
+	var vertices := PackedVector2Array()
+	vertices.resize(outline.size())
+	for section in range(sample_count + 1):
+		vertices[section * 2] = outline[section]
+		vertices[section * 2 + 1] = outline[-section - 1]
+	var attributes := []
+	attributes.resize(Mesh.ARRAY_MAX)
+	attributes[Mesh.ARRAY_VERTEX] = vertices
+	attributes[Mesh.ARRAY_INDEX] = _indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, attributes, [], {}, Mesh.ARRAY_FLAG_USE_2D_VERTICES)
+	return mesh
+
+
 func _body_length() -> float:
 	return session.head_station() - session.tail_station()
 

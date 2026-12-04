@@ -8,26 +8,28 @@ const PANEL_SIZE := Layout.PANEL_SIZE
 const COMPARISON_LEFT := Layout.COMPARISON_LEFT
 const COMPARISON_RIGHT := Layout.COMPARISON_RIGHT
 const ART := "res://debug/sluice/art/"
-const BOARD := preload("res://game/sluice/art/board.png")
+const Art := preload("res://game/sluice/presentation/sluice_art.gd")
 const LABEL := Color("ffe0aa")
 
 var _route: Routes.Id
 var _facings: Array
 var _paint: Dictionary
+var _board: Texture2D
 
 
-func _init(route: Routes.Id) -> void:
+func _init(route: Routes.Id, texture_loader: Callable) -> void:
 	_route = route
+	_board = texture_loader.call(Art.BOARD_PATH) as Texture2D
 	_facings = Routes.ROUTES[route].facings
 	for facing in [_facings[0], _facings[2]]:
 		if facing == "up":
 			for layer in ["artwork", "sprite"]:
-				_paint["up-" + layer] = load(ART + up_reference_name() + "-" + layer + ".png")
-			_paint["up-floor-shadow"] = load(ART + up_reference_name() + "-floor-shadow.png")
+				_paint["up-" + layer] = texture_loader.call(ART + up_reference_name() + "-" + layer + ".png")
+			_paint["up-floor-shadow"] = texture_loader.call(ART + up_reference_name() + "-floor-shadow.png")
 			continue
 		for layer in ["reference", "grid-body", "grid-shadow", "head"]:
 			var key := "%s-%s" % [facing, layer]
-			_paint[key] = load(ART + key + ".png") as Texture2D
+			_paint[key] = texture_loader.call(ART + key + ".png")
 	if _facings[0] != "up":
 		_paint["entry-grid-reference"] = _grid_reference(_facings[0], Layout.reference_offset(_facings[0]))
 	if _facings[2] != "up":
@@ -51,7 +53,7 @@ func up_reference_name() -> String:
 func draw_comparison(canvas: CanvasItem, view: Layout.View, live: bool) -> void:
 	if reference_facing(view) == "up":
 		canvas.draw_texture(_paint["up-artwork"], Vector2(COMPARISON_LEFT))
-		canvas.draw_texture(BOARD, Vector2(COMPARISON_RIGHT))
+		canvas.draw_texture(_board, Vector2(COMPARISON_RIGHT))
 		if not live:
 			canvas.draw_texture(_paint["up-floor-shadow"], Vector2(COMPARISON_RIGHT))
 			canvas.draw_texture(_paint["up-sprite"], Vector2(COMPARISON_RIGHT))
@@ -60,10 +62,10 @@ func draw_comparison(canvas: CanvasItem, view: Layout.View, live: bool) -> void:
 	else:
 		var facing := reference_facing(view)
 		var offset := Vector2(Layout.reference_offset(facing))
-		canvas.draw_texture(BOARD, Vector2(COMPARISON_LEFT))
+		canvas.draw_texture(_board, Vector2(COMPARISON_LEFT))
 		canvas.draw_texture(_paint[facing + "-grid-shadow"], Vector2(COMPARISON_LEFT) + offset)
 		canvas.draw_texture(_paint[("entry" if view == View.ENTRY else "exit") + "-grid-reference"], Vector2(COMPARISON_LEFT))
-		canvas.draw_texture(BOARD, Vector2(COMPARISON_RIGHT))
+		canvas.draw_texture(_board, Vector2(COMPARISON_RIGHT))
 		if not live:
 			for layer in ["grid-shadow", "grid-body", "head"]:
 				canvas.draw_texture(_paint[facing + "-" + layer], Vector2(COMPARISON_RIGHT) + offset)

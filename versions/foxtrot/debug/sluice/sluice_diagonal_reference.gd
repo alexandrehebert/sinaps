@@ -9,19 +9,19 @@ var _artwork: Texture2D
 var _flip := false
 
 
-func _init(route: Routes.Id) -> void:
+func _init(route: Routes.Id, texture_loader: Callable = ResourceLoader.load) -> void:
 	var facings: Array = Routes.ROUTES[route].facings
 	var name: String = facings[1]
 	if facings[0] == "up" or facings[2] == "up":
 		if facings[0] == "up":
 			name = "from-" + name
-		_layers = [load(ART + name + "-floor-shadow.png"), load(ART + name + "-sprite.png")]
-		_artwork = load(ART + name + "-artwork.png")
+		_layers = [texture_loader.call(ART + name + "-floor-shadow.png"), texture_loader.call(ART + name + "-sprite.png")]
+		_artwork = texture_loader.call(ART + name + "-artwork.png")
 	else:
 		var source := "diagonal-right-reference.png"
 		if facings[2] == "down":
 			source = "diagonal-%s-down-reference.png" % facings[0]
-		_layers = [load(ART + source)]
+		_layers = [texture_loader.call(ART + source)]
 		_flip = route == Routes.Id.DOWN_LEFT
 
 

@@ -9,6 +9,7 @@ uniform bool keep_thin_paint = false;
 uniform vec4 clip_rect = vec4(0.0);
 uniform bool mask_with_head = false;
 uniform bool draw_outline = true;
+uniform bool grayscale = false;
 uniform sampler2D head_mask : filter_nearest, repeat_disable;
 uniform vec2 head_origin = vec2(0.0);
 varying vec2 group_position;
@@ -92,5 +93,9 @@ void fragment() {
 		COLOR *= ink;
 	} else {
 		COLOR *= vec4(painted.rgb / max(painted.a, 0.0001), painted.a);
+	}
+	if (grayscale) {
+		float shade = dot(COLOR.rgb, vec3(0.2126, 0.7152, 0.0722));
+		COLOR.rgb = vec3(shade);
 	}
 }

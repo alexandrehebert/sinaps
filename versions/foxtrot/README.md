@@ -11,9 +11,11 @@ packages are preserved in the [art archive](art/archive/README.md).
 
 Open `versions/foxtrot/project.godot` and press **F5**, then choose **Game**
 to play on the continuous board. The player package opens this board directly.
-Use **arrow keys** or **WASD** to start and steer, **Space** to pause, and **R**
-to restart. Collect fruit to score and grow. Hitting the wall or your body ends
-the run. Filling the board wins.
+Touch or left-click anywhere in the game to show a joystick at that spot.
+Drag to start and steer, and release to hide it. You can also use **arrow
+keys** or **WASD** to steer, **Space** to pause, and **R** to restart. Collect
+fruit to score and grow. Hitting the wall or your body ends the run. Filling
+the board wins. Click or tap after the run ends to play again.
 
 The snake uses **Quick glide** in Game, moving faster at the start of each
 cell and easing into the next. The snake and its trail stay on the board as
@@ -54,11 +56,20 @@ these shortcuts to select a turn demo.
 - Toggle guides, bandana, shadow, outline and cream independently. Changing
   the bandana color or hiding a layer affects the live panel. The pixel diff
   compares artwork with live pixels before the guides are drawn.
+- After saving a replacement PNG, click **Reload art** to refresh the turn
+  preview and comparisons in place. It keeps the route, frame, view and layer
+  settings, and resumes playback if it was running. Keep each PNG at its
+  existing dimensions.
 - **Export PNG** saves the live board at **495 × 495**, or all four comparison
   panels in a **990 × 990** image at native scale. Guide visibility carries
   over to the PNG.
 
 ## Capture and review the current artwork
+
+To keep a preview beside your editor, enable **Embed Game on Next Play** and
+**Make Window Floating on Next Play** in Godot's **Game** tab. Enable
+**Debug → Synchronize Scene Changes** and **Debug → Synchronize Script Changes**,
+then press **F5**.
 
 The [five-pose sheets](art/review/sluice-turn-inbetweens-v1/README.md) show all
 eight turns in Godot with the bandana visible and hidden.
@@ -178,8 +189,8 @@ export templates and platform packaging.
 
 ## Web playtest
 
-The **Foxtrot Web** export opens the same continuous board in a desktop
-browser. It uses keyboard controls and requires WebAssembly and WebGL 2.
+The **Foxtrot Web** export opens the same continuous board in a browser.
+It supports touch, mouse, and keyboard controls and requires WebAssembly and WebGL 2.
 The single-threaded build runs on static hosting such as GitHub Pages.
 
 With Godot 4.6.3 and its matching export templates installed, build and serve

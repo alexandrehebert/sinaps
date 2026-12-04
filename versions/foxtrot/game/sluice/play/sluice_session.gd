@@ -1,6 +1,8 @@
 extends RefCounted
 ## One grid run and the continuous path left behind by its head.
 
+signal forage_collected(cell: Vector2i, direction: Vector2i, pickup_index: int)
+
 const Motion := preload("res://game/sluice/sluice_movement.gd")
 const BOARD_SIZE := Vector2i(8, 8)
 const CELL_SIZE := Motion.CELL_SIZE
@@ -141,7 +143,8 @@ func advance(delta: float) -> void:
 		# the eased distance along the rail within each step.
 		var step := minf(remaining, 1.0 - _segment_elapsed)
 		_segment_elapsed += step
-		var end := 1.0 if _next_collision == Collision.NONE else 0.5
+		# Each rail segment runs from the entry edge to the exit edge.
+		var end := 0.5 if _next_collision == Collision.TAIL else 1.0
 		var progress := minf(Motion.fraction_at(_segment_elapsed, Motion.Mode.QUICK), end)
 		_tail_progress += (progress - _segment_progress) * _tail_speed
 		_segment_progress = progress
@@ -171,7 +174,7 @@ func direction_at(station: float) -> Vector2:
 
 
 static func cell_center(cell: Vector2i) -> Vector2:
-	return (Vector2(cell) + Vector2(0.5, 0.5)) * CELL_SIZE - Vector2(0.5, 0.5)
+	return (Vector2(cell) + Vector2(0.5, 0.5)) * CELL_SIZE
 
 
 func _segment_at(progress: float) -> int:
@@ -194,7 +197,7 @@ func _plan_step(exit: Vector2i) -> void:
 		var occupied := cells.find(_next_cell)
 		if occupied >= 0 and (_eating or occupied != cells.size() - 1):
 			_next_collision = Collision.TAIL
-	var travel := _next_heading if _next_collision == Collision.NONE else heading
+	var travel := heading if _next_collision == Collision.TAIL else _next_heading
 	_rail.append(RailSegment.new(cell_center(cells[0]), heading, travel, _segment_progress))
 	# Keep tail motion continuous if a late turn changes the predicted pickup.
 	# If it already advanced toward newly chosen food, hold it until it can
@@ -213,6 +216,7 @@ func _finish_step() -> void:
 	heading = _next_heading
 	if _eating:
 		score += 1
+		forage_collected.emit(_next_cell, heading, score - 1)
 		_place_fruit()
 	else:
 		cells.pop_back()

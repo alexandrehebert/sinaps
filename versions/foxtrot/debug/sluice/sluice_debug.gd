@@ -36,6 +36,7 @@ var _timeline: HSlider
 var _frame_label: Label
 var _status: Label
 var _play_button: Button
+var _reload_art_button: Button
 var _loop: CheckButton
 var _guides: CheckButton
 var _bandana: CheckButton
@@ -130,6 +131,9 @@ func _build_interface() -> void:
 	_outline.tooltip_text = "Show the generated body and head outline"
 	_cream = _toggle(layers, "Cream", true, _toggle_layer)
 	_button(layers, "Reset layers", _reset_layers)
+	_spacer(layers)
+	_reload_art_button = _button(layers, "Reload art", _reload_art)
+	_reload_art_button.tooltip_text = "Read saved PNGs again and keep the selected turn and frame."
 	var preview_settings := _row(_column)
 	_text(preview_settings, "Wobble")
 	_wobble_picker = _options(preview_settings, Preview.Wobble.LABELS, _select_wobble)
@@ -201,7 +205,15 @@ func _pick_mode(mode: Mode) -> void:
 	_show_mode(mode)
 
 
-func _show_mode(mode: Mode, resume := false) -> void:
+func _reload_art() -> void:
+	if not _ready_to_render:
+		return
+	var resume := _playing and not _preview.finished()
+	_preview.reload_art(_route)
+	_show_mode(_mode, resume, true)
+
+
+func _show_mode(mode: Mode, resume := false, reloaded_art := false) -> void:
 	_revision += 1
 	var revision := _revision
 	_ready_to_render = false
@@ -230,6 +242,12 @@ func _show_mode(mode: Mode, resume := false) -> void:
 	_show_status()
 	if resume:
 		_start_playback()
+	if reloaded_art:
+		var failures := _preview.art_reload_failures
+		_reload_art_button.tooltip_text = "Art reloaded. The selected turn and frame are preserved."
+		if not failures.is_empty():
+			_reload_art_button.tooltip_text = "Kept previous art for unreadable or resized PNGs:\n" + "\n".join(failures)
+		_status.text = ("Art reloaded" if failures.is_empty() else "Some art could not reload. Hover Reload art for details.") + "  ·  " + _status.text
 	if _game_requested:
 		_open_game_when_ready.call_deferred()
 
@@ -347,6 +365,7 @@ func _sync_transport() -> void:
 			_frame_label.text = "Frame %d / %d" % [frame, _preview.last_frame()]
 	_play_button.text = "Pause" if _playing else "Play"
 	_play_button.disabled = not _ready_to_render
+	_reload_art_button.disabled = not _ready_to_render
 	_movement_picker.disabled = _mode != Mode.PLAY
 	_wobble_picker.disabled = _mode != Mode.PLAY
 

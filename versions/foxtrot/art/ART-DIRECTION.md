@@ -56,6 +56,10 @@ stone shapes, props, emblems and palette. [Sabotage Studio press kit](https://sa
 | Gates | The diamond gate has an 88 px clear opening at its open threshold. The water lock is a separate one-cell wall-and-water control. |
 | Scenery | Size a prop by its role. The key is 38 px wide, floor objects generally fit one tile, and the low wall spans two. |
 
+The player joystick uses a muted olive ring and grip with the shared two-tone
+silhouette ink. Both shapes are translucent, and the ring leaves the board
+fully visible at its center.
+
 The atlas manifest uses **176 × 144 px** frames with a **[88, 112]** anchor.
 For arches, the threshold records an 88 px span and a front rectangle.
 The complement above that rectangle is the rear draw region. Static teal and

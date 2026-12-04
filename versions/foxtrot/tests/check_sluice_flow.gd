@@ -28,6 +28,8 @@ func _run() -> void:
 				return
 			_check_movement_picker()
 			_check_wobble_picker()
+			if not await _check_reload_art():
+				return
 			_press(KEY_R)
 		_press(KEY_BRACKETRIGHT)
 		_require(current_scene.get("_play_frame") == 1, "Debug must step a frame.")
@@ -188,6 +190,43 @@ func _check_layers() -> bool:
 		await RenderingServer.frame_post_draw
 	var restored: Image = current_scene.export_image()
 	_require(restored.get_data() == intact.get_data(), "Restoring the layers must restore the original image.")
+	return true
+
+
+func _check_reload_art() -> bool:
+	var button := _find_button(current_scene, "Reload art")
+	if button == null:
+		_fail("Debug Reload art button is missing.")
+		return false
+	var timeline := current_scene.find_child("PlaybackFrame", true, false) as HSlider
+	var preview := current_scene.get_node("Preview")
+	timeline.value = 27
+	_press(KEY_B)
+	if not await _wait_for_debug_export(Vector2i(495, 495)):
+		return false
+	var playback: Image = current_scene.export_image()
+	_press(KEY_3)
+	if not await _wait_for_debug_export(Vector2i(990, 990)):
+		return false
+	var comparison: Image = current_scene.export_image()
+	button.pressed.emit()
+	if not await _wait_for_debug_export(Vector2i(990, 990)):
+		return false
+	_require(preview.game.route == Routes.Id.DOWN_LEFT and preview.art_reload_failures.is_empty(),
+		"Reloading must keep the selected route and load its source PNGs.")
+	_require(current_scene.export_image().get_data() == comparison.get_data(),
+		"Reloading unchanged art must preserve the comparison and its layers.")
+	_press(KEY_P)
+	if not await _wait_for_debug_export(Vector2i(495, 495)):
+		return false
+	button.pressed.emit()
+	if not await _wait_for_debug_export(Vector2i(495, 495)):
+		return false
+	_require(timeline.value == 27 and preview.current_frame() == 27 and not preview.game.moving,
+		"Reloading must keep the selected frame and paused playback.")
+	_require(current_scene.export_image().get_data() == playback.get_data(),
+		"Reloading unchanged art must preserve the paused frame and its layers.")
+	_press(KEY_B)
 	return true
 
 

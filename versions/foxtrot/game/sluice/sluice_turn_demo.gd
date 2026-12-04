@@ -8,7 +8,7 @@ const Layout := preload("res://game/sluice/sluice_turn_layout.gd")
 const Playback := preload("res://game/sluice/sluice_turn_playback.gd")
 const Motion := preload("res://game/sluice/sluice_movement.gd")
 const PoseRenderer := preload("res://game/sluice/presentation/sluice_pose_renderer.gd")
-const BOARD := preload("res://game/sluice/art/board.png")
+const Art := preload("res://game/sluice/presentation/sluice_art.gd")
 const Guides := preload("res://game/sluice/presentation/turn_guides.gd")
 const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const View := Layout.View
@@ -28,6 +28,7 @@ const LABEL := Color("ffe0aa")
 			renderer.set_bandana_color(value)
 
 var embedded_preview := false
+var texture_loader: Callable = ResourceLoader.load
 var view := View.ENTRY
 var moving: bool:
 	get:
@@ -41,6 +42,7 @@ var tail_clear: bool:
 var _playback: Playback
 var _movement := Motion.Mode.SMOOTH
 var _references: RefCounted
+var _board: Texture2D
 var _live_reference := false
 var _debug_available := false
 
@@ -59,7 +61,8 @@ func _ready() -> void:
 		window.content_scale_size = VIEWPORT_SIZE
 		if window.size != VIEWPORT_SIZE:
 			window.size = VIEWPORT_SIZE
-	renderer.setup(route, bandana_color)
+	_board = texture_loader.call(Art.BOARD_PATH) as Texture2D
+	renderer.setup(route, bandana_color, texture_loader)
 	_playback = Playback.new(TurnBody.START, renderer.exit_station(), TurnBody.BODY_LENGTH,
 		renderer.finish_station())
 	_debug_available = SceneFlow.supports_debug()
@@ -223,7 +226,7 @@ func set_view(next: Layout.View) -> void:
 		if not _debug_available:
 			return
 		var reference_script := load(SceneFlow.REFERENCE_BOARD) as Script
-		_references = reference_script.new(route)
+		_references = reference_script.new(route, texture_loader)
 	view = next
 	renderer.reset_face()
 	_timeline.visible = view == View.PLAY
@@ -273,7 +276,7 @@ func guide_socket() -> Vector2:
 
 
 func floor_image() -> Image:
-	return BOARD.get_image()
+	return _board.get_image()
 
 
 func up_reference_name() -> String:
@@ -285,7 +288,7 @@ func reference_facing(target: Layout.View) -> String:
 
 
 func _draw_play() -> void:
-	draw_texture(BOARD, Vector2(PLAY_ORIGIN))
+	draw_texture(_board, Vector2(PLAY_ORIGIN))
 	_label(Vector2(142, 29), "Bandana", 15)
 	_label(Vector2(PLAY_ORIGIN.x, 30), "%s · native 1×" % Routes.title(Routes.ROUTES[route]), 19)
 	var play_key: String = Steering.ARROWS[renderer.exit_facing()]

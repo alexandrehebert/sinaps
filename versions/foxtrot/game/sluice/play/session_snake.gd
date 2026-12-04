@@ -8,12 +8,18 @@ const Session := preload("res://game/sluice/play/sluice_session.gd")
 const SessionBody := preload("res://game/sluice/play/session_body.gd")
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const FACINGS := ["right", "down-right", "down", "down-left", "left", "up-left", "up", "up-right"]
+const SHADOW := Color(76.0 / 255, 38.0 / 255, 33.0 / 255, 0.60)
+const EYE_PAPER := Color("d8d8d8")
+const EYE_INK := Color("202020")
 
 var pose: Dictionary
 var _session: Session
 var _facing := ""
+var _defeated := false
+var _defeated_heads: Dictionary[String, Texture2D] = {}
 var _head_base_texture: Texture2D
 var _blink := Blink.new()
+var _body_ink: ShaderMaterial
 var _bandana_ink: ShaderMaterial
 var _dye: ShaderMaterial
 var _paint: ShaderMaterial
@@ -24,7 +30,9 @@ var _paint: ShaderMaterial
 @onready var _bandana_group: CanvasGroup = $BandanaOutline
 @onready var _bandana: Sprite2D = $BandanaOutline/Bandana
 @onready var _outline: CanvasGroup = $Outline
-@onready var _shadow: Polygon2D = $Shadow
+@onready var _shadow: CanvasGroup = $Shadow
+@onready var _body_shadow: MeshInstance2D = $Shadow/Body
+@onready var _head_shadow: Polygon2D = $Shadow/Head
 
 
 func setup(session: Session) -> void:
@@ -46,11 +54,11 @@ func setup(session: Session) -> void:
 	_paint.set_shader_parameter("use_local_body_orientation", true)
 	_paint.set_shader_parameter("repeat_body_paint", true)
 
-	var outline := ShaderMaterial.new()
-	outline.shader = Art.INK_SHADER
-	outline.set_shader_parameter("source_body_ink", true)
-	_outline.material = outline
-	_bandana_ink = Art.bandana_outline(outline)
+	_body_ink = ShaderMaterial.new()
+	_body_ink.shader = Art.INK_SHADER
+	_body_ink.set_shader_parameter("source_body_ink", true)
+	_outline.material = _body_ink
+	_bandana_ink = Art.bandana_outline(_body_ink)
 	_bandana_group.material = _bandana_ink
 
 	var head_ink := ShaderMaterial.new()
@@ -62,7 +70,7 @@ func setup(session: Session) -> void:
 	_dye.shader = Art.HEAD_LAYER_SHADER
 	_dye.set_shader_parameter("bandana_color", Color("e09139"))
 	_bandana.material = _dye
-	_shadow.color = Color(76.0 / 255, 38.0 / 255, 33.0 / 255, 0.60)
+	_shadow.self_modulate = SHADOW
 
 
 func render_pose() -> void:
@@ -80,12 +88,22 @@ func render_pose() -> void:
 		var cel := clampi(roundi(turn / (PI / 8.0)), Routes.Cel.EARLY, Routes.Cel.EXIT)
 		if cel in [Routes.Cel.EARLY, Routes.Cel.LATE]:
 			facing = Routes.inbetween_facing(entry_facing, exit_facing, cel as Routes.Cel)
-	if facing != _facing:
+	var facing_changed := facing != _facing
+	if facing_changed:
 		Art.set_head_layers(_head, _bandana, _dye, facing)
 		_head_base_texture = _head.texture
 		_bandana_ink.set_shader_parameter("head_mask", _head_base_texture)
 		_facing = facing
-		_head.texture = _blink.texture_for(facing, _head_base_texture)
+	var defeated := _session.phase == Session.Phase.LOST
+	if defeated != _defeated:
+		_defeated = defeated
+		_body_ink.set_shader_parameter("grayscale", defeated)
+		_bandana_ink.set_shader_parameter("grayscale", defeated)
+		var shade := SHADOW.get_luminance()
+		_shadow.self_modulate = Color(shade, shade, shade, SHADOW.a) if defeated else SHADOW
+		facing_changed = true
+	if facing_changed:
+		_head.texture = _defeated_head() if defeated else _blink.texture_for(facing, _head_base_texture)
 	var skin_seat: Rect2 = Art.SKIN_SEATS[facing]
 	var origin := (ground - Vector2(Art.SOCKETS[facing])).round()
 	_head.position = origin
@@ -102,6 +120,15 @@ func render_pose() -> void:
 	_draw_shadow(ground, forward)
 
 
+func loss_focus_path() -> PackedVector2Array:
+	var trail := PackedVector2Array()
+	for point: Vector2 in pose.centerline:
+		trail.append(to_global(point))
+	var head_center := _head.texture.get_image().get_used_rect().get_center()
+	trail.append(_head.to_global(Vector2(head_center)))
+	return trail
+
+
 func advance_face(delta: float) -> void:
 	_blink.advance(delta)
 	_tongue.advance(delta)
@@ -114,6 +141,32 @@ func reset_face() -> void:
 	_head.texture = _head_base_texture
 
 
+func _defeated_head() -> Texture2D:
+	# Rear-facing drawings have no exposed eyes.
+	if not Blink.EYES.has(_facing):
+		return _head_base_texture
+	if not _defeated_heads.has(_facing):
+		var face := _head_base_texture.get_image()
+		for bounds: Rect2i in Blink.EYES[_facing]:
+			var center := bounds.get_center()
+			var radius := Vector2(bounds.size) * 0.5
+			var reach := mini(bounds.size.x, bounds.size.y) / 2.0 - 1.0
+			for y in range(bounds.position.y, bounds.end.y):
+				for x in range(bounds.position.x, bounds.end.x):
+					var pixel := face.get_pixel(x, y)
+					if pixel.a < 0.8:
+						continue
+					var offset := Vector2(Vector2i(x, y) - center).abs()
+					if (offset / radius).length_squared() > 1.0:
+						continue
+					var cross := maxf(offset.x, offset.y) <= reach and absf(offset.x - offset.y) <= 1.0
+					var paint := EYE_INK if cross else EYE_PAPER
+					paint.a = pixel.a
+					face.set_pixel(x, y, paint)
+		_defeated_heads[_facing] = ImageTexture.create_from_image(face)
+	return _defeated_heads[_facing]
+
+
 func _draw_shadow(ground: Vector2, forward: Vector2) -> void:
 	var profile := absf(forward.x)
 	var center := ground + Vector2(forward.x * 9.0, lerpf(27.0, 21.0, profile))
@@ -121,13 +174,6 @@ func _draw_shadow(ground: Vector2, forward: Vector2) -> void:
 	var footprint := PackedVector2Array()
 	for index in range(20):
 		footprint.append(center + Vector2.from_angle(TAU * index / 20.0) * size)
-	var points := PackedVector2Array()
-	var regions: Array[PackedInt32Array] = []
-	for polygon in Geometry2D.merge_polygons(pose.shadow, footprint):
-		var region := PackedInt32Array()
-		for point in polygon:
-			region.append(points.size())
-			points.append(point)
-		regions.append(region)
-	_shadow.polygon = points
-	_shadow.polygons = regions
+	# Draw opaque footprints first so overlap receives the shadow tint only once.
+	_body_shadow.mesh = _body.make_shadow_mesh(pose.shadow)
+	_head_shadow.polygon = footprint

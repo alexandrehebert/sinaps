@@ -64,6 +64,7 @@ var _blink := Blink.new()
 var _bandana_ink: ShaderMaterial
 var _bandana_material: ShaderMaterial
 var _approach_edges := PackedVector2Array()
+var _texture_loader: Callable
 
 @onready var _shadow: Polygon2D = $Shadow
 @onready var _outline: CanvasGroup = $Outline
@@ -74,8 +75,9 @@ var _approach_edges := PackedVector2Array()
 @onready var _bandana: Sprite2D = $BandanaOutline/Bandana
 
 
-func setup(turn: Routes.Id, bandana_color: Color) -> void:
+func setup(turn: Routes.Id, bandana_color: Color, texture_loader: Callable = ResourceLoader.load) -> void:
 	route = turn
+	_texture_loader = texture_loader
 	_facings = Routes.ROUTES[route].facings
 	_shadow.color = SHADOW
 	_body_outline = ShaderMaterial.new()
@@ -98,8 +100,8 @@ func setup(turn: Routes.Id, bandana_color: Color) -> void:
 	_body._prepare_rail()
 	_body.configure(null, Art.BODY_SHADER)
 	_body_material = _body._skin.material as ShaderMaterial
-	_body_material.set_shader_parameter("source_cream", Art.BODY_CREAM)
-	_body_material.set_shader_parameter("source_back_paint", Art.BODY_BACK)
+	_body_material.set_shader_parameter("source_cream", _texture_loader.call(Art.BODY_CREAM_PATH))
+	_body_material.set_shader_parameter("source_back_paint", _texture_loader.call(Art.BODY_BACK_PATH))
 
 	_bandana_material = ShaderMaterial.new()
 	_bandana_material.shader = Art.HEAD_LAYER_SHADER
@@ -138,7 +140,7 @@ func render_pose(station: float, cel: int, playback_station: float) -> void:
 func _show_head_cel(next_cel: int, facing: String) -> void:
 	if next_cel == head_cel:
 		return
-	Art.set_head_layers(_head, _bandana, _bandana_material, facing)
+	Art.set_head_layers(_head, _bandana, _bandana_material, facing, _texture_loader)
 	_head_base_texture = _head.texture
 	_bandana_ink.set_shader_parameter("head_mask", _head_base_texture)
 	head_cel = next_cel

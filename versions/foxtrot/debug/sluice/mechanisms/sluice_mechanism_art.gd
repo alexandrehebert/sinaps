@@ -50,7 +50,9 @@ func _ready() -> void:
 	_refresh_forage()
 	_mechanism_ink.shader = Art.INK_SHADER
 	_mechanism_ink.set_shader_parameter("source_body_ink", true)
-	_clip_outline_to_board(_mechanism_ink)
+	var bounds := _board.get_global_transform_with_canvas() * Rect2(Vector2.ZERO, _board.size)
+	# CanvasGroup can draw its rim past the Control's child clip.
+	_mechanism_ink.set_shader_parameter("clip_rect", Vector4(bounds.position.x, bounds.position.y, bounds.end.x, bounds.end.y))
 	_board.add_child(_mechanisms)
 	_board.move_child(_mechanisms, snake.get_index())
 	_frames = JSON.parse_string(FileAccess.get_file_as_string(INDEX_PATH)).frames

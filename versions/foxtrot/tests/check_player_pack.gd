@@ -44,6 +44,8 @@ func _run() -> void:
 	var short_pattern := await _body_diamonds(game)
 	_check(short_pattern.size() == 2 and short_pattern[-1] - short_pattern[0] == 49,
 		"The straight body must repeat its painted diamonds every 49 native pixels.")
+	await _check_touch_steering(game)
+	_check_mouse_steering(game)
 
 	_press(KEY_D)
 	var start_head := session.head_station()
@@ -121,6 +123,19 @@ func _run() -> void:
 	game.step(STEP * 5.0)
 	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.WALL,
 		"Crossing the board boundary must end the run.")
+	var board := game.get_node("Board") as Control
+	var board_bounds := Rect2i(board.get_rect())
+	_check(board.size == Vector2(Session.BOARD_SIZE) * Session.CELL_SIZE
+		and is_equal_approx(session.point_at(session.head_station()).x, board.size.x),
+		"The last column must be a full cell and a straight wall hit must reach its visible edge.")
+	var with_crash := await _viewport_pixels()
+	snake.hide()
+	var without_crash := await _viewport_pixels()
+	snake.show()
+	var right_margin := Rect2i(board_bounds.end.x, board_bounds.position.y,
+		with_crash.get_width() - board_bounds.end.x, board_bounds.size.y)
+	_check(with_crash.get_region(right_margin).get_data() != without_crash.get_region(right_margin).get_data(),
+		"The snake must remain visible beyond the grid when it hits the wall.")
 	_check(current_scene == game and game.snake == snake, "Restart and collisions must not reload the scene.")
 
 	_press(KEY_R)
@@ -178,19 +193,106 @@ func _run() -> void:
 	session.fruit = Session.NO_FRUIT
 	game._refresh_forage()
 	var without_moth := await _viewport_pixels()
-	var board := game.get_node("Board") as Control
 	var board_origin := Vector2i(board.position)
 	var cell_center := board_origin + Vector2i(Session.cell_center(Vector2i.ZERO).round())
 	var plain_cel := without_moth.get_region(Rect2i(cell_center - game.FORAGE_CEL / 2, game.FORAGE_CEL))
 	var margin := Rect2i(0, 0, game.FORAGE_CEL.x / 2 - (cell_center.x - board_origin.x), game.FORAGE_CEL.y)
 	_check(with_moth.get_data() != plain_cel.get_data(), "The open moth must remain visible at the edge.")
-	_check(with_moth.get_region(margin).get_data() == plain_cel.get_region(margin).get_data(),
-		"An oversized pickup must stay inside the outer board edge.")
+	_check(with_moth.get_region(margin).get_data() != plain_cel.get_region(margin).get_data(),
+		"The moth's open wing must draw past the board edge.")
 	await _check_head_overlap(game)
+	await _check_shadow_gap(game)
 	_check_late_steering(game)
 	if not _failed:
-		print("PASS: player pack verified turns, late steering, growth, collisions, restart, forage, and head overlap ink.")
+		print("PASS: player pack verified mouse, touch, and keyboard steering, growth, collisions, restart, forage, head overlap ink, and shadow coverage.")
 	quit(int(_failed))
+
+
+func _check_touch_steering(game: Game) -> void:
+	var joystick := game._joystick
+	var session := game.session
+	var origin := (game.get_node("Title") as Label).position + Vector2(68, 18)
+	_check(not joystick.visible, "The joystick must start hidden.")
+	var before := await _viewport_pixels()
+	_touch(2, origin, true)
+	_check(joystick.visible and joystick.position == origin and session.phase == Session.Phase.READY,
+		"Touching the HUD must show the joystick at the finger without starting the snake.")
+	var image := await _viewport_pixels()
+	_check(image.get_pixelv(Vector2i(origin)) != before.get_pixelv(Vector2i(origin)),
+		"The joystick handle must draw over the HUD.")
+	_drag(2, origin + Vector2(0, 4))
+	_touch(3, Vector2(200, 300), true)
+	_drag(3, Vector2(200, 260))
+	_touch(3, Vector2(200, 260), false)
+	_check(session.phase == Session.Phase.READY and joystick.visible and joystick.position == origin,
+		"Small drags and other fingers must leave the first touch in control.")
+	_drag(2, origin + Vector2(8, 95))
+	_check(session.phase == Session.Phase.RUNNING and session.upcoming_turn() == Vector2i.DOWN
+		and is_equal_approx(joystick._offset.length(), joystick.TRAVEL),
+		"A drag must start the snake along the dominant axis and clamp the handle travel.")
+	game.step(STEP)
+	_drag(2, origin + Vector2(90, 20))
+	game.step(STEP)
+	_check(session.heading == Vector2i.RIGHT, "Changing the drag direction must steer on the same touch.")
+	_touch(2, origin, false)
+	_check(not joystick.visible, "Releasing the controlling finger must hide the joystick.")
+	game.step(STEP * 5.0)
+	_check(session.phase == Session.Phase.LOST, "Releasing the stick must let the snake keep moving.")
+	var next_origin := game._status.position + Vector2(494, 1)
+	_touch(0, next_origin, true)
+	_check(session.phase == Session.Phase.READY and joystick.visible and joystick.position == next_origin,
+		"The first touch after a loss must reset the run and anchor the stick at the new spot.")
+	_touch(0, next_origin, false, true)
+	_check(not joystick.visible, "A canceled touch must clear the joystick.")
+	_press(KEY_R)
+
+
+func _touch(index: int, at: Vector2, pressed: bool, canceled := false) -> void:
+	var event := InputEventScreenTouch.new()
+	event.index = index
+	event.position = at
+	event.pressed = pressed
+	event.canceled = canceled
+	root.push_input(event, true)
+
+
+func _drag(index: int, at: Vector2) -> void:
+	var event := InputEventScreenDrag.new()
+	event.index = index
+	event.position = at
+	root.push_input(event, true)
+
+
+func _check_mouse_steering(game: Game) -> void:
+	var joystick := game._joystick
+	var origin := (game.get_node("Title") as Label).position + Vector2(254, 18)
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = origin
+	click.pressed = true
+	click.device = InputEvent.DEVICE_ID_EMULATION
+	root.push_input(click, true)
+	_check(not joystick.visible, "A mouse event synthesized from touch must not claim the stick.")
+	click.device = 0
+	root.push_input(click, true)
+	_check(joystick.visible and joystick.position == origin and game.session.phase == Session.Phase.READY,
+		"A left click must anchor the stick at the cursor without starting the snake.")
+	_touch(2, Vector2(200, 200), true)
+	_touch(2, Vector2(200, 200), false)
+	var motion := InputEventMouseMotion.new()
+	motion.button_mask = MOUSE_BUTTON_MASK_LEFT
+	motion.position = origin + Vector2(4, 65)
+	root.push_input(motion, true)
+	game.step(STEP)
+	_check(joystick.visible and joystick.position == origin and game.session.heading == Vector2i.DOWN,
+		"Dragging with the left button must steer while the joystick stays anchored.")
+	click.position = motion.position
+	click.pressed = false
+	root.push_input(click, true)
+	_check(not joystick.visible, "Releasing the left button must hide the stick.")
+	root.push_input(motion, true)
+	_check(not joystick.visible, "Mouse motion after release must leave the stick hidden.")
+	_press(KEY_R)
 
 
 func _check_all_turn_cels(game: Game) -> void:
@@ -285,6 +387,13 @@ func _check_late_steering(game: Game) -> void:
 	game.step(STEP - late_press)
 	_check(session.cells[0] == Vector2i(7, 4) and session.phase == Session.Phase.RUNNING,
 		"A turn within the window must still avoid the wall.")
+	_press(KEY_RIGHT)
+	game.step(STEP)
+	var impact := session.point_at(session.head_station())
+	var right_edge := Session.cell_center(Vector2i(7, 4)) + Vector2.RIGHT * Session.CELL_SIZE * 0.5
+	_check(session.collision == Session.Collision.WALL and impact.is_equal_approx(right_edge)
+		and session.direction_at(session.head_station()).is_equal_approx(Vector2.RIGHT),
+		"Turning out of the last column must reach the right wall facing the impact.")
 
 
 func _check_head_overlap(game: Game) -> void:
@@ -316,6 +425,45 @@ func _check_head_overlap(game: Game) -> void:
 	head.show()
 	_check(not body_only.get_pixelv(crown).is_equal_approx(without_body.get_pixelv(crown)),
 		"The sampled crown edge must overlap the painted trail.")
+
+
+func _check_shadow_gap(game: Game) -> void:
+	_press(KEY_R)
+	var session := game.session
+	var moves: Array[Vector2i] = [Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.DOWN,
+		Vector2i.RIGHT, Vector2i.RIGHT, Vector2i.UP, Vector2i.LEFT]
+	for direction in moves:
+		session.fruit = session.cells[0] + direction
+		session.steer(direction)
+		game.step(STEP)
+	session.fruit = Session.NO_FRUIT
+	session.steer(Vector2i.DOWN)
+	game.step(STEP * 0.35)
+
+	var snake := game.snake
+	var shadow := snake.get_node("Shadow") as CanvasItem
+	var outline := snake.get_node("Outline") as CanvasItem
+	var bandana := snake.get_node("BandanaOutline") as CanvasItem
+	outline.hide()
+	bandana.hide()
+	# Sample the exposed floor inside the closed loop in the shadow.
+	var gap := Vector2i(snake.to_global(Vector2(404, 445)))
+	for expected_phase in [Session.Phase.RUNNING, Session.Phase.LOST]:
+		_check(session.phase == expected_phase, "The path must approach and then hit the body.")
+		var contact := Vector2i(snake.to_global(session.point_at(session.head_station()) + Vector2(6, 18)))
+		var shadow_on := await _viewport_pixels()
+		shadow.hide()
+		var shadow_off := await _viewport_pixels()
+		shadow.show()
+		_check(shadow_on.get_pixelv(gap) == shadow_off.get_pixelv(gap),
+			"The floor inside the shadow loop must stay clear before and after impact.")
+		_check(shadow_on.get_pixelv(contact) != shadow_off.get_pixelv(contact),
+			"The shadow under the snake must still darken the floor.")
+		if expected_phase == Session.Phase.RUNNING:
+			game.step(STEP * 0.65)
+	_check(session.collision == Session.Collision.TAIL, "The loop must end in a body collision.")
+	outline.show()
+	bandana.show()
 
 
 func _pickup_pixels(game: Game) -> Image:

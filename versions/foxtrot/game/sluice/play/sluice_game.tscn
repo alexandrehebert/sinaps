@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://game/sluice/play/sluice_game.gd" id="1"]
 [ext_resource type="Script" path="res://game/sluice/play/session_snake.gd" id="2"]
@@ -6,41 +6,50 @@
 [ext_resource type="Script" path="res://game/sluice/presentation/sluice_tongue.gd" id="4"]
 [ext_resource type="Material" path="res://game/sluice/presentation/materials/sluice_tongue_ink.tres" id="5"]
 [ext_resource type="Shader" path="res://game/sluice/presentation/materials/sluice_outline.gdshader" id="6"]
+[ext_resource type="Script" path="res://game/sluice/play/touch_joystick.gd" id="7"]
+[ext_resource type="Shader" path="res://game/sluice/play/sluice_floor.gdshader" id="8"]
+[ext_resource type="Script" path="res://game/sluice/play/sluice_pickup_effects.gd" id="9"]
+[ext_resource type="Script" path="res://game/sluice/play/sluice_ambience.gd" id="11"]
+[ext_resource type="Shader" path="res://game/sluice/play/sluice_loss_fade.gdshader" id="12"]
+[ext_resource type="Script" path="res://game/sluice/play/sluice_loss_fade.gd" id="13"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_floor"]
+resource_local_to_scene = true
+shader = ExtResource("8")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_forage"]
 resource_local_to_scene = true
 shader = ExtResource("6")
 shader_parameter/source_body_ink = true
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_joystick"]
+shader = ExtResource("6")
+shader_parameter/source_body_ink = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_loss_fade"]
+resource_local_to_scene = true
+shader = ExtResource("12")
+
 [node name="FoxtrotGame" type="Node2D"]
 texture_filter = 1
 script = ExtResource("1")
 
-[node name="Title" type="Label" parent="."]
-offset_left = 16.0
-offset_top = 6.0
-offset_right = 280.0
-offset_bottom = 34.0
-theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
-theme_override_font_sizes/font_size = 20
-text = "Foxtrot"
-
-[node name="Score" type="Label" parent="."]
-offset_left = 306.0
-offset_top = 7.0
-offset_right = 511.0
-offset_bottom = 34.0
-theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
-theme_override_font_sizes/font_size = 18
-horizontal_alignment = 2
-
 [node name="Board" type="Control" parent="."]
-clip_contents = true
 offset_left = 16.0
 offset_top = 38.0
 offset_right = 511.0
 offset_bottom = 533.0
 mouse_filter = 2
+
+[node name="Floor" type="TextureRect" parent="Board"]
+material = SubResource("ShaderMaterial_floor")
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Ambience" type="Node2D" parent="Board"]
+script = ExtResource("11")
 
 [node name="ForageOutline" type="CanvasGroup" parent="Board"]
 material = SubResource("ShaderMaterial_forage")
@@ -52,7 +61,13 @@ region_enabled = true
 [node name="Snake" type="Node2D" parent="Board"]
 script = ExtResource("2")
 
-[node name="Shadow" type="Polygon2D" parent="Board/Snake"]
+[node name="Shadow" type="CanvasGroup" parent="Board/Snake"]
+fit_margin = 0.0
+clear_margin = 0.0
+
+[node name="Body" type="MeshInstance2D" parent="Board/Snake/Shadow"]
+
+[node name="Head" type="Polygon2D" parent="Board/Snake/Shadow"]
 
 [node name="TongueOutline" type="CanvasGroup" parent="Board/Snake"]
 material = ExtResource("5")
@@ -78,10 +93,76 @@ clear_margin = 4.0
 [node name="Bandana" type="Sprite2D" parent="Board/Snake/BandanaOutline"]
 centered = false
 
+[node name="PickupClip" type="Control" parent="Board"]
+clip_contents = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="PickupEffects" type="Node2D" parent="Board/PickupClip"]
+script = ExtResource("9")
+
+[node name="Title" type="Label" parent="."]
+z_index = 2
+offset_left = 16.0
+offset_top = 6.0
+offset_right = 280.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
+theme_override_font_sizes/font_size = 20
+text = "Foxtrot"
+
+[node name="Score" type="Label" parent="."]
+z_index = 2
+offset_left = 306.0
+offset_top = 7.0
+offset_right = 511.0
+offset_bottom = 34.0
+theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 2
+
 [node name="Status" type="Label" parent="."]
+z_index = 2
 offset_left = 16.0
 offset_top = 539.0
 offset_right = 511.0
 offset_bottom = 565.0
 theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
 theme_override_font_sizes/font_size = 15
+
+[node name="TouchJoystick" type="Node2D" parent="."]
+visible = false
+script = ExtResource("7")
+
+[node name="RingOutline" type="CanvasGroup" parent="TouchJoystick"]
+self_modulate = Color(1, 1, 1, 0.76)
+material = SubResource("ShaderMaterial_joystick")
+fit_margin = 3.0
+clear_margin = 4.0
+
+[node name="Ring" type="Line2D" parent="TouchJoystick/RingOutline"]
+closed = true
+width = 8.0
+default_color = Color(0.56, 0.50, 0.27, 1)
+
+[node name="GripOutline" type="CanvasGroup" parent="TouchJoystick"]
+self_modulate = Color(1, 1, 1, 0.76)
+material = SubResource("ShaderMaterial_joystick")
+fit_margin = 3.0
+clear_margin = 4.0
+
+[node name="Grip" type="Polygon2D" parent="TouchJoystick/GripOutline"]
+color = Color(0.62, 0.60, 0.35, 1)
+
+[node name="LossFade" type="Node2D" parent="."]
+visible = false
+z_index = 1
+script = ExtResource("13")
+
+[node name="ScreenCopy" type="BackBufferCopy" parent="LossFade"]
+copy_mode = 2
+
+[node name="Desaturate" type="ColorRect" parent="LossFade"]
+material = SubResource("ShaderMaterial_loss_fade")
+mouse_filter = 2

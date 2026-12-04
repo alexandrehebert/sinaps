@@ -1,0 +1,99 @@
+extends Node2D
+## A finger or the left mouse button anchors the stick until release.
+
+signal pointer_started
+signal direction_changed(direction: Vector2i)
+
+const BASE_RADIUS := 30.0
+const GRIP_RADIUS := 10.0
+const CIRCLE_POINTS := 64
+const TRAVEL := 30.0
+const DEAD_ZONE := 10.0
+const NO_POINTER := -1
+const MOUSE_POINTER := -2
+
+var _pointer := NO_POINTER
+var _offset := Vector2.ZERO
+var _direction := Vector2i.ZERO
+
+@onready var _grip: CanvasGroup = $GripOutline
+
+
+func _ready() -> void:
+	$RingOutline/Ring.points = _circle(BASE_RADIUS)
+	$GripOutline/Grip.polygon = _circle(GRIP_RADIUS)
+
+
+func _circle(radius: float) -> PackedVector2Array:
+	var points := PackedVector2Array()
+	for index in CIRCLE_POINTS:
+		points.append(Vector2.from_angle(TAU * index / CIRCLE_POINTS) * radius)
+	return points
+
+
+func _begin(index: int, at: Vector2) -> void:
+	_pointer = index
+	var parent := get_parent() as Node2D
+	position = parent.get_global_transform_with_canvas().affine_inverse() * at
+	show()
+	pointer_started.emit()
+
+
+func release() -> void:
+	_pointer = NO_POINTER
+	_offset = Vector2.ZERO
+	_grip.position = Vector2.ZERO
+	_direction = Vector2i.ZERO
+	hide()
+
+
+func _input(event: InputEvent) -> void:
+	# Godot can synthesize mouse events from touches. Track the real touch only.
+	if event is InputEventMouse and event.device == InputEvent.DEVICE_ID_EMULATION:
+		return
+	if event is InputEventScreenTouch:
+		if event.pressed and not event.canceled and _pointer == NO_POINTER:
+			_begin(event.index, event.position)
+		elif event.index == _pointer and (event.canceled or not event.pressed):
+			release()
+		else:
+			return
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and _pointer == NO_POINTER:
+			_begin(MOUSE_POINTER, event.position)
+		elif not event.pressed and _pointer == MOUSE_POINTER:
+			release()
+		else:
+			return
+	elif event is InputEventScreenDrag and event.index == _pointer:
+		_drag(event.position)
+	elif event is InputEventMouseMotion and _pointer == MOUSE_POINTER:
+		if event.button_mask & MOUSE_BUTTON_MASK_LEFT:
+			_drag(event.position)
+		else:
+			release()
+	else:
+		return
+		get_viewport().set_input_as_handled()
+
+
+func _drag(at: Vector2) -> void:
+	var delta := get_global_transform_with_canvas().affine_inverse() * at
+	_offset = delta.limit_length(TRAVEL)
+	_grip.position = _offset.round()
+	var direction := Vector2i.ZERO
+	if delta.length_squared() >= DEAD_ZONE * DEAD_ZONE:
+		if absf(delta.x) > absf(delta.y):
+			direction.x = int(signf(delta.x))
+		else:
+			direction.y = int(signf(delta.y))
+	if direction == _direction:
+		return
+	_direction = direction
+	if direction != Vector2i.ZERO:
+		direction_changed.emit(direction)
+
+
+func _notification(what: int) -> void:
+	if is_node_ready() and what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		release()
