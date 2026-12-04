@@ -25,4 +25,5 @@ done
 
 mv -- "$site_dir/foxtrot/$executable.html" "$site_dir/foxtrot/index.html"
 printf '%s\n' "$release" > "$site_dir/foxtrot/release.txt"
+cp -- "$tool_dir/pages/social-preview.png" "$site_dir/foxtrot/social-preview.png"
 cp -- "$tool_dir/pages/index.html" "$site_dir/index.html"
