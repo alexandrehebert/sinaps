@@ -43,7 +43,7 @@
     },
     {
       "label": "Godot frame review scene",
-      "path": "foxtrot/turn_reference.tscn"
+      "path": "versions/foxtrot/archive/turn_gallery/turn_reference.tscn"
     }
   ],
   "diagram": "flowchart LR\n  Previous[Previous pose] --> Rail[Advance one native pixel along the rail]\n  Rail --> Five[Five occupied grid cells]\n  Rail --> Mesh[Continuous body mesh]\n  Rail --> Skull[Heading and registered head art]\n  Mesh --> Neck[Fitted throat cross-section]\n  Neck --> Right[Right triangle anchor]\n  Neck --> Left[Left knot anchor]\n  Right --> Image[Render and verify frame]\n  Left --> Image\n  Skull --> Image\n  Five --> Image",

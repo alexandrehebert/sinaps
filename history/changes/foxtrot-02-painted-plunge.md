@@ -110,19 +110,19 @@ Live source: [versions/foxtrot/art/review/moonwell-replay-v5.proof.png](../../ve
 
 ![charlie-painted-cloth-v1.png](../assets/26/26aebff1ac28253ca2069be97f32e24c8ca37b0705d577af42d9069f4fd47e04.png)
 
-Live source: [versions/foxtrot/art/runtime/charlie-painted-cloth-v1.png](../../versions/foxtrot/art/runtime/charlie-painted-cloth-v1.png)
+Live source: `foxtrot/art/runtime/charlie-painted-cloth-v1.png` (no longer in working files)
 
 ### charlie-painted-heads-v1.png
 
 ![charlie-painted-heads-v1.png](../assets/38/381dbeea53165fd284f05c6ad66cf52e89512ccbb23e56a6b8826bb319708f46.png)
 
-Live source: [versions/foxtrot/art/runtime/charlie-painted-heads-v1.png](../../versions/foxtrot/art/runtime/charlie-painted-heads-v1.png)
+Live source: `foxtrot/art/runtime/charlie-painted-heads-v1.png` (no longer in working files)
 
 ### charlie-painted-scales-v1.png
 
 ![charlie-painted-scales-v1.png](../assets/f8/f89dc0243e63cd30a7e5516f6721c9f029c37a5fee5ea825223a7873747bcc65.png)
 
-Live source: [versions/foxtrot/art/runtime/charlie-painted-scales-v1.png](../../versions/foxtrot/art/runtime/charlie-painted-scales-v1.png)
+Live source: `foxtrot/art/runtime/charlie-painted-scales-v1.png` (no longer in working files)
 
 ## Sources, prompts and reports
 
@@ -130,14 +130,14 @@ Live source: [versions/foxtrot/art/runtime/charlie-painted-scales-v1.png](../../
 - [PLAN.md](../assets/c2/c236678d74c3eccaf1fa2c3cb4f2c2bc82e3908afd46f7947067a60efd366b45.md.txt) — [versions/foxtrot/PLAN.md](../../versions/foxtrot/PLAN.md)
 - [README.md](../assets/39/393eb36fa371a917dc6eb49d75eb12c04ed7bf894326f594c3745a0d427070e5.md.txt) — [versions/foxtrot/README.md](../../versions/foxtrot/README.md)
 - [moonwell-replay-v5.json](../assets/e4/e43106dcfc4e394e8272ce511821fe10c6a378ed3963c9f79828b2d5daf47156.json) — [versions/foxtrot/art/review/moonwell-replay-v5.json](../../versions/foxtrot/art/review/moonwell-replay-v5.json)
-- [charlie-painted-landmarks-v1.json](../assets/ec/eccddd52672d9aeb4c5bbacd715e58a8004b613560503bd62f90124aa0c3d9ad.json) — [versions/foxtrot/art/runtime/charlie-painted-landmarks-v1.json](../../versions/foxtrot/art/runtime/charlie-painted-landmarks-v1.json)
-- [game.gd](../assets/f6/f6f0a11259ae514d3af083c2f31ecdc86009a3058f9d6a53d59af92d405f51d7.gd) — [versions/foxtrot/game.gd](../../versions/foxtrot/game.gd)
-- [snake_renderer.gd](../assets/68/686ecf2637cf717655f565bd0e94a1eb37239e47ead09c822612cb7e58fc60f2.gd) — [versions/foxtrot/snake_renderer.gd](../../versions/foxtrot/snake_renderer.gd)
-- [snake_skin.gdshader](../assets/5b/5b4362e43ee38dcedd94c93c3d631e3909d54996ad1588643b4393f63dd073df.gdshader) — [versions/foxtrot/snake_skin.gdshader](../../versions/foxtrot/snake_skin.gdshader)
-- [capture.gd](../assets/a5/a54c3135fb523163494fe895152fd5e8590443be517bbf32af161ee95b32c0d5.gd) — [versions/foxtrot/tools/capture.gd](../../versions/foxtrot/tools/capture.gd)
-- [check_game.gd](../assets/89/89335e72396639f1fa675e98166d2e647662b4bade18bf03793ab01472978e0b.gd) — [versions/foxtrot/tools/check_game.gd](../../versions/foxtrot/tools/check_game.gd)
-- [prepare_charlie_painted.gd](../assets/81/812467a913bc97e42bd49bcc643e28451100b5c3ba797b5e4ed8c172fa005bb8.gd) — [versions/foxtrot/tools/prepare_charlie_painted.gd](../../versions/foxtrot/tools/prepare_charlie_painted.gd)
-- [snake_rig_check.gd](../assets/f0/f01f0cdbcb028d942f85d5ab0b1c528990d27882bc5ff6bdcf1711c22eb7c127.gd) — [versions/foxtrot/tools/snake_rig_check.gd](../../versions/foxtrot/tools/snake_rig_check.gd)
+- [charlie-painted-landmarks-v1.json](../assets/ec/eccddd52672d9aeb4c5bbacd715e58a8004b613560503bd62f90124aa0c3d9ad.json) — `foxtrot/art/runtime/charlie-painted-landmarks-v1.json` (no longer in working files)
+- [game.gd](../assets/f6/f6f0a11259ae514d3af083c2f31ecdc86009a3058f9d6a53d59af92d405f51d7.gd) — `foxtrot/game.gd` (no longer in working files)
+- [snake_renderer.gd](../assets/68/686ecf2637cf717655f565bd0e94a1eb37239e47ead09c822612cb7e58fc60f2.gd) — `foxtrot/snake_renderer.gd` (no longer in working files)
+- [snake_skin.gdshader](../assets/5b/5b4362e43ee38dcedd94c93c3d631e3909d54996ad1588643b4393f63dd073df.gdshader) — `foxtrot/snake_skin.gdshader` (no longer in working files)
+- [capture.gd](../assets/a5/a54c3135fb523163494fe895152fd5e8590443be517bbf32af161ee95b32c0d5.gd) — `foxtrot/tools/capture.gd` (no longer in working files)
+- [check_game.gd](../assets/89/89335e72396639f1fa675e98166d2e647662b4bade18bf03793ab01472978e0b.gd) — `foxtrot/tools/check_game.gd` (no longer in working files)
+- [prepare_charlie_painted.gd](../assets/81/812467a913bc97e42bd49bcc643e28451100b5c3ba797b5e4ed8c172fa005bb8.gd) — `foxtrot/tools/prepare_charlie_painted.gd` (no longer in working files)
+- [snake_rig_check.gd](../assets/f0/f01f0cdbcb028d942f85d5ab0b1c528990d27882bc5ff6bdcf1711c22eb7c127.gd) — `foxtrot/tools/snake_rig_check.gd` (no longer in working files)
 
 ## Related documentation
 

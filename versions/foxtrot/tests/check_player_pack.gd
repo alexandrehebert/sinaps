@@ -62,13 +62,17 @@ func _run() -> void:
 		"Quick glide must ease into the next tile.")
 	_check(session.cells[0] == Vector2i(4, 5), "WASD must start play on the same board.")
 	var tail_before_food := session.tail_station()
-	game.step(STEP)
+	var half_growth := _quick_time_at(0.5)
+	game.step(half_growth)
+	var growing_pattern := await _body_diamonds(game)
+	_check(growing_pattern == short_pattern, "Diamonds must follow the head while the tail holds during growth.")
+	game.step(STEP - half_growth)
 	_check(session.cells[0] == Vector2i(5, 5) and session.score == 1, "The first fruit must score.")
 	_check(session.cells.size() == initial_cells.size() + 1 and is_equal_approx(session.tail_station(), tail_before_food),
 		"The tail must stay put during growth.")
 	_check(not session.cells.has(session.fruit), "New fruit must spawn in a free cell.")
 	var grown_pattern := await _body_diamonds(game)
-	_check(grown_pattern == short_pattern, "Growing must preserve the rendered diamond spacing and phase.")
+	_check(grown_pattern == short_pattern, "The bite must preserve the rendered diamond spacing and phase behind the head.")
 
 	# Fix the next fruit away from the test path after checking random placement.
 	session.fruit = Vector2i(6, 2)
@@ -170,10 +174,14 @@ func _run() -> void:
 	game.step(STEP)
 	_check(session.score == 2 and session.cells.size() == initial_cells.size() + 2,
 		"Collecting the second food must still score and grow the snake.")
-	_check(game._forage_frame() == Vector2i(0, 3), "The scarab must spawn in its resting pose.")
+	_check(game._forage.texture == game.FORAGE_ENTRANCES
+		and game._forage.region_rect.position == Vector2(0, 12 * game.FORAGE_CEL.y),
+		"The scarab must spawn at the start of its wing-case landing.")
 	# Keep the test pickup away from the snake so only its poses change the crop.
 	session.fruit = Vector2i(4, 2)
 	game._refresh_forage()
+	game.step(game.ENTRANCE_SECONDS)
+	_check(game._forage_frame() == Vector2i(0, 3), "The scarab must settle into its resting pose.")
 	var resting := await _pickup_pixels(game)
 	game.step(game.INSECT_POSE_SECONDS * 2.1)
 	var walking := await _pickup_pixels(game)
@@ -187,7 +195,7 @@ func _run() -> void:
 	_check(game._forage_frame() == Vector2i.ZERO, "Restart must bring back the first apple.")
 	session.score = 7
 	session.fruit = Vector2i.ZERO
-	game._forage_time = game.INSECT_POSE_SECONDS * 2.1
+	game._forage_time = game.ENTRANCE_SECONDS + game.INSECT_POSE_SECONDS * 2.1
 	game._refresh_forage()
 	var with_moth := await _pickup_pixels(game)
 	session.fruit = Session.NO_FRUIT
@@ -438,9 +446,11 @@ func _check_shadow_gap(game: Game) -> void:
 		game.step(STEP)
 	session.fruit = Session.NO_FRUIT
 	session.steer(Vector2i.DOWN)
+	_check(session.upcoming_turn() == Vector2i.ZERO, "Do not preview a turn into the body.")
 	game.step(STEP * 0.35)
 
 	var snake := game.snake
+	_check(snake._facing == "left", "Approaching a self-collision must keep the pre-move facing.")
 	var shadow := snake.get_node("Shadow") as CanvasItem
 	var outline := snake.get_node("Outline") as CanvasItem
 	var bandana := snake.get_node("BandanaOutline") as CanvasItem
@@ -462,6 +472,17 @@ func _check_shadow_gap(game: Game) -> void:
 		if expected_phase == Session.Phase.RUNNING:
 			game.step(STEP * 0.65)
 	_check(session.collision == Session.Collision.TAIL, "The loop must end in a body collision.")
+	var head := snake.get_node("Outline/Head") as Sprite2D
+	_check(head.texture == snake.FALLEN_POSES[2][0], "The fallen head must retain the pre-move facing.")
+	var ground := session.point_at(session.head_station())
+	var unadjusted := (ground - Vector2(snake.FALLEN_POSES[2][1])).round()
+	_check(head.position.x > unadjusted.x and is_equal_approx(head.position.y, unadjusted.y),
+		"The fallen west-facing head must pull back from the older body without rising off the floor.")
+	var body: Array = snake._body._skin.mesh.surface_get_arrays(0)
+	var cap: PackedVector2Array = body[Mesh.ARRAY_VERTEX]
+	var face := head.texture.get_image()
+	_check(snake.FallenFit._covers_cap(face, head.position, cap),
+		"The pulled-back head must still cover the neck cap.")
 	outline.show()
 	bandana.show()
 
@@ -487,10 +508,12 @@ func _body_diamonds(game: Game) -> Array[int]:
 	var tail: Vector2 = board.position + game.snake.pose.tail
 	var centerline: PackedVector2Array = game.snake.pose.centerline
 	var length: float = game.snake.pose.length
+	var growth := roundi(length) - (Session.START_CELLS.size() - 1) * int(Session.CELL_SIZE)
 	var starts: Array[int] = []
 	var was_gold := false
-	# Sample the middle of the straight flank, beyond the tail taper and before the collar.
-	for offset in range(55, 141):
+	# Sample the same straight flank behind the head before, during, and after growth.
+	for sample in range(55, 141):
+		var offset := sample + growth
 		var section := float(offset) / length * (centerline.size() - 1)
 		var index := floori(section)
 		var center_y := lerpf(centerline[index].y, centerline[index + 1].y, section - index)
@@ -498,7 +521,7 @@ func _body_diamonds(game: Game) -> Array[int]:
 		var pixel := image.get_pixel(floori(tail.x) + offset, y)
 		var is_gold := pixel.r8 >= 135 and pixel.r8 > pixel.g8 + 13 and pixel.r8 > pixel.b8 + 40
 		if is_gold and not was_gold:
-			starts.append(offset)
+			starts.append(sample)
 		was_gold = is_gold
 	return starts
 

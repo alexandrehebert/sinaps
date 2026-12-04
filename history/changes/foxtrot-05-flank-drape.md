@@ -78,7 +78,7 @@ Live source: [versions/foxtrot/art/review/flank-drape-v2/slow-turn.proof.png](..
 - [README.md](../assets/6b/6be1b3f315bb0d9d9479450ce9602bfd6d4ef8d5e9372bcb768327923c71b95f.md.txt) — [versions/foxtrot/README.md](../../versions/foxtrot/README.md)
 - [slow-turn.json](../assets/49/49afb972d5bfadd153b316fd1529e682095fb9627461e74317d9006a04b770cd.json) — [versions/foxtrot/art/review/flank-drape-v1/slow-turn.json](../../versions/foxtrot/art/review/flank-drape-v1/slow-turn.json)
 - [slow-turn.json](../assets/31/317f4d22d760bca40acbf6e0ba2af5d3710e326ed7fbaf0ec78ccf63a635ce9a.json) — [versions/foxtrot/art/review/flank-drape-v2/slow-turn.json](../../versions/foxtrot/art/review/flank-drape-v2/slow-turn.json)
-- [snake_bandana.gd](../assets/e3/e3a729661a50658fec544c27ef736e6304df34d618298c2c549fd5ed8bcdedb6.gd) — [versions/foxtrot/snake_bandana.gd](../../versions/foxtrot/snake_bandana.gd)
+- [snake_bandana.gd](../assets/e3/e3a729661a50658fec544c27ef736e6304df34d618298c2c549fd5ed8bcdedb6.gd) — `foxtrot/snake_bandana.gd` (no longer in working files)
 
 ## Related documentation
 

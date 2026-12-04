@@ -8,8 +8,8 @@ Each retained version lives in its own folder here. Shared artwork and immutable
 | Beta | Intermediate prototype | [Project files](beta/) |
 | Charlie | Intermediate prototype | [Project files](charlie/) |
 | Delta | Earlier sprite kit | [Asset guide](delta/assets/README.md) |
-| Epsilon | Current Godot project | [Overview](epsilon/README.md) · [Plan](epsilon/PLAN.md) |
-| Foxtrot | Separate Godot prototype | [Overview](foxtrot/README.md) · [Plan](foxtrot/PLAN.md) |
+| Epsilon | Earlier Godot project | [Overview](epsilon/README.md) · [Plan](epsilon/PLAN.md) |
+| Foxtrot | Current Godot project | [Overview](foxtrot/README.md) · [Plan](foxtrot/PLAN.md) |
 | Zeta | Separate Phaser prototype | [Overview](zeta/README.md) · [Plan](zeta/PLAN.md) |
 
-Choose a version explicitly for version-specific work. See the [repository overview](../README.md) and the shared [development history](../history/README.md).
+Version-specific work defaults to Foxtrot. See the [repository overview](../README.md) and the shared [development history](../history/README.md).

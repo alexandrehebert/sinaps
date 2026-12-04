@@ -79,7 +79,7 @@ Live source: [versions/foxtrot/art/review/throat-wrap-v2/slow-turn.proof.png](..
 - [README.md](../assets/e7/e7fe1ba59ec08c94453e7bd6af8f40be98fa2e72f409521840628a834c25b5ce.md.txt) — [versions/foxtrot/README.md](../../versions/foxtrot/README.md)
 - [fruit-bite.json](../assets/04/04074b78a0bd0cb64e7dc309ef64c4180cb106ab4663018e7a8194ed51b296b0.json) — [versions/foxtrot/art/review/throat-wrap-v2/fruit-bite.json](../../versions/foxtrot/art/review/throat-wrap-v2/fruit-bite.json)
 - [slow-turn.json](../assets/0f/0f6759849da0aced072b90331d709c269b954c32f5f5dd0a8ec73486b4cc7429.json) — [versions/foxtrot/art/review/throat-wrap-v2/slow-turn.json](../../versions/foxtrot/art/review/throat-wrap-v2/slow-turn.json)
-- [snake_bandana.gd](../assets/88/889548d8bac841384c6bb68b024ac369c2cbdc0e3cbb349587ed8fcce13648f2.gd) — [versions/foxtrot/snake_bandana.gd](../../versions/foxtrot/snake_bandana.gd)
+- [snake_bandana.gd](../assets/88/889548d8bac841384c6bb68b024ac369c2cbdc0e3cbb349587ed8fcce13648f2.gd) — `foxtrot/snake_bandana.gd` (no longer in working files)
 
 ## Related documentation
 

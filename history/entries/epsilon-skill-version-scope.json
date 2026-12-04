@@ -1,0 +1,32 @@
+{
+  "id": "epsilon-skill-version-scope",
+  "order": "25.16",
+  "title": "Keep the Epsilon delivery skill inside Epsilon",
+  "summary": "Remove the repository-root copy of the Epsilon delivery skill and its metadata.",
+  "details": [
+    "Epsilon's skill stays under versions/epsilon/.agents. Foxtrot's skill and custom agents stay in Foxtrot. The shared AGENTS.md still directs version-specific work to the named version.",
+    "The factory foundation record links to the current Epsilon skill. Two older Foxtrot history entries link to their relocated archive scenes so the changelog can rebuild. Historical source paths and snapshots are preserved."
+  ],
+  "status": "documented",
+  "date": "2026-12-02",
+  "include": [],
+  "related": [
+    {
+      "label": "SKILL.md",
+      "path": "versions/epsilon/.agents/skills/sinaps-delivery/SKILL.md"
+    }
+  ],
+  "verification": {
+    "commands": [
+      "test ! -e .agents && test ! -e .codex && test -f AGENTS.md && test -f versions/epsilon/.agents/skills/sinaps-delivery/SKILL.md && test -f versions/foxtrot/.agents/skills/foxtrot-animation/SKILL.md && git diff --check",
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 history/tools/history.py build",
+      "python3 versions/epsilon/tools/factory.py verify --session remove-root-epsilon-skill"
+    ],
+    "outcome": "Root agent and skill directories are absent. Both version skills are present and all nine history tooling tests passed. The archive check verified 177 pages and 6997 immutable files. The full factory gate reports existing broken links in Foxtrot review and animation documentation."
+  },
+  "removed": [
+    ".agents/skills/sinaps-delivery/SKILL.md",
+    ".agents/skills/sinaps-delivery/agents/openai.yaml"
+  ]
+}

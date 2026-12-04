@@ -59,6 +59,8 @@ func _ready() -> void:
 	if not embedded_preview:
 		var window := get_window()
 		window.content_scale_size = VIEWPORT_SIZE
+		window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+		window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_INTEGER
 		if window.size != VIEWPORT_SIZE:
 			window.size = VIEWPORT_SIZE
 	_board = texture_loader.call(Art.BOARD_PATH) as Texture2D

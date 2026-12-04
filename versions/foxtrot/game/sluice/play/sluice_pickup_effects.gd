@@ -1,24 +1,29 @@
 extends Node2D
-## Brief pickup flecks and score feedback on the same clock as Game.
+## Native-pixel bite splashes and score feedback on the same clock as Game.
 
-const FLECK_SECONDS := 0.18
+const SPLASHES := preload("res://game/sluice/art/sluice-forage-splashes.png")
+const STAMP_SIZE := Vector2(16, 16)
+const SPLASH_SECONDS := 0.25
 const SCORE_SECONDS := 0.12
-const FLECK_ANGLES: Array[float] = [-1.55, -0.96, -0.43, 0.42, 1.15]
-const FLECK_DISTANCES: Array[float] = [15.0, 23.0, 21.0, 24.0, 17.0]
-const FLECK_SIZES: Array[float] = [2.0, 3.0, 2.0, 2.0, 3.0]
-const GOLD := Color("ffdc84")
-const LEAF := Color("b7bd6a")
+const EDGE_MARGIN := Vector2(12, 12)
+# Each atlas row matches the forage item index. These vectors give the
+# larger stamps a leading fan and carry the smaller pieces out to either side.
+const STAMP_TRAVEL: Array[Vector2] = [
+	Vector2(15, -3), Vector2(22, -17), Vector2(19, 15),
+	Vector2(4, -28), Vector2(-7, -21), Vector2(-6, 24),
+]
+const STAMP_COLUMNS: Array[int] = [0, 1, 2, 3, 2, 3]
 
 class Burst:
 	var center: Vector2
 	var angle: float
-	var color: Color
+	var item: int
 	var age := 0.0
 
-	func _init(at: Vector2, heading: Vector2, tint: Color) -> void:
-		center = at + heading * 29.0 + Vector2(0.0, -10.0)
+	func _init(at: Vector2, heading: Vector2, forage_item: int) -> void:
+		center = at
 		angle = heading.angle()
-		color = tint
+		item = forage_item
 
 
 var _bursts: Array[Burst] = []
@@ -26,14 +31,18 @@ var _score: Label
 var _score_color: Color
 var _score_time := 0.0
 
+@onready var _clip: Control = get_parent()
+
 
 func setup(score: Label) -> void:
 	_score = score
 	_score_color = score.get_theme_color(&"font_color")
 
 
-func play(at: Vector2, heading: Vector2, tint: Color) -> void:
-	_bursts.append(Burst.new(at, heading, tint))
+func play(at: Vector2, heading: Vector2, item: int) -> void:
+	var mouth := at + heading * 33.0 + Vector2(0.0, -3.0)
+	var center := mouth.clamp(EDGE_MARGIN, _clip.size - EDGE_MARGIN)
+	_bursts.append(Burst.new(center, heading, item))
 	_score_time = SCORE_SECONDS
 	_update_score_color()
 	queue_redraw()
@@ -43,7 +52,7 @@ func advance(delta: float) -> void:
 	if not _bursts.is_empty():
 		for burst in _bursts:
 			burst.age += delta
-		while not _bursts.is_empty() and _bursts[0].age >= FLECK_SECONDS:
+		while not _bursts.is_empty() and _bursts[0].age >= SPLASH_SECONDS:
 			_bursts.pop_front()
 		queue_redraw()
 	if _score_time > 0.0:
@@ -65,17 +74,13 @@ func _update_score_color() -> void:
 
 func _draw() -> void:
 	for burst in _bursts:
-		var progress := burst.age / FLECK_SECONDS
-		var travel := 1.0 - (1.0 - progress) * (1.0 - progress)
-		var colors := [burst.color, GOLD, burst.color, LEAF, burst.color]
-		for index in FLECK_ANGLES.size():
-			var direction := Vector2.from_angle(burst.angle + FLECK_ANGLES[index])
-			var point := (burst.center + direction * (3.0 + FLECK_DISTANCES[index] * travel)).round()
-			var color: Color = colors[index]
-			color.a = 1.0 - smoothstep(0.36, 1.0, progress)
-			draw_rect(Rect2(point, Vector2.ONE * FLECK_SIZES[index]), color)
-		if progress < 0.3:
-			var point := burst.center.round()
-			var flash := Color(1.0, 0.94, 0.68, 1.0 - progress / 0.3)
-			draw_rect(Rect2(point - Vector2(2, 0), Vector2(5, 1)), flash)
-			draw_rect(Rect2(point - Vector2(0, 2), Vector2(1, 5)), flash)
+		var progress := burst.age / SPLASH_SECONDS
+		var travel := 0.26 + 0.74 * (1.0 - pow(1.0 - progress, 3.0))
+		var fall := Vector2(0.0, 10.0 * progress * progress)
+		var tint := Color(1.0, 1.0, 1.0, 1.0 - smoothstep(0.50, 1.0, progress))
+		# Draw the largest piece last while the silhouettes still overlap.
+		for index in range(STAMP_TRAVEL.size() - 1, -1, -1):
+			var offset := STAMP_TRAVEL[index].rotated(burst.angle) * travel + fall
+			var top_left := (burst.center + offset - STAMP_SIZE * 0.5).round()
+			var source := Rect2(Vector2(STAMP_COLUMNS[index], burst.item) * STAMP_SIZE, STAMP_SIZE)
+			draw_texture_rect_region(SPLASHES, Rect2(top_left, STAMP_SIZE), source, tint)

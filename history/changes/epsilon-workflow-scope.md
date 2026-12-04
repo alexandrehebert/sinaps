@@ -25,7 +25,7 @@ python3 tools/factory.py verify --session epsilon-workflow-scope
 
 ## Sources, prompts and reports
 
-- [SKILL.md](../assets/29/29594e17c12dae9be95ed542c490ccbf345c92e16290e7772d963e130d147113.md.txt) — [.agents/skills/sinaps-delivery/SKILL.md](../../.agents/skills/sinaps-delivery/SKILL.md)
+- [SKILL.md](../assets/29/29594e17c12dae9be95ed542c490ccbf345c92e16290e7772d963e130d147113.md.txt) — `.agents/skills/sinaps-delivery/SKILL.md` (no longer in working files)
 - [AGENTS.md](../assets/67/67006da65dff5b6935f51a64a49a5d85b0688ad736b9e7bc29fba3b9adf15cab.md.txt) — [AGENTS.md](../../AGENTS.md)
 - [CONTRIBUTING.md](../assets/1b/1b65fd7eb77eac54d3a6f9e35b3fcfea9dea737c89de6d1330c030652a526f74.md.txt) — [CONTRIBUTING.md](../../CONTRIBUTING.md)
 - [README.md](../assets/5f/5f6f8140132fa73ecd77940f07796f5dc95c8f1791adde93af367c418aba65e1.md.txt) — [README.md](../../README.md)

@@ -1,9 +1,9 @@
 # Working in SINAPS
 
-## Choose a version first
+## Project version
 
-- When a request involves a project version, ask which version (Alpha, Beta, Charlie, Delta, Epsilon, Foxtrot or Zeta) if the user has not named one. Do not infer a version from “the project” alone.
-- Use that version’s README, plan and nearest `AGENTS.md` under [`versions/`](versions/README.md). Epsilon is currently the main version, but that does not make it the default for an unspecified request.
+- Foxtrot is the current version. Use it by default for version-specific requests and follow any version the user explicitly names.
+- Use the selected version’s README, plan and nearest `AGENTS.md` under [`versions/`](versions/README.md).
 - Version-specific code, art, plans, tools and delivery workflows belong inside their version folder. Epsilon’s factory workflow applies only to Epsilon and its delivery tooling.
 
 ## Shared repository material
@@ -20,4 +20,5 @@
 
 ## Version-specific verification
 
+- For Foxtrot, keep Codex-initiated Godot runs headless unless the user explicitly asks for a visible editor or game window. See [Foxtrot's verification instructions](versions/foxtrot/AGENTS.md) for checks that require rendering.
 - For Epsilon and Foxtrot, run every Godot invocation outside the restricted sandbox on the first attempt. This includes editor launches, previews, captures, tests, imports, exports and scripts that start Godot. Use the version’s documented launcher and check logs before reporting success.

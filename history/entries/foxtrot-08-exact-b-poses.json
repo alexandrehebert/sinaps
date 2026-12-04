@@ -27,7 +27,7 @@
     {"label": "Six native pose captures", "path": "foxtrot/art/review/sluice-b-exact-poses-v2/six-poses.png"},
     {"label": "Godot keyframe playback", "path": "foxtrot/art/review/sluice-b-exact-poses-v2/reference-pose-playback.mp4"},
     {"label": "Pixel comparison report", "path": "foxtrot/art/review/sluice-b-exact-poses-v2/pixel-verification.json"},
-    {"label": "Godot scene", "path": "foxtrot/exact_pose_review.tscn"}
+    {"label": "Godot scene", "path": "versions/foxtrot/archive/exact_pose/exact_pose_review.tscn"}
   ],
   "verification": {
     "commands": [

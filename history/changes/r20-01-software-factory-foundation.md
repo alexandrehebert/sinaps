@@ -47,8 +47,8 @@ python3 tools/factory.py verify --archive-only
 
 ## Sources, prompts and reports
 
-- [SKILL.md](../assets/e7/e781b6065c5fcda425a3855dbfb68f2512591bef81d3087dded9b54666283e9f.md.txt) — [.agents/skills/sinaps-delivery/SKILL.md](../../.agents/skills/sinaps-delivery/SKILL.md)
-- [openai.yaml](../assets/ac/acb36227749f10a4f86e9c0ec4eb8866ad3653f4db77e740b7d200bbe6d55f6f.yaml) — [.agents/skills/sinaps-delivery/agents/openai.yaml](../../.agents/skills/sinaps-delivery/agents/openai.yaml)
+- [SKILL.md](../assets/e7/e781b6065c5fcda425a3855dbfb68f2512591bef81d3087dded9b54666283e9f.md.txt) — `.agents/skills/sinaps-delivery/SKILL.md` (no longer in working files)
+- [openai.yaml](../assets/ac/acb36227749f10a4f86e9c0ec4eb8866ad3653f4db77e740b7d200bbe6d55f6f.yaml) — `.agents/skills/sinaps-delivery/agents/openai.yaml` (no longer in working files)
 - [pull_request_template.md](../assets/59/59aeca5013e9d600fa7b1155fcc1c6ef3398a165bbff0b392f012322977a63fd.md.txt) — [.github/pull_request_template.md](../../.github/pull_request_template.md)
 - [quality.yml](../assets/c1/c153106f52a0faeadf37ef891af757e9b34c13c1127078a0e46f8ec0aac6dfb5.yml) — [.github/workflows/quality.yml](../../.github/workflows/quality.yml)
 - [.gitignore](../assets/28/28180d9cade4521c6cb27e4f2b841479921e2b5466a0b44387bb19c502c066cf) — [.gitignore](../../.gitignore)
@@ -185,7 +185,7 @@ python3 tools/factory.py verify --archive-only
 - [Factory workflow and phased roadmap](../../versions/epsilon/docs/engineering/FACTORY.md)
 - [Contribution guide](../../CONTRIBUTING.md)
 - [Repository agent instructions](../../AGENTS.md)
-- [Repository delivery skill](../../.agents/skills/sinaps-delivery/SKILL.md)
+- [Repository delivery skill](../../versions/epsilon/.agents/skills/sinaps-delivery/SKILL.md)
 - [Architecture decision](../../docs/decisions/0001-evidence-based-delivery.md)
 - [CI workflow](../../.github/workflows/quality.yml)
 

@@ -1,6 +1,6 @@
 # SINAPS development history
 
-Start with the [main changelog](../CHANGELOG.md). Each change has its own English page, a description, all retained visual assets, and links to prompts, editable sources and reports. There are 176 change pages and 6997 distinct archived files, including 3342 images and videos.
+Start with the [main changelog](../CHANGELOG.md). Each change has its own English page, a description, all retained visual assets, and links to prompts, editable sources and reports. There are 177 change pages and 6997 distinct archived files, including 3342 images and videos.
 
 The former `screenshots` folder is now `history`. Its saved motion-grid image is preserved in [inbox](inbox/motion-grid-guide-v6-user-saved.png), retains its association with motion v6, and shares an immutable snapshot with the identical engine capture.
 

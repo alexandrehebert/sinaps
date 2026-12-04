@@ -11,10 +11,11 @@ packages are preserved in the [art archive](art/archive/README.md).
 
 Open `versions/foxtrot/project.godot` and press **F5**, then choose **Game**
 to play on the continuous board. The player package opens this board directly.
-Touch or left-click anywhere in the game to show a joystick at that spot.
-Drag to start and steer, and release to hide it. You can also use **arrow
-keys** or **WASD** to steer, **Space** to pause, and **R** to restart. Collect
-fruit to score and grow. Hitting the wall or your body ends the run. Filling
+Touch or left-click the faint joystick marker outside the board, then drag to
+start and steer. You can start a drag anywhere in the game. Release to hide
+the active joystick. **Arrow keys** and **WASD** steer and tilt the joystick
+marker while the key is held. **Space** pauses and **R** restarts.
+Collect fruit to score and grow. Hitting the wall or your body ends the run. Filling
 the board wins. Click or tap after the run ends to play again.
 
 The snake uses **Quick glide** in Game, moving faster at the start of each

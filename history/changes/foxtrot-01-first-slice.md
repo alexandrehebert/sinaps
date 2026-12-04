@@ -140,7 +140,7 @@ Live source: [versions/foxtrot/art/review/moonwell-replay-v3.proof.png](../../ve
 
 ![moonwell-plate-v1.png](../assets/70/7010feafa024629ac93954552de167a30864c70bd4760066c4cf73060fee6442.png)
 
-Live source: [versions/foxtrot/art/runtime/moonwell-plate-v1.png](../../versions/foxtrot/art/runtime/moonwell-plate-v1.png)
+Live source: `foxtrot/art/runtime/moonwell-plate-v1.png` (no longer in working files)
 
 ### charlie-moonwell-concept-v1.png
 
@@ -166,25 +166,25 @@ Live source: [versions/foxtrot/art/source/moonwell-plate-v1.png](../../versions/
 - [.gitignore](../assets/53/531d0d253cec1addb97b2cb2d144b6589ff934513eb9c9b8cf882cb49e4c0c32) — [versions/foxtrot/.gitignore](../../versions/foxtrot/.gitignore)
 - [PLAN.md](../assets/40/40adfaf8a75ad62959d141e9841d957c9b9b66e09ff9a8480984ef012a75be19.md.txt) — [versions/foxtrot/PLAN.md](../../versions/foxtrot/PLAN.md)
 - [README.md](../assets/f5/f5037bc53af99925431827f9ccfefd09b1d33c0b24b87fe54a5d3a1a04effa53.md.txt) — [versions/foxtrot/README.md](../../versions/foxtrot/README.md)
-- [arena.gd](../assets/53/5340991a711ab47d752dccbb48576686645e4cbc90dea65db7f1990497efac03.gd) — [versions/foxtrot/arena.gd](../../versions/foxtrot/arena.gd)
+- [arena.gd](../assets/53/5340991a711ab47d752dccbb48576686645e4cbc90dea65db7f1990497efac03.gd) — `foxtrot/arena.gd` (no longer in working files)
 - [.gdignore](../assets/e3/e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt) — [versions/foxtrot/art/review/.gdignore](../../versions/foxtrot/art/review/.gdignore) · [versions/foxtrot/art/source/.gdignore](../../versions/foxtrot/art/source/.gdignore)
 - [moonwell-replay-v3.json](../assets/cb/cb5765a9b4b5ee99841fdc9a7db144c0afa4bc59c01869b758a9a3952efbda3e.json) — [versions/foxtrot/art/review/moonwell-replay-v3.json](../../versions/foxtrot/art/review/moonwell-replay-v3.json)
-- [snake_head_art.gd](../assets/53/53a2d4e5b1e14adea5a3e2172ec294dd99854ea4e8fbd3dc2b9daa65b136b6a6.gd) — [versions/foxtrot/art/runtime/snake_head_art.gd](../../versions/foxtrot/art/runtime/snake_head_art.gd)
+- [snake_head_art.gd](../assets/53/53a2d4e5b1e14adea5a3e2172ec294dd99854ea4e8fbd3dc2b9daa65b136b6a6.gd) — `foxtrot/art/runtime/snake_head_art.gd` (no longer in working files)
 - [charlie-moonwell-concept-v1.txt](../assets/02/02dc32fc2c2321621df4f2eed9fd009b24f2359f959a4a5131f1dc73963e7d2c.txt) — [versions/foxtrot/art/source/charlie-moonwell-concept-v1.txt](../../versions/foxtrot/art/source/charlie-moonwell-concept-v1.txt)
 - [charlie-turnaround-guide-v1.txt](../assets/67/6734b5e0f456ae8544b49d88bbc883aab36b729ef184f45d081e208a2efe6956.txt) — [versions/foxtrot/art/source/charlie-turnaround-guide-v1.txt](../../versions/foxtrot/art/source/charlie-turnaround-guide-v1.txt)
 - [moonwell-plate-v1.txt](../assets/7a/7a9d647e33dfba4eab4b620a92c2458df84e199581e0ba4abf52dd689fdfd246.txt) — [versions/foxtrot/art/source/moonwell-plate-v1.txt](../../versions/foxtrot/art/source/moonwell-plate-v1.txt)
-- [game.gd](../assets/4f/4fcf02906418880e2fee61fbbbe64ea360d7daa03a6ea41d73ced7e4f6511d7b.gd) — [versions/foxtrot/game.gd](../../versions/foxtrot/game.gd)
-- [main.tscn](../assets/cc/cc9e75b6eef00c37f3ab7de20fefcd35226890e0bf2c6e67547cf119937ab82a.tscn) — [versions/foxtrot/main.tscn](../../versions/foxtrot/main.tscn)
+- [game.gd](../assets/4f/4fcf02906418880e2fee61fbbbe64ea360d7daa03a6ea41d73ced7e4f6511d7b.gd) — `foxtrot/game.gd` (no longer in working files)
+- [main.tscn](../assets/cc/cc9e75b6eef00c37f3ab7de20fefcd35226890e0bf2c6e67547cf119937ab82a.tscn) — `foxtrot/main.tscn` (no longer in working files)
 - [project.godot](../assets/4e/4e79118ae78c8f9a5131086dc7bae9a2804f197fe1468a633e2e328b8b5a78e1.godot) — [versions/foxtrot/project.godot](../../versions/foxtrot/project.godot)
-- [snake_outline.gdshader](../assets/c8/c85dd1d44a389d22338113b9d7ca3e051f6397860d57b48b88d6cefc99138bef.gdshader) — [versions/foxtrot/snake_outline.gdshader](../../versions/foxtrot/snake_outline.gdshader)
-- [snake_renderer.gd](../assets/d5/d52bf1547be284841ffd91d8b92c5354c98c044628eedc88a348cc429b995f81.gd) — [versions/foxtrot/snake_renderer.gd](../../versions/foxtrot/snake_renderer.gd)
-- [snake_skin.gdshader](../assets/38/387ba9c26f6b8a021274bf275b94bce63a03fca3b37a9c2ad5203b2911ca77ff.gdshader) — [versions/foxtrot/snake_skin.gdshader](../../versions/foxtrot/snake_skin.gdshader)
+- [snake_outline.gdshader](../assets/c8/c85dd1d44a389d22338113b9d7ca3e051f6397860d57b48b88d6cefc99138bef.gdshader) — `foxtrot/snake_outline.gdshader` (no longer in working files)
+- [snake_renderer.gd](../assets/d5/d52bf1547be284841ffd91d8b92c5354c98c044628eedc88a348cc429b995f81.gd) — `foxtrot/snake_renderer.gd` (no longer in working files)
+- [snake_skin.gdshader](../assets/38/387ba9c26f6b8a021274bf275b94bce63a03fca3b37a9c2ad5203b2911ca77ff.gdshader) — `foxtrot/snake_skin.gdshader` (no longer in working files)
 - [Launch-foxtrot.command](../assets/56/56f6a2c0be99708a4c2503ad9719afeafdfe7fdf53b4dd9a0962bf4cf6cded90.command) — [versions/foxtrot/tools/Launch-foxtrot.command](../../versions/foxtrot/tools/Launch-foxtrot.command)
-- [capture.gd](../assets/e3/e374b67b2c8a46f4f5812d7ce76e3cd4b3558f8ca6e48bd8488e6dc933188139.gd) — [versions/foxtrot/tools/capture.gd](../../versions/foxtrot/tools/capture.gd)
-- [check_game.gd](../assets/dd/dd22798f3d3976914efe0b620deeb1ab849a0f23d1247e1c212805460b35d23a.gd) — [versions/foxtrot/tools/check_game.gd](../../versions/foxtrot/tools/check_game.gd)
-- [prepare_moonwell.gd](../assets/ca/caf0cb70381d2f6c17256ba828795173bea448d5c4135bc9a201470d33daab62.gd) — [versions/foxtrot/tools/prepare_moonwell.gd](../../versions/foxtrot/tools/prepare_moonwell.gd)
-- [snake_rig_check.gd](../assets/18/18bcf708e5118955ad7743239a59eb8e17803138c3485d7525c36824fd8c62e5.gd) — [versions/foxtrot/tools/snake_rig_check.gd](../../versions/foxtrot/tools/snake_rig_check.gd)
-- [ui.gd](../assets/fc/fc460f9880f6fed31152f29a2b36031789163e03931bdc23a7a697321a9babc9.gd) — [versions/foxtrot/ui.gd](../../versions/foxtrot/ui.gd)
+- [capture.gd](../assets/e3/e374b67b2c8a46f4f5812d7ce76e3cd4b3558f8ca6e48bd8488e6dc933188139.gd) — `foxtrot/tools/capture.gd` (no longer in working files)
+- [check_game.gd](../assets/dd/dd22798f3d3976914efe0b620deeb1ab849a0f23d1247e1c212805460b35d23a.gd) — `foxtrot/tools/check_game.gd` (no longer in working files)
+- [prepare_moonwell.gd](../assets/ca/caf0cb70381d2f6c17256ba828795173bea448d5c4135bc9a201470d33daab62.gd) — `foxtrot/tools/prepare_moonwell.gd` (no longer in working files)
+- [snake_rig_check.gd](../assets/18/18bcf708e5118955ad7743239a59eb8e17803138c3485d7525c36824fd8c62e5.gd) — `foxtrot/tools/snake_rig_check.gd` (no longer in working files)
+- [ui.gd](../assets/fc/fc460f9880f6fed31152f29a2b36031789163e03931bdc23a7a697321a9babc9.gd) — `foxtrot/ui.gd` (no longer in working files)
 
 ## Related documentation
 

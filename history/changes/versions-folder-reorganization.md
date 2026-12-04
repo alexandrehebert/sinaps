@@ -1,6 +1,6 @@
 # Organize versions and scope Epsilon delivery tooling
 
-[Main changelog](../../CHANGELOG.md) · [History guide](../README.md) · [Previous change](godot-outside-sandbox.md)
+[Main changelog](../../CHANGELOG.md) · [History guide](../README.md) · [Previous change](godot-outside-sandbox.md) · [Next change](epsilon-skill-version-scope.md)
 
 Group retained project versions under versions/ and keep version-specific delivery tooling with Epsilon.
 
@@ -618,11 +618,11 @@ Live source: [versions/foxtrot/art/review/sluice-source-left-down-v1/timeline-fr
 
 ![diagonal-left-down-reference.png](../assets/e5/e56e194aa4441d0171ab00710989171c415ddb79cc0a9cd285e91193a0c03933.png)
 
-Live source: [versions/foxtrot/art/runtime/sluice-source-milestone-v1/diagonal-left-down-reference.png](../../versions/foxtrot/art/runtime/sluice-source-milestone-v1/diagonal-left-down-reference.png)
+Live source: `versions/foxtrot/art/runtime/sluice-source-milestone-v1/diagonal-left-down-reference.png` (no longer in working files)
 
 ## Sources, prompts and reports
 
-- [SKILL.md](../assets/a2/a2fd9bc6b6a26bf5c6fcbf30f4f08c48e3123cf1d162cda88e9eada8495d95ee.md.txt) — [.agents/skills/sinaps-delivery/SKILL.md](../../.agents/skills/sinaps-delivery/SKILL.md)
+- [SKILL.md](../assets/a2/a2fd9bc6b6a26bf5c6fcbf30f4f08c48e3123cf1d162cda88e9eada8495d95ee.md.txt) — `.agents/skills/sinaps-delivery/SKILL.md` (no longer in working files)
 - [deploy-charlie.yml](../assets/9c/9c0c3491dcc7805f59d9a8242c0589dd4f0cf92da26825945c622b7683682c18.yml) — [.github/workflows/deploy-charlie.yml](../../.github/workflows/deploy-charlie.yml)
 - [quality.yml](../assets/4d/4d9a5c0f56e6502a1780a696b4757ffe70dbc0d277cdb6285bdc8d88b547923c.yml) — [.github/workflows/quality.yml](../../.github/workflows/quality.yml)
 - [.gitignore](../assets/65/65d84169571b896d8bfb40d581c713fdc0528fd20d4beaf1780a3d024d606cbb) — [.gitignore](../../.gitignore)
@@ -821,12 +821,12 @@ Live source: [versions/foxtrot/art/runtime/sluice-source-milestone-v1/diagonal-l
 - [placement.json](../assets/bf/bfcae9d12a1810bec9023e2fbef87483b814f3d132cf38faa97762fd97a870bf.json) — [versions/foxtrot/art/archive/sprite-commission/placement.json](../../versions/foxtrot/art/archive/sprite-commission/placement.json)
 - [README.md](../assets/1c/1cda4ee50c0dfc6edfeec827b392ea477e9b585ec18288048b2fd08c7ddb23ca.md.txt) — [versions/foxtrot/art/review/sluice-source-left-down-v1/README.md](../../versions/foxtrot/art/review/sluice-source-left-down-v1/README.md)
 - [README.md](../assets/2f/2f8f3695c422361bff9c6fa0759c95310be5a2390f93e59f40d60f1b3936da1f.md.txt) — [versions/foxtrot/art/review/sluice-source-right-down-v1/README.md](../../versions/foxtrot/art/review/sluice-source-right-down-v1/README.md)
-- [natural_sluice_guides.gd](../assets/57/572e86493b6f70f955a8b4bf88d24a352d146b8bd341d024d0f7944af857dc3e.gd) — [versions/foxtrot/natural_sluice_guides.gd](../../versions/foxtrot/natural_sluice_guides.gd)
-- [sluice_source_left_down.tscn](../assets/85/85b39f287ca8ceae669c94876b982713aa49faf96eb5de58a7e5008d0381bfed.tscn) — [versions/foxtrot/sluice_source_left_down.tscn](../../versions/foxtrot/sluice_source_left_down.tscn)
-- [sluice_source_milestone.gd](../assets/8a/8a03d63d1154622926745074f53d302a3e664b053ed91374d4d2990ab4b63ccd.gd) — [versions/foxtrot/sluice_source_milestone.gd](../../versions/foxtrot/sluice_source_milestone.gd)
+- [natural_sluice_guides.gd](../assets/57/572e86493b6f70f955a8b4bf88d24a352d146b8bd341d024d0f7944af857dc3e.gd) — `versions/foxtrot/natural_sluice_guides.gd` (no longer in working files)
+- [sluice_source_left_down.tscn](../assets/85/85b39f287ca8ceae669c94876b982713aa49faf96eb5de58a7e5008d0381bfed.tscn) — `versions/foxtrot/sluice_source_left_down.tscn` (no longer in working files)
+- [sluice_source_milestone.gd](../assets/8a/8a03d63d1154622926745074f53d302a3e664b053ed91374d4d2990ab4b63ccd.gd) — `versions/foxtrot/sluice_source_milestone.gd` (no longer in working files)
 - [capture_source_milestone.gd](../assets/f7/f7fcfe992d11e2705e687dd494d75c5333fe6b631ae63b83d863dae06b460ea8.gd) — [versions/foxtrot/tools/capture_source_milestone.gd](../../versions/foxtrot/tools/capture_source_milestone.gd)
 - [compose_source_turn_review.py](../assets/44/44c4eef569dc8a97ecce0df5ffef43a6e20d895b3bc3ce87572219276d05563f.py) — [versions/foxtrot/tools/compose_source_turn_review.py](../../versions/foxtrot/tools/compose_source_turn_review.py)
-- [prepare_right_down_reference.py](../assets/9c/9c65f952d0e37c5b902204917d6a515ebca0c3ec098f7874ed2d85512bd1751d.py) — [versions/foxtrot/tools/prepare_right_down_reference.py](../../versions/foxtrot/tools/prepare_right_down_reference.py)
+- [prepare_right_down_reference.py](../assets/9c/9c65f952d0e37c5b902204917d6a515ebca0c3ec098f7874ed2d85512bd1751d.py) — `versions/foxtrot/tools/prepare_right_down_reference.py` (no longer in working files)
 - [AGENTS.md](../assets/2e/2e565daf8c45582ca019f71829346d3bc267c59370bd7b26ec45042d003660b7.md.txt) — [versions/zeta/AGENTS.md](../../versions/zeta/AGENTS.md)
 - [reuse-manifest.json](../assets/a9/a9bf117e0e870e52c29bf43a9e9856cbb954a8e5eb2d8524b476d87e39018402.json) — [versions/zeta/public/assets/reuse-manifest.json](../../versions/zeta/public/assets/reuse-manifest.json)
 - [prepare-assets.mjs](../assets/7c/7cd5ce6362cc631002ac16f5978f5b68e5ff59fc645b169033750eeef6fe3223.mjs) — [versions/zeta/tools/prepare-assets.mjs](../../versions/zeta/tools/prepare-assets.mjs)

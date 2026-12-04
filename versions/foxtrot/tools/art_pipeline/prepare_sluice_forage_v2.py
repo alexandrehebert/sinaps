@@ -38,7 +38,7 @@ FOOD_CENTERS = (
 # Upward adjustments in native pixels for foods that read low at body center.
 FOOD_LIFTS = (
     (0, 3, 0, 5),
-    (5, 0, 2, 2),
+    (17, 0, 2, 2),
     (2, 0, 3, 4),
 )
 # The same point on the carapace or thorax stays centered through all four poses.

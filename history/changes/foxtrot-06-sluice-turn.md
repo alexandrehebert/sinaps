@@ -79,7 +79,7 @@ Live source: [versions/foxtrot/art/review/sluice-b-turns-v3/five-grid-cells.png]
 
 ![sluice-b-floor-v1.png](../assets/e4/e4e816ec7da7808f9af4bbe1a869502513890f0ec73b1e6f11aa1ad86ac2cf26.png)
 
-Live source: [versions/foxtrot/art/runtime/sluice-b-floor-v1.png](../../versions/foxtrot/art/runtime/sluice-b-floor-v1.png)
+Live source: `foxtrot/art/runtime/sluice-b-floor-v1.png` (no longer in working files)
 
 ### sluice-b-grid-reference-v1.png
 
@@ -92,15 +92,15 @@ Live source: [versions/foxtrot/art/source/sluice-b-grid-reference-v1.png](../../
 - [PLAN.md](../assets/c2/c24fc0531488441dbde1edab6b4dd5ea3a0f6118dc262bb05f31698e8b1ac437.md.txt) — [versions/foxtrot/PLAN.md](../../versions/foxtrot/PLAN.md)
 - [README.md](../assets/1d/1d4d86d182ad5590b06138d5c525550084c2b9cb467d453958b4afbfd0f2162e.md.txt) — [versions/foxtrot/README.md](../../versions/foxtrot/README.md)
 - [all-eight-turns.json](../assets/ee/ee43faa892dd494ba538c514f41c88f6ed6dd2dae87821e5f6d8448d42776937.json) — [versions/foxtrot/art/review/sluice-b-turns-v3/all-eight-turns.json](../../versions/foxtrot/art/review/sluice-b-turns-v3/all-eight-turns.json)
-- [sluice_b_head.gd](../assets/37/37464d82ce7623ddb25106d2b92b299ea16b3ad5003272ce49fdcb5ba448993c.gd) — [versions/foxtrot/art/runtime/sluice_b_head.gd](../../versions/foxtrot/art/runtime/sluice_b_head.gd)
-- [sluice_b_skin.gdshader](../assets/b0/b03766ba499fec73d3c0aa896984dd20e459794c2a05d3d41d7cdd60c8de9f54.gdshader) — [versions/foxtrot/sluice_b_skin.gdshader](../../versions/foxtrot/sluice_b_skin.gdshader)
-- [snake_bandana_b.gd](../assets/e8/e891726894bf7bfa2b951c253192a325ebbcf968acbcac01f2d928905314a0a8.gd) — [versions/foxtrot/snake_bandana_b.gd](../../versions/foxtrot/snake_bandana_b.gd)
-- [snake_renderer.gd](../assets/cb/cbd576b2b5adc90136499a13923d6d1c3cdfff3317549217c4d7e7797e514240.gd) — [versions/foxtrot/snake_renderer.gd](../../versions/foxtrot/snake_renderer.gd)
-- [capture_turn_gallery.gd](../assets/93/931dc7964e53f0fcf8eefe9d5409b7d03a9531cf59e7211267293ccfe1254d51.gd) — [versions/foxtrot/tools/capture_turn_gallery.gd](../../versions/foxtrot/tools/capture_turn_gallery.gd)
-- [prepare_sluice_floor.gd](../assets/c5/c52b1da33babcbfe9866a55647f51e9481a97468a42d085702c7ba1ff095342a.gd) — [versions/foxtrot/tools/prepare_sluice_floor.gd](../../versions/foxtrot/tools/prepare_sluice_floor.gd)
-- [turn_gallery.gd](../assets/ee/ee9c24a20da80aece9c3b84931871412362a8c3b20da8ba9b0721c1d76ff1144.gd) — [versions/foxtrot/turn_gallery.gd](../../versions/foxtrot/turn_gallery.gd)
-- [turn_gallery.tscn](../assets/76/7680625dfaa2f5e23f5ccd9fef90453499c1bbd3621448efb1fd03f730068bfa.tscn) — [versions/foxtrot/turn_gallery.tscn](../../versions/foxtrot/turn_gallery.tscn)
-- [turn_gallery_path.gd](../assets/35/359416b189960b09488ba50f9387aaf06e78aac3f2e4e23ea4b731dde20f4a52.gd) — [versions/foxtrot/turn_gallery_path.gd](../../versions/foxtrot/turn_gallery_path.gd)
+- [sluice_b_head.gd](../assets/37/37464d82ce7623ddb25106d2b92b299ea16b3ad5003272ce49fdcb5ba448993c.gd) — `foxtrot/art/runtime/sluice_b_head.gd` (no longer in working files)
+- [sluice_b_skin.gdshader](../assets/b0/b03766ba499fec73d3c0aa896984dd20e459794c2a05d3d41d7cdd60c8de9f54.gdshader) — `foxtrot/sluice_b_skin.gdshader` (no longer in working files)
+- [snake_bandana_b.gd](../assets/e8/e891726894bf7bfa2b951c253192a325ebbcf968acbcac01f2d928905314a0a8.gd) — `foxtrot/snake_bandana_b.gd` (no longer in working files)
+- [snake_renderer.gd](../assets/cb/cbd576b2b5adc90136499a13923d6d1c3cdfff3317549217c4d7e7797e514240.gd) — `foxtrot/snake_renderer.gd` (no longer in working files)
+- [capture_turn_gallery.gd](../assets/93/931dc7964e53f0fcf8eefe9d5409b7d03a9531cf59e7211267293ccfe1254d51.gd) — `foxtrot/tools/capture_turn_gallery.gd` (no longer in working files)
+- [prepare_sluice_floor.gd](../assets/c5/c52b1da33babcbfe9866a55647f51e9481a97468a42d085702c7ba1ff095342a.gd) — `foxtrot/tools/prepare_sluice_floor.gd` (no longer in working files)
+- [turn_gallery.gd](../assets/ee/ee9c24a20da80aece9c3b84931871412362a8c3b20da8ba9b0721c1d76ff1144.gd) — `foxtrot/turn_gallery.gd` (no longer in working files)
+- [turn_gallery.tscn](../assets/76/7680625dfaa2f5e23f5ccd9fef90453499c1bbd3621448efb1fd03f730068bfa.tscn) — `foxtrot/turn_gallery.tscn` (no longer in working files)
+- [turn_gallery_path.gd](../assets/35/359416b189960b09488ba50f9387aaf06e78aac3f2e4e23ea4b731dde20f4a52.gd) — `foxtrot/turn_gallery_path.gd` (no longer in working files)
 
 ## Related documentation
 

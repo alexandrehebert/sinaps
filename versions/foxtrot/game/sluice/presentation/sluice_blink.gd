@@ -50,12 +50,16 @@ func advance(delta: float) -> void:
 
 
 func texture_for(facing: String, base: Texture2D) -> Texture2D:
-	if base == null or _lids == Lid.OPEN or not EYES.has(facing):
+	return texture_with_lids(facing, base, _lids)
+
+
+func texture_with_lids(facing: String, base: Texture2D, lids: Lid) -> Texture2D:
+	if base == null or lids == Lid.OPEN or not EYES.has(facing):
 		return base
 	if not _textures.has(facing):
 		var source := base.get_image()
 		_textures[facing] = [_paint_lids(source, facing, false), _paint_lids(source, facing, true)]
-	return _textures[facing][0 if _lids == Lid.HALF else 1]
+	return _textures[facing][0 if lids == Lid.HALF else 1]
 
 
 func _paint_lids(source: Image, facing: String, closed: bool) -> Texture2D:

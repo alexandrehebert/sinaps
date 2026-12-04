@@ -7,6 +7,8 @@ const RETRO_HOLD_DISTANCE := 12.0 # About ten held poses per second at the defau
 const SWAY_WAVELENGTH := 154.0
 const SWAY_TRAVEL := 122.0
 
+var idle_tail_offset := 0.0
+
 var _mode := Mode.OFF
 var _travel := 0.0
 var _sway_phase := 0.0
@@ -42,7 +44,7 @@ func section_offset(direction: Vector2, behind_head: float, from_tail: float) ->
 	var offset := (sway + _tail_flick * tip_weight) * neck_release * _motion_weight
 	if _mode == Mode.RETRO:
 		offset *= 1.5
-	return direction.orthogonal() * offset
+	return direction.orthogonal() * (offset + idle_tail_offset * tip_weight)
 
 
 func bandana_flutter(horizontal_sign := 1.0) -> Vector2:

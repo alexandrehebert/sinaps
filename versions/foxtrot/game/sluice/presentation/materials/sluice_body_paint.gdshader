@@ -5,6 +5,7 @@ uniform bool flip_source_body_paint = false;
 uniform bool use_local_body_orientation = false;
 uniform bool repeat_body_paint = false;
 uniform float body_paint_length = 0.0;
+uniform float body_paint_reference_length = 0.0;
 uniform float source_body_span : hint_range(1.0, 512.0) = 312.0;
 uniform vec2 source_scute_limits = vec2(0.97, 0.77);
 uniform float source_flank_width = 36.0;
@@ -27,7 +28,9 @@ void vertex() {
 
 vec4 layered_source_paint(vec2 uv) {
 	float station = repeat_body_paint ? uv.x : uv.x * source_body_span;
-	float paint_x = repeat_body_paint ? REPEAT_START + mod(max(0.0, station), REPEAT_WIDTH) : station;
+	// Anchor the repeat at the head so the paint moves even when the tail holds still during growth.
+	float paint_phase = body_paint_reference_length - body_paint_length;
+	float paint_x = repeat_body_paint ? REPEAT_START + mod(station + paint_phase, REPEAT_WIDTH) : station;
 	float column = (paint_x + 0.5) / float(textureSize(source_back_paint, 0).x);
 	bool flip_flank = use_local_body_orientation ? west_facing > 0.5 : flip_source_body_paint;
 	float row = flip_flank ? 1.0 - uv.y : uv.y;

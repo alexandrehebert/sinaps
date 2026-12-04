@@ -105,16 +105,22 @@ func steer(request: Vector2i) -> bool:
 			return false
 		phase = Phase.RUNNING
 	var previous := _next_heading if _segment_active else heading
+	if _segment_active and _turns.is_empty() and request != previous and request != -heading \
+			and _segment_progress <= LATEST_TURN_PROGRESS \
+			and (previous == heading or (request == -previous and _segment_progress <= _rail.back()._bend_start)):
+		# The traveled portion is still straight. Replace only the route ahead.
+		_rail.pop_back()
+		_plan_step(request)
+		return true
+	# Opposite arrows can correct a lone pending turn. Once a follow-up
+	# is buffered, keep the sequence and validate against its last turn.
+	if _turns.size() == 1 and request == -_turns.front():
+		_turns[0] = request
+		return true
 	if not _turns.is_empty():
 		previous = _turns.back()
 	if request != previous and request != -previous and _turns.size() < MAX_BUFFERED_TURNS:
-		if _segment_active and _next_heading == heading and _turns.is_empty() \
-				and _segment_progress <= LATEST_TURN_PROGRESS:
-			# The traveled portion is still straight. Replace only the route ahead.
-			_rail.pop_back()
-			_plan_step(request)
-		else:
-			_turns.append(request)
+		_turns.append(request)
 		return true
 	return false
 
@@ -122,9 +128,17 @@ func steer(request: Vector2i) -> bool:
 func upcoming_turn() -> Vector2i:
 	if phase != Phase.RUNNING:
 		return Vector2i.ZERO
-	if _segment_active and _next_heading != heading:
-		return _next_heading
-	return Vector2i.ZERO if _turns.is_empty() else _turns.front()
+	if _segment_active:
+		if _next_collision == Collision.TAIL:
+			return Vector2i.ZERO
+		if _next_heading != heading:
+			return _next_heading
+	if _turns.is_empty():
+		return Vector2i.ZERO
+	var turn: Vector2i = _turns.front()
+	if not _segment_active and _hits_body(cells[0] + turn):
+		return Vector2i.ZERO
+	return turn
 
 
 func toggle_pause() -> void:
@@ -157,8 +171,23 @@ func head_station() -> float:
 	return (_segment_index + _segment_progress) * CELL_SIZE
 
 
+func forage_approach() -> float:
+	if not _segment_active or not _eating or _next_collision != Collision.NONE:
+		return 0.0
+	return smoothstep(0.80, 1.0, _segment_elapsed)
+
+
 func tail_station() -> float:
 	return _tail_progress * CELL_SIZE
+
+
+func collision_point() -> Vector2:
+	# The struck cell's near edge is also the board edge for a wall hit.
+	return cell_center(_next_cell) - collision_direction() * CELL_SIZE * 0.5
+
+
+func collision_direction() -> Vector2:
+	return Vector2(_next_heading)
 
 
 func point_at(station: float) -> Vector2:
@@ -193,10 +222,8 @@ func _plan_step(exit: Vector2i) -> void:
 	_next_collision = Collision.NONE
 	if not Rect2i(Vector2i.ZERO, BOARD_SIZE).has_point(_next_cell):
 		_next_collision = Collision.WALL
-	else:
-		var occupied := cells.find(_next_cell)
-		if occupied >= 0 and (_eating or occupied != cells.size() - 1):
-			_next_collision = Collision.TAIL
+	elif _hits_body(_next_cell):
+		_next_collision = Collision.TAIL
 	var travel := heading if _next_collision == Collision.TAIL else _next_heading
 	_rail.append(RailSegment.new(cell_center(cells[0]), heading, travel, _segment_progress))
 	# Keep tail motion continuous if a late turn changes the predicted pickup.
@@ -204,6 +231,11 @@ func _plan_step(exit: Vector2i) -> void:
 	# catch up to the new length without moving backward.
 	var tail_end := float(_segment_index + 2 - cells.size() - int(_eating))
 	_tail_speed = maxf(0.0, tail_end - _tail_progress) / (1.0 - _segment_progress)
+
+
+func _hits_body(cell: Vector2i) -> bool:
+	var occupied := cells.find(cell)
+	return occupied >= 0 and (cell == fruit or occupied != cells.size() - 1)
 
 
 func _finish_step() -> void:

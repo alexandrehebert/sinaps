@@ -125,13 +125,13 @@ Live source: [versions/foxtrot/art/review/sluice-b-turn-reference-v1/west-south.
 
 ![sluice-b-sequential-cloth-v1.png](../assets/d1/d1a46161faaba1070f3e54724879dcb61e992335782da49cd362ad872dcedfa1.png)
 
-Live source: [versions/foxtrot/art/runtime/sluice-b-sequential-cloth-v1.png](../../versions/foxtrot/art/runtime/sluice-b-sequential-cloth-v1.png)
+Live source: `foxtrot/art/runtime/sluice-b-sequential-cloth-v1.png` (no longer in working files)
 
 ### sluice-b-sequential-heads-v1.png
 
 ![sluice-b-sequential-heads-v1.png](../assets/80/80e845d6780f8670b68c4ae4eefa6289366b9693c08a6bf59de9813c8e1a8028.png)
 
-Live source: [versions/foxtrot/art/runtime/sluice-b-sequential-heads-v1.png](../../versions/foxtrot/art/runtime/sluice-b-sequential-heads-v1.png)
+Live source: `foxtrot/art/runtime/sluice-b-sequential-heads-v1.png` (no longer in working files)
 
 ### sluice-b-grid-reference-v1.png
 
@@ -146,22 +146,22 @@ Live source: [versions/foxtrot/art/source/sluice-b-grid-reference-v1.png](../../
 - [README.md](../assets/25/256d3ea5bac67c5027fa03894836c81cae10841f4f73883054b0d3dd658a5a53.md.txt) — [versions/foxtrot/art/review/sluice-b-turn-reference-v1/README.md](../../versions/foxtrot/art/review/sluice-b-turn-reference-v1/README.md)
 - [all-eight-turns.json](../assets/df/df4cfb8d49eb5d3ecaf5c4955d9feb411b3489d73bc0d678bf8a0afae7780509.json) — [versions/foxtrot/art/review/sluice-b-turn-reference-v1/all-eight-turns.json](../../versions/foxtrot/art/review/sluice-b-turn-reference-v1/all-eight-turns.json)
 - [frame-index.json](../assets/0b/0bb32c6c93178d9a8a6c7c940a253bc5a6871817797da7c47a9bbbe44e7ef2ed.json) — [versions/foxtrot/art/review/sluice-b-turn-reference-v1/frame-index.json](../../versions/foxtrot/art/review/sluice-b-turn-reference-v1/frame-index.json)
-- [sluice_head_transition.gd](../assets/49/49c08ccfcda42507a02829d411c8991d9902912a8a35dfc91f3697212975fd2a.gd) — [versions/foxtrot/art/runtime/sluice_head_transition.gd](../../versions/foxtrot/art/runtime/sluice_head_transition.gd)
-- [snake_bandana_reference.gd](../assets/eb/eb3e71fb051ce796d5e6ba98bded69c706cecf9345d38209c2c0ded975787d56.gd) — [versions/foxtrot/snake_bandana_reference.gd](../../versions/foxtrot/snake_bandana_reference.gd)
-- [snake_renderer.gd](../assets/1a/1ae70e013ca8fdae54c70e9a63a96129fc94c7f352a06f4233d14864257659b2.gd) — [versions/foxtrot/snake_renderer.gd](../../versions/foxtrot/snake_renderer.gd)
-- [capture_turn_reference.gd](../assets/e4/e4a6653c997b55bca56d5ded4af5f4af7fce3f8990fc0836469f090f6204bc0f.gd) — [versions/foxtrot/tools/capture_turn_reference.gd](../../versions/foxtrot/tools/capture_turn_reference.gd)
-- [prepare_sluice_turn_cloth.gd](../assets/d5/d5fdc5c771b1c37e1bfbe7379723e5ae6e0a93d804d6abc5017266261c5f365d.gd) — [versions/foxtrot/tools/prepare_sluice_turn_cloth.gd](../../versions/foxtrot/tools/prepare_sluice_turn_cloth.gd)
-- [prepare_sluice_turn_heads.gd](../assets/a2/a2efd03e2d22e498f059e16fb4c5bf20b1e83bd63844950fff3e4277b27ded5c.gd) — [versions/foxtrot/tools/prepare_sluice_turn_heads.gd](../../versions/foxtrot/tools/prepare_sluice_turn_heads.gd)
-- [turn_reference.gd](../assets/b9/b9704a4b274a800c79de07afc47729ed12e81f8edf55ddf196b87dbb7f71752e.gd) — [versions/foxtrot/turn_reference.gd](../../versions/foxtrot/turn_reference.gd)
-- [turn_reference.tscn](../assets/64/648480161031d1ffa82e39d7c69ac69e0490442332bbf9c87b2ff40b661dcc0c.tscn) — [versions/foxtrot/turn_reference.tscn](../../versions/foxtrot/turn_reference.tscn)
-- [turn_reference_sequence.gd](../assets/8a/8adb9ab387a785bd49a5c820de5f7bfeb9d96669f74a83a99b359c6edd8ad45b.gd) — [versions/foxtrot/turn_reference_sequence.gd](../../versions/foxtrot/turn_reference_sequence.gd)
+- [sluice_head_transition.gd](../assets/49/49c08ccfcda42507a02829d411c8991d9902912a8a35dfc91f3697212975fd2a.gd) — `foxtrot/art/runtime/sluice_head_transition.gd` (no longer in working files)
+- [snake_bandana_reference.gd](../assets/eb/eb3e71fb051ce796d5e6ba98bded69c706cecf9345d38209c2c0ded975787d56.gd) — `foxtrot/snake_bandana_reference.gd` (no longer in working files)
+- [snake_renderer.gd](../assets/1a/1ae70e013ca8fdae54c70e9a63a96129fc94c7f352a06f4233d14864257659b2.gd) — `foxtrot/snake_renderer.gd` (no longer in working files)
+- [capture_turn_reference.gd](../assets/e4/e4a6653c997b55bca56d5ded4af5f4af7fce3f8990fc0836469f090f6204bc0f.gd) — `foxtrot/tools/capture_turn_reference.gd` (no longer in working files)
+- [prepare_sluice_turn_cloth.gd](../assets/d5/d5fdc5c771b1c37e1bfbe7379723e5ae6e0a93d804d6abc5017266261c5f365d.gd) — `foxtrot/tools/prepare_sluice_turn_cloth.gd` (no longer in working files)
+- [prepare_sluice_turn_heads.gd](../assets/a2/a2efd03e2d22e498f059e16fb4c5bf20b1e83bd63844950fff3e4277b27ded5c.gd) — `foxtrot/tools/prepare_sluice_turn_heads.gd` (no longer in working files)
+- [turn_reference.gd](../assets/b9/b9704a4b274a800c79de07afc47729ed12e81f8edf55ddf196b87dbb7f71752e.gd) — `foxtrot/turn_reference.gd` (no longer in working files)
+- [turn_reference.tscn](../assets/64/648480161031d1ffa82e39d7c69ac69e0490442332bbf9c87b2ff40b661dcc0c.tscn) — `foxtrot/turn_reference.tscn` (no longer in working files)
+- [turn_reference_sequence.gd](../assets/8a/8adb9ab387a785bd49a5c820de5f7bfeb9d96669f74a83a99b359c6edd8ad45b.gd) — `foxtrot/turn_reference_sequence.gd` (no longer in working files)
 
 ## Related documentation
 
 - [All eight chronological turn sheets](../../versions/foxtrot/art/review/sluice-b-turn-reference-v1/README.md)
 - [Turn playback](../../versions/foxtrot/art/review/sluice-b-turn-reference-v1/all-eight-turns.mp4)
 - [Five-cell grid and cloth anchors](../../versions/foxtrot/art/review/sluice-b-turn-reference-v1/grid-and-anchors.png)
-- [Godot frame review scene](../../versions/foxtrot/turn_reference.tscn)
+- [Godot frame review scene](../../versions/foxtrot/archive/turn_gallery/turn_reference.tscn)
 
 ## Archive record
 

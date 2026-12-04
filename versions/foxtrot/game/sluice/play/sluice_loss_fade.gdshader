@@ -4,6 +4,7 @@ render_mode unshaded, blend_disabled;
 uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform sampler2D body_distance : repeat_disable, filter_linear;
 uniform vec2 view_size = vec2(1.0);
+uniform vec2 mask_origin = vec2(0.0);
 uniform vec2 mask_size = vec2(1.0);
 uniform float fade : hint_range(0.0, 1.0) = 0.0;
 
@@ -15,7 +16,7 @@ vec3 pixelated(vec2 pixel, float size) {
 void fragment() {
 	vec4 scene = texture(screen_texture, SCREEN_UV);
 	vec2 pixel = SCREEN_UV * view_size;
-	float distance_to_body = texture(body_distance, pixel / mask_size).r * 340.0;
+	float distance_to_body = texture(body_distance, (pixel - mask_origin) / mask_size).r * 340.0;
 	float falloff = smoothstep(32.0, 208.0, distance_to_body) * fade;
 	float medium = smoothstep(68.0, 150.0, distance_to_body) * fade;
 	float coarse = smoothstep(145.0, 260.0, distance_to_body) * fade;

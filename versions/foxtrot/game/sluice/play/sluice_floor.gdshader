@@ -36,10 +36,13 @@ void fragment() {
 	float outside = max(overhang.x, overhang.y);
 	if (outside > 0.0) {
 		// Mirror the source stone across each edge so the grout runs into the surround.
-		// Cooler light leaves the tile shapes visible and keeps the play area brightest.
-		float falloff = smoothstep(5.0, 120.0, outside);
+		// Distance to the closest board point rounds the light around corners.
+		// The warm upper-left light reaches farther across the surrounding stone.
+		vec2 spill_offset = max(overhang, vec2(0.0)) / mix(94.0, 68.0, shade);
+		float spill = exp(-dot(spill_offset, spill_offset));
 		vec3 cool_stone = mix(floor_color, floor_color.g * vec3(1.13, 0.97, 1.12), 0.50);
-		floor_color = cool_stone * mix(0.67, 0.37, falloff);
+		vec3 lit_stone = mix(cool_stone, floor_color, 0.32);
+		floor_color = mix(cool_stone * 0.37, lit_stone * mix(0.61, 0.54, shade), spill);
 
 		// A narrow stone inlay marks the boundary over the continuous paving.
 		if (outside < 4.0) {

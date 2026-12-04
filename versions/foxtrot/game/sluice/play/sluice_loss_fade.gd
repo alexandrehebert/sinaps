@@ -2,16 +2,26 @@ extends Node2D
 ## Builds a distance map from the final pose once per loss.
 
 const MASK_PIXEL := 4.0
+# Leave room for the fallen head and the full falloff past the board edge.
+const MASK_PADDING := 336.0
 const FADE_SECONDS := 0.42
 
 var _elapsed := 0.0
+var _mask_bounds: Rect2
 
 @onready var _overlay: ColorRect = $Desaturate
 @onready var _material: ShaderMaterial = _overlay.material
 
 
-func begin(trail: PackedVector2Array, view_size: Vector2i) -> void:
-	var mask_size := Vector2i((Vector2(view_size) / MASK_PIXEL).ceil())
+func layout(view_size: Vector2, board_bounds: Rect2) -> void:
+	_overlay.size = view_size
+	_mask_bounds = board_bounds.grow(MASK_PADDING)
+	_material.set_shader_parameter(&"view_size", view_size)
+	_material.set_shader_parameter(&"mask_origin", _mask_bounds.position)
+
+
+func begin(trail: PackedVector2Array) -> void:
+	var mask_size := Vector2i((_mask_bounds.size / MASK_PIXEL).ceil())
 	var stride := mask_size.x + 2
 	var distances := PackedByteArray()
 	distances.resize(stride * (mask_size.y + 2))
@@ -21,7 +31,8 @@ func begin(trail: PackedVector2Array, view_size: Vector2i) -> void:
 	for point in trail:
 		var steps := maxi(1, ceili(previous.distance_to(point) / MASK_PIXEL))
 		for step in range(steps + 1):
-			var cell := Vector2i((previous.lerp(point, float(step) / steps) / MASK_PIXEL).floor())
+			var sample := previous.lerp(point, float(step) / steps) - _mask_bounds.position
+			var cell := Vector2i((sample / MASK_PIXEL).floor())
 			if Rect2i(Vector2i.ZERO, mask_size).has_point(cell):
 				distances[(cell.y + 1) * stride + cell.x + 1] = 0
 		previous = point
@@ -43,9 +54,7 @@ func begin(trail: PackedVector2Array, view_size: Vector2i) -> void:
 				distances[i + stride - 1] + 4, distances[i + stride + 1] + 4))
 			mask[(y - 1) * mask_size.x + x - 1] = distances[i]
 	var image := Image.create_from_data(mask_size.x, mask_size.y, false, Image.FORMAT_R8, mask)
-	_overlay.size = Vector2(view_size)
 	_material.set_shader_parameter(&"body_distance", ImageTexture.create_from_image(image))
-	_material.set_shader_parameter(&"view_size", Vector2(view_size))
 	_material.set_shader_parameter(&"mask_size", Vector2(mask_size) * MASK_PIXEL)
 	_material.set_shader_parameter(&"fade", 0.0)
 	_elapsed = 0.0

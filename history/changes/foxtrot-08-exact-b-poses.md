@@ -98,13 +98,13 @@ Live source: [versions/foxtrot/art/review/sluice-b-exact-poses-v2/six-poses.png]
 
 ![sluice-b-exact-floor-v2.png](../assets/94/94f3714f5776ea0e3f9d9781e170c4ee14cf810518c4e27ab9fcdf7276895100.png)
 
-Live source: [versions/foxtrot/art/runtime/sluice-b-exact-floor-v2.png](../../versions/foxtrot/art/runtime/sluice-b-exact-floor-v2.png)
+Live source: `foxtrot/art/runtime/sluice-b-exact-floor-v2.png` (no longer in working files)
 
 ### sluice-b-exact-poses-v1.png
 
 ![sluice-b-exact-poses-v1.png](../assets/80/80d0dcbf90e4e3618a794c3c50caf23931d46478a5c277f659cdf533bfe720f7.png)
 
-Live source: [versions/foxtrot/art/runtime/sluice-b-exact-poses-v1.png](../../versions/foxtrot/art/runtime/sluice-b-exact-poses-v1.png)
+Live source: `foxtrot/art/runtime/sluice-b-exact-poses-v1.png` (no longer in working files)
 
 ### sluice-b-grid-reference-v1.png
 
@@ -118,18 +118,18 @@ Live source: [versions/foxtrot/art/source/sluice-b-grid-reference-v1.png](../../
 - [README.md](../assets/98/980cf92224a6ae111d1e26fd783bf983627dc2179c34ab7668d9aa01a3a4910a.md.txt) — [versions/foxtrot/README.md](../../versions/foxtrot/README.md)
 - [pixel-verification.json](../assets/7f/7f99a7797ecdc050ccf5a201244df7a7c8549e7e3370fd8373b2a95652459e5e.json) — [versions/foxtrot/art/review/sluice-b-exact-poses-v2/pixel-verification.json](../../versions/foxtrot/art/review/sluice-b-exact-poses-v2/pixel-verification.json)
 - [reference-pose-playback.json](../assets/26/269ac92c8e9fb5be8fd3a8fb1e004c6070bedca8957eeabce5265dfb142bfe61.json) — [versions/foxtrot/art/review/sluice-b-exact-poses-v2/reference-pose-playback.json](../../versions/foxtrot/art/review/sluice-b-exact-poses-v2/reference-pose-playback.json)
-- [exact_pose_review.gd](../assets/c3/c362977962b39fcb161483c99c876b762f7ebdf32f937c63a80ed8ed951fd9d7.gd) — [versions/foxtrot/exact_pose_review.gd](../../versions/foxtrot/exact_pose_review.gd)
-- [exact_pose_review.tscn](../assets/f1/f1f14fb0bbd2868f996b3023bc17a463d7545d896a50c598731775cbb42c3aa7.tscn) — [versions/foxtrot/exact_pose_review.tscn](../../versions/foxtrot/exact_pose_review.tscn)
-- [capture_exact_pose_review.gd](../assets/db/dba2ac952c30edd0fbeb84fe3ba3aaad243fdeb2de4c962020a6c4be222ebeb0.gd) — [versions/foxtrot/tools/capture_exact_pose_review.gd](../../versions/foxtrot/tools/capture_exact_pose_review.gd)
-- [prepare_sluice_exact_floor.gd](../assets/3e/3e63f6f57c0bf4ff110f774571804efc86e8ed926c8185c2c094dc6c3c6fc7c9.gd) — [versions/foxtrot/tools/prepare_sluice_exact_floor.gd](../../versions/foxtrot/tools/prepare_sluice_exact_floor.gd)
-- [prepare_sluice_exact_poses.gd](../assets/9b/9bcd789422f2f69995bc2dfad2f8c307516ff0e8aa0dec79ce5f1b20de57e15c.gd) — [versions/foxtrot/tools/prepare_sluice_exact_poses.gd](../../versions/foxtrot/tools/prepare_sluice_exact_poses.gd)
+- [exact_pose_review.gd](../assets/c3/c362977962b39fcb161483c99c876b762f7ebdf32f937c63a80ed8ed951fd9d7.gd) — `foxtrot/exact_pose_review.gd` (no longer in working files)
+- [exact_pose_review.tscn](../assets/f1/f1f14fb0bbd2868f996b3023bc17a463d7545d896a50c598731775cbb42c3aa7.tscn) — `foxtrot/exact_pose_review.tscn` (no longer in working files)
+- [capture_exact_pose_review.gd](../assets/db/dba2ac952c30edd0fbeb84fe3ba3aaad243fdeb2de4c962020a6c4be222ebeb0.gd) — `foxtrot/tools/capture_exact_pose_review.gd` (no longer in working files)
+- [prepare_sluice_exact_floor.gd](../assets/3e/3e63f6f57c0bf4ff110f774571804efc86e8ed926c8185c2c094dc6c3c6fc7c9.gd) — `foxtrot/tools/prepare_sluice_exact_floor.gd` (no longer in working files)
+- [prepare_sluice_exact_poses.gd](../assets/9b/9bcd789422f2f69995bc2dfad2f8c307516ff0e8aa0dec79ce5f1b20de57e15c.gd) — `foxtrot/tools/prepare_sluice_exact_poses.gd` (no longer in working files)
 
 ## Related documentation
 
 - [Six native pose captures](../../versions/foxtrot/art/review/sluice-b-exact-poses-v2/six-poses.png)
 - [Godot keyframe playback](../../versions/foxtrot/art/review/sluice-b-exact-poses-v2/reference-pose-playback.mp4)
 - [Pixel comparison report](../../versions/foxtrot/art/review/sluice-b-exact-poses-v2/pixel-verification.json)
-- [Godot scene](../../versions/foxtrot/exact_pose_review.tscn)
+- [Godot scene](../../versions/foxtrot/archive/exact_pose/exact_pose_review.tscn)
 
 ## Archive record
 

@@ -12,6 +12,7 @@ Newest archive sequence first. Unknown dates indicate missing historical evidenc
 
 | Sequence | Change | Date | Status |
 | --- | --- | --- | --- |
+| 25.16 | [Keep the Epsilon delivery skill inside Epsilon](history/changes/epsilon-skill-version-scope.md) | 2026-12-02 | documented |
 | 25.15 | [Organize versions and scope Epsilon delivery tooling](history/changes/versions-folder-reorganization.md) | 2026-12-01 | verified |
 | 25.14 | [Launch Godot outside the Codex sandbox](history/changes/godot-outside-sandbox.md) | 2026-12-01 | documented |
 | 25.13 | [Scope the SINAPS delivery workflow to Epsilon](history/changes/epsilon-workflow-scope.md) | 2026-11-30 | documented |

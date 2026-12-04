@@ -82,7 +82,8 @@ func _drag(at: Vector2) -> void:
 	_offset = delta.limit_length(TRAVEL)
 	_grip.position = _offset.round()
 	var direction := Vector2i.ZERO
-	if delta.length_squared() >= DEAD_ZONE * DEAD_ZONE:
+	var local_dead_zone := DEAD_ZONE / scale.x
+	if delta.length_squared() >= local_dead_zone * local_dead_zone:
 		if absf(delta.x) > absf(delta.y):
 			direction.x = int(signf(delta.x))
 		else:

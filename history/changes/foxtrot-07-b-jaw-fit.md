@@ -74,7 +74,7 @@ Live source: [versions/foxtrot/art/review/sluice-b-jaw-fit-v1/profile-comparison
 
 ![sluice-b-body-paint-v1.png](../assets/ff/ff8e55ffeed2065bfdfaedc536ea3afd2e5eb90b9e73bf95a9940431e50a9b85.png)
 
-Live source: [versions/foxtrot/art/runtime/sluice-b-body-paint-v1.png](../../versions/foxtrot/art/runtime/sluice-b-body-paint-v1.png)
+Live source: `foxtrot/art/runtime/sluice-b-body-paint-v1.png` (no longer in working files)
 
 ### sluice-b-grid-reference-v1.png
 
@@ -87,11 +87,11 @@ Live source: [versions/foxtrot/art/source/sluice-b-grid-reference-v1.png](../../
 - [PLAN.md](../assets/6e/6e9d1a55bcba95797f189205713c46e69d1fc2ae30393dc98395209f3425f833.md.txt) — [versions/foxtrot/PLAN.md](../../versions/foxtrot/PLAN.md)
 - [README.md](../assets/56/560b1f8652353381a5af02b631f33d5292b33669084288da6cc1fb1277628e10.md.txt) — [versions/foxtrot/README.md](../../versions/foxtrot/README.md)
 - [all-eight-turns.json](../assets/6b/6b67087a4c0d38db11caa33faafa61f35346c90703c0d884b9f5d5f46742a744.json) — [versions/foxtrot/art/review/sluice-b-jaw-fit-v1/all-eight-turns.json](../../versions/foxtrot/art/review/sluice-b-jaw-fit-v1/all-eight-turns.json)
-- [sluice_b_skin.gdshader](../assets/4e/4e97681f609b8e68bc9bef551c87db85652de619508196da080cb6b9dc81e3b0.gdshader) — [versions/foxtrot/sluice_b_skin.gdshader](../../versions/foxtrot/sluice_b_skin.gdshader)
-- [snake_bandana_b.gd](../assets/fb/fb8f2876c1f4c4211b09062385e8259535451ff6fd2e70430635e5996a5d11e1.gd) — [versions/foxtrot/snake_bandana_b.gd](../../versions/foxtrot/snake_bandana_b.gd)
-- [snake_renderer.gd](../assets/77/776321c263d2137164040d08e12e1f890aea98de45650955c1af1e649c55ecb0.gd) — [versions/foxtrot/snake_renderer.gd](../../versions/foxtrot/snake_renderer.gd)
-- [capture_turn_gallery.gd](../assets/1d/1df62ee0b48ff166b03f151995180adc574210123a576b0278038d57982f2040.gd) — [versions/foxtrot/tools/capture_turn_gallery.gd](../../versions/foxtrot/tools/capture_turn_gallery.gd)
-- [prepare_sluice_skin.gd](../assets/13/1336ca81873dd377855e206268207f78e56a7f5cbada9a405c78da86041cdbad.gd) — [versions/foxtrot/tools/prepare_sluice_skin.gd](../../versions/foxtrot/tools/prepare_sluice_skin.gd)
+- [sluice_b_skin.gdshader](../assets/4e/4e97681f609b8e68bc9bef551c87db85652de619508196da080cb6b9dc81e3b0.gdshader) — `foxtrot/sluice_b_skin.gdshader` (no longer in working files)
+- [snake_bandana_b.gd](../assets/fb/fb8f2876c1f4c4211b09062385e8259535451ff6fd2e70430635e5996a5d11e1.gd) — `foxtrot/snake_bandana_b.gd` (no longer in working files)
+- [snake_renderer.gd](../assets/77/776321c263d2137164040d08e12e1f890aea98de45650955c1af1e649c55ecb0.gd) — `foxtrot/snake_renderer.gd` (no longer in working files)
+- [capture_turn_gallery.gd](../assets/1d/1df62ee0b48ff166b03f151995180adc574210123a576b0278038d57982f2040.gd) — `foxtrot/tools/capture_turn_gallery.gd` (no longer in working files)
+- [prepare_sluice_skin.gd](../assets/13/1336ca81873dd377855e206268207f78e56a7f5cbada9a405c78da86041cdbad.gd) — `foxtrot/tools/prepare_sluice_skin.gd` (no longer in working files)
 
 ## Related documentation
 

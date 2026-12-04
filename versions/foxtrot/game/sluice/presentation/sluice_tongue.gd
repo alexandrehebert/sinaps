@@ -3,6 +3,7 @@ extends Sprite2D
 
 const FIRST_FLICK := 2.2
 const CEL_SECONDS := 0.045
+const RESTING_CEL := 0
 const LENGTHS := [10.0, 20.0, 30.0, 22.0, 12.0]
 const TIP_LIFT := [0.0, -1.0, -2.0, 1.0, 1.0]
 const PAINT := Color("cd758b")
@@ -53,6 +54,13 @@ func reset() -> void:
 	hide()
 
 
+func show_resting_at(head_position: Vector2, facing: String, muzzle: Vector2) -> void:
+	visible = MUZZLES.has(facing)
+	if visible:
+		position = head_position
+		_set_cel(muzzle, MUZZLES[facing][1], RESTING_CEL)
+
+
 func set_outline_visible(active: bool) -> void:
 	_outline.material = _outline_material if active else null
 
@@ -72,14 +80,16 @@ func _show_cel() -> void:
 	if not visible:
 		return
 	var muzzle: Array = MUZZLES[_facing]
-	var anchor: Vector2 = muzzle[0]
-	var direction: Vector2 = muzzle[1]
+	_set_cel(muzzle[0], muzzle[1], _frame)
+
+
+func _set_cel(anchor: Vector2, direction: Vector2, frame_index: int) -> void:
 	if not _cels.has(direction):
 		var textures: Array[ImageTexture] = []
 		for frame in LENGTHS.size():
 			textures.append(_paint_cel(direction.normalized(), frame))
 		_cels[direction] = textures
-	texture = _cels[direction][_frame]
+	texture = _cels[direction][frame_index]
 	offset = anchor - Vector2(ROOT)
 
 

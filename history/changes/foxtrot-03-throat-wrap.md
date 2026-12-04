@@ -86,14 +86,14 @@ Live source: [versions/foxtrot/art/review/throat-wrap-v1/slow-turn.proof.png](..
 - [README.md](../assets/83/838c2997e1ad610fd23f5e3a7166f0e62fe1279aa57a7ffc8158a746e5d30f32.md.txt) — [versions/foxtrot/README.md](../../versions/foxtrot/README.md)
 - [fruit-bite.json](../assets/d3/d396cff089445075776c3377de4ade343eab82aa4f4d8ca7b82011d8f80d5de6.json) — [versions/foxtrot/art/review/throat-wrap-v1/fruit-bite.json](../../versions/foxtrot/art/review/throat-wrap-v1/fruit-bite.json)
 - [slow-turn.json](../assets/60/6027530447b3a787612ad699b628064561d4f951cd117f80754e34ff1676bc01.json) — [versions/foxtrot/art/review/throat-wrap-v1/slow-turn.json](../../versions/foxtrot/art/review/throat-wrap-v1/slow-turn.json)
-- [moonwell_original.tscn](../assets/64/643d76f2c51e520a20fd09d7e89b897ccc82f68dad5fb6d4324dfd0c3c2336d5.tscn) — [versions/foxtrot/moonwell_original.tscn](../../versions/foxtrot/moonwell_original.tscn)
+- [moonwell_original.tscn](../assets/64/643d76f2c51e520a20fd09d7e89b897ccc82f68dad5fb6d4324dfd0c3c2336d5.tscn) — `foxtrot/moonwell_original.tscn` (no longer in working files)
 - [project.godot](../assets/71/719a2766aa6a38d67bceef9794879f7d63da089b71db46aa84a8e9d70f723fe3.godot) — [versions/foxtrot/project.godot](../../versions/foxtrot/project.godot)
-- [snake_bandana.gd](../assets/be/be1ee6fb39142745351de20ab909a2a7077a0c99276907f84158c615ce885690.gd) — [versions/foxtrot/snake_bandana.gd](../../versions/foxtrot/snake_bandana.gd)
-- [snake_renderer.gd](../assets/2d/2d40ab763065cd512f500d7b9c32c8cbff82b9ff60f75c2585e1b105b2622c19.gd) — [versions/foxtrot/snake_renderer.gd](../../versions/foxtrot/snake_renderer.gd)
-- [snake_skin_original.gdshader](../assets/38/387ba9c26f6b8a021274bf275b94bce63a03fca3b37a9c2ad5203b2911ca77ff.gdshader) — [versions/foxtrot/snake_skin_original.gdshader](../../versions/foxtrot/snake_skin_original.gdshader)
-- [capture_bandana.gd](../assets/ae/aeab18e7581541d70c02dc03d03f867596b74ba9c7fb289c772b8e550fbd2384.gd) — [versions/foxtrot/tools/capture_bandana.gd](../../versions/foxtrot/tools/capture_bandana.gd)
-- [check_game.gd](../assets/a3/a3a4882868aec62564b58fb06518c9ee8762abf87eb9c005e47477ee97402a94.gd) — [versions/foxtrot/tools/check_game.gd](../../versions/foxtrot/tools/check_game.gd)
-- [snake_rig_check.gd](../assets/35/351efeead557db8a80013790b2bd290ce883b6eb8211c0cef11f91416980d4f5.gd) — [versions/foxtrot/tools/snake_rig_check.gd](../../versions/foxtrot/tools/snake_rig_check.gd)
+- [snake_bandana.gd](../assets/be/be1ee6fb39142745351de20ab909a2a7077a0c99276907f84158c615ce885690.gd) — `foxtrot/snake_bandana.gd` (no longer in working files)
+- [snake_renderer.gd](../assets/2d/2d40ab763065cd512f500d7b9c32c8cbff82b9ff60f75c2585e1b105b2622c19.gd) — `foxtrot/snake_renderer.gd` (no longer in working files)
+- [snake_skin_original.gdshader](../assets/38/387ba9c26f6b8a021274bf275b94bce63a03fca3b37a9c2ad5203b2911ca77ff.gdshader) — `foxtrot/snake_skin_original.gdshader` (no longer in working files)
+- [capture_bandana.gd](../assets/ae/aeab18e7581541d70c02dc03d03f867596b74ba9c7fb289c772b8e550fbd2384.gd) — `foxtrot/tools/capture_bandana.gd` (no longer in working files)
+- [check_game.gd](../assets/a3/a3a4882868aec62564b58fb06518c9ee8762abf87eb9c005e47477ee97402a94.gd) — `foxtrot/tools/check_game.gd` (no longer in working files)
+- [snake_rig_check.gd](../assets/35/351efeead557db8a80013790b2bd290ce883b6eb8211c0cef11f91416980d4f5.gd) — `foxtrot/tools/snake_rig_check.gd` (no longer in working files)
 
 ## Related documentation
 
