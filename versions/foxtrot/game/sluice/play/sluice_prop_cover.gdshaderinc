@@ -24,16 +24,20 @@ bool forage_painted(vec2 cel_pixel) {
 	return texture(forage_shape, uv).a >= 0.5;
 }
 
-bool behind_board_prop(vec2 point, float ground_y) {
+bool forage_covers(vec2 point) {
 	// Include the same cardinal edge pixels as the forage outline.
-	if (ground_y < forage_ground_y && inside_prop(point, forage_bounds + vec4(-1.0, -1.0, 2.0, 2.0))
-		&& forage_bounds.z > 0.0) {
-		vec2 pixel = point - forage_bounds.xy;
-		if (forage_painted(pixel) || forage_painted(pixel + vec2(1.0, 0.0))
-			|| forage_painted(pixel - vec2(1.0, 0.0)) || forage_painted(pixel + vec2(0.0, 1.0))
-			|| forage_painted(pixel - vec2(0.0, 1.0))) {
-			return true;
-		}
+	if (forage_bounds.z <= 0.0 || !inside_prop(point, forage_bounds + vec4(-1.0, -1.0, 2.0, 2.0))) {
+		return false;
+	}
+	vec2 pixel = point - forage_bounds.xy;
+	return forage_painted(pixel) || forage_painted(pixel + vec2(1.0, 0.0))
+		|| forage_painted(pixel - vec2(1.0, 0.0)) || forage_painted(pixel + vec2(0.0, 1.0))
+		|| forage_painted(pixel - vec2(0.0, 1.0));
+}
+
+bool behind_board_prop(vec2 point, float ground_y) {
+	if (ground_y < forage_ground_y && forage_covers(point)) {
+		return true;
 	}
 	if (ground_y < key_ground_y && inside_prop(point, key_bounds)
 		&& texture(key_shape, (point - key_bounds.xy) / key_bounds.zw).a >= 0.5) {

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://game/sluice/play/sluice_game.gd" id="1"]
 [ext_resource type="Script" path="res://game/sluice/play/session_snake.gd" id="2"]
@@ -15,10 +15,12 @@
 [ext_resource type="Script" path="res://game/sluice/play/sluice_motion_effects.gd" id="14"]
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_portal_pools.tscn" id="15"]
 [ext_resource type="Texture2D" path="res://game/sluice/art/game-over-title.png" id="16"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/portals/floor-cracks-v2.png" id="17"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_floor"]
 resource_local_to_scene = true
 shader = ExtResource("8")
+shader_parameter/portal_cracks = ExtResource("17")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_forage"]
 resource_local_to_scene = true
@@ -67,6 +69,8 @@ clear_margin = 0.0
 
 [node name="Head" type="Polygon2D" parent="Board/SnakeShadow"]
 
+[node name="Portals" parent="Board" instance=ExtResource("15")]
+
 [node name="ForageOutline" type="CanvasGroup" parent="Board"]
 material = SubResource("ShaderMaterial_forage")
 fit_margin = 3.0
@@ -78,8 +82,6 @@ region_filter_clip_enabled = true
 [node name="ForageFlecks" type="Sprite2D" parent="Board"]
 region_enabled = true
 region_filter_clip_enabled = true
-
-[node name="Portals" parent="Board" instance=ExtResource("15")]
 
 [node name="Snake" type="Node2D" parent="Board"]
 script = ExtResource("2")

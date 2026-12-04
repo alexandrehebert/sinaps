@@ -4,6 +4,7 @@ render_mode unshaded;
 uniform vec4 light_color : source_color = vec4(0.37, 0.92, 1.0, 1.0);
 uniform float phase_offset = 0.0;
 uniform float intensity = 1.0;
+uniform float ember_weight = 0.0;
 
 void fragment() {
 	// Sample at the centers of the same 1.5-board-pixel grid as the portal sprite.
@@ -31,6 +32,10 @@ void fragment() {
 	// Hold each brightness level until the pixels step to the next band.
 	float base_light = spill * 0.52;
 	float light = (base_light + (1.0 - base_light) * ripple * 0.66) * intensity;
+	// A smaller pool of light stays centered on the fracture below the arch.
+	vec2 ember = (tile - vec2(0.0, 10.0)) / vec2(25.0, 9.0);
+	float ember_spill = 1.0 - smoothstep(0.12, 1.0, length(ember));
+	light += ember_spill * (0.25 + 0.08 * sin(TAU * phase)) * ember_weight;
 	float stepped_light = floor(light * 10.0 + 0.5) / 10.0;
 	COLOR = vec4(light_color.rgb, stepped_light);
 }

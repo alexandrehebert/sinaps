@@ -45,6 +45,7 @@ const JOYSTICK_HINT_RETURN_SECONDS := 0.155
 const EXIT_CLOSE_DISTANCE := Session.CELL_SIZE * 1.12
 const EXIT_OPEN_DISTANCE := Session.CELL_SIZE * 1.85
 const EXIT_APERTURE_SECONDS := 0.22
+const UPRIGHT_EXIT_NEAR_DISTANCE := Session.CELL_SIZE * 1.45
 const UPRIGHT_EXIT_APERTURE_SECONDS := 0.32
 const CONTROLS := {
 	"left": Vector2i.LEFT, "right": Vector2i.RIGHT, "up": Vector2i.UP, "down": Vector2i.DOWN,
@@ -135,7 +136,7 @@ func _ready() -> void:
 		_upright_art = upright_scene.instantiate()
 		_board.add_child(_upright_art)
 		_board.move_child(_upright_art, _portals.get_index())
-		_upright_art.place(_portals.blue.position, _portals.amber.position, _floor_material)
+		_upright_art.place(_portals.blue.position, _portals.amber.position)
 		snake.set_upright_cover(_upright_art.blue, _upright_art.amber)
 	snake.render_pose()
 	get_viewport().size_changed.connect(_layout_view)
@@ -164,6 +165,16 @@ func _set_prop_cover(prop: String, sprite: Sprite2D, ground_y: float) -> void:
 		var relative := _board.get_global_transform().affine_inverse() * sprite.get_global_transform()
 		bounds = relative * sprite.get_rect()
 	snake.set_prop_cover(prop, sprite, bounds, ground_y)
+	if prop == "forage" and _upright_art != null:
+		var behind := sprite.visible and ground_y < _portals.blue.position.y
+		var arch_index := _upright_art.get_index()
+		var forage_index := sprite.get_parent().get_index()
+		var flecks_index := _forage_flecks.get_index()
+		if behind and arch_index < flecks_index:
+			_board.move_child(_upright_art, flecks_index)
+		elif not behind and arch_index > forage_index:
+			_board.move_child(_upright_art, forage_index)
+		_upright_art.set_forage_cover(sprite, Rect2() if behind else bounds)
 
 
 func _advance_exit_aperture(delta: float) -> void:
@@ -180,13 +191,16 @@ func _advance_exit_aperture(delta: float) -> void:
 			distance = minf(distance, session.point_at(station).distance_to(center))
 			if distance <= EXIT_CLOSE_DISTANCE:
 				break
-		target = smoothstep(EXIT_CLOSE_DISTANCE, EXIT_OPEN_DISTANCE, distance)
+		if upright_portals:
+			target = 0.0 if distance <= UPRIGHT_EXIT_NEAR_DISTANCE else 1.0
+		else:
+			target = smoothstep(EXIT_CLOSE_DISTANCE, EXIT_OPEN_DISTANCE, distance)
 	var duration := UPRIGHT_EXIT_APERTURE_SECONDS if upright_portals else EXIT_APERTURE_SECONDS
 	_set_exit_aperture(move_toward(_exit_aperture, target, delta / duration))
 
 
 func _set_exit_aperture(aperture: float) -> void:
-	if is_equal_approx(_exit_aperture, aperture):
+	if _exit_aperture == aperture:
 		return
 	_exit_aperture = aperture
 	if _upright_art != null:
@@ -316,6 +330,9 @@ func step(delta: float) -> void:
 		snake.advance_face(delta)
 		snake.render_pose()
 	if last_phase != Session.Phase.READY and last_phase != Session.Phase.RUNNING:
+		# Finish an upright portal transition even if Charlie stops mid-animation.
+		if upright_portals and _exit_aperture > 0.0 and _exit_aperture < 1.0:
+			_advance_exit_aperture(delta)
 		return
 	_mist_time += delta
 	_floor_material.set_shader_parameter(&"mist_time", _mist_time)
@@ -342,7 +359,8 @@ func step(delta: float) -> void:
 			_motion_effects.impact(session.collision_point(), session.collision_direction(),
 				session.collision != Session.Collision.TAIL)
 	if _upright_art != null:
-		_upright_art.animate(session.portal_contacts(), session.upright_crossing_pulse())
+		_upright_art.animate(session.portal_contacts(), session.upright_crossing_pulse(),
+			session.upright_inlet_reflection())
 	else:
 		_portals.animate(delta, session.portal_contacts(), session.portal_approach_field())
 	if had_key != session.has_key:

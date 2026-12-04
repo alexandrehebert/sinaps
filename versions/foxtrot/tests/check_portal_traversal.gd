@@ -122,6 +122,23 @@ func _check_upright_closure(game: Game) -> void:
 	game._restart()
 	var portals := game._upright_art
 	var open_scale: Vector2 = portals.amber.scale
+	var forage_outline := game._forage.get_parent()
+	var foreground: ShaderMaterial = portals._amber_front.material
+	for portal_cell in [game.session.blue_pool, game.session.amber_pool]:
+		game.session.fruit = portal_cell + Vector2i.UP
+		game._refresh_forage()
+		_check(forage_outline.get_index() < portals.get_index() and game._forage_flecks.get_index() < portals.get_index()
+			and portals.get_index() < game.snake.get_index()
+			and foreground.get_shader_parameter(&"forage_bounds") == Vector4.ZERO,
+			"Food behind an arch draws beneath it and does not mask its foreground ribbon.")
+	game.session.fruit = game.session.amber_pool + Vector2i.LEFT
+	game._refresh_forage()
+	var forage_cover: Vector4 = foreground.get_shader_parameter(&"forage_bounds")
+	_check(portals.get_index() < forage_outline.get_index() and forage_outline.get_index() < game.snake.get_index()
+		and game._forage_flecks.get_index() > portals.get_index()
+		and foreground.get_shader_parameter(&"forage_shape") == game._forage.texture
+		and Rect2(Vector2(forage_cover.x, forage_cover.y), Vector2(forage_cover.z, forage_cover.w)).get_center() == game._forage.position,
+		"Food beside the portal draws above its aura and arch and masks the foreground ribbon.")
 	var floor: ShaderMaterial = game._floor_material
 	var centers: Vector4 = floor.get_shader_parameter(&"vortex_centers")
 	_check(floor.get_shader_parameter(&"upright_refraction")
@@ -146,6 +163,10 @@ func _check_upright_closure(game: Game) -> void:
 		game._set_exit_aperture(float(index) / (closing.size() - 1))
 		_check(portals.amber.texture == closing[-index - 1],
 			"Opening plays the painted cels in reverse.")
+	game._set_exit_aperture(0.125)
+	_check(portals.amber.visible and portals.amber.position.y > portals._amber_aura.get_rect().get_center().y
+		and portals.amber.material.get_shader_parameter(&"floor_ember"),
+		"The last visible curl sinks toward the crack as the floor ember takes over.")
 	game._set_exit_aperture(0.375)
 	var blend: Vector4 = portals.amber.material.get_shader_parameter(&"portal_orange_blend")
 	_check(portals.amber.texture == closing[3] and portals.amber_next == closing[2]
@@ -154,20 +175,34 @@ func _check_upright_closure(game: Game) -> void:
 		and game.snake._paint.get_shader_parameter(&"portal_orange_next") == closing[2],
 		"Between cels the paint and depth mask blend the same grounded drawings.")
 	game._restart()
+	game.session.fruit = Session.NO_FRUIT
+	_move(game, Vector2i.UP, 2)
+	_move(game, Vector2i.RIGHT, 2)
+	game.step(STEP * 0.5)
+	_check(game._exit_aperture > 0.0 and game._exit_aperture < 1.0,
+		"The arch animates toward closed when Charlie passes diagonally nearby.")
+	var paused_head := game.session.head_station()
+	game.session.toggle_pause()
+	game.step(Game.UPRIGHT_EXIT_APERTURE_SECONDS)
+	_check(game._exit_aperture == 0.0 and not portals.amber.visible
+		and game.session.head_station() == paused_head,
+		"The arch finishes closing while Charlie stays parked near it.")
+	game._restart()
 
 	game.session.fruit = Session.NO_FRUIT
 	_move(game, Vector2i.UP, 3)
 	_move(game, Vector2i.RIGHT, 3)
 	_check(game.session.cells[0] == game.session.amber_pool and not game.session.portal_crossing_pending(),
 		"Charlie can walk across the closed exit cell.")
-	_check(portals.amber.visible and portals.amber.texture == closing[-1] and not portals._amber_front.visible
+	_check(not portals.amber.visible and portals.amber.texture == closing[-1] and not portals._amber_front.visible
 		and portals._amber_aura.material.get_shader_parameter(&"intensity") == 0.0
+		and portals._amber_aura.material.get_shader_parameter(&"ember_weight") == 1.0
 		and floor.get_shader_parameter(&"refraction_exit_aperture") == 0.0
 		and portals.get_index() < game.snake.get_index()
 		and portals._ink.material.get_shader_parameter(&"portal_floor_ink") == 1.0
 		and game.snake._paint.get_shader_parameter(&"portal_orange_rect") == Vector4.ZERO
 		and game.snake._head_ink.get_shader_parameter(&"portal_orange_rect") == Vector4.ZERO,
-		"The closed exit draws only floor embers underneath Charlie, with no occlusion.")
+		"The closed exit draws its ember in the floor crack underneath Charlie, with no occlusion.")
 	_move(game, Vector2i.RIGHT, 1)
 	_check(game.session.phase == Session.Phase.RUNNING
 		and game.session.cells[0] == game.session.amber_pool + Vector2i.RIGHT
@@ -176,6 +211,7 @@ func _check_upright_closure(game: Game) -> void:
 	_move(game, Vector2i.LEFT, 1)
 	_check(portals.amber.visible and portals.amber.texture == closing[0]
 		and portals._amber_aura.material.get_shader_parameter(&"intensity") == 1.0
+		and portals._amber_aura.material.get_shader_parameter(&"ember_weight") == 0.0
 		and floor.get_shader_parameter(&"refraction_exit_aperture") == 1.0
 		and portals._ink.material.get_shader_parameter(&"portal_floor_ink") == 0.0,
 		"The exit opens again once Charlie's tail has cleared it.")
@@ -256,7 +292,7 @@ func _check_upright_prop_preview(debug: Node) -> void:
 		and pair.amber.texture.resource_path == "res://game/sluice/art/portals/orange.png",
 		"The regular Debug side lane must show the upright artwork.")
 	_check(pair._blue_cracks.is_visible_in_tree() and pair._amber_cracks.is_visible_in_tree()
-		and pair._blue_cracks.texture.resource_path == "res://game/sluice/art/portals/floor-cracks.png",
+		and pair._blue_cracks.texture.resource_path == "res://game/sluice/art/portals/floor-cracks-v2.png",
 		"The default Debug side lane shows the cracked terracotta beneath both portals.")
 	debug._portals.button_pressed = false
 	_check(not pair.is_visible_in_tree(), "The Debug Portals toggle hides the upright props.")
@@ -301,6 +337,9 @@ func _check_upright_debug(debug: Node) -> void:
 	var duration := STEP * Session.UPRIGHT_STEP_SCALE
 	var blue_material: ShaderMaterial = game._upright_art.blue.material
 	var amber_material: ShaderMaterial = game._upright_art.amber.material
+	_check(blue_material.get_shader_parameter(&"face_reflection") == 1.0
+		and blue_material.get_shader_parameter(&"reflected_face") != null,
+		"Approaching the blue arch straight-on lights the face reflection in the opening.")
 	game.step(duration * 0.25)
 	var inlet: float = blue_material.get_shader_parameter(&"crossing_progress")
 	_check(inlet > 0.0 and inlet < 1.0
@@ -311,7 +350,8 @@ func _check_upright_debug(debug: Node) -> void:
 		"The live upright traversal emerges at orange with an independent tail.")
 	var outlet: float = amber_material.get_shader_parameter(&"crossing_progress")
 	_check(outlet > 0.0 and outlet < 1.0
-		and blue_material.get_shader_parameter(&"crossing_progress") > inlet,
+		and blue_material.get_shader_parameter(&"crossing_progress") > inlet
+		and blue_material.get_shader_parameter(&"face_reflection") == 0.0,
 		"The orange pulse starts as Charlie emerges and the blue pulse finishes.")
 	game.step(duration * 0.45)
 	_check(game.session.cells[0] == game.session.amber_pool + Vector2i.DOWN,
@@ -330,6 +370,9 @@ func _check_upright_debug(debug: Node) -> void:
 	_check(game.snake._head.scale.is_equal_approx(Vector2.ONE),
 		"The head returns to its natural proportions one step beyond the exit.")
 
+	_check_upright_side_entry(game, Vector2i.RIGHT)
+	_check_upright_side_entry(game, Vector2i.LEFT)
+
 	var back := InputEventKey.new()
 	back.physical_keycode = KEY_F1
 	back.pressed = true
@@ -340,6 +383,60 @@ func _check_upright_debug(debug: Node) -> void:
 		"F1 closes the embedded board and restores the Debug preview.")
 	if not _failed:
 		print("PASS: upright portals play inside full Debug and F1 restores the turn demo.")
+
+
+func _check_upright_side_entry(game: Game, direction: Vector2i) -> void:
+	game._restart()
+	var session := game.session
+	session.fruit = Session.NO_FRUIT
+	if direction == Vector2i.RIGHT:
+		_move(game, Vector2i.UP, 3)
+		_move(game, Vector2i.RIGHT, 3)
+	else:
+		_move(game, Vector2i.RIGHT, 4)
+		_move(game, Vector2i.UP, 3)
+		_move(game, Vector2i.LEFT, 1)
+	_check(session.cells[0] == session.blue_pool and session.portal_crossing_pending(),
+		"Entering the blue tile from either side starts a crossing.")
+	var edge := session.point_at(session.head_station())
+	var travel := STEP * Session.UPRIGHT_STEP_SCALE
+	game.step(travel * 0.001)
+	_check(session.point_at(session.head_station()).distance_to(edge) < 1.0,
+		"Side entry begins at the snake's existing position without a jump.")
+	var entry_facing := "right" if direction == Vector2i.RIGHT else "left"
+	var entry_head := game.snake._head_base_texture
+	var entry_bandana := game.snake._bandana.texture
+	var bend: Vector3 = game.snake._head_ink.get_shader_parameter(&"portal_bend")
+	_check(game.snake._head.scale.x > 1.15 and game.snake._head.scale.y < 1.0
+		and bend.y == direction.x and bend.z > 20.0
+		and game.snake._dye.get_shader_parameter(&"portal_bend") == bend
+		and game.snake._bandana_ink.get_shader_parameter(&"portal_bend") == bend
+		and game.snake._bandana.transform == game.snake._head.transform
+		and game.snake._head_ink.get_shader_parameter(&"portal_clip_top") == 0.0
+		and game.snake._dye.get_shader_parameter(&"portal_mouth") == Vector2.ZERO,
+		"The face and bandana stretch and bend toward blue without the vertical mouth clip.")
+	game.step(travel * 0.249)
+	var intake := session.point_at(session.head_station())
+	_check(intake.y < edge.y - 10.0 and absf(intake.x - Session.cell_center(session.blue_pool).x) < 12.0,
+		"The snake curves into the blue arch while being swallowed.")
+	_check(game.snake._facing == entry_facing and game.snake._head_base_texture == entry_head
+		and game.snake._bandana.texture == entry_bandana,
+		"The side-facing head and bandana drawings stay registered through the curve.")
+	_check(game.snake._body_ink.get_shader_parameter(&"side_intake_mask") == 1.0
+		and game.snake._bandana_ink.get_shader_parameter(&"side_intake_mask") == 1.0
+		and game._upright_art.blue.material.get_shader_parameter(&"face_reflection") == 0.0
+		and game.snake._body_ink.get_shader_parameter(&"portal_blue_shape") == game._upright_art.blue.texture,
+		"The finished face and bandana are contained by the blue portal during side intake.")
+	game.step(travel * 0.22)
+	_check(is_zero_approx(game.snake._head_ink.get_shader_parameter(&"portal_opacity"))
+		and is_zero_approx(game.snake._dye.get_shader_parameter(&"portal_opacity"))
+		and game.snake._head_base_texture == entry_head and game.snake._bandana.texture == entry_bandana,
+		"The stretched face and bandana fade together before the crossing switches portals.")
+	game.step(travel * 0.53)
+	_check(session.cells[0] == session.amber_pool + Vector2i.DOWN
+		and session.heading == Vector2i.DOWN and game.snake._facing == "down"
+		and game.snake._body_ink.get_shader_parameter(&"side_intake_mask") == 0.0,
+		"Both side entrances emerge from the orange arch facing down.")
 
 
 func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:

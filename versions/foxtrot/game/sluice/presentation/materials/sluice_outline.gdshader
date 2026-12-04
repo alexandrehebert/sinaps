@@ -17,11 +17,13 @@ uniform bool soft_portal_edges = false;
 uniform sampler2D head_mask : filter_nearest, repeat_disable;
 uniform vec2 head_origin = vec2(0.0);
 uniform vec2 head_scale = vec2(1.0);
+uniform vec3 portal_bend = vec3(0.0);
 uniform vec4 portal_fade = vec4(0.0);
 uniform vec3 portal_rim = vec3(0.0);
 uniform vec2 portal_rim_contacts = vec2(0.0);
 uniform float portal_floor_ink = 0.0;
 uniform bool portal_cover_group = false;
+uniform float side_intake_mask = 0.0;
 uniform bool clip_prop_rim = false;
 uniform bool clip_props_at_head = false;
 uniform float head_ground_y;
@@ -51,7 +53,8 @@ void vertex() {
 
 void fragment() {
 	if (mask_with_head) {
-		vec2 head_uv = (group_position - head_origin) / (head_scale * vec2(textureSize(head_mask, 0)));
+		vec2 head_pixel = (group_position - head_origin) / head_scale;
+		vec2 head_uv = portal_bent_pixel(head_pixel, portal_bend) / vec2(textureSize(head_mask, 0));
 		// Clip the finished bandana, including its ink, where the head
 		// sits in front. The visible bandana edge still covers the body.
 		if (all(greaterThanEqual(head_uv, vec2(0.0))) && all(lessThan(head_uv, vec2(1.0)))
@@ -165,6 +168,22 @@ void fragment() {
 		float depth = portal_fade.z - group_position.y;
 		float inside = (1.0 - smoothstep(39.0, 49.0, across)) * (1.0 - smoothstep(76.0, 94.0, depth));
 		float dissolve = inside * smoothstep(22.0, portal_fade.w * 0.90, depth);
+		float blur = inside * (1.0 - smoothstep(19.0, 33.0, across)) * smoothstep(2.0, 28.0, depth);
+		if (draw_outline && blur > 0.0) {
+			// Blur the premultiplied paint so transparent pixels do not leave a pale fringe.
+			vec4 blurred = painted * 4.0;
+			blurred += (textureLod(group_texture, SCREEN_UV - x * 2.0, 0.0)
+				+ textureLod(group_texture, SCREEN_UV + x * 2.0, 0.0)
+				+ textureLod(group_texture, SCREEN_UV - y * 2.0, 0.0)
+				+ textureLod(group_texture, SCREEN_UV + y * 2.0, 0.0)) * 2.0;
+			blurred += textureLod(group_texture, SCREEN_UV + (x + y) * 2.0, 0.0)
+				+ textureLod(group_texture, SCREEN_UV - (x + y) * 2.0, 0.0)
+				+ textureLod(group_texture, SCREEN_UV + (x - y) * 2.0, 0.0)
+				+ textureLod(group_texture, SCREEN_UV - (x - y) * 2.0, 0.0);
+			blurred /= 16.0;
+			vec4 soft_paint = vec4(blurred.rgb / max(blurred.a, 0.0001), blurred.a);
+			COLOR = mix(COLOR, soft_paint * group_modulate, blur * 0.88);
+		}
 		vec3 energy = entry_distance < exit_distance ? vec3(0.29, 0.66, 1.0) : vec3(1.0, 0.53, 0.20);
 		float value = max(COLOR.r, max(COLOR.g, COLOR.b));
 		COLOR.rgb = mix(COLOR.rgb, energy * value, 0.55 * dissolve);
@@ -172,5 +191,25 @@ void fragment() {
 	}
 	if (portal_cover_group) {
 		COLOR.a *= 1.0 - portal_cover(group_position, draw_outline);
+	}
+	if (side_intake_mask > 0.0 && portal_blue_rect.z > 0.0) {
+		vec2 pixel_size = 1.0 / vec2(textureSize(portal_blue_shape, 0));
+		float foot_y = portal_blue_rect.y + 101.0 * pixel_size.y * portal_blue_rect.w;
+		float mask = side_intake_mask * smoothstep(19.0, 49.0, foot_y - group_position.y);
+		if (mask > 0.0) {
+			// Contain the finished silhouette and blur inside the animated arch.
+			float opening = 0.0;
+			if (inside_portal_bounds(portal_blue_rect, group_position)) {
+				vec2 uv = (group_position - portal_blue_rect.xy) / portal_blue_rect.zw;
+				uv = portal_paint_uv(uv, pixel_size, TAU * TIME / 3.0);
+				vec2 pixel_x = vec2(pixel_size.x, 0.0);
+				vec2 pixel_y = vec2(0.0, pixel_size.y);
+				float edge = min(min(texture(portal_blue_shape, uv - pixel_x).a,
+					texture(portal_blue_shape, uv + pixel_x).a),
+					min(texture(portal_blue_shape, uv - pixel_y).a, texture(portal_blue_shape, uv + pixel_y).a));
+				opening = smoothstep(0.53, 0.90, min(texture(portal_blue_shape, uv).a, edge));
+			}
+			COLOR.a *= mix(1.0, opening, mask);
+		}
 	}
 }

@@ -553,7 +553,7 @@ func _toggle_portal_board(upright: bool) -> void:
 	_fit_panels()
 	var active_button := _portal_button if upright else _large_map_button
 	active_button.text = "Back to turn demos"
-	_status.text = "Enter blue from below." if upright else "Enter either portal from any side."
+	_status.text = "Enter blue from below or either side." if upright else "Enter either portal from any side."
 	_status.text += " Arrow keys or WASD steer. F1 returns to the turn demo."
 	_set_demo_controls_visible(false)
 	_portal_container.grab_focus()

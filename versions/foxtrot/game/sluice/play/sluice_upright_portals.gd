@@ -24,13 +24,12 @@ var amber_blend := Vector4(0.0, 1.0, 1.0, 1.0)
 var _amber_aperture := 1.0
 
 
-func place(entrance: Vector2, exit: Vector2, floor_material: ShaderMaterial) -> void:
+func place(entrance: Vector2, exit: Vector2) -> void:
 	blue.position = entrance
 	amber.position = exit
 	blue.scale = OPEN_SCALE
 	amber.scale = OPEN_SCALE
 	# Turn previews draw the decals directly. The playable board paints them into the floor shader.
-	floor_material.set_shader_parameter(&"portal_cracks", _blue_cracks.texture)
 	_blue_cracks.hide()
 	_amber_cracks.hide()
 	_blue_aura.position = entrance - _blue_aura.size * 0.5
@@ -41,12 +40,13 @@ func place(entrance: Vector2, exit: Vector2, floor_material: ShaderMaterial) -> 
 	amber_next = amber.texture
 
 
-func animate(contacts: Vector2, crossing := Vector2.ZERO) -> void:
+func animate(contacts: Vector2, crossing := Vector2.ZERO, reflection := 0.0) -> void:
 	(blue.material as ShaderMaterial).set_shader_parameter("mouth_contact", contacts.x)
 	(amber.material as ShaderMaterial).set_shader_parameter("mouth_contact", contacts.y)
 	(_blue_front.material as ShaderMaterial).set_shader_parameter("mouth_contact", contacts.x)
 	(_amber_front.material as ShaderMaterial).set_shader_parameter("mouth_contact", contacts.y)
 	(blue.material as ShaderMaterial).set_shader_parameter("crossing_progress", crossing.x)
+	(blue.material as ShaderMaterial).set_shader_parameter("face_reflection", reflection)
 	(amber.material as ShaderMaterial).set_shader_parameter("crossing_progress", crossing.y)
 	(_blue_front.material as ShaderMaterial).set_shader_parameter("crossing_progress", crossing.x)
 	(_amber_front.material as ShaderMaterial).set_shader_parameter("crossing_progress", crossing.y)
@@ -64,13 +64,18 @@ func set_amber_aperture(aperture: float) -> void:
 	var height := lerpf(AMBER_HEIGHTS[lower], AMBER_HEIGHTS[upper], weight)
 	amber.texture = AMBER_FRAMES[lower]
 	amber_next = AMBER_FRAMES[upper]
+	amber.visible = aperture > 0.0
+	var floor_weight := 1.0 - smoothstep(0.0, 0.25, aperture)
+	amber.position = _amber_aura.get_rect().get_center() + Vector2.DOWN * 15.0 * floor_weight
 	amber_blend = Vector4(weight, AMBER_HEIGHTS[lower] / height, AMBER_HEIGHTS[upper] / height,
 		float(lower >= 2))
 	var paint := amber.material as ShaderMaterial
+	paint.set_shader_parameter("floor_ember", lower == 0)
 	paint.set_shader_parameter("portal_orange_next", amber_next)
 	paint.set_shader_parameter("portal_orange_blend", amber_blend)
-	(_ink.material as ShaderMaterial).set_shader_parameter("portal_floor_ink", 1.0 - smoothstep(0.0, 0.25, aperture))
+	(_ink.material as ShaderMaterial).set_shader_parameter("portal_floor_ink", floor_weight)
 	(_amber_aura.material as ShaderMaterial).set_shader_parameter("intensity", smoothstep(0.0, 0.7, aperture))
+	(_amber_aura.material as ShaderMaterial).set_shader_parameter("ember_weight", floor_weight)
 
 
 func amber_has_depth() -> bool:
@@ -78,10 +83,24 @@ func amber_has_depth() -> bool:
 	return _amber_aperture > 0.25
 
 
+func set_forage_cover(sprite: Sprite2D, bounds: Rect2) -> void:
+	var region := sprite.region_rect
+	for front in [_blue_front, _amber_front]:
+		var material := front.material as ShaderMaterial
+		material.set_shader_parameter("forage_shape", sprite.texture)
+		material.set_shader_parameter("forage_region", Vector4(region.position.x, region.position.y,
+			region.size.x, region.size.y))
+		material.set_shader_parameter("forage_bounds", Vector4(bounds.position.x, bounds.position.y,
+			bounds.size.x, bounds.size.y))
+
+
 func _make_front(portal: Sprite2D) -> Sprite2D:
 	var front := portal.duplicate() as Sprite2D
 	front.material = portal.material.duplicate()
-	(front.material as ShaderMaterial).set_shader_parameter("foreground_layer", true)
+	var material := front.material as ShaderMaterial
+	material.set_shader_parameter("foreground_layer", true)
+	material.set_shader_parameter("foreground_transform", Vector4(portal.position.x, portal.position.y,
+		portal.scale.x, portal.scale.y))
 	front.z_index = 1
 	front.hide()
 	add_child(front)

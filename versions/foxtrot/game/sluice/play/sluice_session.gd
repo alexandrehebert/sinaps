@@ -76,6 +76,11 @@ class PortalRail extends RailSegment:
 
 	func point_at(fraction: float) -> Vector2:
 		if upright:
+			if fraction < 0.5 and not is_zero_approx(_entry.x):
+				# Continue from the side of the tile, then curve up into the arch.
+				var pull := fraction * 2.0
+				var sideways := -_entry.x * CELL_SIZE * 0.5 * (1.0 - pull) * (1.0 - pull)
+				return _center + Vector2(sideways, -UPRIGHT_DEPTH * pull * pull)
 			var end := _center if fraction < 0.5 else (Vector2(destination) + Vector2(0.5, 0.5)) * CELL_SIZE
 			var depth := lerpf(-UPRIGHT_DEPTH, CELL_SIZE * 0.5, absf(2.0 * fraction - 1.0))
 			return end + Vector2(0, depth)
@@ -85,6 +90,9 @@ class PortalRail extends RailSegment:
 			+ _exit * (CELL_SIZE * (fraction - 0.5))
 
 	func direction_at(fraction: float) -> Vector2:
+		if upright and fraction < 0.5 and not is_zero_approx(_entry.x):
+			var pull := fraction * 2.0
+			return Vector2(_entry.x * CELL_SIZE * (1.0 - pull), -2.0 * UPRIGHT_DEPTH * pull).normalized()
 		return _entry if fraction < 0.5 else _exit
 
 
@@ -395,6 +403,18 @@ func upright_floor(station: float) -> float:
 	return -INF
 
 
+func upright_inlet_reflection() -> float:
+	if not upright_portals:
+		return 0.0
+	if _segment_active:
+		var crossing := _rail.back() as PortalRail
+		if crossing != null:
+			return 1.0 - smoothstep(0.06, 0.48, _segment_progress) if crossing._entry == Vector2.UP else 0.0
+		if _next_collision == Collision.NONE and _next_cell == blue_pool and _next_heading == Vector2i.UP:
+			return smoothstep(0.22, 0.98, _segment_progress)
+	return 1.0 if cells[0] == blue_pool and heading == Vector2i.UP else 0.0
+
+
 func upright_head_threshold() -> float:
 	if upright_portals:
 		if _segment_active and _next_collision == Collision.NONE and _can_enter(_next_cell, _next_heading):
@@ -402,6 +422,19 @@ func upright_head_threshold() -> float:
 		if not _portal_breaks.is_empty() and head_station() <= _portal_breaks[-1] + CELL_SIZE * 1.5:
 			return cell_center(blue_pool).y
 	return -INF
+
+
+## Progress through a horizontal intake. Zero also covers the approach, and -1 means no side intake.
+func upright_side_intake() -> float:
+	if not upright_portals:
+		return -1.0
+	if _segment_active:
+		var crossing := _rail.back() as PortalRail
+		if crossing != null:
+			return _segment_progress * 2.0 if crossing._entry.x != 0.0 and _segment_progress < 0.5 else -1.0
+		if _next_collision == Collision.NONE and _next_cell == blue_pool and _next_heading.x != 0:
+			return 0.0
+	return 0.0 if cells[0] == blue_pool and heading.x != 0 else -1.0
 
 
 static func upright_pull(distance: float) -> float:
@@ -461,7 +494,7 @@ func _is_pool(cell: Vector2i) -> bool:
 
 
 func _can_enter(cell: Vector2i, direction: Vector2i) -> bool:
-	return cell == blue_pool and direction == Vector2i.UP if upright_portals else _is_pool(cell)
+	return cell == blue_pool and direction != Vector2i.DOWN if upright_portals else _is_pool(cell)
 
 
 func _plan_step(direction: Vector2i, through_portal := false) -> void:

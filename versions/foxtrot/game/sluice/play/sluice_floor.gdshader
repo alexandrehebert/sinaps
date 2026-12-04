@@ -15,6 +15,7 @@ uniform sampler2D portal_cracks : source_color, filter_nearest, repeat_disable;
 // Seam centers measured in board.png. Map each logical tile to its painted span.
 const float SEAMS_X[9] = {0.0, 59.5, 122.0, 185.5, 248.5, 311.5, 375.0, 439.5, 495.0};
 const float SEAMS_Y[9] = {0.0, 61.5, 127.0, 191.0, 254.5, 319.5, 381.5, 442.5, 495.0};
+const vec2 CRACK_OFFSET = vec2(0.0, 15.0);
 
 vec2 vortex_displacement(vec2 tile, vec2 center, float phase, float strength) {
 	vec2 offset = tile - center;
@@ -40,7 +41,7 @@ vec2 upright_displacement(vec2 tile, vec2 center, float phase_offset, float aper
 }
 
 vec4 floor_cracks(vec2 tile, vec2 center, float facing) {
-	vec2 pixel = (tile - center) * 62.0 - vec2(0.0, 12.0);
+	vec2 pixel = (tile - center) * 62.0 - CRACK_OFFSET;
 	pixel.x *= facing;
 	vec2 uv = pixel / (vec2(textureSize(portal_cracks, 0)) * 1.5) + 0.5;
 	if (all(greaterThanEqual(uv, vec2(0.0))) && all(lessThan(uv, vec2(1.0)))) {
@@ -71,17 +72,25 @@ void fragment() {
 		mix(SEAMS_Y[cell.y], SEAMS_Y[cell.y + 1], within.y)
 	);
 	vec4 tile = texture(TEXTURE, source / vec2(textureSize(TEXTURE, 0)));
+	float ember = 0.0;
 	if (upright_refraction) {
 		// Sample the fractures with the same refraction as the surrounding tile paint.
 		vec4 blue_cracks = floor_cracks(board_tiles, vortex_centers.xy, 1.0);
 		vec4 amber_cracks = floor_cracks(board_tiles, vortex_centers.zw, -1.0);
 		tile.rgb = mix(tile.rgb, blue_cracks.rgb, blue_cracks.a);
 		tile.rgb = mix(tile.rgb, amber_cracks.rgb, amber_cracks.a);
+		// Trace the center of the same painted crack as the orange arch sinks into the floor.
+		vec2 crack_pixel = (board_tiles - vortex_centers.zw) * 62.0 - CRACK_OFFSET;
+		float near_mouth = 1.0 - smoothstep(0.43, 1.0, length(crack_pixel / vec2(29.0, 13.0)));
+		float crack_edge = smoothstep(0.12, 0.73, amber_cracks.a);
+		ember = crack_edge * near_mouth * (1.0 - smoothstep(0.0, 0.25, refraction_exit_aperture));
 	}
 	float light = 1.0 - smoothstep(0.08, 0.78, length((board_uv + vec2(0.05, 0.11)) * vec2(0.85, 1.0)));
 	float shade = smoothstep(0.23, 1.0, dot(board_uv, vec2(0.56, 0.44)));
 	vec3 floor_color = mix(tile.rgb, tile.rgb * vec3(0.75, 0.77, 1.15), shade);
 	floor_color = mix(floor_color, vec3(1.0, 0.87, 0.54), light * 0.27);
+	float flicker = 0.93 + 0.06 * sin(TAU * TIME * 0.91);
+	floor_color = mix(floor_color, vec3(1.0, 0.72, 0.28), ember * flicker);
 
 	float bottom_center = 0.979 + 0.013 * sin(board_uv.x * 19.0 - mist_time * 0.65);
 	float bottom = 1.0 - smoothstep(0.003, 0.025, abs(board_uv.y - bottom_center));

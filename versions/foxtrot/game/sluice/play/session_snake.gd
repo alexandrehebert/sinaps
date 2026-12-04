@@ -125,7 +125,7 @@ func set_prop_cover(prop: String, sprite: Sprite2D, bounds: Rect2, ground_y: flo
 
 
 func set_upright_cover(blue: Sprite2D, amber: Sprite2D) -> void:
-	for material in [_paint, _head_ink, _dye, _tongue_ink, _shadow_ink]:
+	for material in [_paint, _head_ink, _dye, _tongue_ink, _shadow_ink, _body_ink, _bandana_ink]:
 		material.set_shader_parameter("portal_blue_shape", blue.texture)
 		material.set_shader_parameter("portal_blue_rect", _portal_rect(blue))
 	update_upright_exit_cover(amber)
@@ -153,11 +153,15 @@ func render_pose() -> void:
 	var ground := _session.point_at(station)
 	var ground_y := ground.y
 	var forward := _session.direction_at(station)
+	var side_intake := _session.upright_side_intake()
 	var upcoming := _session.upcoming_turn()
 	var facing: String = FACINGS[posmod(roundi(forward.angle() / (PI * 0.25)), FACINGS.size())]
 	var entry := Vector2(_session.heading)
 	var exit := Vector2(upcoming)
-	if upcoming != Vector2i.ZERO and is_zero_approx(entry.dot(exit)):
+	if side_intake > 0.0:
+		# Bend the entering profile in place until it disappears into the portal.
+		facing = "right" if _session.heading.x > 0 else "left"
+	elif upcoming != Vector2i.ZERO and is_zero_approx(entry.dot(exit)):
 		var entry_facing: String = FACINGS[posmod(roundi(entry.angle() / (PI * 0.25)), FACINGS.size())]
 		var exit_facing: String = FACINGS[posmod(roundi(exit.angle() / (PI * 0.25)), FACINGS.size())]
 		var turn := absf(entry.angle_to(forward))
@@ -188,12 +192,29 @@ func render_pose() -> void:
 	var stretch := Vector2(1.0 - 0.28 * sink, 1.0 - 0.45 * sink) * approach_scale
 	ground += forward * SessionBody.PORTAL_LEAD * pull + _body.portal_tether_offset(station)
 	var threshold := _session.upright_head_threshold()
-	if not defeated and is_finite(threshold):
+	var portal_bend := Vector3.ZERO
+	if not defeated and side_intake >= 0.0:
+		var across := absf(ground.x - Session.cell_center(_session.blue_pool).x)
+		var stretch_weight := 1.0 - smoothstep(12.0, 87.0, across)
+		var into_arch := smoothstep(0.10, 0.73, side_intake)
+		var intake_scale := Vector2(1.25, 0.93).lerp(Vector2(0.76, 1.28), into_arch)
+		stretch = Vector2.ONE.lerp(intake_scale, stretch_weight)
+		var bend_weight := stretch_weight * (1.0 - smoothstep(0.42, 0.92, side_intake))
+		portal_bend = Vector3(Art.SOCKETS[facing].x, signf(forward.x), 39.0 * bend_weight)
+		opacity *= 1.0 - smoothstep(0.30, 0.93, side_intake)
+	elif not defeated and is_finite(threshold):
+		var blue_x := Session.cell_center(_session.blue_pool).x
+		var amber_x := Session.cell_center(_session.amber_pool).x
+		var across := minf(absf(ground.x - blue_x), absf(ground.x - amber_x))
 		var upright_pull := Session.upright_pull(ground.y - threshold)
-		stretch = Vector2.ONE.lerp(Vector2(0.71, 1.29), upright_pull)
+		upright_pull *= 1.0 - smoothstep(14.0, 61.0, across)
+		var transit_scale := Vector2(1.29, 0.71).lerp(Vector2(0.71, 1.29), forward.y * forward.y)
+		stretch = Vector2.ONE.lerp(transit_scale, upright_pull)
 	_head.scale = stretch
 	_head_ink.set_shader_parameter(&"portal_opacity", opacity)
 	_dye.set_shader_parameter(&"portal_opacity", opacity)
+	for material in [_head_ink, _dye, _bandana_ink]:
+		material.set_shader_parameter(&"portal_bend", portal_bend)
 	var translucent := _session.upright_portals or _session.portal_crossing_pending()
 	_body_ink.set_shader_parameter(&"soft_portal_edges", translucent)
 	_bandana_ink.set_shader_parameter(&"soft_portal_edges", translucent)
@@ -226,18 +247,21 @@ func render_pose() -> void:
 	for material in [_head_ink, _bandana_ink, _tongue_ink]:
 		material.set_shader_parameter("head_ground_y", ground_y)
 	if _session.upright_portals:
-		_update_upright_pose(station, ground, threshold)
-	if pull > 0.0 or sink > 0.0 or is_finite(threshold):
+		_update_upright_pose(station, ground, threshold, side_intake)
+	if pull > 0.0 or sink > 0.0 or is_finite(threshold) or side_intake >= 0.0:
 		_tongue.hide()
 	_paint.set_shader_parameter("body_paint_length", pose.paint_length)
 	_draw_shadow(ground, forward, contact, opacity)
 
 
-func _update_upright_pose(station: float, ground: Vector2, threshold: float) -> void:
+func _update_upright_pose(station: float, ground: Vector2, threshold: float, side_intake: float) -> void:
 	var entering := is_finite(threshold)
-	var mouth := (Vector2(ground.x, threshold) - _head.position) / _head.scale if entering else Vector2.ZERO
+	var entering_from_side := side_intake >= 0.0
+	var mouth := Vector2.ZERO
+	if entering and not entering_from_side:
+		mouth = (Vector2(ground.x, threshold) - _head.position) / _head.scale
 	var clip := maxf(0.0, mouth.y - Session.UPRIGHT_MOUTH_DEPTH / _head.scale.y)
-	var behind := not entering and _body._behind_portal(station, ground)
+	var behind := not (entering or entering_from_side) and _body._behind_portal(station, ground)
 	for material in [_head_ink, _dye]:
 		material.set_shader_parameter("portal_clip_top", clip)
 		material.set_shader_parameter("portal_mouth", mouth)
@@ -250,6 +274,8 @@ func _update_upright_pose(station: float, ground: Vector2, threshold: float) -> 
 		fade = Vector4(blue.x, amber.x, blue.y, Session.UPRIGHT_MOUTH_DEPTH)
 	for material in [_body_ink, _bandana_ink, _shadow_ink]:
 		material.set_shader_parameter("portal_fade", fade)
+	for material in [_body_ink, _bandana_ink]:
+		material.set_shader_parameter("side_intake_mask", smoothstep(0.05, 0.30, side_intake))
 
 
 func loss_focus_path() -> PackedVector2Array:

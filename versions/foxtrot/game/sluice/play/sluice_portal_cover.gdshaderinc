@@ -20,6 +20,12 @@ vec2 portal_frame_uv(vec2 uv, vec2 pixel_size, float height_ratio) {
 	return uv;
 }
 
+vec2 portal_bent_pixel(vec2 pixel, vec3 bend) {
+	// Sample downward to pull the muzzle upward. The neck socket stays planted.
+	float front = smoothstep(0.0, 40.0, (pixel.x - bend.x) * bend.y);
+	return pixel + vec2(0.0, bend.z * front * front);
+}
+
 bool inside_portal_bounds(vec4 bounds, vec2 point) {
 	return bounds.z > 0.0 && all(greaterThanEqual(point, bounds.xy)) &&
 			all(lessThan(point, bounds.xy + bounds.zw));

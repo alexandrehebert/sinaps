@@ -16,6 +16,7 @@ uniform vec2 cloth_tip = vec2(0.0);
 uniform vec2 cloth_flutter = vec2(0.0);
 uniform float portal_clip_top = 0.0;
 uniform vec2 portal_mouth = vec2(0.0);
+uniform vec3 portal_bend = vec3(0.0);
 uniform bool behind_portal = false;
 uniform float head_ground_y;
 uniform vec4 portal_sprite_transform = vec4(0.0, 0.0, 1.0, 1.0);
@@ -27,7 +28,7 @@ void fragment() {
 	if (pixel.y < portal_clip_top || behind_board_prop(board_point, head_ground_y)) {
 		discard;
 	}
-	vec2 paint_uv = UV;
+	vec2 paint_uv = portal_bent_pixel(pixel, portal_bend) * TEXTURE_PIXEL_SIZE;
 	if (!ink_skin && cloth_flutter != vec2(0.0)) {
 		vec2 from_tip = UV / TEXTURE_PIXEL_SIZE - cloth_tip;
 		float flex = smoothstep(-28.0, -2.0, from_tip.y);
@@ -46,7 +47,7 @@ void fragment() {
 		for (int y = -2; y <= 2 && !edge; y++) {
 			for (int x = -2; x <= 2; x++) {
 				if (x * x + y * y <= 4) {
-					vec2 point = UV + vec2(float(x), float(y)) * TEXTURE_PIXEL_SIZE;
+					vec2 point = portal_bent_pixel(pixel + vec2(float(x), float(y)), portal_bend) * TEXTURE_PIXEL_SIZE;
 					edge = any(lessThan(point, vec2(0.0))) || any(greaterThanEqual(point, vec2(1.0))) ||
 						texture(TEXTURE, point).a < 0.5;
 					if (edge) {

@@ -23,7 +23,7 @@ Collect fruit to score and grow. Hitting the wall or your body brings up
 **Game Over** with the cause of the crash. Filling the board wins. Click, tap,
 or press **R** after the run ends to play again.
 
-On the compact board, enter the upright blue portal from below to emerge
+On the compact board, enter the upright blue portal from below or either side to emerge
 facing down from the orange portal.
 
 On the large floor-pool board, enter either pool from any steering direction. Charlie
@@ -42,7 +42,7 @@ previously selected turn demo.
 ## Debug controls
 
 Choose **Play upright portals** in Foxtrot Debug to play the large board with
-the frameless blue and orange arches. Enter the blue portal from below to
+the frameless blue and orange arches. Enter the blue portal from below or either side to
 emerge southbound from orange. **F1** returns to the selected turn demo.
 **Game → Play** and direct launches of the regular game use the same arches
 on the compact board. **Play large map** switches the Debug workspace to the

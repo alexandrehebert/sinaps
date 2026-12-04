@@ -1,6 +1,7 @@
 shader_type canvas_item;
 
 #include "res://game/sluice/play/sluice_portal_cover.gdshaderinc"
+#include "res://game/sluice/play/sluice_prop_cover.gdshaderinc"
 
 uniform float cycle_seconds = 3.0;
 uniform float phase_offset = 0.0;
@@ -9,6 +10,30 @@ uniform float mouth_contact = 0.0;
 uniform vec4 crossing_light : source_color = vec4(0.34, 0.72, 1.0, 1.0);
 uniform float crossing_progress = 0.0;
 uniform bool exit_wave = false;
+uniform bool floor_ember = false;
+uniform sampler2D reflected_face : source_color, filter_nearest, repeat_disable;
+uniform float face_reflection = 0.0;
+uniform vec4 foreground_transform = vec4(0.0, 0.0, 1.0, 1.0);
+varying vec2 foreground_position;
+
+void vertex() {
+	foreground_position = VERTEX * foreground_transform.zw + foreground_transform.xy;
+}
+
+vec4 face_mirror(vec2 portal_pixel) {
+	// The reflected face lives high inside the painted opening.
+	vec2 pixel_size = 1.0 / vec2(textureSize(reflected_face, 0));
+	vec2 uv = ((portal_pixel - vec2(36.0, 39.0)) / 0.44 + vec2(54.0, 64.0)) * pixel_size;
+	vec4 center = texture(reflected_face, uv);
+	vec4 west = texture(reflected_face, uv - vec2(2.0 * pixel_size.x, 0.0));
+	vec4 east = texture(reflected_face, uv + vec2(2.0 * pixel_size.x, 0.0));
+	vec4 north = texture(reflected_face, uv - vec2(0.0, 2.0 * pixel_size.y));
+	vec4 south = texture(reflected_face, uv + vec2(0.0, 2.0 * pixel_size.y));
+	float coverage = 2.0 * center.a + west.a + east.a + north.a + south.a;
+	vec3 paint = (2.0 * center.rgb * center.a + west.rgb * west.a + east.rgb * east.a
+		+ north.rgb * north.a + south.rgb * south.a) / max(coverage, 0.0001);
+	return vec4(mix(paint, vec3(0.35, 0.58, 0.85) * (0.36 + 0.64 * paint.g), 0.55), coverage / 6.0);
+}
 
 void fragment() {
 	float phase = TAU * TIME / cycle_seconds + phase_offset;
@@ -16,6 +41,9 @@ void fragment() {
 	vec2 paint_uv = portal_paint_uv(UV, TEXTURE_PIXEL_SIZE, phase);
 	vec4 blend = portal_orange_blend;
 	vec4 energy = texture(TEXTURE, portal_frame_uv(paint_uv, TEXTURE_PIXEL_SIZE, blend.y));
+	if (floor_ember) {
+		energy.a = 0.0;
+	}
 	if (blend.x > 0.0) {
 		vec4 next = texture(portal_orange_next, portal_frame_uv(paint_uv, TEXTURE_PIXEL_SIZE, blend.z));
 		energy.rgb = mix(energy.rgb * energy.a, next.rgb * next.a, blend.x);
@@ -25,6 +53,11 @@ void fragment() {
 
 	// Two pulses travel up through the bright painted bands and preserve the dark aperture.
 	float strength = max(energy.r, max(energy.g, energy.b));
+	if (!foreground_layer && face_reflection > 0.0 && energy.a > 0.65) {
+		vec4 face = face_mirror(paint_uv / TEXTURE_PIXEL_SIZE);
+		float recess = 1.0 - smoothstep(0.43, 0.80, strength);
+		energy.rgb = mix(energy.rgb, face.rgb, face.a * recess * face_reflection * 0.59);
+	}
 	float light = pow(0.5 + 0.5 * cos(2.0 * wave), 4.0);
 	energy.rgb *= 0.91 + 0.34 * light * smoothstep(0.25, 0.80, strength);
 
@@ -40,10 +73,15 @@ void fragment() {
 		float spread = 1.0 - smoothstep(width * 0.55, width, across);
 		float envelope = smoothstep(0.0, 0.16, crossing_progress)
 			* (1.0 - smoothstep(0.72, 1.0, crossing_progress));
-		pulse = band * spread * envelope;
-		energy.rgb = mix(energy.rgb, mix(crossing_light.rgb, vec3(1.0), 0.38), pulse * 0.76);
+		// Carry the pulse along the bright painted ribbons so the dark opening stays clear.
+		float ribbon = smoothstep(0.54, 0.90, strength);
+		pulse = band * spread * envelope * ribbon;
+		energy.rgb *= 1.0 + pulse * 0.46;
 	}
 	if (foreground_layer) {
+		if (forage_covers(foreground_position)) {
+			discard;
+		}
 		float across = UV.x - 0.5;
 		// Keep the crossing ribbon inside the aperture, above the painted curls.
 		float arc = 0.66 + 0.04 * sin(phase) + 0.24 * across + 0.55 * across * across;
