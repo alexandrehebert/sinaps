@@ -1,6 +1,7 @@
 extends SceneTree
 ## Run outside the checkout with --main-pack and an absolute path to this script.
 
+const Bandanas := preload("res://game/startup/bandana/bandana_choice.gd")
 const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const Session := preload("res://game/sluice/play/sluice_session.gd")
 const Game := preload("res://game/sluice/play/sluice_game.gd")
@@ -17,7 +18,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var main_scene: String = ProjectSettings.get_setting_with_override("application/run/main_scene")
-	_check(main_scene == SceneFlow.PLAYER_SCENE, "The player pack must boot into the continuous game.")
+	_check(main_scene == SceneFlow.LANDING, "The player pack must boot into the bandana landing.")
 	_check(not SceneFlow.supports_debug(), "The player pack must omit Debug.")
 	for path in SceneFlow.DEMO_SCENES.values():
 		_check(not ResourceLoader.exists(path), "The player pack must omit turn demos.")
@@ -27,6 +28,12 @@ func _run() -> void:
 		quit(1)
 		return
 	await scene_changed
+	var choices := current_scene.get_node("%Choices") as HBoxContainer
+	var saved_choice := choices.get_child(Bandanas.saved_index()) as Button
+	_check(choices.get_child_count() == Bandanas.COLORS.size() and saved_choice.button_pressed,
+		"The landing must preselect the saved bandana and offer the full palette.")
+	(current_scene.get_node("%Play") as Button).pressed.emit()
+	await scene_changed
 	var game := current_scene as Game
 	if game == null:
 		_check(false, "Player scene did not instantiate the game.")
@@ -34,8 +41,17 @@ func _run() -> void:
 		return
 
 	game.set_physics_process(false)
+	_check(game.upright_portals and game._upright_art.visible and not game._portals.visible,
+		"The compact player pack must show only the upright portals.")
 	var session := game.session
 	var snake := game.snake
+	var cloth := snake.get_node("BandanaOutline/Bandana") as Sprite2D
+	_check(cloth.material.get_shader_parameter("bandana_color") == Bandanas.COLORS[Bandanas.saved_index()],
+		"Play must carry the confirmed bandana color to the snake.")
+	var expected_motif := Bandanas.saved_index() if Bandanas.SHOW_MOTIFS else -1
+	_check(cloth.material.get_shader_parameter("motif_index") == expected_motif
+		and cloth.material.get_shader_parameter("motif_atlas") == Bandanas.MOTIF_ATLAS,
+		"The player pack must respect the current motif visibility.")
 	var initial_cells := session.cells.duplicate()
 	_press(KEY_F1)
 	_press(KEY_7)
@@ -79,10 +95,13 @@ func _run() -> void:
 	var head := snake.get_node("Outline/Head") as Sprite2D
 	var bandana := snake.get_node("BandanaOutline/Bandana") as Sprite2D
 	var before_turn := session.head_station()
+	var straight_motif: Vector4 = bandana.material.get_shader_parameter("motif_rect")
 	_press(KEY_UP)
 	_check(snake._facing == "right-up-early" and head.transform.is_equal_approx(bandana.transform)
 		and session.head_station() == before_turn,
 		"Steering up must immediately show the first Right to Up drawing.")
+	_check(bandana.material.get_shader_parameter("motif_rect") != straight_motif,
+		"The motif must follow the registered cloth on the turn drawing.")
 	_press(KEY_LEFT)
 	_check(snake._facing == "right-up-early", "A second queued turn must keep the first drawing.")
 	var corner_midpoint := _quick_time_at(0.5)

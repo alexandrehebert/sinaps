@@ -27,8 +27,13 @@ func begin(trail: PackedVector2Array) -> void:
 	distances.resize(stride * (mask_size.y + 2))
 	distances.fill(255)
 
-	var previous := trail[0]
+	var previous := Vector2.INF
 	for point in trail:
+		if not point.is_finite():
+			previous = Vector2.INF
+			continue
+		if not previous.is_finite():
+			previous = point
 		var steps := maxi(1, ceili(previous.distance_to(point) / MASK_PIXEL))
 		for step in range(steps + 1):
 			var sample := previous.lerp(point, float(step) / steps) - _mask_bounds.position

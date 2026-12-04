@@ -3,12 +3,17 @@
 ## Current launch scene
 
 **F5** opens [Foxtrot Debug](debug/sluice/sluice_debug.tscn) with eight isolated
-turn demos. **Game** opens the [continuous board](game/sluice/play/sluice_game.tscn),
-which also serves as the player package entry point. The player steers one
+turn demos. **Game** opens the [bandana selector](game/startup/bandana/bandana_landing.tscn),
+which also serves as the player package entry point. **Play** opens the
+[continuous board](game/sluice/play/sluice_game.tscn) with the chosen bandana. The player steers one
 snake through successive turns, collects fruit, and restarts in place after a
 collision. **F1** returns from a development game to the selected Debug demo.
 Use the [native comparison procedure](README.md#capture-and-review-the-current-artwork)
 to review changes to the individual turns.
+
+The compact board uses the upright blue and orange portals. Debug also opens
+the playable 11 × 8 floor-pool map through **Play large map** or **F2**.
+The large map adds a key that unlocks its exit.
 
 ## Prototype history
 

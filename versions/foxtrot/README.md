@@ -10,13 +10,29 @@ packages are preserved in the [art archive](art/archive/README.md).
 ## Current Godot build
 
 Open `versions/foxtrot/project.godot` and press **F5**, then choose **Game**
-to play on the continuous board. The player package opens this board directly.
+to open the bandana selector. The player package opens the selector after
+loading. Choose a bandana and press **Play** to enter the continuous board.
+Foxtrot remembers the last choice you played with. The preview uses
+[Foxtrot’s Sluice menu artwork](art/source/foxtrot-main-menu-v1/background.png).
+The selector offers plain Coral, Gold, Cyan, and Ivory bandanas.
 Touch or left-click the faint joystick marker outside the board, then drag to
 start and steer. You can start a drag anywhere in the game. Release to hide
 the active joystick. **Arrow keys** and **WASD** steer and tilt the joystick
 marker while the key is held. **Space** pauses and **R** restarts.
-Collect fruit to score and grow. Hitting the wall or your body ends the run. Filling
-the board wins. Click or tap after the run ends to play again.
+Collect fruit to score and grow. Hitting the wall or your body brings up
+**Game Over** with the cause of the crash. Filling the board wins. Click, tap,
+or press **R** after the run ends to play again.
+
+On the compact board, enter the upright blue portal from below to emerge
+facing down from the orange portal.
+
+On the large floor-pool board, enter either pool from any steering direction. Charlie
+dips into the current, fades below the surface, and reappears from the other
+pool facing the same direction. His body, bandana, and shadow fade with him.
+Choose a direction during the dive to steer out of the destination pool.
+Turns buffered after Charlie surfaces apply on the next tile. The amber pool
+closes when Charlie passes nearby and opens for a crossing or once his tail
+moves clear.
 
 The snake uses **Quick glide** in Game, moving faster at the start of each
 cell and easing into the next. The snake and its trail stay on the board as
@@ -25,9 +41,18 @@ previously selected turn demo.
 
 ## Debug controls
 
-The [Debug workspace](debug/sluice/sluice_debug.tscn) opens on
-[Down → Left](game/sluice/routes/down_to_left.tscn). Use the route picker or
-these shortcuts to select a turn demo.
+Choose **Play upright portals** in Foxtrot Debug to play the large board with
+the frameless blue and orange arches. Enter the blue portal from below to
+emerge southbound from orange. **F1** returns to the selected turn demo.
+**Game → Play** and direct launches of the regular game use the same arches
+on the compact board. **Play large map** switches the Debug workspace to the
+floor-portal board. Open [Launch compact portal playtest.command](tools/Launch-compact-portal-playtest.command)
+to test the floor portals on a separate 8 × 8 board.
+
+The [Debug workspace](debug/sluice/sluice_debug.tscn) opens with a large preview
+on the left and a scrollable inspector on the right. It starts on
+[Down → Left](game/sluice/routes/down_to_left.tscn). Use the route picker in the
+inspector or these shortcuts to select a turn demo.
 
 | Key | Turn demo |
 | --- | --- |
@@ -57,11 +82,17 @@ these shortcuts to select a turn demo.
 - Toggle guides, bandana, shadow, outline and cream independently. Changing
   the bandana color or hiding a layer affects the live panel. The pixel diff
   compares artwork with live pixels before the guides are drawn.
+- Choose **Play large map** or press **F2** to play the full **11 × 8** board inside Debug.
+  Collect fruit to grow, pick up the floor key, and steer into the opened
+  exit to finish the run. **F1** returns to the selected Debug turn.
+- Playback shows the animated upright portals, key, and exit in the side lane.
+  The portals keep moving while playback is paused. Use **Portals** and
+  **Key and exit** to preview the props.
 - After saving a replacement PNG, click **Reload art** to refresh the turn
   preview and comparisons in place. It keeps the route, frame, view and layer
   settings, and resumes playback if it was running. Keep each PNG at its
   existing dimensions.
-- **Export PNG** saves the live board at **495 × 495**, or all four comparison
+- **Export PNG** saves the live board at **687 × 495**, or all four comparison
   panels in a **990 × 990** image at native scale. Guide visibility carries
   over to the PNG.
 
@@ -152,8 +183,8 @@ versions/foxtrot/tools/Launch-foxtrot.command --script res://tests/check_sluice_
 ```
 
 It checks stepping, comparisons, and standalone steering for all eight
-Debug demos. It also checks the **Game** button and **F1** return on the
-last selected demo. Use the native capture command above to check demo
+Debug demos. It also checks the **Game** button, the landing’s **Play** button, and the
+**F1** return to the last selected demo. Use the native capture command above to check demo
 artwork registration, body shape, shadow, cream, and tail clearance.
 
 ## Artwork and player package
@@ -172,7 +203,8 @@ includes the captures and packing instructions.
 The live board is the clean 495 × 495 floor from the accepted Down → Left baseline.
 The historical source sheet stays with its archive scene.
 
-The **Foxtrot Player** export opens the [continuous board](game/sluice/play/sluice_game.tscn).
+The **Foxtrot Player** export opens the [bandana selector](game/startup/bandana/bandana_landing.tscn)
+before the [continuous board](game/sluice/play/sluice_game.tscn).
 The package excludes Debug, the eight turn demos, archive scenes, and art-production
 content. Build a PCK from the repository root with Godot 4.6.
 
@@ -190,9 +222,27 @@ export templates and platform packaging.
 
 ## Web playtest
 
-The **Foxtrot Web** export opens the same continuous board in a browser.
+The **Foxtrot Web** export opens the same bandana selector and board in a browser.
 It supports touch, mouse, and keyboard controls and requires WebAssembly and WebGL 2.
 The single-threaded build runs on static hosting such as GitHub Pages.
+
+### Live local preview
+
+With Godot 4.6.3 and its matching web export template installed, run this
+from the repository root outside the restricted sandbox:
+
+```sh
+python3 versions/foxtrot/tools/serve-web.py
+```
+
+Open [the live Foxtrot preview](http://127.0.0.1:8001/sinaps/foxtrot/).
+Keep the command running while you edit. Saving game code, scenes, assets or
+the web shell rebuilds the game and refreshes open tabs after a successful
+export. Each refresh starts a new run. If a build fails, check the terminal
+for the error. The browser keeps serving the last successful build.
+Use `--port` to choose another port or **Ctrl+C** to stop the server.
+
+### Build for Pages
 
 With Godot 4.6.3 and its matching export templates installed, build and serve
 the site from the repository root. Run the build outside the restricted sandbox.

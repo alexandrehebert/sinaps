@@ -5,8 +5,10 @@ from math import sin, pi
 from PIL import Image, ImageDraw
 
 from prepare_sluice_forage_v2 import CEL_SIZE, OUTPUT as FORAGE
+from prepare_sluice_forage_v2 import SHADOW_OUTPUT as FORAGE_SHADOWS
 
 OUTPUT = FORAGE.with_name("sluice-forage-entrances.png")
+SHADOW_OUTPUT = OUTPUT.with_name("sluice-forage-entrance-shadows.png")
 FRAMES = 8
 SIZE = (CEL_SIZE, CEL_SIZE)
 
@@ -18,19 +20,6 @@ def empty():
 def cel(atlas, column, row):
     x, y = column * CEL_SIZE, row * CEL_SIZE
     return atlas.crop((x, y, x + CEL_SIZE, y + CEL_SIZE))
-
-
-def split_shadow(image):
-    alpha = image.getchannel("A")
-    shadow = empty()
-    # Restore the ground shadow under the opaque sprite so it stays on the
-    # tile as the sprite lifts. Its registered perimeter is visible in the cel.
-    shadow_box = alpha.point(lambda a: 255 if 0 < a < 128 else 0).getbbox()
-    left, top, right, bottom = shadow_box
-    ImageDraw.Draw(shadow).ellipse((left, top, right - 1, bottom - 1), fill=(71, 38, 26, 109))
-    body = image.copy()
-    body.putalpha(alpha.point(lambda a: 255 if a >= 128 else 0))
-    return body, shadow
 
 
 def pose(image, pivot=(48, 48), shift=(0, 0), scale=(1, 1), angle=0):
@@ -197,27 +186,32 @@ def detail_pose(item, frame):
 def main():
     with Image.open(FORAGE) as source:
         atlas = source.convert("RGBA")
+    with Image.open(FORAGE_SHADOWS) as source:
+        shadow_atlas = source.convert("RGBA")
     result = Image.new("RGBA", (CEL_SIZE * FRAMES * 2, CEL_SIZE * 15))
+    shadows = Image.new("RGBA", (CEL_SIZE * FRAMES, CEL_SIZE * 15))
     for item in range(15):
         row = item // 4 if item < 12 else item - 9
         column = item % 4 if item < 12 else 0
         resting = cel(atlas, column, row)
-        body, shadow = split_shadow(resting)
+        shadow = cel(shadow_atlas, column, row)
+        pivot = (48, shadow.getbbox()[3] - 3)
         for frame in range(FRAMES):
-            composite = resting
+            sprite = resting
+            footprint = shadow
             if frame < FRAMES - 1:
                 if item < 12:
-                    sprite = food_pose(item, body, frame)
+                    sprite = food_pose(item, resting, frame)
                 else:
                     column, dx, dy = INSECTS[item - 12][frame]
-                    insect, _ = split_shadow(cel(atlas, column, row))
-                    sprite = pose(insect, shift=(dx, dy))
-                composite = pose(shadow, pivot=(48, shadow.getbbox()[3] - 3),
-                                 scale=(.78 + .22 * frame / (FRAMES - 1), 1))
-                composite.alpha_composite(sprite)
-            result.paste(composite, (frame * CEL_SIZE, item * CEL_SIZE))
+                    sprite = pose(cel(atlas, column, row), shift=(dx, dy))
+                footprint = pose(shadow, pivot=pivot, scale=(.78 + .22 * frame / (FRAMES - 1), 1))
+            position = (frame * CEL_SIZE, item * CEL_SIZE)
+            result.paste(sprite, position)
+            shadows.paste(footprint, position)
             result.paste(detail_pose(item, frame), ((FRAMES + frame) * CEL_SIZE, item * CEL_SIZE))
     result.save(OUTPUT, optimize=True)
+    shadows.save(SHADOW_OUTPUT, optimize=True)
 
 
 if __name__ == "__main__":

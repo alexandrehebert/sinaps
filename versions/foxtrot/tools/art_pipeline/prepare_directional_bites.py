@@ -1,4 +1,4 @@
-"""Paint registered jaw and recovery cels from Foxtrot's current head layers."""
+"""Paint registered opening, bite and chew cels from Foxtrot's head layers."""
 
 import argparse
 from pathlib import Path
@@ -33,6 +33,21 @@ AWAY_CHEEKS = {
     "right-up-early": ((109, 85), (132, 70)),
     "left-up-early": ((73, 88), (48, 71)),
 }
+# Native mouth corners inside the cream muzzle, with the bow passing
+# below the painted nostrils.
+OPENING_LIPS = {
+    "right": ((84, 62), (136, 59), 4),
+    "left": ((63, 63), (9, 63), 4),
+    "right-down-early": ((87, 60), (135, 63), 5),
+    "left-down-early": ((73, 60), (24, 64), 5),
+    "down-right": ((89, 65), (135, 72), 4),
+    "down-left": ((57, 64), (15, 75), 4),
+    "right-down-late": ((72, 68), (127, 74), 7),
+    "left-down-late": ((88, 68), (33, 74), 7),
+    "down": ((32, 85), (76, 85), 7),
+    "right-up-early": ((112, 86), (130, 73), 0),
+    "left-up-early": ((70, 88), (50, 74), 0),
+}
 # The camera sees the rear of the skull in these drawings. Let the forward
 # crown flex, with the hidden mouth and the neck socket under that projection.
 REAR = {
@@ -42,7 +57,29 @@ REAR = {
     "right-up-late": (94, 29, 4),
     "left-up-late": (86, 29, 4),
 }
+# Cheek center, falloff radii, and movement in native sprite pixels.
+# The rear views show the cheek along the side of the head.
+CHEW_CHEEKS = {
+    "right": ((89, 71), (20, 18), (-3, 7)),
+    "left": ((59, 71), (20, 18), (3, 7)),
+    "right-down-early": ((89, 72), (20, 18), (-3, 7)),
+    "left-down-early": ((71, 72), (20, 18), (3, 7)),
+    "down-right": ((91, 73), (21, 17), (-4, 7)),
+    "down-left": ((63, 73), (21, 17), (4, 7)),
+    "right-down-late": ((82, 78), (23, 18), (-4, 7)),
+    "left-down-late": ((78, 78), (23, 18), (4, 7)),
+    "down": ((32, 87), (19, 17), (-5, 6)),
+    "right-up-early": ((109, 88), (18, 15), (4, 6)),
+    "left-up-early": ((74, 90), (18, 15), (-4, 6)),
+    "up": ((21, 49), (17, 14), (-6, 1)),
+    "up-right": ((68, 51), (17, 14), (6, 1)),
+    "up-left": ((18, 48), (17, 14), (-6, 1)),
+    "right-up-late": ((118, 82), (17, 17), (6, 2)),
+    "left-up-late": ((61, 84), (17, 17), (-6, 2)),
+}
 EYES = {
+    "right": ((100, 43, 15, 9),),
+    "left": ((33, 46, 15, 9),),
     "right-down-early": ((100, 46, 16, 9), (135, 45, 2, 5)),
     "left-down-early": ((23, 45, 2, 5), (44, 46, 16, 9)),
     "down-right": ((99, 48, 14, 9), (136, 46, 9, 9)),
@@ -60,12 +97,12 @@ MOUTH_INTERIOR = (62, 39, 45, 255)
 TOOTH = (213, 193, 160, 255)
 
 
-def narrow_eyes(image, eyes, side, amount):
+def narrow_eyes(image, eyes, side, amount, slope=0.65):
     for index, (x, y, width, height) in enumerate(eyes):
         toward_muzzle = side if side else (1 if index == 0 else -1)
         for column in range(x, x + width):
             fraction = (column - x) / max(1, width - 1)
-            slant = 0.65 * (fraction - 0.5) * toward_muzzle
+            slant = slope * (fraction - 0.5) * toward_muzzle
             lid_end = y + round(height * (amount + slant))
             for row in range(y - 1, lid_end + 1):
                 if image.getpixel((column, row))[3] < 128:
@@ -102,30 +139,32 @@ def register_expression(idle, source, donor, native_anchor, scale):
     return image
 
 
-def open_away_cheek(idle, hinge, tip):
+def open_cheek(idle, hinge, tip, bow=0, depth=5, teeth=(0.76,)):
     image = idle.copy()
     x0, y0 = hinge
     x1, y1 = tip
     side = 1 if x1 > x0 else -1
     width = abs(x1 - x0)
+    tooth_offsets = {round(width * fraction) for fraction in teeth}
     for offset in range(1, width):
         x = x0 + side * offset
         progress = offset / width
-        seam = round(y0 + (y1 - y0) * progress)
-        gape = round(5 * min(progress / 0.63, (1.0 - progress) / 0.28, 1.0))
+        seam = round(y0 + (y1 - y0) * progress + 4 * bow * progress * (1.0 - progress))
+        gape = round(depth * min(progress / 0.63, (1.0 - progress) / 0.28, 1.0))
         bottom = next((y for y in range(seam, idle.height)
                        if idle.getpixel((x, y))[3] < 128), idle.height) - 1
         if gape == 0 or bottom - seam < 2:
             continue
-        # Lower the existing cream lip inside the cheek's projected width.
-        # The far jaw and the bulk of the gape disappear behind the snout.
+        # Lower the painted lip and reveal the mouth along the curved seam.
         for y in range(bottom, seam - 1, -1):
             image.putpixel((x, y + gape), idle.getpixel((x, y)))
         for y in range(seam, seam + gape):
             color = MOUTH_EDGE if y == seam or y == seam + gape - 1 else MOUTH_INTERIOR
             image.putpixel((x, y), color)
-        if offset == round(width * 0.76) and gape >= 4:
+        if offset in tooth_offsets and gape >= 4:
             image.putpixel((x, seam + 1), TOOTH)
+            if gape >= 6:
+                image.putpixel((x, seam), TOOTH)
     return image
 
 
@@ -166,15 +205,63 @@ def left_profile(idle):
     return left
 
 
+def paint_opening_cels(output):
+    for facing, (hinge, tip, bow) in OPENING_LIPS.items():
+        idle = Image.open(HEADS / f"{facing}-skin.png").convert("RGBA")
+        front = facing == "down"
+        depth = 4 if facing in AWAY_CHEEKS else 8
+        teeth = (0.30, 0.72) if front else (0.76,)
+        opening = open_cheek(idle, hinge, tip, bow, depth, teeth)
+        side = 0 if front else (1 if tip[0] > hinge[0] else -1)
+        narrow_eyes(opening, EYES[facing], side, 0.31, slope=0.56)
+        opening.save(output / f"{facing}-opening.png")
+    for facing, (center, width, _) in REAR.items():
+        idle = Image.open(HEADS / f"{facing}-skin.png").convert("RGBA")
+        flex_crown(idle, center, width, 1).save(output / f"{facing}-opening.png")
+
+
+def bulge_cheek(closed, center, radii, offset, amount):
+    image = closed.copy()
+    cx, cy = center
+    rx, ry = radii
+    dx, dy = offset
+    for y in range(max(0, cy - ry), min(closed.height, cy + ry + 1)):
+        for x in range(max(0, cx - rx), min(closed.width, cx + rx + 1)):
+            # Warp the original cream and outline together to keep the lips sealed.
+            weight = 1 - ((x - cx) / rx) ** 2 - ((y - cy) / ry) ** 2
+            if weight > 0:
+                source_x = x - round(dx * weight * amount)
+                source_y = y - round(dy * weight * amount)
+                image.putpixel((x, y), closed.getpixel((source_x, source_y)))
+    return image
+
+
+def paint_chew_cels(output, closed_cels):
+    for facing, (center, radii, offset) in CHEW_CHEEKS.items():
+        directory = HEADS / "bite" if facing == "right" else closed_cels
+        closed = Image.open(directory / f"{facing}-close.png").convert("RGBA")
+        bulge_cheek(closed, center, radii, offset, 1.0).save(output / f"{facing}-chew.png")
+        bulge_cheek(closed, center, radii, offset, 0.45).save(output / f"{facing}-chew-relaxed.png")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=HEADS / "bite")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--opening-only", action="store_true")
+    mode.add_argument("--chew-only", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
+    if args.chew_only:
+        paint_chew_cels(args.output, HEADS / "bite")
+        return
+    paint_opening_cels(args.output)
+    if args.opening_only:
+        return
     idle = Image.open(HEADS / "left-skin.png").convert("RGBA")
     left_profile(idle).save(args.output / "left-open.png")
     closed = idle.copy()
-    narrow_eyes(closed, ((33, 46, 15, 9),), -1, 0.32)
+    narrow_eyes(closed, EYES["left"], -1, 0.32)
     closed.save(args.output / "left-close.png")
     donors = {
         "diagonal": Image.open(SOURCE / "bite-down-right.png").convert("RGBA"),
@@ -191,7 +278,7 @@ def main():
     for facing, (hinge, tip) in AWAY_CHEEKS.items():
         idle = Image.open(HEADS / f"{facing}-skin.png").convert("RGBA")
         side = 1 if tip[0] > hinge[0] else -1
-        opened = open_away_cheek(idle, hinge, tip)
+        opened = open_cheek(idle, hinge, tip)
         closed = idle.copy()
         narrow_eyes(opened, EYES[facing], side, 0.46)
         narrow_eyes(closed, EYES[facing], side, 0.22)
@@ -201,6 +288,7 @@ def main():
         idle = Image.open(HEADS / f"{facing}-skin.png").convert("RGBA")
         flex_crown(idle, center, width, pixels).save(args.output / f"{facing}-open.png")
         flex_crown(idle, center, width, 2).save(args.output / f"{facing}-close.png")
+    paint_chew_cels(args.output, args.output)
 
 
 if __name__ == "__main__":

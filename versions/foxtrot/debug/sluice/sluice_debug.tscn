@@ -38,6 +38,22 @@ theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 14
 theme_override_constants/margin_bottom = 14
 
-[node name="Column" type="VBoxContainer" parent="Shell"]
+[node name="Workspace" type="HBoxContainer" parent="Shell"]
 layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PreviewScroll" type="ScrollContainer" parent="Shell/Workspace"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Inspector" type="ScrollContainer" parent="Shell/Workspace"]
+custom_minimum_size = Vector2(384, 0)
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Controls" type="VBoxContainer" parent="Shell/Workspace/Inspector"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 9

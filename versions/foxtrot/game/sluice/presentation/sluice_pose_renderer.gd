@@ -21,7 +21,7 @@ const DIAGONAL_SOCKET_X := 47.0
 const LEFT_PROFILE_EYE_X := 39.0
 const RIGHT_PROFILE_EYE_X := 105.0
 const RIGHT_PLAY_SOCKET_X := RIGHT_PROFILE_EYE_X - (HEAD_SOCKET.x - LEFT_PROFILE_EYE_X)
-const SHADOW := Color(76.0 / 255, 38.0 / 255, 33.0 / 255, 0.60)
+const GroundShadow := preload("res://game/sluice/presentation/sluice_ground_shadow.gd")
 # Tail, bend and neck landmarks traced in the 495 px source panel coordinates.
 const REFERENCE_RAILS := {
 	View.ENTRY: [
@@ -60,6 +60,8 @@ var _facings: Array
 var _body_material: ShaderMaterial
 var _body_outline: ShaderMaterial
 var _head_base_texture: Texture2D
+var _head_accessories: Dictionary
+var _head_accessory: Sprite2D
 var _blink := Blink.new()
 var _bandana_ink: ShaderMaterial
 var _bandana_material: ShaderMaterial
@@ -79,7 +81,7 @@ func setup(turn: Routes.Id, bandana_color: Color, texture_loader: Callable = Res
 	route = turn
 	_texture_loader = texture_loader
 	_facings = Routes.ROUTES[route].facings
-	_shadow.color = SHADOW
+	_shadow.color = GroundShadow.TINT
 	_body_outline = ShaderMaterial.new()
 	_body_outline.shader = Art.INK_SHADER
 	_body_outline.set_shader_parameter("source_body_ink", true)
@@ -119,6 +121,21 @@ func reset_face() -> void:
 	_head.texture = _head_base_texture
 
 
+func set_head_accessories(accessories: Dictionary) -> void:
+	if _head_accessories == accessories:
+		return
+	_head_accessories = accessories
+	if _head_accessory == null:
+		_head_accessory = Sprite2D.new()
+		_head_accessory.centered = false
+		add_child(_head_accessory)
+	_tongue.reset()
+	var cel := head_cel
+	if cel >= 0:
+		head_cel = -1
+		_show_head_cel(cel, _cel_facing(cel))
+
+
 func render_pose(station: float, cel: int, playback_station: float) -> void:
 	_body.station = station
 	_body.wobble.sample(wobble_mode if view == View.PLAY else Wobble.Mode.OFF,
@@ -128,6 +145,8 @@ func render_pose(station: float, cel: int, playback_station: float) -> void:
 	var facing := _cel_facing(cel)
 	_show_head_cel(cel, facing)
 	_head.position = _registered_head_position(ground, facing)
+	if _head_accessory != null:
+		_head_accessory.position = _head.position
 	_bandana.position = _head.position
 	_bandana_ink.set_shader_parameter("head_origin", _head.position)
 	_tongue.align_to(_head.position, facing)
@@ -142,6 +161,14 @@ func _show_head_cel(next_cel: int, facing: String) -> void:
 		return
 	Art.set_head_layers(_head, _bandana, _bandana_material, facing, _texture_loader)
 	_head_base_texture = _head.texture
+	if _head_accessory != null:
+		var accessory: Dictionary = _head_accessories.get(facing, {})
+		_head_accessory.visible = not accessory.is_empty()
+		if _head_accessory.visible:
+			_head_base_texture = accessory.face
+			_head_accessory.texture = accessory.texture
+			_head_accessory.offset = accessory.offset
+			_head_accessory.position = _head.position
 	_bandana_ink.set_shader_parameter("head_mask", _head_base_texture)
 	head_cel = next_cel
 	_head.texture = _blink.texture_for(facing, _head_base_texture)
@@ -149,7 +176,8 @@ func _show_head_cel(next_cel: int, facing: String) -> void:
 
 func advance_face(delta: float) -> void:
 	_blink.advance(delta)
-	_tongue.advance(delta)
+	if _head_accessories.is_empty():
+		_tongue.advance(delta)
 	_head.texture = _blink.texture_for(_cel_facing(head_cel), _head_base_texture)
 
 
@@ -446,8 +474,8 @@ func configure_view(next: Layout.View, enabled: bool, reference_offset: Vector2i
 	var mirror := _mirrors_body()
 	# The narrower Right reference mesh still casts to the same grout row.
 	# Match the artwork's reach while keeping the common drop in motion.
-	var shadow_drop := 14.5 if mirror and enabled else 13.0
-	_body.shadow_offset = Vector2(-2.0 if mirror else 2.0, shadow_drop)
+	var shadow_drop := 14.5 if mirror and enabled else GroundShadow.SNAKE_DROP
+	_body.shadow_offset = GroundShadow.DIRECTION * shadow_drop
 	# Full-width flanks on the upper row need two more pixels to reach its grout.
 	var uses_upper_row := (horizontal_approach() and exit_facing() == "down") or _starts_up()
 	_body.horizontal_shadow_outset = 2.0 if view == View.PLAY and uses_upper_row else 0.0

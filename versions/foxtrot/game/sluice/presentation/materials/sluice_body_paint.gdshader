@@ -1,6 +1,9 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+#include "res://game/sluice/play/sluice_portal_cover.gdshaderinc"
+#include "res://game/sluice/play/sluice_prop_cover.gdshaderinc"
+
 uniform bool flip_source_body_paint = false;
 uniform bool use_local_body_orientation = false;
 uniform bool repeat_body_paint = false;
@@ -20,10 +23,18 @@ const float REPEAT_WIDTH = 49.0;
 
 varying float vertical_view;
 varying float west_facing;
+varying float behind_portal;
+varying float rail_opacity;
+varying vec2 portal_board_point;
+varying float ground_y;
 
 void vertex() {
 	vertical_view = COLOR.r;
 	west_facing = COLOR.g;
+	behind_portal = COLOR.b;
+	rail_opacity = COLOR.a;
+	portal_board_point = VERTEX;
+	ground_y = CUSTOM0.x;
 }
 
 vec4 layered_source_paint(vec2 uv) {
@@ -67,5 +78,12 @@ vec4 layered_source_paint(vec2 uv) {
 }
 
 void fragment() {
+	if (behind_board_prop(portal_board_point, ground_y)) {
+		discard;
+	}
 	COLOR = layered_source_paint(UV);
+	COLOR.a *= rail_opacity;
+	if (behind_portal > 0.5) {
+		COLOR.a *= 1.0 - portal_cover(portal_board_point, true);
+	}
 }

@@ -277,6 +277,10 @@ func guide_socket() -> Vector2:
 	return _guides._socket
 
 
+func floor_texture() -> Texture2D:
+	return _board
+
+
 func floor_image() -> Image:
 	return _board.get_image()
 

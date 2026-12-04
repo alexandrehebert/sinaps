@@ -2,7 +2,9 @@ extends RefCounted
 ## Scene changes and the route handed from Game back to its Debug inspector.
 
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
+const LANDING := "res://game/startup/bandana/bandana_landing.tscn"
 const PLAYER_SCENE := "res://game/sluice/play/sluice_game.tscn"
+const LARGE_MAP := "res://debug/sluice/sluice_large_map.tscn"
 const DEBUG := "res://debug/sluice/sluice_debug.tscn"
 const REFERENCE_BOARD := "res://debug/sluice/sluice_reference_board.gd"
 const ROUTE_META := &"foxtrot_debug_route"
@@ -52,7 +54,12 @@ static func take_debug_route(tree: SceneTree) -> Routes.Id:
 
 static func open_game(tree: SceneTree, debug_route: Routes.Id) -> void:
 	tree.set_meta(ROUTE_META, debug_route)
-	_open_game_window(tree, PLAYER_SCENE)
+	_open_game_window(tree, LANDING)
+
+
+static func open_large_map(tree: SceneTree, debug_route: Routes.Id) -> void:
+	tree.set_meta(ROUTE_META, debug_route)
+	_open_game_window(tree, LARGE_MAP)
 
 
 static func open_demo(tree: SceneTree, route: Routes.Id) -> void:

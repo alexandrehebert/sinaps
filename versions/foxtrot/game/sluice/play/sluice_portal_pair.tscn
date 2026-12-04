@@ -1,0 +1,82 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Shader" path="res://game/sluice/play/sluice_portal_current.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/portals/blue.png" id="2"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/portals/orange.png" id="3"]
+[ext_resource type="Shader" path="res://game/sluice/presentation/materials/sluice_outline.gdshader" id="4"]
+[ext_resource type="Script" path="res://game/sluice/play/sluice_upright_portals.gd" id="6"]
+[ext_resource type="Shader" path="res://game/sluice/play/sluice_portal_aura.gdshader" id="5"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/portals/floor-cracks.png" id="7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blue_aura"]
+shader = ExtResource("5")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_orange_aura"]
+resource_local_to_scene = true
+shader = ExtResource("5")
+shader_parameter/light_color = Color(1, 0.86, 0.43, 1)
+shader_parameter/phase_offset = 0.42
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_blue"]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/cycle_seconds = 3.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_orange"]
+resource_local_to_scene = true
+shader = ExtResource("1")
+shader_parameter/cycle_seconds = 4.0
+shader_parameter/phase_offset = 1.8
+shader_parameter/crossing_light = Color(1, 0.55, 0.22, 1)
+shader_parameter/exit_wave = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ink"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+shader_parameter/source_body_ink = true
+shader_parameter/inner_body_ink = Color(0.29, 0.19, 0.21, 1)
+shader_parameter/outer_body_ink = Color(0.15, 0.10, 0.12, 1)
+
+[node name="Portals" type="Node2D"]
+texture_filter = 1
+script = ExtResource("6")
+
+[node name="BlueCracks" type="Sprite2D" parent="."]
+position = Vector2(30, 167)
+texture = ExtResource("7")
+
+[node name="OrangeCracks" type="Sprite2D" parent="."]
+position = Vector2(154, 167)
+texture = ExtResource("7")
+flip_h = true
+
+[node name="BlueAura" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_blue_aura")
+offset_right = 108.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="OrangeAura" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_orange_aura")
+offset_right = 108.0
+offset_bottom = 48.0
+mouse_filter = 2
+
+[node name="Ink" type="CanvasGroup" parent="."]
+material = SubResource("ShaderMaterial_ink")
+fit_margin = 3.0
+clear_margin = 4.0
+
+[node name="Blue" type="Sprite2D" parent="Ink"]
+material = SubResource("ShaderMaterial_blue")
+position = Vector2(30, 155)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-36, -101)
+
+[node name="Orange" type="Sprite2D" parent="Ink"]
+material = SubResource("ShaderMaterial_orange")
+position = Vector2(154, 155)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-36, -101)

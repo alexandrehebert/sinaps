@@ -98,6 +98,30 @@ func _body_length() -> float:
 	return BODY_LENGTH
 
 
+func _body_outset(_station: float, _behind_head: float) -> Vector2:
+	return Vector2.ZERO
+
+
+func _rail_break_between(_from: float, _to: float) -> bool:
+	return false
+
+
+func _rail_floor_y(_station: float) -> float:
+	return -INF
+
+
+func _rail_width_scale(_station: float) -> float:
+	return 1.0
+
+
+func _rail_opacity(_station: float) -> float:
+	return 1.0
+
+
+func _behind_portal(_station: float, _point: Vector2) -> bool:
+	return false
+
+
 func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		approach_edges := PackedVector2Array()) -> Dictionary:
 	var length := _body_length()
@@ -113,19 +137,31 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 	var vertices := PackedVector2Array()
 	var vertices_uv := PackedVector2Array()
 	var orientations := PackedColorArray()
+	var ground_depths := PackedFloat32Array()
 	var shadow_left := PackedVector2Array()
 	var shadow_right := PackedVector2Array()
 	var centerline := PackedVector2Array()
+	var cuts := PackedInt32Array()
+	var floor_limits := PackedFloat32Array()
 	var paint_length := 0.0
 	var previous_rail_center := Vector2.ZERO
+	var previous_station := tail_cursor
 	for index in range(sample_count + 1):
 		var from_tail := length * float(index) / sample_count
 		var station := tail_cursor + from_tail
 		var rail_center := _rail_point(station)
+		var width_scale := _rail_width_scale(station)
+		var cut := index > 0 and _rail_break_between(previous_station, station)
+		previous_station = station
+		if cut:
+			cuts.append(index)
+		var floor_y := _rail_floor_y(station)
+		floor_limits.append(floor_y)
 		var direction := _rail_tangent(station)
-		var center := rail_center + wobble.section_offset(direction, length - from_tail, from_tail)
+		var center := rail_center + wobble.section_offset(direction, length - from_tail, from_tail) * width_scale
 		var normal := Vector2(-direction.y, direction.x)
 		var taper := smoothstep(0.0, tail_taper_length, from_tail)
+		var outset := _body_outset(station, length - from_tail) * taper * width_scale
 		var neck := smoothstep(length - 25.0, length, from_tail)
 		var vertical := absf(direction.y)
 		var section_half_width := max_half_width - vertical_half_width_reduction * smoothstep(0.45, 0.98, vertical)
@@ -138,9 +174,9 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		# still climbing. The span keeps its width across the grid rail.
 		var lift := neck_rise * (1.0 - arc_y) / arc_depth
 		var reach := NECK_REACH * smoothstep(0.0, 1.0, neck_phase)
-		var skin_center := center + (Vector2.UP * lift + forward * reach) * profile
+		var skin_center := center + (Vector2.UP * lift + forward * reach) * profile * width_scale
 		var seat_phase := clampf(inverse_lerp(0.34, 1.0, neck_phase), 0.0, 1.0)
-		skin_center += seating * smoothstep(0.0, 1.0, seat_phase)
+		skin_center += seating * smoothstep(0.0, 1.0, seat_phase) * width_scale
 		# Narrow the covered tip when it moves sideways underneath the cuff.
 		var covered_taper := absf(seating.x) * 0.4 * smoothstep(0.62, 1.0, neck_phase)
 		var skin_half_width := half_width - covered_taper
@@ -158,13 +194,14 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 			skin_half_width = lerpf(skin_half_width, full_width, west_profile * exposed)
 			# Round the upper shoulder into the head while keeping the belly line.
 			upper_rounding = Vector2.UP * 8.0 * west_profile * smoothstep(0.43, 0.96, neck_phase)
-		var cross_section := normal * skin_half_width
+		var cross_section := normal * skin_half_width * width_scale
 		var west_facing := 1.0 if direction.x < 0.0 else 0.0
-		var orientation := Color(vertical, west_facing, 0.0, 1.0)
+		var orientation := Color(vertical, west_facing, float(_behind_portal(station, rail_center)), _rail_opacity(station))
 		if use_full_body_paint:
 			if repeat_body_paint and index > 0:
 				# Follow the rail length so the scale pattern stays seated as the body sways.
-				paint_length += previous_rail_center.distance_to(rail_center)
+				var spacing := previous_rail_center.distance_to(rail_center) if not cut else length / sample_count
+				paint_length += spacing
 			var paint_u := paint_length if repeat_body_paint else from_tail / length
 			vertices_uv.append(Vector2(paint_u, 0.0))
 			vertices_uv.append(Vector2(paint_u, 1.0))
@@ -175,8 +212,8 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 			vertices_uv.append(Vector2((from_tail - flank_distance) / SOURCE_STRIP.size.x, 1.0))
 		centerline.append(center)
 		previous_rail_center = rail_center
-		var first_edge := skin_center - cross_section
-		var second_edge := skin_center + cross_section + upper_rounding
+		var first_edge := skin_center - cross_section - normal * outset.x
+		var second_edge := skin_center + cross_section + normal * outset.y + upper_rounding * width_scale
 		var edge_offsets := _neck_edge_offsets(length - from_tail, head_center, forward,
 			direction, Vector2(first_edge.y, second_edge.y))
 		first_edge.y += edge_offsets.x
@@ -185,11 +222,17 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		vertices.append(second_edge)
 		orientations.append(orientation)
 		orientations.append(orientation)
+		ground_depths.append(rail_center.y)
+		ground_depths.append(rail_center.y)
 
-		var shadow_center := center + shadow_offset * taper
-		var shadow_width := normal * (half_width + horizontal_shadow_outset * taper * absf(direction.x))
-		shadow_left.append(shadow_center - shadow_width)
-		shadow_right.append(shadow_center + shadow_width)
+		var shadow_center := center + shadow_offset * taper * width_scale
+		var shadow_width := normal * (half_width + horizontal_shadow_outset * taper * absf(direction.x)) * width_scale
+		var left := shadow_center - shadow_width - normal * outset.x
+		var right := shadow_center + shadow_width + normal * outset.y
+		left.y = maxf(left.y, floor_y)
+		right.y = maxf(right.y, floor_y)
+		shadow_left.append(left)
+		shadow_right.append(right)
 
 	if neck_seat.has_area():
 		var profile_weight := smoothstep(0.92, 1.0, absf(forward.x)) if profile_join else 0.0
@@ -200,15 +243,28 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		if bend_weight > 0.0:
 			_round_descent_collar(vertices, bend_weight)
 		_limit_descent_collar(vertices, approach_edges)
+	var visible_indices := _indices
+	if not cuts.is_empty():
+		visible_indices = _indices.duplicate()
+		for cut_index in range(cuts.size() - 1, -1, -1):
+			var triangle_start := (cuts[cut_index] - 1) * 6
+			visible_indices = visible_indices.slice(0, triangle_start) + visible_indices.slice(triangle_start + 6)
+	for section in range(floor_limits.size()):
+		var floor_y := floor_limits[section]
+		if is_finite(floor_y):
+			for edge in range(section * 2, section * 2 + 2):
+				vertices[edge].y = maxf(vertices[edge].y, floor_y)
 	if _skin != null:
 		var attributes := []
 		attributes.resize(Mesh.ARRAY_MAX)
 		attributes[Mesh.ARRAY_VERTEX] = vertices
 		attributes[Mesh.ARRAY_TEX_UV] = vertices_uv
 		attributes[Mesh.ARRAY_COLOR] = orientations
-		attributes[Mesh.ARRAY_INDEX] = _indices
+		attributes[Mesh.ARRAY_INDEX] = visible_indices
+		attributes[Mesh.ARRAY_CUSTOM0] = ground_depths
+		var flags := Mesh.ARRAY_FLAG_USE_2D_VERTICES | (Mesh.ARRAY_CUSTOM_R_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, attributes, [], {}, Mesh.ARRAY_FLAG_USE_2D_VERTICES)
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, attributes, [], {}, flags)
 		_skin.mesh = mesh
 	shadow_right.reverse()
 	shadow_left.append_array(shadow_right)
@@ -220,6 +276,8 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		"length": length,
 		"travel": cursor - START_DISTANCE,
 		"centerline": centerline,
+		"cuts": cuts,
+		"indices": visible_indices,
 		"paint_length": paint_length,
 		"shadow": shadow_left,
 	}

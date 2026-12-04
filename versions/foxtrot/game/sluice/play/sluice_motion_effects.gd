@@ -49,6 +49,8 @@ func track_tail(session: Session, previous_station: float) -> void:
 		return
 	# After a long frame, emit at the current tail instead of along stale rail.
 	_dust_distance = fposmod(_dust_distance, DUST_SPACING)
+	if session.portal_sink_at(station) > 0.0:
+		return
 	var forward := session.direction_at(station)
 	var side := forward.orthogonal() * _dust_side
 	var origin := session.point_at(station) - forward * 5.0 + side * 5.0

@@ -36,6 +36,25 @@ const BANDANA_TIPS := {
 	"up": Vector2(44, 97), "up-right": Vector2(33, 98),
 }
 
+# Native rectangles on the painted triangle, clear of its knot and hem.
+const MOTIF_RECTS := {
+	"right": Vector4(72, 83, 20, 16), "down-right": Vector4(90, 89, 20, 17),
+	"right-down-early": Vector4(81, 87, 18, 16), "right-down-late": Vector4(79, 92, 20, 17),
+	"left-down-early": Vector4(61, 86, 20, 16), "left-down-late": Vector4(58, 90, 20, 17),
+	"right-up-early": Vector4(79, 96, 20, 16), "right-up-late": Vector4(80, 103, 20, 16),
+	"left-up-early": Vector4(85, 95, 18, 14), "left-up-late": Vector4(81, 103, 20, 16),
+	"down": Vector4(45, 106, 20, 17), "down-left": Vector4(37, 90, 20, 16),
+	"left": Vector4(49, 85, 20, 16), "up-left": Vector4(43, 66, 20, 16),
+	"up": Vector4(35, 66, 20, 16), "up-right": Vector4(25, 67, 20, 16),
+}
+
+const MOTIF_SLOPES := {
+	"right": -0.17, "down-right": -0.15, "right-down-early": -0.12, "right-down-late": -0.10,
+	"left": 0.17, "down-left": 0.15, "left-down-early": 0.12, "left-down-late": 0.10,
+	"right-up-early": -0.09, "right-up-late": -0.09, "up-right": -0.07,
+	"left-up-early": 0.09, "left-up-late": 0.09, "up-left": 0.07,
+}
+
 ## Each region lies inside solid native skin with room for the whole neck cap.
 ## Profile caps tuck inside the cream jaw. The body supplies the throat.
 const SKIN_SEATS := {
@@ -56,6 +75,8 @@ static func set_head_layers(head: Sprite2D, bandana: Sprite2D, dye: ShaderMateri
 	bandana.texture = texture_loader.call(BANDANA_ART + facing + "-cloth.png") as Texture2D
 	dye.set_shader_parameter("bandana_shades", texture_loader.call(BANDANA_ART + facing + "-dye.png"))
 	dye.set_shader_parameter("cloth_tip", BANDANA_TIPS[facing])
+	dye.set_shader_parameter("motif_rect", MOTIF_RECTS[facing])
+	dye.set_shader_parameter("motif_slope", MOTIF_SLOPES.get(facing, 0.0))
 
 
 static func bandana_outline(outline: ShaderMaterial) -> ShaderMaterial:

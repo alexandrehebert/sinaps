@@ -7,8 +7,10 @@ const Preview := preload("res://debug/sluice/sluice_debug_preview.gd")
 const Motion := preload("res://game/sluice/sluice_movement.gd")
 const DIFF_SHADER := preload("res://debug/sluice/sluice_debug_diff.gdshader")
 const ComparisonExport := preload("res://debug/sluice/sluice_comparison_export.gd")
+const PortalGame := preload("res://game/sluice/play/sluice_game.gd")
+const PORTAL_GAME_SCENE := preload("res://debug/sluice/sluice_large_map.tscn")
+const PORTAL_GAME_SIZE := Vector2i(714, 672)
 const Mode := Preview.Mode
-const NATIVE := 495
 const DEFAULT_BANDANA := Color("e09139")
 const SPEEDS := [0.125, 0.25, 0.5, 1.0, 2.0, 4.0]
 const ZOOMS := [0.0, 1.0, 2.0, 3.0]
@@ -24,6 +26,12 @@ var _revision := 0
 var _ready_to_render := false
 var _playing := false
 var _game_requested := false
+var _portal_frame: Control
+var _portal_container: SubViewportContainer
+var _portal_button: Button
+var _large_map_button: Button
+var _showing_upright := false
+var _center: CenterContainer
 
 var _route_picker: OptionButton
 var _view_picker: OptionButton
@@ -43,8 +51,9 @@ var _bandana: CheckButton
 var _shadow: CheckButton
 var _outline: CheckButton
 var _cream: CheckButton
+var _portals: CheckButton
+var _key_exit_picker: OptionButton
 var _color := ColorPickerButton.new()
-var _scroll := ScrollContainer.new()
 var _grid := GridContainer.new()
 var _cards: Array[VBoxContainer]
 var _panels: Array[Control]
@@ -55,7 +64,8 @@ var _diff_material := ShaderMaterial.new()
 var _save_dialog := FileDialog.new()
 
 @onready var _preview: Preview = $Preview
-@onready var _column: VBoxContainer = $Shell/Column
+@onready var _scroll: ScrollContainer = $Shell/Workspace/PreviewScroll
+@onready var _controls: VBoxContainer = $Shell/Workspace/Inspector/Controls
 
 
 func _ready() -> void:
@@ -64,20 +74,36 @@ func _ready() -> void:
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	var usable := DisplayServer.screen_get_usable_rect(window.current_screen)
 	window.min_size = Vector2i(900, 620)
-	window.size = Vector2i(mini(1180, usable.size.x), mini(940, usable.size.y))
-	window.position = usable.position + (usable.size - window.size) / 2
+	if usable.has_area():
+		window.size = usable.size - Vector2i(24, 56)
+		window.position = usable.position + (usable.size - window.size) / 2
+	else:
+		window.size = Vector2i(1600, 1040)
 	_route = SceneFlow.take_debug_route(get_tree())
 	_diff_material.shader = DIFF_SHADER
 	_live_atlas.atlas = _preview.get_texture()
 	_live_atlas.filter_clip = true
 	_diff_material.set_shader_parameter("live_texture", _preview.get_texture())
 	_build_interface()
+	_change_layout(0)
 	_select_route(_route)
 
 
 func _build_interface() -> void:
-	var navigation := _row(_column)
-	_text(navigation, "Foxtrot Debug", 20)
+	var header := _row(_controls)
+	_text(header, "Foxtrot Debug", 20).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var compact_game := _button(header, "Game", _return_to_game)
+	compact_game.tooltip_text = "Play the compact board with the upright blue and orange portals."
+	_large_map_button = _button(header, "Play large map", _open_large_map)
+	_large_map_button.tooltip_text = "Play the full 11 × 8 board with the floor portals, key, and exit (F2)."
+	_portal_button = _button(_row(_controls), "Play upright portals", _toggle_upright_preview)
+	_status = _text(_controls, "", 13)
+	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status.custom_minimum_size.y = 42
+	_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+	var view := _section("View")
+	var navigation := _row(view)
 	_route_picker = OptionButton.new()
 	for route in Routes.ROUTES:
 		_route_picker.add_item(Routes.title(Routes.ROUTES[route]), route)
@@ -86,25 +112,33 @@ func _build_interface() -> void:
 		_select_route(_route_picker.get_item_id(index)))
 	navigation.add_child(_route_picker)
 	_view_picker = _options(navigation, ["Playback", "Compare entry", "Compare 45°", "Compare exit"], _pick_mode)
-	_layout_picker = _options(navigation, ["Four panels", "Artwork / Live", "Static / Live", "Live / Diff", "Diff only"], _change_layout)
-	_zoom_picker = _options(navigation, ["Fit", "1×", "2×", "3×"], _change_layout)
-	_spacer(navigation)
-	_button(navigation, "Export PNG", _request_export)
-	_button(navigation, "Game", _return_to_game)
+	_view_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var comparison := _row(view)
+	_layout_picker = _options(comparison, ["Four panels", "Artwork / Live", "Static / Live", "Live / Diff", "Diff only"], _change_layout)
+	_layout_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_zoom_picker = _options(comparison, ["Fit", "1×", "2×", "3×"], _change_layout)
+	var diff := _row(view)
+	_text(diff, "Diff gain")
+	_gain_picker = _options(diff, ["1×", "3×", "8×", "16×"], _select_gain)
+	_gain_picker.select(1)
 
-	var transport := _row(_column)
+	var playback := _section("Playback")
+	var transport := _row(playback)
 	_play_button = _button(transport, "Play", _toggle_playback)
 	_play_button.custom_minimum_size.x = 64
 	_button(transport, "Reset", _reset)
 	_button(transport, "−1", func() -> void: _step(-1))
 	_button(transport, "+1", func() -> void: _step(1))
-	_text(transport, "Speed")
-	var speed_picker := _options(transport, ["⅛×", "¼×", "½×", "1×", "2×", "4×"], _select_speed)
+	_loop = _toggle(transport, "Loop", false, _ignore_toggle)
+	var motion := _row(playback)
+	_text(motion, "Speed")
+	var speed_picker := _options(motion, ["⅛×", "¼×", "½×", "1×", "2×", "4×"], _select_speed)
 	speed_picker.select(3)
-	_movement_picker = _options(transport, Motion.LABELS, _select_movement)
+	_movement_picker = _options(motion, Motion.LABELS, _select_movement)
+	_movement_picker.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_movement_picker.name = "Movement"
 	_movement_picker.tooltip_text = "Movement style for route playback. All styles use the selected speed."
-	_loop = _toggle(transport, "Loop", false, _ignore_toggle)
+	var scrub := _row(playback)
 	_timeline = HSlider.new()
 	_timeline.name = "PlaybackFrame"
 	_timeline.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -112,12 +146,17 @@ func _build_interface() -> void:
 	_timeline.step = 1
 	_timeline.value_changed.connect(func(value: float) -> void: _seek(roundi(value)))
 	_timeline.drag_ended.connect(func(_changed: bool) -> void: _timeline.release_focus())
-	transport.add_child(_timeline)
-	_frame_label = _text(transport, "", 14)
+	scrub.add_child(_timeline)
+	_frame_label = _text(scrub, "", 14)
 	_frame_label.custom_minimum_size.x = 122
 
-	var layers := _row(_column)
+	var appearance := _section("Layers")
+	var layers := _row(appearance)
 	_guides = _toggle(layers, "Guides", true, _set_guide_visibility)
+	_shadow = _toggle(layers, "Shadow", true, _toggle_layer)
+	_outline = _toggle(layers, "Outline", true, _toggle_layer)
+	_outline.tooltip_text = "Show the generated body and head outline"
+	layers = _row(appearance)
 	_bandana = _toggle(layers, "Bandana", true, _toggle_layer)
 	_color.color = DEFAULT_BANDANA
 	_color.edit_alpha = false
@@ -126,40 +165,40 @@ func _build_interface() -> void:
 	_color.color_changed.connect(func(_color_value: Color) -> void: _apply_layers())
 	_color.popup_closed.connect(_color.release_focus)
 	layers.add_child(_color)
-	_shadow = _toggle(layers, "Shadow", true, _toggle_layer)
-	_outline = _toggle(layers, "Outline", true, _toggle_layer)
-	_outline.tooltip_text = "Show the generated body and head outline"
 	_cream = _toggle(layers, "Cream", true, _toggle_layer)
-	_button(layers, "Reset layers", _reset_layers)
-	_spacer(layers)
-	_reload_art_button = _button(layers, "Reload art", _reload_art)
-	_reload_art_button.tooltip_text = "Read saved PNGs again and keep the selected turn and frame."
-	var preview_settings := _row(_column)
+	_button(_row(appearance), "Reset layers", _reset_layers)
+
+	var preview := _section("Preview")
+	var preview_settings := _row(preview)
+	_portals = _toggle(preview_settings, "Portals", true, _preview.set_portals_visible)
+	_portals.tooltip_text = "Show the upright blue and orange portals in the playback board's side lane."
 	_text(preview_settings, "Wobble")
 	_wobble_picker = _options(preview_settings, Preview.Wobble.LABELS, _select_wobble)
 	_wobble_picker.name = "Wobble"
 	_wobble_picker.select(_preview.wobble_mode)
 	_wobble_picker.tooltip_text = "Body, tail, and bandana motion. Retro holds each pose for several frames."
-	_spacer(preview_settings)
-	_text(preview_settings, "Diff gain")
-	_gain_picker = _options(preview_settings, ["1×", "3×", "8×", "16×"], _select_gain)
-	_gain_picker.select(1)
+	preview_settings = _row(preview)
+	_text(preview_settings, "Key and exit")
+	_key_exit_picker = _options(preview_settings, ["Hidden", "Key on floor", "Key carried", "Door open"], _preview.set_key_exit_state)
+	_key_exit_picker.select(Preview.KeyExit.FLOOR)
+	_key_exit_picker.tooltip_text = "Preview the pickup, Charlie carrying the key, and the open exit on the playback board."
 
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_column.add_child(_scroll)
-	var center := CenterContainer.new()
-	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(center)
+	var actions := _row(_controls)
+	_reload_art_button = _button(actions, "Reload art", _reload_art)
+	_reload_art_button.tooltip_text = "Read saved PNGs again and keep the selected turn and frame."
+	_button(actions, "Export PNG", _request_export)
+
+	_center = CenterContainer.new()
+	_center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_scroll.add_child(_center)
 	_grid.add_theme_constant_override("h_separation", 14)
 	_grid.add_theme_constant_override("v_separation", 10)
-	center.add_child(_grid)
+	_center.add_child(_grid)
 	for index in range(PANEL_TITLES.size()):
 		_add_panel(index)
 	_images[3].material = _diff_material
 	_scroll.resized.connect(_fit_panels)
-	_status = _text(_column, "", 13)
-	_status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_save_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	_save_dialog.access = FileDialog.ACCESS_FILESYSTEM
 	_save_dialog.filters = PackedStringArray(["*.png ; PNG image"])
@@ -256,16 +295,27 @@ func _change_layout(_index: int) -> void:
 	var comparing := _mode != Mode.PLAY
 	_layout_picker.disabled = not comparing
 	_gain_picker.disabled = not comparing
+	_portals.disabled = comparing
+	_key_exit_picker.disabled = comparing
 	var visible_panels: Array = LAYOUTS[_layout_picker.selected] if comparing else [2]
 	_grid.columns = mini(2, visible_panels.size())
 	for index in range(_cards.size()):
 		_cards[index].visible = index in visible_panels
+	_overlays[2].anchor_right = 1.0 if comparing else float(Preview.Game.PANEL_SIZE.x) / Preview.PLAYBACK_SIZE.x
 	_fit_panels()
 
 
 func _fit_panels() -> void:
+	if _portal_frame != null:
+		var native_size := Vector2(PORTAL_GAME_SIZE)
+		var available := Vector2(_scroll.size - Vector2(22, 22)) / native_size
+		var zoom := clampf(minf(available.x, available.y), 0.2, 1.0)
+		_portal_frame.custom_minimum_size = (native_size * zoom).ceil()
+		_portal_container.scale = Vector2.ONE * zoom
+		return
 	if _zoom_picker == null:
 		return
+	var native_size := Vector2(Preview.PLAYBACK_SIZE if _mode == Mode.PLAY else Preview.Game.PANEL_SIZE)
 	var zoom: float = ZOOMS[_zoom_picker.selected]
 	if zoom == 0.0:
 		var count: int = 1 if _mode == Mode.PLAY else LAYOUTS[_layout_picker.selected].size()
@@ -274,10 +324,9 @@ func _fit_panels() -> void:
 		var available := _scroll.size - Vector2(22, 22)
 		var width := (available.x - (columns - 1) * 14) / columns
 		var height := (available.y - (rows - 1) * 10) / rows - 25
-		zoom = clampf(minf(width, height) / NATIVE, 0.2, 1.0)
-	var side := floorf(NATIVE * zoom)
+		zoom = maxf(minf(width / native_size.x, height / native_size.y), 0.2)
 	for panel in _panels:
-		panel.custom_minimum_size = Vector2(side, side)
+		panel.custom_minimum_size = (native_size * zoom).floor()
 
 
 func _physics_process(delta: float) -> void:
@@ -371,7 +420,7 @@ func _sync_transport() -> void:
 
 
 func _show_status() -> void:
-	if not _ready_to_render:
+	if not _ready_to_render or _portal_container != null:
 		return
 	if _mode == Mode.PLAY:
 		var state := "Tail clear" if _preview.finished() else ("Playing" if _playing else "Paused")
@@ -418,17 +467,20 @@ func _apply_layers() -> void:
 
 
 func _reset_layers() -> void:
-	for toggle in [_guides, _bandana, _shadow, _outline, _cream]:
+	for toggle in [_guides, _bandana, _shadow, _outline, _cream, _portals]:
 		toggle.set_pressed_no_signal(true)
 	_color.color = DEFAULT_BANDANA
 	_set_guide_visibility(true)
+	_preview.set_portals_visible(true)
 	_apply_layers()
 
 
 func _inspect_pixel(event: InputEvent, panel: Control) -> void:
 	if not _ready_to_render or not event is InputEventMouseButton or not event.pressed or event.button_index != MOUSE_BUTTON_LEFT:
 		return
-	var pixel := Vector2i((event.position / panel.size * NATIVE).floor()).clamp(Vector2i.ZERO, Vector2i(NATIVE - 1, NATIVE - 1))
+	var native_size := _preview.native_region.size
+	var pixel := Vector2i((event.position / panel.size * Vector2(native_size)).floor())
+	pixel = pixel.clamp(Vector2i.ZERO, native_size - Vector2i.ONE)
 	var live := _preview.read_live().get_pixelv(pixel)
 	var values := "%d, %d  ·  Live #%s" % [pixel.x, pixel.y, live.to_html(false)]
 	if _mode != Mode.PLAY:
@@ -465,6 +517,68 @@ func export_image() -> Image:
 		live, guide, _gain)
 
 
+func _open_large_map() -> void:
+	_toggle_portal_board(false)
+
+
+func _toggle_upright_preview() -> void:
+	_toggle_portal_board(true)
+
+
+func _toggle_portal_board(upright: bool) -> void:
+	if _portal_container != null:
+		var same_board := _showing_upright == upright
+		_close_portal_board()
+		if same_board:
+			return
+
+	_stop_playback()
+	_showing_upright = upright
+	_portal_frame = Control.new()
+	_center.add_child(_portal_frame)
+	_portal_container = SubViewportContainer.new()
+	_portal_container.name = "UprightPortalBoard" if upright else "FloorPortalBoard"
+	_portal_container.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_portal_container.focus_mode = Control.FOCUS_ALL
+	var viewport := SubViewport.new()
+	viewport.size = PORTAL_GAME_SIZE
+	_portal_container.add_child(viewport)
+	_portal_frame.add_child(_portal_container)
+
+	var game := PORTAL_GAME_SCENE.instantiate() as PortalGame
+	game.upright_portals = upright
+	game.debug_return_requested.connect(_close_portal_board, CONNECT_DEFERRED)
+	viewport.add_child(game)
+	_grid.hide()
+	_fit_panels()
+	var active_button := _portal_button if upright else _large_map_button
+	active_button.text = "Back to turn demos"
+	_status.text = "Enter blue from below." if upright else "Enter either portal from any side."
+	_status.text += " Arrow keys or WASD steer. F1 returns to the turn demo."
+	_set_demo_controls_visible(false)
+	_portal_container.grab_focus()
+
+
+func _close_portal_board() -> void:
+	if _portal_frame == null:
+		return
+	_center.remove_child(_portal_frame)
+	_portal_frame.queue_free()
+	_portal_frame = null
+	_portal_container = null
+	_grid.show()
+	_portal_button.text = "Play upright portals"
+	_large_map_button.text = "Play large map"
+	_set_demo_controls_visible(true)
+	_fit_panels()
+	_show_status()
+
+
+func _set_demo_controls_visible(active: bool) -> void:
+	for index in range(_status.get_index() + 1, _controls.get_child_count()):
+		(_controls.get_child(index) as Control).visible = active
+
+
 func _return_to_game() -> void:
 	_game_requested = true
 	_open_game_when_ready.call_deferred()
@@ -479,6 +593,14 @@ func _open_game_when_ready() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
+	if _portal_container != null:
+		if event.physical_keycode in [KEY_F1, KEY_ESCAPE]:
+			_close_portal_board.call_deferred()
+			get_viewport().set_input_as_handled()
+		elif event.physical_keycode == KEY_F2:
+			_open_large_map.call_deferred()
+			get_viewport().set_input_as_handled()
+		return
 	for route in Routes.ROUTES:
 		if event.physical_keycode == SceneFlow.SHORTCUTS[route]:
 			_select_route(route)
@@ -489,6 +611,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			_return_to_game()
 			return
+		KEY_F2:
+			_open_large_map()
 		KEY_SPACE:
 			_toggle_playback()
 		KEY_BRACKETLEFT:
@@ -514,20 +638,25 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 
-func _row(parent: VBoxContainer) -> HBoxContainer:
-	var bar := PanelContainer.new()
+func _section(title: String) -> VBoxContainer:
+	var panel := PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("22272e")
 	style.set_corner_radius_all(7)
-	style.content_margin_left = 9
-	style.content_margin_right = 9
-	style.content_margin_top = 5
-	style.content_margin_bottom = 5
-	bar.add_theme_stylebox_override("panel", style)
-	parent.add_child(bar)
+	style.set_content_margin_all(10)
+	panel.add_theme_stylebox_override("panel", style)
+	_controls.add_child(panel)
+	var section := VBoxContainer.new()
+	section.add_theme_constant_override("separation", 6)
+	panel.add_child(section)
+	_text(section, title, 16)
+	return section
+
+
+func _row(parent: VBoxContainer) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
-	bar.add_child(row)
+	parent.add_child(row)
 	return row
 
 
@@ -569,9 +698,3 @@ func _text(parent: Control, value: String, size_px := 14) -> Label:
 	label.add_theme_font_size_override("font_size", size_px)
 	parent.add_child(label)
 	return label
-
-
-func _spacer(parent: Control) -> void:
-	var space := Control.new()
-	space.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	parent.add_child(space)

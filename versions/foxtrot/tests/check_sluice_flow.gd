@@ -4,6 +4,7 @@ extends SceneTree
 const Steering := preload("res://game/sluice/sluice_turn_input.gd")
 const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
+const PLAYBACK_SIZE := Vector2i(687, 495)
 const WASD := {"left": KEY_A, "down": KEY_S, "up": KEY_W, "right": KEY_D}
 
 var _failed := false
@@ -21,15 +22,25 @@ func _run() -> void:
 		if not await _wait_for_scene(debug_path):
 			return
 		_press(SceneFlow.SHORTCUTS[route])
-		if not await _wait_for_debug_export(Vector2i(495, 495)):
+		if not await _wait_for_debug_export(PLAYBACK_SIZE):
 			return
 		if route == Routes.Id.DOWN_LEFT:
+			var portals := _find_button(current_scene, "Portals")
+			if portals == null:
+				_fail("Debug Portals toggle is missing.")
+				return
+			# Keep the pixel equality checks independent of the portal shader clock.
+			portals.button_pressed = false
+			await process_frame
+			await RenderingServer.frame_post_draw
+			await _check_prop_lane()
 			if not await _check_layers():
 				return
 			_check_movement_picker()
 			_check_wobble_picker()
 			if not await _check_reload_art():
 				return
+			portals.button_pressed = true
 			_press(KEY_R)
 		_press(KEY_BRACKETRIGHT)
 		_require(current_scene.get("_play_frame") == 1, "Debug must step a frame.")
@@ -38,7 +49,7 @@ func _run() -> void:
 			if not await _wait_for_debug_export(Vector2i(990, 990)):
 				return
 		_press(KEY_P)
-		if not await _wait_for_debug_export(Vector2i(495, 495)):
+		if not await _wait_for_debug_export(PLAYBACK_SIZE):
 			return
 		SceneFlow.open_demo(self, route)
 		if not await _wait_for_scene(SceneFlow.DEMO_SCENES[route]):
@@ -56,8 +67,17 @@ func _run() -> void:
 		_fail("Debug Game button is missing.")
 		return
 	game_button.pressed.emit()
+	if not await _wait_for_scene(SceneFlow.LANDING):
+		return
+	var play := _find_button(current_scene, "Play")
+	if play == null:
+		_fail("The bandana landing Play button is missing.")
+		return
+	play.pressed.emit()
 	if not await _wait_for_scene(SceneFlow.PLAYER_SCENE):
 		return
+	_require(current_scene.upright_portals and current_scene._upright_art.visible
+		and not current_scene._portals.visible, "The compact Debug game must show upright arches.")
 	_require(current_scene.get_node_or_null("Movement") == null, "The smaller Game window must omit the Debug movement menu.")
 	_press(KEY_RIGHT)
 	_require(current_scene.session.phase == current_scene.session.Phase.RUNNING, "Game must start continuous steering.")
@@ -65,7 +85,7 @@ func _run() -> void:
 	if not await _wait_for_scene(debug_path):
 		return
 	_require(current_scene.get("_route") == Routes.Id.UP_RIGHT, "F1 from Game must restore the last demo.")
-	if not await _wait_for_debug_export(Vector2i(495, 495)):
+	if not await _wait_for_debug_export(PLAYBACK_SIZE):
 		return
 	if not _failed:
 		print("PASS: Debug Game button opens continuous Game and F1 restores the selected demo.")
@@ -172,7 +192,7 @@ func _check_layers() -> bool:
 		_fail("Debug timeline is missing.")
 		return false
 	timeline.value = timeline.max_value
-	if not await _wait_for_debug_export(Vector2i(495, 495)):
+	if not await _wait_for_debug_export(PLAYBACK_SIZE):
 		return false
 	var intact: Image = current_scene.export_image()
 	for layer in ["Guides", "Bandana", "Shadow", "Outline", "Cream"]:
@@ -193,6 +213,20 @@ func _check_layers() -> bool:
 	return true
 
 
+func _check_prop_lane() -> void:
+	var preview := current_scene.get_node("Preview")
+	var full: Image = current_scene.export_image()
+	preview.set_key_exit_state(preview.KeyExit.HIDDEN)
+	await preview.render_next()
+	var empty: Image = current_scene.export_image()
+	var turn := Rect2i(0, 0, 495, PLAYBACK_SIZE.y)
+	_require(full.get_region(turn).get_data() == empty.get_region(turn).get_data(),
+		"The floor key and exit must sit outside the turn.")
+	_require(full.get_data() != empty.get_data(), "Playback export must include the props in the side lane.")
+	preview.set_key_exit_state(preview.KeyExit.FLOOR)
+	await preview.render_next()
+
+
 func _check_reload_art() -> bool:
 	var button := _find_button(current_scene, "Reload art")
 	if button == null:
@@ -202,7 +236,7 @@ func _check_reload_art() -> bool:
 	var preview := current_scene.get_node("Preview")
 	timeline.value = 27
 	_press(KEY_B)
-	if not await _wait_for_debug_export(Vector2i(495, 495)):
+	if not await _wait_for_debug_export(PLAYBACK_SIZE):
 		return false
 	var playback: Image = current_scene.export_image()
 	_press(KEY_3)
@@ -217,10 +251,10 @@ func _check_reload_art() -> bool:
 	_require(current_scene.export_image().get_data() == comparison.get_data(),
 		"Reloading unchanged art must preserve the comparison and its layers.")
 	_press(KEY_P)
-	if not await _wait_for_debug_export(Vector2i(495, 495)):
+	if not await _wait_for_debug_export(PLAYBACK_SIZE):
 		return false
 	button.pressed.emit()
-	if not await _wait_for_debug_export(Vector2i(495, 495)):
+	if not await _wait_for_debug_export(PLAYBACK_SIZE):
 		return false
 	_require(timeline.value == 27 and preview.current_frame() == 27 and not preview.game.moving,
 		"Reloading must keep the selected frame and paused playback.")

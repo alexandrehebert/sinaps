@@ -5,6 +5,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter
 from prepare_sluice_forage import ROOT, SOURCE, rounded_size
 
 OUTPUT = ROOT / "game/sluice/art/sluice-forage-v2.png"
+SHADOW_OUTPUT = OUTPUT.with_name("sluice-forage-v2-shadows.png")
 CEL_SIZE = 96
 CELL_CENTER = CEL_SIZE // 2
 INK = (43, 36, 27, 255)
@@ -77,9 +78,10 @@ def register(cel, offset, shadow):
     if any(start < 1 or start + length >= CEL_SIZE for start, length in zip(offset, cel.size)):
         raise ValueError(f"Registered silhouette would touch the atlas gutter: {offset}, {cel.size}")
     frame = Image.new("RGBA", (CEL_SIZE, CEL_SIZE))
-    ImageDraw.Draw(frame).ellipse(shadow, fill=(71, 38, 26, 109))
     frame.alpha_composite(cel, offset)
-    return frame
+    mask = Image.new("RGBA", frame.size)
+    ImageDraw.Draw(mask).ellipse(shadow, fill="white")
+    return frame, mask
 
 
 def centered_offset(origin, center, scale):
@@ -108,6 +110,7 @@ def insect_frame(cel, origin, center, scale, shadow_offset):
 
 def main():
     atlas = Image.new("RGBA", (4 * CEL_SIZE, 6 * CEL_SIZE))
+    shadows = Image.new("RGBA", atlas.size)
     for first_row, filename, seeds in (
         (0, "sluice-forage-v2.png", FOOD_SEEDS),
         (3, "sluice-forage-insects-v2.png", INSECT_SEEDS),
@@ -119,13 +122,16 @@ def main():
             for column, seed in enumerate(row_seeds):
                 cel, origin = cut_connected_cel(sheet, alpha, seed)
                 if first_row:
-                    frame = insect_frame(cel, origin, INSECT_CENTERS[row][column],
-                                         INSECT_SCALES[row], INSECT_SHADOW_OFFSETS[row])
+                    frame, shadow = insect_frame(cel, origin, INSECT_CENTERS[row][column],
+                                                 INSECT_SCALES[row], INSECT_SHADOW_OFFSETS[row])
                 else:
-                    frame = food_frame(cel, origin, FOOD_CENTERS[row][column],
-                                       FOOD_LIMITS[row][column], FOOD_LIFTS[row][column])
-                atlas.paste(frame, (column * CEL_SIZE, (first_row + row) * CEL_SIZE))
+                    frame, shadow = food_frame(cel, origin, FOOD_CENTERS[row][column],
+                                               FOOD_LIMITS[row][column], FOOD_LIFTS[row][column])
+                position = (column * CEL_SIZE, (first_row + row) * CEL_SIZE)
+                atlas.paste(frame, position)
+                shadows.paste(shadow, position)
     atlas.save(OUTPUT, optimize=True)
+    shadows.save(SHADOW_OUTPUT, optimize=True)
 
 
 if __name__ == "__main__":
