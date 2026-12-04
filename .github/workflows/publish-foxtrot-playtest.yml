@@ -1,10 +1,10 @@
 name: Publish Foxtrot playtest to GitHub Pages
 
 on:
-  push:
-    branches: [master]
-    paths:
-      - '.github/workflows/publish-foxtrot-playtest.yml'
+  workflow_run:
+    workflows: [Check Foxtrot Pages source]
+    types: [completed]
+    branches: [codex/foxtrot-full-repo]
   workflow_dispatch:
 
 permissions: {}
@@ -15,27 +15,62 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/master'
+    if: >-
+      github.ref_name == github.event.repository.default_branch &&
+      (github.event_name == 'workflow_dispatch' ||
+        (github.event.workflow_run.conclusion == 'success' &&
+          github.event.workflow_run.event == 'push' &&
+          github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pages: read
+    env:
+      GODOT_VERSION: '4.6.3'
     steps:
-      - name: Check out the verified playtest bundle from gh-pages
+      - name: Check out source
         uses: actions/checkout@v6
         with:
-          ref: 7189e9fc9977292fbdbe9e935131fc21a5872910
-          path: published
-          sparse-checkout: foxtrot-playtest
+          ref: refs/heads/codex/foxtrot-full-repo
           persist-credentials: false
+          sparse-checkout: |
+            versions/foxtrot
+
+      - name: Install Godot and the Web release template
+        shell: bash
+        run: |
+          set -euo pipefail
+          release="${GODOT_VERSION}-stable"
+          downloads="https://github.com/godotengine/godot-builds/releases/download/${release}"
+          engine="Godot_v${release}_linux.x86_64"
+          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
+          curl --fail --location --silent --show-error --retry 3 "$downloads/$engine.zip" -o "$RUNNER_TEMP/godot.zip"
+          curl --fail --location --silent --show-error --retry 3 "$downloads/Godot_v${release}_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
+          unzip -o "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
+          mkdir -p "$template_dir"
+          unzip -jo "$RUNNER_TEMP/templates.tpz" templates/web_nothreads_release.zip -d "$template_dir"
+          echo "GODOT_BIN=$RUNNER_TEMP/$engine" >> "$GITHUB_ENV"
+
+      - name: Export Foxtrot
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/sinaps-pages"
+          log="$RUNNER_TEMP/foxtrot-export.log"
+          versions/foxtrot/tools/build-pages.sh "$site" 2>&1 | tee "$log"
+          if grep -E '^(SCRIPT ERROR:|ERROR:)' "$log"; then
+            exit 1
+          fi
+          git rev-parse HEAD > "$site/foxtrot/source.txt"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload Foxtrot site
+      - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: published/foxtrot-playtest
+          path: ${{ runner.temp }}/sinaps-pages
 
   deploy:
     needs: build
