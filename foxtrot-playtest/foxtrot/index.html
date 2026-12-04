@@ -63,7 +63,7 @@
             const progress = document.getElementById('status-progress');
             const notice = document.getElementById('status-notice');
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-            const gameKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyR']);
+            const gameKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'Enter', 'KeyR']);
             const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
             const focusGame = () => {
                 if (!canvas.inert && document.hasFocus() && document.activeElement === document.body) {
@@ -100,7 +100,7 @@
                 if (missing.length) {
                     throw new Error('Your browser is missing features required to play SINAPS.\n' + missing.join('\n'));
                 }
-                const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3136648,"index.wasm":37700666},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4});
+                const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5285516,"index.wasm":37700666},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4});
                 await engine.startGame({
                     onProgress(current, total) {
                         if (total > 0) {
