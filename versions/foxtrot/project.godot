@@ -13,6 +13,9 @@ config_version=5
 config/name="SINAPS Foxtrot"
 run/main_scene="res://debug/sluice/sluice_debug.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
+boot_splash/bg_color=Color(0.03137255, 0.07843137, 0.12941177, 1)
+boot_splash/image="res://game/startup/sinaps-splash.png"
+boot_splash/use_filter=false
 run/main_scene.foxtrot_player="res://game/sluice/play/sluice_game.tscn"
 
 [display]
