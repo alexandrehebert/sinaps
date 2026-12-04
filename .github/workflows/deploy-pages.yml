@@ -1,71 +1,25 @@
-name: Deploy SINAPS to GitHub Pages
+name: Check Foxtrot Pages source
 
 on:
   push:
-    branches: [master]
-  workflow_dispatch:
+    branches: [codex/foxtrot-full-repo]
 
 permissions:
   contents: read
 
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  build:
-    if: github.ref_name == github.event.repository.default_branch
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      pages: read
-    env:
-      GODOT_VERSION: '4.6.3'
+    timeout-minutes: 5
     steps:
-      - name: Check out source
+      - name: Check out Foxtrot's export tools
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: |
-            versions/foxtrot
+            versions/foxtrot/tools
 
-      - name: Install Godot and the Web release template
-        shell: bash
+      - name: Check the export scripts
         run: |
-          set -euo pipefail
-          release="${GODOT_VERSION}-stable"
-          downloads="https://github.com/godotengine/godot-builds/releases/download/${release}"
-          engine="Godot_v${release}_linux.x86_64"
-          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.stable"
-          curl --fail --location --silent --show-error --retry 3 "$downloads/$engine.zip" -o "$RUNNER_TEMP/godot.zip"
-          curl --fail --location --silent --show-error --retry 3 "$downloads/Godot_v${release}_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
-          unzip -o "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP"
-          mkdir -p "$template_dir"
-          unzip -jo "$RUNNER_TEMP/templates.tpz" templates/web_nothreads_release.zip -d "$template_dir"
-          echo "GODOT_BIN=$RUNNER_TEMP/$engine" >> "$GITHUB_ENV"
-
-      - name: Export Foxtrot
-        run: versions/foxtrot/tools/build-pages.sh "$RUNNER_TEMP/sinaps-pages"
-
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ${{ runner.temp }}/sinaps-pages
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          sh -n versions/foxtrot/tools/build-pages.sh
+          sh -n versions/foxtrot/tools/Launch-foxtrot.command

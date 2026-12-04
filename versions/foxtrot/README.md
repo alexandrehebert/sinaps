@@ -261,12 +261,12 @@ Publish the entire output directory together. Each export gives its game files
 release-specific names. On page load or reload, Foxtrot checks `release.txt`
 for the current release before starting the game.
 
-The [Pages workflow](../../.github/workflows/deploy-pages.yml) publishes the
-site after a push to `master` and also supports a manual run on that branch.
-In the repository's **Settings → Pages**, set the build source to
-**GitHub Actions**. Share the [Foxtrot URL](https://alexandrehebert.github.io/sinaps/foxtrot/)
-after the first successful deployment. The Pages root points to Foxtrot, the
-only version included in the site.
+Pushes to `codex/foxtrot-full-repo` automatically publish Foxtrot to
+[GitHub Pages](https://alexandrehebert.github.io/sinaps/foxtrot/). The
+[source check](../../.github/workflows/deploy-pages.yml) triggers the
+[Pages workflow](https://github.com/alexandrehebert/sinaps/blob/master/.github/workflows/publish-foxtrot-playtest.yml)
+on `master`. That workflow builds the latest source branch revision and records
+its commit in `foxtrot/source.txt`. You can also run it manually from `master`.
 
 ## Archive
 
