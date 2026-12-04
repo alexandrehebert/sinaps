@@ -1167,6 +1167,14 @@ func _check_game_over(game: Game) -> void:
 	var center_offset := (overlay.get_center() - view.get_center()).abs()
 	_check(view.encloses(overlay) and center_offset.x <= 0.5 and center_offset.y <= 0.5,
 		"Game Over overlay %s must be centered in viewport %s." % [overlay, view])
+	var locale := TranslationServer.get_locale()
+	TranslationServer.set_locale("fr_CA")
+	await process_frame
+	_check(game._result_art.is_visible_in_tree() and game._result_art.texture == Game.GAME_OVER_TITLE_FR
+		and game._result_art.accessibility_name == "Partie terminée" and not game._result_heading.visible
+		and game._loss_fade.visible and not game._victory_shade.visible,
+		"Canadian French uses the French Game Over art with the loss fade.")
+	TranslationServer.set_locale(locale)
 	var restart := InputEventKey.new()
 	restart.physical_keycode = KEY_R
 	restart.pressed = true
@@ -1253,12 +1261,24 @@ func _check_vortex_pass(compact: Game) -> void:
 		and not game._next_level.is_visible_in_tree()
 		and center_offset.x <= 0.5 and center_offset.y <= 0.5,
 		"The final level's win panel centers in the viewport without a Next Level button.")
+	game.step(Game.LossFade.FADE_SECONDS)
+	var locale := TranslationServer.get_locale()
+	TranslationServer.set_locale("fr")
+	await process_frame
+	_check(game._result_art.is_visible_in_tree() and game._result_art.texture == Game.YOU_WIN_TITLE_FR
+		and game._result_art.accessibility_name == "Victoire" and not game._result_heading.visible
+		and game._victory_shade.visible and not game._loss_fade.visible
+		and is_equal_approx(game._victory_shade.modulate.a, 1.0)
+		and game._victory_shade.get_rect() == game.get_viewport_rect(),
+		"French wins use the Victoire art over a full-viewport victory shade.")
+	TranslationServer.set_locale(locale)
 	var restart := InputEventKey.new()
 	restart.physical_keycode = KEY_R
 	restart.pressed = true
 	root.push_input(restart)
-	_check(session.phase == Session.Phase.READY and not game._run_result.visible and game._status.visible,
-		"R dismisses the win panel and restores the ready HUD.")
+	_check(session.phase == Session.Phase.READY and not game._run_result.visible
+		and not game._victory_shade.visible and game._status.visible,
+		"R dismisses the win panel and shade and restores the ready HUD.")
 	if not _failed:
 		print("PASS: level selection, scrolling camera, chasm collision and Vortex Pass completion.")
 

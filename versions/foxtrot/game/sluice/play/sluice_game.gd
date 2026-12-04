@@ -23,7 +23,9 @@ const OPEN_DOOR_COVER := preload("res://game/sluice/art/key-exit-v2/door-open-co
 const DoorDust := preload("res://game/sluice/play/sluice_door_dust.gd")
 const DOOR_PAVING := preload("res://game/sluice/art/key-exit-v2/door-paving.png")
 const GAME_OVER_TITLE := preload("res://game/sluice/art/game-over-title.png")
+const GAME_OVER_TITLE_FR := preload("res://game/sluice/art/game-over-title-fr.png")
 const YOU_WIN_TITLE := preload("res://game/sluice/art/you-win-title.png")
+const YOU_WIN_TITLE_FR := preload("res://game/sluice/art/you-win-title-fr.png")
 const FORAGE := preload("res://game/sluice/art/sluice-forage-v2.png")
 const FORAGE_SHADOWS := preload("res://game/sluice/art/sluice-forage-v2-shadows.png")
 const FORAGE_ENTRANCES := preload("res://game/sluice/art/sluice-forage-entrances.png")
@@ -105,6 +107,7 @@ var _next_level_index := -1
 @onready var _joystick_caption: Label = $JoystickHint/Caption
 @onready var _joystick: TouchJoystick = $TouchJoystick
 @onready var _loss_fade: LossFade = $LossFade
+@onready var _victory_shade: ColorRect = $VictoryShade
 
 
 func _ready() -> void:
@@ -288,6 +291,7 @@ func _layout_view() -> void:
 	_position_board()
 	var mask_bounds := Rect2(Vector2.ZERO, view_size) if vortex_level else _board.get_rect()
 	_loss_fade.layout(view_size, mask_bounds, _board.position)
+	_victory_shade.size = view_size
 
 	$Title.position = Vector2(HUD_MARGIN, HUD_MARGIN)
 	$Version.position = $Title.position + Vector2(0.0, $Title.size.y)
@@ -437,9 +441,13 @@ func _reset_joystick_hint() -> void:
 
 
 func _notification(what: int) -> void:
-	if is_node_ready() and what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+	if not is_node_ready():
+		return
+	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
 		_held_steering_keys.clear()
 		_reset_joystick_hint()
+	elif what == NOTIFICATION_TRANSLATION_CHANGED and _run_result.visible:
+		_refresh_status()
 
 
 func _process(_delta: float) -> void:
@@ -467,9 +475,11 @@ func step(delta: float) -> void:
 		if session.phase == Session.Phase.WON:
 			_refresh_status()
 		return
-	if last_phase == Session.Phase.WON and snake.is_eating():
-		snake.advance_face(delta)
-		snake.render_pose()
+	if last_phase == Session.Phase.WON:
+		_victory_shade.modulate.a = move_toward(_victory_shade.modulate.a, 1.0, delta / LossFade.FADE_SECONDS)
+		if snake.is_eating():
+			snake.advance_face(delta)
+			snake.render_pose()
 	if last_phase != Session.Phase.READY and last_phase != Session.Phase.RUNNING:
 		# Finish an upright portal transition even if Charlie stops mid-animation.
 		if upright_portals and _exit_aperture > 0.0 and _exit_aperture < 1.0:
@@ -696,10 +706,14 @@ func _refresh_status() -> void:
 	_score.text = tr("Score  %d") % session.score
 	_refresh_joystick_hint()
 	_refresh_objective()
-	var finished := session.phase in [Session.Phase.LOST, Session.Phase.WON]
+	var won := session.phase == Session.Phase.WON
+	if _victory_shade.visible != won:
+		_victory_shade.modulate.a = 0.0
+		_victory_shade.visible = won
+	var finished := won or session.phase == Session.Phase.LOST
 	_run_result.visible = finished
 	_status.visible = not finished
-	var show_next := session.phase == Session.Phase.WON and _next_level_index >= 0
+	var show_next := won and _next_level_index >= 0
 	if _next_level.visible != show_next:
 		_next_level.visible = show_next
 		if show_next:
@@ -720,12 +734,12 @@ func _refresh_status() -> void:
 					reason = "Find the key to open the exit"
 				Session.Collision.EXIT_FRAME:
 					reason = "Hit the door frame"
-			_show_result("Game Over", GAME_OVER_TITLE, reason)
+			_show_result("Game Over", GAME_OVER_TITLE, GAME_OVER_TITLE_FR, reason)
 		Session.Phase.EXITING:
 			_status.text = ""
 		Session.Phase.WON:
 			var goal := "Reached the exit" if session.door_cell != Session.NO_FRUIT else "Board filled"
-			_show_result("You Win", YOU_WIN_TITLE, goal)
+			_show_result("You Win", YOU_WIN_TITLE, YOU_WIN_TITLE_FR, goal)
 	if not vortex_level and session.door_cell != Session.NO_FRUIT \
 			and session.phase in [Session.Phase.READY, Session.Phase.RUNNING]:
 		var objective := "Collect the key and reach the exit"
@@ -736,11 +750,12 @@ func _refresh_status() -> void:
 		_status.text = "%s   ·   %s" % [tr(_status.text), tr(objective)]
 
 
-func _show_result(title: String, artwork: Texture2D, reason: String) -> void:
+func _show_result(title: String, artwork: Texture2D, french_artwork: Texture2D, reason: String) -> void:
 	var localized_title := tr(title)
-	_result_art.texture = artwork
+	var french := TranslationServer.get_locale().get_slice("_", 0) == "fr"
+	_result_art.texture = french_artwork if french else artwork
 	_result_art.accessibility_name = localized_title
-	_result_art.visible = localized_title == title
+	_result_art.visible = french or localized_title == title
 	_result_heading.text = title
 	_result_heading.visible = not _result_art.visible
 	_result_reason.text = reason
