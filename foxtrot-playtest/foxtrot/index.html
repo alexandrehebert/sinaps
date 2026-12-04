@@ -41,21 +41,63 @@
             white-space: pre-line;
         }
     </style>
-    <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+    <link id="-gd-engine-icon" rel="icon" type="image/png" href="game-7ad8cf23fee54476a2ecb5c22637ceef.icon.png" />
+<link rel="apple-touch-icon" href="game-7ad8cf23fee54476a2ecb5c22637ceef.apple-touch-icon.png"/>
 
-    <script src="index.js" defer></script>
 </head>
 <body>
     <canvas id="canvas" inert>Your browser does not support canvas.</canvas>
     <div id="status">
-        <img id="status-splash" class="show-image--true fullsize--true use-filter--false" src="index.png" alt="" fetchpriority="high" hidden>
+        <img id="status-splash" class="show-image--true fullsize--true use-filter--false" alt="" fetchpriority="high" hidden>
         <progress id="status-progress" aria-label="Loading SINAPS"></progress>
         <div id="status-notice" role="alert" hidden></div>
         <noscript>Enable JavaScript to play SINAPS.</noscript>
     </div>
     <script>
+        const engineUrl = 'game-7ad8cf23fee54476a2ecb5c22637ceef.js';
+        const releasePattern = /^[a-f0-9]{32}$/;
+
+        async function openLatestRelease() {
+            const current = /^game-([a-f0-9]{32})\.js$/.exec(engineUrl)?.[1];
+            if (!current) return false;
+
+            const page = new URL(location.href);
+            const manifest = new URL('./release.txt', page);
+            const now = Date.now();
+            manifest.searchParams.set('check', now);
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 3000);
+            try {
+                const response = await fetch(manifest, { cache: 'no-store', signal: controller.signal });
+                if (!response.ok) return false;
+                const latest = (await response.text()).trim();
+                if (!releasePattern.test(latest) || latest === current || page.searchParams.get('release') === latest) {
+                    return false;
+                }
+                page.searchParams.set('release', latest);
+                page.searchParams.set('refresh', now);
+                location.replace(page);
+                return true;
+            } catch {
+                return false;
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+
+        function loadEngine() {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = engineUrl;
+                script.onload = resolve;
+                script.onerror = () => reject(new Error('Could not load Foxtrot. Reload the page to try again.'));
+                document.head.append(script);
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', async () => {
+            if (await openLatestRelease()) return;
+
             const minimumDisplayMs = 1200;
             const canvas = document.getElementById('canvas');
             const status = document.getElementById('status');
@@ -85,6 +127,7 @@
                 event.preventDefault();
             });
 
+            splash.src = 'game-7ad8cf23fee54476a2ecb5c22637ceef.png';
             const splashDisplay = splash.decode().then(() => {
                 if (status.isConnected && splash.classList.contains('show-image--true')) {
                     splash.hidden = false;
@@ -96,11 +139,12 @@
             }, () => delay(minimumDisplayMs));
 
             try {
+                await loadEngine();
                 const missing = Engine.getMissingFeatures({ threads: false });
                 if (missing.length) {
                     throw new Error('Your browser is missing features required to play SINAPS.\n' + missing.join('\n'));
                 }
-                const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":5285516,"index.wasm":37700666},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4});
+                const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"game-7ad8cf23fee54476a2ecb5c22637ceef","experimentalVK":false,"fileSizes":{"game-7ad8cf23fee54476a2ecb5c22637ceef.pck":5306444,"game-7ad8cf23fee54476a2ecb5c22637ceef.wasm":37700666},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4});
                 await engine.startGame({
                     onProgress(current, total) {
                         if (total > 0) {
