@@ -1,20 +1,9 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://game/startup/bandana/bandana_landing.gd" id="1"]
-[ext_resource type="Texture2D" path="res://game/startup/bandana/sluice-portrait.png" id="2"]
-[ext_resource type="Shader" path="res://game/startup/bandana/portrait.gdshader" id="3"]
-
-[sub_resource type="Gradient" id="Gradient_back"]
-offsets = PackedFloat32Array(0, 0.58, 1)
-colors = PackedColorArray(0.105, 0.24, 0.25, 1, 0.038, 0.106, 0.13, 1, 0.027, 0.057, 0.083, 1)
-
-[sub_resource type="GradientTexture2D" id="Texture_back"]
-gradient = SubResource("Gradient_back")
-width = 768
-height = 768
-fill = 1
-fill_from = Vector2(0.5, 0.4)
-fill_to = Vector2(1, 0.96)
+[ext_resource type="Texture2D" path="res://game/sluice/art/personalities/portrait-backdrop.png" id="2"]
+[ext_resource type="Texture2D" path="res://game/startup/bandana/menu_backdrop.tres" id="4"]
+[ext_resource type="Texture2D" path="res://game/startup/bandana/sinaps-wordmark.svg" id="5"]
 
 [sub_resource type="StyleBoxFlat" id="Style_frame"]
 draw_center = false
@@ -23,10 +12,6 @@ border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.68, 0.54, 0.34, 0.78)
-
-[sub_resource type="ShaderMaterial" id="Material_portrait"]
-resource_local_to_scene = true
-shader = ExtResource("3")
 
 [sub_resource type="SystemFont" id="Font_serif"]
 font_names = PackedStringArray("Georgia", "Noto Serif", "Times New Roman")
@@ -49,7 +34,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 texture_filter = 2
-texture = SubResource("Texture_back")
+texture = ExtResource("4")
 expand_mode = 1
 
 [node name="Menu" type="Control" parent="."]
@@ -67,17 +52,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Title" type="Label" parent="Menu"]
+[node name="Title" type="TextureRect" parent="Menu"]
+texture_filter = 2
 layout_mode = 0
-offset_top = 12.0
-offset_right = 512.0
-offset_bottom = 76.0
-theme_override_colors/font_color = Color(0.98, 0.9, 0.73, 1)
-theme_override_fonts/font = SubResource("Font_serif")
-theme_override_font_sizes/font_size = 48
-text = "SINAPS"
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_left = 132.0
+offset_top = 20.0
+offset_right = 380.0
+offset_bottom = 67.0
+mouse_filter = 2
+accessibility_name = "SINAPS"
+texture = ExtResource("5")
+stretch_mode = 2
 
 [node name="RuleLeft" type="ColorRect" parent="Menu"]
 offset_left = 182.0
@@ -107,21 +92,19 @@ offset_bottom = 142.0
 theme_override_colors/font_color = Color(0.98, 0.9, 0.73, 1)
 theme_override_fonts/font = SubResource("Font_serif")
 theme_override_font_sizes/font_size = 30
-text = "Choose Charlie’s bandana"
+text = "Choose your snake"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PortraitCrop" type="Control" parent="Menu"]
 offset_left = 12.0
-offset_top = 158.0
+offset_top = 148.0
 offset_right = 500.0
-offset_bottom = 510.0
+offset_bottom = 500.0
 mouse_filter = 2
 clip_contents = true
 
-[node name="Portrait" type="TextureRect" parent="Menu/PortraitCrop"]
-unique_name_in_owner = true
-material = SubResource("Material_portrait")
+[node name="Scenery" type="TextureRect" parent="Menu/PortraitCrop"]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -132,23 +115,34 @@ texture_filter = 1
 texture = ExtResource("2")
 expand_mode = 1
 
+[node name="Portrait" type="TextureRect" parent="Menu/PortraitCrop"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+
 [node name="PortraitFrame" type="Panel" parent="Menu"]
 offset_left = 11.0
-offset_top = 157.0
+offset_top = 147.0
 offset_right = 501.0
-offset_bottom = 511.0
+offset_bottom = 501.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_frame")
 
 [node name="Choices" type="HBoxContainer" parent="Menu"]
 unique_name_in_owner = true
-offset_top = 529.0
+offset_top = 523.0
 offset_right = 512.0
-offset_bottom = 613.0
+offset_bottom = 607.0
 alignment = 1
 theme_override_constants/separation = 12
 
-[node name="Play" type="Button" parent="Menu"]
+[node name="Next" type="Button" parent="Menu"]
 unique_name_in_owner = true
 offset_left = 90.0
 offset_top = 634.0
@@ -159,4 +153,4 @@ theme_override_colors/font_hover_color = Color(1, 0.94, 0.8, 1)
 theme_override_colors/font_pressed_color = Color(1, 0.94, 0.8, 1)
 theme_override_fonts/font = SubResource("Font_serif")
 theme_override_font_sizes/font_size = 29
-text = "Play"
+text = "Next"

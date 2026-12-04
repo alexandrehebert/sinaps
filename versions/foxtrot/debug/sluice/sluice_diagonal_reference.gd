@@ -42,24 +42,22 @@ func authored_image() -> Image:
 
 
 func artwork_image(floor: Image) -> Image:
-	var authored := authored_image()
-	if authored != null:
-		return authored
 	var result: Image = floor.duplicate()
 	result.convert(Image.FORMAT_RGBA8)
-	var layer := _layers[0].get_image()
-	layer.convert(Image.FORMAT_RGBA8)
-	if _flip:
-		layer.flip_x()
 	# The registered floor is opaque. Round each blended channel to the
 	# nearest byte, matching the offline native artwork review.
 	var pixels := result.get_data()
-	var source := layer.get_data()
-	for offset in range(0, source.size(), 4):
-		var alpha := source[offset + 3]
-		if alpha == 0:
-			continue
-		for channel in range(3):
-			var index := offset + channel
-			pixels[index] = roundi((source[index] * alpha + pixels[index] * (255 - alpha)) / 255.0)
+	for texture in _layers:
+		var layer := texture.get_image()
+		layer.convert(Image.FORMAT_RGBA8)
+		if _flip:
+			layer.flip_x()
+		var source := layer.get_data()
+		for offset in range(0, source.size(), 4):
+			var alpha := source[offset + 3]
+			if alpha == 0:
+				continue
+			for channel in range(3):
+				var index := offset + channel
+				pixels[index] = roundi((source[index] * alpha + pixels[index] * (255 - alpha)) / 255.0)
 	return Image.create_from_data(result.get_width(), result.get_height(), false, Image.FORMAT_RGBA8, pixels)

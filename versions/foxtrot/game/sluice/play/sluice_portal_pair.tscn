@@ -31,6 +31,7 @@ shader_parameter/cycle_seconds = 4.0
 shader_parameter/phase_offset = 1.8
 shader_parameter/crossing_light = Color(1, 0.55, 0.22, 1)
 shader_parameter/exit_wave = true
+shader_parameter/reflected_face = ExtResource("8")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ink"]
 resource_local_to_scene = true

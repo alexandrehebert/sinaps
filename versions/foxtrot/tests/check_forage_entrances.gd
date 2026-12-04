@@ -30,6 +30,9 @@ func _run() -> void:
 		SceneFlow.open_game(self, SceneFlow.Routes.Id.DOWN_LEFT)
 		await scene_changed
 	if current_scene.scene_file_path == SceneFlow.LANDING:
+		(current_scene.get_node("%Next") as Button).pressed.emit()
+		await scene_changed
+	if current_scene.scene_file_path == SceneFlow.LEVEL_SELECT:
 		(current_scene.get_node("%Play") as Button).pressed.emit()
 		await scene_changed
 
@@ -93,6 +96,7 @@ func _run() -> void:
 	_check(body.visible and body.region_rect.position == Vector2.ZERO,
 		"Restart must replay the crabapple entrance.")
 	_check_forage_body(game)
+	_check_key_reactions(game)
 
 	if main == SceneFlow.DEBUG:
 		var back := InputEventKey.new()
@@ -103,7 +107,7 @@ func _run() -> void:
 		_check(current_scene.scene_file_path == main, "F1 must return from Game to Debug.")
 
 	if not _failed:
-		print("PASS: all 15 forage entrances, collection, localized body and shadow growth, and configured launch flow.")
+		print("PASS: all 15 forage entrances and key reactions, collection, localized growth, and configured launch flow.")
 	quit(int(_failed))
 
 
@@ -116,7 +120,7 @@ func _check_forage_body(game: Game) -> void:
 	_check(is_inf(session.distance_to_forage_pickup(first_bite)),
 		"The fruit should begin widening the body only after collection.")
 	game.step(step * 0.06)
-	session.fruit = Vector2i(6, 5)
+	session.fruit = session.cells[0] + Vector2i.RIGHT
 	game.step(step)
 	var second_bite := session.head_station()
 	session.fruit = Session.NO_FRUIT
@@ -149,6 +153,82 @@ func _body_and_shadow_width(game: Game, station: float) -> Vector2:
 	var shadow: PackedVector2Array = game.snake.pose.shadow
 	return Vector2(vertices[section * 2].distance_to(vertices[section * 2 + 1]),
 		shadow[section].distance_to(shadow[-section - 1]))
+
+
+func _check_key_reactions(game: Game) -> void:
+	var session := game.session
+	var reactions := game._forage_reactions
+	var atlas := reactions.ATLAS.get_image()
+	atlas.convert(Image.FORMAT_RGBA8)
+	var step := 1.0 / Session.STEPS_PER_SECOND
+	var previous_key := session.key_cell
+	session.key_cell = session.cells[0] + Vector2i.RIGHT
+	for index in game.FORAGE_ORDER.size():
+		game._restart()
+		session.score = index
+		session.fruit = session.key_cell + Vector2i.RIGHT
+		var target := session.fruit
+		game._steer(Vector2i.RIGHT)
+		game.step(step)
+		_check(session.has_key, "The key must be in Charlie's mouth before reaching the forage.")
+		game.step(step * 0.95)
+		_check(session.forage_approach() == 0.0 and not game.snake.is_eating(),
+			"Carrying the key must suppress bite anticipation.")
+		game.step(step * 0.05)
+		_check(session.has_key and session.cells[0] == target and session.score == index
+			and session.cells.size() == Session.START_CELLS.size() and not game.snake.is_eating()
+			and is_inf(session.distance_to_forage_pickup(session.head_station())),
+			"A key reaction must leave the key, score, body length and bite history alone.")
+		_check(session.forage_index() == index + 1 and session.fruit != target
+			and is_zero_approx(game._forage_time),
+			"A key reaction must spawn the next forage item at frame zero.")
+		_check(reactions._reactions.size() == 1, "Each encounter must start one reaction.")
+		if reactions._reactions.size() != 1:
+			continue
+		var active := reactions._reactions[0]
+		var item: int = game.FORAGE_ORDER[index]
+		_check(active.cell == target and active.item == item and active.insect == (item >= game.INSECT_FIRST)
+			and (active.travel != Vector2.ZERO) == active.insect,
+			"Each food must crush at contact and each insect must flee.")
+		var distinct_frames: Array[PackedByteArray] = []
+		var frame_count := reactions.FRAMES if active.insect else reactions.FRAMES + reactions.PIXEL_FRAMES
+		var previous_coverage := 0
+		for frame in frame_count:
+			var cel := Vector2i(reactions.CEL)
+			var image := atlas.get_region(Rect2i(Vector2i(frame, item) * cel, cel))
+			var pixels := image.get_data()
+			_check(image.get_used_rect().has_area() and not distinct_frames.has(pixels),
+				"Forage %d needs distinct artwork for reaction frame %d." % [item, frame])
+			distinct_frames.append(pixels)
+			if frame >= reactions.FRAMES:
+				var coverage := 0
+				var translucent := false
+				for alpha in range(3, pixels.size(), 4):
+					coverage += int(pixels[alpha] == 255)
+					translucent = translucent or pixels[alpha] not in [0, 255]
+				_check(not translucent and coverage > 0, "Crushed food must break into opaque pixels.")
+				if frame > reactions.FRAMES:
+					_check(coverage <= previous_coverage, "The breakup must shed pixels as it progresses.")
+				previous_coverage = coverage
+
+	session.fruit = Session.NO_FRUIT
+	session.toggle_pause()
+	game.step(reactions.CRUMB_SECONDS)
+	_check(reactions._reactions.size() == 1 and reactions._reactions[0].age == 0.0,
+		"Pausing must hold the reaction frame.")
+	session.toggle_pause()
+	game.step(0.12)
+	_check(reactions._reactions.size() == 1 and reactions._frame(reactions._reactions[0]) > 0,
+		"Resuming must advance the reaction.")
+	game.step(reactions.PIXEL_START_SECONDS - 0.12 + 0.01)
+	_check(reactions._reactions.size() == 1 and reactions._frame(reactions._reactions[0]) == reactions.FRAMES,
+		"Settled crumbs must switch to the pixel breakup cels.")
+	game.step(reactions.CRUMB_SECONDS)
+	_check(reactions._reactions.is_empty(), "Expired reactions must be cleared.")
+	session.key_cell = previous_key
+	game._restart()
+	_check(not session.has_key and session.forage_index() == 0 and reactions._reactions.is_empty(),
+		"Restart must clear the key, forage order and leftover reaction sprites.")
 
 
 func _check(condition: bool, message: String) -> void:

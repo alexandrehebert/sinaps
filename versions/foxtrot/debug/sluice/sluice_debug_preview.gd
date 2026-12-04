@@ -10,8 +10,7 @@ const Wobble := preload("res://game/sluice/presentation/body/snake_wobble.gd")
 const DiagonalReference := preload("res://debug/sluice/sluice_diagonal_reference.gd")
 const PortalPreview := preload("res://game/sluice/play/sluice_portal_pair.tscn")
 const UprightPortals := preload("res://game/sluice/play/sluice_upright_portals.gd")
-const GroundShadow := preload("res://game/sluice/presentation/sluice_ground_shadow.gd")
-const KEY_EXIT_ART := "res://game/sluice/art/key-exit-v1/"
+const KEY_EXIT_ART := "res://game/sluice/art/key-exit-v2/"
 const DIAGONAL_FRAME := 40
 const PROP_LANE_WIDTH := 192
 const PLAYBACK_SIZE := Game.PANEL_SIZE + Vector2i(PROP_LANE_WIDTH, 0)
@@ -34,6 +33,7 @@ var _key_exit_state := KeyExit.FLOOR
 var _key_placement: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(KEY_EXIT_ART + "placement.json"))
 var _carry_art: Dictionary
 var _exit_door: Sprite2D
+var _door_paving: Sprite2D
 var _floor_key: Sprite2D
 var _locked_door: Texture2D
 var _open_door: Texture2D
@@ -76,9 +76,7 @@ func _build_prop_lane() -> void:
 	var floor_strip := _add_prop(Vector2.ZERO)
 	floor_strip.texture = game.floor_texture()
 	floor_strip.region_enabled = true
-	floor_strip.region_rect = Rect2(Game.PANEL_SIZE.x - PROP_LANE_WIDTH, 0, PROP_LANE_WIDTH, Game.PANEL_SIZE.y)
-	floor_strip.flip_h = true
-	floor_strip.self_modulate = Color(0.86, 0.82, 0.79)
+	floor_strip.region_rect = Rect2(Game.PANEL_SIZE.x, 0, PROP_LANE_WIDTH, Game.PANEL_SIZE.y)
 
 	_portals = PortalPreview.instantiate()
 	_portals.visible = _show_portals
@@ -209,8 +207,9 @@ func last_frame() -> int:
 	return game.last_frame()
 
 
-func set_bandana(active: bool, color: Color) -> void:
+func set_bandana(active: bool, color: Color, profile := "") -> void:
 	game.bandana_color = color
+	game.renderer.set_profile(profile)
 	game.renderer.set_bandana_visible(active)
 
 
@@ -236,16 +235,16 @@ func _build_key_exit() -> void:
 	var pickup_anchor: Array = _key_placement.pickup_anchor
 	_locked_door = texture_loader.call(KEY_EXIT_ART + "door-locked.png")
 	_open_door = texture_loader.call(KEY_EXIT_ART + "door-open.png")
-	_exit_door = _add_prop(Vector2(PROP_LANE_WIDTH * 0.5, 404) - Vector2(door_anchor[0], door_anchor[1]))
+	var door_y := 404.0 + float(_key_placement.door.floor_inset)
+	_door_paving = _add_prop(Vector2(PROP_LANE_WIDTH * 0.5 - 93.0, 404.0 - 31.0))
+	_door_paving.texture = texture_loader.call(KEY_EXIT_ART + "door-paving.png")
+	_exit_door = _add_prop(Vector2(PROP_LANE_WIDTH * 0.5, door_y) - Vector2(door_anchor[0], door_anchor[1]))
 	_floor_key = _add_prop(Vector2(PROP_LANE_WIDTH * 0.5, 233) - Vector2(pickup_anchor[0], pickup_anchor[1]))
 	_floor_key.texture = texture_loader.call(KEY_EXIT_ART + "key-pickup.png")
-	GroundShadow.add_ellipse(_exit_door, Vector2(door_anchor[0], door_anchor[1]), Vector2(74, 10))
-	GroundShadow.add_ellipse(_floor_key, Vector2(pickup_anchor[0], pickup_anchor[1]), Vector2(19, 5))
 	_carry_art.clear()
 	for facing: String in _key_placement.carry:
 		var offset: Array = _key_placement.carry[facing].top_left
 		_carry_art[facing] = {
-			"face": texture_loader.call("res://game/sluice/art/heads/bite/%s-opening.png" % facing),
 			"texture": texture_loader.call(KEY_EXIT_ART + "carry/%s.png" % facing),
 			"offset": Vector2(offset[0], offset[1]),
 		}
@@ -262,6 +261,7 @@ func _add_prop(at: Vector2) -> Sprite2D:
 
 func _update_key_exit() -> void:
 	var on_board := mode == Mode.PLAY and _key_exit_state != KeyExit.HIDDEN
+	_door_paving.visible = on_board
 	_exit_door.visible = on_board
 	_exit_door.texture = _open_door if _key_exit_state == KeyExit.OPEN else _locked_door
 	_floor_key.visible = on_board and _key_exit_state == KeyExit.FLOOR

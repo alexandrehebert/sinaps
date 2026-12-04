@@ -2,18 +2,25 @@
 
 ## Current launch scene
 
-**F5** opens [Foxtrot Debug](debug/sluice/sluice_debug.tscn) with eight isolated
+**F5** opens [Debug](debug/sluice/sluice_debug.tscn) with eight isolated
 turn demos. **Game** opens the [bandana selector](game/startup/bandana/bandana_landing.tscn),
-which also serves as the player package entry point. **Play** opens the
-[continuous board](game/sluice/play/sluice_game.tscn) with the chosen bandana. The player steers one
+which also serves as the player package entry point. Select **Next** to open the
+[level selector](game/startup/bandana/level_select.tscn). Choose [Sluice](game/sluice/play/sluice_level_one.tscn)
+or [Vortex Pass](game/sluice/play/sluice_vortex_pass.tscn), then press **Play**. The player steers one
 snake through successive turns, collects fruit, and restarts in place after a
 collision. **F1** returns from a development game to the selected Debug demo.
 Use the [native comparison procedure](README.md#capture-and-review-the-current-artwork)
 to review changes to the individual turns.
 
-The compact board uses the upright blue and orange portals. Debug also opens
-the playable 11 × 8 floor-pool map through **Play large map** or **F2**.
-The large map adds a key that unlocks its exit.
+Sluice is an 11 × 11 board with upright portals at mid-left and mid-right,
+a key at bottom center and an exit at top center. Vortex Pass scrolls with
+Charlie along a 36 × 7 horizontal corridor. Stone arrow inlays mark the route
+to the blue floor vortex, then to the key and exit across the chasm.
+
+Debug also opens the playable 11 × 8 floor-pool map through **Play large map** or **F2**.
+Charlie carries the key teeth-first in his mouth. At the locked door he pauses
+to insert the key, gives it a small shake, then jumps inside. The win appears
+once his tail clears the doorway.
 
 ## Prototype history
 

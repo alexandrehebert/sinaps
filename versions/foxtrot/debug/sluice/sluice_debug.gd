@@ -2,6 +2,7 @@ extends Control
 ## Tools for inspecting the native render and the registered source poses.
 
 const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
+const Bandanas := preload("res://game/startup/bandana/bandana_choice.gd")
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const Preview := preload("res://debug/sluice/sluice_debug_preview.gd")
 const Motion := preload("res://game/sluice/sluice_movement.gd")
@@ -48,6 +49,7 @@ var _reload_art_button: Button
 var _loop: CheckButton
 var _guides: CheckButton
 var _bandana: CheckButton
+var _snake_picker: OptionButton
 var _shadow: CheckButton
 var _outline: CheckButton
 var _cream: CheckButton
@@ -70,7 +72,7 @@ var _save_dialog := FileDialog.new()
 
 func _ready() -> void:
 	var window := get_window()
-	window.title = "Foxtrot Debug"
+	window.title = ProjectSettings.get_setting("application/config/name")
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 	var usable := DisplayServer.screen_get_usable_rect(window.current_screen)
 	window.min_size = Vector2i(900, 620)
@@ -91,7 +93,7 @@ func _ready() -> void:
 
 func _build_interface() -> void:
 	var header := _row(_controls)
-	_text(header, "Foxtrot Debug", 20).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_text(header, "Debug", 20).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var compact_game := _button(header, "Game", _return_to_game)
 	compact_game.tooltip_text = "Play the compact board with the upright blue and orange portals."
 	_large_map_button = _button(header, "Play large map", _open_large_map)
@@ -166,6 +168,10 @@ func _build_interface() -> void:
 	_color.popup_closed.connect(_color.release_focus)
 	layers.add_child(_color)
 	_cream = _toggle(layers, "Cream", true, _toggle_layer)
+	var snake_row := _row(appearance)
+	_text(snake_row, "Snake", 14)
+	_snake_picker = _options(snake_row, Bandanas.NAMES, _select_snake)
+	_snake_picker.select(Bandanas.DEFAULT)
 	_button(_row(appearance), "Reset layers", _reset_layers)
 
 	var preview := _section("Preview")
@@ -417,6 +423,7 @@ func _sync_transport() -> void:
 	_reload_art_button.disabled = not _ready_to_render
 	_movement_picker.disabled = _mode != Mode.PLAY
 	_wobble_picker.disabled = _mode != Mode.PLAY
+	_snake_picker.disabled = _mode != Mode.PLAY
 
 
 func _show_status() -> void:
@@ -442,6 +449,11 @@ func _select_wobble(index: int) -> void:
 	_preview.set_wobble(index as Preview.Wobble.Mode)
 
 
+func _select_snake(index: int) -> void:
+	_color.color = Bandanas.COLORS[index]
+	_apply_layers()
+
+
 func _select_gain(index: int) -> void:
 	var gains := [1.0, 3.0, 8.0, 16.0]
 	_gain = gains[index]
@@ -462,14 +474,17 @@ func _ignore_toggle(_enabled: bool) -> void:
 
 
 func _apply_layers() -> void:
-	_preview.set_bandana(_bandana.button_pressed, _color.color)
+	var index := _snake_picker.selected
+	var profile: String = Bandanas.ART_PROFILES[index] if _mode == Mode.PLAY else ""
+	var color := DEFAULT_BANDANA if _mode != Mode.PLAY and index != Bandanas.DEFAULT else _color.color
+	_preview.set_bandana(_bandana.button_pressed, color, profile)
 	_preview.set_layers(_shadow.button_pressed, _outline.button_pressed, _cream.button_pressed)
 
 
 func _reset_layers() -> void:
 	for toggle in [_guides, _bandana, _shadow, _outline, _cream, _portals]:
 		toggle.set_pressed_no_signal(true)
-	_color.color = DEFAULT_BANDANA
+	_color.color = Bandanas.COLORS[_snake_picker.selected]
 	_set_guide_visibility(true)
 	_preview.set_portals_visible(true)
 	_apply_layers()

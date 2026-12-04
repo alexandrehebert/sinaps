@@ -3,6 +3,7 @@ render_mode unshaded;
 
 #include "res://game/sluice/play/sluice_portal_cover.gdshaderinc"
 #include "res://game/sluice/play/sluice_prop_cover.gdshaderinc"
+#include "res://game/sluice/play/sluice_vortex_pixels.gdshaderinc"
 
 uniform sampler2D group_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec4 ink : source_color = vec4(0.0784, 0.0941, 0.0549, 1.0);
@@ -16,7 +17,7 @@ uniform bool grayscale = false;
 uniform bool soft_portal_edges = false;
 uniform sampler2D head_mask : filter_nearest, repeat_disable;
 uniform vec2 head_origin = vec2(0.0);
-uniform vec2 head_scale = vec2(1.0);
+uniform vec4 head_inverse_basis = vec4(1.0, 0.0, 0.0, 1.0);
 uniform vec3 portal_bend = vec3(0.0);
 uniform vec4 portal_fade = vec4(0.0);
 uniform vec3 portal_rim = vec3(0.0);
@@ -25,6 +26,7 @@ uniform float portal_floor_ink = 0.0;
 uniform bool portal_cover_group = false;
 uniform float side_intake_mask = 0.0;
 uniform bool clip_prop_rim = false;
+uniform bool clip_forage_portals = false;
 uniform bool clip_props_at_head = false;
 uniform float head_ground_y;
 varying vec2 group_position;
@@ -52,13 +54,18 @@ void vertex() {
 }
 
 void fragment() {
+	if (clip_forage_portals && inside_forage_portal(group_position)) {
+		discard;
+	}
 	if (mask_with_head) {
-		vec2 head_pixel = (group_position - head_origin) / head_scale;
+		mat2 inverse_basis = mat2(head_inverse_basis.xy, head_inverse_basis.zw);
+		vec2 head_pixel = inverse_basis * (vortex_head_sample(group_position) - head_origin);
 		vec2 head_uv = portal_bent_pixel(head_pixel, portal_bend) / vec2(textureSize(head_mask, 0));
 		// Clip the finished bandana, including its ink, where the head
 		// sits in front. The visible bandana edge still covers the body.
 		if (all(greaterThanEqual(head_uv, vec2(0.0))) && all(lessThan(head_uv, vec2(1.0)))
-			&& texture(head_mask, head_uv).a >= 0.5) {
+			&& texture(head_mask, head_uv).a >= 0.5 && vortex_head_coverage(group_position) > 0.0
+			&& vortex_reassembly_coverage(head_pixel) > 0.0) {
 			discard;
 		}
 	}
@@ -143,6 +150,14 @@ void fragment() {
 		}
 		COLOR.a = min(COLOR.a, ink_alpha * group_modulate.a);
 	}
+	if (vortex_head_opening.z > 0.0 || (vortex_reassembly > 0.0 && vortex_reassembly < 1.0)) {
+		// Keep the existing paint and ink sharp as individual blocks split or join.
+		float near_head = 1.0 - smoothstep(44.0, 64.0, distance(group_position, vortex_head_pull.xy));
+		float intake_blocks = smoothstep(0.12, 0.35, vortex_head_opening.z);
+		float exit_blocks = smoothstep(0.0, 0.12, vortex_reassembly) * (1.0 - smoothstep(0.98, 1.0, vortex_reassembly));
+		vec4 uninked = vec4(painted.rgb / max(painted.a, 0.0001), painted.a) * group_modulate;
+		COLOR = mix(COLOR, uninked, near_head * max(intake_blocks, exit_blocks));
+	}
 	if (max(portal_rim_contacts.x, portal_rim_contacts.y) > 0.0) {
 		// Break the ink across the opening itself. The uprights and both
 		// foreground curls keep their dark perimeter.
@@ -191,6 +206,9 @@ void fragment() {
 	}
 	if (portal_cover_group) {
 		COLOR.a *= 1.0 - portal_cover(group_position, draw_outline);
+	}
+	if (door_front_weight > 0.0 && door_covers_point(group_position)) {
+		COLOR.a *= 1.0 - door_front_weight;
 	}
 	if (side_intake_mask > 0.0 && portal_blue_rect.z > 0.0) {
 		vec2 pixel_size = 1.0 / vec2(textureSize(portal_blue_shape, 0));

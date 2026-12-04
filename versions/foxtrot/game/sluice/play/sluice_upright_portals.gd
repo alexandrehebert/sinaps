@@ -40,14 +40,15 @@ func place(entrance: Vector2, exit: Vector2) -> void:
 	amber_next = amber.texture
 
 
-func animate(contacts: Vector2, crossing := Vector2.ZERO, reflection := 0.0) -> void:
+func animate(contacts: Vector2, crossing := Vector2.ZERO, reflection_progress := Vector2.ZERO) -> void:
 	(blue.material as ShaderMaterial).set_shader_parameter("mouth_contact", contacts.x)
 	(amber.material as ShaderMaterial).set_shader_parameter("mouth_contact", contacts.y)
 	(_blue_front.material as ShaderMaterial).set_shader_parameter("mouth_contact", contacts.x)
 	(_amber_front.material as ShaderMaterial).set_shader_parameter("mouth_contact", contacts.y)
 	(blue.material as ShaderMaterial).set_shader_parameter("crossing_progress", crossing.x)
-	(blue.material as ShaderMaterial).set_shader_parameter("face_reflection", reflection)
+	(blue.material as ShaderMaterial).set_shader_parameter("reflection_progress", reflection_progress.x)
 	(amber.material as ShaderMaterial).set_shader_parameter("crossing_progress", crossing.y)
+	(amber.material as ShaderMaterial).set_shader_parameter("reflection_progress", reflection_progress.y)
 	(_blue_front.material as ShaderMaterial).set_shader_parameter("crossing_progress", crossing.x)
 	(_amber_front.material as ShaderMaterial).set_shader_parameter("crossing_progress", crossing.y)
 	_blue_front.visible = contacts.x > 0.0
@@ -83,7 +84,7 @@ func amber_has_depth() -> bool:
 	return _amber_aperture > 0.25
 
 
-func set_forage_cover(sprite: Sprite2D, bounds: Rect2) -> void:
+func set_forage_cover(sprite: Sprite2D, bounds: Rect2, sampling: Transform2D) -> void:
 	var region := sprite.region_rect
 	for front in [_blue_front, _amber_front]:
 		var material := front.material as ShaderMaterial
@@ -92,6 +93,9 @@ func set_forage_cover(sprite: Sprite2D, bounds: Rect2) -> void:
 			region.size.x, region.size.y))
 		material.set_shader_parameter("forage_bounds", Vector4(bounds.position.x, bounds.position.y,
 			bounds.size.x, bounds.size.y))
+		material.set_shader_parameter("forage_uv_basis",
+			Vector4(sampling.x.x, sampling.x.y, sampling.y.x, sampling.y.y))
+		material.set_shader_parameter("forage_uv_origin", sampling.origin)
 
 
 func _make_front(portal: Sprite2D) -> Sprite2D:

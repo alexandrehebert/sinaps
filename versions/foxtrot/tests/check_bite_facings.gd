@@ -16,7 +16,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_check_art()
-	change_scene_to_file("res://game/sluice/play/sluice_game.tscn")
+	change_scene_to_file("res://game/sluice/play/sluice_board.tscn")
 	await scene_changed
 	var game := current_scene as Game
 	game.set_physics_process(false)
@@ -73,6 +73,7 @@ func _check_straight_opening(game: Game) -> void:
 	game.step(STEP_SECONDS * 0.06)
 	_check(game.session.score == 1 and game.session.cells.size() == 5,
 		"Straight pickups should still score and grow at the step boundary.")
+	game.session.fruit = Session.NO_FRUIT
 	game.step(0.23)
 	_check_face(game, "right", BiteArt.CHEW)
 	game.step(0.075)
@@ -99,6 +100,7 @@ func _check_turn_bite(game: Game, direction: Vector2i, early: String, diagonal: 
 	game.step(STEP_SECONDS * 0.06)
 	_check(game.session.score == 1 and game.session.cells.size() == 5,
 		"The chomp must still coincide with confirmed pickup and growth.")
+	game.session.fruit = Session.NO_FRUIT
 	game.step(0.138)
 	_check_face(game, diagonal, BiteArt.OPEN)
 	game.session.toggle_pause()

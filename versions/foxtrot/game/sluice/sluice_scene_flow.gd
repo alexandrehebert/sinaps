@@ -3,7 +3,11 @@ extends RefCounted
 
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const LANDING := "res://game/startup/bandana/bandana_landing.tscn"
-const PLAYER_SCENE := "res://game/sluice/play/sluice_game.tscn"
+const LEVEL_SELECT := "res://game/startup/bandana/level_select.tscn"
+const PLAYER_SCENE := "res://game/sluice/play/sluice_level_one.tscn"
+const VORTEX_PASS := "res://game/sluice/play/sluice_vortex_pass.tscn"
+const LEVELS := [PLAYER_SCENE, VORTEX_PASS]
+const LEVEL_SELECTION := &"foxtrot_selected_level"
 const LARGE_MAP := "res://debug/sluice/sluice_large_map.tscn"
 const DEBUG := "res://debug/sluice/sluice_debug.tscn"
 const REFERENCE_BOARD := "res://debug/sluice/sluice_reference_board.gd"
@@ -28,6 +32,18 @@ const DEMO_SCENES := {
 	Routes.Id.UP_LEFT: "res://game/sluice/routes/up_to_left.tscn",
 	Routes.Id.UP_RIGHT: "res://game/sluice/routes/up_to_right.tscn",
 }
+
+
+static func next_level_index(scene_path: String) -> int:
+	if scene_path == "res://game/sluice/play/sluice_game.tscn":
+		scene_path = PLAYER_SCENE
+	var index := LEVELS.find(scene_path)
+	return index + 1 if index >= 0 and index + 1 < LEVELS.size() else -1
+
+
+static func open_level(tree: SceneTree, index: int) -> void:
+	tree.set_meta(LEVEL_SELECTION, index)
+	tree.change_scene_to_file.call_deferred(LEVELS[index])
 
 
 static func supports_debug() -> bool:
@@ -68,7 +84,7 @@ static func open_demo(tree: SceneTree, route: Routes.Id) -> void:
 
 static func _open_game_window(tree: SceneTree, target: String) -> void:
 	var window := tree.root
-	window.title = "SINAPS Foxtrot"
+	window.title = ProjectSettings.get_setting("application/config/name")
 	window.min_size = Vector2i.ZERO
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	tree.change_scene_to_file(target)

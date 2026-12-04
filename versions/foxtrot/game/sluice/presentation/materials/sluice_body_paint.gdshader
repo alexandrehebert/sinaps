@@ -1,6 +1,12 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+#include "res://game/sluice/play/sluice_vortex_pixels.gdshaderinc"
+#include "res://game/sluice/play/sluice_door_pixels.gdshaderinc"
+
+uniform bool vortex_pixels = false;
+uniform vec2 doorway_fade_range = vec2(0.0);
+
 #include "res://game/sluice/play/sluice_portal_cover.gdshaderinc"
 #include "res://game/sluice/play/sluice_prop_cover.gdshaderinc"
 
@@ -78,11 +84,25 @@ vec4 layered_source_paint(vec2 uv) {
 }
 
 void fragment() {
+	vec2 paint_uv = UV;
+	float doorway_depth = 0.0;
+	if (doorway_fade_range.y > doorway_fade_range.x) {
+		mat2 board_step = mat2(dFdx(portal_board_point), dFdy(portal_board_point));
+		mat2 uv_step = mat2(dFdx(UV), dFdy(UV));
+		doorway_depth = smoothstep(doorway_fade_range.x, doorway_fade_range.y, door_ground_y - ground_y);
+		if (doorway_depth > 0.0 && abs(determinant(board_step)) > 0.0001) {
+			vec2 offset = door_pixel_offset(portal_board_point, doorway_depth);
+			paint_uv += uv_step * (inverse(board_step) * offset);
+		}
+	}
 	if (behind_board_prop(portal_board_point, ground_y)) {
 		discard;
 	}
-	COLOR = layered_source_paint(UV);
-	COLOR.a *= rail_opacity;
+	COLOR = layered_source_paint(paint_uv);
+	COLOR.a *= vortex_pixels ? vortex_pixel_coverage(portal_board_point, rail_opacity) : rail_opacity;
+	if (doorway_depth > 0.0) {
+		COLOR.a *= door_pixel_fade(portal_board_point, doorway_depth);
+	}
 	if (behind_portal > 0.5) {
 		COLOR.a *= 1.0 - portal_cover(portal_board_point, true);
 	}

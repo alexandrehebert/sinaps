@@ -12,6 +12,7 @@ const Wobble := preload("res://game/sluice/presentation/body/snake_wobble.gd")
 const Cel := Routes.Cel
 const Art := preload("res://game/sluice/presentation/sluice_art.gd")
 const Blink := preload("res://game/sluice/presentation/sluice_blink.gd")
+const BiteArt := preload("res://game/sluice/play/sluice_bite_art.gd")
 const Tongue := preload("res://game/sluice/presentation/sluice_tongue.gd")
 const HEAD_SOCKET := Vector2(54, 83)
 const HEAD_EYE_ROWS := [66.0, 52.0, 49.0]
@@ -67,6 +68,7 @@ var _bandana_ink: ShaderMaterial
 var _bandana_material: ShaderMaterial
 var _approach_edges := PackedVector2Array()
 var _texture_loader: Callable
+var _profile := ""
 
 @onready var _shadow: Polygon2D = $Shadow
 @onready var _outline: CanvasGroup = $Outline
@@ -115,6 +117,19 @@ func set_bandana_color(color: Color) -> void:
 	_bandana_material.set_shader_parameter("bandana_color", color)
 
 
+func set_profile(profile: String) -> void:
+	if profile == _profile:
+		return
+	_profile = profile
+	_blink.set_profile(profile)
+	var back_path := Art.BODY_BACK_PATH if profile.is_empty() else Art.profile_path(profile, "back.png")
+	_body_material.set_shader_parameter("source_back_paint", _texture_loader.call(back_path))
+	if head_cel >= 0:
+		var cel := head_cel
+		head_cel = -1
+		_show_head_cel(cel, _cel_facing(cel))
+
+
 func reset_face() -> void:
 	_blink.reset()
 	_tongue.reset()
@@ -159,13 +174,14 @@ func render_pose(station: float, cel: int, playback_station: float) -> void:
 func _show_head_cel(next_cel: int, facing: String) -> void:
 	if next_cel == head_cel:
 		return
-	Art.set_head_layers(_head, _bandana, _bandana_material, facing, _texture_loader)
+	Art.set_head_layers(_head, _bandana, _bandana_material, facing, _texture_loader, _profile)
 	_head_base_texture = _head.texture
 	if _head_accessory != null:
 		var accessory: Dictionary = _head_accessories.get(facing, {})
 		_head_accessory.visible = not accessory.is_empty()
 		if _head_accessory.visible:
-			_head_base_texture = accessory.face
+			var grip_face := BiteArt.path_for(facing, BiteArt.CLOSED, _profile)
+			_head_base_texture = _texture_loader.call(grip_face) as Texture2D
 			_head_accessory.texture = accessory.texture
 			_head_accessory.offset = accessory.offset
 			_head_accessory.position = _head.position

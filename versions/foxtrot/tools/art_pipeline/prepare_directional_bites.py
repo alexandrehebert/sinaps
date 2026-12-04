@@ -5,6 +5,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from retouch_sluice_muzzle import BITE_NOSTRILS, accent_nostrils
+
 
 ROOT = Path(__file__).resolve().parents[2]
 HEADS = ROOT / "game/sluice/art/heads"
@@ -139,25 +141,35 @@ def register_expression(idle, source, donor, native_anchor, scale):
     return image
 
 
-def open_cheek(idle, hinge, tip, bow=0, depth=5, teeth=(0.76,)):
+def lip_bottom(image, x, seam):
+    return next((y for y in range(seam, image.height)
+                 if image.getpixel((x, y))[3] < 128), image.height) - 1
+
+
+def open_cheek(idle, hinge, tip, bow=0, depth=5, teeth=(0.76,), *, symmetric=False):
     image = idle.copy()
     x0, y0 = hinge
     x1, y1 = tip
     side = 1 if x1 > x0 else -1
     width = abs(x1 - x0)
     tooth_offsets = {round(width * fraction) for fraction in teeth}
+    rise, fall = (0.48, 0.48) if symmetric else (0.63, 0.28)
     for offset in range(1, width):
         x = x0 + side * offset
         progress = offset / width
         seam = round(y0 + (y1 - y0) * progress + 4 * bow * progress * (1.0 - progress))
-        gape = round(depth * min(progress / 0.63, (1.0 - progress) / 0.28, 1.0))
-        bottom = next((y for y in range(seam, idle.height)
-                       if idle.getpixel((x, y))[3] < 128), idle.height) - 1
+        gape = round(depth * min(offset / (width * rise), (width - offset) / (width * fall), 1.0))
+        bottom = original_bottom = lip_bottom(idle, x, seam)
+        if symmetric:
+            # Both sides of the frontal gape need the same amount of lower lip.
+            bottom = min(bottom, lip_bottom(idle, x1 - side * offset, seam))
         if gape == 0 or bottom - seam < 2:
             continue
         # Lower the painted lip and reveal the mouth along the curved seam.
         for y in range(bottom, seam - 1, -1):
             image.putpixel((x, y + gape), idle.getpixel((x, y)))
+        for y in range(bottom + gape + 1, original_bottom + 1):
+            image.putpixel((x, y), (0, 0, 0, 0))
         for y in range(seam, seam + gape):
             color = MOUTH_EDGE if y == seam or y == seam + gape - 1 else MOUTH_INTERIOR
             image.putpixel((x, y), color)
@@ -210,8 +222,8 @@ def paint_opening_cels(output):
         idle = Image.open(HEADS / f"{facing}-skin.png").convert("RGBA")
         front = facing == "down"
         depth = 4 if facing in AWAY_CHEEKS else 8
-        teeth = (0.30, 0.72) if front else (0.76,)
-        opening = open_cheek(idle, hinge, tip, bow, depth, teeth)
+        teeth = (0.30, 0.70) if front else (0.76,)
+        opening = open_cheek(idle, hinge, tip, bow, depth, teeth, symmetric=front)
         side = 0 if front else (1 if tip[0] > hinge[0] else -1)
         narrow_eyes(opening, EYES[facing], side, 0.31, slope=0.56)
         opening.save(output / f"{facing}-opening.png")
@@ -270,6 +282,7 @@ def main():
     for facing, (donor, anchor, scale) in VISIBLE.items():
         idle = Image.open(HEADS / f"{facing}-skin.png").convert("RGBA")
         opened = register_expression(idle, donors[donor], donor, anchor, scale)
+        accent_nostrils(opened, BITE_NOSTRILS[facing])
         closed = idle.copy()
         side = 0 if donor == "front" else (1 if scale[0] > 0 else -1)
         narrow_eyes(closed, EYES[facing], side, 0.32)

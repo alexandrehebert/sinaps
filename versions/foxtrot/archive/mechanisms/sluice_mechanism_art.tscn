@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
+[ext_resource type="Script" path="res://archive/mechanisms/sluice_mechanism_art.gd" id="2"]
+
+[node name="SluiceMechanismArt" instance=ExtResource("1")]
+script = ExtResource("2")
+extra_board_padding = Vector2i(0, 0)

@@ -11,10 +11,15 @@ packages are preserved in the [art archive](art/archive/README.md).
 
 Open `versions/foxtrot/project.godot` and press **F5**, then choose **Game**
 to open the bandana selector. The player package opens the selector after
-loading. Choose a bandana and press **Play** to enter the continuous board.
-Foxtrot remembers the last choice you played with. The preview uses
-[Foxtrot’s Sluice menu artwork](art/source/foxtrot-main-menu-v1/background.png).
-The selector offers plain Coral, Gold, Cyan, and Ivory bandanas.
+loading. Choose a snake and press **Next**. Choose a level on the second
+screen and press **Play**. Use **Back** on the level screen to revisit
+the bandana picker. **Levels** or **Esc** during play opens the level screen.
+Gold, the original olive-and-diamond Charlie, appears first and is preselected for
+new players. Foxtrot remembers the last choice you played with. Coral has
+rose-colored scales and dark saddles, Azure has a
+slate-blue back with pale chevrons, and Ivory has a lavender back with pale speckles.
+Each wears the matching plain bandana. See the
+[character art and sprite review](art/review/bandana-personalities-v1/README.md).
 Touch or left-click the faint joystick marker outside the board, then drag to
 start and steer. You can start a drag anywhere in the game. Release to hide
 the active joystick. **Arrow keys** and **WASD** steer and tilt the joystick
@@ -23,16 +28,28 @@ Collect fruit to score and grow. Hitting the wall or your body brings up
 **Game Over** with the cause of the crash. Filling the board wins. Click, tap,
 or press **R** after the run ends to play again.
 
-On the compact board, enter the upright blue portal from below or either side to emerge
-facing down from the orange portal.
+In **Level 1 · Sluice** (11 × 11), the upright arches sit halfway up the left and right sides.
+Enter the blue arch from below or either side to emerge facing down from the
+orange arch. Collect the key at the bottom center and approach the exit at the
+top center from below. Hitting either side or the back of the door ends the run.
 
-On the large floor-pool board, enter either pool from any steering direction. Charlie
-dips into the current, fades below the surface, and reappears from the other
-pool facing the same direction. His body, bandana, and shadow fade with him.
-Choose a direction during the dive to steer out of the destination pool.
-Turns buffered after Charlie surfaces apply on the next tile. The amber pool
-closes when Charlie passes nearby and opens for a crossing or once his tail
-moves clear.
+**Level 2 · Vortex Pass** is a 36 × 7 horizontal corridor. The camera follows
+Charlie between the two banks. Follow the stone floor arrows east to the blue
+vortex, then on to the key and exit. Charlie grabs the key in his mouth and carries it teeth-first
+as he turns. While carrying it, Charlie crushes food into scattered pixels.
+Startled insects flee and fade out. These encounters advance the forage cycle without adding points
+or length. Steer into the locked door and Charlie pulls back, hops forward
+to insert the key, then jiggles it and jumps through the open doorway.
+The amber vortex
+can take Charlie back across.
+
+On the floor-vortex boards, both pools stay open during approaches and
+crossings. Enter either pool from any steering direction. The current
+stretches Charlie and nearby props toward the vortex while their anchors
+stay in place, and food stays clear of portal tiles. Charlie follows the
+whirl, breaks into pixels at the center, and reassembles at the other pool.
+Choose a direction during the dive to steer out. Turns buffered after
+Charlie surfaces apply on the next tile.
 
 The snake uses **Quick glide** in Game, moving faster at the start of each
 cell and easing into the next. The snake and its trail stay on the board as
@@ -41,13 +58,13 @@ previously selected turn demo.
 
 ## Debug controls
 
-Choose **Play upright portals** in Foxtrot Debug to play the large board with
+Choose **Play upright portals** in Debug to play the large board with
 the frameless blue and orange arches. Enter the blue portal from below or either side to
 emerge southbound from orange. **F1** returns to the selected turn demo.
-**Game → Play** and direct launches of the regular game use the same arches
-on the compact board. **Play large map** switches the Debug workspace to the
-floor-portal board. Open [Launch compact portal playtest.command](tools/Launch-compact-portal-playtest.command)
-to test the floor portals on a separate 8 × 8 board.
+**Game → Next → Sluice → Play** uses the same arches on the 11 × 11 level.
+**Play large map** switches the Debug workspace to the floor-portal board.
+The [compact playtest launcher](tools/Launch-compact-portal-playtest.command)
+opens Level 1 · Sluice directly.
 
 The [Debug workspace](debug/sluice/sluice_debug.tscn) opens with a large preview
 on the left and a scrollable inspector on the right. It starts on
@@ -82,9 +99,11 @@ inspector or these shortcuts to select a turn demo.
 - Toggle guides, bandana, shadow, outline and cream independently. Changing
   the bandana color or hiding a layer affects the live panel. The pixel diff
   compares artwork with live pixels before the guides are drawn.
+- In Playback, use **Layers → Snake** to inspect any of the four playable
+  characters on the current turn.
 - Choose **Play large map** or press **F2** to play the full **11 × 8** board inside Debug.
-  Collect fruit to grow, pick up the floor key, and steer into the opened
-  exit to finish the run. **F1** returns to the selected Debug turn.
+  Collect fruit to grow, pick up the floor key, and steer into the locked
+  door to open it and finish the run. **F1** returns to the selected Debug turn.
 - Playback shows the animated upright portals, key, and exit in the side lane.
   The portals keep moving while playback is paused. Use **Portals** and
   **Key and exit** to preview the props.
@@ -183,28 +202,32 @@ versions/foxtrot/tools/Launch-foxtrot.command --script res://tests/check_sluice_
 ```
 
 It checks stepping, comparisons, and standalone steering for all eight
-Debug demos. It also checks the **Game** button, the landing’s **Play** button, and the
-**F1** return to the last selected demo. Use the native capture command above to check demo
-artwork registration, body shape, shadow, cream, and tail clearance.
+Debug demos. It also checks the **Game** button, the bandana **Next** and
+level **Play** buttons, and the **F1** return to the last selected demo. Use
+the native capture command above to check artwork registration, body shape,
+shadow, cream, and tail clearance.
 
 ## Artwork and player package
 
-The [Foxtrot art direction](art/ART-DIRECTION.md) records the visual language
-and native grid proportions. Open the [mechanism art gallery](debug/sluice/mechanisms/sluice_mechanism_art.tscn)
-with **F6** to inspect the trap states, waygates, floor buttons and scenery.
-Use **Left / Right** to change pages. The [artwork review](art/review/sluice-mechanisms-v1/README.md)
-includes the captures and packing instructions.
+The [Foxtrot art direction](art/ART-DIRECTION.md) lists the current door and
+key, floor vortexes, and upright portals. Use those live assets and scenes
+for mechanism artwork and reviews.
 
-- `game/sluice/art/` contains the live board, body paint, and registered head layers.
+- `game/sluice/art/` contains the live board, body paint, and registered sprites.
 - `debug/sluice/art/` contains the source, static, and diagonal comparison plates.
-- `archive/art/runtime/` contains the assets for historical scenes and their preparation tools.
 - `art/source/` and `art/review/` retain original inputs, prompts, and review evidence.
+- The [mechanism archive](archive/mechanisms/README.md) holds earlier artwork and galleries for historical review.
 
-The live board is the clean 495 × 495 floor from the accepted Down → Left baseline.
-The historical source sheet stays with its archive scene.
+The live boards share the repeating floor baked from the accepted Down → Left
+floor painting. The [floor preparation script](tools/art_pipeline/prepare_sluice_repeating_floor.gd)
+keeps the painted grout and moss together at the 62-pixel gameplay pitch.
+Run it with the Foxtrot launcher and `--headless --script res://tools/art_pipeline/prepare_sluice_repeating_floor.gd`
+after editing the source floor.
 
 The **Foxtrot Player** export opens the [bandana selector](game/startup/bandana/bandana_landing.tscn)
-before the [continuous board](game/sluice/play/sluice_game.tscn).
+followed by the [level selector](game/startup/bandana/level_select.tscn).
+Choose [Sluice](game/sluice/play/sluice_level_one.tscn) or
+[Vortex Pass](game/sluice/play/sluice_vortex_pass.tscn).
 The package excludes Debug, the eight turn demos, archive scenes, and art-production
 content. Build a PCK from the repository root with Godot 4.6.
 

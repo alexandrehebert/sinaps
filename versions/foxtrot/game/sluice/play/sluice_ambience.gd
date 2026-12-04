@@ -1,6 +1,7 @@
 extends Node2D
 ## Motes and drips on the Game clock, drawn beneath the actors.
 
+const Session := preload("res://game/sluice/play/sluice_session.gd")
 const FIRST_DRIP_SECONDS := 2.8
 const DRIP_INTERVALS: Array[float] = [9.7, 12.3, 8.4]
 const RIPPLE_SECONDS := 0.42
@@ -8,6 +9,7 @@ const RIPPLE_CENTER := Vector2(430.0, 434.0)
 const MOTE_COLOR := Color("ffe3a1")
 const RIPPLE_COLOR := Color("d0bfd3")
 
+var session: Session
 var _time := 0.0
 var _next_drip := FIRST_DRIP_SECONDS
 var _last_drip := -RIPPLE_SECONDS
@@ -36,6 +38,7 @@ func _draw() -> void:
 	for pixel in 8:
 		var direction := Vector2.from_angle(TAU * pixel / 8.0)
 		var point := (RIPPLE_CENTER + direction * Vector2(radius, radius * 0.46)).round()
+		draw_set_transform_matrix(session.portal_stretch_about(point))
 		draw_rect(Rect2(point, Vector2.ONE), color)
 
 
@@ -47,4 +50,5 @@ func _draw_mote(start: Vector2, travel: Vector2, period: float, duration: float,
 	var point := (start + travel * progress + Vector2(0.0, 3.0 * sin(TAU * progress))).round()
 	var color := MOTE_COLOR
 	color.a = 0.52 * sin(PI * progress)
+	draw_set_transform_matrix(session.portal_stretch_about(point))
 	draw_rect(Rect2(point, Vector2(size, 1.0)), color)

@@ -69,15 +69,22 @@ func _run() -> void:
 	game_button.pressed.emit()
 	if not await _wait_for_scene(SceneFlow.LANDING):
 		return
+	var next := _find_button(current_scene, "Next")
+	if next == null:
+		_fail("The bandana landing Next button is missing.")
+		return
+	next.pressed.emit()
+	if not await _wait_for_scene(SceneFlow.LEVEL_SELECT):
+		return
 	var play := _find_button(current_scene, "Play")
 	if play == null:
-		_fail("The bandana landing Play button is missing.")
+		_fail("The level selector Play button is missing.")
 		return
 	play.pressed.emit()
 	if not await _wait_for_scene(SceneFlow.PLAYER_SCENE):
 		return
 	_require(current_scene.upright_portals and current_scene._upright_art.visible
-		and not current_scene._portals.visible, "The compact Debug game must show upright arches.")
+		and not current_scene._portals.visible, "Level 1 must show the upright arches.")
 	_require(current_scene.get_node_or_null("Movement") == null, "The smaller Game window must omit the Debug movement menu.")
 	_press(KEY_RIGHT)
 	_require(current_scene.session.phase == current_scene.session.Phase.RUNNING, "Game must start continuous steering.")

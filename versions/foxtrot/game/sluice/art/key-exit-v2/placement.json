@@ -1,0 +1,179 @@
+{
+  "pickup_anchor": [
+    68,
+    94
+  ],
+  "door": {
+    "canvas": [
+      136,
+      144
+    ],
+    "anchor": [
+      68,
+      94
+    ],
+    "floor_inset": 18
+  },
+  "carry": {
+    "right": {
+      "top_left": [
+        132,
+        60
+      ],
+      "grip": [
+        133,
+        64
+      ]
+    },
+    "right-down-early": {
+      "top_left": [
+        126,
+        62
+      ],
+      "grip": [
+        128,
+        65
+      ]
+    },
+    "down-right": {
+      "top_left": [
+        125,
+        69
+      ],
+      "grip": [
+        130,
+        70
+      ]
+    },
+    "right-down-late": {
+      "top_left": [
+        107,
+        74
+      ],
+      "grip": [
+        116,
+        75
+      ]
+    },
+    "down": {
+      "top_left": [
+        49,
+        84
+      ],
+      "grip": [
+        54,
+        85
+      ]
+    },
+    "left-down-late": {
+      "top_left": [
+        31,
+        73
+      ],
+      "grip": [
+        42,
+        75
+      ]
+    },
+    "down-left": {
+      "top_left": [
+        10,
+        69
+      ],
+      "grip": [
+        26,
+        71
+      ]
+    },
+    "left-down-early": {
+      "top_left": [
+        10,
+        62
+      ],
+      "grip": [
+        29,
+        66
+      ]
+    },
+    "left": {
+      "top_left": [
+        -5,
+        60
+      ],
+      "grip": [
+        15,
+        65
+      ]
+    },
+    "left-up-early": {
+      "top_left": [
+        29,
+        61
+      ],
+      "grip": [
+        50,
+        72
+      ]
+    },
+    "up-left": {
+      "top_left": [
+        -5,
+        4
+      ],
+      "grip": [
+        24,
+        30
+      ]
+    },
+    "left-up-late": {
+      "top_left": [
+        53,
+        29
+      ],
+      "grip": [
+        73,
+        62
+      ]
+    },
+    "up": {
+      "top_left": [
+        39,
+        -16
+      ],
+      "grip": [
+        44,
+        19
+      ]
+    },
+    "right-up-late": {
+      "top_left": [
+        113,
+        32
+      ],
+      "grip": [
+        109,
+        65
+      ]
+    },
+    "up-right": {
+      "top_left": [
+        72,
+        4
+      ],
+      "grip": [
+        62,
+        30
+      ]
+    },
+    "right-up-early": {
+      "top_left": [
+        130,
+        63
+      ],
+      "grip": [
+        131,
+        73
+      ]
+    }
+  }
+}

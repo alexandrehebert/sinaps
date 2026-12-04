@@ -12,7 +12,7 @@ uniform float crossing_progress = 0.0;
 uniform bool exit_wave = false;
 uniform bool floor_ember = false;
 uniform sampler2D reflected_face : source_color, filter_nearest, repeat_disable;
-uniform float face_reflection = 0.0;
+uniform float reflection_progress = 0.0;
 uniform vec4 foreground_transform = vec4(0.0, 0.0, 1.0, 1.0);
 varying vec2 foreground_position;
 
@@ -20,10 +20,13 @@ void vertex() {
 	foreground_position = VERTEX * foreground_transform.zw + foreground_transform.xy;
 }
 
-vec4 face_mirror(vec2 portal_pixel) {
-	// The reflected face lives high inside the painted opening.
+vec4 stretched_reflection(vec2 portal_pixel, float progress) {
 	vec2 pixel_size = 1.0 / vec2(textureSize(reflected_face, 0));
-	vec2 uv = ((portal_pixel - vec2(36.0, 39.0)) / 0.44 + vec2(54.0, 64.0)) * pixel_size;
+	vec2 offset = portal_pixel - vec2(34.0, mix(47.0, 27.0, progress));
+	// Carry a narrow, stretched glimpse up the opening with the current.
+	offset.x -= 0.34 * offset.y;
+	vec2 stretch = mix(vec2(0.40, 0.57), vec2(0.30, 0.89), progress);
+	vec2 uv = (offset / stretch + vec2(54.0, 64.0)) * pixel_size;
 	vec4 center = texture(reflected_face, uv);
 	vec4 west = texture(reflected_face, uv - vec2(2.0 * pixel_size.x, 0.0));
 	vec4 east = texture(reflected_face, uv + vec2(2.0 * pixel_size.x, 0.0));
@@ -32,7 +35,8 @@ vec4 face_mirror(vec2 portal_pixel) {
 	float coverage = 2.0 * center.a + west.a + east.a + north.a + south.a;
 	vec3 paint = (2.0 * center.rgb * center.a + west.rgb * west.a + east.rgb * east.a
 		+ north.rgb * north.a + south.rgb * south.a) / max(coverage, 0.0001);
-	return vec4(mix(paint, vec3(0.35, 0.58, 0.85) * (0.36 + 0.64 * paint.g), 0.55), coverage / 6.0);
+	vec3 tint = exit_wave ? crossing_light.rgb : vec3(0.35, 0.58, 0.85);
+	return vec4(mix(paint, tint * (0.36 + 0.64 * paint.g), 0.34), coverage / 6.0);
 }
 
 void fragment() {
@@ -53,10 +57,14 @@ void fragment() {
 
 	// Two pulses travel up through the bright painted bands and preserve the dark aperture.
 	float strength = max(energy.r, max(energy.g, energy.b));
-	if (!foreground_layer && face_reflection > 0.0 && energy.a > 0.65) {
-		vec4 face = face_mirror(paint_uv / TEXTURE_PIXEL_SIZE);
-		float recess = 1.0 - smoothstep(0.43, 0.80, strength);
-		energy.rgb = mix(energy.rgb, face.rgb, face.a * recess * face_reflection * 0.59);
+	if (!foreground_layer && reflection_progress > 0.0 && energy.a > 0.65) {
+		float rise = smoothstep(0.0, 0.59, reflection_progress);
+		vec4 face = stretched_reflection(paint_uv / TEXTURE_PIXEL_SIZE, exit_wave ? 1.0 - rise : rise);
+		// Let the dark interior show the reflection through the bright ribbons.
+		float recess = 1.0 - smoothstep(0.44, 0.79, strength);
+		float flash = smoothstep(0.0, 0.22, reflection_progress)
+			* (1.0 - smoothstep(0.48, 1.0, reflection_progress));
+		energy.rgb = mix(energy.rgb, face.rgb, face.a * recess * flash * 0.82);
 	}
 	float light = pow(0.5 + 0.5 * cos(2.0 * wave), 4.0);
 	energy.rgb *= 0.91 + 0.34 * light * smoothstep(0.25, 0.80, strength);

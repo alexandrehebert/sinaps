@@ -5,12 +5,16 @@ signal pointer_started
 signal direction_changed(direction: Vector2i)
 
 const BASE_RADIUS := 30.0
+const HINT_RADIUS := BASE_RADIUS + 4.0
 const GRIP_RADIUS := 10.0
 const CIRCLE_POINTS := 64
 const TRAVEL := 30.0
 const DEAD_ZONE := 10.0
 const NO_POINTER := -1
 const MOUSE_POINTER := -2
+
+var menu_buttons: Array[Button] = []
+var placeholder: Node2D
 
 var _pointer := NO_POINTER
 var _offset := Vector2.ZERO
@@ -34,7 +38,13 @@ func _circle(radius: float) -> PackedVector2Array:
 func _begin(index: int, at: Vector2) -> void:
 	_pointer = index
 	var parent := get_parent() as Node2D
-	position = parent.get_global_transform_with_canvas().affine_inverse() * at
+	var to_local := parent.get_global_transform_with_canvas().affine_inverse()
+	position = to_local * at
+	if placeholder != null and placeholder.is_visible_in_tree():
+		var center := to_local * placeholder.get_global_transform_with_canvas().origin
+		var radius := HINT_RADIUS * scale.x
+		if position.distance_squared_to(center) <= radius * radius:
+			position = center
 	show()
 	pointer_started.emit()
 
@@ -53,6 +63,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if event is InputEventScreenTouch:
 		if event.pressed and not event.canceled and _pointer == NO_POINTER:
+			if _over_menu(event.position):
+				return
 			_begin(event.index, event.position)
 		elif event.index == _pointer and (event.canceled or not event.pressed):
 			release()
@@ -60,6 +72,8 @@ func _input(event: InputEvent) -> void:
 			return
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed and _pointer == NO_POINTER:
+			if _over_menu(event.position):
+				return
 			_begin(MOUSE_POINTER, event.position)
 		elif not event.pressed and _pointer == MOUSE_POINTER:
 			release()
@@ -75,6 +89,13 @@ func _input(event: InputEvent) -> void:
 	else:
 		return
 		get_viewport().set_input_as_handled()
+
+
+func _over_menu(at: Vector2) -> bool:
+	for button in menu_buttons:
+		if button.is_visible_in_tree() and button.get_global_rect().has_point(at):
+			return true
+	return false
 
 
 func _drag(at: Vector2) -> void:

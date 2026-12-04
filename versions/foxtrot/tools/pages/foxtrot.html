@@ -3,10 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>$GODOT_PROJECT_NAME</title>
+    <title>$GODOT_PROJECT_NAME - Is Not A Plain Snake</title>
+    <meta name="description" content="Sinaps Is Not A Plain Snake. Guide Charlie through portals, collect fruit, and find the key to unlock the exit.">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="SINAPS Foxtrot">
-    <meta property="og:description" content="Play SINAPS Foxtrot in your browser. Guide Charlie through portals, collect fruit, and grow.">
+    <meta property="og:title" content="sinaps - Is Not A Plain Snake">
+    <meta property="og:description" content="Sinaps Is Not A Plain Snake. Guide Charlie through portals, collect fruit, and find the key to unlock the exit.">
     <meta property="og:url" content="https://alexandrehebert.github.io/sinaps/foxtrot/">
     <meta property="og:image" content="https://alexandrehebert.github.io/sinaps/foxtrot/social-preview.png">
     <meta property="og:image:type" content="image/png">
@@ -97,12 +98,13 @@
                 const script = document.createElement('script');
                 script.src = engineUrl;
                 script.onload = resolve;
-                script.onerror = () => reject(new Error('Could not load Foxtrot. Reload the page to try again.'));
+                script.onerror = () => reject(new Error('Could not load sinaps. Reload the page to try again.'));
                 document.head.append(script);
             });
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
+            const pageTitle = document.title;
             if (await openLatestRelease()) return;
 
             const minimumDisplayMs = 1200;
@@ -162,6 +164,8 @@
                         }
                     },
                 });
+                // Godot sets the tab title to the project name during startup.
+                document.title = pageTitle;
             } catch (error) {
                 console.error(error);
                 progress.hidden = true;

@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
+
+[node name="FoxtrotSluice" instance=ExtResource("1")]
+metadata/sluice_level = true
+
+[node name="CourtExit" parent="Board" index="5" instance=ExtResource("2")]

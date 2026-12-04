@@ -49,6 +49,7 @@ def source_snapshot():
         TOOLS / "build-pages.sh",
         TOOLS / "Launch-foxtrot.command",
         *PROJECT.joinpath("game").rglob("*"),
+        *PROJECT.joinpath("localization").glob("*.po"),
         *TOOLS.joinpath("pages").rglob("*"),
     ]
     snapshot = {}

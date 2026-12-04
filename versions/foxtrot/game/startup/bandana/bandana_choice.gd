@@ -1,23 +1,33 @@
 extends RefCounted
 ## Player palette and the last confirmed choice.
 
-const NAMES := ["Coral", "Gold", "Cyan", "Ivory"]
-const COLORS := [Color("d85e50"), Color("e09139"), Color("39aab8"), Color("f3dfb2")]
+const NAMES := ["Gold", "Coral", "Azure", "Ivory"]
+const COLORS := [Color("e09139"), Color("d85e50"), Color("84c1fa"), Color("f3dfb2")]
+# An empty name uses Charlie's source artwork, including the default Gold.
+const ART_PROFILES := ["", "coral", "cyan", "ivory"]
 const SHOW_MOTIFS := false
-const MOTIFS := ["Leaf", "Star", "Wave", "Flower"]
+const MOTIFS := ["Star", "Leaf", "Wave", "Flower"]
 const MOTIF_ATLAS := preload("res://game/startup/bandana/motifs.svg")
-const MOTIF_INKS := [Color("f5bc84"), Color("f8d384"), Color("9cdfd4"), Color("aa8056")]
-const DEFAULT := 1
+const MOTIF_INKS := [Color("f8d384"), Color("f5bc84"), Color("9cdfd4"), Color("aa8056")]
+const DEFAULT := 0
+# Configuration IDs stay in their original order when the picker is reordered.
+const SAVED_IDS := [1, 0, 2, 3]
 const CONFIG_PATH := "user://bandana.cfg"
 const SELECTION := &"foxtrot_bandana"
+
+
+static func profile_id(index: int) -> String:
+	return "gold" if ART_PROFILES[index].is_empty() else ART_PROFILES[index]
 
 
 static func saved_index() -> int:
 	var config := ConfigFile.new()
 	if config.load(CONFIG_PATH) == OK:
-		var index: Variant = config.get_value("player", "bandana", DEFAULT)
-		if index is int and index >= 0 and index < COLORS.size():
-			return index
+		var id: Variant = config.get_value("player", "bandana", SAVED_IDS[DEFAULT])
+		if id is int:
+			var index := SAVED_IDS.find(id)
+			if index >= 0:
+				return index
 	return DEFAULT
 
 
@@ -26,7 +36,7 @@ static func confirm(tree: SceneTree, index: int) -> void:
 	if saved_index() == index:
 		return
 	var config := ConfigFile.new()
-	config.set_value("player", "bandana", index)
+	config.set_value("player", "bandana", SAVED_IDS[index])
 	if config.save(CONFIG_PATH) != OK:
 		push_warning("The bandana preference could not be saved.")
 

@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="32" viewBox="0 0 128 32">
   <g fill="#fff">
-    <path d="M3 24c10-1 17-5 23-14l2 1C22 21 14 25 4 26z"/>
-    <path d="M11 23C6 21 5 17 5 13c5 1 7 5 6 10zm6-4c-4-2-5-6-3-10 4 2 5 6 3 10zm6-5c-2-5 0-9 6-11-1 6-2 9-6 11zm-4 6c3-5 7-6 11-5-2 5-6 7-11 5zm-8 4c5-3 10-2 13 1-5 3-10 3-13-1z"/>
-    <path transform="translate(32)" d="M16 4l2.8 8.8 9.2 3.2-9.2 3.2L16 28l-2.8-8.8L4 16l9.2-3.2z"/>
+    <path d="M16 4l2.8 8.8 9.2 3.2-9.2 3.2L16 28l-2.8-8.8L4 16l9.2-3.2z"/>
+    <g transform="translate(32)">
+      <path d="M3 24c10-1 17-5 23-14l2 1C22 21 14 25 4 26z"/>
+      <path d="M11 23C6 21 5 17 5 13c5 1 7 5 6 10zm6-4c-4-2-5-6-3-10 4 2 5 6 3 10zm6-5c-2-5 0-9 6-11-1 6-2 9-6 11zm-4 6c3-5 7-6 11-5-2 5-6 7-11 5zm-8 4c5-3 10-2 13 1-5 3-10 3-13-1z"/>
+    </g>
     <g transform="translate(64)" fill="none" stroke="#fff" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M4 20c5 0 8-9 14-9 4 0 6 5 3 7-2 1-4 0-4-2m-12 8c5 0 6-3 10-3 3 0 4 2 7 2 2 0 4-2 6-2"/>
     </g>

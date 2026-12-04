@@ -8,19 +8,25 @@ const FADE_SECONDS := 0.42
 
 var _elapsed := 0.0
 var _mask_bounds: Rect2
+var _mask_origin := Vector2.ZERO
+var _mask_board_position := Vector2.ZERO
 
 @onready var _overlay: ColorRect = $Desaturate
 @onready var _material: ShaderMaterial = _overlay.material
 
 
-func layout(view_size: Vector2, board_bounds: Rect2) -> void:
+func layout(view_size: Vector2, mask_area: Rect2, board_position: Vector2) -> void:
 	_overlay.size = view_size
-	_mask_bounds = board_bounds.grow(MASK_PADDING)
+	_mask_bounds = mask_area.grow(MASK_PADDING)
 	_material.set_shader_parameter(&"view_size", view_size)
-	_material.set_shader_parameter(&"mask_origin", _mask_bounds.position)
+	if visible:
+		_material.set_shader_parameter(&"mask_origin", _mask_origin + board_position - _mask_board_position)
 
 
-func begin(trail: PackedVector2Array) -> void:
+func begin(trail: PackedVector2Array, board_position: Vector2) -> void:
+	_mask_origin = _mask_bounds.position
+	_mask_board_position = board_position
+	_material.set_shader_parameter(&"mask_origin", _mask_origin)
 	var mask_size := Vector2i((_mask_bounds.size / MASK_PIXEL).ceil())
 	var stride := mask_size.x + 2
 	var distances := PackedByteArray()

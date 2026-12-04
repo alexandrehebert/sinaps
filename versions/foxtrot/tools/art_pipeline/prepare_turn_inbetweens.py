@@ -6,6 +6,7 @@ from PIL import Image, ImageOps
 from prepare_right_down_head_poses import (
     CANVAS, HEADS, ROOT, fit_cloth_sprite, fit_collar, trace_wrap_edge, widen_wrap,
 )
+from retouch_sluice_muzzle import IDLE_NOSTRILS, accent_nostrils
 
 
 SOURCE = ROOT / "art/source/sluice-up-turn-head-poses-v1"
@@ -79,7 +80,9 @@ def main():
         head.putalpha(head.getchannel("A").point(lambda alpha: 255 if alpha >= 128 else 0))
         head = head.crop(head.getbbox())
         head = head.resize((width, round(head.height * width / head.width)), Image.Resampling.NEAREST)
-        place(head, position).save(HEADS / f"{pose}-skin.png")
+        layer = place(head, position)
+        accent_nostrils(layer, IDLE_NOSTRILS.get(pose, ()))
+        layer.save(HEADS / f"{pose}-skin.png")
         register_cloth(pose, donor, donor_socket, (90, 90), [])
 
     # Reverse the yaw of the two front-side drawings. The cloth still sits on

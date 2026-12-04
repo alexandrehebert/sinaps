@@ -2,11 +2,13 @@ extends RefCounted
 ## Opening, bite, and chew cels keyed to the head renderer's live facing.
 
 const ART := "res://game/sluice/art/heads/bite/"
+const SnakeArt := preload("res://game/sluice/presentation/sluice_art.gd")
 const OPEN := 0
 const CLOSED := 1
 const OPENING := 2
 const CHEW := 3
 const CHEW_RELAXED := 4
+const SUFFIXES := ["open", "close", "opening", "chew", "chew-relaxed"]
 const FRAMES := {
 	"right": [
 		preload(ART + "right-open.png"), preload(ART + "right-close.png"),
@@ -89,3 +91,8 @@ const FRAMES := {
 		preload(ART + "left-up-late-chew-relaxed.png"),
 	],
 }
+
+
+static func path_for(facing: String, cel: int, profile: String) -> String:
+	var filename := "%s-%s.png" % [facing, SUFFIXES[cel]]
+	return ART + filename if profile.is_empty() else SnakeArt.profile_path(profile, "bite/" + filename)

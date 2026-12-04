@@ -5,19 +5,19 @@ const Session := preload("res://game/sluice/play/sluice_session.gd")
 const FORAGE_HALF_SPAN := Session.CELL_SIZE * 0.65
 const FORAGE_HALF_OUTSET := 6.0
 const BEND_LOOK_DISTANCE := 18.0
-const PORTAL_LEAD := 17.0
-const PORTAL_NECK_LENGTH := 110.0
 const PORTAL_TETHER_PIXELS := 12.0
+const MIN_BODY_SECTIONS := 400
+const MAX_SECTION_LENGTH := Session.CELL_SIZE / 6.0
 
 var session: Session
-var _portal_pull := 0.0
 var _head_station := 0.0
 
 
 func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		approach_edges := PackedVector2Array()) -> Dictionary:
 	_head_station = session.head_station()
-	_portal_pull = session.portal_approach_pull()
+	# Keep the compact pose detail and add sections only as the trail grows.
+	sample_count = maxi(MIN_BODY_SECTIONS, ceili(_body_length() / MAX_SECTION_LENGTH))
 	wobble.sample(Wobble.Mode.SMOOTH, _head_station, _head_station, session.tail_station(), _rail_tangent)
 	return super.set_travel(progress, neck_seat, profile_join, approach_edges)
 
@@ -27,7 +27,8 @@ func make_shadow_mesh(outline: PackedVector2Array, visible_indices: PackedInt32A
 	var vertices := PackedVector2Array()
 	vertices.resize(outline.size())
 	var colors := PackedColorArray()
-	var fade_active := not session.upright_portals and session.portal_crossing_pending()
+	var fade_active := session.phase == Session.Phase.EXITING \
+		or (not session.upright_portals and session.portal_crossing_pending())
 	if fade_active:
 		colors.resize(outline.size())
 	var tail := session.tail_station()
@@ -74,11 +75,11 @@ func _travel_distance(_progress: float) -> float:
 
 
 func _rail_point(station: float) -> Vector2:
-	var point := session.point_at(station, true) + portal_tether_offset(station)
-	if _portal_pull > 0.0:
-		point += session.direction_at(_head_station, true) * PORTAL_LEAD * _neck_pull(station)
-	return point
+	return session.point_at(station, true) + portal_tether_offset(station)
 
+
+func _section_pull(anchor: Vector2) -> Vector2:
+	return session.portal_flank_pull(anchor)
 
 func _rail_tangent(station: float) -> Vector2:
 	return session.direction_at(station, true)
@@ -98,8 +99,9 @@ func _rail_width_scale(station: float) -> float:
 	var distance := session.portal_distance_at(station)
 	var sink := 1.0 - smoothstep(0.0, Session.CELL_SIZE * 0.5, absf(distance))
 	var body_pull := session.portal_body_pull(station, distance)
-	# Narrow the trailing body even outside the spiral and dissolve itself.
-	return (1.0 - 0.46 * body_pull - 0.24 * pow(sink, 0.70)) * (1.0 - 0.20 * _neck_pull(station))
+	# Thin the painted strip as it wraps the center, then taper into the throat.
+	var portal_width := 1.0 - 0.50 * body_pull - 0.38 * sqrt(sink)
+	return portal_width * lerpf(1.0, 0.55, session.door_depth_at(station))
 
 
 func portal_tether_offset(station: float) -> Vector2:
@@ -107,18 +109,13 @@ func portal_tether_offset(station: float) -> Vector2:
 	var pull := session.portal_body_pull(station, distance)
 	if is_zero_approx(pull):
 		return Vector2.ZERO
-	# Leave the tight spiral around the center intact. Pull the visible trailing
-	# sections back toward it so their painted diamonds stretch along the lane.
-	var reach := smoothstep(14.0, 42.0, absf(distance))
-	return session.direction_at(station, true) * (-signf(distance) * PORTAL_TETHER_PIXELS * pull * reach)
-
-
-func _neck_pull(station: float) -> float:
-	return _portal_pull * (1.0 - smoothstep(0.0, PORTAL_NECK_LENGTH, _head_station - station))
+	# Tension stretches the trailing paint outside the tight part of the coil.
+	var reach := smoothstep(20.0, 46.0, absf(distance))
+	return session.direction_at(station) * (-signf(distance) * PORTAL_TETHER_PIXELS * pull * reach)
 
 
 func _rail_opacity(station: float) -> float:
-	return Session.portal_opacity(session.portal_sink_at(station))
+	return Session.portal_opacity(session.portal_sink_at(station)) * (1.0 - session.door_depth_at(station))
 
 
 func _rail_floor_y(station: float) -> float:

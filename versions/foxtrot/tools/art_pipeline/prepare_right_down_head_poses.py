@@ -5,6 +5,8 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw
 
+from retouch_sluice_muzzle import IDLE_NOSTRILS, accent_nostrils, retouch_cream
+
 
 ROOT = Path(__file__).resolve().parents[2]
 HEADS = ROOT / "game/sluice/art/heads"
@@ -49,7 +51,10 @@ def register_pose(pose, x_center, bottom, width):
         fill=255,
     )
     layer.putalpha(ImageChops.subtract(layer.getchannel("A"), cut))
-    layer.save(HEADS / f"right-down-{pose}-skin.png")
+    facing = f"right-down-{pose}"
+    retouch_cream(layer, facing)
+    accent_nostrils(layer, IDLE_NOSTRILS[facing])
+    layer.save(HEADS / f"{facing}-skin.png")
 
     if pose == "early":
         # Bridge the diagonal and profile silhouette. The profile donor

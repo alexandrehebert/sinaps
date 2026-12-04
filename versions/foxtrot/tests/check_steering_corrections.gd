@@ -1,7 +1,6 @@
 extends SceneTree
 ## Run headless in the Foxtrot project or from its player pack.
 
-const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const Session := preload("res://game/sluice/play/sluice_session.gd")
 const Game := preload("res://game/sluice/play/sluice_game.gd")
 const STEP := 1.0 / Session.STEPS_PER_SECOND
@@ -14,7 +13,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	if change_scene_to_file(SceneFlow.PLAYER_SCENE) != OK:
+	if change_scene_to_file("res://game/sluice/play/sluice_board.tscn") != OK:
 		quit(1)
 		return
 	await scene_changed
@@ -76,9 +75,63 @@ func _run() -> void:
 	game.step(STEP * 1.6)
 	_check(session.cells[0] == Vector2i(2, 4), "A committed bend must finish before the next turn.")
 
+	_check_wall_steering(game)
+
 	if not _failed:
-		print("PASS: Foxtrot Game keyboard steering corrections.")
+		print("PASS: Foxtrot Game keyboard steering corrections and late wall turns.")
 	quit(int(_failed))
+
+
+func _check_wall_steering(game: Game) -> void:
+	var session := game.session
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 4.5) # Quick glide has passed the middle of the last tile.
+	var station := session.head_station()
+	var ground := session.point_at(station)
+	var tail := session.tail_station()
+	_press(KEY_UP)
+	_check(session.upcoming_turn() == Vector2i.UP
+		and session.point_at(station).is_equal_approx(ground)
+		and session.direction_at(station).is_equal_approx(Vector2.RIGHT)
+		and session.tail_station() == tail,
+		"A last-tile turn must commit without jumping the head or tail.")
+	_press(KEY_LEFT)
+	game.step(STEP * 0.3)
+	_check(game.snake._facing == "up", "Charlie must face the escape direction as the bend rejoins the lane.")
+	game.step(STEP * 0.2)
+	var exit_edge := Session.cell_center(Vector2i(7, 4)) + Vector2.DOWN * Session.CELL_SIZE * 0.5
+	_check(session.phase == Session.Phase.RUNNING and session.cells[0] == Vector2i(7, 4)
+		and session.point_at(session.head_station()).is_equal_approx(exit_edge)
+		and session.direction_at(session.head_station()).is_equal_approx(Vector2.UP),
+		"The last-tile turn must leave through the side edge and join the next tile.")
+	game.step(STEP)
+	_check(session.cells[0] == Vector2i(6, 4), "The turn after a wall escape must stay buffered.")
+
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 4.9)
+	_press(KEY_UP)
+	_check(session.upcoming_turn() == Vector2i.ZERO and game.snake._facing == "right",
+		"A press after the wall-turn deadline must keep the impact facing.")
+	game.step(STEP * 0.1)
+	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.WALL,
+		"Missing the wall-turn deadline must still cause a wall collision.")
+
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 4.0)
+	_press(KEY_DOWN)
+	game.step(STEP * 2.5)
+	_press(KEY_RIGHT)
+	_check(session.upcoming_turn() == Vector2i.ZERO, "A last-tile turn into another wall must be rejected.")
+	_press(KEY_LEFT)
+	game.step(STEP * 0.5)
+	_check(session.phase == Session.Phase.RUNNING and session.cells[0] == Vector2i(6, 7),
+		"An invalid attempt must leave time for the open turn at a corner.")
 
 
 func _press(code: Key) -> void:

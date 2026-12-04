@@ -40,6 +40,7 @@ func _run() -> void:
 		"All three preview columns belong to the playable board.")
 	_check(game._portals.get_index() < game.snake.get_index(), "The floor portals draw beneath Charlie.")
 	_check_aperture_art(game)
+	_check_flow_reversal(game)
 	var right := InputEventKey.new()
 	right.physical_keycode = KEY_RIGHT
 	right.pressed = true
@@ -61,25 +62,62 @@ func _run() -> void:
 	_check(current_scene == debug and debug._portal_container == null and debug._grid.visible
 		and debug.get("_route") == route, "F1 restores the turn demo in the same Debug view.")
 
-	await _check_debug_compact(current_scene, route)
+	await _check_debug_sluice(current_scene, route)
 	await _check_compact_playtest()
-	change_scene_to_file(Flow.PLAYER_SCENE)
+	if change_scene_to_file("res://game/sluice/play/sluice_game.tscn") != OK:
+		quit(1)
+		return
+	await scene_changed
+	var direct_game := current_scene as Game
+	_check(direct_game != null and direct_game.session.board_size == Session.SLUICE_BOARD_SIZE
+		and direct_game.upright_portals and direct_game.get_node_or_null("Board/CourtExit/Key") != null,
+		"The direct game launch must open Level 1 with the upright arches and key.")
+	change_scene_to_file("res://game/sluice/play/sluice_board.tscn")
 	await scene_changed
 	game = current_scene as Game
 	game.set_physics_process(false)
 	_check(game.session.board_size == Session.BOARD_SIZE and game.upright_portals
 		and game._upright_art.visible and not game._portals.visible,
 		"Starting the compact scene directly must also show the upright arches.")
+	_check_joystick_placeholder(game)
 	_check_compact_crossing(game)
 	_check_upright_closure(game)
 	_check_occupied_exit(game)
 	await _check_game_over(game)
+	await _check_vortex_pass(game)
 	if not _failed:
 		print("PASS: both pools from four directions, split rail and shadow, pause, restart, collisions, large-map goal and F1.")
 	quit(int(_failed))
 
 
-func _check_debug_compact(debug: Node, route: int) -> void:
+func _check_joystick_placeholder(game: Game) -> void:
+	var hint := game._joystick_hint
+	var joystick := game._joystick
+	_check(hint.visible, "The compact board must show the idle joystick placeholder.")
+	var center := hint.get_global_transform_with_canvas().origin
+	var radius := joystick.HINT_RADIUS * joystick.scale.x
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	var touch := InputEventScreenTouch.new()
+	for press in [click, touch]:
+		press.position = center + Vector2.RIGHT * (radius - 1.0)
+		press.pressed = true
+		root.push_input(press, true)
+		_check(joystick.visible and joystick.position == hint.position and game.session.phase == Session.Phase.READY,
+			"An off-center mouse or touch press on the placeholder must anchor at its center without starting play.")
+		press.pressed = false
+		root.push_input(press, true)
+		_check(hint.visible and not joystick.visible, "Releasing the joystick must restore the placeholder.")
+		press.position = center + Vector2.RIGHT * (radius + 1.0)
+		press.pressed = true
+		root.push_input(press, true)
+		_check(joystick.visible and joystick.get_global_transform_with_canvas().origin.is_equal_approx(press.position),
+			"A press outside the placeholder must anchor at the pointer.")
+		press.pressed = false
+		root.push_input(press, true)
+
+
+func _check_debug_sluice(debug: Node, route: int) -> void:
 	# Debug waits for its render fence before leaving. Release it headlessly.
 	await process_frame
 	RenderingServer.frame_post_draw.emit()
@@ -89,23 +127,142 @@ func _check_debug_compact(debug: Node, route: int) -> void:
 	button.pressed.emit()
 	await scene_changed
 	_check(current_scene.scene_file_path == Flow.LANDING, "Debug Game opens the bandana selector.")
+	var bandana := current_scene.get_node("%Choices/Ivory") as Button
+	var previous := int(current_scene.get("_selected"))
+	bandana.pressed.emit()
+	(current_scene.get_node("%Next") as Button).pressed.emit()
+	await scene_changed
+	_check(current_scene.scene_file_path == Flow.LEVEL_SELECT, "Next opens a separate level menu.")
+	(current_scene.get_node("%Back") as Button).pressed.emit()
+	await scene_changed
+	var selected := current_scene.get_node("%Choices/Ivory") as Button
+	_check(current_scene.scene_file_path == Flow.LANDING and selected.button_pressed,
+		"Back returns to the bandana screen with the chosen color selected.")
+	(current_scene.get_node("%Choices").get_child(previous) as Button).pressed.emit()
+	(current_scene.get_node("%Next") as Button).pressed.emit()
+	await scene_changed
 	(current_scene.get_node("%Play") as Button).pressed.emit()
 	await scene_changed
 	var game := current_scene as Game
 	game.set_physics_process(false)
-	_check(game.session.board_size == Session.BOARD_SIZE and game.upright_portals
-		and game._upright_art.visible and not game._portals.visible,
-		"Debug Game and Play must open the compact board with upright arches.")
-	_check_compact_crossing(game)
+	_check(game.scene_file_path == Flow.PLAYER_SCENE and game.session.board_size == Vector2i(11, 11),
+		"Debug Game and Play open the enlarged Sluice level.")
+	_check_sluice_arena(game)
+	_check_sluice_goal(game)
+	await process_frame
+	var next := game._next_level
+	_check(next.is_visible_in_tree() and next.has_focus(), "Sluice victory offers a focused Next Level button.")
+	var bandana_color: Color = game.snake._dye.get_shader_parameter("bandana_color")
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = next.get_global_rect().get_center()
+	click.pressed = true
+	root.push_input(click, true)
+	_check(game.session.phase == Session.Phase.WON and not game._joystick.visible,
+		"Clicking Next Level must not restart the won run.")
+	click.pressed = false
+	root.push_input(click, true)
+	await process_frame
+	await process_frame
+	game = current_scene as Game
+	_check(game.scene_file_path == Flow.VORTEX_PASS and game.session.phase == Session.Phase.READY
+		and game.session.score == 0 and game.snake._dye.get_shader_parameter("bandana_color") == bandana_color,
+		"Next Level starts Vortex Pass with a fresh run and the same bandana.")
+	_check(get_meta(Flow.LEVEL_SELECTION, -1) == 1, "Advancing selects Vortex Pass in the level menu.")
 	var back := InputEventKey.new()
 	back.physical_keycode = KEY_F1
 	back.pressed = true
 	game._unhandled_key_input(back)
 	await scene_changed
 	_check(current_scene.scene_file_path == Flow.DEBUG and current_scene.get("_route") == route,
-		"The compact game returns to the selected Debug route.")
+		"F1 after advancing returns to the selected Debug route.")
 	if not _failed:
-		print("PASS: Debug Game and Play use upright portals on the compact board.")
+		print("PASS: 11 × 11 Sluice through Level Select, portal crossing, key pickup, exit, Next Level and F1.")
+
+
+func _check_sluice_arena(game: Game) -> void:
+	var session := game.session
+	var spans := [3, 7, 9, 9, 11, 11, 11, 9, 9, 7, 3]
+	for y in spans.size():
+		for x in session.board_size.x:
+			var cell := Vector2i(x, y)
+			var inside: bool = absi(x - 5) * 2 < spans[y]
+			_check(session.is_walkable(cell) == inside and (inside or not session.allows_forage(cell)),
+				"Sluice must use the stepped arena for movement and forage at %s." % cell)
+	_check(game._floor_material.get_shader_parameter(&"stepped_arena")
+		and game._floor_material.get_shader_parameter(&"arena_spans") == PackedVector2Array(Session.SLUICE_ARENA_SPANS),
+		"The floor must draw the same spans that limit movement.")
+	for cell in session.cells:
+		_check(session.is_walkable(cell), "The starting snake must fit inside the arena.")
+	_move(game, Vector2i.RIGHT, 6)
+	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.WALL
+		and session.cells[0] == Vector2i(9, 7),
+		"Crossing into a cut-off corner must count as a wall collision.")
+
+
+func _check_sluice_goal(game: Game) -> void:
+	var session := game.session
+	_check(game.upright_portals and game._upright_art.visible
+		and session.blue_pool == Vector2i(1, 5) and session.amber_pool == Vector2i(9, 5),
+		"Level 1 places upright portals on the middle row.")
+	_check(session.key_cell == Vector2i(5, 9) and session.door_cell == Vector2i(5, 1),
+		"The key and exit share the center column.")
+	var door := game.get_node("Board/CourtExit/Door") as Node2D
+	_check(door.position.is_equal_approx(Session.cell_center(session.door_cell) + Vector2(0.0, 18.0)),
+		"The Level 1 door sits near the lower edge of its cell.")
+	_check(game._floor_material.get_shader_parameter("door_paving_origin") == Vector2(4, 1),
+		"The exit foundation and approach are registered to the board's tile seams.")
+	for state in ["Locked", "Open"]:
+		var sprite := door.get_node(state) as Sprite2D
+		var bounds := sprite.texture.get_image().get_used_rect()
+		var center_x := float(bounds.position.x) + bounds.size.x * 0.5 + sprite.offset.x
+		_check(absf(center_x) <= 1.0 and bounds.size.x > Session.CELL_SIZE,
+			"The %s door frame stays centered and covers the tile seams." % state)
+	_check_sluice_door_collisions(game)
+	game._restart()
+	session.fruit = Session.NO_FRUIT
+	_move(game, Vector2i.UP, 1)
+	_move(game, Vector2i.LEFT, 3)
+	_move(game, Vector2i.UP, 1)
+	game.step(STEP * Session.UPRIGHT_STEP_SCALE)
+	_check(session.cells[0] == session.amber_pool + Vector2i.DOWN,
+		"The left arch carries Charlie to the right side.")
+	_move(game, Vector2i.DOWN, 2)
+	_move(game, Vector2i.LEFT, 1)
+	_move(game, Vector2i.DOWN, 1)
+	_move(game, Vector2i.LEFT, 3)
+	_check(session.has_key and game.snake.get_node("HeldKey").visible,
+		"Charlie picks up the key in the center of the bottom lane.")
+	_move(game, Vector2i.LEFT, 1)
+	_move(game, Vector2i.UP, 7)
+	_move(game, Vector2i.RIGHT, 1)
+	_line_up_at_door(game)
+	game.step(STEP * (1.0 - Session.DOOR_APPROACH_END) + Session.DOOR_USE_SECONDS
+		+ Session.DOOR_OPEN_SECONDS + Session.DOOR_EXIT_SECONDS)
+	_check(session.phase == Session.Phase.WON and not game.snake.visible,
+		"Charlie unlocks the exit and disappears inside.")
+
+
+func _check_sluice_door_collisions(game: Game) -> void:
+	var session := game.session
+	for direction: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.DOWN]:
+		game._restart()
+		session.fruit = Session.NO_FRUIT
+		session.has_key = true
+		game._refresh_court_exit()
+		if direction == Vector2i.LEFT:
+			_move(game, Vector2i.RIGHT, 3)
+		if direction == Vector2i.DOWN:
+			_move(game, Vector2i.UP, 7)
+			_move(game, Vector2i.RIGHT, 1)
+			_move(game, Vector2i.DOWN, 1)
+		else:
+			_move(game, Vector2i.UP, 6)
+			_move(game, direction, 1 if direction == Vector2i.RIGHT else 2)
+		_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.EXIT_FRAME
+			and session.cells[0] != session.door_cell and session.has_key and not session.door_open
+			and game._result_reason.text == "Hit the door frame",
+			"Hitting the exit from %s ends the run without using the key." % str(-direction))
 
 
 func _check_compact_crossing(game: Game) -> void:
@@ -116,6 +273,24 @@ func _check_compact_crossing(game: Game) -> void:
 	game.step(STEP * Session.UPRIGHT_STEP_SCALE)
 	_check(game.session.cells[0] == game.session.amber_pool + Vector2i.DOWN,
 		"The compact board must play the upright crossing.")
+
+
+func _line_up_at_door(game: Game) -> void:
+	var session := game.session
+	game._steer(Vector2i.UP)
+	game.step(STEP * Session.DOOR_APPROACH_END)
+	var station := session.head_station()
+	game.step(Session.DOOR_ALIGN_SECONDS * 0.60)
+	_check(session.door_alignment() > 0.0 and session.door_alignment() < 1.0
+		and is_zero_approx(session.door_use_progress()) and is_equal_approx(session.head_station(), station),
+		"Charlie lines up the head and key while the rail waits.")
+	game.step(Session.DOOR_ALIGN_SECONDS * 0.40)
+	var key := game.snake.get_node("HeldKey") as Sprite2D
+	var key_center := key.position.x + key.texture.get_width() * key.scale.x * 0.5
+	_check(is_equal_approx(session.door_alignment(), 1.0) and game.snake._facing == "up"
+		and absf(key_center - session.door_ground().x) <= 2.0,
+		"Expected a forward key centered on the lock. Alignment: %.3f, facing: %s, offset: %.2f px."
+		% [session.door_alignment(), game.snake._facing, key_center - session.door_ground().x])
 
 
 func _check_upright_closure(game: Game) -> void:
@@ -139,6 +314,22 @@ func _check_upright_closure(game: Game) -> void:
 		and foreground.get_shader_parameter(&"forage_shape") == game._forage.texture
 		and Rect2(Vector2(forage_cover.x, forage_cover.y), Vector2(forage_cover.z, forage_cover.w)).get_center() == game._forage.position,
 		"Food beside the portal draws above its aura and arch and masks the foreground ribbon.")
+	game.session.score = game.FORAGE_ORDER.find(4) # Mushroom
+	game.session.fruit = game.session.amber_pool + Vector2i.DOWN
+	game._refresh_forage()
+	var forage := game._forage
+	var ink := forage_outline.material as ShaderMaterial
+	_check(forage.visible and portals.get_index() < forage_outline.get_index()
+		and not ink.get_shader_parameter(&"clip_forage_portals")
+		and forage.material == null and game._forage_shadow.material == null and game._forage_flecks.material == null
+		and game.snake._paint.get_shader_parameter(&"forage_portal_half_cell") in [null, 0.0],
+		"A mushroom in front of the arch keeps its full silhouette in the forage and snake layers.")
+	var uv_basis: Vector4 = foreground.get_shader_parameter(&"forage_uv_basis")
+	var uv_origin: Vector2 = foreground.get_shader_parameter(&"forage_uv_origin")
+	var uv := Transform2D(Vector2(uv_basis.x, uv_basis.y), Vector2(uv_basis.z, uv_basis.w), uv_origin)
+	_check((uv * forage.position).is_equal_approx(Vector2(0.5, 0.5)),
+		"The foreground ribbon samples the mushroom at its board position.")
+	game._restart()
 	var floor: ShaderMaterial = game._floor_material
 	var centers: Vector4 = floor.get_shader_parameter(&"vortex_centers")
 	_check(floor.get_shader_parameter(&"upright_refraction")
@@ -230,6 +421,8 @@ func _check_compact_playtest() -> void:
 		and game._portals.is_visible_in_tree(), "The playtest shows the floor portals on the 8 × 8 board.")
 	_check_aperture_art(game)
 	_check_early_suction(game)
+	_check_vortex_walkby(game)
+	_check_vortex_forage(game)
 	_cross(game, game.session.blue_pool, Vector2i.UP)
 	_cross(game, game.session.amber_pool, Vector2i.DOWN)
 	if not _failed:
@@ -245,9 +438,8 @@ func _check_early_suction(game: Game) -> void:
 	game.step(STEP * 0.65)
 	var ground := session.point_at(session.head_station())
 	_check(ground.distance_to(Session.cell_center(session.blue_pool)) > Session.CELL_SIZE
-		and game.snake._head.scale.y > 1.12
-		and (game.snake.pose.ground - ground).dot(Vector2.UP) > 3.0,
-		"Suction stretches Charlie and pulls his neck forward more than one cell from the vortex.")
+		and game.snake.pose.ground.distance_to(ground) < 1.0,
+		"The approaching head anchor remains on the route as the vortex reacts.")
 	var expansion: float = game._portals.blue.material.get_shader_parameter(&"core_expansion")
 	var strength: Vector2 = game._floor_material.get_shader_parameter(&"vortex_strength")
 	_check(is_equal_approx(expansion, session.portal_approach_pull()) and expansion > 0.2
@@ -256,9 +448,67 @@ func _check_early_suction(game: Game) -> void:
 	_check(game._floor_material.get_shader_parameter(&"floor_vortices") == true
 		and strength.x > strength.y and strength.x > 0.45,
 		"The floor warp strengthens around the same portal as its core expands.")
+	game._steer(Vector2i.RIGHT)
+	_check(session.portal_head_target() == Session.NO_FRUIT
+		and game.snake._head_ink.get_shader_parameter(&"portal_opacity") == 1.0,
+		"Turning away stops the dive while the nearby current can still tug on Charlie.")
 	game._restart()
 	_check(game._portals.blue.material.get_shader_parameter(&"core_expansion") == 0.0,
 		"Restart restores the resting core.")
+
+
+func _check_vortex_walkby(game: Game) -> void:
+	var session := game.session
+	session.fruit = Session.NO_FRUIT
+	_move(game, Vector2i.UP, 2)
+	_move(game, Vector2i.LEFT, 2)
+	game.step(STEP * 0.50)
+	var ground := session.point_at(session.head_station())
+	var center := Session.cell_center(session.blue_pool)
+	var snake := game.snake
+	var nearby := snake.pose.ground as Vector2
+	var head_socket := snake._head.transform * Vector2(Game.Art.SOCKETS[snake._facing])
+	var toward := (center - ground).normalized()
+	var head_pull: Vector4 = snake._head_ink.get_shader_parameter(&"vortex_head_pull")
+	var body_pull := snake._body._section_pull(ground)
+	var near_edge := ground + toward * 16.0
+	var far_edge := ground - toward * 16.0
+	_check(nearby.distance_to(ground) < 1.0 and head_socket.distance_to(ground) < 2.0
+		and snake._head.scale.is_equal_approx(Vector2.ONE) and Vector2(head_pull.z, head_pull.w).dot(toward) > 0.2
+		and snake._dye.get_shader_parameter(&"vortex_head_pull") == head_pull
+		and snake._body._pull_edge(near_edge, ground, body_pull, toward).distance_to(center) < near_edge.distance_to(center)
+		and snake._body._pull_edge(far_edge, ground, body_pull, toward).is_equal_approx(far_edge)
+		and session.portal_head_target() == Session.NO_FRUIT
+		and game.snake._head_ink.get_shader_parameter(&"portal_opacity") == 1.0,
+		"Passing beside a pool pulls the near flank while the far flank and head socket stay in place.")
+	game.step(STEP * 0.50)
+	_check(session.cells[0] == session.blue_pool + Vector2i(-1, 1)
+		and session.heading == Vector2i.LEFT and session.phase == Session.Phase.RUNNING,
+		"The visible pull leaves the passing snake on its chosen grid route.")
+	game._restart()
+
+
+func _check_vortex_forage(game: Game) -> void:
+	var session := game.session
+	for portal in [session.blue_pool, session.amber_pool]:
+		session.fruit = portal
+		game._refresh_forage()
+		_check(not game._forage.visible and not game._forage_shadow.visible and not game._forage_flecks.visible,
+			"No part of a food pickup can draw on a portal cell.")
+	for index in range(48):
+		session._place_fruit()
+		_check(session.allows_forage(session.fruit), "Random forage spawns on valid floor.")
+	session.fruit = session.blue_pool + Vector2i.DOWN
+	game._refresh_forage()
+	_check(game._forage.visible and game._forage.position == Session.cell_center(session.fruit)
+		and game._forage.transform.y.length() > 1.2 and game._forage.transform.x == Vector2.RIGHT,
+		"Nearby fruit stretches toward the vortex with its pickup position anchored.")
+	var outline := game._forage.get_parent() as CanvasGroup
+	_check(outline.material.get_shader_parameter(&"clip_forage_portals")
+		and game._forage.material.get_shader_parameter(&"forage_portal_half_cell") == Session.CELL_SIZE * 0.5
+		and game.snake._paint.get_shader_parameter(&"forage_portal_half_cell") == Session.CELL_SIZE * 0.5,
+		"Floor vortexes still clip neighboring forage where it overlaps their tiles.")
+	game._restart()
 
 
 func _check_aperture_art(game: Game) -> void:
@@ -279,10 +529,38 @@ func _check_aperture_art(game: Game) -> void:
 			var point := center + Vector2i((Vector2.from_angle(TAU * angle / 32) * 36).round())
 			filled += int(art.get_pixelv(point).a >= 0.5)
 		_check(filled > 0 and filled < 24, "Transparent gaps leave the outer spiral arms open.")
-	var start := portals._time
+	var start := portals._flow_phase
 	game.step(0.2)
-	var animated: float = portals.blue.material.get_shader_parameter(&"pool_time")
-	_check(animated > start, "The floor portals animate while waiting for steering.")
+	var phase := portals._flow_phase
+	_check(angle_difference(start.x, phase.x) > 0.0
+		and angle_difference(start.y, phase.y) < 0.0
+		and game._floor_material.get_shader_parameter(&"vortex_direction") == Vector2(1.0, -1.0),
+		"At rest, the blue pool pulls inward and the amber pool spins outward.")
+
+
+func _check_flow_reversal(game: Game) -> void:
+	var portals := game._portals
+	var start := portals._flow_phase
+	var quarter := portals.REVERSAL_SECONDS * 0.25
+	var advances: Array[float] = []
+	for index in range(4):
+		var phase := portals._flow_phase
+		portals.animate(quarter, Vector2.ZERO, Vector2.ZERO, true)
+		advances.append(angle_difference(phase.x, portals._flow_phase.x))
+		if index == 1:
+			var floor_direction: Vector2 = game._floor_material.get_shader_parameter(&"vortex_direction")
+			_check(floor_direction.length() < 0.001,
+				"The floor ripple reaches neutral halfway through the spin reversal.")
+	_check(advances[0] > advances[1] and advances[1] > 0.0
+		and advances[2] < 0.0 and advances[3] < advances[2]
+		and absf(angle_difference(start.x, portals._flow_phase.x)) < 0.001,
+		"The vortex slows down, then builds speed in the other direction without a phase jump.")
+	portals.animate(portals.REVERSAL_SECONDS)
+	var direction: Vector2 = game._floor_material.get_shader_parameter(&"vortex_direction")
+	_check(direction.is_equal_approx(Vector2(1.0, -1.0))
+		and absf(angle_difference(start.x, portals._flow_phase.x)) < 0.001
+		and absf(angle_difference(start.y, portals._flow_phase.y)) < 0.001,
+		"One full step through the easing curve matches the phase of smaller steps.")
 
 
 func _check_upright_prop_preview(debug: Node) -> void:
@@ -337,23 +615,45 @@ func _check_upright_debug(debug: Node) -> void:
 	var duration := STEP * Session.UPRIGHT_STEP_SCALE
 	var blue_material: ShaderMaterial = game._upright_art.blue.material
 	var amber_material: ShaderMaterial = game._upright_art.amber.material
-	_check(blue_material.get_shader_parameter(&"face_reflection") == 1.0
-		and blue_material.get_shader_parameter(&"reflected_face") != null,
-		"Approaching the blue arch straight-on lights the face reflection in the opening.")
+	_check(blue_material.get_shader_parameter(&"reflection_progress") == 0.0,
+		"The reflection waits until Charlie is being swallowed by the blue arch.")
 	game.step(duration * 0.25)
 	var inlet: float = blue_material.get_shader_parameter(&"crossing_progress")
 	_check(inlet > 0.0 and inlet < 1.0
-		and amber_material.get_shader_parameter(&"crossing_progress") == 0.0,
-		"The blue pulse runs while Charlie enters, before the orange pulse starts.")
-	game.step(duration * 0.30)
+		and amber_material.get_shader_parameter(&"crossing_progress") == 0.0
+		and amber_material.get_shader_parameter(&"reflection_progress") == 0.0,
+		"The blue pulse runs during intake, before the orange pulse or reflection starts.")
+	var reflection: float = blue_material.get_shader_parameter(&"reflection_progress")
+	game.step(duration * 0.08)
+	_check(reflection > 0.0
+		and blue_material.get_shader_parameter(&"reflection_progress") > reflection
+		and blue_material.get_shader_parameter(&"reflected_face") != null,
+		"The stretched reflection moves up the opening during straight intake.")
+	game.step(duration * 0.13)
+	_check(blue_material.get_shader_parameter(&"reflection_progress") > 0.0,
+		"The reflection lingers near the top late in the blue intake.")
+	game.step(duration * 0.035)
+	var exit_reflection: float = amber_material.get_shader_parameter(&"reflection_progress")
+	_check(blue_material.get_shader_parameter(&"reflection_progress") > 0.0
+		and exit_reflection > 0.0 and game.snake._facing == "up"
+		and amber_material.get_shader_parameter(&"reflected_face") != null,
+		"The orange reflection starts while the last of the blue reflection fades.")
+	game.step(duration * 0.055)
 	_check(game.snake.pose.cuts.size() == 1 and game.snake._facing == "down",
 		"The live upright traversal emerges at orange with an independent tail.")
 	var outlet: float = amber_material.get_shader_parameter(&"crossing_progress")
 	_check(outlet > 0.0 and outlet < 1.0
 		and blue_material.get_shader_parameter(&"crossing_progress") > inlet
-		and blue_material.get_shader_parameter(&"face_reflection") == 0.0,
-		"The orange pulse starts as Charlie emerges and the blue pulse finishes.")
-	game.step(duration * 0.45)
+		and amber_material.get_shader_parameter(&"reflection_progress") > exit_reflection,
+		"The orange pulse and reflection advance as Charlie begins to emerge.")
+	game.step(duration * 0.25)
+	_check(blue_material.get_shader_parameter(&"reflection_progress") == 0.0
+		and amber_material.get_shader_parameter(&"reflection_progress") > 0.0,
+		"The orange reflection is still fading as Charlie reaches the lip.")
+	game.step(duration * 0.08)
+	_check(amber_material.get_shader_parameter(&"reflection_progress") == 0.0,
+		"The orange reflection clears before Charlie finishes emerging.")
+	game.step(duration * 0.12)
 	_check(game.session.cells[0] == game.session.amber_pool + Vector2i.DOWN,
 		"The orange arch deposits Charlie on the cell in front of it.")
 	var at_exit := game.snake._head.scale
@@ -400,6 +700,9 @@ func _check_upright_side_entry(game: Game, direction: Vector2i) -> void:
 		"Entering the blue tile from either side starts a crossing.")
 	var edge := session.point_at(session.head_station())
 	var travel := STEP * Session.UPRIGHT_STEP_SCALE
+	var blue_material: ShaderMaterial = game._upright_art.blue.material
+	_check(blue_material.get_shader_parameter(&"reflection_progress") == 0.0,
+		"A side approach waits until Charlie is being swallowed before showing the reflection.")
 	game.step(travel * 0.001)
 	_check(session.point_at(session.head_station()).distance_to(edge) < 1.0,
 		"Side entry begins at the snake's existing position without a jump.")
@@ -412,9 +715,8 @@ func _check_upright_side_entry(game: Game, direction: Vector2i) -> void:
 		and game.snake._dye.get_shader_parameter(&"portal_bend") == bend
 		and game.snake._bandana_ink.get_shader_parameter(&"portal_bend") == bend
 		and game.snake._bandana.transform == game.snake._head.transform
-		and game.snake._head_ink.get_shader_parameter(&"portal_clip_top") == 0.0
 		and game.snake._dye.get_shader_parameter(&"portal_mouth") == Vector2.ZERO,
-		"The face and bandana stretch and bend toward blue without the vertical mouth clip.")
+		"The face and bandana stretch and bend toward blue without the straight-entry mouth taper.")
 	game.step(travel * 0.249)
 	var intake := session.point_at(session.head_station())
 	_check(intake.y < edge.y - 10.0 and absf(intake.x - Session.cell_center(session.blue_pool).x) < 12.0,
@@ -424,15 +726,26 @@ func _check_upright_side_entry(game: Game, direction: Vector2i) -> void:
 		"The side-facing head and bandana drawings stay registered through the curve.")
 	_check(game.snake._body_ink.get_shader_parameter(&"side_intake_mask") == 1.0
 		and game.snake._bandana_ink.get_shader_parameter(&"side_intake_mask") == 1.0
-		and game._upright_art.blue.material.get_shader_parameter(&"face_reflection") == 0.0
 		and game.snake._body_ink.get_shader_parameter(&"portal_blue_shape") == game._upright_art.blue.texture,
 		"The finished face and bandana are contained by the blue portal during side intake.")
+	var clip: float = game.snake._head_ink.get_shader_parameter(&"portal_clip_top")
+	var clip_y := game.snake._head.position.y + clip * game.snake._head.scale.y
+	_check(clip > 0.0 and game.snake._dye.get_shader_parameter(&"portal_clip_top") == clip
+		and is_equal_approx(clip_y, edge.y - Session.UPRIGHT_MOUTH_DEPTH)
+		and blue_material.get_shader_parameter(&"reflection_progress") > 0.0,
+		"The side intake clips the live face and cloth at body depth and shows the reflection above.")
 	game.step(travel * 0.22)
 	_check(is_zero_approx(game.snake._head_ink.get_shader_parameter(&"portal_opacity"))
 		and is_zero_approx(game.snake._dye.get_shader_parameter(&"portal_opacity"))
 		and game.snake._head_base_texture == entry_head and game.snake._bandana.texture == entry_bandana,
 		"The stretched face and bandana fade together before the crossing switches portals.")
-	game.step(travel * 0.53)
+	_check(blue_material.get_shader_parameter(&"reflection_progress") > 0.0,
+		"The side-entry reflection lingers after the live face fades.")
+	game.step(travel * 0.06)
+	_check(blue_material.get_shader_parameter(&"reflection_progress") > 0.0
+		and game._upright_art.amber.material.get_shader_parameter(&"reflection_progress") > 0.0,
+		"The reflections briefly overlap after either side entry.")
+	game.step(travel * 0.47)
 	_check(session.cells[0] == session.amber_pool + Vector2i.DOWN
 		and session.heading == Vector2i.DOWN and game.snake._facing == "down"
 		and game.snake._body_ink.get_shader_parameter(&"side_intake_mask") == 0.0,
@@ -445,55 +758,114 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 	var snake := game.snake
 	var destination := session.amber_pool if entry == session.blue_pool else session.blue_pool
 	var original_length := session.cells.size()
-	game.step(STEP * 0.65)
-	var scale := snake._head.scale
-	var along := scale.dot(Vector2(direction).abs())
-	var across := scale.dot(Vector2(direction).orthogonal().abs())
-	_check(along > 1.2 and across < 0.9 and snake._bandana.transform == snake._head.transform
+	var entry_facing: String = snake.FACINGS[posmod(roundi(Vector2(direction).angle() / (PI * 0.25)),
+		snake.FACINGS.size())]
+	game.step(STEP * 0.20)
+	var early_pull: Vector4 = snake._head_ink.get_shader_parameter(&"vortex_head_pull")
+	var initial_stretch := Vector2(early_pull.z, early_pull.w)
+	_check(initial_stretch.dot(Vector2(direction)) > 0.0
+		and initial_stretch.length() > session.portal_flank_pull(snake.pose.ground).length() * 1.4
+		and snake._head.scale.is_equal_approx(Vector2.ONE)
 		and snake._head_ink.get_shader_parameter(&"portal_opacity") == 1.0,
-		"Charlie stretches in the approach direction with his head and bandana fully visible.")
-	_check((snake.pose.ground - session.point_at(session.head_station())).dot(Vector2(direction)) > 4.0,
-		"The neck reaches forward with the head.")
-	game.step(STEP * 0.35)
+		"The floor current pulls the leading side of the head toward the vortex.")
+	game.step(STEP * 0.45)
+	var throat := Session.cell_center(entry)
+	var approach: Vector3 = snake._head_ink.get_shader_parameter(&"vortex_head_opening")
+	var head_on_approach := snake._head.transform * Vector2(Game.Art.SOCKETS[snake._facing])
+	var rail_on_approach := session.point_at(session.head_station()) - throat
+	_check(session.cells[0] != entry and snake._head.scale.is_equal_approx(Vector2.ONE)
+		and Vector2(approach.x, approach.y) == throat and approach.z > 0.20 and approach.z < 0.50
+		and snake._dye.get_shader_parameter(&"vortex_head_opening") == approach
+		and snake._head_shadow_ink.get_shader_parameter(&"vortex_head_opening") == approach
+		and rail_on_approach.angle_to(head_on_approach - throat) < -0.28
+		and head_on_approach.distance_to(snake.pose.ground) < 3.0
+		and snake._bandana.transform == snake._head.transform
+		and snake._facing == entry_facing and is_zero_approx(snake._head.rotation),
+		"The head follows the vortex path on approach while keeping its entry facing.")
+	_check(absf(head_on_approach.distance_to(throat) - rail_on_approach.length()) < 3.0,
+		"The approach wraps around the vortex without radial translation.")
+
+	game.step(STEP * 0.349)
+	var before_lip := snake._head.transform * Vector2(Game.Art.SOCKETS[snake._facing])
+	var lip: Vector3 = snake._head_ink.get_shader_parameter(&"vortex_head_opening")
+	var lip_scale := snake._head.scale.x
+	var lip_opacity: float = snake._head_ink.get_shader_parameter(&"portal_opacity")
+	_check(lip_scale < 0.75 and lip_opacity < 0.80 and lip_opacity > 0.0
+		and snake._head_ink.get_shader_parameter(&"vortex_pixels")
+		and snake._dye.get_shader_parameter(&"vortex_pixels")
+		and snake._head_ink.get_shader_parameter(&"vortex_reassembly") == 1.0
+		and snake._dye.get_shader_parameter(&"portal_opacity") == lip_opacity,
+		"The exposed face and cloth contract and dissolve together at the rim.")
+	game.step(STEP * 0.001)
 	_check(session.cells[0] == entry, "Steering reaches the requested pool.")
-	game._set_exit_aperture(0.0)
+	_check_floor_pools_open(game)
 	var phase_before := game._portals._flow_phase
-	game.step(CROSSING * 0.25)
-	var sample := session.head_station() - Session.CELL_SIZE * 0.03
-	var lateral := Vector2(direction).orthogonal()
-	var curled := (session.point_at(sample, true) - session.point_at(sample)).dot(lateral)
-	_check(absf(curled) > 8.0 and absf(session.direction_at(sample, true).dot(lateral)) > 0.15,
-		"The visible body curves around the throat of the vortex.")
+	game.step(CROSSING * 0.001)
+	var after_lip := snake._head.transform * Vector2(Game.Art.SOCKETS[snake._facing])
+	var inside: Vector3 = snake._head_ink.get_shader_parameter(&"vortex_head_opening")
+	_check(before_lip.distance_to(after_lip) < 3.0 and absf(inside.z - lip.z) < 0.02,
+		"The neck socket and waterline continue through the lip without snapping.")
+	game.step(CROSSING * 0.099)
+	var head_socket := snake._head.transform * Vector2(Game.Art.SOCKETS[snake._facing])
+	var outer_intake: Vector3 = snake._head_ink.get_shader_parameter(&"vortex_head_opening")
+	var outer_scale := snake._head.scale.x
+	var outer_opacity: float = snake._head_ink.get_shader_parameter(&"portal_opacity")
+	_check(head_socket.distance_to(snake.pose.ground) < 3.0
+		and outer_opacity < lip_opacity and outer_scale < lip_scale
+		and outer_intake.z > inside.z
+		and snake._bandana.transform == snake._head.transform
+		and snake._facing == entry_facing and is_zero_approx(snake._head.rotation),
+		"The body and head follow the spiral while the face holds its entry direction.")
+	game.step(CROSSING * 0.15)
+	var inner_intake: Vector3 = snake._head_ink.get_shader_parameter(&"vortex_head_opening")
+	_check(inner_intake.z > outer_intake.z and snake._head.scale.x < outer_scale
+		and snake._head_ink.get_shader_parameter(&"portal_opacity") <= outer_opacity,
+		"The remaining silhouette contracts and loses more coverage deeper into the spiral.")
+	var crossing := session._portal_breaks[-1]
+	var coil: Array[Vector2] = []
+	for distance: float in [0.88, 0.58, 0.30]:
+		var station := crossing - distance * Session.CELL_SIZE
+		var from_tail := inverse_lerp(session.tail_station(), session.head_station(), station)
+		var section := roundi(from_tail * snake._body.sample_count)
+		coil.append(snake.pose.centerline[section] - throat)
+	var sweep := coil[0].angle_to(coil[1]) + coil[1].angle_to(coil[2])
+	_check(sweep < -2.2 and coil[0].length() > coil[1].length() and coil[1].length() > coil[2].length(),
+		"The rendered body winds around the vortex center as it narrows toward the throat.")
 	var phase_after := game._portals._flow_phase
 	var entering_blue := entry == session.blue_pool
-	var entrance_phase := phase_after.x - phase_before.x if entering_blue else phase_after.y - phase_before.y
+	var blue_phase := angle_difference(phase_before.x, phase_after.x)
+	var amber_phase := angle_difference(phase_before.y, phase_after.y)
+	var entrance_phase := blue_phase if entering_blue else amber_phase
+	var outlet_phase := amber_phase if entering_blue else blue_phase
 	var idle_rate := 1.6 if entering_blue else 1.9
-	_check(fposmod(entrance_phase, TAU) > idle_rate * CROSSING * 0.25 + 0.1,
-		"The active vortex speeds up as Charlie enters.")
-	var opacity: float = snake._head_ink.get_shader_parameter(&"portal_opacity")
-	_check(opacity > 0.0 and opacity < 1.0
-		and snake._dye.get_shader_parameter(&"portal_opacity") == opacity
-		and is_equal_approx(snake._head_shadow.color.a, opacity),
-		"Charlie's head, cloth, and shadow start fading together.")
+	var floor_direction: Vector2 = game._floor_material.get_shader_parameter(&"vortex_direction")
+	_check(entrance_phase > idle_rate * CROSSING * 0.25 + 0.1 and outlet_phase < 0.0
+		and floor_direction.is_equal_approx(Vector2(1.0, -1.0) if entering_blue else Vector2(-1.0, 1.0)),
+		"The intake speeds up while the receiving pool and its floor ripple run in reverse.")
 	var colors: PackedColorArray = snake._body._skin.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
 	var shadow_colors: PackedColorArray = snake._body_shadow.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
-	_check(colors[0].a == 1.0 and absf(colors[-1].a - opacity) <= 1.0 / 255.0
-		and absf(shadow_colors[-1].a - opacity) <= 1.0 / 255.0,
-		"The submerged body and its shadow fade while the trailing end remains visible.")
+	_check(colors[0].a == 1.0 and colors[-1].a > 0.8 and colors[-1].a < 1.0
+		and absf(shadow_colors[-1].a - colors[-1].a) <= 1.0 / 255.0
+		and snake._paint.get_shader_parameter(&"vortex_pixels")
+		and snake._head_ink.get_shader_parameter(&"vortex_pixels")
+		and snake._dye.get_shader_parameter(&"vortex_pixels")
+		and snake._pixel_shadow.get_shader_parameter(&"vortex_pixels"),
+		"The head, bandana, body and shadow break into pixels during the spiral.")
 	game.step(CROSSING * 0.20)
-	_check(_amber_aperture(game) == 1.0, "A committed crossing opens the amber pool in time.")
+	_check_floor_pools_open(game)
 	_check(is_zero_approx(snake._head_ink.get_shader_parameter(&"portal_opacity"))
-		and snake._head.scale.x > 0.65 and snake._bandana.transform == snake._head.transform
-		and session.point_at(session.head_station()).distance_to(Session.cell_center(entry)) < 5.0,
+		and snake._head.scale.x < 0.33 and snake._bandana.transform == snake._head.transform
+		and session.point_at(session.head_station()).distance_to(Session.cell_center(entry)) < 5.0
+		and snake._facing == entry_facing and is_zero_approx(snake._head.rotation),
 		"The live head and cloth disappear underwater before reaching the other pool.")
 	var contacts := session.portal_contacts()
 	_check((contacts.x if entry == session.blue_pool else contacts.y) > 0.8,
 		"The entrance pool reacts on approach.")
 	var station := session.head_station()
-	var time := game._portals._time
+	var paused_phase := game._portals._flow_phase
 	session.toggle_pause()
 	game.step(STEP)
-	_check(session.head_station() == station and game._portals._time == time,
+	_check(session.head_station() == station and game._portals._flow_phase == paused_phase,
 		"Pause holds the crossing and currents.")
 	session.toggle_pause()
 	var exit := Vector2i(-direction.y, direction.x)
@@ -502,7 +874,8 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 		"A pre-move changes the exit without turning the head on the entrance side.")
 	game.step(CROSSING * 0.10)
 	_check(session.point_at(session.head_station()).distance_to(Session.cell_center(destination)) < 5.0
-		and session.direction_at(session.head_station()) == Vector2(exit),
+		and session.direction_at(session.head_station()) == Vector2(exit)
+		and snake._head_ink.get_shader_parameter(&"vortex_reassembly") == 0.0,
 		"Charlie emerges facing the direction entered during teleportation.")
 	var indices: PackedInt32Array = snake.pose.indices
 	_check(snake.pose.cuts.size() == 1 and indices.size() == (snake._body.sample_count - 1) * 6
@@ -520,17 +893,65 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 		"Steering still changes the exit while Charlie is invisible inside the destination.")
 	game._steer(exit)
 	game.step(CROSSING * 0.20)
-	opacity = snake._head_ink.get_shader_parameter(&"portal_opacity")
-	_check(opacity > 0.0 and opacity < 1.0, "Charlie's head fades back in as he surfaces.")
+	var opacity: float = snake._head_ink.get_shader_parameter(&"portal_opacity")
+	var reassembly: float = snake._head_ink.get_shader_parameter(&"vortex_reassembly")
+	var exit_pull: Vector4 = snake._head_ink.get_shader_parameter(&"vortex_head_pull")
+	var exit_center := Session.cell_center(destination)
+	var resurfacing := snake._head.transform * Vector2(Game.Art.SOCKETS[snake._facing])
+	var painted_angle := snake.FACINGS.find(snake._facing) * PI * 0.25
+	var exit_roll := snake._head.rotation
+	_check(opacity > 0.4 and opacity < 1.0 and resurfacing.distance_to(snake.pose.ground) < 3.0
+		and reassembly > 0.0 and reassembly < 0.30
+		and Vector2(exit_pull.z, exit_pull.w).dot(Vector2(exit)) > 0.8
+		and snake._head_ink.get_shader_parameter(&"vortex_rim_weight") == 0.0
+		and snake._body_ink.get_shader_parameter(&"vortex_reassembly") == reassembly
+		and snake._dye.get_shader_parameter(&"vortex_reassembly") == reassembly
+		and snake._bandana_ink.get_shader_parameter(&"vortex_reassembly") == reassembly
+		and absf(angle_difference(painted_angle, Vector2(exit).angle())) < 0.01
+		and exit_roll < deg_to_rad(-26.0) and exit_roll >= deg_to_rad(-35.0)
+		and snake._bandana.transform == snake._head.transform,
+		"The head and cloth tilt together while rebuilding along the outward route.")
 	game._steer(direction)
-	game.step(CROSSING * 0.25)
+	game.step(CROSSING * 0.10)
+	var leaving := snake._head.transform * Vector2(Game.Art.SOCKETS[snake._facing])
+	_check((leaving - resurfacing).dot(Vector2(exit)) > 4.0
+		and absf((leaving - exit_center).cross(Vector2(exit))) < 7.0
+		and leaving.distance_to(snake.pose.ground) < 3.0
+		and snake._head.rotation < 0.0 and snake._head.rotation > exit_roll
+		and snake._head_ink.get_shader_parameter(&"vortex_reassembly") > reassembly,
+		"More head pixels resolve as Charlie travels outward from the opening.")
+	var exit_coil: Array[Vector2] = []
+	for distance: float in [0.12, 0.20, 0.30]:
+		var body_station := crossing + distance * Session.CELL_SIZE
+		var from_tail := inverse_lerp(session.tail_station(), session.head_station(), body_station)
+		var section := roundi(from_tail * snake._body.sample_count)
+		exit_coil.append(snake.pose.centerline[section] - exit_center)
+	var exit_sweep := exit_coil[0].angle_to(exit_coil[1]) + exit_coil[1].angle_to(exit_coil[2])
+	_check(exit_sweep > 1.3 and exit_coil[0].length() < exit_coil[1].length()
+		and exit_coil[1].length() < exit_coil[2].length(),
+		"The emerging body winds out in the opposite direction to the entering body.")
+	game.step(CROSSING * 0.15)
 	_check(session.cells[0] == destination + exit and session.cells.size() == original_length
-		and session.score == 0 and snake._head.scale.is_equal_approx(Vector2.ONE),
-		"The first tile outside the vortex follows the pre-move and keeps length and score.")
+		and session.score == 0 and snake._head_ink.get_shader_parameter(&"portal_opacity") == 1.0
+		and absf((snake.pose.ground - exit_center).cross(Vector2(exit))) < 4.0
+		and snake._head_ink.get_shader_parameter(&"vortex_reassembly") < 0.75,
+		"The face is still rebuilding when the snake reaches the tile outside the vortex.")
 	game.step(STEP)
-	_check(session.cells[0] == destination + exit + direction and session.heading == direction,
-		"A turn queued after emerging applies on the next tile.")
-	var crossing := session._portal_breaks[-1]
+	_check(session.cells[0] == destination + exit + direction and session.heading == direction
+		and snake._head_ink.get_shader_parameter(&"vortex_reassembly") == 1.0
+		and is_zero_approx(snake._head.rotation),
+		"The face finishes rebuilding as the next queued turn takes effect.")
+	var visible_coil: Array[Vector2] = []
+	for distance: float in [0.35, 0.55, 0.75]:
+		var body_station := crossing + distance * Session.CELL_SIZE
+		var from_tail := inverse_lerp(session.tail_station(), session.head_station(), body_station)
+		var section := roundi(from_tail * snake._body.sample_count)
+		visible_coil.append(snake.pose.centerline[section] - exit_center)
+		_check(snake._body._rail_opacity(body_station) == 1.0,
+			"The outer exit coil is visible above the vortex.")
+	var visible_sweep := visible_coil[0].angle_to(visible_coil[1]) + visible_coil[1].angle_to(visible_coil[2])
+	_check(visible_sweep > 1.6,
+		"The visible body keeps winding past the rim after the head has cleared the vortex.")
 	var trailing := crossing + Session.CELL_SIZE * 0.76
 	_check(session.tail_station() < crossing and session.head_station() > trailing
 		and snake._body._rail_width_scale(trailing) < 0.75
@@ -573,7 +994,7 @@ func _check_occupied_exit(game: Game) -> void:
 	game.step(STEP * Session.UPRIGHT_STEP_SCALE if game.upright_portals else CROSSING)
 	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.TAIL,
 		"An occupied exit landing causes a body collision.")
-	_check(game._game_over.visible and game._game_over_reason.text == "Hit your tail",
+	_check(game._run_result.visible and game._result_reason.text == "Hit your tail",
 		"Game Over shows the body collision reason.")
 	var fallen_art := "down.png" if game.upright_portals else "right.png"
 	_check(game.snake._head.texture.resource_path == game.snake.FALLEN_ART + fallen_art,
@@ -586,23 +1007,21 @@ func _check_amber_walkby(game: Game) -> void:
 	_move(game, Vector2i.UP, 2)
 	_move(game, Vector2i.RIGHT, game.session.amber_pool.x - Session.START_CELLS[0].x - 1)
 	game.step(STEP * 0.5)
-	_check(game._exit_aperture > 0.0 and game._exit_aperture < 1.0,
-		"The amber aperture eases closed as Charlie approaches its adjacent row.")
+	_check_floor_pools_open(game)
 	game.step(STEP * 0.5)
 	_check(game.session.cells[0] == game.session.amber_pool + Vector2i.DOWN
-		and not game.session.portal_crossing_pending()
-		and is_zero_approx(game._exit_aperture)
-		and is_zero_approx(_amber_aperture(game))
-		and game._portals.amber.scale.is_equal_approx(Vector2.ONE),
-		"Passing beside the amber pool closes only that pool.")
+		and not game.session.portal_crossing_pending(),
+		"Charlie passes beside the amber pool without crossing it.")
+	_check_floor_pools_open(game)
 	_move(game, Vector2i.DOWN, 1)
-	_check(is_zero_approx(game._exit_aperture), "The passing tail keeps the amber pool closed.")
-	_move(game, Vector2i.LEFT, 5)
-	_check(_amber_aperture(game) == 1.0, "The amber pool reopens after the tail clears the area.")
+	_check_floor_pools_open(game)
 
 
-func _amber_aperture(game: Game) -> float:
-	return game._portals.amber.material.get_shader_parameter(&"aperture")
+func _check_floor_pools_open(game: Game) -> void:
+	var strength: Vector2 = game._floor_material.get_shader_parameter(&"vortex_strength")
+	_check(game._portals.blue.is_visible_in_tree() and game._portals.amber.is_visible_in_tree()
+		and game._exit_aperture == 1.0 and strength.x >= 0.29 and strength.y >= 0.29,
+		"Both floor vortexes remain open and their currents stay active.")
 
 
 func _check_exit(game: Game) -> void:
@@ -618,13 +1037,13 @@ func _check_exit(game: Game) -> void:
 	_move(game, Vector2i.UP, 1)
 	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.LOCKED_EXIT,
 		"The exit stays locked until Charlie has the key.")
-	_check(game._game_over.visible and game._game_over_reason.text == "Find the key to open the exit",
+	_check(game._run_result.visible and game._result_reason.text == "Find the key to open the exit",
 		"Game Over shows why the exit is locked.")
 	var tap := InputEventScreenTouch.new()
 	tap.pressed = true
-	tap.position = game._game_over.get_rect().get_center()
+	tap.position = game._run_result.get_rect().get_center()
 	game.get_viewport().push_input(tap)
-	_check(session.phase == Session.Phase.READY and not game._game_over.visible and game._joystick.visible,
+	_check(session.phase == Session.Phase.READY and not game._run_result.visible and game._joystick.visible,
 		"Tapping Game Over restarts in place and anchors the joystick.")
 	tap.pressed = false
 	game.get_viewport().push_input(tap)
@@ -632,30 +1051,118 @@ func _check_exit(game: Game) -> void:
 	_move(game, Vector2i.RIGHT, 6)
 	_move(game, Vector2i.UP, 1)
 	_check(session.has_key and not game.get_node("Board/CourtExit/Key").visible
-		and game.get_node("Board/CourtExit/Door/Open").visible, "The key pickup opens the exit.")
+		and game.snake.get_node("HeldKey").visible and game.get_node("Board/CourtExit/Door/Locked").visible,
+		"Picking up the key puts it in Charlie's mouth while the door stays locked.")
 	_move(game, Vector2i.RIGHT, 1)
 	_move(game, Vector2i.UP, 3)
 	_move(game, Vector2i.LEFT, 1)
-	_move(game, Vector2i.UP, 1)
-	_check(session.phase == Session.Phase.WON and session.cells[0] == session.door_cell,
-		"Reaching the open door wins the large-map run.")
-	_check(not game._game_over.visible and game._status.visible, "A win keeps its own result text.")
+	_line_up_at_door(game)
+	var stopped_head := session.head_station()
+	var stopped_tail := session.tail_station()
+	var key := game.snake.get_node("HeldKey") as Sprite2D
+	var key_before_insertion := key.position
+	_check(game.snake._key_ink.get_shader_parameter("keyhole_plane") == Vector3.ZERO,
+		"The carried key shows its entire shaft before insertion.")
+	game.step(Session.DOOR_USE_SECONDS * 0.23)
+	_check(key.position.y > key_before_insertion.y,
+		"Charlie pulls the key back before hopping to the lock.")
+	game.step(Session.DOOR_USE_SECONDS * 0.18)
+	_check(is_equal_approx(session.head_station(), stopped_head)
+		and is_equal_approx(session.tail_station(), stopped_tail)
+		and session.has_key and not session.door_open and key.visible and key.position.y < key_before_insertion.y,
+		"Charlie hops the key into the lock while the rail stays still.")
+	var plane: Vector3 = game.snake._key_ink.get_shader_parameter("keyhole_plane")
+	var outward := Vector2(plane.x, plane.y)
+	var key_tail := Vector2(key.texture.get_width() * 0.5, key.texture.get_height())
+	var exposed := outward.dot(key.transform * key_tail) - plane.z
+	_check(outward.dot(key.position) < plane.z and exposed > 0.0,
+		"The key goes behind the lock with part of its shaft still visible.")
+	game.step(Session.DOOR_USE_SECONDS * 0.16)
+	var inserted := game.get_node("Board/CourtExit/Door/Keyhole/InsertedKey") as Sprite2D
+	var latch_pose := inserted.global_transform
+	var latch_frame := inserted.frame
+	var head := game.snake.get_node("Outline/Head") as Sprite2D
+	var first_shake_x := head.position.x
+	game.step(Session.DOOR_USE_SECONDS * 0.11)
+	_check(is_equal_approx(session.head_station(), stopped_head) and head.position.x != first_shake_x
+		and not key.visible and inserted.visible and inserted.global_transform == latch_pose
+		and inserted.frame == latch_frame,
+		"The key stays anchored to the lock while Charlie shakes his head.")
+	game.step(Session.DOOR_USE_SECONDS * 0.27)
+	_check(inserted.visible and inserted.frame == inserted.vframes - 1,
+		"The key shows its final outlined cel before it slides out of sight.")
+	game.step(Session.DOOR_USE_SECONDS * 0.05)
+	var shutter := game.get_node("Board/CourtExit/Door/Opening") as Sprite2D
+	_check(session.is_door_opening() and shutter.visible and not key.visible and not inserted.visible,
+		"The bronze shutter begins to rattle when Charlie releases the key.")
+	game.step(Session.DOOR_OPEN_SECONDS * 0.5)
+	_check(shutter.frame > 4 and not session.door_open
+		and is_equal_approx(game._door_dust._lift, 0.5)
+		and is_equal_approx(session.head_station(), stopped_head)
+		and is_equal_approx(session.tail_station(), stopped_tail),
+		"The shutter lifts while Charlie waits outside.")
+	var waiting_scale := head.scale
+	game.step(Session.DOOR_OPEN_SECONDS * 0.5)
+	_check(session.phase == Session.Phase.RUNNING and session.door_open and not session.has_key
+		and not key.visible and game.get_node("Board/CourtExit/Door/Open").visible,
+		"The key opens the door during the final step and leaves Charlie's mouth.")
+	_check(head.scale.x < waiting_scale.x and head.scale.y > waiting_scale.y,
+		"Charlie starts stretching smoothly as the shutter lifts.")
+	var door_cover := game.snake._paint.get_shader_parameter("door_shape") as Texture2D
+	var cover_image := door_cover.get_image()
+	var clear_width := 0
+	for x in range(36, 100):
+		clear_width += int(is_zero_approx(cover_image.get_pixel(x, 76).a))
+	_check(clear_width == int(Session.CELL_SIZE) and cover_image.get_pixel(68, 7).a > 0.5,
+		"The cover leaves a tile-wide opening and hides the jump above the lintel.")
+	game.step(STEP * (1.0 - Session.DOOR_APPROACH_END))
+	_check(session.phase == Session.Phase.EXITING and session.cells[0] == session.door_cell,
+		"Entering the open door starts Charlie's jump.")
+	var exit_start := session.head_station()
+	var exit_tail := session.tail_station()
+	game.step(Session.DOOR_EXIT_SECONDS * 0.38)
+	_check(session.head_station() > exit_start and session.tail_station() > exit_tail and game.snake.visible,
+		"Charlie's body follows his head into the doorway.")
+	_check(is_equal_approx(game.snake._head_ink.get_shader_parameter("door_front_weight"), 1.0)
+		and is_equal_approx(game.snake._bandana_ink.get_shader_parameter("door_front_weight"), 1.0),
+		"The open arch occludes the head and bandana throughout the entry hop.")
+	var head_depth: float = game.snake._head_ink.get_shader_parameter("doorway_depth")
+	var body_fade: Vector2 = game.snake._paint.get_shader_parameter("doorway_fade_range")
+	_check(head_depth > 0.0 and head_depth < 1.0
+		and body_fade == Vector2(Session.DOOR_DARK_START, Session.DOOR_DARK_END),
+		"The head and each body section pixelate according to their depth in the recess.")
+	var mouth := exit_start + Session.CELL_SIZE * 0.5 - Session.DOOR_FLOOR_INSET
+	var sill := mouth + 18.0
+	var recess := mouth + 34.0
+	var depth := session.door_depth_at(recess)
+	_check(is_equal_approx(session.point_at(recess).y, session.door_ground().y - 34.0)
+		and is_zero_approx(session.door_depth_at(sill)) and depth > 0.0 and depth < 1.0,
+		"The rail carries an opaque body over the sill and into the dark recess before fading.")
+	game.step(Session.DOOR_EXIT_SECONDS * 0.62)
+	_check(session.phase == Session.Phase.WON and not game.snake.visible and not game.snake._shadow.visible,
+		"The win appears after Charlie and his shadow disappear inside.")
+	_check(game._run_result.visible and not game._status.visible
+		and game._result_art.texture == Game.YOU_WIN_TITLE and game._result_reason.text == "Reached the exit",
+		"The exit win uses the shared result panel with victory art and the exit message.")
 	game._restart()
-	_check(not session.has_key and game.get_node("Board/CourtExit/Key").visible
-		and game.get_node("Board/CourtExit/Door/Locked").visible,
+	_check(not session.has_key and game.snake.visible and game.snake._shadow.visible
+		and game.get_node("Board/CourtExit/Key").visible
+		and game.get_node("Board/CourtExit/Door/Locked").visible
+		and game.snake._paint.get_shader_parameter("doorway_fade_range") == Vector2.ZERO,
 		"Restart restores the floor key and locked door.")
 
 
 func _check_game_over(game: Game) -> void:
 	game._restart()
-	_check(not game._game_over.visible, "Game Over starts hidden.")
+	_check(not game._run_result.visible, "Game Over starts hidden.")
 	game.session.fruit = Session.NO_FRUIT
 	_move(game, Vector2i.RIGHT, game.session.board_size.x)
 	await process_frame
-	var overlay := game._game_over.get_rect()
+	var overlay := game._run_result.get_rect()
 	var view := game.get_viewport_rect()
-	_check(game.session.collision == Session.Collision.WALL and game._game_over.visible
-		and game._game_over_reason.text == "Hit the wall" and not game._status.visible,
+	_check(game.session.collision == Session.Collision.WALL and game._run_result.visible
+		and game._result_art.texture == Game.GAME_OVER_TITLE
+		and game._result_reason.text == "Hit the wall" and not game._status.visible,
 		"Game Over shows the wall collision in place of the status text.")
 	var center_offset := (overlay.get_center() - view.get_center()).abs()
 	_check(view.encloses(overlay) and center_offset.x <= 0.5 and center_offset.y <= 0.5,
@@ -664,8 +1171,96 @@ func _check_game_over(game: Game) -> void:
 	restart.physical_keycode = KEY_R
 	restart.pressed = true
 	root.push_input(restart)
-	_check(game.session.phase == Session.Phase.READY and not game._game_over.visible and game._status.visible,
+	_check(game.session.phase == Session.Phase.READY and not game._run_result.visible and game._status.visible,
 		"R dismisses Game Over and restores the ready HUD.")
+
+
+func _check_vortex_pass(compact: Game) -> void:
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = compact._levels.get_global_rect().get_center()
+	click.pressed = true
+	root.push_input(click, true)
+	_check(not compact._joystick.visible, "The Levels button receives clicks before joystick steering.")
+	click.pressed = false
+	root.push_input(click, true)
+	await scene_changed
+	_check(current_scene.scene_file_path == Flow.LEVEL_SELECT, "Levels opens the level screen directly.")
+	var level := current_scene.get_node("%Levels/VortexPass") as Button
+	_check(level.button_pressed, "The level menu remembers the level reached through Next Level.")
+	level.pressed.emit()
+	(current_scene.get_node("%Play") as Button).pressed.emit()
+	await scene_changed
+	var game := current_scene as Game
+	game.set_physics_process(false)
+	var session := game.session
+	_check(current_scene.scene_file_path == Flow.VORTEX_PASS and session.board_size == Vector2i(36, 7)
+		and not game.upright_portals and game._portals.visible,
+		"Selecting Vortex Pass opens the scrolling floor-vortex level.")
+	var start_camera := game._board.position
+	var hud := game._levels.position
+	_move(game, Vector2i.RIGHT, 7)
+	_check(game._board.position.x < start_camera.x and game._levels.position == hud,
+		"The camera follows Charlie while the HUD stays in screen space.")
+	_move(game, Vector2i.DOWN, 1)
+	_check(game._board.position.y == start_camera.y,
+		"The corridor stays vertically centered while it fits in the viewport.")
+	_move(game, Vector2i.RIGHT, 6)
+	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.WALL
+		and session.cells[0].x == Session.CHASM_START - 1,
+		"Ordinary movement stops at the chasm edge.")
+
+	game._restart()
+	_check(game._board.position == start_camera, "Restart returns the camera to the start.")
+	_move(game, Vector2i.RIGHT, session.blue_pool.x - Session.START_CELLS[0].x - 1)
+	game.step(STEP * 0.65)
+	var approach: Vector3 = game.snake._head_ink.get_shader_parameter(&"vortex_head_opening")
+	_check(session.cells[0] != session.blue_pool
+		and approach.z > 0.20,
+		"The head starts submerging on the Level 2 approach.")
+	game.step(STEP * 0.35)
+	var crossing_seconds := STEP * session.portal_step_scale()
+	game.step(crossing_seconds * 0.10)
+	var inside: Vector3 = game.snake._head_ink.get_shader_parameter(&"vortex_head_opening")
+	_check(inside.z > approach.z,
+		"The head continues dipping along the Level 2 vortex spiral.")
+	game.step(crossing_seconds * 0.15)
+	var before := game._board.position
+	game.step(crossing_seconds * 0.20)
+	_check(game._board.position == before,
+		"The Level 2 camera holds on the entrance while Charlie spirals into it.")
+	game.step(crossing_seconds * 0.10)
+	_check(before.x - game._board.position.x > Session.CELL_SIZE * 8.0
+		and game._objective.text.contains("Find the key"),
+		"At the vortex throat, the camera and objective switch to the destination bank.")
+	game.step(crossing_seconds * 0.45)
+	_check(session.cells[0] == session.amber_pool + Vector2i.RIGHT
+		and session.is_walkable(session.fruit) and session.fruit.x >= Session.CHASM_END,
+		"The linked vortex reaches the isolated chamber and moves forage to that chamber.")
+	_move(game, Vector2i.RIGHT, session.key_cell.x - session.cells[0].x)
+	_move(game, Vector2i.DOWN, session.key_cell.y - session.cells[0].y)
+	_check(session.has_key and not session.door_open and game._objective.text.contains("Bring the key to the door"),
+		"Carrying the key updates the objective to the locked door.")
+	_move(game, Vector2i.RIGHT, session.door_cell.x - session.cells[0].x)
+	_move(game, Vector2i.UP, session.cells[0].y - session.door_cell.y)
+	game.step(Session.DOOR_USE_SECONDS + Session.DOOR_OPEN_SECONDS + Session.DOOR_EXIT_SECONDS)
+	_check(session.phase == Session.Phase.WON and session.cells[0] == session.door_cell,
+		"Charlie completes Level 2 by reaching the open exit.")
+	await process_frame
+	var overlay := game._run_result.get_rect()
+	var center_offset := (overlay.get_center() - game.get_viewport_rect().get_center()).abs()
+	_check(game._run_result.visible and game._result_art.texture == Game.YOU_WIN_TITLE
+		and not game._next_level.is_visible_in_tree()
+		and center_offset.x <= 0.5 and center_offset.y <= 0.5,
+		"The final level's win panel centers in the viewport without a Next Level button.")
+	var restart := InputEventKey.new()
+	restart.physical_keycode = KEY_R
+	restart.pressed = true
+	root.push_input(restart)
+	_check(session.phase == Session.Phase.READY and not game._run_result.visible and game._status.visible,
+		"R dismisses the win panel and restores the ready HUD.")
+	if not _failed:
+		print("PASS: level selection, scrolling camera, chasm collision and Vortex Pass completion.")
 
 
 func _move(game: Game, direction: Vector2i, tiles: int) -> void:

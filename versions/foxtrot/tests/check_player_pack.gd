@@ -32,7 +32,17 @@ func _run() -> void:
 	var saved_choice := choices.get_child(Bandanas.saved_index()) as Button
 	_check(choices.get_child_count() == Bandanas.COLORS.size() and saved_choice.button_pressed,
 		"The landing must preselect the saved bandana and offer the full palette.")
+	(current_scene.get_node("%Next") as Button).pressed.emit()
+	await scene_changed
+	_check(current_scene.scene_file_path == SceneFlow.LEVEL_SELECT, "Next opens the packaged level selector.")
 	(current_scene.get_node("%Play") as Button).pressed.emit()
+	await scene_changed
+	var sluice := current_scene as Game
+	_check(sluice != null and sluice.scene_file_path == SceneFlow.PLAYER_SCENE
+		and sluice.session.board_size == Vector2i(11, 11) and sluice.upright_portals
+		and sluice.get_node_or_null("Board/CourtExit/Key") != null,
+		"The player pack opens the 11 × 11 Sluice level with arches and a key.")
+	change_scene_to_file("res://game/sluice/play/sluice_board.tscn")
 	await scene_changed
 	var game := current_scene as Game
 	if game == null:
@@ -91,7 +101,7 @@ func _run() -> void:
 	_check(grown_pattern == short_pattern, "The bite must preserve the rendered diamond spacing and phase behind the head.")
 
 	# Fix the next fruit away from the test path after checking random placement.
-	session.fruit = Vector2i(6, 2)
+	session.fruit = Vector2i(7, 2)
 	var head := snake.get_node("Outline/Head") as Sprite2D
 	var bandana := snake.get_node("BandanaOutline/Bandana") as Sprite2D
 	var before_turn := session.head_station()

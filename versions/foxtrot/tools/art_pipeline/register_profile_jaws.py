@@ -7,6 +7,7 @@ from shutil import copyfile
 from PIL import Image, ImageChops, ImageDraw
 
 from register_layered_heads import OUTPUT as SOURCE, ROOT
+from retouch_sluice_muzzle import IDLE_NOSTRILS, accent_nostrils, retouch_cream
 
 
 OUTPUT = ROOT / "game/sluice/art/heads"
@@ -49,6 +50,9 @@ def main():
         ImageDraw.Draw(cut).polygon([*edge, (edge[-1][0], skin.height - 1),
                                      (edge[0][0], skin.height - 1)], fill=255)
         skin.putalpha(ImageChops.subtract(skin.getchannel("A"), cut))
+        facing = path.stem.removesuffix("-skin")
+        retouch_cream(skin, facing)
+        accent_nostrils(skin, IDLE_NOSTRILS.get(facing, ()))
         skin.save(OUTPUT / path.name)
 
 

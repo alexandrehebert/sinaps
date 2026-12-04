@@ -1,31 +1,10 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=3 format=3]
 
-[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_game.tscn" id="1"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v1/key-pickup.png" id="2"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v1/door-locked.png" id="3"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v1/door-open.png" id="4"]
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
 
 [node name="FoxtrotLargeMap" instance=ExtResource("1")]
 large_map = true
 upright_portals = false
 
-[node name="CourtExit" type="Node2D" parent="Board" index="5"]
-
-[node name="Key" type="Sprite2D" parent="Board/CourtExit"]
-texture = ExtResource("2")
-centered = false
-offset = Vector2(-22, -11)
-
-[node name="Door" type="Node2D" parent="Board/CourtExit"]
-scale = Vector2(0.72, 0.72)
-
-[node name="Locked" type="Sprite2D" parent="Board/CourtExit/Door"]
-texture = ExtResource("3")
-centered = false
-offset = Vector2(-88, -128)
-
-[node name="Open" type="Sprite2D" parent="Board/CourtExit/Door"]
-visible = false
-texture = ExtResource("4")
-centered = false
-offset = Vector2(-88, -128)
+[node name="CourtExit" parent="Board" index="5" instance=ExtResource("2")]

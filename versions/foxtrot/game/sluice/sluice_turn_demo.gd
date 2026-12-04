@@ -282,7 +282,7 @@ func floor_texture() -> Texture2D:
 
 
 func floor_image() -> Image:
-	return _board.get_image()
+	return _board.get_image().get_region(Rect2i(Vector2i.ZERO, PANEL_SIZE))
 
 
 func up_reference_name() -> String:
@@ -294,7 +294,8 @@ func reference_facing(target: Layout.View) -> String:
 
 
 func _draw_play() -> void:
-	draw_texture(_board, Vector2(PLAY_ORIGIN))
+	draw_texture_rect_region(_board, Rect2(Vector2(PLAY_ORIGIN), Vector2(PANEL_SIZE)),
+		Rect2(Vector2.ZERO, Vector2(PANEL_SIZE)))
 	_label(Vector2(142, 29), "Bandana", 15)
 	_label(Vector2(PLAY_ORIGIN.x, 30), "%s · native 1×" % Routes.title(Routes.ROUTES[route]), 19)
 	var play_key: String = Steering.ARROWS[renderer.exit_facing()]

@@ -23,9 +23,8 @@ func _init(route: Routes.Id, texture_loader: Callable) -> void:
 	_facings = Routes.ROUTES[route].facings
 	for facing in [_facings[0], _facings[2]]:
 		if facing == "up":
-			for layer in ["artwork", "sprite"]:
+			for layer in ["floor-shadow", "sprite"]:
 				_paint["up-" + layer] = texture_loader.call(ART + up_reference_name() + "-" + layer + ".png")
-			_paint["up-floor-shadow"] = texture_loader.call(ART + up_reference_name() + "-floor-shadow.png")
 			continue
 		for layer in ["reference", "grid-body", "grid-shadow", "head"]:
 			var key := "%s-%s" % [facing, layer]
@@ -52,20 +51,20 @@ func up_reference_name() -> String:
 
 func draw_comparison(canvas: CanvasItem, view: Layout.View, live: bool) -> void:
 	if reference_facing(view) == "up":
-		canvas.draw_texture(_paint["up-artwork"], Vector2(COMPARISON_LEFT))
-		canvas.draw_texture(_board, Vector2(COMPARISON_RIGHT))
+		_draw_floor(canvas, COMPARISON_LEFT)
+		_draw_up_pose(canvas, COMPARISON_LEFT)
+		_draw_floor(canvas, COMPARISON_RIGHT)
 		if not live:
-			canvas.draw_texture(_paint["up-floor-shadow"], Vector2(COMPARISON_RIGHT))
-			canvas.draw_texture(_paint["up-sprite"], Vector2(COMPARISON_RIGHT))
+			_draw_up_pose(canvas, COMPARISON_RIGHT)
 		var reference_label := "Up · derived artwork at 1×" if up_reference_name() == "up-east-lane" else "Up · approved artwork at 1×"
 		_label(canvas, Vector2(COMPARISON_LEFT.x, 30), reference_label, 19)
 	else:
 		var facing := reference_facing(view)
 		var offset := Vector2(Layout.reference_offset(facing))
-		canvas.draw_texture(_board, Vector2(COMPARISON_LEFT))
+		_draw_floor(canvas, COMPARISON_LEFT)
 		canvas.draw_texture(_paint[facing + "-grid-shadow"], Vector2(COMPARISON_LEFT) + offset)
 		canvas.draw_texture(_paint[("entry" if view == View.ENTRY else "exit") + "-grid-reference"], Vector2(COMPARISON_LEFT))
-		canvas.draw_texture(_board, Vector2(COMPARISON_RIGHT))
+		_draw_floor(canvas, COMPARISON_RIGHT)
 		if not live:
 			for layer in ["grid-shadow", "grid-body", "head"]:
 				canvas.draw_texture(_paint[facing + "-" + layer], Vector2(COMPARISON_RIGHT) + offset)
@@ -75,6 +74,16 @@ func draw_comparison(canvas: CanvasItem, view: Layout.View, live: bool) -> void:
 	var render_label := "Godot · aligned live renderer at 1×" if live else "Godot · static source layers at 1×"
 	_label(canvas, Vector2(COMPARISON_RIGHT.x, 30), render_label, 19)
 	_label(canvas, Vector2(754, 566), "1 %s   2 %s   3 Live / Static   P Play" % [_facings[0].capitalize(), _facings[2].capitalize()], 15)
+
+
+func _draw_up_pose(canvas: CanvasItem, at: Vector2i) -> void:
+	canvas.draw_texture(_paint["up-floor-shadow"], Vector2(at))
+	canvas.draw_texture(_paint["up-sprite"], Vector2(at))
+
+
+func _draw_floor(canvas: CanvasItem, at: Vector2i) -> void:
+	canvas.draw_texture_rect_region(_board, Rect2(Vector2(at), Vector2(PANEL_SIZE)),
+		Rect2(Vector2.ZERO, Vector2(PANEL_SIZE)))
 
 
 func _label(canvas: CanvasItem, at: Vector2, value: String, size: int) -> void:

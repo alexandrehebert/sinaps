@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/key-pickup.png" id="1"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-locked.png" id="2"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-open.png" id="3"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-opening.png" id="4"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/key-in-lock.png" id="5"]
+[ext_resource type="Script" path="res://game/sluice/play/sluice_door_dust.gd" id="6"]
+
+[node name="CourtExit" type="Node2D"]
+
+[node name="Key" type="Sprite2D" parent="."]
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-68, -94)
+
+[node name="Door" type="Node2D" parent="."]
+
+[node name="Locked" type="Sprite2D" parent="Door"]
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-68, -94)
+
+[node name="Open" type="Sprite2D" parent="Door"]
+visible = false
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-68, -94)
+
+[node name="Opening" type="Sprite2D" parent="Door"]
+visible = false
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-68, -94)
+hframes = 8
+vframes = 2
+
+[node name="Keyhole" type="Marker2D" parent="Door"]
+position = Vector2(0, -24)
+
+[node name="InsertedKey" type="Sprite2D" parent="Door/Keyhole"]
+visible = false
+texture = ExtResource("5")
+centered = false
+vframes = 4
+
+[node name="Dust" type="Node2D" parent="Door"]
+script = ExtResource("6")

@@ -62,6 +62,12 @@ func configure(pose_atlas: Texture2D, full_paint_shader: Shader = FULL_ART_SHADE
 	_skin.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_skin.material = skin_material
 	add_child(_skin)
+
+
+func _refresh_indices() -> void:
+	if _indices.size() == sample_count * 6:
+		return
+	_indices.clear()
 	for index in range(sample_count):
 		var vertex := index * 2
 		_indices.append_array(PackedInt32Array(
@@ -90,6 +96,14 @@ func _texture_bend_angle(_station: float) -> float:
 func _neck_edge_offsets(_behind: float, _head: Vector2, _head_direction: Vector2,
 		_section_direction: Vector2, _edges_y: Vector2) -> Vector2:
 	return Vector2.ZERO
+
+func _section_pull(_anchor: Vector2) -> Vector2:
+	return Vector2.ZERO
+
+
+static func _pull_edge(edge: Vector2, center: Vector2, pull: Vector2, axis: Vector2) -> Vector2:
+	return edge + pull * maxf(0.0, (edge - center).dot(axis))
+
 
 func _outer_edge(_cursor: float, _section: float, edge: Vector2) -> Vector2:
 	return edge
@@ -124,6 +138,7 @@ func _behind_portal(_station: float, _point: Vector2) -> bool:
 
 func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		approach_edges := PackedVector2Array()) -> Dictionary:
+	_refresh_indices()
 	var length := _body_length()
 	var cursor := _travel_distance(progress)
 	var tail_cursor := cursor - length
@@ -218,8 +233,11 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 			direction, Vector2(first_edge.y, second_edge.y))
 		first_edge.y += edge_offsets.x
 		second_edge.y += edge_offsets.y
-		vertices.append(_outer_edge(cursor, station, first_edge))
-		vertices.append(second_edge)
+		var pull := _section_pull(rail_center)
+		var pull_axis := pull.normalized()
+		first_edge = _outer_edge(cursor, station, first_edge)
+		vertices.append(_pull_edge(first_edge, skin_center, pull, pull_axis))
+		vertices.append(_pull_edge(second_edge, skin_center, pull, pull_axis))
 		orientations.append(orientation)
 		orientations.append(orientation)
 		ground_depths.append(rail_center.y)
@@ -229,6 +247,8 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		var shadow_width := normal * (half_width + horizontal_shadow_outset * taper * absf(direction.x)) * width_scale
 		var left := shadow_center - shadow_width - normal * outset.x
 		var right := shadow_center + shadow_width + normal * outset.y
+		left = _pull_edge(left, shadow_center, pull, pull_axis)
+		right = _pull_edge(right, shadow_center, pull, pull_axis)
 		left.y = maxf(left.y, floor_y)
 		right.y = maxf(right.y, floor_y)
 		shadow_left.append(left)
@@ -336,7 +356,9 @@ func _seat_neck(vertices: PackedVector2Array, seat: Rect2, profile_weight: float
 	# can enter the head without crossing.
 	var reach := clampf(42.0 + 1.35 * correction.length(), 48.0, 95.0)
 	var section_spacing := _body_length() / sample_count
-	for section in range(ceili(reach / section_spacing), -1, -1):
+	# During the door exit the remaining trail can be shorter than the collar.
+	var last_section := mini(sample_count, ceili(reach / section_spacing)) if section_spacing > 0.0 else 0
+	for section in range(last_section, -1, -1):
 		var behind := float(section) * section_spacing
 		var weight := 1.0 - smoothstep(14.0, reach, behind)
 		var edge := end - section * 2
@@ -352,7 +374,7 @@ func _seat_neck(vertices: PackedVector2Array, seat: Rect2, profile_weight: float
 		vertices[edge] += offset
 		vertices[edge + 1] += offset
 
-	if round_weight > 0.0:
+	if round_weight > 0.0 and section_spacing > 0.0:
 		_round_profile_neck(vertices, round_weight, section_spacing)
 
 	# The exposed cross-sections retain their measured width. Only the final
@@ -367,9 +389,9 @@ func _round_profile_neck(vertices: PackedVector2Array, profile_weight: float, sp
 	# Turn the cross-sections with the rise so the two contours round off
 	# together. Rotate around each midpoint to retain the painted width.
 	var end := vertices.size() - 2
-	for section in range(ceili(52.0 / spacing), -1, -1):
+	for section in range(mini(sample_count, ceili(52.0 / spacing)), -1, -1):
 		var edge := end - section * 2
-		var rear := edge - 4
+		var rear := maxi(0, edge - 4)
 		var front := mini(edge + 4, end)
 		var tangent := vertices[front] + vertices[front + 1] - vertices[rear] - vertices[rear + 1]
 		if tangent.length_squared() < 0.001:

@@ -1,6 +1,7 @@
 extends Node2D
 ## Native-pixel bite splashes and score feedback on the same clock as Game.
 
+const Session := preload("res://game/sluice/play/sluice_session.gd")
 const SPLASHES := preload("res://game/sluice/art/sluice-forage-splashes.png")
 const STAMP_SIZE := Vector2(16, 16)
 const SPLASH_SECONDS := 0.25
@@ -28,14 +29,16 @@ class Burst:
 
 var _bursts: Array[Burst] = []
 var _score: Label
+var _session: Session
 var _score_color: Color
 var _score_time := 0.0
 
 @onready var _clip: Control = get_parent()
 
 
-func setup(score: Label) -> void:
+func setup(score: Label, session: Session) -> void:
 	_score = score
+	_session = session
 	_score_color = score.get_theme_color(&"font_color")
 
 
@@ -81,6 +84,8 @@ func _draw() -> void:
 		# Draw the largest piece last while the silhouettes still overlap.
 		for index in range(STAMP_TRAVEL.size() - 1, -1, -1):
 			var offset := STAMP_TRAVEL[index].rotated(burst.angle) * travel + fall
-			var top_left := (burst.center + offset - STAMP_SIZE * 0.5).round()
+			var center := (burst.center + offset).round()
+			draw_set_transform_matrix(_session.portal_stretch_about(center))
+			var top_left := center - STAMP_SIZE * 0.5
 			var source := Rect2(Vector2(STAMP_COLUMNS[index], burst.item) * STAMP_SIZE, STAMP_SIZE)
 			draw_texture_rect_region(SPLASHES, Rect2(top_left, STAMP_SIZE), source, tint)
