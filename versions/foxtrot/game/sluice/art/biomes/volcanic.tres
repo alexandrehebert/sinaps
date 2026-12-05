@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c2a5680jjcmyr" path="res://game/sluice/art/biomes/volcanic-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bx8uwm0xdh2cn" path="res://game/sluice/art/biomes/volcanic-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bu5eeeeljk25b" path="res://game/sluice/art/biomes/volcanic-surround.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://borkcgo3ffymf" path="res://game/sluice/art/biomes/volcanic-exit-shadow.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://x0tf1h05ycxs" path="res://game/sluice/art/biomes/volcanic-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://c7g1a6uk4pe0v" path="res://game/sluice/art/biomes/volcanic-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dpqf1n21bmvgy" path="res://game/sluice/art/biomes/volcanic-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://ci1n5sia3j522" path="res://game/sluice/art/biomes/volcanic-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://bdctj7yydmhi3" path="res://game/sluice/art/biomes/volcanic-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dtualx4728eia" path="res://game/sluice/art/biomes/volcanic-open.png" id="11"]
+
+[resource]
+script = ExtResource("1")
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+surround_texture = ExtResource("4")
+exit_shadow = ExtResource("5")
+exit_glow = ExtResource("6")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+vortex_art = 3
+floor_light = Color(0.64, 0.42, 0.4, 1)
+edge_shadow = Color(0.39, 0.28, 0.3, 1)
+edge_light = Color(0.66, 0.43, 0.37, 1)

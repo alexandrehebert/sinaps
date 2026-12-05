@@ -12,8 +12,12 @@
       68,
       94
     ],
-    "floor_inset": 18
+    "floor_inset": 23
   },
+  "monument_anchor": [
+    93,
+    120
+  ],
   "carry": {
     "right": {
       "top_left": [

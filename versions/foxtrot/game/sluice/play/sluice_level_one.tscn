@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
 
 [node name="FoxtrotSluice" instance=ExtResource("1")]
+extra_board_padding = Vector2i(72, 106)
 metadata/sluice_level = true
 
 [node name="CourtExit" parent="Board" index="5" instance=ExtResource("2")]

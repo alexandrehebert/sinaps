@@ -5,15 +5,15 @@ from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 from sluice_key_exit_drawings import (
-    ANCHOR, DOOR_OPENING, INNER_INK, SIZE, Cel, door_paving, door_shutter, exit_door,
-    key as draw_key, key_bow_paint, key_from_above,
+    ANCHOR, DOOR_FLOOR_INSET, DOOR_OPENING, INNER_INK, MONUMENT_ANCHOR, SIZE, Cel, door_paving, door_shutter,
+    exit_door, exit_monument, exit_passage, key as draw_key, key_bow_paint, key_from_above,
+    monument_light,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME_ART = ROOT / "game/sluice/art"
 OUTPUT = GAME_ART / "key-exit-v2"
 REVIEW = ROOT / "art/review/sluice-key-exit-v2"
-DOOR_FLOOR_INSET = 18
 # Position of the closed mouth and the clockwise blade angle in each registered cel.
 CARRY = {
     "right": ((133, 64), 0),
@@ -87,28 +87,96 @@ def open_door_cover(door):
     return mask
 
 
-def door_frames():
+def door_frames(keyhole=True):
     arch = Cel()
     exit_door(arch)
     opened = arch.finish()
     x, y = ANCHOR
     opened.paste((0, 0, 0, 0), (x - 31, y - 4, x + 31, SIZE[1]))
+    opened.alpha_composite(exit_passage())
     shutter = Cel()
-    door_shutter(shutter)
+    door_shutter(shutter, keyhole=keyhole)
     aperture = Image.new("L", SIZE)
     ImageDraw.Draw(aperture).polygon([(x + ANCHOR[0], y + ANCHOR[1]) for x, y in DOOR_OPENING], fill=255)
     positions = [(0, 0), (-2, 0), (2, -1), (-1, 0), (0, 0)]
-    positions.extend((0, -lift) for lift in (2, 6, 13, 21, 29, 38, 47, 55, 61, 65, 67))
+    positions.extend((0, -lift) for lift in (2, 6, 13, 21, 29, 38, 47, 55, 61, 66, 70))
     columns = 8
     sheet = Image.new("RGBA", (SIZE[0] * columns, SIZE[1] * 2))
+    shutter_shadow = Image.new("L", sheet.size)
     frames = []
     for index, position in enumerate(positions):
         panel = at(shutter.paint, SIZE, position)
         panel.putalpha(ImageChops.multiply(panel.getchannel("A"), aperture))
         frame = Image.alpha_composite(opened, panel)
-        sheet.paste(frame, (index % columns * SIZE[0], index // columns * SIZE[1]))
+        offset = (index % columns * SIZE[0], index // columns * SIZE[1])
+        sheet.paste(frame, offset)
+        shutter_shadow.paste(panel.getchannel("A"), offset)
         frames.append(frame)
+    if keyhole:
+        save_shadow("shutter", shutter_shadow)
     return frames[0], opened, sheet
+
+
+def save_keyless_door():
+    closed, _, opening = door_frames(keyhole=False)
+    closed.save(OUTPUT / "door-keyless-closed.png", optimize=True)
+    opening.save(OUTPUT / "door-keyless-opening.png", optimize=True)
+
+
+def save_shadow(name, alpha):
+    image = Image.new("RGBA", alpha.size, "white")
+    image.putalpha(alpha)
+    image.save(OUTPUT / f"door-{name}-shadow.png", optimize=True)
+
+
+def save_monument_shadow(monument):
+    arch = Cel()
+    exit_door(arch)
+    alpha = monument.getchannel("A")
+    offset = tuple(center - anchor for center, anchor in zip(MONUMENT_ANCHOR, ANCHOR))
+    mask = Image.new("L", alpha.size)
+    mask.paste(arch.finish().getchannel("A"), offset)
+    alpha = ImageChops.lighter(alpha, mask)
+    x, y = MONUMENT_ANCHOR
+    ImageDraw.Draw(alpha).polygon([(x + px, y + py) for px, py in DOOR_OPENING], fill=0)
+    save_shadow("monument", alpha)
+
+
+def save_exit_glow():
+    lamps = Cel()
+    for x in (-34, 34):
+        lamps.rect((255, 196, 108, 188), x - 1, -22, x + 1, -17)
+        lamps.rect((255, 230, 170, 235), x, -22, x, -18)
+    passage = Cel()
+    passage.poly((255, 198, 118, 114), (-6, -51), (-1, -55), (3, -54),
+                 (7, -50), (7, -33), (-7, -33))
+    passage.poly((255, 176, 97, 48), (-5, -32), (5, -32), (23, 11),
+                 (16, 30), (-15, 30), (-23, 11))
+    disk, rays = monument_light()
+    for name, paint, radius, solid in (
+        ("lamps", lamps.paint, 3, True), ("passage", passage.paint, 5, False),
+        ("crown", disk, 5, True), ("rays", rays, 4, True),
+    ):
+        tintable = name in ("crown", "rays")
+        glow = Image.new("RGBA", paint.size, "white" if tintable else "#ffb76c")
+        glow.putalpha(paint.getchannel("A").filter(ImageFilter.GaussianBlur(radius)))
+        if solid:
+            if tintable:
+                core = Image.new("RGBA", paint.size, "white")
+                core.putalpha(paint.getchannel("A"))
+                paint = core
+            glow.alpha_composite(paint)
+        glow.save(OUTPUT / f"door-{name}-glow.png", optimize=True)
+    warning = Image.new("RGBA", (21, 21))
+    draw = ImageDraw.Draw(warning)
+    draw.polygon(((1, 10), (10, 1), (19, 10), (10, 19)), fill="#74322f")
+    draw.polygon(((3, 10), (10, 3), (17, 10), (10, 17)), fill="#ee5544")
+    draw.line(((4, 9), (10, 3), (15, 8)), fill="#ff9c72", width=2)
+    draw.rectangle((7, 6, 13, 11), fill="#8a2826")
+    draw.rectangle((8, 11, 12, 15), fill="#8a2826")
+    draw.rectangle((8, 7, 12, 10), fill="#ffb18b")
+    draw.rectangle((9, 10, 11, 14), fill="#ff805e")
+    warning.save(OUTPUT / "door-lock-warning.png", optimize=True)
 
 
 def carry_overlay(key, head, grip, angle, rear_facing):
@@ -153,7 +221,7 @@ def carry_overlay(key, head, grip, angle, rear_facing):
     return contact, origin
 
 
-def preview(key, doors, paving, carry):
+def preview(key, doors, monument, paving, carry):
     board = load(GAME_ART / "board.png")
     font = ImageFont.load_default(size=14)
     panel = Image.new("RGB", (520, 218 + 4 * 122), "#30231f")
@@ -163,6 +231,8 @@ def preview(key, doors, paving, carry):
     for index, (door, label) in enumerate(zip(doors, ("Locked", "Open"))):
         tile = board.crop((0, 0, 245, 158))
         tile.alpha_composite(paving, (122 - 93, 94 - 31))
+        tile.alpha_composite(monument,
+                             (122 - MONUMENT_ANCHOR[0], 94 + DOOR_FLOOR_INSET - MONUMENT_ANCHOR[1]))
         tile.alpha_composite(door, (122 - ANCHOR[0], 94 + DOOR_FLOOR_INSET - ANCHOR[1]))
         x = 10 + 255 * index
         panel.paste(tile, (x, 29))
@@ -198,7 +268,12 @@ def main():
     locked.save(OUTPUT / "door-locked.png", optimize=True)
     opened.save(OUTPUT / "door-open.png", optimize=True)
     opening.save(OUTPUT / "door-opening.png", optimize=True)
+    save_keyless_door()
+    monument = exit_monument()
+    monument.save(OUTPUT / "door-monument.png", optimize=True)
+    save_monument_shadow(monument)
     open_door_cover(opened).save(OUTPUT / "door-open-cover.png", optimize=True)
+    save_exit_glow()
     paving = door_paving()
     paving.save(OUTPUT / "door-paving.png", optimize=True)
 
@@ -221,6 +296,7 @@ def main():
     manifest = {
         "pickup_anchor": ANCHOR,
         "door": {"canvas": SIZE, "anchor": ANCHOR, "floor_inset": DOOR_FLOOR_INSET},
+        "monument_anchor": MONUMENT_ANCHOR,
         "carry": placements,
     }
     (OUTPUT / "placement.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -237,7 +313,7 @@ def main():
         lines.append(f'\t"{facing}": [preload(CARRY + "{facing}.png"), Vector2({x}, {y})],')
     lines.append("}")
     (ROOT / "game/sluice/play/sluice_key_art.gd").write_text("\n".join(lines) + "\n")
-    preview(pickup, (locked, opened), paving, carry)
+    preview(pickup, (locked, opened), monument, paving, carry)
 
 
 if __name__ == "__main__":

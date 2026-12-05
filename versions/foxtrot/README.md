@@ -28,25 +28,44 @@ Collect fruit to score and grow. Hitting the wall or your body brings up
 **Game Over** with the cause of the crash. Filling the board wins. Click, tap,
 or press **R** after the run ends to play again.
 
-In **Level 1 · Sluice** (11 × 11), the upright arches sit halfway up the left and right sides.
-Enter the blue arch from below or either side to emerge facing down from the
-orange arch. Collect the key at the bottom center and approach the exit at the
-top center from below. Hitting either side or the back of the door ends the run.
+The level selector lists four levels. After clearing any of the first three,
+choose **Next Level** to continue with the same bandana. Their exits sit
+just beyond the north edge, centered on the board or destination platform.
 
-**Level 2 · Vortex Pass** is a 36 × 7 horizontal corridor. The camera follows
-Charlie between the two banks. Follow the stone floor arrows east to the blue
-vortex, then on to the key and exit. Charlie grabs the key in his mouth and carries it teeth-first
+1. **First Bites** starts with food on three marked floor tiles.
+   Eat all three in any order to lift the keyless exit shutter.
+   Enter the open door from below.
+2. **The Key** has one key on the floor. Pick it up and carry it to the exit.
+3. **Portal Crossing** puts the key and exit on the far side of a gap. Take the
+   blue floor portal to reach that platform, then collect the key and use the door.
+4. **Vortex Riff** is the existing 36 × 7 corridor. The camera follows Charlie
+   along the stone arrows to the blue vortex, then to the key and exit.
+
+The four levels take place in Forest, Desert, Snow, and Volcanic biomes,
+respectively. A timber arch, sandstone gate, ice crown, and basalt arch
+match the terrain and scenery around each level.
+
+Charlie grabs the key in his mouth and carries it teeth-first
 as he turns. While carrying it, Charlie crushes food into scattered pixels.
-Startled insects flee and fade out. These encounters advance the forage cycle without adding points
-or length. Steer into the locked door and Charlie pulls back, hops forward
-to insert the key, then jiggles it and jumps through the open doorway.
-The amber vortex
-can take Charlie back across.
+Startled insects flee and fade out. In Vortex Riff each spawn rolls a random
+forage type. Encounters while carrying the key
+spawn a new pickup without adding points or length. Steer into the locked door
+and Charlie pulls back, hops forward to insert the key, then jiggles it and
+jumps through the open doorway.
 
-On the floor-vortex boards, both pools stay open during approaches and
-crossings. Enter either pool from any steering direction. The current
-stretches Charlie and nearby props toward the vortex while their anchors
-stay in place, and food stays clear of portal tiles. Charlie follows the
+Enter the blue floor vortex from any steering direction to emerge from amber.
+When Charlie approaches the amber exit on foot, it contracts to a ring of
+embers he can walk across. It reopens once Charlie and his tail move away,
+and stays open throughout a crossing from blue. Enable **Bidirectional Vortices**
+on the game scene to make both pools usable as entrances, as in the compact
+floor-vortex playtest.
+Portal Crossing uses snowstorms with blue and red cores and leaves a ring of
+frost when the outlet closes. Vortex Riff uses molten vents rimmed with
+fractured basalt. The Desert biome also has a windblown sand pair for levels
+that use floor vortices.
+
+The current stretches Charlie and nearby props toward the vortex while their
+anchors stay in place, and food stays clear of portal tiles. Charlie follows the
 whirl, breaks into pixels at the center, and reassembles at the other pool.
 Choose a direction during the dive to steer out. Turns buffered after
 Charlie surfaces apply on the next tile.
@@ -61,10 +80,10 @@ previously selected turn demo.
 Choose **Play upright portals** in Debug to play the large board with
 the frameless blue and orange arches. Enter the blue portal from below or either side to
 emerge southbound from orange. **F1** returns to the selected turn demo.
-**Game → Next → Sluice → Play** uses the same arches on the 11 × 11 level.
+The [standalone Sluice court](game/sluice/play/sluice_game.tscn) uses the same arches on the 11 × 11 board.
 **Play large map** switches the Debug workspace to the floor-portal board.
 The [compact playtest launcher](tools/Launch-compact-portal-playtest.command)
-opens Level 1 · Sluice directly.
+opens the standalone Sluice court directly.
 
 The [Debug workspace](debug/sluice/sluice_debug.tscn) opens with a large preview
 on the left and a scrollable inspector on the right. It starts on
@@ -218,16 +237,25 @@ for mechanism artwork and reviews.
 - `art/source/` and `art/review/` retain original inputs, prompts, and review evidence.
 - The [mechanism archive](archive/mechanisms/README.md) holds earlier artwork and galleries for historical review.
 
-The live boards share the repeating floor baked from the accepted Down → Left
+Debug and the standalone court use the repeating floor baked from the accepted Down → Left
 floor painting. The [floor preparation script](tools/art_pipeline/prepare_sluice_repeating_floor.gd)
 keeps the painted grout and moss together at the 62-pixel gameplay pitch.
 Run it with the Foxtrot launcher and `--headless --script res://tools/art_pipeline/prepare_sluice_repeating_floor.gd`
 after editing the source floor.
 
+The [biome art script](tools/art_pipeline/prepare_sluice_biomes.gd) bakes the
+campaign floors, perimeter scenery, exit frames, shutters, shadows, and crest
+glows at the same gameplay pitch.
+Run it with the Foxtrot launcher and
+`--headless --script res://tools/art_pipeline/prepare_sluice_biomes.gd`
+to rebuild the textures.
+
 The **Foxtrot Player** export opens the [bandana selector](game/startup/bandana/bandana_landing.tscn)
 followed by the [level selector](game/startup/bandana/level_select.tscn).
-Choose [Sluice](game/sluice/play/sluice_level_one.tscn) or
-[Vortex Pass](game/sluice/play/sluice_vortex_pass.tscn).
+Choose [First Bites](game/sluice/play/sluice_first_bites.tscn),
+[The Key](game/sluice/play/sluice_key_level.tscn),
+[Portal Crossing](game/sluice/play/sluice_portal_crossing.tscn), or
+[Vortex Riff](game/sluice/play/sluice_vortex_pass.tscn).
 The package excludes Debug, the eight turn demos, archive scenes, and art-production
 content. Build a PCK from the repository root with Godot 4.6.
 

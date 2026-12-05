@@ -5,17 +5,21 @@
 **F5** opens [Debug](debug/sluice/sluice_debug.tscn) with eight isolated
 turn demos. **Game** opens the [bandana selector](game/startup/bandana/bandana_landing.tscn),
 which also serves as the player package entry point. Select **Next** to open the
-[level selector](game/startup/bandana/level_select.tscn). Choose [Sluice](game/sluice/play/sluice_level_one.tscn)
-or [Vortex Pass](game/sluice/play/sluice_vortex_pass.tscn), then press **Play**. The player steers one
-snake through successive turns, collects fruit, and restarts in place after a
-collision. **F1** returns from a development game to the selected Debug demo.
-Use the [native comparison procedure](README.md#capture-and-review-the-current-artwork)
+[level selector](game/startup/bandana/level_select.tscn). Play
+[First Bites](game/sluice/play/sluice_first_bites.tscn) to open a keyless exit
+by eating the food on all three marked tiles. [The Key](game/sluice/play/sluice_key_level.tscn)
+introduces key pickup and the keyed exit.
+[Portal Crossing](game/sluice/play/sluice_portal_crossing.tscn) puts the key
+and exit on a platform reached through a floor portal.
+[Vortex Riff](game/sluice/play/sluice_vortex_pass.tscn) finishes the sequence
+with the 36 × 7 scrolling corridor and stone-arrow route across the chasm.
+**Next Level** continues the sequence after a win. **F1** returns from a
+development game to the selected Debug demo. Use the
+[native comparison procedure](README.md#capture-and-review-the-current-artwork)
 to review changes to the individual turns.
 
-Sluice is an 11 × 11 board with upright portals at mid-left and mid-right,
-a key at bottom center and an exit at top center. Vortex Pass scrolls with
-Charlie along a 36 × 7 horizontal corridor. Stone arrow inlays mark the route
-to the blue floor vortex, then to the key and exit across the chasm.
+The standalone [Sluice court](game/sluice/play/sluice_game.tscn) is an 11 × 11
+board with upright portals, a key at bottom center and an exit at top center.
 
 Debug also opens the playable 11 × 8 floor-pool map through **Play large map** or **F2**.
 Charlie carries the key teeth-first in his mouth. At the locked door he pauses

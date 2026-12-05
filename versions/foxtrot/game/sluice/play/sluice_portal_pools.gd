@@ -2,6 +2,12 @@ extends Node2D
 ## Animates the painted floor openings on the game clock.
 
 const REVERSAL_SECONDS := 0.28
+const Biome := preload("res://game/sluice/play/sluice_biome.gd")
+const CORE_COLORS := {
+	Biome.VortexArt.SNOW: [Color("#1673ed"), Color("#da3452")],
+	Biome.VortexArt.SAND: [Color("#455f65"), Color("#8e402d")],
+	Biome.VortexArt.VOLCANIC: [Color("#25a8f0"), Color("#ed481d")],
+}
 
 @onready var blue: Sprite2D = $Blue
 @onready var amber: Sprite2D = $Amber
@@ -15,6 +21,14 @@ func _ready() -> void:
 	animate(0.0)
 
 
+func use_art(art: Biome.VortexArt) -> void:
+	var palette: Array = CORE_COLORS[art]
+	blue.material.set_shader_parameter(&"vortex_art", art)
+	blue.material.set_shader_parameter(&"core_color", palette[0])
+	amber.material.set_shader_parameter(&"vortex_art", art)
+	amber.material.set_shader_parameter(&"core_color", palette[1])
+
+
 func bind_floor(floor_material: ShaderMaterial, cell_size: float) -> void:
 	_floor = floor_material
 	_floor.set_shader_parameter(&"floor_vortices", true)
@@ -22,6 +36,12 @@ func bind_floor(floor_material: ShaderMaterial, cell_size: float) -> void:
 	var amber_tiles := amber.position / cell_size
 	_floor.set_shader_parameter(&"vortex_centers", Vector4(blue_tiles.x, blue_tiles.y, amber_tiles.x, amber_tiles.y))
 	animate(0.0)
+
+
+func set_exit_aperture(aperture: float) -> void:
+	amber.material.set_shader_parameter(&"aperture", aperture)
+	if _floor != null:
+		_floor.set_shader_parameter(&"vortex_exit_aperture", aperture)
 
 
 func animate(delta: float, contacts := Vector2.ZERO, approach := Vector2.ZERO,

@@ -4,4 +4,5 @@
 
 [node name="FoxtrotCompactPortalPlaytest" instance=ExtResource("1")]
 upright_portals = false
+bidirectional_vortices = true
 compact_portal_playtest = true

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://6qbqs8hnbn6m" path="res://game/sluice/art/biomes/forest-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cra3ko1s4ytdy" path="res://game/sluice/art/biomes/forest-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bgv2t80nynb8k" path="res://game/sluice/art/biomes/forest-surround.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dy31l4up6wbkx" path="res://game/sluice/art/biomes/forest-exit-shadow.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://w2h5u0kry0p8" path="res://game/sluice/art/biomes/forest-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://d4j0gwwpbxu0c" path="res://game/sluice/art/biomes/forest-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dt456ql5swm5k" path="res://game/sluice/art/biomes/forest-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://djjq7mmpmu1ok" path="res://game/sluice/art/biomes/forest-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://7ard1gkni2gm" path="res://game/sluice/art/biomes/forest-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dfgnljf15si03" path="res://game/sluice/art/biomes/forest-open.png" id="11"]
+
+[resource]
+script = ExtResource("1")
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+surround_texture = ExtResource("4")
+exit_shadow = ExtResource("5")
+exit_glow = ExtResource("6")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+floor_light = Color(0.69, 0.72, 0.43, 1)
+edge_shadow = Color(0.34, 0.4, 0.24, 1)
+edge_light = Color(0.57, 0.62, 0.37, 1)

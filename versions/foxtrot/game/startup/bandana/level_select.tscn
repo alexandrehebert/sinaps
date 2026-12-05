@@ -56,17 +56,29 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Sluice" type="Button" parent="Menu/Levels"]
-custom_minimum_size = Vector2(0, 104)
+[node name="FirstBites" type="Button" parent="Menu/Levels"]
+custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
-text = "1 · Sluice\n11 × 11"
+text = "1 · First Bites"
 
-[node name="VortexPass" type="Button" parent="Menu/Levels"]
-custom_minimum_size = Vector2(0, 104)
+[node name="TheKey" type="Button" parent="Menu/Levels"]
+custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
 theme_override_font_sizes/font_size = 23
-text = "2 · Vortex Pass\n36 × 7"
+text = "2 · The Key"
+
+[node name="PortalCrossing" type="Button" parent="Menu/Levels"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "3 · Portal Crossing"
+
+[node name="VortexRiff" type="Button" parent="Menu/Levels"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 23
+text = "4 · Vortex Riff"
 
 [node name="Actions" type="HBoxContainer" parent="Menu"]
 layout_mode = 2

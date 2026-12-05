@@ -1,8 +1,8 @@
 extends RefCounted
 ## One grid run and the continuous path left behind by its head.
 
-signal forage_collected(cell: Vector2i, direction: Vector2i, pickup_index: int)
-signal forage_disturbed(cell: Vector2i, direction: Vector2i, pickup_index: int)
+signal forage_collected(cell: Vector2i, direction: Vector2i, forage_type: int)
+signal forage_disturbed(cell: Vector2i, direction: Vector2i, forage_type: int)
 
 const Motion := preload("res://game/sluice/sluice_movement.gd")
 const BOARD_SIZE := Vector2i(8, 8)
@@ -23,6 +23,12 @@ const VORTEX_BLUE := Vector2i(13, 3)
 const VORTEX_AMBER := Vector2i(22, 3)
 const VORTEX_KEY := Vector2i(27, 5)
 const VORTEX_DOOR := Vector2i(33, 1)
+const INTRO_BOARD_SIZE := Vector2i(9, 8)
+const PORTAL_BOARD_SIZE := Vector2i(15, 7)
+const PORTAL_GAP := Vector2i(6, 8)
+const FIRST_BITES_FOOD := {Vector2i(6, 5): 0, Vector2i(6, 2): 1, Vector2i(2, 2): 2}
+const INSECT_FIRST := 12
+const FORAGE_TYPE_COUNT := 15
 const CELL_SIZE := Motion.CELL_SIZE
 const STEPS_PER_SECOND := 2.2
 const NO_FRUIT := Vector2i(-1, -1)
@@ -44,7 +50,8 @@ const UPRIGHT_STEP_SCALE := 2.6
 const UPRIGHT_DEPTH := 64.0
 const UPRIGHT_MOUTH_DEPTH := 56.0
 const MAX_BUFFERED_TURNS := 2
-const DOOR_FLOOR_INSET := 18.0
+# The stone feet extend eight pixels below the door's ground anchor.
+const DOOR_FLOOR_INSET := CELL_SIZE * 0.5 - 8.0
 # Stop the key at the lowered lock before the final approach continues.
 const DOOR_APPROACH_END := 0.42
 const DOOR_ALIGN_SECONDS := 0.18
@@ -55,6 +62,8 @@ const DOOR_HOP_CONTACT := 0.43
 const DOOR_EXIT_SECONDS := 0.84
 const DOOR_DARK_START := 22.0
 const DOOR_DARK_END := 53.0
+const DOOR_PULL_PIXELS := 11.0
+const DOOR_STRETCH_DEPTH := 36.0
 const DOOR_EXIT_DEPTH := 0.5 + (56.0 - DOOR_FLOOR_INSET) / CELL_SIZE
 # Leave room for the inside edge of the body on a late bend.
 const MIN_TURN_RADIUS := 18.0
@@ -64,6 +73,7 @@ const LATEST_WALL_TURN_PROGRESS := 0.65
 
 enum Phase { READY, RUNNING, PAUSED, LOST, WON, EXITING }
 enum Collision { NONE, WALL, TAIL, LOCKED_EXIT, EXIT_FRAME }
+enum IntroLevel { NONE, FORAGE, KEY, PORTAL }
 
 
 class RailSegment:
@@ -160,7 +170,12 @@ class PortalRail extends RailSegment:
 
 var upright_portals: bool
 var vortex_level: bool
+var bidirectional_vortices: bool
+var floor_exit_aperture := 1.0
 var sluice_level := false
+var intro_level: IntroLevel
+var has_portals := true
+var chasm := Vector2i.ZERO
 var board_size: Vector2i
 var blue_pool: Vector2i
 var amber_pool: Vector2i
@@ -173,6 +188,8 @@ var heading := Vector2i.RIGHT
 var phase := Phase.READY
 var collision := Collision.NONE
 var fruit := NO_FRUIT
+var placed_forage: Dictionary[Vector2i, int] = {}
+var forage_type := 0
 var score := 0
 var _forage_disturbances := 0
 
@@ -201,7 +218,10 @@ var _portal_breaks := PackedFloat64Array()
 
 
 func _init(large_map := false, stands_upright := false, use_vortex_level := false,
-		use_sluice_level := false) -> void:
+		use_sluice_level := false, allow_reverse_vortex := false,
+		intro := IntroLevel.NONE) -> void:
+	intro_level = intro
+	bidirectional_vortices = allow_reverse_vortex
 	vortex_level = use_vortex_level
 	upright_portals = stands_upright
 	board_size = LARGE_BOARD_SIZE if large_map else BOARD_SIZE
@@ -211,6 +231,7 @@ func _init(large_map := false, stands_upright := false, use_vortex_level := fals
 	door_cell = LARGE_DOOR if large_map else NO_FRUIT
 	if vortex_level:
 		board_size = VORTEX_BOARD_SIZE
+		chasm = Vector2i(CHASM_START, CHASM_END)
 		blue_pool = VORTEX_BLUE
 		amber_pool = VORTEX_AMBER
 		key_cell = VORTEX_KEY
@@ -224,10 +245,28 @@ func _init(large_map := false, stands_upright := false, use_vortex_level := fals
 		key_cell = SLUICE_KEY
 		door_cell = SLUICE_DOOR
 		_start_offset = Vector2i(1, 2)
+	match intro_level:
+		IntroLevel.FORAGE, IntroLevel.KEY:
+			board_size = INTRO_BOARD_SIZE
+			has_portals = false
+			@warning_ignore("integer_division")
+			door_cell = Vector2i(board_size.x / 2, -1)
+			if intro_level == IntroLevel.KEY:
+				key_cell = Vector2i(5, 5)
+		IntroLevel.PORTAL:
+			board_size = PORTAL_BOARD_SIZE
+			chasm = PORTAL_GAP
+			blue_pool = Vector2i(4, 3)
+			amber_pool = Vector2i(9, 3)
+			key_cell = Vector2i(11, 3)
+			@warning_ignore("integer_division")
+			door_cell = Vector2i((chasm.y + board_size.x) / 2, -1)
+			_start_offset = Vector2i(0, blue_pool.y - START_CELLS[0].y)
 	reset()
 
 
 func reset() -> void:
+	floor_exit_aperture = 1.0
 	cells.assign(START_CELLS)
 	for index in cells.size():
 		cells[index] += _start_offset
@@ -257,8 +296,11 @@ func reset() -> void:
 	for index in range(cells.size() - 1, 0, -1):
 		_rail.append(RailSegment.new(cell_center(cells[index]), heading, heading))
 	var first_fruit := FIRST_FRUIT + _start_offset
-	if allows_forage(first_fruit) and first_fruit != key_cell and not cells.has(first_fruit):
-		fruit = first_fruit
+	if intro_level == IntroLevel.FORAGE:
+		placed_forage.assign(FIRST_BITES_FOOD)
+	if intro_level == IntroLevel.NONE and allows_forage(first_fruit) \
+			and first_fruit != key_cell and not cells.has(first_fruit):
+		_spawn_forage(first_fruit)
 	else:
 		_place_fruit()
 
@@ -281,9 +323,9 @@ func steer(request: Vector2i) -> bool:
 			_plan_landing(crossing.destination, request, true)
 			return true
 		# Once the entrance is committed, the next key chooses the exit.
-		if (not _segment_active and _is_pool(cells[0])) or (
+		if (not _segment_active and _can_enter(cells[0], heading)) or (
 				_segment_active and crossing == null and _segment_progress > LATEST_TURN_PROGRESS
-				and _next_collision == Collision.NONE and _is_pool(_next_cell)):
+				and _next_collision == Collision.NONE and _can_enter(_next_cell, _next_heading)):
 			_turns.assign([request])
 			return true
 	var previous := _next_heading if _segment_active else heading
@@ -299,8 +341,8 @@ func steer(request: Vector2i) -> bool:
 		if previous == heading and request != heading and request != -heading \
 				and _segment_progress <= LATEST_WALL_TURN_PROGRESS:
 			var destination := cells[0] + request
-			if is_walkable(destination) and not _hits_body(destination) \
-					and (destination != door_cell or _can_enter_exit(request)):
+			if _can_step_to(destination, request) and not _hits_body(destination) \
+					and _exit_collision(destination, request) == Collision.NONE:
 				_rail.pop_back()
 				_plan_landing(cells[0], request, false)
 				_rail.append(WallTurnRail.new(cell_center(cells[0]), heading, request, _segment_progress))
@@ -355,11 +397,10 @@ func advance(delta: float) -> void:
 			return
 		if not _segment_active:
 			_prepare_step()
-		if is_door_opening():
+		if is_door_opening() and (intro_level != IntroLevel.FORAGE or _next_cell == door_cell):
 			var opening_seconds := minf(remaining / STEPS_PER_SECOND, DOOR_OPEN_SECONDS - _door_open_elapsed)
-			_door_open_elapsed += opening_seconds
+			_advance_door_opening(opening_seconds)
 			remaining -= opening_seconds * STEPS_PER_SECOND
-			door_open = is_equal_approx(_door_open_elapsed, DOOR_OPEN_SECONDS)
 			continue
 		var through_portal := _rail.back() is PortalRail
 		var duration := portal_step_scale() if through_portal else 1.0
@@ -379,6 +420,8 @@ func advance(delta: float) -> void:
 			continue
 		var travel_limit := DOOR_APPROACH_END if reaching_lock else 1.0
 		var step := minf(remaining, (travel_limit - _segment_elapsed) * duration)
+		if is_door_opening():
+			_advance_door_opening(step / STEPS_PER_SECOND)
 		_segment_elapsed = minf(travel_limit, _segment_elapsed + step / duration)
 		# Both ends of the snake share the same clock. The portal gives each
 		# side of the crossing equal time for the dissolve and return.
@@ -404,6 +447,14 @@ func head_station() -> float:
 	return (_segment_index + _segment_progress) * CELL_SIZE
 
 
+func camera_focus() -> Vector2:
+	var crossing := _rail.back() as PortalRail if _segment_active else null
+	if crossing == null:
+		return point_at(head_station())
+	# Ease across the gap in the rail and rejoin head tracking at the exit edge.
+	return crossing.point_at(0.0).lerp(crossing.point_at(1.0), smoothstep(0.0, 1.0, _segment_progress))
+
+
 ## Elapsed fraction of the current step when it leads to a valid pickup.
 func forage_approach() -> float:
 	if not _segment_active or not _eating or _next_collision != Collision.NONE:
@@ -425,6 +476,18 @@ func door_use_progress() -> float:
 	return _door_use_elapsed / DOOR_USE_SECONDS if has_key else 0.0
 
 
+func locked_door_approach() -> float:
+	if intro_level == IntroLevel.FORAGE or door_cell == NO_FRUIT or door_open or is_door_opening():
+		return 0.0
+	if phase == Phase.LOST:
+		return 1.0 if collision == Collision.LOCKED_EXIT else 0.0
+	var direction := _next_heading if _segment_active else heading
+	if phase != Phase.RUNNING or direction != Vector2i.UP or cells[0].x != door_cell.x:
+		return 0.0
+	var distance := point_at(head_station()).y - door_ground().y
+	return 1.0 - smoothstep(12.0, CELL_SIZE * 1.8, distance) if distance >= 0.0 else 0.0
+
+
 func door_alignment() -> float:
 	return smoothstep(0.0, DOOR_ALIGN_SECONDS, _door_align_elapsed) if _segment_active else 0.0
 
@@ -435,7 +498,16 @@ func door_approach_point() -> Vector2:
 
 
 func is_door_opening() -> bool:
-	return not has_key and not door_open and is_equal_approx(_door_use_elapsed, DOOR_USE_SECONDS)
+	if door_open:
+		return false
+	if intro_level == IntroLevel.FORAGE:
+		return placed_forage.is_empty()
+	return not has_key and is_equal_approx(_door_use_elapsed, DOOR_USE_SECONDS)
+
+
+func _advance_door_opening(delta: float) -> void:
+	_door_open_elapsed = minf(DOOR_OPEN_SECONDS, _door_open_elapsed + delta)
+	door_open = is_equal_approx(_door_open_elapsed, DOOR_OPEN_SECONDS)
 
 
 func door_opening_progress() -> float:
@@ -443,6 +515,8 @@ func door_opening_progress() -> float:
 
 
 func door_reach_weight() -> float:
+	if intro_level == IntroLevel.FORAGE:
+		return 0.0
 	if is_door_opening():
 		return 1.0
 	if door_open and _segment_active:
@@ -462,6 +536,10 @@ func door_ground() -> Vector2:
 
 func door_entry_stretch(ground_y: float) -> float:
 	const preparation := 0.27
+	if intro_level == IntroLevel.FORAGE:
+		if phase != Phase.EXITING and (not _segment_active or _next_cell != door_cell):
+			return 0.0
+		return smoothstep(0.0, 13.0, door_ground().y - ground_y) if door_open else 0.0
 	if is_door_opening():
 		return preparation * smoothstep(0.20, 1.0, door_opening_progress())
 	if not door_open:
@@ -473,13 +551,24 @@ func door_entry_stretch(ground_y: float) -> float:
 
 
 func door_depth_at(station: float) -> float:
-	var exit_station := _segment_index * CELL_SIZE
-	if phase != Phase.EXITING or station < exit_station:
-		return 0.0
-	var inside := door_ground().y - point_at(station).y
 	# Measure from the registered artwork. The floor of the opening is brown
 	# until the recessed space above it starts, about 20 pixels into the door.
-	return smoothstep(DOOR_DARK_START, DOOR_DARK_END, inside)
+	return smoothstep(DOOR_DARK_START, DOOR_DARK_END, _door_distance_inside(station))
+
+
+func door_stretch_at(station: float) -> float:
+	return smoothstep(0.0, DOOR_STRETCH_DEPTH, _door_distance_inside(station))
+
+
+func door_opacity_at(station: float) -> float:
+	var remaining := 1.0 - smoothstep(0.0, DOOR_DARK_END, _door_distance_inside(station))
+	return remaining * remaining
+
+
+func _door_distance_inside(station: float) -> float:
+	if phase != Phase.EXITING or station < _segment_index * CELL_SIZE:
+		return 0.0
+	return door_ground().y - point_at(station).y
 
 
 func _advance_door_exit(delta: float) -> void:
@@ -521,15 +610,15 @@ func portal_approach_pull() -> float:
 			return 1.0 - smoothstep(0.0, 0.26, _segment_progress)
 		if _next_collision != Collision.NONE:
 			return 0.0
-		if _is_pool(_next_cell):
+		if _can_enter(_next_cell, _next_heading):
 			var starting_pull := 0.42 if _next_heading == heading else 0.0
 			return lerpf(starting_pull, 1.0, smoothstep(0.0, 1.0, _segment_progress))
-		if _turns.is_empty() and _is_pool(_next_cell + _next_heading):
+		if _turns.is_empty() and _can_enter(_next_cell + _next_heading, _next_heading):
 			return 0.42 * smoothstep(0.08, 1.0, _segment_progress)
 		return 0.0
-	if _is_pool(cells[0]):
+	if _can_enter(cells[0], heading):
 		return 1.0
-	return 0.42 if _turns.is_empty() and _is_pool(cells[0] + heading) else 0.0
+	return 0.42 if _turns.is_empty() and _can_enter(cells[0] + heading, heading) else 0.0
 
 
 ## The same pull that stretches Charlie widens the entrance ahead of him.
@@ -553,8 +642,8 @@ func _portal_approach_cell() -> Vector2i:
 	if _segment_active:
 		if _rail.back() is PortalRail:
 			return cells[0]
-		return _next_cell if _is_pool(_next_cell) else _next_cell + _next_heading
-	return cells[0] if _is_pool(cells[0]) else cells[0] + heading
+		return _next_cell if _can_enter(_next_cell, _next_heading) else _next_cell + _next_heading
+	return cells[0] if _can_enter(cells[0], heading) else cells[0] + heading
 
 ## Signed rail distance from the nearest throat. The two sides have separate floor positions.
 func portal_distance_at(station: float) -> float:
@@ -745,12 +834,12 @@ func _sample_rail(station: float, draw_portal: bool, tangent: bool) -> Vector2:
 
 
 func portal_stretch(anchor: Vector2) -> Transform2D:
-	if upright_portals:
+	if upright_portals or not has_portals:
 		return Transform2D.IDENTITY
 	var blue := cell_center(blue_pool) - anchor
 	var amber := cell_center(amber_pool) - anchor
 	# Transform offsets around the anchor. The center of the object stays put.
-	return _pool_stretch(blue) * _pool_stretch(amber)
+	return _pool_stretch(blue) * _pool_stretch(amber, floor_exit_aperture)
 
 
 func portal_stretch_about(anchor: Vector2) -> Transform2D:
@@ -766,14 +855,18 @@ func nearest_pool_center(anchor: Vector2) -> Vector2:
 
 
 func portal_flank_pull(anchor: Vector2) -> Vector2:
-	if upright_portals:
+	if upright_portals or not has_portals:
 		return Vector2.ZERO
-	var toward := nearest_pool_center(anchor) - anchor
-	return toward.normalized() * _pool_pull_strength(toward.length())
-
-
-static func _pool_stretch(toward: Vector2) -> Transform2D:
+	var center := nearest_pool_center(anchor)
+	var toward := center - anchor
 	var strength := _pool_pull_strength(toward.length())
+	if center == cell_center(amber_pool):
+		strength *= floor_exit_aperture
+	return toward.normalized() * strength
+
+
+static func _pool_stretch(toward: Vector2, aperture := 1.0) -> Transform2D:
+	var strength := _pool_pull_strength(toward.length()) * aperture
 	var axis := toward.normalized()
 	return Transform2D(Vector2.RIGHT + axis * (axis.x * strength),
 		Vector2.DOWN + axis * (axis.y * strength), Vector2.ZERO)
@@ -798,9 +891,9 @@ func portal_head_twirl() -> bool:
 func _approach_throat() -> float:
 	# Continue the painted route into the next pool before its rail is committed.
 	if _segment_active and not (_rail.back() is PortalRail) \
-			and _next_collision == Collision.NONE and _is_pool(_next_cell):
+			and _next_collision == Collision.NONE and _can_enter(_next_cell, _next_heading):
 		return (_segment_index + 1.5) * CELL_SIZE
-	if not _segment_active and _is_pool(cells[0]):
+	if not _segment_active and _can_enter(cells[0], heading):
 		return (_segment_index + 0.5) * CELL_SIZE
 	return INF
 
@@ -846,15 +939,19 @@ func is_walkable(cell: Vector2i) -> bool:
 				return true
 		return false
 	return Rect2i(Vector2i.ZERO, board_size).has_point(cell) \
-		and (not vortex_level or cell.x < CHASM_START or cell.x >= CHASM_END)
+		and (cell.x < chasm.x or cell.x >= chasm.y)
 
 
 func _is_pool(cell: Vector2i) -> bool:
-	return cell == blue_pool or cell == amber_pool
+	return has_portals and (cell == blue_pool or cell == amber_pool)
 
 
 func _can_enter(cell: Vector2i, direction: Vector2i) -> bool:
-	return cell == blue_pool and direction != Vector2i.DOWN if upright_portals else _is_pool(cell)
+	if not _is_pool(cell):
+		return false
+	if upright_portals:
+		return cell == blue_pool and direction != Vector2i.DOWN
+	return cell == blue_pool or (bidirectional_vortices and cell == amber_pool)
 
 
 func _plan_step(direction: Vector2i, through_portal := false) -> void:
@@ -873,12 +970,10 @@ func _plan_landing(origin: Vector2i, direction: Vector2i, through_portal: bool) 
 	_next_heading = direction
 	_next_cell = origin + direction
 	_eating = _can_eat_at(_next_cell)
-	_next_collision = Collision.NONE
-	if not is_walkable(_next_cell):
+	_next_collision = _exit_collision(_next_cell, direction)
+	if not _can_step_to(_next_cell, direction):
 		_next_collision = Collision.WALL
-	elif _next_cell == door_cell and not _can_enter_exit(direction):
-		_next_collision = Collision.LOCKED_EXIT if direction == Vector2i.UP else Collision.EXIT_FRAME
-	elif _hits_body(_next_cell) or (through_portal and _hits_body(origin, true)):
+	elif _next_collision == Collision.NONE and (_hits_body(_next_cell) or (through_portal and _hits_body(origin, true))):
 		_next_collision = Collision.TAIL
 	# Keep tail motion continuous if a late turn changes the predicted pickup.
 	# If it already advanced toward newly chosen food, hold it until it can
@@ -888,12 +983,28 @@ func _plan_landing(origin: Vector2i, direction: Vector2i, through_portal: bool) 
 
 
 func _can_eat_at(cell: Vector2i) -> bool:
-	return not has_key and (cell != key_cell or door_open) and cell == fruit and allows_forage(cell)
+	return not has_key and (cell != key_cell or door_open) \
+		and (cell == fruit or placed_forage.has(cell)) and allows_forage(cell)
 
 
-func _can_enter_exit(direction: Vector2i) -> bool:
-	# The painted doorway faces south.
-	return direction == Vector2i.UP and (has_key or door_open)
+func _is_exit_footprint(cell: Vector2i) -> bool:
+	return door_cell != NO_FRUIT and cell.y == door_cell.y and absi(cell.x - door_cell.x) <= 1
+
+
+func _can_step_to(cell: Vector2i, direction: Vector2i) -> bool:
+	# Intro exits sit beyond row zero. Only a northbound move from the board
+	# can reach the doorway, where the normal lock and frame checks apply.
+	return is_walkable(cell) or (intro_level != IntroLevel.NONE and direction == Vector2i.UP
+		and _is_exit_footprint(cell))
+
+
+func _exit_collision(cell: Vector2i, direction: Vector2i) -> Collision:
+	if not _is_exit_footprint(cell):
+		return Collision.NONE
+	if cell != door_cell or direction != Vector2i.UP:
+		return Collision.EXIT_FRAME
+	var opening_for_forage := intro_level == IntroLevel.FORAGE and is_door_opening()
+	return Collision.NONE if has_key or door_open or opening_for_forage else Collision.LOCKED_EXIT
 
 
 func _hits_body(cell: Vector2i, ignore_current_crossing := false) -> bool:
@@ -927,13 +1038,18 @@ func _finish_step() -> void:
 	if _eating:
 		_forage_stations.append(head_station())
 		score += 1
-		forage_collected.emit(_next_cell, heading, forage_index() - 1)
-		_place_fruit()
+		if intro_level == IntroLevel.FORAGE:
+			var item := placed_forage[_next_cell]
+			placed_forage.erase(_next_cell)
+			forage_collected.emit(_next_cell, heading, item)
+		else:
+			forage_collected.emit(_next_cell, heading, forage_type)
+			_place_fruit()
 	else:
 		cells.pop_back()
 		if has_key and _next_cell == fruit and allows_forage(fruit):
 			_forage_disturbances += 1
-			forage_disturbed.emit(_next_cell, heading, forage_index() - 1)
+			forage_disturbed.emit(_next_cell, heading, forage_type)
 			_place_fruit()
 		elif vortex_level and _rail.back() is PortalRail:
 			_place_fruit()
@@ -962,10 +1078,26 @@ func _finish_step() -> void:
 
 
 func allows_forage(cell: Vector2i) -> bool:
-	return is_walkable(cell) and not _is_pool(cell) and cell != door_cell
+	return is_walkable(cell) and not _is_pool(cell) and not _is_exit_footprint(cell)
+
+
+func nearest_forage_cell(point: Vector2) -> Vector2i:
+	if intro_level != IntroLevel.FORAGE:
+		return fruit
+	var nearest := NO_FRUIT
+	var distance := INF
+	for cell: Vector2i in placed_forage:
+		var distance_squared := point.distance_squared_to(cell_center(cell))
+		if distance_squared < distance:
+			nearest = cell
+			distance = distance_squared
+	return nearest
 
 
 func _place_fruit() -> void:
+	if intro_level != IntroLevel.NONE:
+		fruit = NO_FRUIT
+		return
 	var open_cells: Array[Vector2i] = []
 	for y in range(board_size.y):
 		for x in range(board_size.x):
@@ -979,4 +1111,9 @@ func _place_fruit() -> void:
 			phase = Phase.WON
 		fruit = NO_FRUIT
 	else:
-		fruit = open_cells[_rng.randi_range(0, open_cells.size() - 1)]
+		_spawn_forage(open_cells[_rng.randi_range(0, open_cells.size() - 1)])
+
+
+func _spawn_forage(cell: Vector2i) -> void:
+	fruit = cell
+	forage_type = _rng.randi_range(0, FORAGE_TYPE_COUNT - 1)

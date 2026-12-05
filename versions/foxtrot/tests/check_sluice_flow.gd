@@ -83,8 +83,8 @@ func _run() -> void:
 	play.pressed.emit()
 	if not await _wait_for_scene(SceneFlow.PLAYER_SCENE):
 		return
-	_require(current_scene.upright_portals and current_scene._upright_art.visible
-		and not current_scene._portals.visible, "Level 1 must show the upright arches.")
+	_require(current_scene.session.placed_forage.size() == 3
+		and not current_scene._portals.visible, "First Bites starts with food and no portals.")
 	_require(current_scene.get_node_or_null("Movement") == null, "The smaller Game window must omit the Debug movement menu.")
 	_press(KEY_RIGHT)
 	_require(current_scene.session.phase == current_scene.session.Phase.RUNNING, "Game must start continuous steering.")

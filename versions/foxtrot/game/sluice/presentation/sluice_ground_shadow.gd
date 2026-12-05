@@ -7,6 +7,12 @@ const SNAKE_DROP := 13.0
 const PROP_DROP := 4.0
 
 
+static func project_height(contact: float, slope: float) -> Transform2D:
+	# A point at the contact line stays on the ground. Taller points cast
+	# farther in the same direction as the snake's ground shadow.
+	return Transform2D(Vector2.RIGHT, -DIRECTION * slope, DIRECTION * contact * (1.0 + slope))
+
+
 func _ready() -> void:
 	color = TINT
 	position += DIRECTION * PROP_DROP

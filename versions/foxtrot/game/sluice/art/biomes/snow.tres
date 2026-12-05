@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://csfewrmx0j5b7" path="res://game/sluice/art/biomes/snow-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cfwk7ujq2k7js" path="res://game/sluice/art/biomes/snow-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cudynkq8a4t3l" path="res://game/sluice/art/biomes/snow-surround.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://c7m1d3u7hh53p" path="res://game/sluice/art/biomes/snow-exit-shadow.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://c52g6fjrtfb6h" path="res://game/sluice/art/biomes/snow-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://d13st6ylch8hu" path="res://game/sluice/art/biomes/snow-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://calj57wd83s7v" path="res://game/sluice/art/biomes/snow-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://bja5yqawhcymu" path="res://game/sluice/art/biomes/snow-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://bxlvos5q0alt4" path="res://game/sluice/art/biomes/snow-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://hxmtsto87f" path="res://game/sluice/art/biomes/snow-open.png" id="11"]
+
+[resource]
+script = ExtResource("1")
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+surround_texture = ExtResource("4")
+exit_shadow = ExtResource("5")
+exit_glow = ExtResource("6")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+vortex_art = 1
+floor_light = Color(0.83, 0.93, 1.0, 1)
+edge_shadow = Color(0.37, 0.51, 0.64, 1)
+edge_light = Color(0.65, 0.8, 0.87, 1)

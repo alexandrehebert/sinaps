@@ -4,9 +4,11 @@ extends RefCounted
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const LANDING := "res://game/startup/bandana/bandana_landing.tscn"
 const LEVEL_SELECT := "res://game/startup/bandana/level_select.tscn"
-const PLAYER_SCENE := "res://game/sluice/play/sluice_level_one.tscn"
-const VORTEX_PASS := "res://game/sluice/play/sluice_vortex_pass.tscn"
-const LEVELS := [PLAYER_SCENE, VORTEX_PASS]
+const PLAYER_SCENE := "res://game/sluice/play/sluice_first_bites.tscn"
+const KEY_LEVEL := "res://game/sluice/play/sluice_key_level.tscn"
+const PORTAL_LEVEL := "res://game/sluice/play/sluice_portal_crossing.tscn"
+const VORTEX_RIFF := "res://game/sluice/play/sluice_vortex_pass.tscn"
+const LEVELS := [PLAYER_SCENE, KEY_LEVEL, PORTAL_LEVEL, VORTEX_RIFF]
 const LEVEL_SELECTION := &"foxtrot_selected_level"
 const LARGE_MAP := "res://debug/sluice/sluice_large_map.tscn"
 const DEBUG := "res://debug/sluice/sluice_debug.tscn"
@@ -35,8 +37,6 @@ const DEMO_SCENES := {
 
 
 static func next_level_index(scene_path: String) -> int:
-	if scene_path == "res://game/sluice/play/sluice_game.tscn":
-		scene_path = PLAYER_SCENE
 	var index := LEVELS.find(scene_path)
 	return index + 1 if index >= 0 and index + 1 < LEVELS.size() else -1
 

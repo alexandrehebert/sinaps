@@ -8,19 +8,49 @@ uniform vec4 board_uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform bool stepped_arena = false;
 uniform vec2 arena_spans[4];
 uniform vec2 chasm = vec2(0.0);
+uniform bool chasm_within_board = false;
 uniform bool floor_vortices = false;
 uniform vec4 vortex_centers = vec4(0.0);
 uniform vec2 vortex_phase = vec2(0.0);
 uniform vec2 vortex_strength = vec2(0.0);
+uniform float vortex_exit_aperture = 1.0;
 uniform vec2 vortex_direction = vec2(1.0, -1.0);
 uniform bool upright_refraction = false;
 uniform float refraction_exit_aperture = 1.0;
 uniform sampler2D portal_cracks : source_color, filter_nearest, repeat_disable;
 uniform sampler2D door_paving : source_color, filter_nearest, repeat_disable;
 uniform vec2 door_paving_origin = vec2(-100.0);
+uniform bool show_food_tiles = false;
+uniform vec2 food_tile_centers[3];
 uniform vec4 door_paving_clay : source_color = vec4(0.945098, 0.549020, 0.329412, 1.0);
+uniform vec4 floor_light : source_color = vec4(1.0, 0.87, 0.54, 1.0);
+uniform vec4 edge_shadow : source_color = vec4(0.52, 0.36, 0.24, 1.0);
+uniform vec4 edge_light : source_color = vec4(0.73, 0.53, 0.33, 1.0);
+uniform bool has_biome_surround = false;
+uniform sampler2D biome_surround : source_color, filter_nearest, repeat_disable;
 
 const vec2 CRACK_OFFSET = vec2(0.0, 15.0);
+
+vec3 food_tile(vec3 clay, vec2 offset) {
+	// Cut the corners of the inset and step the bevel in native floor pixels.
+	vec2 pixel = abs(floor(offset * 62.0) + 0.5);
+	float edge = max(max(pixel.x, pixel.y), (pixel.x + pixel.y + 9.0) * 0.5);
+	if (edge >= 29.0) {
+		return clay;
+	}
+	float grain = dot(clay, vec3(0.299, 0.587, 0.114));
+	vec3 stone = vec3(0.29, 0.43, 0.39);
+	if (edge >= 27.0) {
+		stone = vec3(0.24, 0.17, 0.13);
+	} else if (edge >= 24.0) {
+		stone = offset.y < -0.3 ? vec3(0.77, 0.60, 0.36) : vec3(0.55, 0.36, 0.20);
+	} else if (edge >= 22.0) {
+		stone = vec3(0.23, 0.30, 0.28);
+	} else if (abs(pixel.x - 15.5) + abs(pixel.y - 15.5) < 4.0) {
+		stone = vec3(0.64, 0.51, 0.31);
+	}
+	return stone * (0.7 + grain * 0.48);
+}
 
 vec2 vortex_displacement(vec2 tile, vec2 center, float phase, float strength, float direction) {
 	vec2 offset = tile - center;
@@ -116,7 +146,7 @@ void fragment() {
 	if (floor_vortices && all(greaterThanEqual(board_uv, vec2(0.0))) &&
 			all(lessThan(board_uv, vec2(1.0)))) {
 		vec2 warp = vortex_displacement(board_tiles, vortex_centers.xy, vortex_phase.x, vortex_strength.x, vortex_direction.x)
-			+ vortex_displacement(board_tiles, vortex_centers.zw, vortex_phase.y, vortex_strength.y, vortex_direction.y);
+			+ vortex_displacement(board_tiles, vortex_centers.zw, vortex_phase.y, vortex_strength.y * vortex_exit_aperture, vortex_direction.y);
 		// Snap the offset to native pixels so the painted grout stays sharp.
 		board_tiles += floor(warp * 62.0 + 0.5) / 62.0;
 	}
@@ -124,8 +154,13 @@ void fragment() {
 		board_tiles += upright_displacement(board_tiles, vortex_centers.xy, 0.0, 1.0)
 			+ upright_displacement(board_tiles, vortex_centers.zw, 0.42, refraction_exit_aperture);
 	}
-	// The shared floor texture contains a full repeat at 62 pixels per tile.
+	// Each floor texture repeats at the same 62-pixel gameplay pitch.
 	vec4 tile = texture(TEXTURE, fract(board_tiles * 62.0 * TEXTURE_PIXEL_SIZE));
+	if (show_food_tiles) {
+		for (int i = 0; i < 3; i++) {
+			tile.rgb = food_tile(tile.rgb, board_tiles - food_tile_centers[i]);
+		}
+	}
 	vec2 paving_uv = (board_tiles - door_paving_origin) / vec2(3.0, 2.0);
 	if (all(greaterThanEqual(paving_uv, vec2(0.0))) && all(lessThan(paving_uv, vec2(1.0)))) {
 		vec4 paving = texture(door_paving, paving_uv);
@@ -148,7 +183,7 @@ void fragment() {
 	float light = 1.0 - smoothstep(0.08, 0.78, length((board_uv + vec2(0.05, 0.11)) * vec2(0.85, 1.0)));
 	float shade = smoothstep(0.23, 1.0, dot(board_uv, vec2(0.56, 0.44)));
 	vec3 floor_color = mix(tile.rgb, tile.rgb * vec3(0.75, 0.77, 1.15), shade);
-	floor_color = mix(floor_color, vec3(1.0, 0.87, 0.54), light * 0.27);
+	floor_color = mix(floor_color, floor_light.rgb, light * 0.27);
 	float flicker = 0.93 + 0.06 * sin(TAU * TIME * 0.91);
 	floor_color = mix(floor_color, vec3(1.0, 0.72, 0.28), ember * flicker);
 
@@ -201,14 +236,28 @@ void fragment() {
 		vec3 lit_stone = mix(cool_stone, floor_color, 0.32);
 		floor_color = mix(cool_stone * 0.37, lit_stone * mix(0.61, 0.54, shade), spill);
 
+		if (has_biome_surround && outside > 12.0) {
+			vec2 ground = board_uv * board_cells;
+			// The scenery atlas spans four tiles and wraps in board space.
+			vec4 detail = textureLod(biome_surround, fract(ground * 0.25), 0.0);
+			float approach = 1.0;
+			if (ground.y < 0.0) {
+				// Leave a clear patch of ground behind and beside the exit.
+				approach = smoothstep(1.3, 2.2, abs(ground.x - door_paving_origin.x - 1.5));
+			}
+			float reveal = smoothstep(12.0, 33.0, outside) * approach * detail.a;
+			floor_color = mix(floor_color, detail.rgb * mix(0.52, 0.84, spill), reveal);
+		}
+
 		// A narrow stone inlay marks the boundary over the continuous paving.
 		if (outside < 4.0) {
-			vec3 lip = mix(vec3(0.52, 0.36, 0.24), vec3(0.73, 0.53, 0.33), light);
+			vec3 lip = mix(edge_shadow.rgb, edge_light.rgb, light);
 			floor_color = outside < 2.0 ? lip * (0.68 + 0.32 * tile.r) : cool_stone * 0.42;
 		}
 	}
 	float world_x = board_uv.x * board_cells.x;
-	if (world_x > chasm.x && world_x < chasm.y) {
+	if (world_x > chasm.x && world_x < chasm.y &&
+			(!chasm_within_board || (board_uv.y >= 0.0 && board_uv.y < 1.0))) {
 		float bank_distance = min(world_x - chasm.x, chasm.y - world_x) * 62.0;
 		float fog = 0.5 + 0.5 * sin(board_uv.y * 112.0 + world_x * 2.7 + mist_time);
 		vec3 water = mix(vec3(0.025, 0.045, 0.075), vec3(0.065, 0.12, 0.16), fog);

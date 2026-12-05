@@ -27,12 +27,16 @@ func _run() -> void:
 	if main == SceneFlow.DEBUG:
 		# The Debug button waits for a rendered preview. Use its scene
 		# transition directly when running without a renderer.
+		await process_frame
+		RenderingServer.frame_post_draw.emit()
+		await process_frame
 		SceneFlow.open_game(self, SceneFlow.Routes.Id.DOWN_LEFT)
 		await scene_changed
 	if current_scene.scene_file_path == SceneFlow.LANDING:
 		(current_scene.get_node("%Next") as Button).pressed.emit()
 		await scene_changed
 	if current_scene.scene_file_path == SceneFlow.LEVEL_SELECT:
+		(current_scene.get_node("%Levels/VortexRiff") as Button).pressed.emit()
 		(current_scene.get_node("%Play") as Button).pressed.emit()
 		await scene_changed
 
@@ -49,11 +53,12 @@ func _run() -> void:
 	var cel := game.FORAGE_CEL
 	var entrance_tick := game.ENTRANCE_SECONDS / game.ENTRANCE_FRAMES
 
-	for index in game.FORAGE_ORDER.size():
+	_check_spawn_types(session)
+	_check_door_depth(game)
+	for item in Session.FORAGE_TYPE_COUNT:
 		game._restart()
-		session.score = index
+		session.forage_type = item
 		game._refresh_forage()
-		var item: int = game.FORAGE_ORDER[index]
 		for frame in game.ENTRANCE_FRAMES:
 			_check(body.visible and body.texture == game.FORAGE_ENTRANCES
 				and body.region_rect == Rect2(Vector2i(frame, item) * cel, cel),
@@ -75,6 +80,7 @@ func _run() -> void:
 
 	game._restart()
 	session.fruit = session.cells[0] + Vector2i.RIGHT
+	var collected_type := session.forage_type
 	game._refresh_forage()
 	game._steer(Vector2i.RIGHT)
 	game.step(entrance_tick * 2.25)
@@ -85,16 +91,20 @@ func _run() -> void:
 	session.toggle_pause()
 	game.step(1.0 / Session.STEPS_PER_SECOND - entrance_tick * 2.25)
 	_check(session.score == 1 and body.texture == game.FORAGE_ENTRANCES
-		and body.region_rect.position == Vector2(0, cel.y) and is_zero_approx(game._forage_time),
+		and body.region_rect.position == Vector2(0, session.forage_type * cel.y)
+		and is_zero_approx(game._forage_time),
 		"Collection must advance the score and start the next item at frame zero.")
+	var bursts := game._pickup_effects._bursts
+	_check(bursts.size() == 1 and bursts[0].item == collected_type,
+		"The bite effect must use the type Charlie collected.")
 
 	session.fruit = Session.NO_FRUIT
 	game._refresh_forage()
 	_check(not body.visible and not shadow.visible and not flecks.visible,
 		"A filled board must hide all forage layers.")
 	game._restart()
-	_check(body.visible and body.region_rect.position == Vector2.ZERO,
-		"Restart must replay the crabapple entrance.")
+	_check(body.visible and body.region_rect.position == Vector2(0, session.forage_type * cel.y),
+		"Restart must play the starting pickup's entrance.")
 	_check_forage_body(game)
 	_check_key_reactions(game)
 
@@ -105,10 +115,39 @@ func _run() -> void:
 		game._unhandled_key_input(back)
 		await scene_changed
 		_check(current_scene.scene_file_path == main, "F1 must return from Game to Debug.")
+		# Let the restored Debug view finish its render wait in headless mode.
+		await process_frame
+		RenderingServer.frame_post_draw.emit()
+		await process_frame
 
 	if not _failed:
-		print("PASS: all 15 forage entrances and key reactions, collection, localized growth, and configured launch flow.")
+		print("PASS: random forage types, all 15 entrances and key reactions, collection, localized growth, and configured launch flow.")
 	quit(int(_failed))
+
+
+func _check_spawn_types(session: Session) -> void:
+	session._rng.seed = 2026
+	var regular_types := {}
+	for sample in 128:
+		session.reset()
+		regular_types[session.forage_type] = true
+	_check(regular_types.size() == Session.FORAGE_TYPE_COUNT, "Regular games must draw from all forage types.")
+
+
+func _check_door_depth(game: Game) -> void:
+	var session := game.session
+	var door := game.get_node("Board/CourtExit")
+	var outline := game._forage.get_parent()
+	session.fruit = session.door_cell + Vector2i(-1, -1)
+	game._refresh_forage()
+	_check(game._forage.visible and game._forage_flecks.visible and outline.get_index() < door.get_index()
+		and game._forage_flecks.get_index() < door.get_index() and door.get_index() < game.snake.get_index(),
+		"Food behind the exit draws its outline and entrance flecks under the door.")
+	session.fruit = session.door_cell + Vector2i(-1, 1)
+	game._refresh_forage()
+	_check(game._forage.visible and door.get_index() < outline.get_index()
+		and door.get_index() < game._forage_flecks.get_index(),
+		"Food in front of the exit draws over the door.")
 
 
 func _check_forage_body(game: Game) -> void:
@@ -163,9 +202,10 @@ func _check_key_reactions(game: Game) -> void:
 	var step := 1.0 / Session.STEPS_PER_SECOND
 	var previous_key := session.key_cell
 	session.key_cell = session.cells[0] + Vector2i.RIGHT
-	for index in game.FORAGE_ORDER.size():
+	for index in Session.FORAGE_TYPE_COUNT:
 		game._restart()
-		session.score = index
+		var item := (index + Session.INSECT_FIRST) % Session.FORAGE_TYPE_COUNT
+		session.forage_type = item
 		session.fruit = session.key_cell + Vector2i.RIGHT
 		var target := session.fruit
 		game._steer(Vector2i.RIGHT)
@@ -175,19 +215,18 @@ func _check_key_reactions(game: Game) -> void:
 		_check(session.forage_approach() == 0.0 and not game.snake.is_eating(),
 			"Carrying the key must suppress bite anticipation.")
 		game.step(step * 0.05)
-		_check(session.has_key and session.cells[0] == target and session.score == index
+		_check(session.has_key and session.cells[0] == target and session.score == 0
 			and session.cells.size() == Session.START_CELLS.size() and not game.snake.is_eating()
 			and is_inf(session.distance_to_forage_pickup(session.head_station())),
 			"A key reaction must leave the key, score, body length and bite history alone.")
-		_check(session.forage_index() == index + 1 and session.fruit != target
+		_check(session.forage_index() == 1 and session.fruit != target
 			and is_zero_approx(game._forage_time),
 			"A key reaction must spawn the next forage item at frame zero.")
 		_check(reactions._reactions.size() == 1, "Each encounter must start one reaction.")
 		if reactions._reactions.size() != 1:
 			continue
 		var active := reactions._reactions[0]
-		var item: int = game.FORAGE_ORDER[index]
-		_check(active.cell == target and active.item == item and active.insect == (item >= game.INSECT_FIRST)
+		_check(active.cell == target and active.item == item and active.insect == (item >= Session.INSECT_FIRST)
 			and (active.travel != Vector2.ZERO) == active.insect,
 			"Each food must crush at contact and each insect must flee.")
 		var distinct_frames: Array[PackedByteArray] = []
@@ -228,7 +267,7 @@ func _check_key_reactions(game: Game) -> void:
 	session.key_cell = previous_key
 	game._restart()
 	_check(not session.has_key and session.forage_index() == 0 and reactions._reactions.is_empty(),
-		"Restart must clear the key, forage order and leftover reaction sprites.")
+		"Restart must clear the key, encounter count and leftover reaction sprites.")
 
 
 func _check(condition: bool, message: String) -> void:

@@ -37,11 +37,12 @@ func _run() -> void:
 	_check(current_scene.scene_file_path == SceneFlow.LEVEL_SELECT, "Next opens the packaged level selector.")
 	(current_scene.get_node("%Play") as Button).pressed.emit()
 	await scene_changed
-	var sluice := current_scene as Game
-	_check(sluice != null and sluice.scene_file_path == SceneFlow.PLAYER_SCENE
-		and sluice.session.board_size == Vector2i(11, 11) and sluice.upright_portals
-		and sluice.get_node_or_null("Board/CourtExit/Key") != null,
-		"The player pack opens the 11 × 11 Sluice level with arches and a key.")
+	var first := current_scene as Game
+	_check(first != null and first.scene_file_path == SceneFlow.PLAYER_SCENE
+		and first.session.placed_forage == Session.FIRST_BITES_FOOD and not first.session.has_portals,
+		"The player pack opens First Bites with food and a keyless exit.")
+	for path in SceneFlow.LEVELS:
+		_check(ResourceLoader.exists(path), "The player pack must include " + path)
 	change_scene_to_file("res://game/sluice/play/sluice_board.tscn")
 	await scene_changed
 	var game := current_scene as Game
@@ -198,16 +199,17 @@ func _run() -> void:
 	_press(KEY_R)
 	_press(KEY_D)
 	game.step(STEP * 2.0)
-	# Put the second pickup on the remaining straightaway to reach the scarab.
+	# Put the second pickup on the remaining straightaway.
 	session.fruit = Vector2i(6, 5)
 	game.step(STEP)
 	_check(session.score == 2 and session.cells.size() == initial_cells.size() + 2,
 		"Collecting the second food must still score and grow the snake.")
 	_check(game._forage.texture == game.FORAGE_ENTRANCES
-		and game._forage.region_rect.position == Vector2(0, 12 * game.FORAGE_CEL.y),
-		"The scarab must spawn at the start of its wing-case landing.")
-	# Keep the test pickup away from the snake so only its poses change the crop.
+		and game._forage.region_rect.position == Vector2(0, session.forage_type * game.FORAGE_CEL.y),
+		"The new pickup must spawn on its matching entrance frame.")
+	# Stage a scarab away from the snake so only its poses change the crop.
 	session.fruit = Vector2i(4, 2)
+	session.forage_type = Session.INSECT_FIRST
 	game._refresh_forage()
 	game.step(game.ENTRANCE_SECONDS)
 	_check(game._forage_frame() == Vector2i(0, 3), "The scarab must settle into its resting pose.")
@@ -221,8 +223,9 @@ func _run() -> void:
 	var paused := await _pickup_pixels(game)
 	_check(paused.get_data() == walking.get_data(), "Pause must hold the current insect pose.")
 	_press(KEY_R)
-	_check(game._forage_frame() == Vector2i.ZERO, "Restart must bring back the first apple.")
-	session.score = 7
+	_check(game._forage.region_rect.position == Vector2(0, session.forage_type * game.FORAGE_CEL.y),
+		"Restart must play the starting pickup's entrance.")
+	session.forage_type = Session.INSECT_FIRST + 1 # Moth
 	session.fruit = Vector2i.ZERO
 	game._forage_time = game.ENTRANCE_SECONDS + game.INSECT_POSE_SECONDS * 2.1
 	game._refresh_forage()

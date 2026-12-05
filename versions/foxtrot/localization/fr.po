@@ -36,11 +36,11 @@ msgstr "Suivant"
 msgid "Choose a level"
 msgstr "Choisis un niveau"
 
-msgid "1 · Sluice\n11 × 11"
-msgstr "1 · Sluice\n11 × 11"
+msgid "1 · First Bites"
+msgstr "1 · Premières bouchées"
 
-msgid "2 · Vortex Pass\n36 × 7"
-msgstr "2 · Vortex Pass\n36 × 7"
+msgid "4 · Vortex Riff"
+msgstr "4 · Vortex Riff"
 
 msgid "Back"
 msgstr "Retour"
@@ -51,8 +51,8 @@ msgstr "Jouer"
 msgid "Levels"
 msgstr "Niveaux"
 
-msgid "sinaps · Vortex Pass"
-msgstr "sinaps · Vortex Pass"
+msgid "sinaps · Vortex Riff"
+msgstr "sinaps · Vortex Riff"
 
 msgid "sinaps · Floor portal playtest"
 msgstr "sinaps · Test des portails au sol"
@@ -128,3 +128,18 @@ msgstr "Plateau rempli"
 
 msgid "Next Level"
 msgstr "Niveau suivant"
+
+msgid "2 · The Key"
+msgstr "2 · La clé"
+
+msgid "3 · Portal Crossing"
+msgstr "3 · Traversée du portail"
+
+msgid "Food eaten %d/3"
+msgstr "Aliments mangés %d/3"
+
+msgid "Eat three pieces of food to open the exit"
+msgstr "Mange trois aliments pour ouvrir la sortie"
+
+msgid "Take the portal to the key"
+msgstr "Prends le portail pour atteindre la clé"

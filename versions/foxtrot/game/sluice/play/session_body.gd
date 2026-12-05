@@ -75,7 +75,8 @@ func _travel_distance(_progress: float) -> float:
 
 
 func _rail_point(station: float) -> Vector2:
-	return session.point_at(station, true) + portal_tether_offset(station)
+	return session.point_at(station, true) + portal_tether_offset(station) \
+		+ Vector2.UP * Session.DOOR_PULL_PIXELS * session.door_stretch_at(station)
 
 
 func _section_pull(anchor: Vector2) -> Vector2:
@@ -101,7 +102,7 @@ func _rail_width_scale(station: float) -> float:
 	var body_pull := session.portal_body_pull(station, distance)
 	# Thin the painted strip as it wraps the center, then taper into the throat.
 	var portal_width := 1.0 - 0.50 * body_pull - 0.38 * sqrt(sink)
-	return portal_width * lerpf(1.0, 0.55, session.door_depth_at(station))
+	return portal_width * lerpf(1.0, 0.36, session.door_stretch_at(station))
 
 
 func portal_tether_offset(station: float) -> Vector2:
@@ -115,7 +116,7 @@ func portal_tether_offset(station: float) -> Vector2:
 
 
 func _rail_opacity(station: float) -> float:
-	return Session.portal_opacity(session.portal_sink_at(station)) * (1.0 - session.door_depth_at(station))
+	return Session.portal_opacity(session.portal_sink_at(station)) * session.door_opacity_at(station)
 
 
 func _rail_floor_y(station: float) -> float:

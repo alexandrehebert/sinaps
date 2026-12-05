@@ -33,6 +33,7 @@ var _key_exit_state := KeyExit.FLOOR
 var _key_placement: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(KEY_EXIT_ART + "placement.json"))
 var _carry_art: Dictionary
 var _exit_door: Sprite2D
+var _exit_monument: Sprite2D
 var _door_paving: Sprite2D
 var _floor_key: Sprite2D
 var _locked_door: Texture2D
@@ -232,12 +233,15 @@ func set_key_exit_state(state: KeyExit) -> void:
 func _build_key_exit() -> void:
 	var texture_loader := _source_texture if _read_source_art else ResourceLoader.load
 	var door_anchor: Array = _key_placement.door.anchor
+	var monument_anchor: Array = _key_placement.monument_anchor
 	var pickup_anchor: Array = _key_placement.pickup_anchor
 	_locked_door = texture_loader.call(KEY_EXIT_ART + "door-locked.png")
 	_open_door = texture_loader.call(KEY_EXIT_ART + "door-open.png")
 	var door_y := 404.0 + float(_key_placement.door.floor_inset)
 	_door_paving = _add_prop(Vector2(PROP_LANE_WIDTH * 0.5 - 93.0, 404.0 - 31.0))
 	_door_paving.texture = texture_loader.call(KEY_EXIT_ART + "door-paving.png")
+	_exit_monument = _add_prop(Vector2(PROP_LANE_WIDTH * 0.5, door_y) +		- Vector2(monument_anchor[0], monument_anchor[1]))
+	_exit_monument.texture = texture_loader.call(KEY_EXIT_ART + "door-monument.png")
 	_exit_door = _add_prop(Vector2(PROP_LANE_WIDTH * 0.5, door_y) - Vector2(door_anchor[0], door_anchor[1]))
 	_floor_key = _add_prop(Vector2(PROP_LANE_WIDTH * 0.5, 233) - Vector2(pickup_anchor[0], pickup_anchor[1]))
 	_floor_key.texture = texture_loader.call(KEY_EXIT_ART + "key-pickup.png")
@@ -262,6 +266,7 @@ func _add_prop(at: Vector2) -> Sprite2D:
 func _update_key_exit() -> void:
 	var on_board := mode == Mode.PLAY and _key_exit_state != KeyExit.HIDDEN
 	_door_paving.visible = on_board
+	_exit_monument.visible = on_board
 	_exit_door.visible = on_board
 	_exit_door.texture = _open_door if _key_exit_state == KeyExit.OPEN else _locked_door
 	_floor_key.visible = on_board and _key_exit_state == KeyExit.FLOOR

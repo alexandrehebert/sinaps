@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/key-pickup.png" id="1"]
 [ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-locked.png" id="2"]
@@ -6,8 +6,43 @@
 [ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-opening.png" id="4"]
 [ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/key-in-lock.png" id="5"]
 [ext_resource type="Script" path="res://game/sluice/play/sluice_door_dust.gd" id="6"]
+[ext_resource type="Script" path="res://game/sluice/play/sluice_door_glow.gd" id="7"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-lamps-glow.png" id="8"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-passage-glow.png" id="9"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-monument.png" id="10"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-crown-glow.png" id="11"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-rays-glow.png" id="12"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-monument-shadow.png" id="13"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-shutter-shadow.png" id="14"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/key-exit-v2/door-lock-warning.png" id="15"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_exit_glow"]
+blend_mode = 1
+light_mode = 1
 
 [node name="CourtExit" type="Node2D"]
+
+[node name="DoorShadow" type="CanvasGroup" parent="."]
+fit_margin = 0.0
+clear_margin = 0.0
+texture_filter = 1
+
+[node name="Threshold" type="Polygon2D" parent="DoorShadow"]
+polygon = PackedVector2Array(-31, 1, 31, 1, 31, 10, 34, 10, 34, 15, -34, 15, -34, 10, -31, 10)
+
+[node name="Projection" type="Node2D" parent="DoorShadow"]
+
+[node name="Monument" type="Sprite2D" parent="DoorShadow/Projection"]
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-93, -120)
+
+[node name="Shutter" type="Sprite2D" parent="DoorShadow/Projection"]
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-68, -94)
+hframes = 8
+vframes = 2
 
 [node name="Key" type="Sprite2D" parent="."]
 texture = ExtResource("1")
@@ -15,6 +50,11 @@ centered = false
 offset = Vector2(-68, -94)
 
 [node name="Door" type="Node2D" parent="."]
+
+[node name="Monument" type="Sprite2D" parent="Door"]
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-93, -120)
 
 [node name="Locked" type="Sprite2D" parent="Door"]
 texture = ExtResource("2")
@@ -36,13 +76,51 @@ hframes = 8
 vframes = 2
 
 [node name="Keyhole" type="Marker2D" parent="Door"]
-position = Vector2(0, -24)
+position = Vector2(0, -28)
 
 [node name="InsertedKey" type="Sprite2D" parent="Door/Keyhole"]
 visible = false
 texture = ExtResource("5")
 centered = false
 vframes = 4
+
+[node name="Glow" type="Node2D" parent="Door"]
+script = ExtResource("7")
+
+[node name="LockWarning" type="Sprite2D" parent="Door/Glow"]
+position = Vector2(0, -28)
+self_modulate = Color(1, 1, 1, 0)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-10, -10)
+
+[node name="Crown" type="Sprite2D" parent="Door/Glow"]
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_exit_glow")
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-93, -120)
+
+[node name="Rays" type="Sprite2D" parent="Door/Glow"]
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_exit_glow")
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-93, -120)
+
+[node name="Passage" type="Sprite2D" parent="Door/Glow"]
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_exit_glow")
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-68, -94)
+
+[node name="Lamps" type="Sprite2D" parent="Door/Glow"]
+self_modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_exit_glow")
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-68, -94)
 
 [node name="Dust" type="Node2D" parent="Door"]
 script = ExtResource("6")

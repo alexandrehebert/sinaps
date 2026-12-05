@@ -141,7 +141,7 @@ func setup(session: Session, bandana_index: int) -> void:
 	for material in [_bandana_ink, _tongue_ink]:
 		material.set_shader_parameter("clip_props_at_head", true)
 	_prop_cover_materials = [_paint, _head_ink, _body_ink, _bandana_ink, _tongue_ink, _key_ink]
-	if not session.upright_portals:
+	if session.has_portals and not session.upright_portals:
 		var blue := Session.cell_center(session.blue_pool)
 		var amber := Session.cell_center(session.amber_pool)
 		for material in _prop_cover_materials:
@@ -163,7 +163,36 @@ func set_prop_cover(prop: String, sprite: Sprite2D, bounds: Rect2, ground_y: flo
 		material.set_shader_parameter(prop + "_uv_basis",
 			Vector4(sampling.x.x, sampling.x.y, sampling.y.x, sampling.y.y))
 		material.set_shader_parameter(prop + "_uv_origin", sampling.origin)
-		material.set_shader_parameter(prop + "_shape", shape)
+		if prop != "key" and prop != "door_frame":
+			material.set_shader_parameter(prop + "_shape", shape)
+
+
+func set_fixed_prop_masks(key: Texture2D, frame: Texture2D) -> void:
+	# Share a sampler so the body paint and cloth stay within Compatibility's texture slots.
+	var key_image := key.get_image()
+	var frame_image := frame.get_image()
+	key_image.convert(Image.FORMAT_RGBA8)
+	frame_image.convert(Image.FORMAT_RGBA8)
+	var key_size := key_image.get_size()
+	var frame_size := frame_image.get_size()
+	var atlas_size := Vector2i(key_size.x + frame_size.x, maxi(key_size.y, frame_size.y))
+	var atlas := Image.create_empty(atlas_size.x, atlas_size.y, false, Image.FORMAT_RGBA8)
+	atlas.blit_rect(key_image, Rect2i(Vector2i.ZERO, key_size), Vector2i.ZERO)
+	atlas.blit_rect(frame_image, Rect2i(Vector2i.ZERO, frame_size), Vector2i(key_size.x, 0))
+	var texture := ImageTexture.create_from_image(atlas)
+	var key_uv := Vector2(key_size) / Vector2(atlas_size)
+	var frame_uv := Vector2(frame_size) / Vector2(atlas_size)
+	for material in _prop_cover_materials:
+		material.set_shader_parameter("fixed_prop_shapes", texture)
+		material.set_shader_parameter("key_shape_region", Vector4(0.0, 0.0, key_uv.x, key_uv.y))
+		material.set_shader_parameter("door_frame_shape_region", Vector4(key_uv.x, 0.0, frame_uv.x, frame_uv.y))
+
+
+func set_placed_forage_cover(atlas: Texture2D, cel_size: Vector2, placements: PackedVector3Array) -> void:
+	for material in _prop_cover_materials:
+		material.set_shader_parameter("forage_shape", atlas)
+		material.set_shader_parameter("placed_forage_cel_size", cel_size)
+		material.set_shader_parameter("placed_forage", placements)
 
 
 func set_upright_cover(blue: Sprite2D, amber: Sprite2D) -> void:
@@ -239,10 +268,19 @@ func render_pose() -> void:
 	var rim_weight := smoothstep(0.88, 1.18, exit_distance)
 	var doorway_stretch := _session.door_entry_stretch(ground_y)
 	var exit_depth := 0.0
+	var exit_stretch := _session.door_stretch_at(station)
+	var recess_scale := 1.0
 	if exiting:
+		# Keep the head socket on the same stretched rail as the body.
+		var draw_shift := Session.DOOR_PULL_PIXELS * exit_stretch
+		head_rail.y -= draw_shift
+		head_ground.y -= draw_shift
+		ground_y -= draw_shift
 		var progress := _session.door_exit_progress()
-		var hop := sin(PI * smoothstep(0.0, 0.48, progress))
-		head_ground.y -= 15.0 * hop
+		var hop := sin(PI * smoothstep(0.0, 0.38, progress))
+		head_ground.y -= 5.0 * hop
+		# Let the head recede under the arch while the rail pulls it forward.
+		recess_scale = lerpf(1.0, 0.37, smoothstep(0.08, 0.32, progress))
 		exit_depth = _session.door_depth_at(station + 11.0)
 	var glance_strength := glance.length()
 	var glance_dip := 0.0
@@ -290,9 +328,9 @@ func render_pose() -> void:
 	if being_swallowed:
 		# Draw the exposed face in toward the neck socket as it reaches the rim.
 		scale *= lerpf(1.0, 0.33, smoothstep(0.38, 0.64, intake))
-	scale *= lerpf(1.0, 0.62, exit_depth)
 	scale *= Vector2.ONE.lerp(Vector2(0.77, 1.17), doorway_stretch)
-	opacity *= 1.0 - exit_depth
+	scale *= Vector2(lerpf(1.0, 0.36, exit_stretch), recess_scale)
+	opacity *= _session.door_opacity_at(station)
 	var portal_bend := Vector3.ZERO
 	if not defeated and side_intake >= 0.0:
 		var across := absf(ground.x - Session.cell_center(_session.blue_pool).x)
@@ -340,7 +378,7 @@ func render_pose() -> void:
 	_paint.set_shader_parameter(&"doorway_fade_range", doorway_fade)
 	for material in [_head_ink, _dye, _bandana_ink]:
 		material.set_shader_parameter(&"portal_bend", portal_bend)
-	var translucent := doorway_stretch > 0.0 or _session.upright_portals \
+	var translucent := exiting or doorway_stretch > 0.0 or _session.upright_portals \
 		or _session.portal_crossing_pending() or intake_dissolve > 0.0
 	_body_ink.set_shader_parameter(&"soft_portal_edges", translucent)
 	_bandana_ink.set_shader_parameter(&"soft_portal_edges", translucent)
@@ -516,11 +554,13 @@ static func _ready_head_shake(time: float) -> float:
 
 
 func _forage_glance(ground: Vector2, forward: Vector2) -> Vector2:
-	if _session.phase != Session.Phase.RUNNING or _session.fruit == Session.NO_FRUIT \
-			or _session.has_key or _session.key_approach() > 0.0 \
+	if _session.phase != Session.Phase.RUNNING or _session.has_key or _session.key_approach() > 0.0 \
 			or is_eating() or _session.forage_approach() > 0.0:
 		return Vector2.ZERO
-	var target := (Session.cell_center(_session.fruit) - ground) / Session.CELL_SIZE
+	var cell := _session.nearest_forage_cell(ground)
+	if cell == Session.NO_FRUIT:
+		return Vector2.ZERO
+	var target := (Session.cell_center(cell) - ground) / Session.CELL_SIZE
 	# Fruit along the travel line already sits in Charlie's forward gaze.
 	var side := smoothstep(0.25, 0.75, absf(forward.cross(target)))
 	var proximity := 1.0 - smoothstep(0.9, GLANCE_REACH_TILES, target.length())

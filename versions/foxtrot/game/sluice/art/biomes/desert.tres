@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c3sh3wfjhgy8w" path="res://game/sluice/art/biomes/desert-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b6m0kmeq8mugn" path="res://game/sluice/art/biomes/desert-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bsof3xanjh6w8" path="res://game/sluice/art/biomes/desert-surround.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://lypl0itftvo7" path="res://game/sluice/art/biomes/desert-exit-shadow.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://bxsl0yct8wieo" path="res://game/sluice/art/biomes/desert-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://bnouumcvninyl" path="res://game/sluice/art/biomes/desert-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://b0k5cy6xk2bmf" path="res://game/sluice/art/biomes/desert-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://cs0o541atj0ey" path="res://game/sluice/art/biomes/desert-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://c6egfb63gqjik" path="res://game/sluice/art/biomes/desert-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://crx1n1ahnelo4" path="res://game/sluice/art/biomes/desert-open.png" id="11"]
+
+[resource]
+script = ExtResource("1")
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+surround_texture = ExtResource("4")
+exit_shadow = ExtResource("5")
+exit_glow = ExtResource("6")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+vortex_art = 2
+floor_light = Color(1.0, 0.85, 0.58, 1)
+edge_shadow = Color(0.57, 0.39, 0.25, 1)
+edge_light = Color(0.85, 0.64, 0.41, 1)
