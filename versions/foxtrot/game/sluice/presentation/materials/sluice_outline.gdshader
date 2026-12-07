@@ -3,7 +3,10 @@ render_mode unshaded;
 
 #include "res://game/sluice/play/sluice_portal_cover.gdshaderinc"
 #include "res://game/sluice/play/sluice_prop_cover.gdshaderinc"
+#include "res://game/sluice/play/sluice_foreground_cover.gdshaderinc"
 #include "res://game/sluice/play/sluice_vortex_pixels.gdshaderinc"
+#include "res://game/sluice/play/sluice_vortex_shadow_fade.gdshaderinc"
+#include "res://game/sluice/play/sluice_shadow_bands.gdshaderinc"
 
 uniform sampler2D group_texture : hint_screen_texture, repeat_disable, filter_nearest;
 uniform vec4 ink : source_color = vec4(0.0784, 0.0941, 0.0549, 1.0);
@@ -13,8 +16,12 @@ uniform bool keep_thin_paint = false;
 uniform vec4 clip_rect = vec4(0.0);
 uniform bool mask_with_head = false;
 uniform bool draw_outline = true;
+uniform float vortex_shadow_cell_size = 0.0;
+uniform float vortex_shadow_exit_aperture = 1.0;
+uniform float vortex_shadow_entry_aperture = 1.0;
 uniform bool grayscale = false;
 uniform bool soft_portal_edges = false;
+uniform vec2 vortex_ink_fade = vec2(0.0);
 uniform sampler2D head_mask : filter_nearest, repeat_disable;
 uniform vec2 head_origin = vec2(0.0);
 uniform vec4 head_inverse_basis = vec4(1.0, 0.0, 0.0, 1.0);
@@ -53,7 +60,15 @@ void vertex() {
 	group_position = VERTEX;
 }
 
+float portal_fade_bounds(float across, float depth) {
+	return (1.0 - smoothstep(39.0, 49.0, across)) * (1.0 - smoothstep(76.0, 94.0, depth));
+}
+
 void fragment() {
+	// Cut the finished silhouette so none of its outline reappears on the foreground.
+	if (behind_foreground(group_position)) {
+		discard;
+	}
 	if (clip_forage_portals && inside_forage_portal(group_position)) {
 		discard;
 	}
@@ -75,7 +90,9 @@ void fragment() {
 	}
 	vec4 painted = textureLod(group_texture, SCREEN_UV, 0.0);
 	// A cutout in the paint must not leave the group's outside ink on the prop.
-	if (clip_prop_rim && painted.a < 0.0001 && behind_board_prop(group_position, -1.0)) {
+	if (clip_prop_rim && painted.a < 0.0001
+		&& (behind_board_prop(group_position, -1.0) || behind_scenery(group_position, head_ground_y)
+			|| behind_glacier_portal(group_position, head_ground_y))) {
 		discard;
 	}
 	if (clip_props_at_head && behind_board_prop(group_position, head_ground_y)) {
@@ -91,7 +108,14 @@ void fragment() {
 	// Ink one pixel on either side of the combined silhouette. Overlapping
 	// head and body pixels belong to the interior, so they share one rim.
 	if (!draw_outline) {
-		COLOR *= vec4(painted.rgb / max(painted.a, 0.0001), painted.a);
+		vec2 uv = SCREEN_UV + shadow_pixel_offset(FRAGCOORD.xy) * SCREEN_PIXEL_SIZE;
+		painted = textureLod(group_texture, uv, 0.0);
+		COLOR.a *= shadow_contour(group_texture, uv, SCREEN_PIXEL_SIZE, painted);
+		// Fade the composited footprint so the overlapping head and body share one shadow.
+		if (vortex_shadow_cell_size > 0.0) {
+			COLOR.a *= vortex_shadow_coverage(group_position, forage_portal_centers,
+				vortex_shadow_cell_size, vortex_shadow_entry_aperture, vortex_shadow_exit_aperture);
+		}
 	} else if (source_body_ink) {
 		// The source body has a dark outside edge and a warmer ink row
 		// beside its paint. Keep that thickness in screen pixels at bends.
@@ -150,13 +174,18 @@ void fragment() {
 		}
 		COLOR.a = min(COLOR.a, ink_alpha * group_modulate.a);
 	}
-	if (vortex_head_opening.z > 0.0 || (vortex_reassembly > 0.0 && vortex_reassembly < 1.0)) {
-		// Keep the existing paint and ink sharp as individual blocks split or join.
+	if (max(vortex_ink_fade.x, vortex_ink_fade.y) > 0.0 || vortex_head_opening.z > 0.0
+		|| (vortex_reassembly > 0.0 && vortex_reassembly < 1.0)) {
+		// Keep ink off the dissolving coil even after the head moves to the other mouth.
+		vec2 gaps = vec2(distance(group_position, forage_portal_centers.xy),
+			distance(group_position, forage_portal_centers.zw));
+		vec2 mouth_fade = vortex_ink_fade * (1.0 - smoothstep(32.0, 74.0, gaps));
 		float near_head = 1.0 - smoothstep(44.0, 64.0, distance(group_position, vortex_head_pull.xy));
 		float intake_blocks = smoothstep(0.12, 0.35, vortex_head_opening.z);
 		float exit_blocks = smoothstep(0.0, 0.12, vortex_reassembly) * (1.0 - smoothstep(0.98, 1.0, vortex_reassembly));
+		float fade = max(max(mouth_fade.x, mouth_fade.y), near_head * max(intake_blocks, exit_blocks));
 		vec4 uninked = vec4(painted.rgb / max(painted.a, 0.0001), painted.a) * group_modulate;
-		COLOR = mix(COLOR, uninked, near_head * max(intake_blocks, exit_blocks));
+		COLOR = mix(COLOR, uninked, fade);
 	}
 	if (max(portal_rim_contacts.x, portal_rim_contacts.y) > 0.0) {
 		// Break the ink across the opening itself. The uprights and both
@@ -181,7 +210,7 @@ void fragment() {
 		float exit_distance = abs(group_position.x - portal_fade.y);
 		float across = min(entry_distance, exit_distance);
 		float depth = portal_fade.z - group_position.y;
-		float inside = (1.0 - smoothstep(39.0, 49.0, across)) * (1.0 - smoothstep(76.0, 94.0, depth));
+		float inside = portal_fade_bounds(across, depth);
 		float dissolve = inside * smoothstep(22.0, portal_fade.w * 0.90, depth);
 		float blur = inside * (1.0 - smoothstep(19.0, 33.0, across)) * smoothstep(2.0, 28.0, depth);
 		if (draw_outline && blur > 0.0) {
@@ -213,7 +242,10 @@ void fragment() {
 	if (side_intake_mask > 0.0 && portal_blue_rect.z > 0.0) {
 		vec2 pixel_size = 1.0 / vec2(textureSize(portal_blue_shape, 0));
 		float foot_y = portal_blue_rect.y + 101.0 * pixel_size.y * portal_blue_rect.w;
+		float across = abs(group_position.x - portal_fade.x);
+		float depth = portal_fade.z - group_position.y;
 		float mask = side_intake_mask * smoothstep(19.0, 49.0, foot_y - group_position.y);
+		mask *= portal_fade_bounds(across, depth);
 		if (mask > 0.0) {
 			// Contain the finished silhouette and blur inside the animated arch.
 			float opening = 0.0;

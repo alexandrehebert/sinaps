@@ -22,6 +22,8 @@ func _run() -> void:
 	_check(not SceneFlow.supports_debug(), "The player pack must omit Debug.")
 	for path in SceneFlow.DEMO_SCENES.values():
 		_check(not ResourceLoader.exists(path), "The player pack must omit turn demos.")
+	for path in [SceneFlow.SWITCHYARD, SceneFlow.TIDEBREAK, SceneFlow.CANOPY_BENDS, SceneFlow.JADE_GALLERIES]:
+		_check(not ResourceLoader.exists(path), "The player pack must omit inactive levels: " + path)
 	for directory in ["archive", "art", "debug", "tools", "tests", "animation"]:
 		_check(not DirAccess.dir_exists_absolute("res://" + directory), "Unexpected packed directory: " + directory)
 	if _failed or change_scene_to_file(main_scene) != OK:
@@ -39,10 +41,32 @@ func _run() -> void:
 	await scene_changed
 	var first := current_scene as Game
 	_check(first != null and first.scene_file_path == SceneFlow.PLAYER_SCENE
-		and first.session.placed_forage == Session.FIRST_BITES_FOOD and not first.session.has_portals,
+		and first.session.placed_forage.size() == 3
+		and first._placed_food.size() == 3 and not first.session.has_portals
+		and first._floor_material.get_shader_parameter(&"floor_detail_texture") is Texture2D,
 		"The player pack opens First Bites with food and a keyless exit.")
 	for path in SceneFlow.LEVELS:
-		_check(ResourceLoader.exists(path), "The player pack must include " + path)
+		var packed_level := load(path) as PackedScene
+		_check(packed_level != null, "The player pack must include " + path)
+		if packed_level == null:
+			continue
+		var level := packed_level.instantiate()
+		var floor_node := level.get_node("Floor") as TextureRect
+		var material := floor_node.material as ShaderMaterial
+		_check(material.get_shader_parameter(&"ground_painting") is Texture2D,
+			"The packed level must resolve its ground painting: " + path)
+		var scenery := level.get_node_or_null("Board/Scenery")
+		if scenery != null:
+			for prop: Sprite2D in scenery.get_children():
+				var atlas := prop.texture as AtlasTexture
+				_check(atlas != null and atlas.atlas != null,
+					"The packed scenery must resolve the texture for " + str(prop.name))
+		level.free()
+	if DisplayServer.get_name() == "headless":
+		if not _failed:
+			print("PASS: player pack contains all five Forest maps and omits inactive levels and Debug.")
+		quit(int(_failed))
+		return
 	change_scene_to_file("res://game/sluice/play/sluice_board.tscn")
 	await scene_changed
 	var game := current_scene as Game

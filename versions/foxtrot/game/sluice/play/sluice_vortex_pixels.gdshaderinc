@@ -11,7 +11,7 @@ float vortex_pixel_coverage(vec2 board_point, float remaining) {
 uniform vec4 vortex_head_pull = vec4(0.0);
 uniform vec3 vortex_head_opening = vec3(0.0);
 uniform float vortex_reassembly = 1.0;
-uniform float vortex_rim_weight = 1.0;
+uniform float vortex_rim_weight = 0.0;
 
 float vortex_reassembly_coverage(vec2 sprite_pixel) {
 	// Eight-pixel blocks follow the painted face as it grows and turns.

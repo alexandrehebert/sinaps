@@ -1,0 +1,43 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
+[ext_resource type="Resource" path="res://game/sluice/art/biomes/sea.tres" id="3"]
+[ext_resource type="Shader" path="res://game/sluice/play/sluice_floor.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/sluice_tidebreak-ground.png" id="5"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/sluice_tidebreak-shutter.png" id="7"]
+
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/tidebreak-vortex-paint.png" id="vortex_paint"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ground"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+shader_parameter/use_ground_painting = true
+shader_parameter/ground_painting = ExtResource("5")
+shader_parameter/painted_ground_overhang_shade = 0.0
+shader_parameter/ground_painting_origin = Vector2(-144, -144)
+shader_parameter/ground_painting_backdrop = Color(0.0745098, 0.168627, 0.215686, 1)
+
+[node name="FoxtrotTidebreak" instance=ExtResource("1")]
+bidirectional_vortices = true
+extra_board_padding = Vector2i(88, 128)
+biome = ExtResource("3")
+vortex_surface_override = ExtResource("vortex_paint")
+map_rows = PackedStringArray("############E##", "##########.....", "##K..#####.....", "##...####...#..", "###..####...#..", "#......##.A....", "#..##..##......", "#..##.B####...#", "T..S....#######", "........#######", "##.....########")
+
+[node name="Floor" parent="." index="0"]
+material = SubResource("ShaderMaterial_ground")
+
+[node name="CourtExit" parent="Board" index="5" instance=ExtResource("2")]
+
+[node name="PaintedExit" type="Sprite2D" parent="Board"]
+z_index = 1
+position = Vector2(732, -44)
+texture = ExtResource("7")
+centered = false
+hframes = 12
+metadata/keyhole_offset = Vector2(-1, -45)
+
+[node name="Title" parent="." index="3"]
+text = "sinaps · Tidebreak"

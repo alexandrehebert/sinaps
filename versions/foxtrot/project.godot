@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="sinaps"
-run/main_scene="res://debug/sluice/sluice_debug.tscn"
+run/main_scene="res://debug/sluice/debug_startup.tscn"
 ; Keep the existing player data directory when changing the displayed name.
 config/use_custom_user_dir=true
 config/custom_user_dir_name="godot/app_userdata/SINAPS Foxtrot"
@@ -20,8 +20,12 @@ config/custom_user_dir_name.windows="Godot/app_userdata/SINAPS Foxtrot"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 boot_splash/bg_color=Color(0.03137255, 0.07843137, 0.12941177, 1)
 boot_splash/image="res://game/startup/sinaps-splash.png"
+boot_splash/show_image=false
+boot_splash/show_image.foxtrot_player=true
+boot_splash/show_image.editor_hint=true
 boot_splash/use_filter=false
-config/icon.web="res://game/startup/pixel-charlie-favicon.png"
+config/icon="res://game/startup/pixel-charlie-favicon.png"
+config/macos_native_icon="res://game/startup/sinaps.icns"
 run/main_scene.foxtrot_player="res://game/startup/bandana/bandana_landing.tscn"
 
 [display]

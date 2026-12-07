@@ -22,10 +22,10 @@ void vertex() {
 
 vec4 stretched_reflection(vec2 portal_pixel, float progress) {
 	vec2 pixel_size = 1.0 / vec2(textureSize(reflected_face, 0));
-	vec2 offset = portal_pixel - vec2(34.0, mix(47.0, 27.0, progress));
+	vec2 offset = portal_pixel - vec2(51.0, mix(70.5, 40.5, progress));
 	// Carry a narrow, stretched glimpse up the opening with the current.
 	offset.x -= 0.34 * offset.y;
-	vec2 stretch = mix(vec2(0.40, 0.57), vec2(0.30, 0.89), progress);
+	vec2 stretch = mix(vec2(0.60, 0.855), vec2(0.45, 1.335), progress);
 	vec2 uv = (offset / stretch + vec2(54.0, 64.0)) * pixel_size;
 	vec4 center = texture(reflected_face, uv);
 	vec4 west = texture(reflected_face, uv - vec2(2.0 * pixel_size.x, 0.0));
@@ -91,7 +91,7 @@ void fragment() {
 			discard;
 		}
 		float across = UV.x - 0.5;
-		// Keep the crossing ribbon inside the aperture, above the painted curls.
+		// Keep the crossing ribbon inside the aperture, above its lower lip.
 		float arc = 0.66 + 0.04 * sin(phase) + 0.24 * across + 0.55 * across * across;
 		float sweep = 1.0 - smoothstep(0.006, 0.029, abs(UV.y - arc));
 		sweep *= 1.0 - smoothstep(0.13, 0.23, abs(across));
@@ -99,7 +99,7 @@ void fragment() {
 		energy.rgb = mix(energy.rgb, crossing_light.rgb, sweep * 0.80);
 		energy.a *= mouth_contact * sweep * (0.68 + 0.24 * pulse);
 	} else {
-		float lip = smoothstep(0.73, 0.80, UV.y) * (1.0 - smoothstep(0.88, 0.92, UV.y));
+		float lip = smoothstep(0.73, 0.80, UV.y) * (1.0 - smoothstep(0.86, 0.90, UV.y));
 		lip *= 1.0 - smoothstep(0.12, 0.24, abs(UV.x - 0.5));
 		energy.a *= 1.0 - 0.72 * mouth_contact * lip;
 	}

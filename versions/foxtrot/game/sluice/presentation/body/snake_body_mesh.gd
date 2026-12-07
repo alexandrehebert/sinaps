@@ -24,6 +24,7 @@ const NECK_ARC_ANGLE := PI * 52.0 / 180.0
 const SAMPLE_COUNT := 80
 const MAX_HALF_WIDTH := 14.0
 const SHADOW_DROP := 8.0
+const SURFACE_WIDTH_PER_PIXEL := 0.013
 
 @export var fit_bends := false
 @export_range(0.0, 4.0, 0.25) var outline_pixels := 0.0
@@ -124,6 +125,10 @@ func _rail_floor_y(_station: float) -> float:
 	return -INF
 
 
+func surface_lift_at(_point: Vector2) -> float:
+	return 0.0
+
+
 func _rail_width_scale(_station: float) -> float:
 	return 1.0
 
@@ -173,7 +178,9 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		var floor_y := _rail_floor_y(station)
 		floor_limits.append(floor_y)
 		var direction := _rail_tangent(station)
-		var center := rail_center + wobble.section_offset(direction, length - from_tail, from_tail) * width_scale
+		var surface_lift := surface_lift_at(rail_center)
+		var center := rail_center + Vector2.UP * surface_lift
+		center += wobble.section_offset(direction, length - from_tail, from_tail) * width_scale
 		var normal := Vector2(-direction.y, direction.x)
 		var taper := smoothstep(0.0, tail_taper_length, from_tail)
 		var outset := _body_outset(station, length - from_tail) * taper * width_scale
@@ -182,34 +189,33 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		var section_half_width := max_half_width - vertical_half_width_reduction * smoothstep(0.45, 0.98, vertical)
 		var body_half_width := lerpf(0.85, section_half_width, taper)
 		var half_width := body_half_width - neck * 3.0
-		var neck_phase := clampf(1.0 - (length - from_tail) / neck_blend_length, 0.0, 1.0)
-		var arc_x := neck_phase * arc_sine
-		var arc_y := sqrt(1.0 - arc_x * arc_x)
-		# A circular rise meets the rail horizontally and reaches the jaw
-		# still climbing. The span keeps its width across the grid rail.
-		var lift := neck_rise * (1.0 - arc_y) / arc_depth
-		var reach := NECK_REACH * smoothstep(0.0, 1.0, neck_phase)
-		var skin_center := center + (Vector2.UP * lift + forward * reach) * profile * width_scale
-		var seat_phase := clampf(inverse_lerp(0.34, 1.0, neck_phase), 0.0, 1.0)
-		skin_center += seating * smoothstep(0.0, 1.0, seat_phase) * width_scale
-		# Narrow the covered tip when it moves sideways underneath the cuff.
-		var covered_taper := absf(seating.x) * 0.4 * smoothstep(0.62, 1.0, neck_phase)
-		var skin_half_width := half_width - covered_taper
+		var skin_center := center
+		var skin_half_width := half_width
 		var upper_rounding := Vector2.ZERO
-		if west_profile > 0.0 and neck_phase > 0.0:
-			# The rising flank is drawn across the rail. Give it enough
-			# vertical width to stay equally thick across its own slope.
-			var lift_rate := neck_rise * arc_x * arc_sine * profile / (arc_depth * arc_y)
-			lift_rate -= seating.y * 6.0 * seat_phase * (1.0 - seat_phase) / 0.66
-			var reach_rate := NECK_REACH * 6.0 * neck_phase * (1.0 - neck_phase) * profile
-			var slope := lift_rate / (neck_blend_length + reach_rate)
-			var full_width := body_half_width * sqrt(1.0 + slope * slope)
-			# Keep the very end narrow where it disappears behind the cloth.
-			var exposed := 1.0 - smoothstep(0.72, 1.0, neck_phase)
-			skin_half_width = lerpf(skin_half_width, full_width, west_profile * exposed)
-			# Round the upper shoulder into the head while keeping the belly line.
-			upper_rounding = Vector2.UP * 8.0 * west_profile * smoothstep(0.43, 0.96, neck_phase)
-		var cross_section := normal * skin_half_width * width_scale
+		if length - from_tail < neck_blend_length:
+			var neck_phase := clampf(1.0 - (length - from_tail) / neck_blend_length, 0.0, 1.0)
+			var arc_x := neck_phase * arc_sine
+			var arc_y := sqrt(1.0 - arc_x * arc_x)
+			# The circular rise meets the rail horizontally and climbs into the jaw.
+			var lift := neck_rise * (1.0 - arc_y) / arc_depth
+			var reach := NECK_REACH * smoothstep(0.0, 1.0, neck_phase)
+			skin_center += (Vector2.UP * lift + forward * reach) * profile * width_scale
+			var seat_phase := clampf(inverse_lerp(0.34, 1.0, neck_phase), 0.0, 1.0)
+			skin_center += seating * smoothstep(0.0, 1.0, seat_phase) * width_scale
+			skin_half_width -= absf(seating.x) * 0.4 * smoothstep(0.62, 1.0, neck_phase)
+			if west_profile > 0.0:
+				# Widen the rising flank across its own slope, then taper it under the cloth.
+				var lift_rate := neck_rise * arc_x * arc_sine * profile / (arc_depth * arc_y)
+				lift_rate -= seating.y * 6.0 * seat_phase * (1.0 - seat_phase) / 0.66
+				var reach_rate := NECK_REACH * 6.0 * neck_phase * (1.0 - neck_phase) * profile
+				var slope := lift_rate / (neck_blend_length + reach_rate)
+				var full_width := body_half_width * sqrt(1.0 + slope * slope)
+				var exposed := 1.0 - smoothstep(0.72, 1.0, neck_phase)
+				skin_half_width = lerpf(skin_half_width, full_width, west_profile * exposed)
+				upper_rounding = Vector2.UP * 8.0 * west_profile * smoothstep(0.43, 0.96, neck_phase)
+		# A north–south rise reads as a fuller section over the tread, centered on the rail.
+		var raised_width := 1.0 + vertical * surface_lift * SURFACE_WIDTH_PER_PIXEL
+		var cross_section := normal * skin_half_width * width_scale * raised_width
 		var west_facing := 1.0 if direction.x < 0.0 else 0.0
 		var orientation := Color(vertical, west_facing, float(_behind_portal(station, rail_center)), _rail_opacity(station))
 		if use_full_body_paint:
@@ -234,21 +240,23 @@ func set_travel(progress: float, neck_seat := Rect2(), profile_join := false,
 		first_edge.y += edge_offsets.x
 		second_edge.y += edge_offsets.y
 		var pull := _section_pull(rail_center)
-		var pull_axis := pull.normalized()
 		first_edge = _outer_edge(cursor, station, first_edge)
-		vertices.append(_pull_edge(first_edge, skin_center, pull, pull_axis))
-		vertices.append(_pull_edge(second_edge, skin_center, pull, pull_axis))
-		orientations.append(orientation)
-		orientations.append(orientation)
-		ground_depths.append(rail_center.y)
-		ground_depths.append(rail_center.y)
-
 		var shadow_center := center + shadow_offset * taper * width_scale
 		var shadow_width := normal * (half_width + horizontal_shadow_outset * taper * absf(direction.x)) * width_scale
 		var left := shadow_center - shadow_width - normal * outset.x
 		var right := shadow_center + shadow_width + normal * outset.y
-		left = _pull_edge(left, shadow_center, pull, pull_axis)
-		right = _pull_edge(right, shadow_center, pull, pull_axis)
+		if pull != Vector2.ZERO:
+			var pull_axis := pull.normalized()
+			first_edge = _pull_edge(first_edge, skin_center, pull, pull_axis)
+			second_edge = _pull_edge(second_edge, skin_center, pull, pull_axis)
+			left = _pull_edge(left, shadow_center, pull, pull_axis)
+			right = _pull_edge(right, shadow_center, pull, pull_axis)
+		vertices.append(first_edge)
+		vertices.append(second_edge)
+		orientations.append(orientation)
+		orientations.append(orientation)
+		ground_depths.append(rail_center.y)
+		ground_depths.append(rail_center.y)
 		left.y = maxf(left.y, floor_y)
 		right.y = maxf(right.y, floor_y)
 		shadow_left.append(left)

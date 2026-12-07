@@ -3,6 +3,8 @@ extends RefCounted
 
 const NAMES := ["Gold", "Coral", "Azure", "Ivory"]
 const COLORS := [Color("e09139"), Color("d85e50"), Color("84c1fa"), Color("f3dfb2")]
+# Back-paint base tones for the four playable snakes, in selector order.
+const BODY_COLORS := [Color("525e3f"), Color("a35874"), Color("445b69"), Color("715b71")]
 # An empty name uses Charlie's source artwork, including the default Gold.
 const ART_PROFILES := ["", "coral", "cyan", "ivory"]
 const SHOW_MOTIFS := false

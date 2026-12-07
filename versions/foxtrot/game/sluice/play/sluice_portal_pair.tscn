@@ -1,12 +1,9 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Shader" path="res://game/sluice/play/sluice_portal_current.gdshader" id="1"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/portals/blue.png" id="2"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/portals/orange.png" id="3"]
 [ext_resource type="Shader" path="res://game/sluice/presentation/materials/sluice_outline.gdshader" id="4"]
 [ext_resource type="Script" path="res://game/sluice/play/sluice_upright_portals.gd" id="6"]
 [ext_resource type="Shader" path="res://game/sluice/play/sluice_portal_aura.gdshader" id="5"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/portals/floor-cracks-v2.png" id="7"]
 [ext_resource type="Texture2D" path="res://game/sluice/art/heads/down-skin.png" id="8"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_blue_aura"]
@@ -45,12 +42,10 @@ texture_filter = 1
 script = ExtResource("6")
 
 [node name="BlueCracks" type="Sprite2D" parent="."]
-position = Vector2(30, 170)
-texture = ExtResource("7")
+position = Vector2(49, 170)
 
 [node name="OrangeCracks" type="Sprite2D" parent="."]
-position = Vector2(154, 170)
-texture = ExtResource("7")
+position = Vector2(143, 170)
 flip_h = true
 
 [node name="BlueAura" type="ColorRect" parent="."]
@@ -72,14 +67,12 @@ clear_margin = 4.0
 
 [node name="Blue" type="Sprite2D" parent="Ink"]
 material = SubResource("ShaderMaterial_blue")
-position = Vector2(30, 155)
-texture = ExtResource("2")
+position = Vector2(49, 155)
 centered = false
-offset = Vector2(-36, -101)
+offset = Vector2(-54, -152)
 
 [node name="Orange" type="Sprite2D" parent="Ink"]
 material = SubResource("ShaderMaterial_orange")
-position = Vector2(154, 155)
-texture = ExtResource("3")
+position = Vector2(143, 155)
 centered = false
-offset = Vector2(-36, -101)
+offset = Vector2(-54, -152)

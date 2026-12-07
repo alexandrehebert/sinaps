@@ -70,7 +70,7 @@ var _approach_edges := PackedVector2Array()
 var _texture_loader: Callable
 var _profile := ""
 
-@onready var _shadow: Polygon2D = $Shadow
+@onready var _shadow: Polygon2D = $Shadow/Footprint
 @onready var _outline: CanvasGroup = $Outline
 @onready var _body: TurnBody = $Outline/Body
 @onready var _head: Sprite2D = $Outline/Head
@@ -83,7 +83,7 @@ func setup(turn: Routes.Id, bandana_color: Color, texture_loader: Callable = Res
 	route = turn
 	_texture_loader = texture_loader
 	_facings = Routes.ROUTES[route].facings
-	_shadow.color = GroundShadow.TINT
+	$Shadow.self_modulate = GroundShadow.TINT
 	_body_outline = ShaderMaterial.new()
 	_body_outline.shader = Art.INK_SHADER
 	_body_outline.set_shader_parameter("source_body_ink", true)
@@ -439,7 +439,7 @@ func head_image() -> Image:
 
 
 func bandana_tint_mask() -> Image:
-	return _bandana_material.get_shader_parameter("bandana_shades").get_image()
+	return _bandana.texture.get_image()
 
 
 func body_vertices() -> PackedVector2Array:

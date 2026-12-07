@@ -79,8 +79,7 @@ static func set_head_layers(head: Sprite2D, bandana: Sprite2D, dye: ShaderMateri
 	var filename := facing + "-skin.png"
 	var path := HEAD_ART + filename if profile.is_empty() else profile_path(profile, "heads/" + filename)
 	head.texture = texture_loader.call(path) as Texture2D
-	bandana.texture = texture_loader.call(BANDANA_ART + facing + "-cloth.png") as Texture2D
-	dye.set_shader_parameter("bandana_shades", texture_loader.call(BANDANA_ART + facing + "-dye.png"))
+	bandana.texture = texture_loader.call(BANDANA_ART + facing + "-dye.png") as Texture2D
 	dye.set_shader_parameter("cloth_tip", BANDANA_TIPS[facing])
 	dye.set_shader_parameter("motif_rect", MOTIF_RECTS[facing])
 	dye.set_shader_parameter("motif_slope", MOTIF_SLOPES.get(facing, 0.0))

@@ -1,0 +1,320 @@
+# Verify Foxtrot changes
+
+## Identify the build and scene
+
+| What the player opened | Entry point |
+| --- | --- |
+| Godot **F5** | [Full Debug workspace](debug/sluice/sluice_debug.tscn). **Game** opens the bandana and level selectors. **F1** returns to the selected Debug turn. |
+| Godot **F6**, standalone court, or a direct scene launch | Check the actual scene path. The [Biome Court scene](game/sluice/play/sluice_game.tscn) also has a [standalone launcher](tools/Launch-compact-portal-playtest.command). |
+| Exported player or either Web preset | [Bandana selector](game/startup/bandana/bandana_landing.tscn), then the level selector. Confirm the preset and selected level. |
+
+For a screenshot or report from an existing run, identify the scene, level
+or Court biome, and whether it came from native Debug, a standalone player,
+or Web. Restarting a level with **R** resets the current process. Relaunch
+the native process after source changes, or rebuild and reload the Web export.
+The [local watch preview](README.md#live-local-preview) keeps serving its last
+successful export if a rebuild fails. For a published build, compare the live
+`foxtrot/source.txt` with the expected commit and check `release.txt` if the
+browser still loads an older export. For an installed mobile PWA, also
+verify the service worker update and offline reload after caching.
+
+## Pick checks for the change
+
+Run Godot outside the restricted sandbox using the [Foxtrot launcher](tools/Launch-foxtrot.command).
+Use `--headless` for supported imports, exports and scripted checks. Rendered
+checks need a setup that leaves the user's desktop undisturbed, unless a visible
+run was explicitly requested. The launcher writes to `.godot/logs/foxtrot.log`
+inside Foxtrot. Inspect the log and exit status for each run before another
+invocation replaces the log. Check shader compiler, import and missing-resource
+diagnostics even if a gameplay assertion prints a pass.
+
+Run the [verification runner](tools/verify.py) outside the restricted sandbox
+for a headless import, portal traversal, the Forest campaign, the frame
+budget classification test, and rendered First Bites and Jade Galleries
+regressions. GitHub runs this suite on Foxtrot pull requests. The existing
+source-art checks run in the same workflow.
+
+```sh
+python3 versions/foxtrot/tools/verify.py
+```
+
+The rendered checks use Xvfb and software OpenGL on Linux. On a machine without
+Xvfb, pass `--headless-only` to run the import and scripted checks. The runner
+prints the evidence directory and saves the source revision, dirty-worktree
+status and a separate log per check. It saves full frames for rendered overlap
+assertion failures when a frame is available. Use `--output` to choose a new
+directory. PR runs upload this directory as `foxtrot-verification`.
+
+Save `window.foxtrotFrameBudget` as a JSON file after a browser performance
+probe and pass `--browser-report PATH` to include it with the same evidence.
+The runner prints the sample status and frame times. The browser result is
+diagnostic. Use the [physical-device release check](#60-fps-release-check) for
+release approval.
+
+From the repository root, use this form for the applicable headless script.
+
+```sh
+versions/foxtrot/tools/Launch-foxtrot.command --headless --script res://tests/check_portal_traversal.gd
+```
+
+| Change | Scripted coverage | Rendered review |
+| --- | --- | --- |
+| Campaign maps and objectives | [Portal traversal](tests/check_portal_traversal.gd) for the opening campaign and portal boards. [Forest campaign](tests/check_biome_campaign.gd) for selector order, disabled slots, Threefold Gate, and direct checks of the inactive maps. | Follow the intended route from the selector. Check spawn, camera framing, thresholds, victory, and **Next Level** through Threefold Gate. |
+| Doors, portals and overlapping effects | [Portal traversal](tests/check_portal_traversal.gd). Check the expansion campaign too for changes shared with those gates. | Check the approach, intake and emergence until the tail clears. For shared presentation changes, include the supported approach directions, nearby forage and shadows, and an immediate second crossing. Compare floor vortex and upright portal scenes when both use the changed code. |
+| Forage, bite and snake artwork | [Forage entrances](tests/check_forage_entrances.gd), [bite facings](tests/check_bite_facings.gd) or [snake personalities](tests/check_snake_personalities.gd), as applicable. | Check the first visible frame and the interaction in Game. For raised altars or plates, traverse both axes and inspect the body lift and shadow. Use [native turn captures](README.md#capture-and-review-the-current-artwork) for changes shared with Debug. |
+| Steering, camera and viewport fitting | [Steering corrections](tests/check_steering_corrections.gd) and the affected campaign checks. | Check the input and window shape from the report. Include the last legal turn before a wall for steering changes. For scale changes, compare small and scrolling maps at the same window size, then check wide and tall fits. |
+| Minimap | [Portal traversal](tests/check_portal_traversal.gd) checks Vortex Riff's full map, fixed HUD position, moving camera highlight, split trail, food and key pickup, restart and Biome Court palette changes. [Expansion campaign](tests/check_biome_campaign.gd) checks HUD fit and cycling food markers on fixed maps. [Snake personalities](tests/check_snake_personalities.gd) checks the dot and trail colors for all four snakes. | In Vortex Riff, review the goal markers and trail through the crossing and camera slide. Check the padding around exits beyond the north edge and make sure pressed plates remain visible beneath the trail in Threefold Gate. Compare desktop and narrow phone layouts. |
+| Map art, shaders and ambience | Run the [native pixel check](art/ART-DIRECTION.md#native-pixel-standard), the [map bake check](tools/art_pipeline/check_map_registration.py), and the affected map's gameplay check. | Review the whole map and detail at 1×. For moving effects, capture matched frames or a short clip. Check readability at maximum coverage and include pause, restart and scrolling where relevant. |
+| Debug, startup and packaging | [Eight-turn flow](tests/check_sluice_flow.gd) and [player package smoke check](README.md#artwork-and-player-package). | Run the affected launch path with a renderer. Check startup, navigation and the played interaction in the exported build where applicable. |
+
+**Campaign routing.** The selector, victory route, and exports each
+previously listed all nine scenes. When changing campaign availability,
+check all three entry points, including a stale selector index and the last
+active map's victory panel.
+
+**Painted Forest maps.** Repeating woodland textures and separate gate sprites
+made the clearings read as rectangular boards. Review the complete populated
+painting and the baked map beside the 62 px grid. Follow the river and
+precipice banks across the route, inspect the arch before and after the
+extracted shutter lifts, and check that the three raised controls still show
+their pressed cels. Use the source painting to correct misplaced scenery.
+
+**Portal Crossing river.** Fine ripples and bright foam drew more attention
+than the nearby portals and key. Compare the rendered river against First
+Bites and the earlier lava at native scale. Keep the current readable through
+broad bands and a few muted wakes.
+
+**Portal Crossing woodland.** The banks had finer foliage, rock shading,
+and floor texture than First Bites. Compare both maps at the same scale and
+check that moss and leaves read as large shapes. Check both portal
+approaches for remnants of drawn sprites after baking the clean plate.
+
+**Forest kit.** Compare The Key against First Bites at the 62 px pitch.
+The map bake check compares its populated proof and runtime ground to the
+kit and placements. The traversal check compares the layout's key, exit,
+and start cells to the live scene and exercises the shared Forest gate.
+
+**Forest campaign exterior.** Wide and portrait views used to reveal a flat
+backdrop past the painted map, or repeated tree scenery in First Bites.
+Check each outer edge for continuous floor at native pitch. Scroll Vortex
+Riff to check that the texture follows the board and the playable boundary
+stays at the map's collision edge.
+
+**Vortex Riff gate.** The far bank originally used a full rectangle for
+collision, so the painted rock shelf could be traversed. The populated
+painting also had no visible keyhole at the insertion marker. Compare the
+collision guide and minimap against the rock footprint, then follow the
+southern approach with the key and check its contact with the painted hole
+before the shutter lifts.
+
+**Campaign vortex artwork.** Portal Crossing and Vortex Riff explicitly bind
+the Forest atlas to keep the campaign lens radius and portal behavior.
+After changing shared
+artwork, verify the bound atlas through **Game** and the level selector as
+well as through **Biome Court**. At 1×, confirm the blue mouth and sealed
+amber seam at spawn, amber opening during transit, and the original gap
+and route markings. The portal traversal check asserts the atlas paths
+for both campaign scenes. [Campaign compositions](art/source/full-maps/forest-vortex-campaign/README.md)
+
+**Idle lens and floor shade.** A scene atlas override previously bypassed
+the biome's continuous lens, and atlas masking removed the broad painted
+shade from the adaptations. Treat the texture choice and lens style as
+independent. Compare two 1× frames with Charlie still on the same tile
+and both transit apertures at zero. Both vortexes should move. Compare
+with the shade disabled at a fixed phase to verify the darker floor ring
+around each mouth. Include the original Forest Court and both campaign
+scenes from the level selector.
+
+**Forest-style Court vortexes.** Check Forest, Desert, Snow, Volcanic, and
+Urban at 1×. The blue mouth stays open and amber waits sealed until a direct
+approach or a crossing. Follow the crossing through tail clearance and check
+the amber seam during a one-tile walk-by. Switch from a sealing Court to Sea
+and back while paused to verify that the atlas and distortion follow the biome.
+Snow uses the original transit cells at floor height. The portal traversal
+check verifies both directions in each Court and still exercises the saved
+Snow glacier presentation by enabling it temporarily.
+
+**Morel placement.** Centering the 96-pixel forage cel on the tile put the
+morel stem below the lower edge of the 62-pixel cell. The morel's draw
+anchor now sits 16 pixels higher. Check a bottom-row spawn at 1× in Vortex
+Riff and Volcanic Biome Court. Compare the visible stem with the dashed
+boundary and check that the entrance, idle sprite, shadow and crush
+reaction align. Steer through the spawn cell to collect it.
+
+**Key pickup and carry.** Placing the bite at the center of the bow left
+part of the ring visible. Cut the carry sprites at the neck and use the original
+grip anchors so the entire ring sits inside the mouth. At 1×, check the ground
+pickup, left and right turns with the key, and the northbound lock insertion.
+Check **Key on floor** and **Key carried** in Debug playback too.
+[Key compositions and carry poses](art/source/full-maps/round-key/README.md)
+
+**Minimap styling.** The first minimap used a fixed green palette and an opaque
+rectangular HUD panel, which made it look disconnected from the map. Derive
+the terrain and rounded, translucent backing from the current biome. Mark
+the camera by brightening the terrain it covers. Derive the head dot and
+trail from the selected snake so the marker colors stay consistent across
+biomes. Compare the minimap after changing snakes and biomes independently.
+
+**Debug loading screen.** Godot's Compatibility renderer draws its boot image
+once using the launch window size. F5 now uses a full-window splash scene so
+the artwork follows the editor's Game view while Debug loads. Run
+`--headless --script res://tests/check_debug_startup.gd` with the launcher to
+check the fitted image and Debug handoff. For rendered review, stop and relaunch
+with F5 in the docked, floating and detached Game views. Check a wide and a tall
+view during loading and confirm that the splash stays centered on both axes
+with its original proportions as the editor settles the window size.
+
+Run the First Bites foliage regression with a renderer under the window rules
+above. It renders the real scene at 1× and compares Charlie and his shadow with
+the foliage depth enabled, disabled, and with Charlie hidden. It requires a
+west-fern contact at a moving depth edge and a south-bank contact with visible
+snake pixels over clear ground.
+
+```sh
+versions/foxtrot/tools/Launch-foxtrot.command res://tests/check_first_bites_foliage.tscn
+```
+
+For visual defects, use the reported renderer when available. Chromium WebGL
+can confirm Web rendering, including touch input and layout in phone emulation.
+Native macOS Compatibility shaders can fail independently. For mobile FPS,
+measure on the affected physical device with the same level, build and settings.
+Compare frame times with the relevant effect or rendering setting changed.
+
+**Jade Galleries wall depth.** The stairwell lintel and south parapet were
+baked into the floor pass, so food and Charlie's silhouettes could cover
+stonework in front of them. Including the stairwell's vertical pillar faces
+in the same foreground layer then cut through Charlie on the adjacent
+walkable lanes. Compare the artwork with the grid at the bases of walls and
+pillars, where movement meets the painted floor. Bake projecting caps and
+foreground rims from the registered full-map painting as a board-space layer
+above the actors. Keep the stairwell pillar faces in the base painting.
+The lintel's end projects beside the lanes, so a fixed foreground pass can
+also cut into Charlie's head approaching from the east. Register the lintel
+separately at the stairwell threshold. Compare ground contact with that
+threshold for forage, the snake's head, and each body section.
+For future painted maps, check a moving
+head, body and tail and a pickup at each raised edge at 1×. Include a pass
+on open ground and a pass in front of an interior wall.
+
+The source map check verifies the Jade Galleries foreground bake and its
+scene registration. The rendered check drives past both pillars, past the east
+end of the lintel, and behind it. It also tests food behind the lintel and
+Charlie behind the south parapet. The Pages build runs it with a virtual display
+before publishing. Under the window rules above, the same check can be run
+directly with a renderer.
+
+```sh
+versions/foxtrot/tools/Launch-foxtrot.command res://tests/check_jade_galleries_foreground.tscn
+```
+
+**Joystick placeholder.** The idle ring and its caption were on the floor's
+draw layer, so foreground stone painted over the hint. Keep the whole hint on
+the HUD layer, with the active joystick above it. The Jade Galleries rendered
+check places both parts of the hint over the parapet and checks their pixels.
+
+**Window coverage regression.** Whole-number gameplay stretch left black
+borders between native viewport multiples. Painted terrain also faded into a
+solid color when a wide or tall viewport reached beyond the painting. Check
+that the gameplay viewport fills the window just above 1× and at wide and tall
+sizes, with square cells and the full playable area visible on fixed maps.
+Check for a continuous transition into biome scenery wherever the viewport
+extends past the painting. Include Vortex Riff while its camera is moving.
+
+Report the scene, preset or renderer and the behavior actually checked. Record
+scripted results, rendered evidence and user art approval according to what you
+observed. Mark a renderer, package or physical-device check as unverified when
+it could not be completed.
+
+## Floor vortexes on Compatibility renderers
+
+On Chrome WebGL with 16 fragment texture units, the floor shader's ninth
+and tenth custom textures collided with Godot's reserved specular and normal
+texture bindings. The vortex sampler received a 1×1 white texture and both
+openings shrank to dots. Keep the floor shader and its includes within eight
+custom texture slots. The painted and tiled floor paths share texture slots
+for their mutually exclusive exterior or rim and forage stones or door paving.
+
+After changing the floor shader or its material inputs, run the portal
+traversal check and inspect a rendered Web export on a 16-unit Compatibility
+renderer. In Portal Crossing, confirm that both open mouths have visible rims
+and centers. Check that blue opens before intake and amber stays open through
+emergence. Check that amber stays dormant for an approach on foot and closes
+after the tail clears a crossing. In Tidebreak and Biome Court, approach both
+mouths, turn away, and confirm they close when Charlie leaves the approach area.
+In Vortex Riff, confirm both mouths as the camera follows Charlie across the
+gap. A headless material check can pass even when the renderer binds a
+placeholder.
+
+A ring-shaped color mask made Portal Crossing's vortexes look like separate
+bands over the openings. Blending the open throat back into the ground also
+made the closed amber vortex hard to see. Bake the two open currents and
+the closed amber seams from populated map artwork. Keep solid terrain
+visible between the closed seams. Review open, intermediate, and closed
+states at 1× through the snow and beside the lava. Check Tidebreak's painted
+planks and switch between all eight court palettes to verify the floor art
+stays distinct from the upright portals.
+See the [vortex paint registration](art/source/full-maps/vortex-paint.md).
+
+Fine texture differences drove the original edge opacity and produced
+isolated blocks. The idle screen warp and the floor animation could then
+resample those blocks independently. Keep connected groups of shade across
+the two-pixel cells, and reserve the screen warp for approach and passage
+on painted maps. Compare several animation frames at 1×. In Vortex Riff,
+the closed amber artwork should read as a dim seam across solid rock,
+with lower contrast and less visible depth than the open mouth.
+
+## 60 FPS release check
+
+The [Foxtrot Visual QA agent](.codex/agents/foxtrot-visual-qa.toml) owns FPS
+sign-off for the exact release candidate. It verifies the physical-device
+reports and records the result for each device and campaign level. Failed,
+incomplete, or missing reports block sign-off. Headless CI and browser
+emulation provide diagnostic evidence during development.
+
+Foxtrot must sustain 60 FPS throughout foreground gameplay on supported
+devices. A frame has a 16.67 ms budget. The check allows 18 ms for individual
+intervals and 59.5 FPS for the sample average to account for timer jitter and
+59.94 Hz displays. A single interval over 18 ms fails the sample, even with a
+passing average.
+
+1. Run the candidate **Foxtrot Mobile Web** export on the oldest supported
+   Android phone and iPhone at their normal display settings. Run the release
+   export intended for the oldest supported low-power computer there, too.
+   Record the release identifier, device, browser or renderer, viewport, and
+   orientation. Include portrait and landscape where available.
+2. Append `?performance=1` to the Web URL. For a native build, append
+   `-- --performance` to the launch arguments. Open the level normally and
+   steer to start a 30-second sample. Drive at least 15 seconds of active
+   gameplay in that window. Restart in place as needed. Keep the game focused
+   throughout the sample. For native low-power runs, use
+   `-- --low-power --performance` and record the profile in the results.
+3. Check for `Foxtrot frame budget:` in the browser console or native log.
+   The browser also exposes the latest JSON report for remote inspection via
+   `JSON.parse(window.foxtrotFrameBudget)`. Record the status, average FPS,
+   p99 interval, longest interval, and count over 18 ms. Repeat an
+   `INCOMPLETE` sample with more active gameplay.
+4. Require a `PASS` for each campaign level before release approval. Include
+   both floor-vortex crossings and the Vortex Riff camera slide, pickups and
+   door transitions, and a collision with restart. Exercise a long snake on
+   a growth route. Test original entry into the level as well as repeated
+   runs so first-use stalls count. Use Chrome CPU throttling for comparable
+   regression probes and physical devices for release evidence.
+
+Run `res://tests/check_frame_budget.gd` with the documented headless launcher
+to verify result classification. The live check measures Godot's rendered
+frame cadence. Use a device profiler when diagnosing compositor or GPU stalls.
+
+The original floor-vortex pass copied and redrew the whole screen. Portrait
+viewports also ran the painted terrain effects beyond the artwork. Keep the
+vortex copy bounded to the visible lenses plus their source-sampling padding,
+and return the exterior before sampling the painting or its effects. Verify
+the clipping and distortion across the camera slide and at wide and tall fits.
+During physics catch-up, build Charlie's mesh once for the next rendered
+frame. Capture the final collision pose immediately for the loss mask.
+
+The Vortex Riff camera also queued minimap redraws during physics catch-up.
+Update its camera rectangle during physics and draw the overview with the
+submitted snake pose. Recheck the camera highlight, trail split and markers
+through the crossing. On loss, build the distance mask around the finite
+trail samples and the full fade radius. Verify that the crop preserves the
+four-pixel sampling grid and the distant fade when the snake crosses a portal.

@@ -1,14 +1,15 @@
 extends Node2D
 
-const OPEN_SCALE := Vector2(1.5, 1.5)
+const BLUE_FRAME := preload("res://game/sluice/art/portals/native/blue.png")
+const FLOOR_CRACKS := preload("res://game/sluice/art/portals/native/floor-cracks-v2.png")
 const AMBER_FRAMES: Array[Texture2D] = [
-	preload("res://game/sluice/art/portals/amber-close/closed.png"),
-	preload("res://game/sluice/art/portals/amber-close/embers.png"),
-	preload("res://game/sluice/art/portals/amber-close/ribbon.png"),
-	preload("res://game/sluice/art/portals/amber-close/parting.png"),
-	preload("res://game/sluice/art/portals/orange.png"),
+	preload("res://game/sluice/art/portals/native/amber-close/closed.png"),
+	preload("res://game/sluice/art/portals/native/amber-close/embers.png"),
+	preload("res://game/sluice/art/portals/native/amber-close/ribbon.png"),
+	preload("res://game/sluice/art/portals/native/amber-close/parting.png"),
+	preload("res://game/sluice/art/portals/native/orange.png"),
 ]
-const AMBER_HEIGHTS := [8.0, 28.0, 59.0, 82.0, 89.0]
+const AMBER_HEIGHTS := [12.0, 42.0, 88.0, 122.0, 132.0]
 
 @onready var blue: Sprite2D = $Ink/Blue
 @onready var amber: Sprite2D = $Ink/Orange
@@ -24,11 +25,16 @@ var amber_blend := Vector4(0.0, 1.0, 1.0, 1.0)
 var _amber_aperture := 1.0
 
 
+func _ready() -> void:
+	blue.texture = BLUE_FRAME
+	amber.texture = AMBER_FRAMES.back()
+	_blue_cracks.texture = FLOOR_CRACKS
+	_amber_cracks.texture = FLOOR_CRACKS
+
+
 func place(entrance: Vector2, exit: Vector2) -> void:
 	blue.position = entrance
 	amber.position = exit
-	blue.scale = OPEN_SCALE
-	amber.scale = OPEN_SCALE
 	# Turn previews draw the decals directly. The playable board paints them into the floor shader.
 	_blue_cracks.hide()
 	_amber_cracks.hide()

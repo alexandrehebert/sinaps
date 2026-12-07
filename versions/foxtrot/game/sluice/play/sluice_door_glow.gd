@@ -7,6 +7,7 @@ const WARNING_RED := Color("#ff322a")
 const APPROACH_AMBER := Color("#f4a84d")
 const APPROACH_FADE_SECONDS := 0.55
 
+var _open_strength := 1.0
 var _approach_strength := 0.0
 var _release_from := 0.0
 var _release_time := 0.0
@@ -16,10 +17,13 @@ var _release_time := 0.0
 @onready var _lamps: Sprite2D = $Lamps
 @onready var _passage: Sprite2D = $Passage
 @onready var _lock_warning: Sprite2D = $LockWarning
+@onready var _default_lock_warning: Texture2D = _lock_warning.texture
 
 
-func use_biome_crest(crest: Texture2D) -> void:
+func use_biome_crest(crest: Texture2D, lock_warning: Texture2D, open_strength: float) -> void:
+	_open_strength = open_strength
 	_crown.texture = crest
+	_lock_warning.texture = lock_warning if lock_warning != null else _default_lock_warning
 	_rays.hide()
 
 
@@ -46,12 +50,12 @@ func sample(lift: float, entry: float, approach: float, key_ready: bool, time: f
 		_crown.self_modulate = Color(WARNING_RED, warning * warning_pulse)
 		_rays.self_modulate = Color(WARNING_RED, warning * warning_pulse * 0.86)
 	else:
-		var ready := _approach_strength * (1.0 - smoothstep(0.0, 0.42, lift))
+		var ready := float(key_ready) * (1.0 - smoothstep(0.0, 0.42, lift))
 		var gold := smoothstep(0.06, 0.42, lift)
 		_crown.self_modulate = Color(APPROACH_AMBER.lerp(GOLD_DISK, gold),
-			maxf(0.44 * ready, gold * pulse))
+			maxf(0.44 * ready, gold * pulse) * _open_strength)
 		_rays.self_modulate = Color(APPROACH_AMBER.lerp(GOLD_RAYS, gold),
-			maxf(0.24 * ready, smoothstep(0.38, 0.76, lift) * (0.62 + 0.38 * pulse)))
-	_lamps.self_modulate.a = smoothstep(0.30, 0.72, lift) * pulse
-	_passage.self_modulate.a = smoothstep(0.78, 1.0, lift) * (0.76 + 0.24 * pulse)
+			maxf(0.24 * ready, smoothstep(0.38, 0.76, lift) * (0.62 + 0.38 * pulse)) * _open_strength)
+	_lamps.self_modulate.a = smoothstep(0.30, 0.72, lift) * pulse * _open_strength
+	_passage.self_modulate.a = smoothstep(0.78, 1.0, lift) * (0.76 + 0.24 * pulse) * _open_strength
 	_lock_warning.self_modulate.a = smoothstep(0.05, 0.72, warning) * warning_pulse

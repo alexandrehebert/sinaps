@@ -9,6 +9,7 @@ const Motion := preload("res://game/sluice/sluice_movement.gd")
 const DIFF_SHADER := preload("res://debug/sluice/sluice_debug_diff.gdshader")
 const ComparisonExport := preload("res://debug/sluice/sluice_comparison_export.gd")
 const PortalGame := preload("res://game/sluice/play/sluice_game.gd")
+const Forage := preload("res://game/sluice/play/sluice_forage_catalog.gd")
 const PORTAL_GAME_SCENE := preload("res://debug/sluice/sluice_large_map.tscn")
 const PORTAL_GAME_SIZE := Vector2i(714, 672)
 const Mode := Preview.Mode
@@ -17,6 +18,9 @@ const SPEEDS := [0.125, 0.25, 0.5, 1.0, 2.0, 4.0]
 const ZOOMS := [0.0, 1.0, 2.0, 3.0]
 const PANEL_TITLES := ["Artwork", "Static reconstruction", "Live Godot", "Pixel diff"]
 const LAYOUTS := [[0, 1, 2, 3], [0, 2], [1, 2], [2, 3], [3]]
+const FORAGE_COLUMNS := 7
+const FORAGE_CARD_WIDTH := 124
+const FORAGE_GAP := 8
 
 var _route := Routes.Id.DOWN_LEFT
 var _mode := Mode.PLAY
@@ -26,11 +30,14 @@ var _gain := 3.0
 var _revision := 0
 var _ready_to_render := false
 var _playing := false
-var _game_requested := false
+var _requested_game: Callable
 var _portal_frame: Control
 var _portal_container: SubViewportContainer
 var _portal_button: Button
 var _large_map_button: Button
+var _forage_button: Button
+var _forage_gallery: VBoxContainer
+var _forage_grid: GridContainer
 var _showing_upright := false
 var _center: CenterContainer
 
@@ -74,13 +81,14 @@ func _ready() -> void:
 	var window := get_window()
 	window.title = ProjectSettings.get_setting("application/config/name")
 	window.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	var usable := DisplayServer.screen_get_usable_rect(window.current_screen)
-	window.min_size = Vector2i(900, 620)
-	if usable.has_area():
-		window.size = usable.size - Vector2i(24, 56)
-		window.position = usable.position + (usable.size - window.size) / 2
-	else:
-		window.size = Vector2i(1600, 1040)
+	if not Engine.is_embedded_in_editor():
+		var usable := DisplayServer.screen_get_usable_rect(window.current_screen)
+		window.min_size = Vector2i(900, 620)
+		if usable.has_area():
+			window.size = usable.size - Vector2i(24, 56)
+			window.position = usable.position + (usable.size - window.size) / 2
+		else:
+			window.size = Vector2i(1600, 1040)
 	_route = SceneFlow.take_debug_route(get_tree())
 	_diff_material.shader = DIFF_SHADER
 	_live_atlas.atlas = _preview.get_texture()
@@ -98,7 +106,11 @@ func _build_interface() -> void:
 	compact_game.tooltip_text = "Play the compact board with the upright blue and orange portals."
 	_large_map_button = _button(header, "Play large map", _open_large_map)
 	_large_map_button.tooltip_text = "Play the full 11 × 8 board with the floor portals, key, and exit (F2)."
-	_portal_button = _button(_row(_controls), "Play upright portals", _toggle_upright_preview)
+	var playtests := _row(_controls)
+	_portal_button = _button(playtests, "Play upright portals", _toggle_upright_preview)
+	_button(playtests, "Biome court", _open_biome_court).name = "BiomeCourtButton"
+	_forage_button = _button(playtests, "Forage gallery", _toggle_forage_gallery)
+	_forage_button.name = "ForageGalleryButton"
 	_status = _text(_controls, "", 13)
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_status.custom_minimum_size.y = 42
@@ -293,7 +305,7 @@ func _show_mode(mode: Mode, resume := false, reloaded_art := false) -> void:
 		if not failures.is_empty():
 			_reload_art_button.tooltip_text = "Kept previous art for unreadable or resized PNGs:\n" + "\n".join(failures)
 		_status.text = ("Art reloaded" if failures.is_empty() else "Some art could not reload. Hover Reload art for details.") + "  ·  " + _status.text
-	if _game_requested:
+	if _requested_game.is_valid():
 		_open_game_when_ready.call_deferred()
 
 
@@ -312,6 +324,9 @@ func _change_layout(_index: int) -> void:
 
 
 func _fit_panels() -> void:
+	if _forage_gallery != null:
+		_forage_grid.columns = clampi(floori((_scroll.size.x - 20) / (FORAGE_CARD_WIDTH + FORAGE_GAP)), 1, FORAGE_COLUMNS)
+		return
 	if _portal_frame != null:
 		var native_size := Vector2(PORTAL_GAME_SIZE)
 		var available := Vector2(_scroll.size - Vector2(22, 22)) / native_size
@@ -427,7 +442,7 @@ func _sync_transport() -> void:
 
 
 func _show_status() -> void:
-	if not _ready_to_render or _portal_container != null:
+	if not _ready_to_render or _portal_container != null or _forage_gallery != null:
 		return
 	if _mode == Mode.PLAY:
 		var state := "Tail clear" if _preview.finished() else ("Playing" if _playing else "Paused")
@@ -541,6 +556,7 @@ func _toggle_upright_preview() -> void:
 
 
 func _toggle_portal_board(upright: bool) -> void:
+	_close_forage_gallery()
 	if _portal_container != null:
 		var same_board := _showing_upright == upright
 		_close_portal_board()
@@ -589,28 +605,99 @@ func _close_portal_board() -> void:
 	_show_status()
 
 
+func _toggle_forage_gallery() -> void:
+	if _forage_gallery != null:
+		_close_forage_gallery()
+		return
+	_close_portal_board()
+	_stop_playback()
+	_grid.hide()
+	_set_demo_controls_visible(false)
+	_forage_button.text = "Close gallery"
+	_status.text = "All %d food pickups · F1 or Esc returns to the turn demo." % Forage.Item.COUNT
+
+	_forage_gallery = VBoxContainer.new()
+	_forage_gallery.name = "ForageGallery"
+	_forage_gallery.add_theme_constant_override("separation", 12)
+	_center.add_child(_forage_gallery)
+	_text(_forage_gallery, "Forage gallery", 24)
+	_forage_grid = GridContainer.new()
+	_forage_grid.add_theme_constant_override("h_separation", FORAGE_GAP)
+	_forage_grid.add_theme_constant_override("v_separation", FORAGE_GAP)
+	_forage_gallery.add_child(_forage_grid)
+	var card_style := StyleBoxFlat.new()
+	card_style.bg_color = Color("22272e")
+	card_style.set_corner_radius_all(7)
+	card_style.content_margin_bottom = 6
+	for item in Forage.Item.COUNT:
+		var card := PanelContainer.new()
+		card.custom_minimum_size.x = FORAGE_CARD_WIDTH
+		card.add_theme_stylebox_override("panel", card_style)
+		_forage_grid.add_child(card)
+		var content := VBoxContainer.new()
+		content.add_theme_constant_override("separation", 0)
+		card.add_child(content)
+		var region := AtlasTexture.new()
+		region.atlas = PortalGame.FORAGE
+		region.region = Rect2(PortalGame.forage_idle_cel(item) * PortalGame.FORAGE_CEL, PortalGame.FORAGE_CEL)
+		region.filter_clip = true
+		var sprite := TextureRect.new()
+		sprite.texture = region
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		sprite.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		sprite.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		sprite.custom_minimum_size.y = 88
+		content.add_child(sprite)
+		var name_label := _text(content, Forage.Item.keys()[item].capitalize(), 12)
+		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_fit_panels()
+
+
+func _close_forage_gallery() -> void:
+	if _forage_gallery == null:
+		return
+	_center.remove_child(_forage_gallery)
+	_forage_gallery.queue_free()
+	_forage_gallery = null
+	_forage_grid = null
+	_forage_button.text = "Forage gallery"
+	_grid.show()
+	_set_demo_controls_visible(true)
+	_fit_panels()
+	_show_status()
+
+
 func _set_demo_controls_visible(active: bool) -> void:
 	for index in range(_status.get_index() + 1, _controls.get_child_count()):
 		(_controls.get_child(index) as Control).visible = active
 
 
 func _return_to_game() -> void:
-	_game_requested = true
+	_requested_game = SceneFlow.open_game
+	_open_game_when_ready.call_deferred()
+
+
+func _open_biome_court() -> void:
+	_requested_game = SceneFlow.open_biome_court
 	_open_game_when_ready.call_deferred()
 
 
 func _open_game_when_ready() -> void:
-	if _game_requested and _ready_to_render:
-		_game_requested = false
-		SceneFlow.open_game(get_tree(), _route)
+	if _requested_game.is_valid() and _ready_to_render:
+		var open_game := _requested_game
+		_requested_game = Callable()
+		open_game.call(get_tree(), _route)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not event is InputEventKey or not event.pressed or event.echo:
 		return
-	if _portal_container != null:
+	if _portal_container != null or _forage_gallery != null:
 		if event.physical_keycode in [KEY_F1, KEY_ESCAPE]:
-			_close_portal_board.call_deferred()
+			if _forage_gallery != null:
+				_close_forage_gallery.call_deferred()
+			else:
+				_close_portal_board.call_deferred()
 			get_viewport().set_input_as_handled()
 		elif event.physical_keycode == KEY_F2:
 			_open_large_map.call_deferred()

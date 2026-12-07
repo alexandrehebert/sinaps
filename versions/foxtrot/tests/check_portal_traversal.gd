@@ -63,19 +63,20 @@ func _run() -> void:
 
 	await _check_debug_sluice(current_scene, route)
 	await _check_compact_playtest()
-	if change_scene_to_file("res://game/sluice/play/sluice_game.tscn") != OK:
+	await _check_court_biome_picker()
+	if change_scene_to_file("res://game/sluice/play/sluice_level_one.tscn") != OK:
 		quit(1)
 		return
 	await scene_changed
 	var direct_game := current_scene as Game
 	_check(direct_game != null and direct_game.session.board_size == Session.SLUICE_BOARD_SIZE
 		and direct_game.upright_portals and direct_game.get_node_or_null("Board/CourtExit/Key") != null,
-		"The direct Sluice launch must show the upright arches and key.")
+		"The base Sluice court must show the upright arches and key.")
 	direct_game.set_physics_process(false)
 	_check_sluice_arena(direct_game)
 	_check_sluice_goal(direct_game)
 	_check(direct_game.biome == null and direct_game._floor.texture == Game.Art.BOARD,
-		"The standalone Sluice court keeps its original paving.")
+		"The base Sluice court keeps its original paving.")
 	change_scene_to_file("res://game/sluice/play/sluice_board.tscn")
 	await scene_changed
 	game = current_scene as Game
@@ -151,103 +152,207 @@ func _check_debug_sluice(debug: Node, route: int) -> void:
 	game.set_physics_process(false)
 	_check(game.scene_file_path == Flow.PLAYER_SCENE and game.session.intro_level == Session.IntroLevel.FORAGE,
 		"Debug Game and Play open First Bites.")
+	var first_bites_cell_size := _displayed_cell_size(game)
 	var session := game.session
 	_check_biome(game, "forest")
+	_check_authored_ground(game, "forest-expanded-ground")
+	_check(not game.has_node("Board/Scenery")
+		and is_zero_approx(game._floor_material.get_shader_parameter(&"painted_ground_overhang_shade")),
+		"First Bites uses the painted scenery and lighting around the gate.")
 	_check_top_exit(game)
 	_check(not session.has_portals and not game._portals.visible and session.key_cell == Session.NO_FRUIT
 		and not game.get_node("Board/CourtExit/Key").visible
 		and game._door_opening.texture == game.biome.keyless_shutter,
 		"First Bites shows its keyless exit without a floor key or portals.")
-	_check(session.placed_forage == Session.FIRST_BITES_FOOD and game._placed_food.size() == 3,
-		"All three food tiles have food at the start.")
-	for cell: Vector2i in game._placed_food:
-		_check(game._placed_food[cell].visible and game._placed_food_shadows[cell].visible
-			and session.allows_forage(cell) and not session.cells.has(cell),
-			"Each pre-placed food has a visible sprite and shadow on an empty tile.")
-	_move(game, Vector2i.RIGHT, 4)
-	_move(game, Vector2i.UP, 6)
+	_check(session.board_size == Vector2i(13, 9), "First Bites uses the expanded clearing.")
+	_check_turned_start(game, Vector2i(2, 8), Vector2i.UP)
+	_check_first_bites_placements(game)
+	_move(game, Vector2i.RIGHT, 7)
+	_move(game, Vector2i.UP, session.cells[0].y + 1)
 	_check(session.collision == Session.Collision.WALL, "The top edge is solid away from the exit frame.")
+	session._rng.seed = 42
+	var layouts: Array[Dictionary] = []
+	for attempt in 8:
+		game._restart()
+		_check_first_bites_placements(game)
+		if not layouts.has(session.placed_forage):
+			layouts.append(session.placed_forage.duplicate())
+	_check(layouts.size() > 1, "Restart samples multiple scattered fruit layouts.")
+	var fruit_cells := session.placed_forage.keys()
+	fruit_cells.sort()
+	var first_cell: Vector2i = fruit_cells[0]
+	_move(game, Vector2i.RIGHT, first_cell.x - session.cells[0].x)
+	_move(game, Vector2i.UP, session.cells[0].y)
+	_move(game, Vector2i.RIGHT, session.door_cell.x - session.cells[0].x)
+	_move(game, Vector2i.UP, 1)
+	_check(session.score == 1 and session.collision == Session.Collision.LOCKED_EXIT,
+		"The keyless exit stays locked after eating only one fruit.")
 	game._restart()
-	_move(game, Vector2i.RIGHT, 1)
-	_move(game, Vector2i.UP, 6)
-	_check(session.score == 0 and session.collision == Session.Collision.LOCKED_EXIT,
-		"The keyless exit stays locked before eating the food.")
-	game._restart()
-	_check(session.score == 0 and session.placed_forage == Session.FIRST_BITES_FOOD and not session.door_open,
-		"Restart restores all three pieces of food and closes the exit.")
-	# Collect the upper-right food first, then loop through the lower-right and upper-left tiles.
-	_move(game, Vector2i.UP, 3)
-	_move(game, Vector2i.RIGHT, 3)
-	_check(session.score == 1 and session.placed_forage.size() == 2
-		and not game._placed_food[Vector2i(6, 2)].visible
-		and game._placed_food[Vector2i(6, 5)].visible and game._placed_food[Vector2i(2, 2)].visible,
-		"Only the collected food disappears.")
-	_move(game, Vector2i.DOWN, 3)
-	_check(session.score == 2 and not session.is_door_opening() and session.placed_forage.size() == 1,
-		"The second pickup leaves the last piece in place and the exit locked.")
-	_move(game, Vector2i.LEFT, 4)
-	_move(game, Vector2i.UP, 3)
+	_check_turned_start(game, Vector2i(2, 8), Vector2i.UP)
+	_check_first_bites_placements(game)
+	_check(session.score == 0 and not session.door_open,
+		"Restart resets the score and closes the exit.")
+	fruit_cells = session.placed_forage.keys()
+	fruit_cells.sort()
+	for cell: Vector2i in fruit_cells:
+		var item := session.placed_forage[cell]
+		var previous_score := session.score
+		_move(game, Vector2i.RIGHT, cell.x - session.cells[0].x)
+		var vertical := cell.y - session.cells[0].y
+		if vertical != 0:
+			_move(game, Vector2i(0, signi(vertical)), absi(vertical))
+		_check(session.score == previous_score + 1
+			and session.placed_forage.size() == 3 - session.score
+			and game._minimap._food_cells().size() == 3 - session.score
+			and cell not in game._minimap._food_cells()
+			and not game._placed_food[item].visible and not game._placed_food_shadows[item].visible
+			and session.is_door_opening() == (session.score == 3),
+			"Each pickup disappears and only the last opens the exit.")
+		var center := Session.cell_center(cell)
+		var body := game.snake._body
+		var slope := body.surface_lift_at(center + Vector2(46.0, 0.0))
+		var north := body.surface_lift_at(center + Vector2(0.0, -22.0))
+		var south := body.surface_lift_at(center + Vector2(0.0, 22.0))
+		_check(session.forage_altars.get(cell) == item
+			and is_equal_approx(body.surface_lift_at(center), Session.FORAGE_ALTAR_RISE)
+			and slope > 0.0 and slope < Session.FORAGE_ALTAR_RISE
+			and is_zero_approx(body.surface_lift_at(center + Vector2(80.0, 0.0))),
+			"Each empty altar keeps its raised tread and slopes back to the clearing.")
+		_check(north > 0.0 and north < Session.FORAGE_ALTAR_RISE and is_equal_approx(north, south)
+			and is_zero_approx(body.surface_lift_at(center + Vector2.UP * Session.CELL_SIZE))
+			and is_zero_approx(body.surface_lift_at(center + Vector2.DOWN * Session.CELL_SIZE)),
+			"Northbound and southbound climbs use the same rise and return to the clearance floor.")
 	_check(session.score == 3 and session.cells.size() == Session.START_CELLS.size() + 3
 		and session.fruit == Session.NO_FRUIT and session.placed_forage.is_empty()
-		and not game._placed_food[Vector2i(2, 2)].visible
-		and session.is_door_opening() and game._door_opening.visible,
+		and session.is_door_opening() and game._door_opening.visible and not game._floor_material.get_shader_parameter(&"show_exit_arrow"),
 		"The last pickup starts lifting the door and leaves no food.")
-	_move(game, Vector2i.RIGHT, 2)
-	_move(game, Vector2i.UP, 3)
+	_move(game, Vector2i.RIGHT, 1)
+	var centerline: PackedVector2Array = game.snake.pose.centerline
+	var highest_lift := 0.0
+	var side_drift := 0.0
+	for section in range(centerline.size()):
+		var fraction := float(section) / (centerline.size() - 1)
+		var station := lerpf(session.tail_station(), session.head_station(), fraction)
+		if session.head_station() - station <= 52.0:
+			# This part of the body has no lateral wobble.
+			var rail := session.point_at(station)
+			highest_lift = maxf(highest_lift, rail.y - centerline[section].y)
+			side_drift = maxf(side_drift, absf(centerline[section].x - rail.x))
+	_check(highest_lift >= Session.FORAGE_ALTAR_RISE - 1.0 and is_zero_approx(side_drift),
+		"The trailing body climbs straight up onto the empty altar after the head moves on.")
+	_move(game, Vector2i.RIGHT, session.board_size.x - 1 - session.cells[0].x)
+	_check(session.door_open and game._floor_material.get_shader_parameter(&"show_exit_arrow") == true
+		and game._floor_material.get_shader_parameter(&"exit_arrow_mask") == game.biome.exit_arrow
+		and (game._floor_material.get_shader_parameter(&"exit_arrow_center") as Vector2).x
+			== Session.cell_center(session.door_cell).x,
+		"The forest arrow appears on the open exit's approach tile.")
+	var arrow_center: Vector2 = game._floor_material.get_shader_parameter(&"exit_arrow_center")
+	session.toggle_pause()
+	game.step(Game.EXIT_ARROW_PERIOD * 0.5)
+	_check(game._floor_material.get_shader_parameter(&"exit_arrow_center") == arrow_center,
+		"Pausing holds the floor arrow in place.")
+	session.toggle_pause()
+	_move(game, Vector2i.UP, session.cells[0].y)
+	_move(game, Vector2i.LEFT, session.cells[0].x - session.door_cell.x)
+	var shadow := game.get_node("Board/SnakeShadow") as CanvasItem
+	_check(session.cells[0] == session.door_cell + Vector2i.DOWN
+		and game._floor_material.get_shader_parameter(&"show_exit_arrow") == true
+		and game._floor.z_index <= shadow.z_index and game._floor.get_index() < game._board.get_index(),
+		"Charlie crawls over the floor arrow with his shadow above the paint.")
+	_move(game, Vector2i.UP, 1)
 	game.step(Session.DOOR_EXIT_SECONDS + Session.DOOR_OPEN_SECONDS)
-	_check(session.phase == Session.Phase.WON and session.door_open, "First Bites ends after entering the open exit.")
+	_check(session.phase == Session.Phase.WON and session.door_open and not game._floor_material.get_shader_parameter(&"show_exit_arrow"),
+		"First Bites ends after entering the open exit and clears the cue.")
 	_check_biome(game, "forest")
 
 	var bandana_color: Color = game.snake._dye.get_shader_parameter("bandana_color")
 	game = await _advance_level(game)
+	_check(_displayed_cell_size(game).is_equal_approx(first_bites_cell_size),
+		"The Key keeps the same displayed grid pitch as First Bites.")
 	session = game.session
-	_check_biome(game, "desert")
+	_check_turned_start(game, Vector2i(2, 5))
+	_check_authored_ground(game, "forest-kit-v1-the-key-ground")
+	_check_biome(game, "forest")
+	_check_forest_kit_layout(game)
 	_check_top_exit(game)
 	_check(game.scene_file_path == Flow.KEY_LEVEL and session.phase == Session.Phase.READY
 		and game.snake._dye.get_shader_parameter("bandana_color") == bandana_color,
 		"Next Level starts The Key with a fresh run and the same bandana.")
-	_check(session.fruit == Session.NO_FRUIT and not game._forage.visible and not session.has_portals,
-		"The Key starts with no food or portals.")
-	var desert_inlay := game._door_glow.get_node("Crown") as Sprite2D
-	_check(is_zero_approx(desert_inlay.self_modulate.a), "The desert inlay starts unlit.")
-	_move(game, Vector2i.RIGHT, 1)
+	_check(session.fruit == Session.NO_FRUIT and not game._forage.visible and not session.has_portals
+		and not game._floor_material.get_shader_parameter(&"show_exit_arrow"),
+		"The Key starts with the exit cue hidden.")
+	var lock_warning := game._door_glow.get_node("LockWarning") as Sprite2D
+	_check(is_zero_approx(lock_warning.self_modulate.a), "The painted keyhole starts unlit.")
+	_move(game, Vector2i.RIGHT, session.door_cell.x - session.cells[0].x)
 	_move(game, Vector2i.UP, 6)
-	var warning := desert_inlay.self_modulate
-	_check(session.collision == Session.Collision.LOCKED_EXIT and warning.a > 0.0
-		and Color(warning, 1.0).is_equal_approx(Game.DoorGlow.WARNING_RED),
-		"The desert inlay warns in red when Charlie approaches without the key.")
+	var warning := lock_warning.self_modulate
+	_check(session.collision == Session.Collision.LOCKED_EXIT and warning.a > 0.0,
+		"The painted keyhole warns when Charlie approaches without the key.")
 	game._restart()
-	_move(game, Vector2i.RIGHT, 2)
-	_check(session.has_key and session.fruit == Session.NO_FRUIT and session.score == 0,
+	_move(game, Vector2i.RIGHT, session.key_cell.x - session.cells[0].x)
+	_check(session.has_key and not session.has_ground_key() and session.fruit == Session.NO_FRUIT and session.score == 0,
 		"Walking over the key picks it up without spawning food.")
+	_check(not session.door_open and game._floor_material.get_shader_parameter(&"show_exit_arrow") == true
+		and game._floor_material.get_shader_parameter(&"exit_arrow_mask") == game.biome.exit_arrow
+		and is_zero_approx(game._floor_material.get_shader_parameter(&"exit_light_strength"))
+		and is_zero_approx(lock_warning.self_modulate.a),
+		"Picking up the key lights the gate and starts the floor fade from darkness.")
+	game._restart()
+	_check(session.has_ground_key() and not game._floor_material.get_shader_parameter(&"show_exit_arrow"),
+		"Restart clears the cue and returns the key to the floor.")
+	_move(game, Vector2i.RIGHT, session.key_cell.x - session.cells[0].x)
 	_move(game, Vector2i.UP, 1)
 	_move(game, Vector2i.LEFT, 1)
 	_move(game, Vector2i.UP, 5)
+	game.step(Session.DOOR_USE_SECONDS * 0.5)
+	_check(game._floor_material.get_shader_parameter(&"show_exit_arrow") == true,
+		"The floor arrow stays visible while Charlie unlocks the door.")
 	game.step(Session.DOOR_USE_SECONDS + Session.DOOR_OPEN_SECONDS + Session.DOOR_EXIT_SECONDS)
-	_check(session.phase == Session.Phase.WON and not session.has_key, "The key opens the second exit.")
-	var opened := desert_inlay.self_modulate
-	_check(opened.a > 0.0 and Color(opened, 1.0).is_equal_approx(Game.DoorGlow.GOLD_DISK),
-		"The desert inlay is gold after the shutter lifts.")
+	_check(session.phase == Session.Phase.WON and not session.has_key
+		and not game._floor_material.get_shader_parameter(&"show_exit_arrow"),
+		"The key opens the second exit and victory clears the arrow.")
+	_check(game.get_node("Board/CourtExit/Door/Open").visible,
+		"The shared Forest door shows its open passage.")
 
 	game = await _advance_level(game)
+	_check(_displayed_cell_size(game).is_equal_approx(first_bites_cell_size),
+		"Portal Crossing keeps the same displayed grid pitch as First Bites.")
+	_check(game.get_viewport_rect().encloses(game._board.get_rect()),
+		"Both Portal Crossing platforms fit in the shared viewport.")
 	session = game.session
-	_check_biome(game, "snow")
+	_check_turned_start(game, Vector2i(2, 3))
+	_check_authored_ground(game, "forest-painted-portal-crossing-ground")
+	_check_painted_forest_gate(game, "portal-crossing")
 	_check_top_exit(game)
 	_check(game.scene_file_path == Flow.PORTAL_LEVEL and session.fruit == Session.NO_FRUIT
 		and game._portals.visible and session.key_cell.x >= session.chasm.y,
 		"Portal Crossing puts the key across the gap and has no food.")
-	var snow_in := game._portals.blue.material as ShaderMaterial
-	var snow_out := game._portals.amber.material as ShaderMaterial
-	_check(snow_in.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.SNOW
-		and snow_out.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.SNOW
-		and snow_in.get_shader_parameter(&"core_color") != snow_out.get_shader_parameter(&"core_color"),
-		"The snow vortices use distinct icy entrance and exit palettes.")
+	var forest_in := game._portals.blue.material as ShaderMaterial
+	var forest_out := game._portals.amber.material as ShaderMaterial
+	_check(forest_in.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.GALAXY
+		and forest_out.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.GALAXY,
+		"Portal Crossing uses Forest vortex materials.")
+	_check_vortex_surface(game, "forest-portal-seal")
+	_check(game._floor_apertures == Vector2.ZERO, "The painted blue mouth is visible before the transit animation starts.")
+	_check_idle_vortex_lens(game)
+	game._steer(Vector2i.RIGHT)
+	game.step(Game.FLOOR_VORTEX_OPEN_SECONDS * 0.5)
+	_check(game._floor_apertures.x > 0.0 and game._floor_apertures.x < 1.0
+		and game._floor_apertures.y == 0.0,
+		"Approaching blue opens it progressively and leaves the distant amber mouth dormant.")
+	game._restart()
+	var floor_textures := 0
+	for uniform in game._floor_material.shader.get_shader_uniform_list():
+		if uniform.hint == PROPERTY_HINT_RESOURCE_TYPE and uniform.hint_string == "Texture2D":
+			floor_textures += 1
+	_check(floor_textures > 0 and floor_textures <= 8,
+		"The floor shader's texture slots must fit before the Compatibility renderer's reserved units.")
 	_move(game, Vector2i.DOWN, 1)
 	_move(game, Vector2i.RIGHT, session.chasm.x - session.cells[0].x)
 	_check(session.collision == Session.Collision.WALL and not session.has_key,
 		"Charlie cannot walk across the gap to the key.")
 	game._restart()
-	_move(game, Vector2i.RIGHT, 1)
+	_move(game, Vector2i.RIGHT, session.blue_pool.x - session.cells[0].x)
 	game.step(CROSSING)
 	_check(session.cells[0] == session.amber_pool + Vector2i.RIGHT,
 		"The blue portal reaches the isolated key platform.")
@@ -259,10 +364,18 @@ func _check_debug_sluice(debug: Node, route: int) -> void:
 	_check(session.phase == Session.Phase.WON, "The platform key opens the third exit.")
 
 	game = await _advance_level(game)
-	_check_biome(game, "volcanic")
-	_check(game._portals.blue.material.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.VOLCANIC
-		and game._portals.amber.material.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.VOLCANIC,
-		"Vortex Riff uses molten vents after leaving Snow.")
+	_check(_displayed_cell_size(game).is_equal_approx(first_bites_cell_size),
+		"Vortex Riff keeps the same displayed grid pitch as First Bites.")
+	_check(game._forage.visible and game.session.forage_type in Session.Forage.POOLS[Session.Forage.Habitat.FOREST],
+		"Vortex Riff must open with a pickup from the Forest pool.")
+	_check_turned_start(game, Vector2i(2, 3))
+	_check_authored_ground(game, "forest-painted-vortex-riff-ground")
+	_check_painted_forest_gate(game, "vortex-riff")
+	_check(game._portals.blue.material.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.GALAXY
+		and game._portals.amber.material.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.GALAXY,
+		"Vortex Riff uses the same Forest portal artwork.")
+	_check_vortex_surface(game, "forest-portal-seal")
+	_check_idle_vortex_lens(game)
 	_check(game.scene_file_path == Flow.VORTEX_RIFF and game.session.phase == Session.Phase.READY
 		and get_meta(Flow.LEVEL_SELECTION, -1) == 3,
 		"Next Level starts Vortex Riff and remembers the fourth slot in Level Select.")
@@ -280,23 +393,95 @@ func _check_debug_sluice(debug: Node, route: int) -> void:
 		print("PASS: three introductory exits, Next Level progression to Vortex Riff, and F1.")
 
 
+func _displayed_cell_size(game: Game) -> Vector2:
+	return game._board.get_screen_transform().get_scale() * Session.CELL_SIZE
+
+
+func _check_forest_kit_layout(game: Game) -> void:
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
+		"res://art/source/full-maps/forest-kit-v1/the-key.json"))
+	for pair in [
+		["board", game.session.board_size], ["start", game.session.cells[0]],
+		["key", game.session.key_cell], ["exit", game.session.door_cell]
+	]:
+		var cell: Array = manifest[pair[0]]
+		_check(Vector2i(cell[0], cell[1]) == pair[1],
+			"The Key's populated proof and playable map agree on the %s cell." % pair[0])
+
+
+func _check_authored_ground(game: Game, texture_name: String) -> void:
+	var material := game._floor_material
+	var texture := material.get_shader_parameter(&"ground_painting") as Texture2D
+	var origin: Vector2 = material.get_shader_parameter(&"ground_painting_origin")
+	var board_bounds := Rect2(Vector2.ZERO, game._board.size)
+	_check(material.get_shader_parameter(&"use_ground_painting")
+		and texture != null and texture.resource_path.get_file() == texture_name + ".png"
+		and Rect2(origin, texture.get_size()).encloses(board_bounds),
+		"%s must cover the entire board in world coordinates." % texture_name)
+	_check(material.get_shader_parameter(&"ground_painting_repeat_floor") == true
+		and material.get_shader_parameter(&"biome_edge_texture") == game.biome.floor_texture,
+		"Forest campaign paintings must continue with floor beyond their edges.")
+	var scenery := game.get_node_or_null("Board/Scenery")
+	if scenery == null:
+		return
+	for prop: Sprite2D in scenery.get_children():
+		var bounds := prop.transform * prop.get_rect()
+		_check(not bounds.intersects(board_bounds), "%s must leave every playable cell clear." % prop.name)
+
+
+func _check_painted_forest_gate(game: Game, name: String) -> void:
+	var shutter := game._painted_exit
+	var monument := game.get_node("Board/CourtExit/Door/Monument") as Sprite2D
+	_check(game.biome.resource_path.get_file() == "forest.tres"
+		and shutter != null and shutter.texture.resource_path.get_file() == "forest-painted-" + name + "-shutter.png"
+		and shutter.visible and shutter.frame == 0 and not monument.visible,
+		"The painted Forest arch and its shutter replace the shared monument.")
+	if shutter != null:
+		var panel := shutter.get_rect()
+		var sill := game.session.door_ground() + Vector2(0, 8)
+		_check(absf(shutter.position.x + panel.get_center().x - sill.x) <= 1.5
+			and absf(shutter.position.y + panel.end.y - sill.y) <= 1.5,
+			"The painted panel must reach the original threshold.")
+
 func _check_biome(game: Game, biome_name: String) -> void:
 	var prefix := "res://game/sluice/art/biomes/" + biome_name
 	var frame := game.get_node("Board/CourtExit/Door/Monument") as Sprite2D
-	var shadow := game._door_shadow.get_node("Projection/Monument") as Sprite2D
 	var crest := game._door_glow.get_node("Crown") as Sprite2D
+	var lock_warning := game._door_glow.get_node("LockWarning") as Sprite2D
 	var closed := game.get_node("Board/CourtExit/Door/Locked") as Sprite2D
 	var open := game.get_node("Board/CourtExit/Door/Open") as Sprite2D
 	var keyless := game.session.intro_level == Session.IntroLevel.FORAGE
-	_check(game.biome != null and game._floor.texture.resource_path == prefix + "-floor.png"
+	var warning_path := "res://game/sluice/art/key-exit-v2/door-lock-warning.png"
+	if biome_name in ["desert", "snow", "volcanic"]:
+		warning_path = prefix + "-keyhole-warning.png"
+	_check(lock_warning.texture != null and lock_warning.texture.resource_path == warning_path,
+		"The %s gate uses its fitted keyhole warning." % biome_name)
+	_check(not game.has_node("Board/DoorShadow") and not game.has_node("Board/CourtExit/DoorShadow"),
+		"The %s exit has no ground shadow." % biome_name)
+	if game.has_node("BiomePicker"):
+		var painting := game.biome.court_ground_texture
+		var expected_texture := painting if painting != null else game.biome.surround_texture
+		var material := game._floor_material
+		_check(material.get_shader_parameter(&"use_ground_painting") == (painting != null)
+			and material.get_shader_parameter(&"ground_painting") == expected_texture,
+			"The %s court uses the selected biome’s terrain." % biome_name)
+	var painted: bool = game._floor_material.get_shader_parameter(&"use_ground_painting") == true
+	var edge_texture := game.biome.surround_texture if painted else game.biome.rim_texture
+	if painted and game._floor_material.get_shader_parameter(&"ground_painting_repeat_floor") == true:
+		edge_texture = game.biome.floor_texture
+	_check(game.biome != null and game._floor.texture.resource_path == prefix + "-terrain-floor.png"
+		and game.biome.surround_texture.resource_path == prefix + "-terrain-exterior.png"
+		and game.biome.rim_texture != null
+		and game.biome.rim_texture.resource_path == prefix + "-terrain-rim.png"
 		and frame.texture.resource_path == prefix + "-exit.png"
-		and shadow.texture.resource_path == prefix + "-exit-shadow.png"
 		and crest.texture.resource_path == prefix + "-exit-glow.png"
+		and frame.offset == game.biome.exit_frame_offset
+		and crest.offset == frame.offset
 		and closed.texture.resource_path == prefix + ("-keyless.png" if keyless else "-locked.png")
 		and open.texture.resource_path == prefix + "-open.png"
-		and game._floor_material.get_shader_parameter(&"biome_surround") == game.biome.surround_texture
+		and game._floor_material.get_shader_parameter(&"biome_edge_texture") == edge_texture
 		and game._floor_material.get_shader_parameter(&"floor_light") == game.biome.floor_light,
-		"The %s biome uses its own floor, scenery, exit frame, shadow, and crest." % biome_name)
+		"The %s biome uses its own floor, scenery, exit frame, and crest." % biome_name)
 	var relative := game._board.get_global_transform().affine_inverse() * frame.get_global_transform()
 	var rect := frame.get_rect()
 	var center := relative * rect.get_center()
@@ -331,6 +516,35 @@ func _check_biome(game: Game, biome_name: String) -> void:
 			and Rect2(Vector2(bounds.x, bounds.y), Vector2(bounds.z, bounds.w)).is_equal_approx(relative * rect)
 			and uv.is_equal_approx(Vector2(0.5, 0.5)),
 			"The %s exit frame covers the snake layers at the painted position and door depth." % biome_name)
+
+
+func _check_first_bites_placements(game: Game) -> void:
+	var session := game.session
+	var items := session.placed_forage.values()
+	_check(items.size() == 3 and items.has(Session.Forage.Item.BERRIES)
+		and items.has(Session.Forage.Item.CRABAPPLE) and items.has(Session.Forage.Item.PEAR)
+		and session.forage_altars == session.placed_forage
+		and game._placed_food.size() == 3 and game._placed_food_shadows.size() == 3,
+		"First Bites starts with one of each forest fruit and its altar.")
+	var stones: PackedVector3Array = game._floor_material.get_shader_parameter(&"forage_stones")
+	var altar_texture: Texture2D = game._floor_material.get_shader_parameter(&"floor_detail_texture")
+	_check(altar_texture != null and altar_texture.resource_path.get_file() == "forest-moss-altars.png",
+		"The painted floor keeps its forage altar atlas when the exit is set up.")
+	var cells := session.placed_forage.keys()
+	cells.sort()
+	_check(cells.size() == 3 and cells[0].x < 5 and cells[1].x in range(5, 8) and cells[2].x > 8
+		and (cells[0].y < 4) == (cells[2].y < 4) and (cells[0].y < 4) != (cells[1].y < 4),
+		"Forest fruit covers both halves and all three columns of the clearing.")
+	for cell: Vector2i in session.placed_forage:
+		var item := session.placed_forage[cell]
+		var center := Session.cell_center(cell)
+		var tile := center / Session.CELL_SIZE
+		var fruit_center := center + Vector2.UP * Session.FORAGE_ALTAR_RISE
+		var shadow := game._placed_food_shadows[item]
+		_check(game._placed_food[item].visible and game._placed_food[item].position == fruit_center
+			and shadow.visible and shadow.position == fruit_center + Game.GroundShadow.DIRECTION * Game.GroundShadow.PROP_DROP
+			and stones.has(Vector3(tile.x, tile.y, item)) and session.allows_forage(cell) and not session.cells.has(cell),
+			"Each fruit, shadow and painted stone shares an empty playable cell.")
 
 
 func _check_top_exit(game: Game) -> void:
@@ -393,9 +607,6 @@ func _check_sluice_goal(game: Game) -> void:
 		"The key and exit share the center column.")
 	var door := game.get_node("Board/CourtExit/Door") as Node2D
 	var monument := door.get_node("Monument") as Sprite2D
-	var shadow := game.get_node("Board/DoorShadow") as CanvasGroup
-	var projection := shadow.get_node("Projection") as Node2D
-	var threshold := shadow.get_node("Threshold") as Polygon2D
 	var cell_bottom := (session.door_cell.y + 1) * Session.CELL_SIZE
 	_check(is_equal_approx(door.position.x, Session.cell_center(session.door_cell).x)
 		and is_equal_approx(door.position.y + 8.0, cell_bottom),
@@ -403,17 +614,10 @@ func _check_sluice_goal(game: Game) -> void:
 	var monument_bounds := monument.texture.get_image().get_used_rect()
 	_check(monument_bounds.size.x > Session.CELL_SIZE * 2.0,
 		"The decorative stonework frames the single-tile exit.")
-	var shadow_foot := shadow.transform * projection.transform * Vector2(0.0, 8.0)
-	var shadow_crown := shadow.transform * projection.transform * Vector2(0.0, -110.0)
-	_check(shadow.self_modulate.is_equal_approx(Game.GroundShadow.TINT)
-		and is_equal_approx(shadow_foot.y, cell_bottom)
-		and shadow_crown.y > shadow_foot.y,
-		"The monument casts the snake's shadow color down from the grid seam.")
-	_check(shadow.transform == door.transform
-		and Geometry2D.is_point_in_polygon(Vector2(0.0, 2.0), threshold.polygon)
-		and Geometry2D.is_point_in_polygon(projection.transform * Vector2.ZERO, threshold.polygon),
-		"The contact shadow joins the bottom of the shutter to its cast shadow.")
-	_check(game._floor_material.get_shader_parameter("door_paving_origin") == Vector2(4, 1),
+	_check(not game.has_node("Board/DoorShadow") and not game.has_node("Board/CourtExit/DoorShadow"),
+		"The Sluice exit has no ground shadow.")
+	_check(game._floor_material.get_shader_parameter("door_paving_origin") == Vector2(4, 1)
+		and game._floor_material.get_shader_parameter(&"floor_detail_texture") == Game.DOOR_PAVING,
 		"The exit foundation and approach are registered to the board's tile seams.")
 	for state in ["Locked", "Open"]:
 		var sprite := door.get_node(state) as Sprite2D
@@ -560,7 +764,7 @@ func _check_upright_closure(game: Game) -> void:
 		"The foreground ribbon samples the mushroom at its board position.")
 	game._restart()
 	var floor: ShaderMaterial = game._floor_material
-	var centers: Vector4 = floor.get_shader_parameter(&"vortex_centers")
+	var centers: Vector4 = floor.get_shader_parameter(&"upright_centers")
 	_check(floor.get_shader_parameter(&"upright_refraction")
 		and floor.get_shader_parameter(&"portal_cracks") == portals._blue_cracks.texture
 		and Vector2(centers.x, centers.y) * Session.CELL_SIZE == portals.blue.position
@@ -568,7 +772,7 @@ func _check_upright_closure(game: Game) -> void:
 		"The upright refraction follows the portal cells on the floor material.")
 	_check(portals._blue_aura.get_rect().get_center() == portals.blue.position
 		and portals._amber_aura.get_rect().get_center() == portals.amber.position
-		and portals._blue_aura.size == Vector2(72, 32) * open_scale
+		and portals._blue_aura.size == Vector2(108, 48)
 		and portals._amber_aura.size == portals._blue_aura.size
 		and portals._amber_aura.get_index() < portals._ink.get_index(),
 		"The floor auras are centered, match the portal pixel pitch, and draw beneath the arches.")
@@ -576,8 +780,9 @@ func _check_upright_closure(game: Game) -> void:
 	for value: float in [1.0, 0.75, 0.5, 0.25, 0.0]:
 		game._set_exit_aperture(value)
 		var texture: Texture2D = portals.amber.texture
-		_check(not closing.has(texture) and portals.amber.scale == open_scale,
-			"Closing uses separate painted cels at a fixed scale.")
+		_check(not closing.has(texture) and texture.get_size() == Vector2(108, 168)
+			and portals.amber.scale == Vector2.ONE,
+			"Closing uses separate native cels at 1×.")
 		closing.append(texture)
 	for index in range(1, closing.size()):
 		game._set_exit_aperture(float(index) / (closing.size() - 1))
@@ -586,7 +791,7 @@ func _check_upright_closure(game: Game) -> void:
 	game._set_exit_aperture(0.125)
 	_check(portals.amber.visible and portals.amber.position.y > portals._amber_aura.get_rect().get_center().y
 		and portals.amber.material.get_shader_parameter(&"floor_ember"),
-		"The last visible curl sinks toward the crack as the floor ember takes over.")
+		"The last visible light sinks toward the crack as the floor ember takes over.")
 	game._set_exit_aperture(0.375)
 	var blend: Vector4 = portals.amber.material.get_shader_parameter(&"portal_orange_blend")
 	_check(portals.amber.texture == closing[3] and portals.amber_next == closing[2]
@@ -651,12 +856,312 @@ func _check_compact_playtest() -> void:
 		and game._portals.is_visible_in_tree(), "The playtest shows the floor portals on the 8 × 8 board.")
 	_check_aperture_art(game)
 	_check_early_suction(game)
+	_check_canceled_amber_approach(game)
 	_check_vortex_walkby(game)
 	_check_vortex_forage(game)
 	_cross(game, game.session.blue_pool, Vector2i.UP)
 	_cross(game, game.session.amber_pool, Vector2i.DOWN)
 	if not _failed:
 		print("PASS: the standalone compact floor-portal playtest works in both directions.")
+
+
+func _check_court_biome_picker() -> void:
+	root.size = Vector2i(672, 744)
+	if change_scene_to_file(Flow.DEBUG) != OK:
+		_check(false, "Debug must open before selecting the biome court.")
+		return
+	await scene_changed
+	await process_frame
+	RenderingServer.frame_post_draw.emit()
+	await process_frame
+	var court_button := current_scene.find_child("BiomeCourtButton", true, false) as Button
+	if court_button == null:
+		_check(false, "Debug must offer the biome court.")
+		return
+	court_button.pressed.emit()
+	await scene_changed
+	var game := current_scene as Game
+	if game == null or game.scene_file_path != Flow.BIOME_COURT:
+		_check(false, "The Biome court button must open the standalone Sluice playtest.")
+		return
+	game.set_physics_process(false)
+	var picker := game.get_node_or_null("BiomePicker") as OptionButton
+	if picker == null:
+		_check(false, "The standalone Sluice playtest must show the biome picker.")
+		return
+	_check(game.upright_portals and game.session.board_size == Session.PLAYTEST_BOARD_SIZE
+		and picker.item_count == 8 and picker.selected == 0,
+		"The expanded court opens with upright portals and eight biome choices starting in Forest.")
+	_check(root.size.x > 672 and root.size.y > 744, "The playtest opens in a larger window.")
+	var court_size := root.size
+	root.size = root.content_scale_size + Vector2i(40, 40)
+	game._layout_view()
+	_check(root.content_scale_stretch == Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		and root.get_screen_transform().get_scale().x > 1.0,
+		"The court uses the extra window space even just above native size.")
+	root.size = root.content_scale_size - Vector2i(40, 40)
+	game._layout_view()
+	_check(root.get_screen_transform().get_scale().x < 1.0
+		and game.get_viewport_rect().encloses(game._board.get_rect()),
+		"A compact window fits the whole court below native size.")
+	root.size = court_size
+	game._layout_view()
+	_check(root.title == "sinaps · Sluice Court Playtest", "The playtest has a distinct window title.")
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.position = picker.get_global_rect().get_center()
+	root.push_input(click, true)
+	_check(not game._joystick.visible, "The biome control must not activate the joystick.")
+	click.pressed = false
+	root.push_input(click, true)
+	_check(picker.get_popup().visible, "Clicking the biome control must open its menu.")
+	picker.get_popup().hide()
+	var session := game.session
+	game._steer(Vector2i.RIGHT)
+	game.step(STEP * 0.5)
+	session.toggle_pause()
+	var station := session.head_station()
+	var habitats := [
+		Session.Forage.Habitat.DESERT, Session.Forage.Habitat.SNOW, Session.Forage.Habitat.VOLCANIC,
+		Session.Forage.Habitat.URBAN, Session.Forage.Habitat.SEA, Session.Forage.Habitat.TROPICAL,
+		Session.Forage.Habitat.TEMPLE, Session.Forage.Habitat.FOREST,
+	]
+	var biome_names := ["desert", "snow", "volcanic", "urban", "sea", "tropical", "temple", "forest"]
+	var court_frames: Array[Texture2D] = []
+	var court_shutters: Array[Texture2D] = []
+	var minimap_colors: Array[Color] = []
+	for i in biome_names.size():
+		var biome_name: String = biome_names[i]
+		picker.get_popup().index_pressed.emit((i + 1) % picker.item_count)
+		var biome := game.biome
+		var minimap_floor := game._minimap._floor
+		_check(minimap_floor not in minimap_colors
+			and game._minimap._visible_floor.get_luminance() > minimap_floor.get_luminance(),
+			"Picking %s refreshes the minimap palette and keeps the visible area distinct." % biome_name)
+		minimap_colors.append(minimap_floor)
+		var frame := game.get_node("Board/CourtExit/Door/Monument") as Sprite2D
+		var locked := game.get_node("Board/CourtExit/Door/Locked") as Sprite2D
+		var opened := game.get_node("Board/CourtExit/Door/Open") as Sprite2D
+		var opening := game._door_opening
+		var rim: Sprite2D = game._portals.get_node("BlueRim")
+		var amber_rim: Sprite2D = game._portals.get_node("AmberRim")
+		_check(biome.resource_path.get_file() == biome_name + ".tres"
+			and game._floor.texture == biome.floor_texture
+			and game._floor_material.get_shader_parameter(&"ground_painting") == (
+				biome.court_ground_texture if biome.court_ground_texture != null else biome.surround_texture)
+			and game._floor_material.get_shader_parameter(&"biome_edge_texture") == (
+				biome.surround_texture if biome.court_ground_texture != null else biome.rim_texture)
+			and frame.texture == biome.exit_frame and locked.texture == biome.locked_door
+			and opening.texture == biome.keyed_shutter and opened.texture == biome.open_door
+			and rim.texture == null and amber_rim.texture == null
+			and game._portals.blue.material.get_shader_parameter(&"vortex_art") == biome.vortex_art
+			and game._portals.amber.material.get_shader_parameter(&"vortex_art") == biome.vortex_art,
+			"Picking %s must refresh the terrain, exit, and vortex artwork immediately." % biome_name)
+		_check(biome.forage_habitat == habitats[i]
+			and game.session.forage_type in Session.Forage.POOLS[habitats[i]]
+			and game._forage.region_rect.position == Vector2(0, game.session.forage_type * game.FORAGE_CEL.y),
+			"Picking %s refreshes the visible forage with a local item." % biome_name)
+		var paint_name := biome_name
+		if biome_name == "forest":
+			paint_name += "-portal-seal"
+		elif biome_name in ["desert", "snow", "volcanic", "urban"]:
+			paint_name += "-forest-style"
+		_check_vortex_surface(game, paint_name)
+		if biome_name == "snow":
+			_check(game._glacier_portals == null and not session.raised_floor_portals,
+				"Snow Court uses ground-level vortexes at the former glacier thresholds.")
+			biome.glacier_floor_portals = true
+			game._style_biome_portals()
+			_check_glacier_portals(game)
+			biome.glacier_floor_portals = false
+			game._style_biome_portals()
+		_check(frame.texture != null and frame.texture not in court_frames
+			and opening.texture != null and opening.texture not in court_shutters
+			and locked.texture != null and opened.texture != null,
+			"%s must use a distinct court exit and keyed shutter atlas." % biome_name)
+		court_frames.append(frame.texture)
+		court_shutters.append(opening.texture)
+		_check(frame.offset == biome.exit_frame_offset
+			and opening.get_rect() == locked.get_rect() and opened.get_rect() == locked.get_rect(),
+			"%s must keep the locked, lifting, and open artwork on the registered sill." % biome_name)
+		var prefix: String = "res://game/sluice/art/biomes/" + biome_name
+		var keyhole := game.get_node("Board/CourtExit/Door/Keyhole") as Marker2D
+		_check(keyhole.position == biome.exit_keyhole_offset,
+			"%s must register the key insertion at its painted lock." % biome_name)
+		_check(biome.exit_arrow != null and biome.exit_arrow.resource_path == prefix + "-exit-arrow.png"
+			and game._floor_material.get_shader_parameter(&"exit_arrow_mask") == biome.exit_arrow
+			and not game._floor_material.get_shader_parameter(&"show_exit_arrow"),
+			"%s registers its own arrow and keeps it hidden before key pickup." % biome_name)
+		_check(game._upright_art.get_node_or_null("BlueHousing") == null
+			and game._upright_art.get_node_or_null("AmberHousing") == null
+			and game._upright_art.blue.is_visible_in_tree()
+			and game._upright_art.amber.is_visible_in_tree(),
+			"%s must show both upright portal effects without housings." % biome_name)
+	_check(game.session == session and session.phase == Session.Phase.PAUSED
+		and is_equal_approx(session.head_station(), station),
+		"Switching biomes must keep the same session, pause state, and snake position.")
+	_check_expanded_court_portals(game)
+	for variant_index in [1, 2, 3, 4]:
+		picker.get_popup().index_pressed.emit(variant_index)
+		_check_expanded_court_portals(game)
+	if not _failed:
+		print("PASS: the larger Sluice court playtest switches between all eight biomes in place.")
+
+
+func _check_glacier_portals(game: Game) -> void:
+	var glaciers := game._glacier_portals
+	_check(glaciers != null and glaciers.frames.size() == 2,
+		"Snow Court installs a pair of raised glacier portals.")
+	if glaciers == null:
+		return
+	_check(not game._portals.blue.visible and not game._portals.amber.visible
+		and not game._floor_material.get_shader_parameter(&"has_vortex_surface")
+		and not game._vortex_warp.visible and not game._floor_warp_layer.visible,
+		"The glacier pair replaces the floor paint, particles, and both screen warp layers.")
+	_check(glaciers.frames[0].position == Session.cell_center(game.session.blue_vortex)
+		and glaciers.frames[1].position == Session.cell_center(game.session.amber_vortex),
+		"Both glacier thresholds use the original bidirectional transit cells.")
+	_check(game.session.portal_stretch(glaciers.frames[0].position + Vector2(62, 0)) == Transform2D.IDENTITY,
+		"An ordinary walk beside a glacier portal does not stretch nearby objects.")
+	var flow := glaciers._phase
+	game.step(0.125)
+	_check(glaciers._phase == flow, "Pausing the court holds the glacier current on its current frame.")
+
+
+func _check_vortex_surface(game: Game, paint_name: String) -> void:
+	var material := game._floor_material
+	var surface: Texture2D = material.get_shader_parameter(&"vortex_surface")
+	var sealed_art := paint_name.ends_with("-portal-seal") or paint_name.ends_with("-forest-style")
+	var black_hole := sealed_art
+	var frames := 8 if sealed_art else 7
+	var cel_size := 232 if sealed_art else 164
+	_check(surface != null and surface.resource_path.get_file() == paint_name + "-vortex-paint.png"
+		and surface.get_size() == Vector2(cel_size * frames, cel_size * 2)
+		and not game._portals.blue.visible and not game._portals.amber.visible,
+		"%s must bind its populated-map paint without double-drawing the old effects." % paint_name)
+	_check(material.get_shader_parameter(&"vortex_surface_curls") == not black_hole
+		and game._vortex_material.get_shader_parameter(&"vortex_black_hole") == black_hole,
+		"The ring and ground both use the black-hole screen lens in courts with sealing vortexes.")
+	var crown_lensing := black_hole and game.biome.vortex_crown_lensing
+	_check(material.get_shader_parameter(&"vortex_crown_lensing") == crown_lensing
+		and game._vortex_material.get_shader_parameter(&"vortex_crown_lensing") == crown_lensing,
+		"The selected biome applies the crown lens to both ground color and screen distortion.")
+	_check(game._vortex_material.get_shader_parameter(&"split_amber_warp") == black_hole
+		and game._floor_warp_material.get_shader_parameter(&"terrain_only") == true,
+		"Only the sealing courts split the orange screen warp between terrain and actors.")
+	var reach := 1.9 if black_hole else 1.2
+	if black_hole and game.vortex_surface_override != null:
+		reach = 1.5
+	_check(is_equal_approx(game._vortex_material.get_shader_parameter(&"vortex_reach"), reach),
+		"Each biome uses its own floor distortion radius.")
+	var view := Rect2(Vector2.ZERO, game._floor.size)
+	for cell: Vector2i in [game.session.blue_vortex, game.session.amber_vortex]:
+		var center := game._board.position + Session.cell_center(cell)
+		var lens := Rect2(center, Vector2.ZERO).grow(ceilf(reach * Session.CELL_SIZE))
+		var visible := lens.intersection(view)
+		if visible.has_area():
+			_check(game._vortex_warp.get_rect().encloses(visible)
+				and game._vortex_copy.rect.encloses(visible),
+				"The warp pass covers the whole visible lens after a biome change.")
+	_check(material.get_shader_parameter(&"vortex_entry_aperture") == game._floor_apertures.x
+		and material.get_shader_parameter(&"vortex_surface_aperture") == game._floor_apertures.y,
+		"Each row of the painted atlas uses its own current aperture.")
+	var expected_shade := 0.36 if paint_name.ends_with("-forest-style") else 0.0
+	_check(is_equal_approx(material.get_shader_parameter(&"vortex_ground_shade"), expected_shade),
+		"The adapted vortexes shade the live floor. The original Forest atlas keeps its painted shade.")
+
+
+func _check_idle_vortex_lens(game: Game) -> void:
+	var phase: Vector2 = game._vortex_material.get_shader_parameter(&"vortex_phase")
+	game.step(0.5)
+	_check(game._vortex_material.get_shader_parameter(&"vortex_phase") != phase
+		and game._floor_apertures == Vector2.ZERO and game._vortex_warp.visible,
+		"The campaign lens animates while Charlie is idle and amber is sealed.")
+
+
+func _check_expanded_court_portals(game: Game) -> void:
+	var session := game.session
+	game._restart()
+	_check_turned_start(game, Vector2i(6, 11))
+	var floor := game._floor_material
+	_check(floor.get_shader_parameter(&"arena_spans") == PackedVector2Array(session.arena_spans)
+		and game._board.size == Vector2(session.board_size) * Session.CELL_SIZE,
+		"The enlarged floor uses the same stepped outline as the playable court.")
+	var glacier := game._glacier_portals != null
+	_check(game._portals.visible and game._upright_art.visible and session.bidirectional_vortices
+		and game._vortex_warp.is_visible_in_tree() == not glacier
+		and floor.get_shader_parameter(&"upright_refraction")
+		and floor.get_shader_parameter(&"portal_cracks") == game._upright_art.FLOOR_CRACKS
+		and floor.get_shader_parameter(&"vortex_surface") == (null if glacier else game.biome.vortex_surface)
+		and game._vortex_material.get_shader_parameter(&"vortex_centers") != floor.get_shader_parameter(&"upright_centers"),
+		"The arches and vortexes are visible and have separate distortion effects.")
+	for cell: Vector2i in [session.blue_pool, session.amber_pool, session.blue_vortex, session.amber_vortex]:
+		_check(session.is_walkable(cell) and not session.allows_forage(cell),
+			"Each portal sits on playable ground and reserves its tile.")
+
+	game._restart()
+	_move(game, Vector2i.UP, 6)
+	_move(game, Vector2i.LEFT, 2)
+	game.step(CROSSING * 0.5)
+	_check(session.portal_sink_at(session.head_station()) > 0.95
+		and session.portal_contacts().length() > 0.0 and session.portal_contacts(true) == Vector2.ZERO,
+		"A floor vortex submerges Charlie and animates only the floor pair.")
+	game.step(CROSSING * 0.5)
+	_check(session.cells[0] == session.amber_vortex + Vector2i.LEFT, "The blue vortex leads to amber.")
+	if game.biome.vortex_amber_seals:
+		_check(game._floor_apertures.y == 1.0 and not game._floor_warp_layer.visible,
+			"The orange transit aperture stays open until the tail passes through.")
+		if glacier:
+			_check(game._glacier_portals.frames[1].material.get_shader_parameter(&"opening") == 1.0
+				and game._glacier_portals.frames[1].material.get_shader_parameter(&"contact") > 0.0,
+				"The amber glacier mouth glows and opens through emergence.")
+		for index in range(180):
+			game.step(1.0 / 60.0)
+			if not session.crossing_pending(false) and game._floor_apertures.y < 1.0:
+				break
+		_check(game._floor_apertures.y > 0.0 and game._floor_apertures.y < 1.0,
+			"The orange exit begins sealing after Charlie clears the crossing.")
+		game.step(game.FLOOR_VORTEX_SEAL_SECONDS)
+		_check(game._floor_apertures.y == 0.0, "The orange exit reaches its sealed frame.")
+		if glacier:
+			_check(game._glacier_portals.frames[1].material.get_shader_parameter(&"opening") == 0.0,
+				"The amber glacier aperture freezes over after the crossing.")
+		game._restart()
+		_move(game, Vector2i.DOWN, 1)
+		_move(game, Vector2i.RIGHT, 9)
+		_check(session.cells[0] == session.amber_vortex + Vector2i(1, 1)
+			and game._floor_apertures.y == 0.0 and not session.crossing_pending(false)
+			and game._floor_warp_layer.visible == not glacier,
+			"Walking beside the sealed exit only keeps a floor warp in the vortex presentation.")
+
+	game._restart()
+	_move(game, Vector2i.RIGHT, 8)
+	game.step(CROSSING)
+	_check(session.cells[0] == session.blue_vortex + Vector2i.RIGHT, "The amber vortex also leads to blue.")
+
+	game._restart()
+	_move(game, Vector2i.UP, 3)
+	_move(game, Vector2i.LEFT, 4)
+	var arch_duration := STEP * Session.UPRIGHT_STEP_SCALE
+	game.step(arch_duration * 0.5)
+	_check(is_finite(session.upright_floor(session.head_station()))
+		and session.portal_contacts(true).length() > 0.0 and session.portal_contacts() == Vector2.ZERO,
+		"The blue arch uses upright depth and animates only the upright pair.")
+	game.step(arch_duration * 0.5)
+	_check(session.cells[0] == session.amber_pool + Vector2i.DOWN, "The blue arch still exits south from amber.")
+
+	game._restart()
+	session.fruit = Session.NO_FRUIT
+	_move(game, Vector2i.RIGHT, 3)
+	_move(game, Vector2i.DOWN, 4)
+	_check(session.has_key, "The expanded court's key is reachable from the starting side.")
+	_move(game, Vector2i.LEFT, 2)
+	_move(game, Vector2i.UP, 12)
+	_move(game, Vector2i.RIGHT, 2)
+	_move(game, Vector2i.UP, 2)
+	game.step(3.0)
+	_check(session.phase == Session.Phase.WON, "The key opens a reachable exit on the expanded court.")
 
 
 func _check_early_suction(game: Game) -> void:
@@ -671,20 +1176,42 @@ func _check_early_suction(game: Game) -> void:
 		and game.snake.pose.ground.distance_to(ground) < 1.0,
 		"The approaching head anchor remains on the route as the vortex reacts.")
 	var expansion: float = game._portals.blue.material.get_shader_parameter(&"core_expansion")
-	var strength: Vector2 = game._floor_material.get_shader_parameter(&"vortex_strength")
+	var strength: Vector2 = game._vortex_material.get_shader_parameter(&"vortex_strength")
 	_check(is_equal_approx(expansion, session.portal_approach_pull()) and expansion > 0.2
 		and game._portals.amber.material.get_shader_parameter(&"core_expansion") == 0.0,
 		"The approaching snake expands only the selected portal core.")
-	_check(game._floor_material.get_shader_parameter(&"floor_vortices") == true
+	_check(game._vortex_warp.is_visible_in_tree()
 		and strength.x > strength.y and strength.x > 0.45,
-		"The floor warp strengthens around the same portal as its core expands.")
+		"The board warp strengthens around the same portal as its core expands.")
 	game._steer(Vector2i.RIGHT)
 	_check(session.portal_head_target() == Session.NO_FRUIT
 		and game.snake._head_ink.get_shader_parameter(&"portal_opacity") == 1.0,
 		"Turning away stops the dive while the nearby current can still tug on Charlie.")
+	game.step(1.0 / 60.0)
+	var release: float = game._portals.blue.material.get_shader_parameter(&"core_expansion")
+	_check(release > expansion * 0.75 and release < expansion,
+		"Approach distortion eases from its last visible strength after a turn.")
 	game._restart()
 	_check(game._portals.blue.material.get_shader_parameter(&"core_expansion") == 0.0,
 		"Restart restores the resting core.")
+
+
+func _check_canceled_amber_approach(game: Game) -> void:
+	var session := game.session
+	_arrange(game, session.amber_vortex, Vector2i.DOWN)
+	game.step(STEP * 0.14)
+	var phase := game._portals._flow_phase
+	_check(session._segment_progress > Session.LATEST_TURN_PROGRESS - 0.02
+		and session._segment_progress <= Session.LATEST_TURN_PROGRESS
+		and session.portal_approach_field().y > 0.4 and not session.portal_outflow_is_blue(),
+		"An amber approach widens its mouth while the direction is still cancelable.")
+	game._steer(Vector2i.RIGHT)
+	game.step(1.0 / 60.0)
+	_check(session.portal_approach_field() == Vector2.ZERO
+		and game._vortex_material.get_shader_parameter(&"vortex_direction") == Vector2(1.0, -1.0)
+		and angle_difference(phase.y, game._portals._flow_phase.y) < 0.0,
+		"Steering away from amber leaves its resting spin moving continuously.")
+	game._restart()
 
 
 func _check_vortex_walkby(game: Game) -> void:
@@ -711,6 +1238,13 @@ func _check_vortex_walkby(game: Game) -> void:
 		and session.portal_head_target() == Session.NO_FRUIT
 		and game.snake._head_ink.get_shader_parameter(&"portal_opacity") == 1.0,
 		"Passing beside a pool pulls the near flank while the far flank and head socket stay in place.")
+	for material in [snake._head_ink, snake._dye, snake._head_shadow_ink]:
+		_check(material.get_shader_parameter(&"vortex_rim_weight") == 0.0
+			and not material.get_shader_parameter(&"vortex_pixels"),
+			"A walk-by keeps the head, dye and shadow free of vortex cutouts.")
+	_check(snake._body_ink.get_shader_parameter(&"vortex_ink_fade") == Vector2.ZERO
+		and snake._bandana_ink.get_shader_parameter(&"vortex_ink_fade") == Vector2.ZERO,
+		"A walk-by keeps the body and cloth outlines intact.")
 	game.step(STEP * 0.50)
 	_check(session.cells[0] == session.blue_pool + Vector2i(-1, 1)
 		and session.heading == Vector2i.LEFT and session.phase == Session.Phase.RUNNING,
@@ -729,10 +1263,17 @@ func _check_vortex_forage(game: Game) -> void:
 		session._place_fruit()
 		_check(session.allows_forage(session.fruit), "Random forage spawns on valid floor.")
 	session.fruit = session.blue_pool + Vector2i.DOWN
+	session.forage_type = Session.Forage.Item.FIG
 	game._refresh_forage()
 	_check(game._forage.visible and game._forage.position == Session.cell_center(session.fruit)
 		and game._forage.transform.y.length() > 1.2 and game._forage.transform.x == Vector2.RIGHT,
 		"Nearby fruit stretches toward the vortex with its pickup position anchored.")
+	var stretch := game._forage.transform.y
+	session.forage_type = Session.Forage.Item.MOREL
+	game._refresh_forage()
+	_check(game._forage.position == Session.cell_center(session.fruit) + Vector2(0, -16)
+		and game._forage.transform.y == stretch,
+		"The morel sits higher while its vortex stretch stays anchored to the pickup cell.")
 	var outline := game._forage.get_parent() as CanvasGroup
 	_check(outline.material.get_shader_parameter(&"clip_forage_portals")
 		and game._forage.material.get_shader_parameter(&"forage_portal_half_cell") == Session.CELL_SIZE * 0.5
@@ -764,7 +1305,7 @@ func _check_aperture_art(game: Game) -> void:
 	var phase := portals._flow_phase
 	_check(angle_difference(start.x, phase.x) > 0.0
 		and angle_difference(start.y, phase.y) < 0.0
-		and game._floor_material.get_shader_parameter(&"vortex_direction") == Vector2(1.0, -1.0),
+		and game._vortex_material.get_shader_parameter(&"vortex_direction") == Vector2(1.0, -1.0),
 		"At rest, the blue pool pulls inward and the amber pool spins outward.")
 
 
@@ -778,15 +1319,15 @@ func _check_flow_reversal(game: Game) -> void:
 		portals.animate(quarter, Vector2.ZERO, Vector2.ZERO, true)
 		advances.append(angle_difference(phase.x, portals._flow_phase.x))
 		if index == 1:
-			var floor_direction: Vector2 = game._floor_material.get_shader_parameter(&"vortex_direction")
-			_check(floor_direction.length() < 0.001,
+			var warp_direction: Vector2 = game._vortex_material.get_shader_parameter(&"vortex_direction")
+			_check(warp_direction.length() < 0.001,
 				"The floor ripple reaches neutral halfway through the spin reversal.")
 	_check(advances[0] > advances[1] and advances[1] > 0.0
 		and advances[2] < 0.0 and advances[3] < advances[2]
 		and absf(angle_difference(start.x, portals._flow_phase.x)) < 0.001,
 		"The vortex slows down, then builds speed in the other direction without a phase jump.")
 	portals.animate(portals.REVERSAL_SECONDS)
-	var direction: Vector2 = game._floor_material.get_shader_parameter(&"vortex_direction")
+	var direction: Vector2 = game._vortex_material.get_shader_parameter(&"vortex_direction")
 	_check(direction.is_equal_approx(Vector2(1.0, -1.0))
 		and absf(angle_difference(start.x, portals._flow_phase.x)) < 0.001
 		and absf(angle_difference(start.y, portals._flow_phase.y)) < 0.001,
@@ -796,11 +1337,14 @@ func _check_flow_reversal(game: Game) -> void:
 func _check_upright_prop_preview(debug: Node) -> void:
 	var pair: Node2D = debug._preview._portals
 	_check(pair.is_visible_in_tree()
-		and pair.blue.texture.resource_path == "res://game/sluice/art/portals/blue.png"
-		and pair.amber.texture.resource_path == "res://game/sluice/art/portals/orange.png",
-		"The regular Debug side lane must show the upright artwork.")
+		and pair.blue.texture.resource_path == "res://game/sluice/art/portals/native/blue.png"
+		and pair.amber.texture.resource_path == "res://game/sluice/art/portals/native/orange.png"
+		and pair.blue.texture.get_size() == Vector2(108, 168)
+		and pair.amber.texture.get_size() == Vector2(108, 168)
+		and pair.blue.scale == Vector2.ONE and pair.amber.scale == Vector2.ONE,
+		"The Debug side lane must show the native upright artwork at 1×.")
 	_check(pair._blue_cracks.is_visible_in_tree() and pair._amber_cracks.is_visible_in_tree()
-		and pair._blue_cracks.texture.resource_path == "res://game/sluice/art/portals/floor-cracks-v2.png",
+		and pair._blue_cracks.texture.resource_path == "res://game/sluice/art/portals/native/floor-cracks-v2.png",
 		"The default Debug side lane shows the cracked terracotta beneath both portals.")
 	debug._portals.button_pressed = false
 	_check(not pair.is_visible_in_tree(), "The Debug Portals toggle hides the upright props.")
@@ -821,6 +1365,8 @@ func _check_upright_debug(debug: Node) -> void:
 		and not game._portals.visible and game._upright_art.visible
 		and not debug._grid.visible,
 		"The upright art must occupy the playable large board inside Debug.")
+	_check(game._upright_art.blue.scale == Vector2.ONE and game._upright_art.amber.scale == Vector2.ONE,
+		"The playable upright arches have the same 1× sampling as the Debug side lane.")
 
 	game.session.fruit = Session.NO_FRUIT
 	_move(game, Vector2i.UP, 4)
@@ -987,6 +1533,7 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 	var session := game.session
 	var snake := game.snake
 	var destination := session.amber_pool if entry == session.blue_pool else session.blue_pool
+	var entrance_ink_index := 0 if entry == session.blue_pool else 1
 	var original_length := session.cells.size()
 	var entry_facing: String = snake.FACINGS[posmod(roundi(Vector2(direction).angle() / (PI * 0.25)),
 		snake.FACINGS.size())]
@@ -1005,6 +1552,7 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 	var rail_on_approach := session.point_at(session.head_station()) - throat
 	_check(session.cells[0] != entry and snake._head.scale.is_equal_approx(Vector2.ONE)
 		and Vector2(approach.x, approach.y) == throat and approach.z > 0.20 and approach.z < 0.50
+		and snake._head_ink.get_shader_parameter(&"vortex_rim_weight") == 1.0
 		and snake._dye.get_shader_parameter(&"vortex_head_opening") == approach
 		and snake._head_shadow_ink.get_shader_parameter(&"vortex_head_opening") == approach
 		and rail_on_approach.angle_to(head_on_approach - throat) < -0.28
@@ -1020,6 +1568,10 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 	var lip: Vector3 = snake._head_ink.get_shader_parameter(&"vortex_head_opening")
 	var lip_scale := snake._head.scale.x
 	var lip_opacity: float = snake._head_ink.get_shader_parameter(&"portal_opacity")
+	var lip_ink_fade: Vector2 = snake._body_ink.get_shader_parameter(&"vortex_ink_fade")
+	_check(lip_ink_fade[entrance_ink_index] == 1.0
+		and snake._bandana_ink.get_shader_parameter(&"vortex_ink_fade") == lip_ink_fade,
+		"The body and cloth fade their ink together at the mouth before the crossing.")
 	_check(lip_scale < 0.75 and lip_opacity < 0.80 and lip_opacity > 0.0
 		and snake._head_ink.get_shader_parameter(&"vortex_pixels")
 		and snake._dye.get_shader_parameter(&"vortex_pixels")
@@ -1068,9 +1620,9 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 	var entrance_phase := blue_phase if entering_blue else amber_phase
 	var outlet_phase := amber_phase if entering_blue else blue_phase
 	var idle_rate := 1.6 if entering_blue else 1.9
-	var floor_direction: Vector2 = game._floor_material.get_shader_parameter(&"vortex_direction")
+	var warp_direction: Vector2 = game._vortex_material.get_shader_parameter(&"vortex_direction")
 	_check(entrance_phase > idle_rate * CROSSING * 0.25 + 0.1 and outlet_phase < 0.0
-		and floor_direction.is_equal_approx(Vector2(1.0, -1.0) if entering_blue else Vector2(-1.0, 1.0)),
+		and warp_direction.is_equal_approx(Vector2(1.0, -1.0) if entering_blue else Vector2(-1.0, 1.0)),
 		"The intake speeds up while the receiving pool and its floor ripple run in reverse.")
 	var colors: PackedColorArray = snake._body._skin.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
 	var shadow_colors: PackedColorArray = snake._body_shadow.mesh.surface_get_arrays(0)[Mesh.ARRAY_COLOR]
@@ -1083,11 +1635,14 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 		"The head, bandana, body and shadow break into pixels during the spiral.")
 	game.step(CROSSING * 0.20)
 	_check_floor_pools_open(game)
+	var submerged_ink_fade: Vector2 = snake._body_ink.get_shader_parameter(&"vortex_ink_fade")
 	_check(is_zero_approx(snake._head_ink.get_shader_parameter(&"portal_opacity"))
 		and snake._head.scale.x < 0.33 and snake._bandana.transform == snake._head.transform
 		and session.point_at(session.head_station()).distance_to(Session.cell_center(entry)) < 5.0
 		and snake._facing == entry_facing and is_zero_approx(snake._head.rotation),
 		"The live head and cloth disappear underwater before reaching the other pool.")
+	_check(submerged_ink_fade[entrance_ink_index] == lip_ink_fade[entrance_ink_index],
+		"The entrance outline stays faded from the lip through full submersion.")
 	var contacts := session.portal_contacts()
 	_check((contacts.x if entry == session.blue_pool else contacts.y) > 0.8,
 		"The entrance pool reacts on approach.")
@@ -1107,6 +1662,10 @@ func _cross(game: Game, entry: Vector2i, direction: Vector2i) -> void:
 		and session.direction_at(session.head_station()) == Vector2(exit)
 		and snake._head_ink.get_shader_parameter(&"vortex_reassembly") == 0.0,
 		"Charlie emerges facing the direction entered during teleportation.")
+	var split_ink_fade: Vector2 = snake._body_ink.get_shader_parameter(&"vortex_ink_fade")
+	_check(split_ink_fade == Vector2.ONE
+		and snake._bandana_ink.get_shader_parameter(&"vortex_ink_fade") == split_ink_fade,
+		"The entrance coil keeps shedding ink as the head begins rebuilding at the other mouth.")
 	var indices: PackedInt32Array = snake.pose.indices
 	_check(snake.pose.cuts.size() == 1 and indices.size() == (snake._body.sample_count - 1) * 6
 		and snake._body_shadow.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX].size() == indices.size(),
@@ -1227,7 +1786,7 @@ func _check_occupied_exit(game: Game) -> void:
 	_check(game._run_result.visible and game._result_reason.text == "Hit your tail",
 		"Game Over shows the body collision reason.")
 	var fallen_art := "down.png" if game.upright_portals else "right.png"
-	_check(game.snake._head.texture.resource_path == game.snake.FALLEN_ART + fallen_art,
+	_check(game.snake._head.texture.resource_path.get_file() == fallen_art,
 		"The fallen head at a blocked portal exit must face the exit direction.")
 
 
@@ -1246,9 +1805,9 @@ func _check_amber_walkby(game: Game) -> void:
 	game.step(STEP * 0.5)
 	_check(session.cells[0] == session.amber_pool + Vector2i.DOWN
 		and amber.get_shader_parameter(&"aperture") == 0.0
-		and game._floor_material.get_shader_parameter(&"vortex_exit_aperture") == 0.0
+		and game._vortex_material.get_shader_parameter(&"vortex_exit_aperture") == 0.0
 		and session.portal_flank_pull(Session.cell_center(session.cells[0])).is_zero_approx(),
-		"The closed remnant has no floor warp or pull.")
+		"The closed remnant has no board warp or pull.")
 	_move(game, Vector2i.UP, 1)
 	_check(session.cells[0] == session.amber_pool and not session.portal_crossing_pending()
 		and session.portal_head_target() == Session.NO_FRUIT and session.portal_approach_pull() == 0.0,
@@ -1264,9 +1823,14 @@ func _check_amber_walkby(game: Game) -> void:
 
 
 func _check_floor_pools_open(game: Game) -> void:
-	var strength: Vector2 = game._floor_material.get_shader_parameter(&"vortex_strength")
-	_check(game._portals.blue.is_visible_in_tree() and game._portals.amber.is_visible_in_tree()
-		and game._exit_aperture == 1.0 and strength.x >= 0.29 and strength.y >= 0.29,
+	var strength: Vector2 = game._vortex_material.get_shader_parameter(&"vortex_strength")
+	var painted: bool = game._floor_material.get_shader_parameter(&"has_vortex_surface") == true
+	var open_art := game._portals.blue.is_visible_in_tree() and game._portals.amber.is_visible_in_tree()
+	if painted:
+		open_art = game._floor.is_visible_in_tree() \
+			and game._floor_material.get_shader_parameter(&"vortex_surface_aperture") == 1.0
+	var apertures := game._floor_apertures if painted else Vector2(1.0, game._exit_aperture)
+	_check(open_art and apertures == Vector2.ONE and strength.x >= 0.29 and strength.y >= 0.29,
 		"Both floor vortexes are open and their currents are active during transit.")
 
 
@@ -1380,7 +1944,6 @@ func _check_exit(game: Game) -> void:
 		"The bronze shutter begins to rattle when Charlie releases the key.")
 	game.step(Session.DOOR_OPEN_SECONDS * 0.5)
 	_check(shutter.frame > 4 and not session.door_open
-		and game._shutter_shadow.visible and game._shutter_shadow.frame == shutter.frame
 		and is_equal_approx(game._door_dust._lift, 0.5)
 		and is_equal_approx(session.head_station(), stopped_head)
 		and is_equal_approx(session.tail_station(), stopped_tail),
@@ -1393,7 +1956,7 @@ func _check_exit(game: Game) -> void:
 	var waiting_scale := head.scale
 	game.step(Session.DOOR_OPEN_SECONDS * 0.5)
 	_check(session.phase == Session.Phase.RUNNING and session.door_open and not session.has_key
-		and not key.visible and not game._shutter_shadow.visible
+		and not key.visible
 		and game.get_node("Board/CourtExit/Door/Open").visible,
 		"The key opens the door during the final step and leaves Charlie's mouth.")
 	_check(passage_light.self_modulate.a > 0.8, "The stairs glow when the shutter clears them.")
@@ -1483,6 +2046,15 @@ func _check_game_over(game: Game) -> void:
 		and game._result_art.texture == Game.GAME_OVER_TITLE
 		and game._result_reason.text == "Hit the wall" and not game._status.visible,
 		"Game Over shows the wall collision in place of the status text.")
+	var mask: Texture2D = game._loss_fade._material.get_shader_parameter(&"body_distance")
+	var mask_origin: Vector2 = game._loss_fade._material.get_shader_parameter(&"mask_origin")
+	var mask_bounds := Rect2(mask_origin, mask.get_size() * game.LossFade.MASK_PIXEL)
+	var has_padded_trail := true
+	for point in game.snake.loss_focus_path():
+		if point.is_finite():
+			has_padded_trail = has_padded_trail and mask_bounds.grow(-game.LossFade.MASK_PADDING).grow(0.1).has_point(point)
+	_check(has_padded_trail and mask_bounds.size.y < game._board.size.y + 2.0 * game.LossFade.MASK_PADDING,
+		"The loss distance mask covers the trail and falloff without sweeping the entire board.")
 	var center_offset := (overlay.get_center() - view.get_center()).abs()
 	_check(view.encloses(overlay) and center_offset.x <= 0.5 and center_offset.y <= 0.5,
 		"Game Over overlay %s must be centered in viewport %s." % [overlay, view])
@@ -1524,11 +2096,42 @@ func _check_vortex_pass(compact: Game) -> void:
 	_check(current_scene.scene_file_path == Flow.VORTEX_RIFF and session.board_size == Vector2i(36, 7)
 		and not game.upright_portals and not session.bidirectional_vortices and game._portals.visible,
 		"Selecting Vortex Riff opens the scrolling floor-vortex level.")
+	_check_authored_ground(game, "forest-painted-vortex-riff-ground")
+	_check_painted_forest_gate(game, "vortex-riff")
+	_check(not game._floor_material.get_shader_parameter(&"animate_lava"),
+		"The Forest ravine has no lava layer.")
+	_check(not game._ambience.visible and game.get_node_or_null("Board/MapAmbience") == null,
+		"Vortex Riff keeps its surrounding terrain free of animated ambience.")
 	var start_camera := game._board.position
 	var hud := game._levels.position
-	_move(game, Vector2i.RIGHT, 7)
-	_check(game._board.position.x < start_camera.x and game._levels.position == hud,
-		"The camera follows Charlie while the HUD stays in screen space.")
+	var minimap := game._minimap
+	var minimap_position := minimap.position
+	var start_view := minimap._camera_rect
+	var start_trail := minimap._trail_paths(session.tail_station(), session.head_station())
+	_check(minimap.visible and minimap.mouse_filter == Control.MOUSE_FILTER_IGNORE
+		and minimap._world_size == game._board.size
+		and minimap._floor_spans.has(Rect2(Session.CHASM_END, 0, 28 - Session.CHASM_END, 1)),
+		"The minimap includes the far bank and leaves touch steering available.")
+	_check(not session.is_walkable(Vector2i(30, 0))
+		and not session._can_step_to(Vector2i(30, 1), Vector2i.UP)
+		and not session.allows_forage(Vector2i(31, 1))
+		and session.is_walkable(Vector2i(30, 2))
+		and session.is_walkable(session.door_cell + Vector2i.DOWN),
+		"The rocks block movement and forage while the gate approach stays walkable.")
+	var shutter := game._painted_exit
+	var keyhole := game.get_node("Board/CourtExit/Door/Keyhole") as Marker2D
+	var keyhole_pixel := Vector2i((session.door_ground() + keyhole.position - shutter.position).round())
+	var closed_shutter := shutter.texture.get_image()
+	var slot := closed_shutter.get_pixelv(keyhole_pixel)
+	var rim := closed_shutter.get_pixelv(keyhole_pixel + Vector2i(-5, -4))
+	_check(slot.a > 0.99 and slot.get_luminance() + 0.10 < rim.get_luminance(),
+		"The closed shutter has a dark key slot inside its brass rim at the insertion marker.")
+	_move(game, Vector2i.RIGHT, 10 - session.cells[0].x)
+	_check(game._board.position.x < start_camera.x and game._levels.position == hud
+		and game._vortex_material.get_shader_parameter(&"board_origin") == game._board.position,
+		"The distortion follows the scrolling board while the HUD stays in screen space.")
+	_check(minimap.position == minimap_position and minimap._camera_rect.position.x > start_view.position.x,
+		"The minimap stays fixed while its brighter area follows the camera.")
 	_move(game, Vector2i.DOWN, 1)
 	_check(game._board.position.y == start_camera.y,
 		"The corridor stays vertically centered while it fits in the viewport.")
@@ -1536,10 +2139,16 @@ func _check_vortex_pass(compact: Game) -> void:
 	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.WALL
 		and session.cells[0].x == Session.CHASM_START - 1,
 		"Ordinary movement stops at the chasm edge.")
+	_check(not minimap.visible, "The minimap clears for the result.")
 
 	game._restart()
 	_check(game._board.position == start_camera, "Restart returns the camera to the start.")
-	_move(game, Vector2i.RIGHT, session.blue_pool.x - Session.START_CELLS[0].x - 1)
+	_check(minimap.visible and minimap._camera_rect == start_view
+		and minimap._trail_paths(session.tail_station(), session.head_station()) == start_trail,
+		"Restart restores the minimap viewport and starting trail.")
+	_check(game._floor_material.get_shader_parameter(&"mist_time") == 0.0,
+		"Restart resets the lava clock.")
+	_move(game, Vector2i.RIGHT, session.blue_pool.x - session.cells[0].x - 1)
 	game.step(STEP * 0.65)
 	var approach: Vector3 = game.snake._head_ink.get_shader_parameter(&"vortex_head_opening")
 	_check(session.cells[0] != session.blue_pool
@@ -1557,15 +2166,35 @@ func _check_vortex_pass(compact: Game) -> void:
 	_check(entrance_camera.x - before_throat.x > Session.CELL_SIZE
 		and game._objective.text.contains("Enter the blue vortex"),
 		"The camera starts sliding across the chasm while Charlie is still entering.")
+	for view_size in [Vector2(1106, 876), Vector2(1106, 2100), Vector2(1800, 876)]:
+		game._layout_vortex_warp(view_size)
+		var view := Rect2(Vector2.ZERO, view_size)
+		var draw_rect := game._vortex_warp.get_rect()
+		var copy_rect := game._vortex_copy.rect
+		var entrance := game._board.position + Session.cell_center(session.blue_vortex)
+		_check(draw_rect.has_point(entrance) and copy_rect.encloses(draw_rect)
+			and view.encloses(copy_rect) and copy_rect.get_area() < view.get_area(),
+			"The vortex copy includes the lens and its sample padding within the viewport.")
+	game._layout_vortex_warp(game.get_viewport_rect().size)
+	var scene_time: float = game._floor_material.get_shader_parameter(&"mist_time")
 	session.toggle_pause()
 	game.step(crossing_seconds * 0.25)
 	_check(game._board.position == before_throat, "Pausing holds the camera during the slide.")
+	_check(scene_time > 0.0 and game._floor_material.get_shader_parameter(&"mist_time") == scene_time,
+		"The scene clock advances during play and holds while paused.")
 	session.toggle_pause()
 	game.step(crossing_seconds * 0.02)
+	_check(game._floor_material.get_shader_parameter(&"mist_time") > scene_time,
+		"The scene clock advances again after resuming.")
 	var throat_travel := before_throat.x - game._board.position.x
 	_check(throat_travel > 0.0 and throat_travel < Session.CELL_SIZE
 		and game._objective.text.contains("Find the key"),
 		"The camera keeps sliding through the throat as the objective switches banks.")
+	var split_trail := minimap._trail_paths(session.tail_station(), session.head_station())
+	_check(split_trail.size() == 2
+		and split_trail[0][-1].x < minimap._map_point(Session.cell_center(session.blue_vortex)).x
+		and split_trail[1][0].x >= minimap._map_point(Session.cell_center(session.amber_vortex)).x,
+		"The minimap keeps the trailing body on the entrance bank and starts a separate path on the far bank.")
 	_check_floor_pools_open(game)
 	game.step(crossing_seconds * 0.48)
 	var before_landing := game._board.position
@@ -1581,18 +2210,47 @@ func _check_vortex_pass(compact: Game) -> void:
 	_move(game, Vector2i.DOWN, session.key_cell.y - session.cells[0].y)
 	_check(session.has_key and not session.door_open and game._objective.text.contains("Bring the key to the door"),
 		"Carrying the key updates the objective to the locked door.")
+	_check(is_zero_approx(game._floor_material.get_shader_parameter(&"exit_light_strength"))
+		and not game._floor_material.get_shader_parameter(&"show_exit_arrow"),
+		"The Vortex Riff apron starts dark after key pickup and uses the existing carvings.")
+	game._refresh_exit_cues(Game.EXIT_LIGHT_FADE_SECONDS * 0.5)
+	var mid_light: float = game._floor_material.get_shader_parameter(&"exit_light_strength")
+	_check(is_equal_approx(mid_light, 0.5), "The apron light eases in after collecting the key.")
+	var door := game.get_node("Board/CourtExit/Door")
+	var sill_light := (door.get_node("Monument") as Sprite2D).material as ShaderMaterial
+	_check(sill_light != null, "The gate frame receives the apron light.")
+	if sill_light != null:
+		_check(is_equal_approx(sill_light.get_shader_parameter(&"exit_light_strength"), mid_light)
+			and (door.get_node("Locked") as Sprite2D).material == sill_light
+			and (door.get_node("Opening") as Sprite2D).material == sill_light
+			and (door.get_node("Open") as Sprite2D).material == sill_light,
+			"The sill shares the floor fade across all shutter states.")
+	session.toggle_pause()
+	game.step(Game.EXIT_LIGHT_FADE_SECONDS)
+	_check(is_equal_approx(game._floor_material.get_shader_parameter(&"exit_light_strength"), mid_light),
+		"Pausing holds the apron light at its current brightness.")
+	session.toggle_pause()
+	game._refresh_exit_cues(Game.EXIT_LIGHT_FADE_SECONDS * 0.5)
+	_check(is_equal_approx(game._floor_material.get_shader_parameter(&"exit_light_strength"), 1.0),
+		"The apron light reaches full brightness at the end of its fade.")
 	_move(game, Vector2i.RIGHT, session.door_cell.x - session.cells[0].x)
 	_move(game, Vector2i.UP, session.cells[0].y - session.door_cell.y)
-	game.step(Session.DOOR_USE_SECONDS + Session.DOOR_OPEN_SECONDS + Session.DOOR_EXIT_SECONDS)
+	game.step(Session.DOOR_USE_SECONDS + Session.DOOR_OPEN_SECONDS + 0.02)
+	_check(session.phase == Session.Phase.EXITING, "Vortex Riff enters the exit animation after opening the gate.")
+	scene_time = game._floor_material.get_shader_parameter(&"mist_time")
+	game.step(Session.DOOR_EXIT_SECONDS)
+	_check(game._floor_material.get_shader_parameter(&"mist_time") > scene_time,
+		"Vortex Riff's scene clock keeps advancing during the exit animation.")
 	_check(session.phase == Session.Phase.WON and session.cells[0] == session.door_cell,
 		"Charlie completes Vortex Riff by reaching the open exit.")
 	await process_frame
 	var overlay := game._run_result.get_rect()
 	var center_offset := (overlay.get_center() - game.get_viewport_rect().get_center()).abs()
 	_check(game._run_result.visible and game._result_art.texture == Game.YOU_WIN_TITLE
-		and not game._next_level.is_visible_in_tree()
+		and game._next_level.is_visible_in_tree()
+		and game._next_level_index == Flow.LEVELS.find(Flow.THREEFOLD_GATE)
 		and center_offset.x <= 0.5 and center_offset.y <= 0.5,
-		"The final level's win panel centers in the viewport without a Next Level button.")
+		"Vortex Riff's centered win panel offers Threefold Gate as the next level.")
 	game.step(Game.LossFade.FADE_SECONDS)
 	var locale := TranslationServer.get_locale()
 	TranslationServer.set_locale("fr")
@@ -1618,6 +2276,22 @@ func _check_vortex_pass(compact: Game) -> void:
 func _move(game: Game, direction: Vector2i, tiles: int) -> void:
 	game._steer(direction)
 	game.step(STEP * tiles)
+
+
+func _check_turned_start(game: Game, head: Vector2i, tail_direction := Vector2i.DOWN) -> void:
+	var session := game.session
+	_check(session.phase == Session.Phase.READY and session.cells[0] == head
+		and session.cells.size() == Session.START_CELLS.size()
+		and session.cells[-1] == head + Vector2i(-2, 0) + tail_direction and session.heading == Vector2i.RIGHT
+		and game.snake._facing == "down-right", "Charlie waits near the edge with his face visible.")
+	var tail_station := session.tail_station()
+	var head_station := session.head_station()
+	_check((session.point_at(tail_station + Session.CELL_SIZE) - session.point_at(tail_station))
+		.is_equal_approx(-Vector2(tail_direction) * Session.CELL_SIZE), "The opening trail has a full vertical leg.")
+	_check((session.point_at(head_station) - session.point_at(head_station - Session.CELL_SIZE))
+		.is_equal_approx(Vector2.RIGHT * Session.CELL_SIZE), "The opening trail has a full horizontal leg.")
+	for cell in session.cells:
+		_check(session.is_walkable(cell), "The opening trail stays on playable ground.")
 
 
 func _check(condition: bool, message: String) -> void:

@@ -29,7 +29,7 @@ func _run() -> void:
 	if Flow.supports_debug():
 		_check_turns()
 	if not _failed:
-		print("PASS: snake portraits, registered cels and selected artwork in all four Foxtrot levels.")
+		print("PASS: snake portraits, registered cels and selected artwork in all five Forest levels.")
 	quit(int(_failed))
 
 
@@ -63,23 +63,30 @@ func _check_level(index: int, level: String) -> void:
 	game.set_physics_process(false)
 	var snake = game.snake
 	var profile: String = Bandanas.ART_PROFILES[index]
-	var expected_head := Art.HEAD_ART + "right-skin.png" if profile.is_empty() else Art.profile_path(profile, "heads/right-skin.png")
+	var facing := "down-right" if game.map_rows.is_empty() else "right"
+	var head_file := facing + "-skin.png"
+	var expected_head := Art.HEAD_ART + head_file if profile.is_empty() else Art.profile_path(profile, "heads/" + head_file)
 	var expected_back := Art.BODY_BACK_PATH if profile.is_empty() else Art.profile_path(profile, "back.png")
 	var body: Texture2D = snake._paint.get_shader_parameter("source_back_paint")
 	_check(snake._head_base_texture.resource_path == expected_head and body.resource_path == expected_back,
 		"Wrong head or body for %s on %s." % [Bandanas.NAMES[index], level])
 	_check(snake._dye.get_shader_parameter("bandana_color") == Bandanas.COLORS[index], "Wrong cloth dye.")
+	_check(game._minimap._head == Bandanas.COLORS[index]
+		and game._minimap._trail == Bandanas.BODY_COLORS[index],
+		"The minimap dot and trail must use %s's bandana and body colors." % Bandanas.NAMES[index])
+	_check(snake._bandana.texture.resource_path == Art.BANDANA_ART + facing + "-dye.png",
+		"The live bandana must use the painted shading and silhouette for %s." % facing)
 	snake.start_bite()
 	snake.render_pose()
-	var expected_bite := Bite.FRAMES.right[Bite.OPEN] as Texture2D if profile.is_empty() else load(Art.profile_path(profile, "bite/right-open.png")) as Texture2D
+	var expected_bite := load(Bite.path_for(facing, Bite.OPEN, profile)) as Texture2D
 	_check(snake._head.texture == expected_bite, "Feeding must retain the selected character.")
 	game.session.has_key = true
 	snake.render_pose()
-	var expected_grip := load(Bite.path_for("right", Bite.CLOSED, profile)) as Texture2D
+	var expected_grip := load(Bite.path_for(facing, Bite.CLOSED, profile)) as Texture2D
 	_check(snake._key.visible and snake._head.texture == expected_grip
 		and snake._bandana_ink.get_shader_parameter("head_mask") == expected_grip,
 		"The key must sit between the selected snake's closed jaws.")
-	var key_offset: Vector2 = KeyArt.FRAMES.right[1]
+	var key_offset: Vector2 = KeyArt.FRAMES[facing][1]
 	_check(snake._key.position == (snake._head.transform * key_offset).round(), "The key must follow the jaw transform.")
 	game.session.phase = Session.Phase.LOST
 	snake.render_pose()
@@ -87,6 +94,8 @@ func _check_level(index: int, level: String) -> void:
 	_check(snake._head.texture.resource_path == expected_fallen, "Defeat must retain the selected character.")
 	game._restart()
 	_check(snake._head_base_texture.resource_path == expected_head, "Restart must retain the selected character.")
+	_check(game._minimap._head == Bandanas.COLORS[index] and game._minimap._trail == Bandanas.BODY_COLORS[index],
+		"Restart must retain the minimap's snake colors.")
 	# Near the end of the door animation only a few pixels of trail remain.
 	game.session._tail_progress = (game.session.head_station() - 3.0) / Session.CELL_SIZE
 	snake.render_pose()

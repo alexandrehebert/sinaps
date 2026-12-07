@@ -5,6 +5,7 @@ uniform sampler2D fixed_prop_shapes : filter_nearest, repeat_disable;
 uniform sampler2D door_shape : filter_nearest, repeat_disable;
 uniform vec4 key_shape_region;
 uniform vec4 door_frame_shape_region;
+uniform vec4 scenery_shape_region;
 uniform vec4 forage_bounds = vec4(0.0);
 uniform vec4 forage_uv_basis = vec4(1.0, 0.0, 0.0, 1.0);
 uniform vec2 forage_uv_origin = vec2(0.0);
@@ -20,13 +21,19 @@ uniform vec2 door_frame_uv_origin = vec2(0.0);
 // Atlas origin and size in texture pixels for the current forage animation cel.
 uniform vec4 forage_region = vec4(0.0);
 uniform vec2 placed_forage_cel_size = vec2(0.0);
-uniform vec3 placed_forage[3];
+uniform vec3 placed_forage[5];
+uniform int placed_forage_count = 0;
 // The ground contact of each prop, in the same coordinates as the snake rail.
 uniform float forage_ground_y;
 uniform float key_ground_y;
 uniform float door_ground_y;
 uniform float door_frame_ground_y;
 uniform float door_front_weight = 0.0;
+uniform vec4 scenery_bounds = vec4(0.0);
+uniform float scenery_ground_y;
+uniform vec4 glacier_portal_bounds[2];
+uniform vec4 glacier_portal_regions[2];
+uniform vec2 glacier_portal_ground_y;
 
 bool inside_prop(vec2 point, vec4 bounds) {
 	return bounds.z > 0.0 && all(greaterThanEqual(point, bounds.xy))
@@ -72,12 +79,38 @@ bool door_covers_point(vec2 point) {
 	return uv_inside_prop(uv) && texture(door_shape, uv).a >= 0.5;
 }
 
+bool behind_scenery(vec2 point, float ground_y) {
+	if (ground_y >= scenery_ground_y || !inside_prop(point, scenery_bounds)) {
+		return false;
+	}
+	vec2 uv = (point - scenery_bounds.xy) / scenery_bounds.zw;
+	return texture(fixed_prop_shapes, scenery_shape_region.xy + uv * scenery_shape_region.zw).a >= 0.5;
+}
+
+bool behind_glacier_portal(vec2 point, float ground_y) {
+	for (int i = 0; i < 2; i++) {
+		vec4 bounds = glacier_portal_bounds[i];
+		if (ground_y >= 0.0 && ground_y < glacier_portal_ground_y[i] && inside_prop(point, bounds)) {
+			vec2 uv = (point - bounds.xy) / bounds.zw;
+			vec4 region = glacier_portal_regions[i];
+			if (texture(fixed_prop_shapes, region.xy + uv * region.zw).a >= 0.5) {
+				return true;
+			}
+		}
+	}
+	return false;
+}
+
 bool behind_board_prop(vec2 point, float ground_y) {
+	// An outline probe can pass a sentinel instead of an actor's ground contact.
+	if (ground_y >= 0.0 && (behind_scenery(point, ground_y) || behind_glacier_portal(point, ground_y))) {
+		return true;
+	}
 	if (ground_y < forage_ground_y && forage_covers(point)) {
 		return true;
 	}
 	if (placed_forage_cel_size.x > 0.0) {
-		for (int i = 0; i < 3; i++) {
+		for (int i = 0; i < placed_forage_count; i++) {
 			vec3 placement = placed_forage[i];
 			if (placement.z >= 0.0 && ground_y < placement.y) {
 				vec2 pixel = point - placement.xy + placed_forage_cel_size * 0.5;

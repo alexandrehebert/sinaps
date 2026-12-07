@@ -8,6 +8,11 @@ const BASE_RADIUS := 30.0
 const HINT_RADIUS := BASE_RADIUS + 4.0
 const GRIP_RADIUS := 10.0
 const CIRCLE_POINTS := 64
+const RIM_WIDTH := 8.0
+const EDGE_WIDTH := 1.5
+const EDGE_COLOR := Color(0.12, 0.13, 0.08, 0.76)
+const RIM_COLOR := Color(0.56, 0.50, 0.27, 0.76)
+const GRIP_COLOR := Color(0.62, 0.60, 0.35, 0.76)
 const TRAVEL := 30.0
 const DEAD_ZONE := 10.0
 const NO_POINTER := -1
@@ -20,19 +25,15 @@ var _pointer := NO_POINTER
 var _offset := Vector2.ZERO
 var _direction := Vector2i.ZERO
 
-@onready var _grip: CanvasGroup = $GripOutline
-
-
-func _ready() -> void:
-	$RingOutline/Ring.points = _circle(BASE_RADIUS)
-	$GripOutline/Grip.polygon = _circle(GRIP_RADIUS)
-
-
-func _circle(radius: float) -> PackedVector2Array:
-	var points := PackedVector2Array()
-	for index in CIRCLE_POINTS:
-		points.append(Vector2.from_angle(TAU * index / CIRCLE_POINTS) * radius)
-	return points
+func _draw() -> void:
+	# Draw the HUD directly so its transparent areas never sample the board's screen buffer.
+	var edge_offset := (RIM_WIDTH - EDGE_WIDTH) * 0.5
+	draw_arc(Vector2.ZERO, BASE_RADIUS + edge_offset, 0.0, TAU, CIRCLE_POINTS, EDGE_COLOR, EDGE_WIDTH)
+	draw_arc(Vector2.ZERO, BASE_RADIUS - edge_offset, 0.0, TAU, CIRCLE_POINTS, EDGE_COLOR, EDGE_WIDTH)
+	draw_arc(Vector2.ZERO, BASE_RADIUS, 0.0, TAU, CIRCLE_POINTS, RIM_COLOR, RIM_WIDTH - EDGE_WIDTH * 2.0)
+	var grip := _offset.round()
+	draw_circle(grip, GRIP_RADIUS - EDGE_WIDTH, GRIP_COLOR)
+	draw_arc(grip, GRIP_RADIUS - EDGE_WIDTH * 0.5, 0.0, TAU, CIRCLE_POINTS, EDGE_COLOR, EDGE_WIDTH)
 
 
 func _begin(index: int, at: Vector2) -> void:
@@ -52,7 +53,7 @@ func _begin(index: int, at: Vector2) -> void:
 func release() -> void:
 	_pointer = NO_POINTER
 	_offset = Vector2.ZERO
-	_grip.position = Vector2.ZERO
+	queue_redraw()
 	_direction = Vector2i.ZERO
 	hide()
 
@@ -101,7 +102,7 @@ func _over_menu(at: Vector2) -> bool:
 func _drag(at: Vector2) -> void:
 	var delta := get_global_transform_with_canvas().affine_inverse() * at
 	_offset = delta.limit_length(TRAVEL)
-	_grip.position = _offset.round()
+	queue_redraw()
 	var direction := Vector2i.ZERO
 	var local_dead_zone := DEAD_ZONE / scale.x
 	if delta.length_squared() >= local_dead_zone * local_dead_zone:

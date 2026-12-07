@@ -11,19 +11,28 @@ const StartupStyle := preload("res://game/startup/bandana/startup_style.gd")
 const Steering := preload("res://game/sluice/sluice_turn_input.gd")
 const Session := preload("res://game/sluice/play/sluice_session.gd")
 const Biome := preload("res://game/sluice/play/sluice_biome.gd")
+const PlayableBoundary := preload("res://game/sluice/play/sluice_playable_boundary.gd")
 const Snake := preload("res://game/sluice/play/session_snake.gd")
 const PickupEffects := preload("res://game/sluice/play/sluice_pickup_effects.gd")
 const ForageReactions := preload("res://game/sluice/play/sluice_forage_reactions.gd")
+const FrameBudget := preload("res://game/sluice/play/sluice_frame_budget.gd")
 const PortalPools := preload("res://game/sluice/play/sluice_portal_pools.gd")
+const GlacierPortals := preload("res://game/sluice/play/sluice_glacier_portals.gd")
 const UPRIGHT_ART := "res://game/sluice/play/sluice_portal_pair.tscn"
 const MotionEffects := preload("res://game/sluice/play/sluice_motion_effects.gd")
 const Ambience := preload("res://game/sluice/play/sluice_ambience.gd")
+const MapAmbience := preload("res://game/sluice/play/sluice_map_ambience.gd")
+const ForestAmbience := preload("res://game/sluice/play/first_bites_ambience.gd")
 const LossFade := preload("res://game/sluice/play/sluice_loss_fade.gd")
 const TouchJoystick := preload("res://game/sluice/play/touch_joystick.gd")
+const Minimap := preload("res://game/sluice/play/sluice_minimap.gd")
 const LOCKED_DOOR_COVER := preload("res://game/sluice/art/key-exit-v2/door-locked.png")
 const OPEN_DOOR_COVER := preload("res://game/sluice/art/key-exit-v2/door-open-cover.png")
 const DoorDust := preload("res://game/sluice/play/sluice_door_dust.gd")
 const DoorGlow := preload("res://game/sluice/play/sluice_door_glow.gd")
+const DEFAULT_EXIT_ARROW := preload("res://game/sluice/art/biomes/forest-exit-arrow.png")
+const EXIT_ARROW_PERIOD := 1.6
+const EXIT_LIGHT_FADE_SECONDS := 0.55
 const DOOR_PAVING := preload("res://game/sluice/art/key-exit-v2/door-paving.png")
 const KEYLESS_CLOSED := preload("res://game/sluice/art/key-exit-v2/door-keyless-closed.png")
 const KEYLESS_OPENING := preload("res://game/sluice/art/key-exit-v2/door-keyless-opening.png")
@@ -31,11 +40,14 @@ const GAME_OVER_TITLE := preload("res://game/sluice/art/game-over-title.png")
 const GAME_OVER_TITLE_FR := preload("res://game/sluice/art/game-over-title-fr.png")
 const YOU_WIN_TITLE := preload("res://game/sluice/art/you-win-title.png")
 const YOU_WIN_TITLE_FR := preload("res://game/sluice/art/you-win-title-fr.png")
-const FORAGE := preload("res://game/sluice/art/sluice-forage-v2.png")
-const FORAGE_SHADOWS := preload("res://game/sluice/art/sluice-forage-v2-shadows.png")
-const FORAGE_ENTRANCES := preload("res://game/sluice/art/sluice-forage-entrances.png")
-const ENTRANCE_SHADOWS := preload("res://game/sluice/art/sluice-forage-entrance-shadows.png")
+const FORAGE := preload("res://game/sluice/art/forage/sluice-forage-idle.png")
+const FORAGE_SHADOWS := preload("res://game/sluice/art/forage/sluice-forage-shadows.png")
+const FORAGE_ENTRANCES := preload("res://game/sluice/art/forage/sluice-forage-entrances.png")
+const ENTRANCE_SHADOWS := preload("res://game/sluice/art/forage/sluice-forage-entrance-shadows.png")
 const FORAGE_CEL := Vector2i(96, 96)
+const MOREL_DRAW_LIFT := 16.0
+# Each insect has a full row of idle poses before the extra food cels.
+const EXTRA_FOOD_IDLE_OFFSET := 3 * 3
 const ENTRANCE_FRAMES := 8
 const ENTRANCE_SECONDS := 0.24
 const INSECT_POSES := [
@@ -46,6 +58,8 @@ const INSECT_POSES := [
 const INSECT_POSE_SECONDS := 0.16
 const INSECT_REST_FRAMES := 6
 const COMPACT_VIEW_SIZE := Vector2i(528, 568)
+# Fit Portal Crossing's width and the introductory boards' height at one scale.
+const CAMPAIGN_VIEW_SIZE := Vector2i(1106, 876)
 const CAMERA_EDGE_PADDING := 96.0
 const HUD_MARGIN := 16.0
 const JOYSTICK_GAP := 10.0
@@ -56,6 +70,15 @@ const JOYSTICK_HINT_PRESS_SECONDS := 0.065
 const JOYSTICK_HINT_RETURN_SECONDS := 0.155
 const PORTAL_EXIT_NEAR_DISTANCE := Session.CELL_SIZE * 1.45
 const PORTAL_EXIT_APERTURE_SECONDS := 0.32
+const FLOOR_VORTEX_OPEN_SECONDS := 0.28
+const FLOOR_VORTEX_SEAL_SECONDS := 0.46
+const FLOOR_VORTEX_OPEN_REACH := Session.CELL_SIZE * 2.5
+const FLOOR_VORTEX_HOLD_REACH := Session.CELL_SIZE * 2.75
+const WARP_REACH := 1.20
+const BLACK_HOLE_WARP_REACH := 1.90
+const CAMPAIGN_BLACK_HOLE_WARP_REACH := 1.50
+# The outer warp tapers before its samples travel 0.24 cells beyond its reach.
+const WARP_COPY_PADDING := ceilf(0.24 * Session.CELL_SIZE) + 1.0
 const CONTROLS := {
 	"left": Vector2i.LEFT, "right": Vector2i.RIGHT, "up": Vector2i.UP, "down": Vector2i.DOWN,
 }
@@ -67,41 +90,69 @@ const CONTROLS := {
 @export var bidirectional_vortices := false
 @export var extra_board_padding := Vector2i(72, 88)
 @export var biome: Biome
+@export var vortex_surface_override: Texture2D
+@export var exit_floor_arrow := true
+## Board-space clearance around exit scenery that extends over the boundary.
+@export var exit_guide_clearance := Rect2()
+@export var map_rows := PackedStringArray()
+@export var fruit_growth: int = 1
+@export var single_map_fruit := false
 
 var vortex_level := false
 var session := Session.new()
+var _pressure_plate_sprites: Array[Sprite2D] = []
 var _forage_time := 0.0
-var _placed_food: Dictionary[Vector2i, Sprite2D] = {}
-var _placed_food_shadows: Dictionary[Vector2i, Sprite2D] = {}
+var _placed_food: Dictionary[int, Sprite2D] = {}
+var _placed_food_shadows: Dictionary[int, Sprite2D] = {}
 var _mist_time := 0.0
+var _exit_arrow_time := 0.0
+var _exit_light_elapsed := -1.0
+var _exit_sill_material: ShaderMaterial
 var _has_hint_space := false
 var _held_steering_keys: Dictionary[Key, Vector2i] = {}
 var _joystick_hint_offset := Vector2.ZERO
 var _joystick_hint_target := Vector2.ZERO
 var _joystick_hint_tween: Tween
 var _exit_aperture := 1.0
+var _floor_apertures := Vector2.ONE
+var _vortex_warp_reach := WARP_REACH
+var _split_amber_warp := false
 var _upright_art: Node2D
+var _glacier_portals: GlacierPortals
 var _objective_angle := 0.0
 var _displayed_fps := -1
 var _next_level_index := -1
+var _playable_boundary: PlayableBoundary
+var _last_board_layout := Rect2()
+var _frame_budget: FrameBudget
+var _snake_pose_pending := false
 
 @onready var snake: Snake = $Board/Snake
 @onready var _board: Control = $Board
 @onready var _portals: PortalPools = $Board/Portals
 @onready var _court_exit: Node2D = get_node_or_null("Board/CourtExit")
-@onready var _door_shadow: CanvasGroup = get_node_or_null("Board/CourtExit/DoorShadow")
-@onready var _door_shadow_projection: Node2D = get_node_or_null("Board/CourtExit/DoorShadow/Projection")
-@onready var _shutter_shadow: Sprite2D = get_node_or_null("Board/CourtExit/DoorShadow/Projection/Shutter")
+@onready var _painted_exit: Sprite2D = get_node_or_null("Board/PaintedExit")
 @onready var _door_opening: Sprite2D = get_node_or_null("Board/CourtExit/Door/Opening")
 @onready var _door_glow: DoorGlow = get_node_or_null("Board/CourtExit/Door/Glow")
 @onready var _inserted_key: Sprite2D = get_node_or_null("Board/CourtExit/Door/Keyhole/InsertedKey")
 @onready var _door_dust: DoorDust = get_node_or_null("Board/CourtExit/Door/Dust")
 @onready var _floor: TextureRect = $Floor
 @onready var _floor_material: ShaderMaterial = _floor.material
+@onready var _vortex_warp: ColorRect = $VortexWarp/Distort
+@onready var _vortex_material: ShaderMaterial = _vortex_warp.material
+@onready var _vortex_copy: BackBufferCopy = $VortexWarp/BoardCopy
+@onready var _floor_warp_layer: Node2D = $VortexFloorWarp
+@onready var _floor_warp: ColorRect = $VortexFloorWarp/Distort
+@onready var _floor_warp_copy: BackBufferCopy = $VortexFloorWarp/FloorCopy
+@onready var _floor_warp_material: ShaderMaterial = _floor_warp.material
+@onready var _mobile_web := OS.has_feature("foxtrot_mobile_web")
+@onready var _low_power := _mobile_web or "--low-power" in OS.get_cmdline_user_args()
 @onready var _ambience: Ambience = $Board/Ambience
+@onready var _map_ambience: MapAmbience = get_node_or_null("Board/MapAmbience")
 @onready var _pickup_effects: PickupEffects = $Board/PickupClip/PickupEffects
 @onready var _motion_effects: MotionEffects = $Board/MotionEffects
 @onready var _forage: Sprite2D = $Board/ForageOutline/Forage
+@onready var _depth_scenery := get_node_or_null("Board/DepthScenery") as Sprite2D
 @onready var _forage_shadow: Sprite2D = $Board/ForageShadow
 @onready var _forage_flecks: Sprite2D = $Board/ForageFlecks
 @onready var _forage_reactions: ForageReactions = $Board/ForageReactionClip/ForageReactions
@@ -109,11 +160,13 @@ var _next_level_index := -1
 @onready var _objective: Label = $Objective
 @onready var _score: Label = $Score
 @onready var _fps: Label = $FrameRate
+@onready var _minimap: Minimap = $Minimap
 @onready var _status: Label = $Status
 @onready var _run_result: VBoxContainer = $RunResult
 @onready var _result_art: TextureRect = $RunResult/HeadingArt
 @onready var _result_heading: Label = $RunResult/HeadingText
 @onready var _result_reason: Label = $RunResult/Reason
+@onready var _restart_hint: Label = $RunResult/RestartHint
 @onready var _next_level: Button = $RunResult/NextLevel
 @onready var _joystick_hint: Node2D = $JoystickHint
 @onready var _joystick_caption: Label = $JoystickHint/Caption
@@ -126,10 +179,14 @@ func _ready() -> void:
 	# The standard Sluice layouts use the upright arches.
 	vortex_level = get_meta(&"vortex_level", false)
 	var intro: Session.IntroLevel = get_meta(&"intro_level", Session.IntroLevel.NONE)
-	upright_portals = intro == Session.IntroLevel.NONE and not vortex_level \
+	upright_portals = map_rows.is_empty() and intro == Session.IntroLevel.NONE and not vortex_level \
 		and (upright_portals or (not large_map and not compact_portal_playtest))
 	session = Session.new(large_map, upright_portals, vortex_level,
-		get_meta(&"sluice_level", false), bidirectional_vortices, intro)
+		get_meta(&"sluice_level", false), bidirectional_vortices, intro,
+		get_meta(&"expanded_court", false),
+		biome.forage_habitat if biome != null else Session.Forage.Habitat.FOREST, map_rows, fruit_growth,
+		single_map_fruit)
+	_floor_material.set_shader_parameter(&"ambient_motion", not _low_power)
 	if session.chasm != Vector2i.ZERO:
 		_floor_material.set_shader_parameter(&"chasm", Vector2(session.chasm))
 		_floor_material.set_shader_parameter(&"chasm_within_board", intro == Session.IntroLevel.PORTAL)
@@ -141,44 +198,61 @@ func _ready() -> void:
 		$Title.text = "sinaps · Upright portals" if upright_portals else "sinaps · Large map"
 	var window := get_window()
 	if get_viewport() == window:
-		var extra_tiles := Vector2i.ZERO if vortex_level else session.board_size - Session.BOARD_SIZE
-		window.content_scale_size = COMPACT_VIEW_SIZE + Vector2i(Vector2(extra_tiles) * Session.CELL_SIZE) \
-			+ 2 * extra_board_padding
+		if intro != Session.IntroLevel.NONE or vortex_level:
+			window.content_scale_size = CAMPAIGN_VIEW_SIZE
+		else:
+			var extra_tiles := session.board_size - Session.BOARD_SIZE
+			window.content_scale_size = COMPACT_VIEW_SIZE + Vector2i(Vector2(extra_tiles) * Session.CELL_SIZE) \
+				+ 2 * extra_board_padding
 		window.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 		window.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
 		window.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	_board.size = Vector2(session.board_size) * Session.CELL_SIZE
+	var bandana_index := Bandanas.current_index(get_tree())
+	_minimap.setup(session, Bandanas.BODY_COLORS[bandana_index], Bandanas.COLORS[bandana_index])
 	_board.clip_contents = extra_board_padding == Vector2i.ZERO
+	_playable_boundary = PlayableBoundary.new()
+	_playable_boundary.name = "PlayableBoundary"
+	_board.add_child(_playable_boundary)
+	_board.move_child(_playable_boundary, _ambience.get_index())
+	_playable_boundary.setup(session, exit_guide_clearance)
+	_playable_boundary.set_palette(Color("#b0a06f"), Color("#514737"))
+	_minimap.set_palette(Color("#b0a06f"), Color("#514737"))
+	if _painted_exit != null:
+		# Charlie approaches the painted shutter from the foreground.
+		_painted_exit.z_index = snake.z_index
+		_board.move_child(_painted_exit, snake.get_index())
 	_floor.texture = Art.BOARD
 	if biome != null:
-		_floor.texture = biome.floor_texture
-		_floor_material.set_shader_parameter(&"biome_surround", biome.surround_texture)
-		_floor_material.set_shader_parameter(&"has_biome_surround", true)
-		_floor_material.set_shader_parameter(&"floor_light", biome.floor_light)
-		_floor_material.set_shader_parameter(&"edge_shadow", biome.edge_shadow)
-		_floor_material.set_shader_parameter(&"edge_light", biome.edge_light)
+		_style_biome_floor()
+	elif session.door_cell != Session.NO_FRUIT:
+		_floor_material.set_shader_parameter(&"exit_arrow_mask", DEFAULT_EXIT_ARROW)
 	_floor_material.set_shader_parameter(&"board_cells", Vector2(session.board_size))
+	if session.door_cell != Session.NO_FRUIT:
+		_floor_material.set_shader_parameter(&"exit_light_center", session.door_ground() + Vector2(0, 16))
 	if session.sluice_level:
 		_floor_material.set_shader_parameter(&"stepped_arena", true)
-		_floor_material.set_shader_parameter(&"arena_spans", PackedVector2Array(Session.SLUICE_ARENA_SPANS))
+		_floor_material.set_shader_parameter(&"arena_spans", PackedVector2Array(session.arena_spans))
 		var fog_random := RandomNumberGenerator.new()
 		fog_random.randomize()
 		_floor_material.set_shader_parameter(&"courtyard_fog_seed", fog_random.randf_range(0.0, 128.0))
-	_portals.blue.position = Session.cell_center(session.blue_pool)
-	_portals.amber.position = Session.cell_center(session.amber_pool)
-	if not session.has_portals:
-		_portals.hide()
-	elif upright_portals:
+	if upright_portals:
 		var blue := Vector2(session.blue_pool) + Vector2(0.5, 0.5)
 		var amber := Vector2(session.amber_pool) + Vector2(0.5, 0.5)
-		_floor_material.set_shader_parameter(&"vortex_centers", Vector4(blue.x, blue.y, amber.x, amber.y))
+		_floor_material.set_shader_parameter(&"upright_centers", Vector4(blue.x, blue.y, amber.x, amber.y))
 		_floor_material.set_shader_parameter(&"upright_refraction", true)
-	else:
-		if biome != null and biome.vortex_art != Biome.VortexArt.GALAXY:
-			_portals.use_art(biome.vortex_art)
-		_portals.bind_floor(_floor_material, Session.CELL_SIZE)
+	_portals.visible = session.has_floor_vortices
+	if session.has_floor_vortices:
+		_portals.blue.position = Session.cell_center(session.blue_vortex)
+		_portals.amber.position = Session.cell_center(session.amber_vortex)
+		# Draw the board's raised effects before the warp, along with the rest of the world.
+		_floor.z_index = -3
+		_board.z_index = -2
+		$VortexWarp.show()
+		_portals.bind_warp(_vortex_material, _floor_warp_material, Session.CELL_SIZE)
 	if _court_exit != null:
-		_floor_material.set_shader_parameter(&"door_paving", DOOR_PAVING)
+		if _floor_material.get_shader_parameter(&"floor_detail_texture") == null:
+			_floor_material.set_shader_parameter(&"floor_detail_texture", DOOR_PAVING)
 		_floor_material.set_shader_parameter(&"door_paving_origin", Vector2(session.door_cell) - Vector2.RIGHT)
 		var key := _court_exit.get_node("Key") as Sprite2D
 		key.transform = _stretch_prop(Session.cell_center(session.key_cell)) * key.transform
@@ -188,15 +262,28 @@ func _ready() -> void:
 		var door := _court_exit.get_node("Door") as Node2D
 		if biome != null:
 			_style_biome_exit(door)
+		if vortex_level:
+			_exit_sill_material = ShaderMaterial.new()
+			_exit_sill_material.shader = preload("res://game/sluice/play/sluice_exit_sill.gdshader")
+			_exit_sill_material.set_shader_parameter(&"door_ground", session.door_ground())
+			_exit_sill_material.set_shader_parameter(&"exit_light_center",
+				_floor_material.get_shader_parameter(&"exit_light_center"))
+			for layer in ["Monument", "Locked", "Opening", "Open"]:
+				(door.get_node(layer) as Sprite2D).material = _exit_sill_material
+		if _painted_exit != null:
+			door.get_node("Monument").hide()
+			var keyhole := door.get_node("Keyhole") as Marker2D
+			keyhole.position = _painted_exit.get_meta(&"keyhole_offset", keyhole.position)
+			door.get_node("Glow/LockWarning").position = keyhole.position
+			_inserted_key.z_index = _painted_exit.z_index + 1
+			if _painted_exit.get_meta(&"integrated_gate", false):
+				# The surrounding arch and its material are already part of the map painting.
+				door.get_node("Glow/Crown").hide()
+				door.get_node("Glow/Lamps").hide()
 		door.transform = _stretch_prop(session.door_ground()) * door.transform
-		_door_shadow.reparent(_board, false)
-		_board.move_child(_door_shadow, $Board/SnakeShadow.get_index())
-		_door_shadow.self_modulate = GroundShadow.TINT
-		# The threshold stays in contact with the door while the silhouettes cast forward.
-		_door_shadow.transform = door.transform
-		var footing := Session.CELL_SIZE * 0.5 - Session.DOOR_FLOOR_INSET
-		_door_shadow_projection.transform = GroundShadow.project_height(footing, 0.33)
 	_ambience.session = session
+	if _map_ambience != null:
+		_map_ambience.restart(session.point_at(session.head_station()))
 	_motion_effects.session = session
 	_pickup_effects.setup(_score, session)
 	_forage_reactions.session = session
@@ -206,6 +293,14 @@ func _ready() -> void:
 	_levels.pressed.connect(_open_levels)
 	if _levels.visible:
 		_next_level_index = SceneFlow.next_level_index(scene_file_path)
+	if _mobile_web:
+		_result_reason.add_theme_font_size_override(&"font_size", 25)
+		_restart_hint.add_theme_font_size_override(&"font_size", 21)
+		for label in [_result_reason, _restart_hint]:
+			label.add_theme_constant_override(&"outline_size", 3)
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_next_level.add_theme_font_size_override(&"font_size", 24)
+		_next_level.custom_minimum_size = Vector2(200, 54)
 	if _next_level_index >= 0:
 		StartupStyle.style_action(_next_level)
 		_next_level.pressed.connect(SceneFlow.open_level.bind(get_tree(), _next_level_index))
@@ -216,45 +311,150 @@ func _ready() -> void:
 	_joystick.visibility_changed.connect(_refresh_joystick_hint)
 	_joystick.pointer_started.connect(_on_pointer_started)
 	_joystick.direction_changed.connect(_steer)
-	snake.setup(session, Bandanas.current_index(get_tree()))
+	snake.setup(session, bandana_index, _low_power)
+	if _map_ambience is ForestAmbience:
+		_map_ambience.setup_foreground(snake, _floor_material)
 	if _court_exit != null:
-		# The monument keeps its own silhouette while the shutter changes.
-		var frame := _court_exit.get_node("Door/Monument") as Sprite2D
-		var key := _court_exit.get_node("Key") as Sprite2D
-		snake.set_fixed_prop_masks(key.texture, frame.texture)
-		_set_prop_cover("door_frame", frame, session.door_ground().y)
 		if session.key_cell != Session.NO_FRUIT:
-			var keyhole := _court_exit.get_node("Door/Keyhole") as Marker2D
-			snake.set_keyhole(_board.get_global_transform().affine_inverse() * keyhole.get_global_transform())
 			_inserted_key.offset.x = -floorf(_inserted_key.texture.get_width() * 0.5)
 	_refresh_court_exit()
 	if upright_portals:
-		_portals.hide()
 		var upright_scene := load(UPRIGHT_ART) as PackedScene
 		_upright_art = upright_scene.instantiate()
 		_board.add_child(_upright_art)
 		_board.move_child(_upright_art, _portals.get_index())
-		_upright_art.place(_portals.blue.position, _portals.amber.position)
+		_upright_art.place(Session.cell_center(session.blue_pool), Session.cell_center(session.amber_pool))
+		_floor_material.set_shader_parameter(&"portal_cracks", _upright_art.FLOOR_CRACKS)
 		snake.set_upright_cover(_upright_art.blue, _upright_art.amber)
+	if biome != null:
+		_style_biome_portals()
+	if _court_exit != null:
+		_refresh_exit_masks()
+	_setup_forage_clip()
+	if _portals.has_painted_surface() or _glacier_portals != null:
+		_set_floor_apertures(Vector2.ZERO)
 	snake.render_pose()
-	get_viewport().size_changed.connect(_layout_view)
+	get_viewport().size_changed.connect(_on_viewport_size_changed, CONNECT_DEFERRED)
 	_run_result.resized.connect(_layout_result)
 	_layout_view()
 	_forage_flecks.texture = FORAGE_ENTRANCES
 	_forage_shadow.self_modulate = GroundShadow.TINT
-	_setup_forage_clip()
-	if intro == Session.IntroLevel.FORAGE:
+	if session.uses_placed_food():
 		_setup_placed_food()
 	_refresh_forage()
+	var plates := _board.get_node_or_null("PressurePlates")
+	if plates != null:
+		_pressure_plate_sprites.assign(plates.get_children())
+		_refresh_pressure_plates()
+	if DisplayServer.get_name() != "headless" and "--performance" in OS.get_cmdline_user_args():
+		_frame_budget = FrameBudget.new()
+		RenderingServer.frame_post_draw.connect(_sample_frame_budget)
+
+
+func _style_biome_floor() -> void:
+	_playable_boundary.set_palette(biome.edge_light, biome.edge_shadow)
+	_minimap.set_palette(biome.edge_light, biome.edge_shadow)
+	_floor.texture = biome.floor_texture
+	var painted: bool = _floor_material.get_shader_parameter(&"use_ground_painting") == true
+	if painted:
+		var repeat_floor: bool = _floor_material.get_shader_parameter(&"ground_painting_repeat_floor") == true
+		_floor_material.set_shader_parameter(&"biome_edge_texture",
+			biome.floor_texture if repeat_floor else biome.surround_texture)
+	else:
+		_floor_material.set_shader_parameter(&"ground_painting", biome.surround_texture)
+		var rim: Texture2D = biome.rim_texture
+		if rim == null and not biome.resource_path.is_empty():
+			# Some exported resource conversions omit the rim property. Resolve its packed sibling.
+			var rim_path: String = biome.resource_path.get_basename() + "-terrain-rim.png"
+			if ResourceLoader.exists(rim_path):
+				rim = load(rim_path) as Texture2D
+		_floor_material.set_shader_parameter(&"biome_edge_texture", rim)
+		_floor_material.set_shader_parameter(&"has_biome_rim", rim != null)
+	_floor_material.set_shader_parameter(&"has_biome_surround", true)
+	_floor_material.set_shader_parameter(&"floor_light", biome.floor_light)
+	_floor_material.set_shader_parameter(&"edge_shadow", biome.edge_shadow)
+	_floor_material.set_shader_parameter(&"edge_light", biome.edge_light)
+	if session.door_cell != Session.NO_FRUIT:
+		var arrow := biome.exit_arrow if biome.exit_arrow != null else DEFAULT_EXIT_ARROW
+		_floor_material.set_shader_parameter(&"exit_arrow_mask", arrow)
+
+
+func _style_biome_portals() -> void:
+	if session.has_floor_vortices:
+		var glacier: bool = biome.glacier_floor_portals and get_meta(&"expanded_court", false)
+		_style_glacier_portals(glacier)
+		var surface := vortex_surface_override if vortex_surface_override != null else biome.vortex_surface
+		if glacier:
+			surface = null
+		_portals.use_art(biome.vortex_art)
+		_portals.use_rim(biome.vortex_rim if surface == null and not glacier else null)
+		var black_hole := surface != null and biome.vortex_black_hole
+		var split_amber_warp := black_hole and biome.vortex_amber_seals
+		_portals.use_surface(surface, _floor_material, black_hole, split_amber_warp)
+		if glacier:
+			_portals.blue.hide()
+			_portals.amber.hide()
+		var crown_lensing := black_hole and biome.vortex_crown_lensing
+		_floor_material.set_shader_parameter(&"vortex_crown_lensing", crown_lensing)
+		_floor_material.set_shader_parameter(&"vortex_ground_shade", biome.vortex_ground_shade if black_hole else 0.0)
+		_vortex_material.set_shader_parameter(&"vortex_crown_lensing", crown_lensing)
+		_floor_warp_material.set_shader_parameter(&"vortex_crown_lensing", crown_lensing)
+		_floor_material.set_shader_parameter(&"vortex_surface_curls",
+			not black_hole and (vortex_surface_override != null or biome.vortex_surface_curls))
+		var reach := BLACK_HOLE_WARP_REACH if black_hole else WARP_REACH
+		if black_hole and vortex_surface_override != null:
+			# Keep the wider idle lens within the campaign's narrow shelves.
+			reach = CAMPAIGN_BLACK_HOLE_WARP_REACH
+		_vortex_material.set_shader_parameter(&"vortex_reach", reach)
+		_floor_warp_material.set_shader_parameter(&"vortex_reach", reach)
+		_vortex_warp_reach = reach
+		_split_amber_warp = split_amber_warp
+		if _last_board_layout.has_area():
+			_layout_vortex_warp(_floor.size)
+
+
+func _style_glacier_portals(active: bool) -> void:
+	session.raised_floor_portals = active
+	if active and _glacier_portals == null:
+		_glacier_portals = GlacierPortals.new()
+		_glacier_portals.name = "GlacierPortals"
+		_portals.add_child(_glacier_portals)
+		_glacier_portals.place(_portals.blue.position, _portals.amber.position)
+		_glacier_portals.update_apertures(_floor_apertures)
+	elif not active and _glacier_portals != null:
+		_glacier_portals.hide()
+		_glacier_portals.queue_free()
+		_glacier_portals = null
+	snake.set_vortex_shadow_enabled(not active)
+	var forage_shadow := _forage_shadow.material as ShaderMaterial
+	if forage_shadow != null:
+		forage_shadow.set_shader_parameter(&"vortex_shadow_cell_size", 0.0 if active else Session.CELL_SIZE)
+
+
+func _refresh_exit_masks() -> void:
+	# The monument keeps its own silhouette while the shutter changes.
+	var frame := _court_exit.get_node("Door/Monument") as Sprite2D
+	var key := _court_exit.get_node("Key") as Sprite2D
+	var portal_frames: Array[Sprite2D] = []
+	if _glacier_portals != null:
+		portal_frames = _glacier_portals.frames
+	snake.set_fixed_prop_masks(key.texture, frame.texture, _depth_scenery, portal_frames)
+	var keyhole := _court_exit.get_node("Door/Keyhole") as Marker2D
+	snake.set_keyhole(_board.get_global_transform().affine_inverse() * keyhole.get_global_transform())
+	_set_prop_cover("door_frame", frame, session.door_ground().y)
 
 
 func _style_biome_exit(door: Node2D) -> void:
 	var frame := door.get_node("Monument") as Sprite2D
-	var frame_shadow := _door_shadow_projection.get_node("Monument") as Sprite2D
 	frame.texture = biome.exit_frame
-	frame_shadow.texture = biome.exit_shadow
-	_door_glow.use_biome_crest(biome.exit_glow)
-	var keyless := session.intro_level == Session.IntroLevel.FORAGE
+	frame.offset = biome.exit_frame_offset
+	(door.get_node("Keyhole") as Marker2D).position = biome.exit_keyhole_offset
+	(door.get_node("Glow/LockWarning") as Sprite2D).position = biome.exit_keyhole_offset
+	var crest := door.get_node("Glow/Crown") as Sprite2D
+	crest.offset = biome.exit_frame_offset
+	_door_glow.use_biome_crest(biome.exit_glow, biome.exit_key_warning, biome.exit_open_effect_strength)
+	_door_dust.modulate.a = biome.exit_open_effect_strength
+	var keyless := session.key_cell == Session.NO_FRUIT
 	_door_opening.texture = biome.keyless_shutter if keyless else biome.keyed_shutter
 	var locked_sprite := door.get_node("Locked") as Sprite2D
 	var open_sprite := door.get_node("Open") as Sprite2D
@@ -267,16 +467,19 @@ func _refresh_court_exit(delta := 0.0) -> void:
 		var key: Sprite2D = _court_exit.get_node("Key")
 		var locked: Sprite2D = _court_exit.get_node("Door/Locked")
 		var open: Sprite2D = _court_exit.get_node("Door/Open")
-		_door_opening.visible = session.is_door_opening()
-		key.visible = session.key_cell != Session.NO_FRUIT \
-			and not (session.has_key or session.door_open or _door_opening.visible)
-		locked.visible = not (session.door_open or _door_opening.visible)
-		open.visible = session.door_open
+		var opening := session.is_door_opening()
+		var use_biome_shutter := _painted_exit == null
+		_door_opening.visible = use_biome_shutter and opening
+		key.visible = session.has_ground_key()
+		locked.visible = use_biome_shutter and not (session.door_open or opening)
+		open.visible = use_biome_shutter and session.door_open
 		_set_prop_cover("key", key, Session.cell_center(session.key_cell).y)
 		# Use the registered cover even while the shutter is lifting.
 		var closed_cover := KEYLESS_CLOSED if session.intro_level == Session.IntroLevel.FORAGE else LOCKED_DOOR_COVER
+		if not session.pressure_plates.is_empty():
+			closed_cover = locked.texture
 		var cover := OPEN_DOOR_COVER if session.door_open else closed_cover
-		var door := _door_opening if _door_opening.visible else (open if session.door_open else locked)
+		var door := _door_opening if opening else (open if session.door_open else locked)
 		_set_prop_cover("door", door, session.door_ground().y, cover)
 		_animate_court_exit(delta)
 
@@ -294,11 +497,45 @@ func _animate_court_exit(delta: float) -> void:
 		session.has_key or session.is_door_opening(), _mist_time, delta)
 	if _door_opening.visible:
 		var frame_count := _door_opening.hframes * _door_opening.vframes
-		# The keyless shutter skips the lock jiggle and keeps the same shadow frames.
-		var first := 4 if session.intro_level == Session.IntroLevel.FORAGE else 0
+		# The keyless door starts with the first opening cel.
+		var first := 4 if session.key_cell == Session.NO_FRUIT else 0
 		_door_opening.frame = mini(first + floori(lift * (frame_count - first)), frame_count - 1)
-	_shutter_shadow.visible = not session.door_open
-	_shutter_shadow.frame = _door_opening.frame if _door_opening.visible else 0
+
+
+func _refresh_exit_cues(delta: float) -> void:
+	if session.door_cell == Session.NO_FRUIT:
+		return
+	var key_releases_exit := session.key_cell != Session.NO_FRUIT \
+		and (session.has_key or session.is_door_opening())
+	var exit_ready := (session.door_open or key_releases_exit) \
+		and session.phase in [Session.Phase.RUNNING, Session.Phase.PAUSED, Session.Phase.EXITING]
+	if not exit_ready:
+		_exit_light_elapsed = -1.0
+	elif _exit_light_elapsed < 0.0:
+		_exit_light_elapsed = 0.0
+	elif session.phase != Session.Phase.PAUSED:
+		_exit_light_elapsed = minf(_exit_light_elapsed + delta, EXIT_LIGHT_FADE_SECONDS)
+	var light_strength := smoothstep(0.0, EXIT_LIGHT_FADE_SECONDS, _exit_light_elapsed)
+	_floor_material.set_shader_parameter(&"exit_light_strength", light_strength)
+	if _exit_sill_material != null:
+		_exit_sill_material.set_shader_parameter(&"exit_light_strength", light_strength)
+	var show_arrow := exit_ready and exit_floor_arrow
+	_floor_material.set_shader_parameter(&"show_exit_arrow", show_arrow)
+	if not show_arrow:
+		_exit_arrow_time = 0.0
+		return
+	var progress := _exit_arrow_time / EXIT_ARROW_PERIOD
+	var approach := Session.cell_center(session.door_cell + Vector2i.DOWN)
+	var travel := 0.5 - 0.5 * cos(TAU * progress)
+	var offset := roundf(lerpf(8.0, -4.0, travel) * 0.5) * 2.0
+	_floor_material.set_shader_parameter(&"exit_arrow_center", approach + Vector2.DOWN * offset)
+	if session.phase != Session.Phase.PAUSED:
+		_exit_arrow_time = fposmod(_exit_arrow_time + delta, EXIT_ARROW_PERIOD)
+
+
+func _refresh_painted_exit() -> void:
+	if _painted_exit != null:
+		_painted_exit.frame = roundi(session.door_opening_progress() * (_painted_exit.hframes - 1))
 
 
 func _set_prop_cover(prop: String, sprite: Sprite2D, ground_y: float, cover: Texture2D = null) -> void:
@@ -313,7 +550,7 @@ func _set_prop_cover(prop: String, sprite: Sprite2D, ground_y: float, cover: Tex
 		sampling = uv * relative.affine_inverse()
 	snake.set_prop_cover(prop, sprite, bounds, ground_y, cover, sampling)
 	if prop == "forage" and _upright_art != null:
-		var behind := sprite.visible and ground_y < _portals.blue.position.y
+		var behind: bool = sprite.visible and ground_y < _upright_art.blue.position.y
 		var arch_index := _upright_art.get_index()
 		var forage_index := sprite.get_parent().get_index()
 		var flecks_index := _forage_flecks.get_index()
@@ -325,11 +562,13 @@ func _set_prop_cover(prop: String, sprite: Sprite2D, ground_y: float, cover: Tex
 
 
 func _advance_exit_aperture(delta: float) -> void:
-	if not session.has_portals or (not upright_portals and session.bidirectional_vortices):
+	if not session.has_portals or (not upright_portals
+			and (session.bidirectional_vortices or _portals.has_painted_surface())):
 		return
 	var target := 1.0
-	if not session.portal_crossing_pending():
-		var center := _portals.amber.position
+	if not session.crossing_pending(upright_portals):
+		var exit_cell := session.amber_pool if upright_portals else session.amber_vortex
+		var center := Session.cell_center(exit_cell)
 		var tail := session.tail_station()
 		var head := session.head_station()
 		var samples := maxi(1, ceili((head - tail) / (Session.CELL_SIZE * 0.25)))
@@ -342,6 +581,55 @@ func _advance_exit_aperture(delta: float) -> void:
 	_set_exit_aperture(move_toward(_exit_aperture, target, delta / PORTAL_EXIT_APERTURE_SECONDS))
 
 
+func _advance_floor_apertures(delta: float) -> void:
+	if not _portals.has_painted_surface() and _glacier_portals == null:
+		return
+	var amber_seals := vortex_surface_override == null and biome != null and biome.vortex_amber_seals
+	var target := Vector2.ZERO
+	if session.phase == Session.Phase.RUNNING and session.crossing_pending(false):
+		# Both mouths stay open through emergence and tail clearance.
+		target = Vector2.ONE
+	elif session.phase == Session.Phase.RUNNING:
+		var head := session.point_at(session.head_station())
+		target.x = float(_floor_vortex_near(head, _portals.blue.position, _floor_apertures.x))
+		if session.bidirectional_vortices:
+			if amber_seals:
+				target.y = float(session.portal_approach_field().y > 0.0)
+			else:
+				target.y = float(_floor_vortex_near(head, _portals.amber.position, _floor_apertures.y))
+	var travel := delta / FLOOR_VORTEX_OPEN_SECONDS
+	var amber_travel := delta / FLOOR_VORTEX_SEAL_SECONDS if amber_seals and target.y == 0.0 else travel
+	_set_floor_apertures(Vector2(
+		move_toward(_floor_apertures.x, target.x, travel),
+		move_toward(_floor_apertures.y, target.y, amber_travel),
+	))
+
+
+func _floor_vortex_near(head: Vector2, center: Vector2, aperture: float) -> bool:
+	var offset := center - head
+	if aperture > 0.0:
+		return offset.length_squared() <= FLOOR_VORTEX_HOLD_REACH * FLOOR_VORTEX_HOLD_REACH
+	return offset.length_squared() <= FLOOR_VORTEX_OPEN_REACH * FLOOR_VORTEX_OPEN_REACH \
+		and offset.dot(Vector2(session.heading)) > 0.0
+
+
+func _set_floor_apertures(apertures: Vector2) -> void:
+	if _floor_apertures == apertures and session.floor_entry_aperture == apertures.x \
+			and session.floor_exit_aperture == apertures.y:
+		return
+	_floor_apertures = apertures
+	session.floor_entry_aperture = apertures.x
+	session.floor_exit_aperture = apertures.y
+	_portals.set_entry_aperture(apertures.x)
+	_portals.set_exit_aperture(apertures.y)
+	if _glacier_portals != null:
+		_glacier_portals.update_apertures(apertures)
+	_refresh_floor_warp_visibility()
+	snake.set_vortex_shadow_aperture(apertures.y, apertures.x)
+	_forage_shadow.material.set_shader_parameter(&"vortex_shadow_entry_aperture", apertures.x)
+	_forage_shadow.material.set_shader_parameter(&"vortex_shadow_exit_aperture", apertures.y)
+
+
 func _set_exit_aperture(aperture: float) -> void:
 	if _exit_aperture == aperture:
 		return
@@ -349,11 +637,18 @@ func _set_exit_aperture(aperture: float) -> void:
 	if _upright_art == null:
 		session.floor_exit_aperture = aperture
 		_portals.set_exit_aperture(aperture)
+		snake.set_vortex_shadow_aperture(aperture)
+		_forage_shadow.material.set_shader_parameter(&"vortex_shadow_exit_aperture", aperture)
 		return
 	_upright_art.set_amber_aperture(aperture)
 	_floor_material.set_shader_parameter(&"refraction_exit_aperture", aperture)
 	snake.update_upright_exit_cover(_upright_art.amber, _upright_art.amber_has_depth(),
 		_upright_art.amber_next, _upright_art.amber_blend)
+
+
+func _on_viewport_size_changed() -> void:
+	if is_inside_tree():
+		_layout_view()
 
 
 func _layout_view() -> void:
@@ -370,8 +665,16 @@ func _layout_view() -> void:
 	_levels.position = Vector2((view_size.x - _levels.size.x) * 0.5, HUD_MARGIN * 0.5).round()
 	_score.position = Vector2(view_size.x - HUD_MARGIN - _score.size.x, HUD_MARGIN + 1.0)
 	_fps.position = Vector2(view_size.x - HUD_MARGIN - _fps.size.x, _score.position.y + _score.size.y + 2.0)
+	var portrait := view_size.y > view_size.x
+	var minimap_max := Vector2(332.0, 144.0) if portrait else Vector2(204.0, 92.0)
+	minimap_max.x = minf(view_size.x * (0.32 if portrait else 0.24), minimap_max.x)
+	_minimap.fit(minimap_max)
+	var fps_height := _fps.get_theme_font(&"font").get_height(_fps.get_theme_font_size(&"font_size"))
+	_minimap.position = Vector2(view_size.x - HUD_MARGIN - _minimap.size.x, _fps.position.y + fps_height + 7.0)
 	_status.position = Vector2(HUD_MARGIN, view_size.y - HUD_MARGIN - _status.get_minimum_size().y)
 	_objective.position = _status.position + Vector2(23.0, -27.0)
+	if not session.pressure_plates.is_empty():
+		_objective.position = $Version.position + Vector2(0.0, $Version.size.y + 8.0)
 	_layout_result()
 
 	_layout_joystick(view_size, gutter)
@@ -387,15 +690,79 @@ func _position_board() -> void:
 		# Keep the corridor vertically centered whenever its full height fits.
 		var travel := (Vector2(CAMERA_EDGE_PADDING, 0.0) - centered).max(Vector2.ZERO)
 		offset = (view_size * 0.5 - session.camera_focus()).clamp(centered - travel, centered + travel)
-	_board.position = offset.floor()
+	var board_layout := Rect2(offset.floor(), view_size)
+	if _last_board_layout == board_layout:
+		return
+	_last_board_layout = board_layout
+	_board.position = board_layout.position
+	_minimap.set_camera_rect(Rect2(-_board.position, view_size))
+	if session.has_floor_vortices:
+		_layout_vortex_warp(view_size)
 	var uv_origin := _board.position / view_size
 	var uv_size := _board.size / view_size
 	_floor_material.set_shader_parameter(&"board_uv_rect", Vector4(uv_origin.x, uv_origin.y, uv_size.x, uv_size.y))
 
 
+func _layout_vortex_warp(view_size: Vector2) -> void:
+	if _glacier_portals != null:
+		_vortex_warp.hide()
+		_vortex_copy.hide()
+		_floor_warp_layer.hide()
+		return
+	var view := Rect2(Vector2.ZERO, view_size)
+	var draw_rect := Rect2()
+	var copy_rect := Rect2()
+	var draw_radius := ceilf(_vortex_warp_reach * Session.CELL_SIZE)
+	if _split_amber_warp:
+		var amber_center := _board.position + Session.cell_center(session.amber_vortex)
+		var amber_bounds := Rect2(amber_center, Vector2.ZERO).grow(draw_radius)
+		var amber_draw := amber_bounds.intersection(view)
+		_floor_warp.position = amber_draw.position
+		_floor_warp.size = amber_draw.size
+		_floor_warp_copy.rect = amber_bounds.grow(WARP_COPY_PADDING).intersection(view)
+		_floor_warp_material.set_shader_parameter(&"board_origin", _board.position)
+		_floor_warp_material.set_shader_parameter(&"warp_rect",
+			Vector4(amber_draw.position.x, amber_draw.position.y, amber_draw.size.x, amber_draw.size.y))
+	_refresh_floor_warp_visibility()
+	for vortex: Vector2i in [session.blue_vortex, session.amber_vortex]:
+		var center := _board.position + Session.cell_center(vortex)
+		var bounds := Rect2(center, Vector2.ZERO).grow(draw_radius)
+		var visible_bounds := bounds.intersection(view)
+		if not visible_bounds.has_area():
+			continue
+		var sample_bounds := bounds.grow(WARP_COPY_PADDING).intersection(view)
+		draw_rect = draw_rect.merge(visible_bounds) if draw_rect.has_area() else visible_bounds
+		copy_rect = copy_rect.merge(sample_bounds) if copy_rect.has_area() else sample_bounds
+	_vortex_copy.visible = draw_rect.has_area()
+	_vortex_warp.visible = _vortex_copy.visible
+	_vortex_material.set_shader_parameter(&"board_origin", _board.position)
+	if not _vortex_warp.visible:
+		return
+	_vortex_copy.rect = copy_rect
+	_vortex_warp.position = draw_rect.position
+	_vortex_warp.size = draw_rect.size
+	_vortex_material.set_shader_parameter(&"warp_rect",
+		Vector4(draw_rect.position.x, draw_rect.position.y, draw_rect.size.x, draw_rect.size.y))
+
+
+func _refresh_floor_warp_visibility() -> void:
+	_floor_warp_layer.visible = (_split_amber_warp and _floor_apertures.y < 1.0
+		and _floor_warp.get_rect().has_area())
+
+
 func _refresh_objective() -> void:
-	_objective.visible = vortex_level and session.phase in [Session.Phase.READY, Session.Phase.RUNNING, Session.Phase.PAUSED]
+	var pressure_puzzle := not session.pressure_plates.is_empty()
+	_objective.visible = (vortex_level or pressure_puzzle) \
+		and session.phase in [Session.Phase.READY, Session.Phase.RUNNING, Session.Phase.PAUSED]
 	if not _objective.visible:
+		return
+	if pressure_puzzle:
+		if session.door_open or session.is_door_opening():
+			_objective.text = "Enter the exit"
+		elif session.score >= session.map_forage_count():
+			_objective.text = "Hold all three plates at once"
+		else:
+			_objective.text = "Eat to grow, then hold all three plates"
 		return
 	var head := session.point_at(session.head_station())
 	var target := session.blue_pool
@@ -414,6 +781,8 @@ func _refresh_objective() -> void:
 
 
 func _draw_objective_arrow() -> void:
+	if not vortex_level:
+		return
 	var center := Vector2(-13.0, _objective.size.y * 0.5)
 	var arrow := PackedVector2Array([Vector2(-7, 0), Vector2(7, 0), Vector2(1, -5),
 		Vector2(7, 0), Vector2(1, 5)])
@@ -506,23 +875,56 @@ func _notification(what: int) -> void:
 	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
 		_held_steering_keys.clear()
 		_reset_joystick_hint()
+		if _frame_budget != null:
+			_frame_budget.reset()
 	elif what == NOTIFICATION_TRANSLATION_CHANGED and _run_result.visible:
 		_refresh_status()
 
 
 func _process(_delta: float) -> void:
+	if _snake_pose_pending:
+		_update_snake_pose()
 	var fps := roundi(Engine.get_frames_per_second())
 	if fps != _displayed_fps:
 		_displayed_fps = fps
 		_fps.text = tr("%d FPS") % fps
 
 
+func _sample_frame_budget() -> void:
+	if not get_window().has_focus():
+		_frame_budget.reset()
+		return
+	var moving := session.phase == Session.Phase.RUNNING or session.phase == Session.Phase.EXITING
+	var result := _frame_budget.sample(Time.get_ticks_usec(), moving)
+	if result.is_empty():
+		return
+	result["scene"] = scene_file_path.get_file().get_basename()
+	result["viewport"] = str(Vector2i(get_viewport_rect().size))
+	result["mobile_web"] = _mobile_web
+	result["low_power"] = _low_power
+	var report := JSON.stringify(result)
+	print("Foxtrot frame budget: ", report)
+	if OS.has_feature("web"):
+		JavaScriptBridge.get_interface("window").foxtrotFrameBudget = report
+
+
 func _physics_process(delta: float) -> void:
-	step(delta)
+	step(delta, true)
 
 
-func step(delta: float) -> void:
+func _update_snake_pose(defer_pose := false) -> void:
+	_snake_pose_pending = defer_pose
+	if not defer_pose:
+		snake.render_pose()
+		_minimap.queue_redraw()
+
+
+func step(delta: float, defer_pose := false) -> void:
 	var last_phase := session.phase
+	var playing := last_phase == Session.Phase.READY or last_phase == Session.Phase.RUNNING
+	if (playing and (not _low_power or vortex_level)) or (vortex_level and last_phase == Session.Phase.EXITING):
+		_mist_time += delta
+		_floor_material.set_shader_parameter(&"mist_time", _mist_time)
 	if last_phase != Session.Phase.PAUSED:
 		_pickup_effects.advance(delta)
 		_forage_reactions.advance(delta)
@@ -533,9 +935,14 @@ func step(delta: float) -> void:
 			_animate_court_exit(delta)
 	if last_phase == Session.Phase.EXITING:
 		session.advance(delta)
+		_advance_floor_apertures(delta)
+		_refresh_exit_cues(delta)
+		_refresh_pressure_plates()
+		if _map_ambience != null:
+			_map_ambience.advance(delta, session.point_at(session.head_station()))
 		if _court_exit != null:
 			_animate_court_exit(delta)
-		snake.render_pose()
+		_update_snake_pose(defer_pose)
 		if session.phase == Session.Phase.WON:
 			_refresh_status()
 		return
@@ -543,16 +950,17 @@ func step(delta: float) -> void:
 		_victory_shade.modulate.a = move_toward(_victory_shade.modulate.a, 1.0, delta / LossFade.FADE_SECONDS)
 		if snake.is_eating():
 			snake.advance_face(delta)
-			snake.render_pose()
-	if last_phase != Session.Phase.READY and last_phase != Session.Phase.RUNNING:
+			_update_snake_pose(defer_pose)
+	if not playing:
 		# Finish an interrupted transition. Pausing a floor crossing holds its currents.
 		var finish_transition := upright_portals or last_phase != Session.Phase.PAUSED
 		if finish_transition and _exit_aperture > 0.0 and _exit_aperture < 1.0:
 			_advance_exit_aperture(delta)
+		if last_phase != Session.Phase.PAUSED and _floor_apertures != Vector2.ZERO:
+			_advance_floor_apertures(delta)
 		return
-	_mist_time += delta
-	_floor_material.set_shader_parameter(&"mist_time", _mist_time)
-	_ambience.advance(delta)
+	if not _low_power and _ambience.visible:
+		_ambience.advance(delta)
 	snake.advance_face(delta)
 
 	var had_key := session.has_key
@@ -569,6 +977,9 @@ func step(delta: float) -> void:
 	if last_phase == Session.Phase.RUNNING:
 		var previous_tail := session.tail_station()
 		session.advance(delta)
+		_refresh_exit_cues(delta)
+		_refresh_pressure_plates()
+		_refresh_painted_exit()
 		if not had_key and session.has_key:
 			snake.lift_key()
 		if had_key != session.has_key or was_door_open != session.door_open \
@@ -580,20 +991,27 @@ func step(delta: float) -> void:
 			_position_board()
 			_refresh_objective()
 		_advance_exit_aperture(delta)
+		_advance_floor_apertures(delta)
 		_motion_effects.track_tail(previous_tail)
 		if session.phase in [Session.Phase.LOST, Session.Phase.EXITING]:
 			snake.reset_face()
 		if session.phase != Session.Phase.RUNNING:
 			_joystick.release()
-		snake.render_pose()
+		# A loss needs the final pose immediately to build its focus mask.
+		_update_snake_pose(defer_pose and session.phase != Session.Phase.LOST)
 		if session.phase == Session.Phase.LOST:
 			_loss_fade.begin(snake.loss_focus_path(), _board.position)
 			_motion_effects.impact(session.collision_point(), session.collision_direction(),
 				session.collision != Session.Collision.TAIL)
+	if _map_ambience != null:
+		_map_ambience.advance(delta, session.point_at(session.head_station()))
 	if _upright_art != null:
-		_upright_art.animate(session.portal_contacts(), session.upright_crossing_pulse(),
+		_upright_art.animate(session.portal_contacts(true), session.upright_crossing_pulse(),
 			session.upright_reflection_progress())
-	elif session.has_portals:
+	if _glacier_portals != null:
+		_glacier_portals.animate(delta, session.portal_contacts(), session.portal_approach_field(),
+			session.portal_outflow_is_blue())
+	elif session.has_floor_vortices:
 		_portals.animate(delta, session.portal_contacts(), session.portal_approach_field(),
 			session.portal_outflow_is_blue())
 	var forage_changed := last_forage_index != session.forage_index() or last_fruit != session.fruit \
@@ -601,7 +1019,7 @@ func step(delta: float) -> void:
 	if forage_changed:
 		_forage_time = 0.0
 	if last_score != session.score or last_phase != session.phase or had_key != session.has_key \
-			or was_door_open != session.door_open \
+			or was_door_open != session.door_open or was_door_opening != session.is_door_opening() \
 			or (session.intro_level == Session.IntroLevel.PORTAL
 				and last_head.x < session.chasm.x and session.cells[0].x >= session.chasm.y):
 		_refresh_status()
@@ -664,13 +1082,26 @@ func _on_pointer_started() -> void:
 
 func _restart() -> void:
 	session.reset()
+	_refresh_exit_cues(0.0)
+	_refresh_pressure_plates()
+	_refresh_painted_exit()
+	if session.uses_placed_food():
+		_layout_placed_food()
+	if _map_ambience != null:
+		_map_ambience.restart(session.point_at(session.head_station()))
 	if vortex_level:
+		_mist_time = 0.0
+		_floor_material.set_shader_parameter(&"mist_time", _mist_time)
 		_position_board()
 	_set_exit_aperture(1.0)
+	if _portals.has_painted_surface() or _glacier_portals != null:
+		_set_floor_apertures(Vector2.ZERO)
+	if _glacier_portals != null:
+		_glacier_portals.reset_flow()
 	if _upright_art != null:
 		_upright_art.animate(Vector2.ZERO)
-	elif session.has_portals:
-		_portals.animate(0.0)
+	if session.has_floor_vortices:
+		_portals.reset_flow()
 	if _door_glow != null:
 		_door_glow.reset_approach()
 	_refresh_court_exit()
@@ -681,7 +1112,7 @@ func _restart() -> void:
 	_motion_effects.reset()
 	snake.reset_face()
 	_forage_time = 0.0
-	snake.render_pose()
+	_update_snake_pose()
 	_refresh_forage()
 	_refresh_status()
 
@@ -689,24 +1120,24 @@ func _restart() -> void:
 func _steer(direction: Vector2i) -> void:
 	var previous_phase := session.phase
 	if session.steer(direction) or session.phase != previous_phase:
-		snake.render_pose()
+		_update_snake_pose()
 	_refresh_status()
 
 
 func _on_forage_collected(cell: Vector2i, direction: Vector2i, item: int) -> void:
 	snake.start_bite()
-	_pickup_effects.play(Session.cell_center(cell), Vector2(direction), item)
+	_pickup_effects.play(_forage_draw_center(cell, item), Vector2(direction), item)
 
 
 func _on_forage_disturbed(cell: Vector2i, direction: Vector2i, item: int) -> void:
-	_forage_reactions.play(cell, direction, item, item >= Session.INSECT_FIRST)
+	_forage_reactions.play(cell, _forage_draw_center(cell, item), direction, item)
 
 
 func _setup_forage_clip() -> void:
-	if upright_portals or not session.has_portals:
+	if not session.has_floor_vortices:
 		return
-	var blue := Session.cell_center(session.blue_pool)
-	var amber := Session.cell_center(session.amber_pool)
+	var blue := Session.cell_center(session.blue_vortex)
+	var amber := Session.cell_center(session.amber_vortex)
 	var centers := Vector4(blue.x, blue.y, amber.x, amber.y)
 	var outline := _forage.get_parent() as CanvasGroup
 	var ink := (outline.material as ShaderMaterial).duplicate() as ShaderMaterial
@@ -720,6 +1151,8 @@ func _setup_forage_clip() -> void:
 		material.set_shader_parameter("forage_portal_centers", centers)
 		material.set_shader_parameter("forage_portal_half_cell", Session.CELL_SIZE * 0.5)
 		sprite.material = material
+	_forage_shadow.material.set_shader_parameter(&"vortex_shadow_cell_size",
+		0.0 if _glacier_portals != null else Session.CELL_SIZE)
 
 
 func _stretch_prop(at: Vector2) -> Transform2D:
@@ -729,18 +1162,22 @@ func _stretch_prop(at: Vector2) -> Transform2D:
 
 
 func _refresh_forage() -> void:
-	if session.intro_level == Session.IntroLevel.FORAGE:
+	if session.uses_placed_food():
 		_refresh_placed_food()
 		return
 	_forage.visible = session.allows_forage(session.fruit)
 	_forage_shadow.visible = _forage.visible
 	_forage_flecks.visible = _forage.visible and _forage_time < ENTRANCE_SECONDS
-	var center := Session.cell_center(session.fruit).round()
+	var cell_center := Session.cell_center(session.fruit)
+	var center := _forage_draw_center(session.fruit, session.forage_type).round()
 	_sort_door_and_forage(_forage.visible and center.y < session.door_ground().y)
+	if _depth_scenery != null:
+		_sort_scenery_and_forage(center.y)
 	if not _forage.visible:
 		_set_prop_cover("forage", _forage, 0.0)
 		return
-	_forage.transform = _stretch_prop(center)
+	_forage.transform = _stretch_prop(cell_center.round())
+	_forage.position = center
 	if _forage_flecks.visible:
 		var item := session.forage_type
 		var frame := mini(floori(_forage_time * ENTRANCE_FRAMES / ENTRANCE_SECONDS), ENTRANCE_FRAMES - 1)
@@ -756,13 +1193,25 @@ func _refresh_forage() -> void:
 	_forage_shadow.transform = _forage.transform
 	_forage_shadow.position = center + GroundShadow.DIRECTION * GroundShadow.PROP_DROP
 	_forage_shadow.region_rect = _forage.region_rect
-	if session.has_portals and not upright_portals:
+	if session.has_floor_vortices:
 		for sprite: Sprite2D in [_forage, _forage_shadow, _forage_flecks]:
 			var pose := sprite.transform
 			var material := sprite.material as ShaderMaterial
 			material.set_shader_parameter("sprite_origin", pose.origin)
 			material.set_shader_parameter("sprite_basis", Vector4(pose.x.x, pose.x.y, pose.y.x, pose.y.y))
 	_set_prop_cover("forage", _forage, _forage.position.y)
+
+
+func _sort_scenery_and_forage(ground_y: float) -> void:
+	# The lintel stays below Charlie's mesh, whose sections test depth separately.
+	var scenery_index := _depth_scenery.get_index()
+	var shadow_index := _forage_shadow.get_index()
+	var flecks_index := _forage_flecks.get_index()
+	var behind := ground_y < float(_depth_scenery.get_meta(&"ground_y"))
+	var target := flecks_index + int(scenery_index > flecks_index) if behind \
+		else shadow_index - int(scenery_index < shadow_index)
+	if scenery_index != target:
+		_board.move_child(_depth_scenery, target)
 
 
 func _sort_door_and_forage(forage_behind_door: bool) -> void:
@@ -781,34 +1230,54 @@ func _setup_placed_food() -> void:
 	_forage.hide()
 	_forage_shadow.hide()
 	_forage_flecks.hide()
-	var tile_centers := PackedVector2Array()
-	for cell: Vector2i in Session.FIRST_BITES_FOOD:
-		var center := Session.cell_center(cell)
-		tile_centers.append(center / Session.CELL_SIZE)
-		var item: int = Session.FIRST_BITES_FOOD[cell]
+	for item: int in session.placed_forage.values():
 		var sprite := _forage.duplicate() as Sprite2D
 		sprite.texture = FORAGE
-		sprite.position = center
 		sprite.region_rect = Rect2(_food_cel(item) * FORAGE_CEL, FORAGE_CEL)
 		_forage.add_sibling(sprite)
-		_placed_food[cell] = sprite
+		_placed_food[item] = sprite
 		var shadow := _forage_shadow.duplicate() as Sprite2D
 		shadow.texture = FORAGE_SHADOWS
-		shadow.position = center + GroundShadow.DIRECTION * GroundShadow.PROP_DROP
 		shadow.region_rect = sprite.region_rect
 		_forage_shadow.add_sibling(shadow)
-		_placed_food_shadows[cell] = shadow
-	_floor_material.set_shader_parameter("food_tile_centers", tile_centers)
-	_floor_material.set_shader_parameter("show_food_tiles", true)
+		_placed_food_shadows[item] = shadow
+	_layout_placed_food()
+	_floor_material.set_shader_parameter(&"show_forage_stones", session.intro_level == Session.IntroLevel.FORAGE)
+
+
+func _layout_placed_food() -> void:
+	for cell: Vector2i in session.placed_forage:
+		var item := session.placed_forage[cell]
+		var center := _forage_draw_center(cell, item)
+		_placed_food[item].position = center
+		_placed_food_shadows[item].position = center + GroundShadow.DIRECTION * GroundShadow.PROP_DROP
+	if session.intro_level == Session.IntroLevel.FORAGE:
+		var stones := PackedVector3Array()
+		for cell: Vector2i in session.forage_altars:
+			var tile := Session.cell_center(cell) / Session.CELL_SIZE
+			stones.append(Vector3(tile.x, tile.y, session.forage_altars[cell]))
+		_floor_material.set_shader_parameter(&"forage_stones", stones)
+
+
+func _forage_draw_center(cell: Vector2i, item: int) -> Vector2:
+	var center := Session.cell_center(cell)
+	if session.forage_altars.has(cell):
+		center.y -= Session.FORAGE_ALTAR_RISE
+	if item == Session.Forage.Item.MOREL:
+		center.y -= MOREL_DRAW_LIFT
+	return center
 
 
 func _refresh_placed_food() -> void:
 	var placements := PackedVector3Array()
-	for cell: Vector2i in _placed_food:
-		var item := session.placed_forage.get(cell, -1) as int
-		var sprite := _placed_food[cell]
-		sprite.visible = item >= 0
-		_placed_food_shadows[cell].visible = sprite.visible
+	for item: int in _placed_food:
+		_placed_food[item].hide()
+		_placed_food_shadows[item].hide()
+	for cell: Vector2i in session.placed_forage:
+		var item := session.placed_forage[cell]
+		var sprite := _placed_food[item]
+		sprite.show()
+		_placed_food_shadows[item].show()
 		placements.append(Vector3(sprite.position.x, sprite.position.y, item))
 	snake.set_placed_forage_cover(FORAGE, Vector2(FORAGE_CEL), placements)
 
@@ -818,15 +1287,26 @@ static func _food_cel(item: int) -> Vector2i:
 	return Vector2i(item % 4, item / 4)
 
 
+static func forage_idle_cel(item: int) -> Vector2i:
+	if Session.Forage.is_insect(item):
+		return Vector2i(INSECT_POSES[item - Session.INSECT_FIRST][0], 3 + item - Session.INSECT_FIRST)
+	return _food_cel(item if item < Session.INSECT_FIRST else item + EXTRA_FOOD_IDLE_OFFSET)
+
+
 func _forage_frame() -> Vector2i:
 	var item := session.forage_type
-	if item < Session.INSECT_FIRST:
-		return _food_cel(item)
+	if not Session.Forage.is_insect(item):
+		return forage_idle_cel(item)
 	var poses: Array = INSECT_POSES[item - Session.INSECT_FIRST]
 	var idle_time := maxf(0.0, _forage_time - ENTRANCE_SECONDS)
 	var frame := floori(idle_time / INSECT_POSE_SECONDS) % (poses.size() + INSECT_REST_FRAMES)
 	var pose: int = poses[frame] if frame < poses.size() else poses[0]
 	return Vector2i(pose, 3 + item - Session.INSECT_FIRST)
+
+
+func _refresh_pressure_plates() -> void:
+	for index in _pressure_plate_sprites.size():
+		_pressure_plate_sprites[index].frame = int(session.is_pressure_plate_pressed(session.pressure_plates[index]))
 
 
 func _refresh_status() -> void:
@@ -839,6 +1319,7 @@ func _refresh_status() -> void:
 		_victory_shade.visible = won
 	var finished := won or session.phase == Session.Phase.LOST
 	_run_result.visible = finished
+	_minimap.visible = not finished and session.phase != Session.Phase.EXITING
 	_status.visible = not finished
 	var show_next := won and _next_level_index >= 0
 	if _next_level.visible != show_next:
@@ -860,6 +1341,8 @@ func _refresh_status() -> void:
 				Session.Collision.LOCKED_EXIT:
 					reason = "Eat three pieces of food to open the exit" if session.intro_level == Session.IntroLevel.FORAGE \
 						else "Find the key to open the exit"
+					if not session.pressure_plates.is_empty():
+						reason = "Hold all three plates at once to open the exit"
 				Session.Collision.EXIT_FRAME:
 					reason = "Hit the door frame"
 			_show_result("Game Over", GAME_OVER_TITLE, GAME_OVER_TITLE_FR, reason)
@@ -869,6 +1352,7 @@ func _refresh_status() -> void:
 			var goal := "Reached the exit" if session.door_cell != Session.NO_FRUIT else "Board filled"
 			_show_result("You Win", YOU_WIN_TITLE, YOU_WIN_TITLE_FR, goal)
 	if not vortex_level and session.door_cell != Session.NO_FRUIT \
+			and session.pressure_plates.is_empty() \
 			and session.phase in [Session.Phase.READY, Session.Phase.RUNNING]:
 		var objective := "Collect the key and reach the exit"
 		if session.door_open or session.is_door_opening():

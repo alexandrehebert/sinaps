@@ -8,9 +8,16 @@ const PLAYER_SCENE := "res://game/sluice/play/sluice_first_bites.tscn"
 const KEY_LEVEL := "res://game/sluice/play/sluice_key_level.tscn"
 const PORTAL_LEVEL := "res://game/sluice/play/sluice_portal_crossing.tscn"
 const VORTEX_RIFF := "res://game/sluice/play/sluice_vortex_pass.tscn"
-const LEVELS := [PLAYER_SCENE, KEY_LEVEL, PORTAL_LEVEL, VORTEX_RIFF]
+const SWITCHYARD := "res://game/sluice/play/sluice_switchyard.tscn"
+const TIDEBREAK := "res://game/sluice/play/sluice_tidebreak.tscn"
+const CANOPY_BENDS := "res://game/sluice/play/sluice_canopy_bends.tscn"
+const JADE_GALLERIES := "res://game/sluice/play/sluice_jade_galleries.tscn"
+const THREEFOLD_GATE := "res://game/sluice/play/sluice_threefold_gate_forest.tscn"
+const FOREST_LEVELS := [PLAYER_SCENE, KEY_LEVEL, PORTAL_LEVEL, VORTEX_RIFF, THREEFOLD_GATE]
+const LEVELS := FOREST_LEVELS
 const LEVEL_SELECTION := &"foxtrot_selected_level"
 const LARGE_MAP := "res://debug/sluice/sluice_large_map.tscn"
+const BIOME_COURT := "res://game/sluice/play/sluice_game.tscn"
 const DEBUG := "res://debug/sluice/sluice_debug.tscn"
 const REFERENCE_BOARD := "res://debug/sluice/sluice_reference_board.gd"
 const ROUTE_META := &"foxtrot_debug_route"
@@ -42,6 +49,8 @@ static func next_level_index(scene_path: String) -> int:
 
 
 static func open_level(tree: SceneTree, index: int) -> void:
+	if index < 0 or index >= LEVELS.size():
+		return
 	tree.set_meta(LEVEL_SELECTION, index)
 	tree.change_scene_to_file.call_deferred(LEVELS[index])
 
@@ -76,6 +85,11 @@ static func open_game(tree: SceneTree, debug_route: Routes.Id) -> void:
 static func open_large_map(tree: SceneTree, debug_route: Routes.Id) -> void:
 	tree.set_meta(ROUTE_META, debug_route)
 	_open_game_window(tree, LARGE_MAP)
+
+
+static func open_biome_court(tree: SceneTree, debug_route: Routes.Id) -> void:
+	tree.set_meta(ROUTE_META, debug_route)
+	_open_game_window(tree, BIOME_COURT)
 
 
 static func open_demo(tree: SceneTree, route: Routes.Id) -> void:

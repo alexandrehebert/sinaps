@@ -24,7 +24,9 @@ func _run() -> void:
 		quit(1)
 		return
 	await scene_changed
-	if main == SceneFlow.DEBUG:
+	if current_scene.scene_file_path == "res://debug/sluice/debug_startup.tscn":
+		await scene_changed
+	if current_scene.scene_file_path == SceneFlow.DEBUG:
 		# The Debug button waits for a rendered preview. Use its scene
 		# transition directly when running without a renderer.
 		await process_frame
@@ -53,15 +55,18 @@ func _run() -> void:
 	var cel := game.FORAGE_CEL
 	var entrance_tick := game.ENTRANCE_SECONDS / game.ENTRANCE_FRAMES
 
-	_check_spawn_types(session)
+	_check_spawn_types()
 	_check_door_depth(game)
 	for item in Session.FORAGE_TYPE_COUNT:
 		game._restart()
 		session.forage_type = item
 		game._refresh_forage()
+		var center := Session.cell_center(session.fruit)
+		if item == Session.Forage.Item.MOREL:
+			center.y -= 16.0
 		for frame in game.ENTRANCE_FRAMES:
 			_check(body.visible and body.texture == game.FORAGE_ENTRANCES
-				and body.region_rect == Rect2(Vector2i(frame, item) * cel, cel),
+				and body.region_rect == Rect2(Vector2i(frame, item) * cel, cel) and body.position == center,
 				"Forage %d must show entrance frame %d." % [item, frame])
 			_check(shadow.visible and shadow.texture == game.ENTRANCE_SHADOWS
 				and shadow.region_rect == body.region_rect
@@ -73,7 +78,7 @@ func _run() -> void:
 				"Forage %d must show the matching detail frame." % item)
 			game.step(entrance_tick * (1.25 if frame == 0 else 1.0))
 		_check(body.texture == game.FORAGE and not flecks.visible
-			and body.region_rect == Rect2(game._forage_frame() * cel, cel),
+			and body.region_rect == Rect2(game._forage_frame() * cel, cel) and body.position == center,
 			"Forage %d must return to its normal atlas." % item)
 		_check(shadow.texture == game.FORAGE_SHADOWS and shadow.region_rect == body.region_rect,
 			"Forage %d must switch to the corresponding idle shadow." % item)
@@ -121,17 +126,35 @@ func _run() -> void:
 		await process_frame
 
 	if not _failed:
-		print("PASS: random forage types, all 15 entrances and key reactions, collection, localized growth, and configured launch flow.")
+		print("PASS: biome forage pools, all 42 entrances and key reactions, collection, localized growth, and configured launch flow.")
 	quit(int(_failed))
 
 
-func _check_spawn_types(session: Session) -> void:
-	session._rng.seed = 2026
-	var regular_types := {}
-	for sample in 128:
-		session.reset()
-		regular_types[session.forage_type] = true
-	_check(regular_types.size() == Session.FORAGE_TYPE_COUNT, "Regular games must draw from all forage types.")
+func _check_spawn_types() -> void:
+	var seen_catalog := {}
+	for habitat: Session.Forage.Habitat in Session.Forage.POOLS:
+		var session := Session.new(false, false, false, false, false, Session.IntroLevel.NONE, false, habitat)
+		session._rng.seed = 2026
+		var pool: Array = Session.Forage.POOLS[habitat]
+		var seen_cycle := {}
+		var last_item := -1
+		for draw in range(pool.size() * 3):
+			var item := session.forage_type
+			_check(item in pool and not seen_cycle.has(item) and item != last_item,
+				"A biome should finish its own pool before repeating a pickup.")
+			seen_cycle[item] = true
+			seen_catalog[item] = true
+			last_item = item
+			if seen_cycle.size() == pool.size():
+				seen_cycle.clear()
+			session.reset()
+	_check(seen_catalog.size() == Session.FORAGE_TYPE_COUNT, "Every forage item belongs to a biome.")
+	var check_switch := Session.new()
+	var original_cell := check_switch.fruit
+	check_switch.use_forage_habitat(Session.Forage.Habitat.SEA)
+	_check(check_switch.fruit == original_cell
+		and check_switch.forage_type in Session.Forage.POOLS[Session.Forage.Habitat.SEA],
+		"Changing the biome immediately updates the pickup in its original cell.")
 
 
 func _check_door_depth(game: Game) -> void:
@@ -153,9 +176,10 @@ func _check_door_depth(game: Game) -> void:
 func _check_forage_body(game: Game) -> void:
 	var session := game.session
 	var step := 1.0 / Session.STEPS_PER_SECOND
+	var tiles_to_fruit := session.fruit.x - session.cells[0].x
 	game._steer(Vector2i.RIGHT)
-	game.step(step * 1.94)
-	var first_bite := Session.CELL_SIZE * 2.0
+	game.step(step * (tiles_to_fruit - 0.06))
+	var first_bite := Session.CELL_SIZE * float(tiles_to_fruit)
 	_check(is_inf(session.distance_to_forage_pickup(first_bite)),
 		"The fruit should begin widening the body only after collection.")
 	game.step(step * 0.06)
@@ -208,6 +232,8 @@ func _check_key_reactions(game: Game) -> void:
 		session.forage_type = item
 		session.fruit = session.key_cell + Vector2i.RIGHT
 		var target := session.fruit
+		game._refresh_forage()
+		var forage_center := game._forage.position
 		game._steer(Vector2i.RIGHT)
 		game.step(step)
 		_check(session.has_key, "The key must be in Charlie's mouth before reaching the forage.")
@@ -226,7 +252,7 @@ func _check_key_reactions(game: Game) -> void:
 		if reactions._reactions.size() != 1:
 			continue
 		var active := reactions._reactions[0]
-		_check(active.cell == target and active.item == item and active.insect == (item >= Session.INSECT_FIRST)
+		_check(active.center == forage_center and active.item == item and active.insect == Session.Forage.is_insect(item)
 			and (active.travel != Vector2.ZERO) == active.insect,
 			"Each food must crush at contact and each insect must flee.")
 		var distinct_frames: Array[PackedByteArray] = []

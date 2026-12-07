@@ -6,6 +6,7 @@ const Style := preload("res://game/startup/bandana/startup_style.gd")
 
 var _selected := 0
 
+@onready var _scroll: ScrollContainer = %LevelScroll
 @onready var _levels: VBoxContainer = %Levels
 @onready var _back: Button = %Back
 @onready var _play: Button = %Play
@@ -16,6 +17,10 @@ func _ready() -> void:
 	var group := ButtonGroup.new()
 	for index in _levels.get_child_count():
 		var choice := _levels.get_child(index) as Button
+		var next := _levels.get_child(index + 1) if index + 1 < _levels.get_child_count() else _play
+		choice.focus_neighbor_bottom = choice.get_path_to(next)
+		if index > 0:
+			choice.focus_neighbor_top = choice.get_path_to(_levels.get_child(index - 1))
 		choice.toggle_mode = true
 		choice.button_group = group
 		_style_choice(choice)
@@ -25,8 +30,11 @@ func _ready() -> void:
 	Style.style_action(_play)
 	_back.pressed.connect(_go_back)
 	_play.pressed.connect(_start_game)
-	_select(get_tree().get_meta(Flow.LEVEL_SELECTION, 0))
-	_levels.get_child(_selected).grab_focus()
+	var previous: int = get_tree().get_meta(Flow.LEVEL_SELECTION, 0)
+	_select(previous if previous >= 0 and previous < Flow.LEVELS.size() else 0)
+	var selected := _levels.get_child(_selected) as Button
+	selected.grab_focus()
+	_scroll.ensure_control_visible.call_deferred(selected)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

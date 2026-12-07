@@ -15,8 +15,8 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var debug_path := String(ProjectSettings.get_setting("application/run/main_scene"))
-	change_scene_to_file(debug_path)
+	var debug_path := SceneFlow.DEBUG
+	change_scene_to_file(ProjectSettings.get_setting("application/run/main_scene"))
 	for route in Routes.ROUTES:
 		var turn: Dictionary = Routes.ROUTES[route]
 		if not await _wait_for_scene(debug_path):

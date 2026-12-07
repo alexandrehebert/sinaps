@@ -1,0 +1,47 @@
+[gd_resource type="Resource" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://b2ew6t58cbu6b" path="res://game/sluice/art/biomes/sea-terrain-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://d4b4ph8pcpmj8" path="res://game/sluice/art/biomes/sea-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://u7ggfpei41r0" path="res://game/sluice/art/biomes/sea-terrain-exterior.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://wchrae544qyv" path="res://game/sluice/art/biomes/sea-terrain-rim.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://83664k3li2h7" path="res://game/sluice/art/biomes/sea-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://csotd4vkglixd" path="res://game/sluice/art/biomes/sea-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://ch8u62mmr8d53" path="res://game/sluice/art/biomes/sea-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://dl2ie5phtxwkr" path="res://game/sluice/art/biomes/sea-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://b01pky7ndqg07" path="res://game/sluice/art/biomes/sea-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://db6xugc28aghl" path="res://game/sluice/art/biomes/sea-open.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://4y70j50qjsmg" path="res://game/sluice/art/biomes/sea-vortex-rim.png" id="14"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/sea-vortex-paint.png" id="15"]
+
+[ext_resource type="Texture2D" uid="uid://cwjxkbynpa3m3" path="res://game/sluice/art/biomes/sea-map-ground.png" id="29"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/sea-court-edge-paint.png" id="edge_paint"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/sea-exit-arrow.png" id="exit_arrow"]
+
+[resource]
+court_edge_paint = ExtResource("edge_paint")
+script = ExtResource("1")
+forage_habitat = 5
+court_ground_texture = ExtResource("29")
+court_ground_origin = Vector2(-145, -145)
+court_ground_backdrop = Color(0.07, 0.16, 0.20, 1.0)
+vortex_surface = ExtResource("15")
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+surround_texture = ExtResource("4")
+rim_texture = ExtResource("12")
+exit_arrow = ExtResource("exit_arrow")
+exit_glow = ExtResource("6")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+vortex_rim = ExtResource("14")
+vortex_art = 0
+floor_light = Color(0.68, 0.81, 0.78, 1)
+edge_shadow = Color(0.22, 0.36, 0.41, 1)
+edge_light = Color(0.52, 0.65, 0.65, 1)

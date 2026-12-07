@@ -2,7 +2,7 @@ extends Node2D
 ## Non-scoring forage reactions on the floor and above the snake.
 
 const Session := preload("res://game/sluice/play/sluice_session.gd")
-const ATLAS := preload("res://game/sluice/art/sluice-forage-reactions.png")
+const ATLAS := preload("res://game/sluice/art/forage/sluice-forage-reactions.png")
 const CEL := Vector2(96, 96)
 const FRAMES := 8
 const PIXEL_FRAMES := 8
@@ -13,14 +13,14 @@ const CRUMB_SECONDS := 1.35
 
 
 class Reaction:
-	var cell: Vector2i
+	var center: Vector2
 	var item: int
 	var insect: bool
 	var travel: Vector2
 	var age := 0.0
 
-	func _init(at: Vector2i, forage_item: int, is_insect: bool, displacement: Vector2) -> void:
-		cell = at
+	func _init(at: Vector2, forage_item: int, is_insect: bool, displacement: Vector2) -> void:
+		center = at
 		item = forage_item
 		insect = is_insect
 		travel = displacement
@@ -36,9 +36,10 @@ func _ready() -> void:
 	_airborne.draw.connect(_draw_airborne)
 
 
-func play(cell: Vector2i, heading: Vector2i, item: int, insect: bool) -> void:
+func play(cell: Vector2i, center: Vector2, heading: Vector2i, item: int) -> void:
+	var insect := Session.Forage.is_insect(item)
 	var travel := _escape_travel(cell, heading) if insect else Vector2.ZERO
-	_reactions.append(Reaction.new(cell, item, insect, travel))
+	_reactions.append(Reaction.new(center, item, insect, travel))
 	queue_redraw()
 	_airborne.queue_redraw()
 
@@ -80,13 +81,13 @@ func _frame(reaction: Reaction) -> int:
 func _draw() -> void:
 	for reaction in _reactions:
 		if not reaction.insect:
-			_draw_cel(self, reaction, Session.cell_center(reaction.cell))
+			_draw_cel(self, reaction, reaction.center)
 
 
 func _draw_airborne() -> void:
 	for reaction in _reactions:
 		if reaction.insect:
-			var center := Session.cell_center(reaction.cell)
+			var center := reaction.center
 			center += reaction.travel * smoothstep(0.02, FLEE_SECONDS * 0.7, reaction.age)
 			var alpha := 1.0 - smoothstep(FLEE_SECONDS * 0.65, FLEE_SECONDS, reaction.age)
 			_draw_cel(_airborne, reaction, center, alpha)

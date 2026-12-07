@@ -17,7 +17,8 @@ var _tail_flick := 0.0
 var _forward := Vector2.ZERO
 
 
-func sample(mode: Mode, travel: float, head: float, tail: float, tangent: Callable) -> void:
+func sample(mode: Mode, travel: float, head: float, tail: float, tangent: Callable,
+		initial_motion_weight := 0.0) -> void:
 	_mode = mode
 	if mode == Mode.OFF:
 		return
@@ -26,7 +27,7 @@ func sample(mode: Mode, travel: float, head: float, tail: float, tangent: Callab
 	var tail_sample := tail - held_back
 	_forward = tangent.call(head - held_back)
 	_sway_phase = TAU * fmod(_travel / SWAY_TRAVEL, 1.0)
-	_motion_weight = smoothstep(0.0, 45.0, _travel)
+	_motion_weight = lerpf(initial_motion_weight, 1.0, smoothstep(0.0, 45.0, _travel))
 	# Sample the bend behind the tip to delay the outward flick and rebound.
 	var outward: Vector2 = tangent.call(tail_sample - 30.0)
 	var rebound: Vector2 = tangent.call(tail_sample - 54.0)

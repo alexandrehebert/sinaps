@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://game/sluice/play/sluice_game.gd" id="1"]
 [ext_resource type="Script" path="res://game/sluice/play/session_snake.gd" id="2"]
@@ -14,26 +14,31 @@
 [ext_resource type="Script" path="res://game/sluice/play/sluice_loss_fade.gd" id="13"]
 [ext_resource type="Script" path="res://game/sluice/play/sluice_motion_effects.gd" id="14"]
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_portal_pools.tscn" id="15"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/portals/floor-cracks-v2.png" id="17"]
 [ext_resource type="Script" path="res://game/sluice/play/sluice_forage_reactions.gd" id="18"]
+[ext_resource type="Shader" path="res://game/sluice/play/sluice_vortex_warp.gdshader" id="19"]
+[ext_resource type="Script" path="res://game/sluice/play/sluice_minimap.gd" id="20"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_floor"]
 resource_local_to_scene = true
 shader = ExtResource("8")
-shader_parameter/portal_cracks = ExtResource("17")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_forage"]
 resource_local_to_scene = true
 shader = ExtResource("6")
 shader_parameter/source_body_ink = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_joystick"]
-shader = ExtResource("6")
-shader_parameter/source_body_ink = true
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_loss_fade"]
 resource_local_to_scene = true
 shader = ExtResource("12")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vortex_warp"]
+resource_local_to_scene = true
+shader = ExtResource("19")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vortex_floor_warp"]
+resource_local_to_scene = true
+shader = ExtResource("19")
+shader_parameter/terrain_only = true
 
 [node name="FoxtrotGame" type="Node2D"]
 texture_filter = 1
@@ -44,6 +49,17 @@ upright_portals = true
 material = SubResource("ShaderMaterial_floor")
 mouse_filter = 2
 expand_mode = 1
+
+[node name="VortexFloorWarp" type="Node2D" parent="."]
+visible = false
+z_index = -3
+
+[node name="FloorCopy" type="BackBufferCopy" parent="VortexFloorWarp"]
+copy_mode = 1
+
+[node name="Distort" type="ColorRect" parent="VortexFloorWarp"]
+material = SubResource("ShaderMaterial_vortex_floor_warp")
+mouse_filter = 2
 
 [node name="Board" type="Control" parent="."]
 mouse_filter = 2
@@ -62,12 +78,12 @@ region_enabled = true
 region_filter_clip_enabled = true
 
 [node name="SnakeShadow" type="CanvasGroup" parent="Board"]
-fit_margin = 0.0
-clear_margin = 0.0
-
-[node name="Body" type="MeshInstance2D" parent="Board/SnakeShadow"]
+fit_margin = 2.0
+clear_margin = 10.0
 
 [node name="Head" type="Polygon2D" parent="Board/SnakeShadow"]
+
+[node name="Body" type="MeshInstance2D" parent="Board/SnakeShadow"]
 
 [node name="Portals" parent="Board" instance=ExtResource("15")]
 
@@ -131,6 +147,16 @@ mouse_filter = 2
 [node name="PickupEffects" type="Node2D" parent="Board/PickupClip"]
 script = ExtResource("9")
 
+[node name="VortexWarp" type="Node2D" parent="."]
+visible = false
+
+[node name="BoardCopy" type="BackBufferCopy" parent="VortexWarp"]
+copy_mode = 1
+
+[node name="Distort" type="ColorRect" parent="VortexWarp"]
+material = SubResource("ShaderMaterial_vortex_warp")
+mouse_filter = 2
+
 [node name="Title" type="Label" parent="."]
 z_index = 2
 theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
@@ -170,6 +196,11 @@ theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
 theme_override_font_sizes/font_size = 17
 text = "Levels"
 
+[node name="Minimap" type="Control" parent="."]
+z_index = 2
+mouse_filter = 2
+script = ExtResource("20")
+
 [node name="Objective" type="Label" parent="."]
 visible = false
 z_index = 2
@@ -186,6 +217,7 @@ theme_override_font_sizes/font_size = 15
 
 [node name="JoystickHint" type="Node2D" parent="."]
 visible = false
+z_index = 2
 
 [node name="Caption" type="Label" parent="JoystickHint"]
 offset_left = -50.0
@@ -198,27 +230,8 @@ horizontal_alignment = 1
 
 [node name="TouchJoystick" type="Node2D" parent="."]
 visible = false
+z_index = 3
 script = ExtResource("7")
-
-[node name="RingOutline" type="CanvasGroup" parent="TouchJoystick"]
-self_modulate = Color(1, 1, 1, 0.76)
-material = SubResource("ShaderMaterial_joystick")
-fit_margin = 3.0
-clear_margin = 4.0
-
-[node name="Ring" type="Line2D" parent="TouchJoystick/RingOutline"]
-closed = true
-width = 8.0
-default_color = Color(0.56, 0.50, 0.27, 1)
-
-[node name="GripOutline" type="CanvasGroup" parent="TouchJoystick"]
-self_modulate = Color(1, 1, 1, 0.76)
-material = SubResource("ShaderMaterial_joystick")
-fit_margin = 3.0
-clear_margin = 4.0
-
-[node name="Grip" type="Polygon2D" parent="TouchJoystick/GripOutline"]
-color = Color(0.62, 0.60, 0.35, 1)
 
 [node name="LossFade" type="Node2D" parent="."]
 visible = false

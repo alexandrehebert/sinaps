@@ -11,10 +11,10 @@ uniform vec3 keyhole_plane = vec3(0.0);
 #include "res://game/startup/bandana/motif.gdshaderinc"
 #include "res://game/sluice/play/sluice_portal_cover.gdshaderinc"
 #include "res://game/sluice/play/sluice_prop_cover.gdshaderinc"
+#include "res://game/sluice/play/sluice_foreground_cover.gdshaderinc"
 
 uniform vec4 motif_rect;
 uniform float motif_slope = 0.0;
-uniform sampler2D bandana_shades : filter_nearest, repeat_disable;
 uniform vec4 bandana_color : source_color = vec4(0.88, 0.57, 0.22, 1.0);
 uniform bool ink_skin = false;
 uniform bool raw_skin = false;
@@ -45,6 +45,9 @@ void fragment() {
 		discard;
 	}
 	if (pixel.y < portal_clip_top || behind_board_prop(board_point, head_ground_y)) {
+		discard;
+	}
+	if (raw_skin && behind_foreground(board_point)) {
 		discard;
 	}
 	vec2 paint_pixel = pixel;
@@ -86,13 +89,10 @@ void fragment() {
 		}
 		COLOR = edge ? SKIN_INK : paint;
 	} else {
-		vec4 cloth = texture(bandana_shades, paint_uv);
-		vec3 fill = paint.rgb;
-		if (cloth.a > 0.5) {
-			float shade = cloth.r * 255.0 / 128.0;
-			fill = stitched_cloth(bandana_color.rgb * shade, shade,
-				paint_uv / TEXTURE_PIXEL_SIZE, motif_rect, motif_slope, 1.0);
-		}
+		// The dye sprite carries the silhouette in alpha and the painted folds in red.
+		float shade = paint.r * 255.0 / 128.0;
+		vec3 fill = stitched_cloth(bandana_color.rgb * shade, shade,
+			paint_uv / TEXTURE_PIXEL_SIZE, motif_rect, motif_slope, 1.0);
 		COLOR = vec4(fill, 1.0);
 	}
 	// Keep the face continuous at the feet. Only pixels already inside the

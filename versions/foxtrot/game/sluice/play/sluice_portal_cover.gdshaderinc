@@ -7,15 +7,16 @@ uniform vec4 portal_blue_rect = vec4(0.0);
 uniform vec4 portal_orange_rect = vec4(0.0);
 
 vec2 portal_paint_uv(vec2 uv, vec2 pixel_size, float phase) {
+	// Let the painted rim ripple above the threshold and keep its lower lip planted.
 	float free_ribbon = 1.0 - smoothstep(0.58, 0.80, uv.y);
 	float wave = phase + TAU * (1.4 * uv.y - 0.25 * uv.x);
-	vec2 offset_pixels = vec2(2.25 * sin(wave), 1.25 * sin(wave + uv.x * 3.0));
+	vec2 offset_pixels = vec2(3.375 * sin(wave), 1.875 * sin(wave + uv.x * 3.0));
 	return uv + offset_pixels * pixel_size * free_ribbon;
 }
 
 vec2 portal_frame_uv(vec2 uv, vec2 pixel_size, float height_ratio) {
-	// Keep the feet at their painted socket while matching both drawings to the same height.
-	float pivot = 101.0 * pixel_size.y;
+	// Register both drawings to the same ground contact and interpolated height.
+	float pivot = 152.0 * pixel_size.y;
 	uv.y = pivot + (uv.y - pivot) * height_ratio;
 	return uv;
 }
@@ -37,8 +38,8 @@ float portal_veil(sampler2D art, vec2 uv, vec2 pixel_size, bool transmit) {
 	float light = max(paint.r, max(paint.g, paint.b));
 	if (transmit && cover > 0.0 && light < 0.86) {
 		// The inner current transmits the snake. Keep the silhouette and bright bands opaque.
-		vec2 x = vec2(2.0 * pixel_size.x, 0.0);
-		vec2 y = vec2(0.0, 2.0 * pixel_size.y);
+		vec2 x = vec2(3.0 * pixel_size.x, 0.0);
+		vec2 y = vec2(0.0, 3.0 * pixel_size.y);
 		float inside = min(min(texture(art, uv - x).a, texture(art, uv + x).a),
 			min(texture(art, uv - y).a, texture(art, uv + y).a));
 		cover *= 1.0 - 0.46 * smoothstep(0.55, 0.9, inside) * (1.0 - smoothstep(0.46, 0.86, light));

@@ -1,0 +1,47 @@
+[gd_resource type="Resource" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bj61u808ro2sj" path="res://game/sluice/art/biomes/temple-terrain-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://bo7umm6ux1vd1" path="res://game/sluice/art/biomes/temple-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://b2ijc7cw0uxbj" path="res://game/sluice/art/biomes/temple-terrain-exterior.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dl1tk2dsircaq" path="res://game/sluice/art/biomes/temple-terrain-rim.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://bj3qqpxxugm8f" path="res://game/sluice/art/biomes/temple-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://c8t4yn7ys13pt" path="res://game/sluice/art/biomes/temple-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://ialfgxrx1nh3" path="res://game/sluice/art/biomes/temple-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://cxfwm1uucx8ru" path="res://game/sluice/art/biomes/temple-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://bnek4ktpxo8c" path="res://game/sluice/art/biomes/temple-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dki6yu3tg6xtv" path="res://game/sluice/art/biomes/temple-open.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://bpmvwtxdki1kt" path="res://game/sluice/art/biomes/temple-vortex-rim.png" id="14"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/temple-vortex-paint.png" id="15"]
+
+[ext_resource type="Texture2D" uid="uid://cfkxjs0htk3td" path="res://game/sluice/art/biomes/temple-map-ground.png" id="29"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/temple-court-edge-paint.png" id="edge_paint"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/temple-exit-arrow.png" id="exit_arrow"]
+
+[resource]
+court_edge_paint = ExtResource("edge_paint")
+script = ExtResource("1")
+forage_habitat = 7
+court_ground_texture = ExtResource("29")
+court_ground_origin = Vector2(-145, -145)
+court_ground_backdrop = Color(0.12, 0.10, 0.12, 1.0)
+vortex_surface = ExtResource("15")
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+surround_texture = ExtResource("4")
+rim_texture = ExtResource("12")
+exit_arrow = ExtResource("exit_arrow")
+exit_glow = ExtResource("6")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+vortex_rim = ExtResource("14")
+vortex_art = 2
+floor_light = Color(0.88, 0.86, 0.72, 1)
+edge_shadow = Color(0.39, 0.42, 0.38, 1)
+edge_light = Color(0.71, 0.71, 0.60, 1)

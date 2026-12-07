@@ -155,6 +155,7 @@
                 }
                 const engine = new Engine($GODOT_CONFIG);
                 await engine.startGame({
+                    args: new URLSearchParams(location.search).get('performance') === '1' ? ['--', '--performance'] : [],
                     onProgress(current, total) {
                         if (total > 0) {
                             progress.max = total;
@@ -185,6 +186,11 @@
             status.remove();
             canvas.inert = false;
             focusGame();
+            if (document.querySelector('link[rel="manifest"]') && 'serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./worker.js').catch(error => {
+                    console.warn('SINAPS offline setup did not complete.', error);
+                });
+            }
         });
     </script>
 </body>

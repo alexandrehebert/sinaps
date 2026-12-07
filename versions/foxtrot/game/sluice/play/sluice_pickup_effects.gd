@@ -2,7 +2,7 @@ extends Node2D
 ## Native-pixel bite splashes and score feedback on the same clock as Game.
 
 const Session := preload("res://game/sluice/play/sluice_session.gd")
-const SPLASHES := preload("res://game/sluice/art/sluice-forage-splashes.png")
+const SPLASHES := preload("res://game/sluice/art/forage/sluice-forage-splashes.png")
 const STAMP_SIZE := Vector2(16, 16)
 const SPLASH_SECONDS := 0.25
 const SCORE_SECONDS := 0.12
