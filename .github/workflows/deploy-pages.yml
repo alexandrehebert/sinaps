@@ -7,6 +7,8 @@ on:
     paths:
       - versions/foxtrot/**
       - .github/workflows/deploy-pages.yml
+      - .github/workflows/publish-foxtrot-playtest.yml
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -26,6 +28,7 @@ jobs:
             versions/foxtrot/tests
             versions/foxtrot/art/source/biome-doors-in-context-v1
             versions/foxtrot/art/source/first-bites-root-door-v2
+            versions/foxtrot/art/source/first-bites-root-door-v3
             versions/foxtrot/art/source/full-maps
             versions/foxtrot/art/source/campaign-scenery-v1
 
@@ -49,7 +52,6 @@ jobs:
 
   gameplay:
     name: Foxtrot gameplay and rendered regression checks
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:

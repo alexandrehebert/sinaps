@@ -39,7 +39,8 @@ anchor registration, all 240 current First Bites food layouts, forage entrances,
 frame-budget classification, steering corrections, bite facings, snake
 personalities and Debug startup, plus
 rendered First Bites and Jade Galleries regressions. GitHub runs this suite on
-Foxtrot pull requests. The existing source-art checks run in the same workflow.
+Foxtrot pull requests, release-branch pushes, and manual runs of **Check
+Foxtrot Pages source**. The source-art checks run in the same workflow.
 
 ```sh
 versions/foxtrot/.venv/bin/python versions/foxtrot/tools/verify.py
@@ -50,7 +51,33 @@ Xvfb, pass `--headless-only` to run the import and scripted checks. The runner
 prints the evidence directory and saves the source revision, dirty-worktree
 status and a separate log per check. It saves full frames for rendered overlap
 assertion failures when a frame is available. Use `--output` to choose a new
-directory. PR runs upload this directory as `foxtrot-verification`.
+directory. GitHub Actions uploads this directory as `foxtrot-verification`.
+
+**Pages source checks.** The sparse checkout previously included the v2 Forest
+door sources while the door check required v3. When changing an art check's
+dependencies, run the source checks against a fresh checkout using the
+workflow's sparse paths.
+
+**Pages revision check.** Pages previously checked out the moving release
+branch, so a successful run for one commit could publish a later commit.
+The publisher checks out the triggering run's head SHA and checks `HEAD`
+before building. It also verifies each required job's latest result through
+the triggering attempt. Overall success previously allowed older push runs
+with skipped gameplay to qualify. For a partial rerun, a required job can
+carry forward a successful result from an earlier attempt of the same run.
+
+An older check can finish after a newer release. Before deploying, Pages
+compares the checked SHA with the live release branch tip inside the serialized
+publishing workflow. Superseded commits are skipped even if the newer tip's
+checks are pending or failed. Test with two successive release-branch pushes
+whose checks finish out of order, and compare the approved checkout and
+`foxtrot/source.txt`. Also test a successful legacy run with skipped gameplay
+and a partial rerun with both required jobs passing for the same SHA. Pushes and
+manual source-check runs use the same gate. Failed runs and pull-request runs
+cannot publish.
+GitHub loads the publishing workflow from the default branch. Install the
+updated workflow files there before enabling the release-branch flow. The
+release branch also needs the updated source workflow to run both jobs.
 
 The First Bites foliage check changed its success message when the foreground
 sprites replaced the previous foliage path. The runner must match the current

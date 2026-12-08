@@ -389,12 +389,15 @@ Publish the entire output directory together. Each export gives its game files
 release-specific names. On page load or reload, Foxtrot checks `release.txt`
 for the current release before starting the game.
 
-Pushes to `codex/foxtrot-full-repo` automatically publish Foxtrot and the
-playable Alpha, Beta and Charlie builds to GitHub Pages. The
-[source check](../../.github/workflows/deploy-pages.yml) triggers the
+Pushes to `codex/foxtrot-full-repo` run the
+[source and gameplay checks](../../.github/workflows/deploy-pages.yml).
+After they pass, the
 [Pages workflow](https://github.com/alexandrehebert/sinaps/blob/master/.github/workflows/publish-foxtrot-playtest.yml)
-on `master`. That workflow builds the latest source branch revision and records
-its commit in `foxtrot/source.txt`. You can also run it manually from `master`.
+on `master` publishes Foxtrot and the playable Alpha, Beta and Charlie builds
+from the checked commit if it is still the release branch tip. The site records
+that SHA in `foxtrot/source.txt`. To publish
+manually, run **Check Foxtrot Pages source** on `codex/foxtrot-full-repo` from
+GitHub Actions. A successful run triggers the same publishing workflow.
 The [version index](../README.md) links to each published game.
 
 ## Archive

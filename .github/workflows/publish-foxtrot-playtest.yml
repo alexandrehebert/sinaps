@@ -5,40 +5,74 @@ on:
     workflows: [Check Foxtrot Pages source]
     types: [completed]
     branches: [codex/foxtrot-full-repo]
-  workflow_dispatch:
 
 permissions: {}
 
 concurrency:
   group: pages
+  queue: max
   cancel-in-progress: false
 
 jobs:
   build:
     if: >-
       github.ref_name == github.event.repository.default_branch &&
-      (github.event_name == 'workflow_dispatch' ||
-        (github.event.workflow_run.conclusion == 'success' &&
-          github.event.workflow_run.event == 'push' &&
-          github.event.workflow_run.head_repository.full_name == github.repository))
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_branch == 'codex/foxtrot-full-repo' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.event == 'push' ||
+        github.event.workflow_run.event == 'workflow_dispatch')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      actions: read
       contents: read
       pages: read
     env:
       GODOT_VERSION: '4.6.3'
+      VERIFIED_SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
     steps:
-      - name: Check out source
+      - name: Require successful source and gameplay jobs
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const pending = new Set(['check', 'Foxtrot gameplay and rendered regression checks']);
+
+            // A partial rerun only repeats selected jobs. Use each job's latest
+            // result through the triggering attempt, ignoring any later reruns.
+            for (let attempt = run.run_attempt; attempt > 0 && pending.size; attempt--) {
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRunAttempt, {
+                ...context.repo,
+                run_id: run.id,
+                attempt_number: attempt,
+                per_page: 100,
+              });
+              for (const job of jobs) {
+                if (!pending.has(job.name)) continue;
+                if (job.head_sha !== run.head_sha || job.status !== 'completed' || job.conclusion !== 'success') {
+                  throw new Error(`Required job ${job.name} did not pass for ${run.head_sha} in attempt ${attempt}.`);
+                }
+                pending.delete(job.name);
+              }
+            }
+            if (pending.size) {
+              throw new Error(`Required jobs missing from source check run ${run.id}: ${[...pending].join(', ')}.`);
+            }
+
+      - name: Check out the verified source revision
         uses: actions/checkout@v6
         with:
-          ref: refs/heads/codex/foxtrot-full-repo
+          ref: ${{ env.VERIFIED_SOURCE_SHA }}
           persist-credentials: false
           sparse-checkout: |
             versions/alpha/client
             versions/beta
             versions/charlie
             versions/foxtrot
+
+      - name: Confirm the source revision
+        run: test "$(git rev-parse HEAD)" = "$VERIFIED_SOURCE_SHA"
 
       - name: Set up Node.js for Beta and Charlie
         uses: actions/setup-node@v4
@@ -129,12 +163,30 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Confirm the verified commit is still the release branch tip
+        id: freshness
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const run = context.payload.workflow_run;
+            const { data } = await github.rest.git.getRef({
+              ...context.repo,
+              ref: `heads/${run.head_branch}`,
+            });
+            const current = data.object.sha === run.head_sha;
+            if (!current) {
+              core.notice(`Skipping superseded commit ${run.head_sha}. The release branch is now at ${data.object.sha}.`);
+            }
+            return current;
+
       - name: Deploy to GitHub Pages
+        if: steps.freshness.outputs.result == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
