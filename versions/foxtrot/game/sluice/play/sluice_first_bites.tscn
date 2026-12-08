@@ -1,21 +1,16 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
 [ext_resource type="Resource" path="res://game/sluice/art/biomes/forest.tres" id="3"]
 [ext_resource type="Shader" path="res://game/sluice/play/sluice_floor.gdshader" id="4"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-expanded-ground.png" id="5"]
 [ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-moss-altars.png" id="6"]
-[ext_resource type="PackedScene" path="res://game/sluice/play/first_bites_ambience.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://game/sluice/art/biomes/forest-kit-v1/first-bites.tscn" id="kit"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_forest"]
 resource_local_to_scene = true
 shader = ExtResource("4")
-shader_parameter/use_ground_painting = true
-shader_parameter/ground_painting = ExtResource("5")
-shader_parameter/ground_painting_origin = Vector2(-277, -245)
-shader_parameter/painted_ground_overhang_shade = 0.0
-shader_parameter/ground_painting_repeat_floor = true
+shader_parameter/use_repeatable_floor = true
 shader_parameter/floor_detail_texture = ExtResource("6")
 
 [node name="FoxtrotFirstBites" instance=ExtResource("1")]
@@ -26,7 +21,6 @@ metadata/intro_level = 1
 [node name="Floor" parent="." index="0"]
 material = SubResource("ShaderMaterial_forest")
 
-[node name="MapAmbience" parent="Board" index="0" instance=ExtResource("7")]
-position = Vector2(124, 0)
+[node name="ForestScenery" parent="Board" index="0" instance=ExtResource("kit")]
 
 [node name="CourtExit" parent="Board" index="7" instance=ExtResource("2")]

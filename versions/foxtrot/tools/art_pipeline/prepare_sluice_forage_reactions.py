@@ -29,8 +29,10 @@ FOODS = (
 )
 
 
-def crushed(body, item, frame):
-    split, rind, pulp, highlight = FOODS[item]
+def crushed(body, item, frame, *, colors=None, dry=None):
+    split, rind, pulp, highlight = FOODS[item] if colors is None else colors
+    if dry is None:
+        dry = item in (4, 8, 10, 11)
     ground = min(70, body.getbbox()[3] - 1)
     height = (.78, .47, .28, .21, .18, .16, .14, .13)[frame]
     spread = (0, 3, 7, 10, 11, 12, 12, 12)[frame]
@@ -41,7 +43,7 @@ def crushed(body, item, frame):
     draw = ImageDraw.Draw(sprite)
     # Paint separated puddle lobes or crumb clusters below the torn silhouette.
     width = 12 + 2 * spread
-    if item in (4, 8, 10, 11):
+    if dry:
         for x, y, size in ((-width, 0, 4), (-12, 6, 3), (9, 4, 4), (width - 3, -2, 5)):
             draw.polygon(((48 + x, ground + y), (48 + x + size, ground + y - 3),
                           (48 + x + size + 3, ground + y + 1), (48 + x + 2, ground + y + 2)),

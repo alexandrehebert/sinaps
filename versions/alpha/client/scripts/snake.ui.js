@@ -3,8 +3,8 @@ var graphics;
 
 $(window).load(function() {
 	$.preload([
-		'i/fruits.png','i/wall.png','i/snake-3.png', 'i/portal-3.png', 
-		'i/context.png', 'i/header.png'
+		'images/fruits.png', 'images/wall.png', 'images/snake-3.png', 'images/portal-3.png',
+		'images/context.png', 'images/header.png'
 	]);
 });
 
@@ -362,7 +362,7 @@ function rescaleLevel(scale) {
 
 function setLevel(id) {
     return $.ajax({
-        url: 'f/levels/level-' + id + '.txt' + '?' + (+new Date),
+        url: 'levels/level-' + id + '.txt' + '?' + (+new Date),
         dataType: "csv"
     }).done(function(rows) {
         
@@ -609,7 +609,7 @@ function drawPart(c, $type, $subtype) {
 	});
 	switch ($type) {
 	case "part":
-		var s = "i/snake-3.png";
+		var s = "images/snake-3.png";
 		if (c.type == "food") {
 			if (c.st == 1) $subtype = 5; // body food
 		} else if (c.type == "portal") {
@@ -623,7 +623,7 @@ function drawPart(c, $type, $subtype) {
 				else if (c.st == 4) $subtype = 8; // body corner
 				else if (c.st == 3) $subtype = 7; // body corner
 			}
-			s = "i/portal-3.png";
+			s = "images/portal-3.png";
 		}
 		graphics.drawImage({
 			source: s,
@@ -633,14 +633,14 @@ function drawPart(c, $type, $subtype) {
 		break;
 	case "food":
 		graphics.drawImage({
-			source: "i/fruits.png",
+			source: "images/fruits.png",
 			sx: $subtype * 10, sy: 0,
 			x: $x, y: $y,
 		});
 		break;
 	case "wall":
 		graphics.drawImage({
-			source: "i/wall.png",
+			source: "images/wall.png",
 			sx: $subtype * 10, sy: 0,
 			x: $x, y: $y,
 		});
@@ -649,7 +649,7 @@ function drawPart(c, $type, $subtype) {
 		if ($subtype == 'in') $subtype = 0;
 		else if ($subtype == 'out') $subtype = 3;
 		graphics.drawImage({
-			source: "i/portal-2.png",
+			source: "images/portal-2.png",
 			sx: $subtype * 10, sy: 0,
 			x: $x, y: $y,
 		});

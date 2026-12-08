@@ -11,7 +11,6 @@ uniform vec3 keyhole_plane = vec3(0.0);
 #include "res://game/startup/bandana/motif.gdshaderinc"
 #include "res://game/sluice/play/sluice_portal_cover.gdshaderinc"
 #include "res://game/sluice/play/sluice_prop_cover.gdshaderinc"
-#include "res://game/sluice/play/sluice_foreground_cover.gdshaderinc"
 
 uniform vec4 motif_rect;
 uniform float motif_slope = 0.0;
@@ -45,9 +44,6 @@ void fragment() {
 		discard;
 	}
 	if (pixel.y < portal_clip_top || behind_board_prop(board_point, head_ground_y)) {
-		discard;
-	}
-	if (raw_skin && behind_foreground(board_point)) {
 		discard;
 	}
 	vec2 paint_pixel = pixel;

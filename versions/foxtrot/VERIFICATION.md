@@ -20,6 +20,11 @@ verify the service worker update and offline reload after caching.
 
 ## Pick checks for the change
 
+Use the [Foxtrot Python environment](README.md#python-tooling) for Python
+checks. From the repository root, replace `python3` in older recipes with
+`versions/foxtrot/.venv/bin/python`; each agent shell call needs the explicit
+path rather than an activation from a previous call.
+
 Run Godot outside the restricted sandbox using the [Foxtrot launcher](tools/Launch-foxtrot.command).
 Use `--headless` for supported imports, exports and scripted checks. Rendered
 checks need a setup that leaves the user's desktop undisturbed, unless a visible
@@ -29,13 +34,15 @@ invocation replaces the log. Check shader compiler, import and missing-resource
 diagnostics even if a gameplay assertion prints a pass.
 
 Run the [verification runner](tools/verify.py) outside the restricted sandbox
-for a headless import, portal traversal, the Forest campaign, the frame
-budget classification test, and rendered First Bites and Jade Galleries
-regressions. GitHub runs this suite on Foxtrot pull requests. The existing
-source-art checks run in the same workflow.
+for a headless import, portal traversal, the Forest campaign, Forest artwork
+anchor registration, all 240 current First Bites food layouts, forage entrances,
+frame-budget classification, steering corrections, bite facings, snake
+personalities and Debug startup, plus
+rendered First Bites and Jade Galleries regressions. GitHub runs this suite on
+Foxtrot pull requests. The existing source-art checks run in the same workflow.
 
 ```sh
-python3 versions/foxtrot/tools/verify.py
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/verify.py
 ```
 
 The rendered checks use Xvfb and software OpenGL on Linux. On a machine without
@@ -44,6 +51,25 @@ prints the evidence directory and saves the source revision, dirty-worktree
 status and a separate log per check. It saves full frames for rendered overlap
 assertion failures when a frame is available. Use `--output` to choose a new
 directory. PR runs upload this directory as `foxtrot-verification`.
+
+The First Bites foliage check changed its success message when the foreground
+sprites replaced the previous foliage path. The runner must match the current
+check's pass marker; otherwise a successful rendered check is reported as a
+failure. Verify both together when changing that message.
+
+**Debug art reload.** Directly reloaded PNGs previously skipped Godot's
+`fix_alpha_border` import processing, changing partially transparent paving
+pixels even when the artwork was unchanged. Keep the reload preprocessing
+consistent with the Debug textures' import settings and run the rendered
+eight-turn flow's unchanged-art pixel comparison when those settings change.
+
+**Player pack smoke check.** The check previously required every Forest map
+to have a `ground_painting` and looked for an old `Board/Scenery` node. The
+current maps use a shared repeatable floor, with channel textures only on
+Portal Crossing and Vortex Riff, and `Board/ForestScenery` contains both
+regular and foreground sprites. Run the isolated packed check after changing
+map materials or scenery structure; update its assertions to match the
+actual rendering contract without dropping packed-resource coverage.
 
 Save `window.foxtrotFrameBudget` as a JSON file after a browser performance
 probe and pass `--browser-report PATH` to include it with the same evidence.
@@ -60,6 +86,9 @@ versions/foxtrot/tools/Launch-foxtrot.command --headless --script res://tests/ch
 | Change | Scripted coverage | Rendered review |
 | --- | --- | --- |
 | Campaign maps and objectives | [Portal traversal](tests/check_portal_traversal.gd) for the opening campaign and portal boards. [Forest campaign](tests/check_biome_campaign.gd) for selector order, disabled slots, Threefold Gate, and direct checks of the inactive maps. | Follow the intended route from the selector. Check spawn, camera framing, thresholds, victory, and **Next Level** through Threefold Gate. |
+| First Bites food placement | [First Bites routes](tests/check_first_bites_routes.gd) checks a complete winning route for each of the 240 layouts allowed by the current placement ranges. Update the enumerated domain when those ranges change. | Check randomized food, altars, route readability and the exit in the rendered scene; a scripted route does not establish player comprehension. |
+| Forest layout anchors and collision footprint | [Forest registration](tests/check_forest_registration.gd) compares the five artwork layouts with live board, start, exit, key, vortex, opening fruit, plate and painted-shutter anchors where specified, checks each floor channel texture, and compares every board cell and its outside perimeter against the current walkability baseline. The [map bake check](tools/art_pipeline/check_map_registration.py) checks each channel's shader origin against its cropped artwork. First Bites' fruit positions are randomized, so its layout positions are previews rather than fixed gameplay anchors. Review and intentionally update the baseline when approved map geometry changes. | Compare the populated artwork with the live scene; anchor and walkability agreement do not prove that visual transitions, movement, portal crossings or occlusion look correct. |
+| Forest kit bake safety | Run `versions/foxtrot/.venv/bin/python -m unittest discover -s versions/foxtrot/tests -p 'test_forest_kit_bake.py'` and the [map bake check](tools/art_pipeline/check_map_registration.py). The [kit guide](art/source/full-maps/forest-kit-v1/README.md) explains the all-layout bake and its limits. | Review every affected composition and runtime scene; automated bake consistency is not artistic approval. |
 | Doors, portals and overlapping effects | [Portal traversal](tests/check_portal_traversal.gd). Check the expansion campaign too for changes shared with those gates. | Check the approach, intake and emergence until the tail clears. For shared presentation changes, include the supported approach directions, nearby forage and shadows, and an immediate second crossing. Compare floor vortex and upright portal scenes when both use the changed code. |
 | Forage, bite and snake artwork | [Forage entrances](tests/check_forage_entrances.gd), [bite facings](tests/check_bite_facings.gd) or [snake personalities](tests/check_snake_personalities.gd), as applicable. | Check the first visible frame and the interaction in Game. For raised altars or plates, traverse both axes and inspect the body lift and shadow. Use [native turn captures](README.md#capture-and-review-the-current-artwork) for changes shared with Debug. |
 | Steering, camera and viewport fitting | [Steering corrections](tests/check_steering_corrections.gd) and the affected campaign checks. | Check the input and window shape from the report. Include the last legal turn before a wall for steering changes. For scale changes, compare small and scrolling maps at the same window size, then check wide and tall fits. |
@@ -89,16 +118,20 @@ and floor texture than First Bites. Compare both maps at the same scale and
 check that moss and leaves read as large shapes. Check both portal
 approaches for remnants of drawn sprites after baking the clean plate.
 
-**Forest kit.** Compare The Key against First Bites at the 62 px pitch.
-The map bake check compares its populated proof and runtime ground to the
-kit and placements. The traversal check compares the layout's key, exit,
-and start cells to the live scene and exercises the shared Forest gate.
+**Forest composition.** A map-sized painting over the repeating floor left
+an irregular seam through leaves and trunks. Each campaign scene now uses the
+same board-aligned floor across the viewport, separate channel and gate
+artwork where needed, and independently placed plants. Map registration
+compares each native crop, placement, and populated proof with its source.
+At 1×, inspect the edges of the river and ravine and the roots in the wide
+and tall views. Check that the floor repeats across the playable boundary
+without a visible change in material or brightness.
 
-**Forest campaign exterior.** Wide and portrait views used to reveal a flat
-backdrop past the painted map, or repeated tree scenery in First Bites.
-Check each outer edge for continuous floor at native pitch. Scroll Vortex
-Riff to check that the texture follows the board and the playable boundary
-stays at the map's collision edge.
+**Plant sprites.** A loose crop can carry painted soil and cast shadows
+between the leaves. Check the extracted alpha against the native First Bites
+silhouette. Inspect a fern through its wind cycle and verify that its root
+stays in the same place while the tips bend. Foreground plants use scene draw
+order over Charlie.
 
 **Vortex Riff gate.** The far bank originally used a full rectangle for
 collision, so the painted rock shelf could be traversed. The populated
@@ -106,6 +139,11 @@ painting also had no visible keyhole at the insertion marker. Compare the
 collision guide and minimap against the rock footprint, then follow the
 southern approach with the key and check its contact with the painted hole
 before the shutter lifts.
+
+The forage entrance test previously placed its behind-door depth fixture in
+that newly blocked rock footprint, so it failed before testing draw order.
+Keep the depth fixture on walkable Biome Court cells and assert that both
+food positions permit forage before checking their ordering.
 
 **Campaign vortex artwork.** Portal Crossing and Vortex Riff explicitly bind
 the Forest atlas to keep the campaign lens radius and portal behavior.
@@ -120,10 +158,15 @@ for both campaign scenes. [Campaign compositions](art/source/full-maps/forest-vo
 the biome's continuous lens, and atlas masking removed the broad painted
 shade from the adaptations. Treat the texture choice and lens style as
 independent. Compare two 1× frames with Charlie still on the same tile
-and both transit apertures at zero. Both vortexes should move. Compare
-with the shade disabled at a fixed phase to verify the darker floor ring
-around each mouth. Include the original Forest Court and both campaign
-scenes from the level selector.
+and both transit apertures at zero. Both vortexes should move. The Forest
+atlas previously carried a nearly opaque gray patch around each mouth, and
+the separate biome shadow held full intensity across its inner half-tile.
+Fade the paint and colored ground light with distance outside the mouth,
+and fade the separate ground shadow from the center. At 1×, check that the
+mouth stays crisp, the gray recedes into the terrain without a visible edge, and the
+sealed amber mouth still reads. Include Forest Court, a Court with
+procedural ground shade such as Desert, and both campaign scenes from the
+level selector.
 
 **Forest-style Court vortexes.** Check Forest, Desert, Snow, Volcanic, and
 Urban at 1×. The blue mouth stays open and amber waits sealed until a direct
@@ -164,11 +207,14 @@ with F5 in the docked, floating and detached Game views. Check a wide and a tall
 view during loading and confirm that the splash stays centered on both axes
 with its original proportions as the editor settles the window size.
 
-Run the First Bites foliage regression with a renderer under the window rules
-above. It renders the real scene at 1× and compares Charlie and his shadow with
-the foliage depth enabled, disabled, and with Charlie hidden. It requires a
-west-fern contact at a moving depth edge and a south-bank contact with visible
-snake pixels over clear ground.
+The tiled clearing edge and overlapping cutouts previously left floating
+rocks, doubled roots, and an obvious color transition. Use a continuous
+painting for the terrain and place individual plants in clear soil pockets.
+The old First Bites animation repainted patches of that terrain and cut
+Charlie with a second leaf mask. Check the foreground sprite over Charlie
+at the west fern, the anchored roots through the wind cycle, and the
+painted perimeter at wide and tall viewport sizes. Run the First Bites
+foliage regression with a renderer under the window rules above.
 
 ```sh
 versions/foxtrot/tools/Launch-foxtrot.command res://tests/check_first_bites_foliage.tscn

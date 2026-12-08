@@ -1,0 +1,106 @@
+{
+  "forest": [
+    {"painting": "populated-biome-court-v1/forest.png", "center": [348, 456], "scale": 0.81},
+    {"painting": "populated-biome-court-v1/forest.png", "center": [900, 790], "scale": 0.81}
+  ],
+  "forest-portal-seal": [
+    {"painting": "forest-court-portal-seal/open.png", "center": [373, 421], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112]},
+    {"painting": "forest-court-portal-seal/open.png", "center": [930, 841], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112], "sealed": "forest-court-portal-seal/amber-sealed.png"}
+  ],
+  "desert-forest-style": [
+    {"painting": "forest-vortex-courts/desert-open.webp", "plate": "forest-vortex-courts/desert-plate.webp", "center": [397, 483], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104]},
+    {"painting": "forest-vortex-courts/desert-open.webp", "plate": "forest-vortex-courts/desert-plate.webp", "center": [1017, 855], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104], "sealed": "forest-vortex-courts/desert-sealed.webp"}
+  ],
+  "desert": [
+    {"painting": "populated-biome-court-v1/desert.png", "center": [360, 448], "scale": 0.81},
+    {"painting": "populated-biome-court-v1/desert.png", "center": [904, 775], "scale": 0.81}
+  ],
+  "desert-portal-seal": [
+    {"painting": "desert-court-portal-seal/open.png", "center": [396, 444], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112]},
+    {"painting": "desert-court-portal-seal/open.png", "center": [929, 819], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112], "sealed": "desert-court-portal-seal/amber-sealed.png"}
+  ],
+  "snow-forest-style": [
+    {"painting": "forest-vortex-courts/snow-open.webp", "plate": "forest-vortex-courts/snow-plate.webp", "center": [397, 483], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104]},
+    {"painting": "forest-vortex-courts/snow-open.webp", "plate": "forest-vortex-courts/snow-plate.webp", "center": [1017, 855], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104], "sealed": "forest-vortex-courts/snow-sealed.webp"}
+  ],
+  "snow": [
+    {"painting": "snow-court-iris/generated.png", "center": [361, 448], "scale": 1.14,
+     "iris": {"rim": [40, 33], "throat": [[360, 432], [378, 440], [379, 457], [367, 465], [349, 465], [343, 458], [343, 442]]}},
+    {"painting": "snow-court-iris/generated.png", "center": [920, 786], "scale": 1.14,
+     "iris": {"rim": [41, 33], "throat": [[920, 772], [938, 779], [940, 795], [928, 806], [908, 804], [900, 797], [900, 780]]}}
+  ],
+  "snow-black-hole": [
+    {"painting": "snow-court-black-hole/generated.png", "center": [362, 437], "scale": 1.14, "black_hole": true},
+    {"painting": "snow-court-black-hole/generated.png", "center": [914, 778], "scale": 1.14, "black_hole": true}
+  ],
+  "snow-small-black-hole": [
+    {"painting": "snow-court-small-black-hole/generated.png", "center": [362, 441], "scale": 1.14, "black_hole": true, "fade": [27, 41]},
+    {"painting": "snow-court-small-black-hole/generated.png", "center": [927, 780], "scale": 1.14, "black_hole": true, "fade": [27, 41]}
+  ],
+  "snow-portal-crown": [
+    {"painting": "snow-court-portal-crown/generated.png", "center": [362, 440], "scale": 1.14, "black_hole": true, "fade": [52, 78]},
+    {"painting": "snow-court-portal-crown/generated.png", "center": [926, 778], "scale": 1.14, "black_hole": true, "fade": [52, 78]}
+  ],
+  "snow-portal-ice": [
+    {"painting": "snow-court-portal-ice/generated.png", "center": [361, 439], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112]},
+    {"painting": "snow-court-portal-ice/generated.png", "center": [927, 780], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112]}
+  ],
+  "snow-portal-seal": [
+    {"painting": "snow-court-portal-ice/generated.png", "center": [361, 439], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112]},
+    {"painting": "snow-court-portal-ice/generated.png", "center": [927, 780], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112], "sealed": "snow-court-portal-ice/amber-sealed.png"}
+  ],
+  "volcanic-forest-style": [
+    {"painting": "forest-vortex-courts/volcanic-open.webp", "plate": "forest-vortex-courts/volcanic-plate.webp", "center": [397, 483], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104]},
+    {"painting": "forest-vortex-courts/volcanic-open.webp", "plate": "forest-vortex-courts/volcanic-plate.webp", "center": [1017, 855], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104], "sealed": "forest-vortex-courts/volcanic-sealed.webp"}
+  ],
+  "volcanic": [
+    {"painting": "populated-biome-court-v1/volcanic.png", "center": [332, 446], "scale": 0.81},
+    {"painting": "populated-biome-court-v1/volcanic.png", "center": [894, 792], "scale": 0.81}
+  ],
+  "volcanic-portal-seal": [
+    {"painting": "volcanic-court-portal-seal/open.png", "center": [359, 439], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112]},
+    {"painting": "volcanic-court-portal-seal/open.png", "center": [902, 779], "scale": 1.14, "black_hole": true, "cel_size": 232, "fade": [83, 112], "sealed": "volcanic-court-portal-seal/amber-sealed.png"}
+  ],
+  "urban-forest-style": [
+    {"painting": "forest-vortex-courts/urban-open.webp", "plate": "forest-vortex-courts/urban-plate.webp", "center": [397, 483], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104]},
+    {"painting": "forest-vortex-courts/urban-open.webp", "plate": "forest-vortex-courts/urban-plate.webp", "center": [1017, 855], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104], "sealed": "forest-vortex-courts/urban-sealed.webp"}
+  ],
+  "urban": [
+    {"painting": "populated-biome-court-v1/urban.png", "center": [348, 437], "scale": 0.81},
+    {"painting": "populated-biome-court-v1/urban.png", "center": [898, 772], "scale": 0.81}
+  ],
+  "sea": [
+    {"painting": "populated-biome-court-v1/sea.png", "center": [347, 446], "scale": 0.81},
+    {"painting": "populated-biome-court-v1/sea.png", "center": [898, 786], "scale": 0.81}
+  ],
+  "tropical": [
+    {"painting": "populated-biome-court-v1/tropical.png", "center": [359, 438], "scale": 0.81},
+    {"painting": "populated-biome-court-v1/tropical.png", "center": [897, 770], "scale": 0.81}
+  ],
+  "temple": [
+    {"painting": "populated-biome-court-v1/temple.png", "center": [344, 442], "scale": 0.81},
+    {"painting": "populated-biome-court-v1/temple.png", "center": [904, 776], "scale": 0.81}
+  ],
+  "portal-crossing-forest-style": [
+    {"painting": "forest-vortex-campaign/portal-crossing-open.webp", "plate": "forest-vortex-campaign/portal-crossing-plate.webp", "center": [367, 504], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104]},
+    {"painting": "forest-vortex-campaign/portal-crossing-open.webp", "plate": "forest-vortex-campaign/portal-crossing-plate.webp", "center": [677, 504], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104], "sealed": "forest-vortex-campaign/portal-crossing-sealed.webp"}
+  ],
+  "portal-crossing": [
+    {"painting": "populated-campaign-v1/portal-crossing.png", "center": [434, 605], "scale": 0.72, "bounds": [-47, -82, 61, 82]},
+    {"painting": "populated-campaign-v1/portal-crossing.png", "center": [802, 606], "scale": 0.72, "bounds": [-69, -82, 74, 82], "ice_seams": true},
+    {"painting": "populated-campaign-v1/portal-crossing-amber-closed.png", "center": [800, 608], "scale": 0.72, "bounds": [-69, -82, 74, 82], "ice_seams": true}
+  ],
+  "vortex-riff-forest-style": [
+    {"painting": "forest-vortex-campaign/vortex-riff-open.webp", "plate": "forest-vortex-campaign/vortex-riff-plate.webp", "center": [1049, 438], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104]},
+    {"painting": "forest-vortex-campaign/vortex-riff-open.webp", "plate": "forest-vortex-campaign/vortex-riff-plate.webp", "center": [1607, 438], "scale": 1, "black_hole": true, "cel_size": 232, "fade": [76, 104], "sealed": "forest-vortex-campaign/vortex-riff-sealed.webp"}
+  ],
+  "vortex-riff": [
+    {"painting": "populated-campaign-v1/vortex-riff.png", "center": [858, 359], "scale": 0.82, "bounds": [-82, -82, 62, 82], "blue_seams": true},
+    {"painting": "populated-campaign-v1/vortex-riff.png", "center": [1314, 359], "scale": 0.82, "bounds": [-73, -82, 73, 82]},
+    {"painting": "populated-campaign-v1/vortex-riff-amber-closed-v2.png", "center": [1317, 358], "scale": 0.50, "bounds": [-66, -68, 59, 68], "opacity": 0.34}
+  ],
+  "tidebreak": [
+    {"painting": "populated-campaign-v1/tidebreak-v2.png", "center": [642, 706], "scale": 0.7, "bounds": [-52, -82, 65, 47]},
+    {"painting": "populated-campaign-v1/tidebreak-v2.png", "center": [964, 580], "scale": 0.7, "bounds": [-71, -82, 72, 73]}
+  ]
+}

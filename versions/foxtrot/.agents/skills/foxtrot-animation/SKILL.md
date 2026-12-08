@@ -1,11 +1,25 @@
 ---
 name: foxtrot-animation
-description: Draw, register, integrate, or review snake artwork and animation for Foxtrot's eight Sluice turn demos or its archived twelve-pose replay.
+description: Draw, register, integrate, or review Foxtrot snake artwork and animation in the playable campaign, eight Sluice turn demos, or archived twelve-pose replay.
 ---
 
 # Foxtrot animation
 
 Read [Foxtrot's instructions](../../../AGENTS.md) and [plan](../../../PLAN.md).
+
+## Playable campaign and Biome Court
+
+Start with a native capture of the affected interaction in its live scene.
+For artwork visible on a gameplay map, apply the required
+[full-map art skill](../foxtrot-full-map-art/SKILL.md). Match the existing
+facing, head socket, body paint and cloth attachment. Follow the motion from
+the pose before the interaction through recovery or tail clearance. For
+feeding or key carry, check the affected straight and turning facings and
+the bare neck and cloth overlap. For portals, include any immediate handoff
+to another crossing when the changed effect persists after emergence.
+Use the [verification guide](../../../VERIFICATION.md) to choose the scene,
+renderer and focused checks. Review shared layers in Debug when they affect
+its turn demos.
 
 ## Current eight-turn build
 
@@ -41,11 +55,11 @@ From the repository root, use the same versioned manifest and output directory f
 ```sh
 manifest=versions/foxtrot/animation/east-to-south-ink-v3.json
 output=/tmp/foxtrot-east-to-south-review
-python3 versions/foxtrot/tools/animation/animation_factory.py plan "$manifest" "$output"
-python3 versions/foxtrot/tools/animation/animation_factory.py register "$manifest" "$output"
-python3 versions/foxtrot/tools/animation/animation_factory.py review "$manifest" "$output"
-python3 versions/foxtrot/tools/animation/animation_factory.py capture "$manifest" "$output"
-python3 versions/foxtrot/tools/animation/animation_factory.py validate "$manifest" "$output"
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/animation/animation_factory.py plan "$manifest" "$output"
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/animation/animation_factory.py register "$manifest" "$output"
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/animation/animation_factory.py review "$manifest" "$output"
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/animation/animation_factory.py capture "$manifest" "$output"
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/animation/animation_factory.py validate "$manifest" "$output"
 ```
 
 Use `run` to execute the sequence in one command. Use `compare` with

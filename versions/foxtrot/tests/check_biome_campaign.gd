@@ -108,10 +108,13 @@ func _check_map_fit(game: Game) -> void:
 		_check(ground_span.is_equal_approx(game._board.size),
 			"%s must map ground texels to the same board span at %s." % [game.name, size])
 	var forest_campaign := game.scene_file_path == Flow.THREEFOLD_GATE
-	var edge_texture := game.biome.floor_texture if forest_campaign else game.biome.surround_texture
-	_check((game._floor_material.get_shader_parameter(&"ground_painting_repeat_floor") == true) == forest_campaign
-		and game._floor_material.get_shader_parameter(&"biome_edge_texture") == edge_texture,
-		"%s must use the expected biome texture beyond the registered painting." % game.name)
+	if forest_campaign:
+		_check(game._floor_material.get_shader_parameter(&"use_repeatable_floor") == true
+			and game._floor.texture == Game.FOREST_FLOOR,
+			"Threefold Gate repeats the same floor inside and outside the board.")
+	else:
+		_check(game._floor_material.get_shader_parameter(&"biome_edge_texture") == game.biome.surround_texture,
+			"%s uses its biome texture past the registered painting." % game.name)
 	root.size = original_size
 	game._layout_view()
 
@@ -173,6 +176,10 @@ func _check_pressure_puzzle(game: Game, route: String) -> void:
 	_check(session.map_forage_count() == 5 and session.pressure_plates.size() == 3
 		and game._pressure_plate_sprites.size() == 3 and session.key_cell == Session.NO_FRUIT,
 		"Threefold Gate has five fruit locations, three visible plates and a keyless exit.")
+	var scenery := game.get_node_or_null("Board/ForestScenery")
+	_check(scenery != null and scenery.has_node("Foreground") and scenery.has_node("GateSurround")
+		and game._floor_material.get_shader_parameter(&"use_ground_painting") != true,
+		"Threefold Gate places its gate surround and plants over the repeatable floor.")
 	_check_single_fruit(game)
 	_check(session.fruit == Vector2i(5, 9), "The opening fruit must be in the southern lane.")
 	for index in game._pressure_plate_sprites.size():

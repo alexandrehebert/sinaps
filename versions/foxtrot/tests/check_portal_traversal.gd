@@ -155,10 +155,17 @@ func _check_debug_sluice(debug: Node, route: int) -> void:
 	var first_bites_cell_size := _displayed_cell_size(game)
 	var session := game.session
 	_check_biome(game, "forest")
-	_check_authored_ground(game, "forest-expanded-ground")
-	_check(not game.has_node("Board/Scenery")
-		and is_zero_approx(game._floor_material.get_shader_parameter(&"painted_ground_overhang_shade")),
-		"First Bites uses the painted scenery and lighting around the gate.")
+	_check_composed_floor(game)
+	_check(not game.has_node("Board/MapAmbience/Foliage")
+		and not game.has_node("Board/MapAmbience"),
+		"First Bites uses independent foreground sprites without a map-wide ambience layer.")
+	_check_forest_kit_layout(game, "first-bites")
+	var wind := game._forest_scenery.material as ShaderMaterial
+	game.step(0.05)
+	var wind_start: float = wind.get_shader_parameter(&"wind_time")
+	game.step(0.15)
+	_check(wind.get_shader_parameter(&"wind_time") > wind_start,
+		"First Bites advances the wind on the plant sprites through the gameplay clock.")
 	_check_top_exit(game)
 	_check(not session.has_portals and not game._portals.visible and session.key_cell == Session.NO_FRUIT
 		and not game.get_node("Board/CourtExit/Key").visible
@@ -271,9 +278,8 @@ func _check_debug_sluice(debug: Node, route: int) -> void:
 		"The Key keeps the same displayed grid pitch as First Bites.")
 	session = game.session
 	_check_turned_start(game, Vector2i(2, 5))
-	_check_authored_ground(game, "forest-kit-v1-the-key-ground")
-	_check_biome(game, "forest")
-	_check_forest_kit_layout(game)
+	_check_composed_floor(game)
+	_check_forest_kit_layout(game, "the-key")
 	_check_top_exit(game)
 	_check(game.scene_file_path == Flow.KEY_LEVEL and session.phase == Session.Phase.READY
 		and game.snake._dye.get_shader_parameter("bandana_color") == bandana_color,
@@ -321,7 +327,8 @@ func _check_debug_sluice(debug: Node, route: int) -> void:
 		"Both Portal Crossing platforms fit in the shared viewport.")
 	session = game.session
 	_check_turned_start(game, Vector2i(2, 3))
-	_check_authored_ground(game, "forest-painted-portal-crossing-ground")
+	_check_composed_floor(game, "portal-crossing-channel.png", Vector2(325, -80))
+	_check_forest_kit_layout(game, "portal-crossing")
 	_check_painted_forest_gate(game, "portal-crossing")
 	_check_top_exit(game)
 	_check(game.scene_file_path == Flow.PORTAL_LEVEL and session.fruit == Session.NO_FRUIT
@@ -369,7 +376,8 @@ func _check_debug_sluice(debug: Node, route: int) -> void:
 	_check(game._forage.visible and game.session.forage_type in Session.Forage.POOLS[Session.Forage.Habitat.FOREST],
 		"Vortex Riff must open with a pickup from the Forest pool.")
 	_check_turned_start(game, Vector2i(2, 3))
-	_check_authored_ground(game, "forest-painted-vortex-riff-ground")
+	_check_composed_floor(game, "vortex-riff-channel.png", Vector2(833, -255))
+	_check_forest_kit_layout(game, "vortex-riff")
 	_check_painted_forest_gate(game, "vortex-riff")
 	_check(game._portals.blue.material.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.GALAXY
 		and game._portals.amber.material.get_shader_parameter(&"vortex_art") == Game.Biome.VortexArt.GALAXY,
@@ -397,36 +405,48 @@ func _displayed_cell_size(game: Game) -> Vector2:
 	return game._board.get_screen_transform().get_scale() * Session.CELL_SIZE
 
 
-func _check_forest_kit_layout(game: Game) -> void:
+func _check_forest_kit_layout(game: Game, layout: String) -> void:
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
-		"res://art/source/full-maps/forest-kit-v1/the-key.json"))
+		"res://art/source/full-maps/forest-kit-v1/%s.json" % layout))
 	for pair in [
 		["board", game.session.board_size], ["start", game.session.cells[0]],
 		["key", game.session.key_cell], ["exit", game.session.door_cell]
 	]:
+		if not manifest.has(pair[0]):
+			continue
 		var cell: Array = manifest[pair[0]]
 		_check(Vector2i(cell[0], cell[1]) == pair[1],
-			"The Key's populated proof and playable map agree on the %s cell." % pair[0])
+			"%s populated proof and playable map agree on the %s cell." % [layout, pair[0]])
 
-
-func _check_authored_ground(game: Game, texture_name: String) -> void:
-	var material := game._floor_material
-	var texture := material.get_shader_parameter(&"ground_painting") as Texture2D
-	var origin: Vector2 = material.get_shader_parameter(&"ground_painting_origin")
-	var board_bounds := Rect2(Vector2.ZERO, game._board.size)
-	_check(material.get_shader_parameter(&"use_ground_painting")
-		and texture != null and texture.resource_path.get_file() == texture_name + ".png"
-		and Rect2(origin, texture.get_size()).encloses(board_bounds),
-		"%s must cover the entire board in world coordinates." % texture_name)
-	_check(material.get_shader_parameter(&"ground_painting_repeat_floor") == true
-		and material.get_shader_parameter(&"biome_edge_texture") == game.biome.floor_texture,
-		"Forest campaign paintings must continue with floor beyond their edges.")
-	var scenery := game.get_node_or_null("Board/Scenery")
+	var scenery := game.get_node_or_null("Board/ForestScenery")
+	_check(scenery != null, "%s loads the standalone Forest scenery." % layout)
 	if scenery == null:
 		return
-	for prop: Sprite2D in scenery.get_children():
-		var bounds := prop.transform * prop.get_rect()
-		_check(not bounds.intersects(board_bounds), "%s must leave every playable cell clear." % prop.name)
+	var foreground := scenery.get_node("Foreground")
+	var props := scenery.get_children().filter(func(node): return node is Sprite2D and node.material == scenery.material)
+	_check(props.size() == manifest.get("scenery", []).size()
+		and foreground.get_child_count() == manifest.get("foreground", []).size(),
+		"%s runtime plant and rock counts match the populated layout." % layout)
+	for sprite: Sprite2D in props + foreground.get_children():
+		_check(sprite.texture.resource_path.begins_with("res://game/sluice/art/biomes/forest-kit-v1/")
+			and sprite.material == scenery.material, "%s draws the shared plant sprites with rooted wind." % layout)
+
+
+func _check_composed_floor(game: Game, channel := "", channel_origin := Vector2.ZERO) -> void:
+	var material := game._floor_material
+	var landmark := material.get_shader_parameter(&"ground_painting") as Texture2D
+	_check(material.get_shader_parameter(&"use_repeatable_floor") == true and game._floor.texture == Game.FOREST_FLOOR,
+		"%s repeats the shared Forest floor across its viewport." % game.name)
+	if channel.is_empty():
+		_check(material.get_shader_parameter(&"has_floor_channel") != true and landmark == null,
+			"%s has no full-map background texture." % game.name)
+	else:
+		_check(material.get_shader_parameter(&"has_floor_channel") == true
+			and material.get_shader_parameter(&"use_ground_painting") != true
+			and landmark != null and landmark.resource_path.get_file() == channel
+			and material.get_shader_parameter(&"ground_painting_origin") == channel_origin
+			and landmark.get_width() < game._board.size.x,
+			"%s binds only its channel artwork at native board coordinates." % game.name)
 
 
 func _check_painted_forest_gate(game: Game, name: String) -> void:
@@ -467,9 +487,8 @@ func _check_biome(game: Game, biome_name: String) -> void:
 			"The %s court uses the selected biome’s terrain." % biome_name)
 	var painted: bool = game._floor_material.get_shader_parameter(&"use_ground_painting") == true
 	var edge_texture := game.biome.surround_texture if painted else game.biome.rim_texture
-	if painted and game._floor_material.get_shader_parameter(&"ground_painting_repeat_floor") == true:
-		edge_texture = game.biome.floor_texture
-	_check(game.biome != null and game._floor.texture.resource_path == prefix + "-terrain-floor.png"
+	var composed: bool = game._floor_material.get_shader_parameter(&"use_repeatable_floor") == true
+	_check(game.biome != null and game._floor.texture.resource_path == (Game.FOREST_FLOOR.resource_path if composed else prefix + "-terrain-floor.png")
 		and game.biome.surround_texture.resource_path == prefix + "-terrain-exterior.png"
 		and game.biome.rim_texture != null
 		and game.biome.rim_texture.resource_path == prefix + "-terrain-rim.png"
@@ -479,7 +498,7 @@ func _check_biome(game: Game, biome_name: String) -> void:
 		and crest.offset == frame.offset
 		and closed.texture.resource_path == prefix + ("-keyless.png" if keyless else "-locked.png")
 		and open.texture.resource_path == prefix + "-open.png"
-		and game._floor_material.get_shader_parameter(&"biome_edge_texture") == edge_texture
+		and (composed or game._floor_material.get_shader_parameter(&"biome_edge_texture") == edge_texture)
 		and game._floor_material.get_shader_parameter(&"floor_light") == game.biome.floor_light,
 		"The %s biome uses its own floor, scenery, exit frame, and crest." % biome_name)
 	var relative := game._board.get_global_transform().affine_inverse() * frame.get_global_transform()
@@ -2096,7 +2115,7 @@ func _check_vortex_pass(compact: Game) -> void:
 	_check(current_scene.scene_file_path == Flow.VORTEX_RIFF and session.board_size == Vector2i(36, 7)
 		and not game.upright_portals and not session.bidirectional_vortices and game._portals.visible,
 		"Selecting Vortex Riff opens the scrolling floor-vortex level.")
-	_check_authored_ground(game, "forest-painted-vortex-riff-ground")
+	_check_composed_floor(game, "vortex-riff-channel.png", Vector2(833, -255))
 	_check_painted_forest_gate(game, "vortex-riff")
 	_check(not game._floor_material.get_shader_parameter(&"animate_lava"),
 		"The Forest ravine has no lava layer.")

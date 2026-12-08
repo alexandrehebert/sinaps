@@ -1,5 +1,7 @@
 # Sluice key and exit
 
+[Current round key artwork and carry poses](../../source/full-maps/round-key/README.md)
+
 [Vortex Pass replay of the red warning and gold open crown](../sluice-exit-proposal/red-warning-gold-exit.mp4) · [Floor and carry sprites at equal scale](native-size-key-comparison.png) · [Native sprite sheet](key-and-exit-native.png)
 
 Foxtrot uses the [v2 key and rounded doorway sprites](../../../game/sluice/art/key-exit-v2/)
@@ -43,8 +45,8 @@ tail disappears.
 Open **Playback → Key and exit** in Foxtrot Debug to inspect
 the poses in a turn, or play **Vortex Pass** to see the complete interaction.
 
-Rebuild the game sprites and review sheet from the repository root with
-Python and Pillow.
+Rebuild the current game sprites from the repository root with Python and
+Pillow. Capture the current key preview in the live game.
 
 ```sh
 python3 versions/foxtrot/tools/art_pipeline/prepare_sluice_key_exit.py

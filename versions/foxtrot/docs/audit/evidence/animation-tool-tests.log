@@ -1,0 +1,29 @@
+test_crown_cleanup_preserves_shape_and_face_paint (test_animation_factory.AnimationFactoryTests.test_crown_cleanup_preserves_shape_and_face_paint) ... ok
+test_head_jump_palette_and_endpoint_regressions (test_animation_factory.AnimationFactoryTests.test_head_jump_palette_and_endpoint_regressions) ... <repo>/versions/foxtrot/tools/animation/animation_factory.py:680: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  colors = [px[:3] for px in cel.getdata() if px[3] >= 128 and px[1] > 1.05 * px[0]
+ok
+test_held_capture_uses_exact_art_and_does_not_select_west_11 (test_animation_factory.AnimationFactoryTests.test_held_capture_uses_exact_art_and_does_not_select_west_11) ... ok
+test_native_drift_and_fold_findings_include_capture_evidence (test_animation_factory.AnimationFactoryTests.test_native_drift_and_fold_findings_include_capture_evidence) ... ok
+test_outer_ink_adds_one_pixel_without_repainting_original_art (test_animation_factory.AnimationFactoryTests.test_outer_ink_adds_one_pixel_without_repainting_original_art) ... ok
+test_outer_ink_changes_only_bright_edge_rgb (test_animation_factory.AnimationFactoryTests.test_outer_ink_changes_only_bright_edge_rgb) ... ok
+test_register_rejects_clipped_artwork (test_animation_factory.AnimationFactoryTests.test_register_rejects_clipped_artwork) ... ok
+test_reordered_exit_catches_the_original_backwards_gaze (test_animation_factory.AnimationFactoryTests.test_reordered_exit_catches_the_original_backwards_gaze) ... ok
+test_socket_comparison_checks_visible_bytes_and_ignores_hidden_rgb (test_animation_factory.AnimationFactoryTests.test_socket_comparison_checks_visible_bytes_and_ignores_hidden_rgb) ... ok
+test_v2_registration_records_generated_full_snake_panels (test_animation_factory.AnimationFactoryTests.test_v2_registration_records_generated_full_snake_panels) ... ok
+test_all_eight_directed_quarter_turns (test_animation_route.RoutePlanningTests.test_all_eight_directed_quarter_turns) ... ok
+test_exported_sections_preserve_geometry_across_angle_seam (test_animation_route.RoutePlanningTests.test_exported_sections_preserve_geometry_across_angle_seam) ... ok
+test_rejects_geometry_that_leaves_the_grid_or_cannot_fit_the_body (test_animation_route.RoutePlanningTests.test_rejects_geometry_that_leaves_the_grid_or_cannot_fit_the_body) ... ok
+test_shared_endpoint_for_touching_arcs (test_animation_route.RoutePlanningTests.test_shared_endpoint_for_touching_arcs) ... ok
+test_shared_endpoint_when_both_turns_have_same_sense (test_animation_route.RoutePlanningTests.test_shared_endpoint_when_both_turns_have_same_sense) ... ok
+test_shared_endpoint_when_turn_sense_reverses (test_animation_route.RoutePlanningTests.test_shared_endpoint_when_turn_sense_reverses) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 8.881s
+
+OK
+east-to-south-v1: 6 automated finding(s). See <temporary-test-directory>/validation.json
+east-to-south-held-v2: 0 automated finding(s). See <temporary-test-directory>/validation.json
+east-to-south-held-v2: 3 automated finding(s). See <temporary-test-directory>/validation.json
+east-to-south-v1: 3 automated finding(s). See <temporary-test-directory>/validation.json
+east-to-south-previous: 2 automated finding(s). See <temporary-test-directory>/validation.json
+east-to-south-v1: 1 automated finding(s). See <temporary-test-directory>/validation.json

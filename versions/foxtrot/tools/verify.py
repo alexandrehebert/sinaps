@@ -19,10 +19,17 @@ GODOT_ERROR = re.compile(r"^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR):", re.MULTILI
 SCRIPT_CHECKS = {
     "portal_traversal": "PASS: four-way steering into blue,",
     "biome_campaign": "PASS: Forest selection,",
+    "forest_registration": "PASS: Forest artwork anchors and walkability match the five live campaign maps.",
+    "first_bites_routes": "PASS: all 240 First Bites fruit layouts have a complete winning route.",
+    "forage_entrances": "PASS: biome forage pools, all 42 entrances and key reactions,",
     "frame_budget": "PASS: 59.94 Hz cadence,",
+    "steering_corrections": "PASS: Foxtrot Game keyboard steering corrections and late wall turns.",
+    "bite_facings": "PASS: registered bite and chew faces, straight anticipation and two diagonal pickups.",
+    "snake_personalities": "PASS: snake portraits, registered cels and selected artwork in all five Forest levels.",
+    "debug_startup": "PASS: F5 splash follows wide and tall windows and opens Debug.",
 }
 RENDERED_CHECKS = {
-    "first_bites_foliage": "PASS: First Bites draws Charlie behind foliage",
+    "first_bites_foliage": "PASS: First Bites animates its own foreground sprites and draws them over Charlie.",
     "jade_galleries_foreground": "PASS: Jade Galleries foreground covers snake and food",
 }
 

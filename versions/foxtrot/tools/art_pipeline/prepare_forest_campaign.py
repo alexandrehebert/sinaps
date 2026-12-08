@@ -32,9 +32,9 @@ def art(name):
     return Image.open(ART / f"{name}.png").convert("RGBA")
 
 
-def cell_xy(cell):
+def cell_xy(cell, margin=(MARGIN_X, MARGIN_Y)):
     x, y = cell
-    return MARGIN_X + x * PITCH + PITCH // 2, MARGIN_Y + y * PITCH + PITCH // 2
+    return margin[0] + x * PITCH + PITCH // 2, margin[1] + y * PITCH + PITCH // 2
 
 
 def place(image, sprite, position, offset=None):
@@ -90,35 +90,45 @@ def plate_atlas():
     return Image.fromarray(source)
 
 
-def compose_populated(ground, layout, plates):
+def compose_populated(ground, layout, plates, *, painted_map=None, margin=(MARGIN_X, MARGIN_Y)):
     image = ground.copy()
-    arrows = art("vortex-riff-carvings")
-    for index, cell in enumerate(layout.get("arrows", ())):
-        place(image, arrows.crop((index * 50, 0, (index + 1) * 50, 44)), cell_xy(cell))
+    if layout.get("arrows"):
+        arrows = art("biomes/forest-painted-vortex-riff-arrows" if painted_map else "vortex-riff-carvings")
+        width = arrows.width // len(layout["arrows"])
+        for index, cell in enumerate(layout["arrows"]):
+            place(image, arrows.crop((index * width, 0, (index + 1) * width, arrows.height)), cell_xy(cell, margin))
     for index, cell in enumerate(layout.get("plates", ())):
-        place(image, plates.crop((0, index * 76, 88, (index + 1) * 76)), cell_xy(cell), (-45, -39))
+        width = 100 if painted_map else 88
+        plate = plates.crop((0, index * 76, width, (index + 1) * 76))
+        place(image, plate, cell_xy(cell, margin), None if painted_map else (-45, -39))
     atlas = art("biomes/forest-portal-seal-vortex-paint")
     for index, cell in enumerate(layout.get("vortices", ())):
         frame_x = 0 if index else 7 * 232
-        place(image, atlas.crop((frame_x, index * 232, frame_x + 232, (index + 1) * 232)), cell_xy(cell))
-    door_x, door_y = cell_xy(layout["exit"])
-    door = door_x, door_y + 23
-    place(image, art("biomes/forest-exit"), door, (-144, -156))
-    panel = "forest-locked" if "key" in layout else "forest-keyless"
-    place(image, art(f"biomes/{panel}"), door, (-68, -94))
+        place(image, atlas.crop((frame_x, index * 232, frame_x + 232, (index + 1) * 232)), cell_xy(cell, margin))
+    if painted_map:
+        shutters = art(f"biomes/forest-painted-{painted_map}-shutter")
+        position = tuple(value + pad for value, pad in zip(layout["gate_panel"], margin, strict=True))
+        place(image, shutters.crop((0, 0, shutters.width // 12, shutters.height)), position, (0, 0))
+    else:
+        door_x, door_y = cell_xy(layout["exit"], margin)
+        door = door_x, door_y + 23
+        place(image, art("biomes/forest-exit"), door, (-144, -156))
+        panel = "forest-locked" if "key" in layout else "forest-keyless"
+        place(image, art(f"biomes/{panel}"), door, (-68, -94))
     if "key" in layout:
-        place(image, art("key-exit-v2/key-pickup"), cell_xy(layout["key"]), (-68, -94))
+        place(image, art("key-exit-v2/key-pickup"), cell_xy(layout["key"], margin), (-68, -94))
     if "fruit" in layout:
-        top = layout.get("fruit_row", 0) * 96
-        fruit = art("forage/sluice-forage-idle").crop((0, top, 96, top + 96))
-        place(image, fruit, cell_xy(layout["fruit"]))
-    place_charlie(image, layout)
+        column, row = layout.get("fruit_tile", (0, layout.get("fruit_row", 0)))
+        left, top = column * 96, row * 96
+        fruit = art("forage/sluice-forage-idle").crop((left, top, left + 96, top + 96))
+        place(image, fruit, cell_xy(layout["fruit"], margin))
+    place_charlie(image, layout, margin)
     return image
 
 
-def place_charlie(image, layout):
+def place_charlie(image, layout, margin=(MARGIN_X, MARGIN_Y)):
     # The registered head layers sit over a representative starting body.
-    x, y = cell_xy(layout["start"])
+    x, y = cell_xy(layout["start"], margin)
     points = [(x - 148, y), (x - 75, y), (x - 23, y)]
     body = ImageDraw.Draw(image)
     body.line(points, fill="#222b1e", width=30)

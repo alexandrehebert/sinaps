@@ -17,11 +17,12 @@ owns campaign order and navigation.
 First Bites, The Key, Portal Crossing, Vortex Riff, and Threefold Gate form
 the Forest group. The existing route geometry, keys, portals, and pressure
 plates use their original cells. The [populated Forest paintings](art/source/full-maps/forest-campaign-painted-v1/README.md)
-give each route a distinct setting. The Key sits below an oak in a sheltered
-hollow assembled from the [Forest kit](art/source/full-maps/forest-kit-v1/README.md).
+supply the distinct landmarks. The Key, Portal Crossing, Vortex Riff, and
+Threefold Gate use standalone scenery from the
+[Forest kit](art/source/full-maps/forest-kit-v1/README.md).
 Portal Crossing spans a woodland river. Vortex Riff traverses
-two shelves separated by a precipice. Threefold Gate is a terraced sanctuary.
-First Bites retains its foliage and fog.
+two shelves separated by a precipice. Threefold Gate is a woodland sanctuary with three pressure plates.
+The current First Bites Forest kit uses rooted foliage sway.
 
 Switchyard, Tidebreak, Canopy Bends, and Jade Galleries are parked for later
 biome groups. Their scenes and artwork stay in Foxtrot for direct development

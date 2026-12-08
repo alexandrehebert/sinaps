@@ -1,0 +1,82 @@
+[
+  {
+    "painting": "switchyard-populated.png",
+    "native_size": [
+      1218,
+      970
+    ],
+    "reviewed_rgb_sha256": "b9c44bf1af8c2ad2c0640d8ab37f44295aebf5de89cad9cfb9010d072a35501b",
+    "landmarks": [
+      {
+        "name": "Sidewalk flagstone",
+        "bounds": [
+          520,
+          838,
+          659,
+          899
+        ],
+        "reference": "sidewalk"
+      },
+      {
+        "name": "South pipe coupling",
+        "bounds": [
+          64,
+          1013,
+          221,
+          1105
+        ],
+        "reference": "fitting"
+      },
+      {
+        "name": "Service drain aperture",
+        "bounds": [
+          356,
+          112,
+          445,
+          198
+        ],
+        "reference": "drain"
+      }
+    ]
+  },
+  {
+    "painting": "urban-court-populated.png",
+    "native_size": [
+      1468,
+      1344
+    ],
+    "reviewed_rgb_sha256": "cada82fb9823105a80a915c00693a7562f384c124a734839a7a0c0224e312797",
+    "landmarks": [
+      {
+        "name": "Central flagstone",
+        "bounds": [
+          444,
+          503,
+          586,
+          581
+        ],
+        "reference": "sidewalk"
+      },
+      {
+        "name": "Wall drain flange",
+        "bounds": [
+          1044,
+          92,
+          1168,
+          200
+        ],
+        "reference": "fitting"
+      },
+      {
+        "name": "Service drain aperture",
+        "bounds": [
+          615,
+          142,
+          693,
+          210
+        ],
+        "reference": "drain"
+      }
+    ]
+  }
+]

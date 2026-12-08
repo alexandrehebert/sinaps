@@ -1,0 +1,6 @@
+Check: forest_registration
+Command: ['<repo>/versions/foxtrot/tools/Launch-foxtrot.command', '--headless', '--script', 'res://tests/check_forest_registration.gd']
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: Forest artwork anchors match the five live campaign maps.

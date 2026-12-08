@@ -23,6 +23,22 @@ for the layout guide, full painting, runtime details, and captured review.
 | Jade Galleries and Temple Court | Jade Galleries still has repeating façade openings and stair treads the size of or smaller than Charlie’s head. Temple Court has some of the same ambiguity around its perimeter, with larger slabs on the playable floor. |
 | Earlier Temple Threefold Gate | Plates are deliberate snake-sized controls. Stone courses and vegetation around the integrated gate give the clearing its scale. |
 
+The [Forest kit compositions](forest-kit-v1/README.md) use one shared
+floor at the 62 px tile pitch. The river artwork in Portal Crossing is
+241 × 597 px and the ravine artwork in Vortex Riff is 525 × 1029 px at
+native size. Portal Crossing's river occupies a two-column
+crossing gap (124 px), and Vortex Riff's precipice still spans the same
+four-column gap (248 px). These are the collision widths. The original
+bank and cliff contours remain registered in the surrounding artwork.
+Threefold Gate's pressure plate frames remain 100 × 76 px, and the
+integrated shutter remains 80 × 93 px.
+
+The fan fern at the southeast edge and the woodland shrub along the west
+edge of First Bites have visible bounds of 106 × 66 px and 64 × 34 px.
+Those bounds match the source cutouts and the populated composition before
+wind bends the leaf tips. The Key's integrated gate remains at the
+original center of the north approach.
+
 The [painted Forest campaign](forest-campaign-painted-v1/README.md) records
 source and runtime landmark dimensions for The Key, Portal Crossing,
 Vortex Riff, and Threefold Gate. The sandstone, ice, lava, Temple, and

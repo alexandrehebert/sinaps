@@ -5,6 +5,7 @@ const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const Game := preload("res://game/sluice/play/sluice_game.gd")
 const Session := preload("res://game/sluice/play/sluice_session.gd")
 const GroundShadow := preload("res://game/sluice/presentation/sluice_ground_shadow.gd")
+const COURT := preload("res://game/sluice/play/sluice_game.tscn")
 
 var _failed := false
 
@@ -56,7 +57,7 @@ func _run() -> void:
 	var entrance_tick := game.ENTRANCE_SECONDS / game.ENTRANCE_FRAMES
 
 	_check_spawn_types()
-	_check_door_depth(game)
+	_check_door_depth()
 	for item in Session.FORAGE_TYPE_COUNT:
 		game._restart()
 		session.forage_type = item
@@ -157,20 +158,29 @@ func _check_spawn_types() -> void:
 		"Changing the biome immediately updates the pickup in its original cell.")
 
 
-func _check_door_depth(game: Game) -> void:
+func _check_door_depth() -> void:
+	var view := SubViewport.new()
+	view.size = Vector2i(1106, 876)
+	root.add_child(view)
+	var game := COURT.instantiate() as Game
+	view.add_child(game)
+	game.set_physics_process(false)
 	var session := game.session
 	var door := game.get_node("Board/CourtExit")
 	var outline := game._forage.get_parent()
 	session.fruit = session.door_cell + Vector2i(-1, -1)
+	_check(session.allows_forage(session.fruit), "The behind-door forage fixture must be walkable.")
 	game._refresh_forage()
 	_check(game._forage.visible and game._forage_flecks.visible and outline.get_index() < door.get_index()
 		and game._forage_flecks.get_index() < door.get_index() and door.get_index() < game.snake.get_index(),
 		"Food behind the exit draws its outline and entrance flecks under the door.")
 	session.fruit = session.door_cell + Vector2i(-1, 1)
+	_check(session.allows_forage(session.fruit), "The front-of-door forage fixture must be walkable.")
 	game._refresh_forage()
 	_check(game._forage.visible and door.get_index() < outline.get_index()
 		and door.get_index() < game._forage_flecks.get_index(),
 		"Food in front of the exit draws over the door.")
+	view.free()
 
 
 func _check_forage_body(game: Game) -> void:

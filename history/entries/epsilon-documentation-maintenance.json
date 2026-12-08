@@ -1,0 +1,31 @@
+{
+  "id": "epsilon-documentation-maintenance",
+  "order": "25.17",
+  "title": "Refresh Epsilon documentation and shared history navigation",
+  "summary": "Epsilon’s overview now opens the retained Godot review, and its roadmap points to a dedicated record of earlier visual studies.",
+  "details": [
+    "The overview identifies Foxtrot as the current SINAPS game. It gives the Epsilon launch command, preserves the scope of the approved fixed Twilight Forest reference, and records the bandana hold and pending moving, browser and phone review.",
+    "The roadmap keeps the remaining Epsilon work and acceptance criteria together. Earlier designs and rejected experiments stay in the visual review history with their evidence links. Epsilon’s delivery guide describes the GitHub workflow in use.",
+    "The history generator labels Epsilon links by scope. Regeneration removes a dead working-file link to a retired GitHub workflow while preserving the link to its existing immutable snapshot."
+  ],
+  "status": "verified",
+  "date": "2026-12-06",
+  "include": [
+    "history/tools/history.py",
+    "versions/epsilon/AGENTS.md",
+    "versions/epsilon/GAME-DESIGN.md",
+    "versions/epsilon/PLAN.md",
+    "versions/epsilon/README.md",
+    "versions/epsilon/STACK.md",
+    "versions/epsilon/docs/REVIEW-HISTORY.md",
+    "versions/epsilon/docs/engineering/FACTORY.md"
+  ],
+  "verification": {
+    "commands": [
+      "python3 -m unittest discover -s history/tools -p 'test_*.py'",
+      "python3 -m unittest discover -s versions/epsilon/tools -p 'test_factory.py'",
+      "git diff --check"
+    ],
+    "outcome": "All 9 history tests and 24 factory tests passed. The tracked diff passed the whitespace check. This was a documentation and history-navigation change. No gameplay or art acceptance was inferred."
+  }
+}

@@ -290,24 +290,17 @@ def exit_lamps(cel):
         cel.rect("#c28f61", x-3, -14, x+3, -13)
 
 
-def key(cel):
-    cel.ground(-13, 0, 20, 10)
-    cel.poly(GOLD, (-17, -3), (-14, -8), (-6, -8), (-2, -4), (15, -4),
-             (15, 4), (10, 4), (10, 2), (6, 2), (6, 5), (1, 5), (1, 1),
-             (-2, 1), (-6, 5), (-14, 5), (-17, 1))
-    cel.rect(RECESS, -12, -4, -8, 0)
-    cel.rect(CREAM, -1, -2, 12, -1)
-
-
 def key_from_above(paint):
     """Keep the key's length and show the blade edge-on, hiding its teeth."""
     image = paint.copy()
     x, y = ANCHOR
-    image.paste((0, 0, 0, 0), (x - 2, 0, image.width, image.height))
+    image.paste((0, 0, 0, 0), (x, 0, image.width, image.height))
     draw = ImageDraw.Draw(image)
-    draw.polygon(((x - 2, y - 5), (x + 14, y - 5), (x + 15, y - 4),
-                  (x + 15, y), (x + 14, y + 1), (x - 2, y + 1)), fill=GOLD)
-    draw.line((x, y - 3, x + 13, y - 3), fill=CREAM)
+    draw.polygon(((x, y - 6), (x + 15, y - 6), (x + 17, y - 4),
+                  (x + 17, y), (x + 15, y + 2), (x, y + 2)), fill="#171919")
+    draw.rectangle((x, y - 4, x + 15, y), fill="#dea450")
+    draw.line((x, y - 3, x + 14, y - 3), fill="#f6cc76")
+    draw.line((x, y, x + 15, y), fill="#81562d")
     return image
 
 

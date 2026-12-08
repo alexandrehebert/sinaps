@@ -3,7 +3,6 @@ render_mode unshaded;
 
 #include "res://game/sluice/play/sluice_portal_cover.gdshaderinc"
 #include "res://game/sluice/play/sluice_prop_cover.gdshaderinc"
-#include "res://game/sluice/play/sluice_foreground_cover.gdshaderinc"
 #include "res://game/sluice/play/sluice_vortex_pixels.gdshaderinc"
 #include "res://game/sluice/play/sluice_vortex_shadow_fade.gdshaderinc"
 #include "res://game/sluice/play/sluice_shadow_bands.gdshaderinc"
@@ -65,10 +64,6 @@ float portal_fade_bounds(float across, float depth) {
 }
 
 void fragment() {
-	// Cut the finished silhouette so none of its outline reappears on the foreground.
-	if (behind_foreground(group_position)) {
-		discard;
-	}
 	if (clip_forage_portals && inside_forage_portal(group_position)) {
 		discard;
 	}

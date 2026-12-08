@@ -1,0 +1,171 @@
+<div id="snow-ring-motion">
+  <div class="viz-controls" role="group" aria-label="Charlie’s route">
+    <button type="button" class="btn" data-route="blue" aria-pressed="true">Blue → amber</button>
+    <button type="button" class="btn" data-route="amber" aria-pressed="false">Amber → blue</button>
+    <button type="button" class="btn" data-route="beside" aria-pressed="false">Pass beside</button>
+  </div>
+  <canvas role="img" aria-label="Top-down sketch of Charlie and the two floor rings. Use the route buttons or scrub through the motion."></canvas>
+  <div role="status">Approach · the inner rim brightens</div>
+  <label class="form-label" for="snow-ring-time">Motion <output for="snow-ring-time">20%</output></label>
+  <input class="form-range" id="snow-ring-time" type="range" min="0" max="100" value="20">
+</div>
+<style>
+  #snow-ring-motion { display: grid; gap: calc(var(--font-size-base) * .5); }
+  #snow-ring-motion canvas { display: block; width: 100%; height: clamp(165px, 40cqw, 330px); }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('snow-ring-motion');
+  const canvas = root.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const slider = root.querySelector('input');
+  const output = root.querySelector('output');
+  const status = root.querySelector('[role="status"]');
+  const buttons = Array.from(root.querySelectorAll('button'));
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let route = 'blue';
+  let frame;
+  let progress = .20;
+
+  const clamp = x => Math.max(0, Math.min(1, x));
+  function circle(x, y, radius, fill) {
+    ctx.beginPath();
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = fill;
+    ctx.fill();
+  }
+
+  function draw(updateStatus = true) {
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const density = devicePixelRatio || 1;
+    const pixelWidth = Math.round(width * density);
+    const pixelHeight = Math.round(height * density);
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
+    ctx.setTransform(density, 0, 0, density, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    const styles = getComputedStyle(root);
+    const theme = (name, fallback) => styles.getPropertyValue(name).trim() || fallback;
+    const tile = Math.min(width / 11, (height - 16) / 5.5);
+    const left = width / 2 - 5.5 * tile;
+    const top = height / 2 - 2.75 * tile;
+    const color = theme('--foreground', 'CanvasText');
+    const board = theme('--muted', 'Canvas');
+    const blue = {x: 3.5, y: 1.5, color: theme('--blue', '#3b82f6')};
+    const amber = {x: 7.5, y: 3.5, color: theme('--orange', '#df8a24')};
+    const snake = theme('--green', '#618547');
+    const beside = route === 'beside';
+    const entry = route === 'amber' ? amber : blue;
+    const exit = route === 'amber' ? blue : amber;
+    const direction = route === 'amber' ? -1 : 1;
+    const head = -1.8 + progress * (beside ? 5.6 : 4.9);
+    const bodyLength = 1.58;
+    const exitStart = .36;
+    const tailCleared = head - bodyLength > exitStart + .4;
+
+    ctx.save();
+    ctx.translate(left, top);
+    ctx.scale(tile, tile);
+    ctx.fillStyle = board;
+    ctx.fillRect(0, 0, 11, 5.5);
+    ctx.strokeStyle = color;
+    ctx.globalAlpha = .10;
+    ctx.lineWidth = 1 / tile;
+    ctx.beginPath();
+    for (let x = 1; x < 11; x++) { ctx.moveTo(x, 0); ctx.lineTo(x, 5.5); }
+    for (let y = 1; y <= 5; y++) { ctx.moveTo(0, y); ctx.lineTo(11, y); }
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    for (const ring of [blue, amber]) {
+      const approach = clamp((head + 1.65) / 1.3);
+      const transit = clamp((2.8 - head) / .65);
+      const light = beside
+        ? (ring === entry ? .34 * clamp(1 - Math.abs(head) / 1.6) : 0)
+        : ring === entry ? approach * transit : clamp((head + .24) / .6) * transit;
+      const {x, y} = ring;
+      circle(x, y, .48, color);
+      circle(x, y, .43, board);
+      circle(x, y, .35, color);
+      ctx.fillStyle = board;
+      for (let side = 0; side < 4; side++) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(side * Math.PI / 2);
+        ctx.fillRect(-.065, -.49, .13, .13);
+        ctx.restore();
+      }
+      const sweep = (ring === entry ? 1 : -1) * light * 2;
+      ctx.strokeStyle = ring.color;
+      ctx.lineWidth = .06 + light * .042;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(x, y, .29 - light * .045, 3.55 + sweep, 4.72 + sweep);
+      ctx.stroke();
+    }
+
+    function sample(station) {
+      if (beside) return [entry.x + station, entry.y + 1, 1];
+      if (station <= 0) {
+        const visible = clamp(-station / .56);
+        return [entry.x + direction * station, entry.y + Math.sin(visible * Math.PI) * .13, visible];
+      }
+      if (station < exitStart) return null;
+      const distance = station - exitStart;
+      const visible = clamp(distance / .60);
+      return [exit.x + direction * distance, exit.y - Math.sin(visible * Math.PI) * .12, visible];
+    }
+
+    for (let part = 0; part < 56; part++) {
+      const fraction = part / 55;
+      const point = sample(head - bodyLength * (1 - fraction));
+      if (!point || point[2] === 0) continue;
+      const [x, y, visibility] = point;
+      const radius = (.035 + .16 * Math.sqrt(fraction)) * visibility;
+      circle(x, y, radius, snake);
+    }
+    const face = sample(head);
+    if (face && face[2] > 0) {
+      const [x, y, visibility] = face;
+      circle(x, y, .247 * visibility, snake);
+      circle(x + direction * .12 * visibility, y - .072 * visibility, .032 * visibility, color);
+    }
+    ctx.restore();
+
+    const phase = beside
+      ? (Math.abs(head) < 1.2 ? 'Passing beside · faint glint, same path and speed' : 'Normal movement')
+      : head < -.56 ? 'Approach · the inner rim brightens'
+        : head < exitStart ? 'Intake · head dips into the center'
+          : tailCleared ? 'Clear · both mouths settle'
+            : 'Emergence · tail still following through';
+    slider.value = String(Math.round(progress * 100));
+    output.value = slider.value + '%';
+    if (updateStatus && status.textContent !== phase) status.textContent = phase;
+  }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    cancelAnimationFrame(frame);
+    route = button.dataset.route;
+    buttons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    progress = reduced.matches ? .44 : 0;
+    draw();
+    if (reduced.matches) return;
+    const start = performance.now();
+    function advance(now) {
+      progress = clamp((now - start) / 2800);
+      draw();
+      if (progress < 1) frame = requestAnimationFrame(advance);
+    }
+    frame = requestAnimationFrame(advance);
+  }));
+  slider.addEventListener('input', () => {
+    cancelAnimationFrame(frame);
+    progress = Number(slider.value) / 100;
+    draw();
+  });
+  new ResizeObserver(() => draw()).observe(canvas);
+  new MutationObserver(() => draw(false)).observe(document.documentElement, {attributes: true});
+  draw();
+})();
+</script>

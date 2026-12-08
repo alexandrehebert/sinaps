@@ -113,17 +113,17 @@ shows all source keys.
 
 ## Reproduce the morphed v1 pilot
 
-From the repository root, use Python 3.9+ with Pillow 10.1+, Godot 4.6 and FFmpeg
-with libx264. The launcher uses `GODOT_BIN` when set. The Python encoder also
+From the repository root, use the [Foxtrot Python environment](../README.md#python-tooling),
+Godot 4.6 and FFmpeg with libx264. The launcher uses `GODOT_BIN` when set. The Python encoder also
 accepts `FFMPEG` or the `imageio-ffmpeg` package. Open Foxtrot once in the
 Godot editor to import textures, or run
 `versions/foxtrot/tools/Launch-foxtrot.command --headless --editor --import --quit`.
 
 ```sh
-python3 -m pip install 'Pillow>=10.1' imageio-ffmpeg
+versions/foxtrot/.venv/bin/python -m pip install imageio-ffmpeg
 manifest=versions/foxtrot/animation/east-to-south-v1.json
 output=/tmp/foxtrot-east-to-south-v1
-python3 versions/foxtrot/tools/animation/animation_factory.py run "$manifest" "$output" \
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/animation/animation_factory.py run "$manifest" "$output" \
   --previous versions/foxtrot/animation/east-to-south-previous.json
 ```
 
@@ -137,8 +137,8 @@ launched directly, create the directories, capture, and assemble in two steps.
 mkdir -p "$output"/native "$output"/runtime "$output"/frames/clean "$output"/frames/guided
 versions/foxtrot/tools/Launch-foxtrot.command --resolution 528x568 --max-fps 120 \
   --script res://tools/animation/capture_animation_factory.gd -- capture "$PWD/$manifest" "$output"
-python3 versions/foxtrot/tools/animation/animation_factory.py capture "$manifest" "$output" --native-ready
-python3 versions/foxtrot/tools/animation/animation_factory.py validate "$manifest" "$output"
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/animation/animation_factory.py capture "$manifest" "$output" --native-ready
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/animation/animation_factory.py validate "$manifest" "$output"
 ```
 
 Use `--fail-on-findings` for a nonzero exit when a metric flags a defect. The

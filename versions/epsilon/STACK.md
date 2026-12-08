@@ -1,6 +1,6 @@
 # Technical Stack
 
-Epsilon is the current version of SINAPS, developed in Godot for 2D. The local review uses Godot 4.6.3, typed GDScript and the Compatibility renderer. Its source art, atlas data and native review scenes are available in the repository. [Current status and commands](README.md) · [Verified production evidence](PRODUCTION.md)
+Epsilon is a retained 2D Godot review project. The local review uses Godot 4.6.3, typed GDScript and the Compatibility renderer. Its source art, atlas data and native review scenes are available in the repository. [Epsilon status and commands](README.md) · [Production evidence](PRODUCTION.md)
 
 An isolated [3D Charlie v1 review](art/previews/round-38-charlie-3d/README.md) now evaluates a continuous procedural character in a fixed orthographic camera, retaining the 2D grid/event fixture. It uses native Godot ArrayMesh surfaces, a custom spatial scale shader, a head-local jaw hinge, geometric eyes and a section-fitted bandana. The workshop has a 744 × 640 board viewport and a separate 256 × 256 anatomy view sharing the same 3D world. It requires no Blender installation, generated bitmap artwork or external runtime plugin. Its GDScript model is a prototype rather than a delivered production DCC asset. Native macOS checks pass; production renderer adoption and packaged Web/mobile checks remain open. [ADR 0003](../../docs/decisions/0003-charlie-3d-prototype.md)
 

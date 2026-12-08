@@ -1,15 +1,14 @@
 # SINAPS Zeta
 
-**Epsilon is the current version of SINAPS.** Zeta is a separate browser prototype. Follow [Epsilon's plan](../epsilon/PLAN.md) for current project work; the Zeta roadmap applies when work on this prototype is explicitly requested.
-
-Zeta is the Phaser and TypeScript browser prototype. It opens a review workshop for Charlie and the food assets. The workshop renders the Twilight Forest terrain, assembles the fitted head and bandana, and offers a straight or curved body study, pause and reduced motion, and nine food assortments. Playable Snake and the final animations are planned.
+Zeta is a separate Phaser and TypeScript browser prototype. Its review workshop renders the Twilight Forest terrain, assembles Charlie's fitted head and bandana, and offers straight and curved body studies, pause and reduced motion, and nine food assortments. Playable Snake and final animations are in the [Zeta plan](PLAN.md). [Foxtrot](../foxtrot/README.md) is the current SINAPS game.
 
 ## Run locally
 
 Use Node.js 24 or later. The Zeta directory has its own [.nvmrc](.nvmrc).
+From the repository root:
 
 ```sh
-cd zeta
+cd versions/zeta
 npm ci
 npm run dev
 ```

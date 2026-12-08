@@ -1,0 +1,23 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: portal-crossing: walkability changed at (5, 0).
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (<session>/check-forest-walkability-negative.gd:187)
+       [1] _check (<session>/check-forest-walkability-negative.gd:183)
+       [2] _check_walkability (<session>/check-forest-walkability-negative.gd:152)
+       [3] _run (<session>/check-forest-walkability-negative.gd:77)
+ERROR: portal-crossing: walkability changed at (5, 3).
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (<session>/check-forest-walkability-negative.gd:187)
+       [1] _check (<session>/check-forest-walkability-negative.gd:183)
+       [2] _check_walkability (<session>/check-forest-walkability-negative.gd:152)
+       [3] _run (<session>/check-forest-walkability-negative.gd:77)
+ERROR: portal-crossing: walkability changed at (5, 6).
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] _fail (<session>/check-forest-walkability-negative.gd:187)
+       [1] _check (<session>/check-forest-walkability-negative.gd:183)
+       [2] _check_walkability (<session>/check-forest-walkability-negative.gd:152)
+       [3] _run (<session>/check-forest-walkability-negative.gd:77)

@@ -1,0 +1,6 @@
+{
+  "switchyard": {"terrain_colors": 80, "clean_gate_source": "../world/switchyard-open.png"},
+  "tidebreak": {"terrain_colors": 88, "preserve_accent_colors": true},
+  "canopy_bends": {"terrain_colors": 88, "preserve_accent_colors": true},
+  "jade_galleries": {"terrain_colors": 80}
+}

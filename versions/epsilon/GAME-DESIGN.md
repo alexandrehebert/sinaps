@@ -1,6 +1,6 @@
 # Game Design
 
-SINAPS is a top-down 2D Snake game. Guide Charlie with a floating joystick, eat to grow and make room for the body through increasingly crowded routes. The presentation emphasizes a readable grid, reliable turns and an expressive character. The current Godot project contains visual and movement studies. This document defines the proposed gameplay.
+Epsilon proposes a top-down 2D Snake game. Guide Charlie with a floating joystick, eat to grow and make room for the body through increasingly crowded routes. The presentation emphasizes a readable grid, reliable turns and an expressive character. The retained Epsilon build contains visual and movement studies. See the [Foxtrot guide](../foxtrot/README.md) for the current playable campaign.
 
 ## Modes and screens
 

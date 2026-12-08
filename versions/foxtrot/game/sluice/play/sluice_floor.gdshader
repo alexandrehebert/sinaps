@@ -11,7 +11,8 @@ uniform float courtyard_fog_seed = 0.0;
 uniform vec2 board_cells = vec2(8.0);
 uniform vec4 board_uv_rect = vec4(0.0, 0.0, 1.0, 1.0);
 uniform bool use_ground_painting = false;
-// The tiled floor uses this slot for its repeating biome surround.
+uniform bool has_floor_channel = false;
+// Whole-map painting, local channel, or repeating biome surround.
 uniform sampler2D ground_painting : source_color, filter_nearest, repeat_disable;
 // Painted terrain uses the exterior here. Tiled terrain uses the rim strip.
 uniform sampler2D biome_edge_texture : source_color, filter_nearest, repeat_disable;
@@ -19,7 +20,7 @@ uniform vec2 ground_painting_origin = vec2(0.0);
 uniform float painted_ground_overhang_shade = 0.18;
 uniform vec4 ground_painting_backdrop : source_color = vec4(0.089, 0.078, 0.060, 1.0);
 uniform float ground_painting_edge_fade = 36.0;
-uniform bool ground_painting_repeat_floor = false;
+uniform bool use_repeatable_floor = false;
 uniform bool stepped_arena = false;
 uniform vec2 arena_spans[4];
 uniform vec2 chasm = vec2(0.0);
@@ -48,6 +49,7 @@ uniform bool has_court_edge_paint = false;
 uniform sampler2D court_edge_paint : source_color, filter_nearest, repeat_disable;
 uniform bool has_vortex_surface = false;
 uniform bool vortex_surface_curls = true;
+uniform bool vortex_black_hole = false;
 uniform bool vortex_crown_lensing = false;
 uniform float vortex_ground_shade = 0.0;
 uniform sampler2D vortex_surface : source_color, filter_nearest, repeat_disable;
@@ -97,6 +99,10 @@ vec3 painted_vortex(vec3 floor_color, vec2 offset, float phase, float aperture, 
 		local = curl * local;
 	}
 	vec4 paint = vortex_cel(local, frame, mouth, frames);
+	if (vortex_black_hole) {
+		// Keep the mouth crisp and progressively blend the painted surround into the floor.
+		paint.a *= 1.0 - smoothstep(18.0, size * 0.5, length(block));
+	}
 	return mix(floor_color, paint.rgb, paint.a);
 }
 
@@ -110,15 +116,17 @@ vec3 paint_floor_vortices(vec3 ground_color, vec2 pixel) {
 		// Color the ground before compositing the painted rings or rendering actors.
 		vec2 blue = (floor(blue_offset * 0.5) * 2.0 + 1.0) / 62.0;
 		vec2 amber = (floor(amber_offset * 0.5) * 2.0 + 1.0) / 62.0;
-		float blue_light = vortex_crown_weight(blue, length(blue), vortex_surface_phase.x);
-		float amber_light = vortex_crown_weight(amber, length(amber), vortex_surface_phase.y);
-		ground_color = mix(ground_color, vec3(0.38, 0.64, 1.0), 0.15 * blue_light);
-		ground_color = mix(ground_color, vec3(1.0, 0.58, 0.32), 0.15 * amber_light);
+		vec2 radii = vec2(length(blue), length(amber));
+		vec2 light = vec2(vortex_crown_weight(blue, radii.x, vortex_surface_phase.x),
+			vortex_crown_weight(amber, radii.y, vortex_surface_phase.y));
+		light *= 1.0 - smoothstep(vec2(0.29), vec2(1.50), radii);
+		ground_color = mix(ground_color, vec3(0.38, 0.64, 1.0), 0.15 * light.x);
+		ground_color = mix(ground_color, vec3(1.0, 0.58, 0.32), 0.15 * light.y);
 	}
 	if (vortex_ground_shade > 0.0) {
 		// Shade the floor under the paint, before the screen lens bends both together.
 		vec2 radii = vec2(length(blue_offset), length(amber_offset)) / 62.0;
-		vec2 shade = 1.0 - smoothstep(vec2(0.50), vec2(1.50), radii);
+		vec2 shade = 1.0 - smoothstep(vec2(0.0), vec2(1.50), radii);
 		shade.y *= mix(0.74, 1.0, vortex_surface_aperture);
 		ground_color *= 1.0 - vortex_ground_shade * max(shade.x, shade.y);
 	}
@@ -405,10 +413,7 @@ vec4 painted_ground(vec2 board_uv) {
 	vec3 exterior = ground_painting_backdrop.rgb;
 	if (fade < 1.0 && has_biome_surround) {
 		// Repeat in board space so the texture stays fixed to the map as the camera moves.
-		vec2 repeat_size = ground_painting_repeat_floor
-			? vec2(textureSize(biome_edge_texture, 0)) : vec2(8.0 * 62.0);
-		float exterior_light = ground_painting_repeat_floor ? 0.63 : 0.83;
-		exterior = textureLod(biome_edge_texture, fract(ground / repeat_size), 0.0).rgb * exterior_light;
+		exterior = textureLod(biome_edge_texture, fract(ground / (8.0 * 62.0)), 0.0).rgb * 0.83;
 	}
 	if (edge_distance <= 0.0) {
 		return vec4(exterior, 1.0);
@@ -431,6 +436,25 @@ vec4 painted_ground(vec2 board_uv) {
 	float shade = smoothstep(0.0, 62.0, max(overhang.x, overhang.y));
 	paint *= 1.0 - painted_ground_overhang_shade * shade;
 	return vec4(mix(exterior, paint, fade), 1.0);
+}
+
+vec4 repeatable_ground(vec2 board_uv, vec4 tile) {
+	vec2 ground = board_uv * board_cells * 62.0;
+	vec3 paint = tile.rgb;
+	if (has_floor_channel) {
+		// The channel continues through the camera's north and south edges.
+		vec2 size = vec2(textureSize(ground_painting, 0));
+		vec2 uv = (ground - ground_painting_origin) / size;
+		if (uv.x >= 0.0 && uv.x < 1.0) {
+			uv.y = 1.0 - abs(mod(uv.y, 2.0) - 1.0);
+			vec4 channel = textureLod(ground_painting, uv, 0.0);
+			paint = mix(paint, channel.rgb, channel.a);
+		}
+	}
+	if (show_forage_stones) {
+		paint = paint_forage_stones(paint, ground / 62.0);
+	}
+	return vec4(paint_floor_vortices(paint, ground), 1.0);
 }
 
 vec3 paint_exit_arrow(vec3 floor_color, vec2 board_pixel) {
@@ -459,7 +483,7 @@ void fragment() {
 		vec2 board_tiles = floor_tile_coords(board_uv);
 		// Each floor texture repeats at the same 62-pixel gameplay pitch.
 		vec4 tile = texture(TEXTURE, fract(board_tiles * 62.0 * TEXTURE_PIXEL_SIZE));
-		COLOR = tiled_floor(board_uv, board_tiles, tile);
+		COLOR = use_repeatable_floor ? repeatable_ground(board_uv, tile) : tiled_floor(board_uv, board_tiles, tile);
 	}
 	if (has_court_edge_paint) {
 		// The transparent edge painting is centered on the court at native scale.

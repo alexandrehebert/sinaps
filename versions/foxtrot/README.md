@@ -4,6 +4,54 @@ Foxtrot is the current SINAPS Godot build. Start here to play the campaign or
 open its Debug workspace. Use the [plan](PLAN.md) for design and open work,
 the [verification guide](VERIFICATION.md) for checks, and the
 [art direction](art/ART-DIRECTION.md) for asset work.
+The [working audit](docs/audit/context-audit.md) and
+[refactoring plan](docs/audit/refactoring-plan.md) record the current review,
+evidence, and remaining work. The
+[Codex handoff](docs/audit/codex-handoff.md) summarizes the findings,
+proposed guidelines and external map-design research for implementation.
+
+Foxtrot's reusable skills live under [.agents/skills](.agents/skills/), and
+its Codex roles under [.codex/agents](.codex/agents/). To discover the
+version-local skills in Codex, start it from `versions/foxtrot` or a
+subdirectory, then check `/skills` for `foxtrot-forest-design` and
+`foxtrot-full-map-art`. When delegating, confirm that the relevant role is
+available or provide its file explicitly. From a repository-root session,
+read the linked skill and role files explicitly instead of assuming they
+were discovered. See the [Codex skill discovery documentation](https://developers.openai.com/codex/skills/).
+
+## Python tooling
+
+Foxtrot's art tools and checks use Python 3.11 or newer, Pillow and NumPy.
+From the repository root, create a local environment once and install the
+shared [requirements](requirements.txt):
+
+```sh
+python3.11 -m venv --copies versions/foxtrot/.venv
+versions/foxtrot/.venv/bin/python -m pip install -r versions/foxtrot/requirements.txt
+versions/foxtrot/.venv/bin/python -c 'import sys, pathlib, PIL, numpy, tomllib; assert pathlib.Path(sys.prefix).resolve() == pathlib.Path("versions/foxtrot/.venv").resolve(), sys.prefix; print(sys.version, PIL.__version__, numpy.__version__)'
+```
+
+If `python3.11` is unavailable, install Python 3.11 first. With `uv`
+installed, find or install its Python 3.11 (`uv python install 3.11`), then
+use `"$(uv python find 3.11)" -m venv --copies versions/foxtrot/.venv`
+and the same pip install and verification commands above.
+The environment is local and Git-ignored; recreate it if its base Python
+is moved or removed. Do not use a temporary session environment as the
+project interpreter.
+
+Run Python commands from the repository root using
+`versions/foxtrot/.venv/bin/python` explicitly, including commands in older
+documents that say `python3`. Activation is optional in an interactive
+shell, but does not carry into separate agent shell calls. On Windows, use
+`versions/foxtrot/.venv/Scripts/python.exe` instead. `PIL` is provided by
+the **Pillow** package; `tomllib` is part of Python starting with 3.11.
+If imports fail, check the exact interpreter and run the install command
+above rather than installing into system Python. Use `--copies` when
+creating the environment: in some agent command executions a symlinked
+Python was resolved to its base executable, bypassing the virtualenv and
+its packages. The verification command checks `sys.prefix` as well as
+imports. The archived animation encoder additionally needs FFmpeg or
+`imageio-ffmpeg`.
 
 ## Current Godot build
 
@@ -13,6 +61,11 @@ On macOS, open the editor with
 [court playtest launcher](tools/Launch-compact-portal-playtest.command) uses
 **sinaps**. Both use Charlie’s app icon. A macOS player export also uses
 **sinaps** and Charlie’s icon.
+
+Open [Launch-first-bites-debug.command](tools/Launch-first-bites-debug.command)
+to start **First Bites** in a maximized **sinaps Debug** window. The Terminal
+launcher reopens the same level when Godot quits or is force-quit. Press
+**Ctrl+C** in that Terminal to stop the game and its automatic relaunch.
 
 Open [project.godot](project.godot) and press **F5 → Game**. Exported
 players open the bandana selector directly. Choose a snake, press **Next**,

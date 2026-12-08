@@ -11,7 +11,4 @@ The route checks compare the eye line with its original registration,
 verify level and downward-only body sections, and check for new mesh
 folds, width changes, and exposed caps through tail clearance.
 
-| Turn | Entry | Diagonal | Exit |
-| --- | --- | --- | --- |
-| Right → Down | [Right](right-down/right-four-panel-comparison.png) | [Diagonal](right-down/diagonal-four-panel-comparison.png) | [Down](right-down/down-four-panel-comparison.png) |
-| Left → Down | [Left](left-down/left-four-panel-comparison.png) | [Diagonal](left-down/diagonal-four-panel-comparison.png) | [Down](left-down/down-four-panel-comparison.png) |
+The two linked handoff sheets are the retained comparison images for this review.

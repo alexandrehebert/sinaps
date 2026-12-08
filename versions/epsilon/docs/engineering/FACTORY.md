@@ -90,13 +90,11 @@ python3 versions/epsilon/tools/factory.py verify --archive-only
 python3 versions/epsilon/tools/factory.py verify --base BASE_COMMIT --head HEAD
 ```
 
-The current repository CI configuration runs the Git base comparison across the whole commit. It checks the history contract and generated documentation without silently rebuilding files to make a check pass. The Epsilon-only scope described here applies to the documented project workflow.
-
-### First repository adoption
-
-The working tree already contains 82 backfilled entries and Epsilon and Zeta files that are not yet tracked by Git. When the Git base has no `history/index.json`, the first CI comparison may use those entries to cover already archived media. It still requires a new, dated delivery entry with actual verification and snapshots of previously unrecorded current code. This one-time adoption does not invent earlier dates or test results. Once the base contains the history index, normal checks require new delivery entries for the changed states.
-
-The workflow file makes the check available after it is committed and pushed. It does not itself enable a required merge check. Repository rules must require the successful job after a real run; that remote setting is a separate activation step. GitHub explains the distinction in its [status-check documentation](https://docs.github.com/en/pull-requests/reference/status-checks).
+The [quality workflow](../../../../.github/workflows/quality.yml) runs the Git
+base comparison across the full commit on pull requests, merge queues and
+branch pushes covered by the workflow. A manual run checks the archive.
+CI verifies the history and generated documentation as submitted. Required
+merge checks are configured separately in the repository rules.
 
 ## Incremental factory roadmap
 

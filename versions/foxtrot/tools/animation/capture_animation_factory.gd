@@ -1,6 +1,7 @@
 extends SceneTree
 ## Sample the default game view at exact key times and at fixed 60 Hz.
 
+const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const FPS := 60
 const POSES := 12
 const GAZE_EPSILON := 0.000001
@@ -30,7 +31,7 @@ func _run() -> void:
 	_config = manifest.native
 	_output = args[2]
 	var generated: bool = _config.get("generated_route", false)
-	var scene_path: String = _config.get("scene", ProjectSettings.get_setting("application/run/main_scene"))
+	var scene_path: String = _config.get("scene", SceneFlow.DEBUG)
 	if generated:
 		scene_path = "res://tools/animation/factory_route.tscn"
 	var scene := load(scene_path) as PackedScene

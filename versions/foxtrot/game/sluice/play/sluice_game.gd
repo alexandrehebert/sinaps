@@ -22,7 +22,7 @@ const UPRIGHT_ART := "res://game/sluice/play/sluice_portal_pair.tscn"
 const MotionEffects := preload("res://game/sluice/play/sluice_motion_effects.gd")
 const Ambience := preload("res://game/sluice/play/sluice_ambience.gd")
 const MapAmbience := preload("res://game/sluice/play/sluice_map_ambience.gd")
-const ForestAmbience := preload("res://game/sluice/play/first_bites_ambience.gd")
+const FOREST_FLOOR := preload("res://game/sluice/art/biomes/forest-kit-v1/floor.png")
 const LossFade := preload("res://game/sluice/play/sluice_loss_fade.gd")
 const TouchJoystick := preload("res://game/sluice/play/touch_joystick.gd")
 const Minimap := preload("res://game/sluice/play/sluice_minimap.gd")
@@ -148,6 +148,7 @@ var _snake_pose_pending := false
 @onready var _mobile_web := OS.has_feature("foxtrot_mobile_web")
 @onready var _low_power := _mobile_web or "--low-power" in OS.get_cmdline_user_args()
 @onready var _ambience: Ambience = $Board/Ambience
+@onready var _forest_scenery := get_node_or_null("Board/ForestScenery") as Node2D
 @onready var _map_ambience: MapAmbience = get_node_or_null("Board/MapAmbience")
 @onready var _pickup_effects: PickupEffects = $Board/PickupClip/PickupEffects
 @onready var _motion_effects: MotionEffects = $Board/MotionEffects
@@ -312,8 +313,6 @@ func _ready() -> void:
 	_joystick.pointer_started.connect(_on_pointer_started)
 	_joystick.direction_changed.connect(_steer)
 	snake.setup(session, bandana_index, _low_power)
-	if _map_ambience is ForestAmbience:
-		_map_ambience.setup_foreground(snake, _floor_material)
 	if _court_exit != null:
 		if session.key_cell != Session.NO_FRUIT:
 			_inserted_key.offset.x = -floorf(_inserted_key.texture.get_width() * 0.5)
@@ -356,10 +355,10 @@ func _style_biome_floor() -> void:
 	_minimap.set_palette(biome.edge_light, biome.edge_shadow)
 	_floor.texture = biome.floor_texture
 	var painted: bool = _floor_material.get_shader_parameter(&"use_ground_painting") == true
-	if painted:
-		var repeat_floor: bool = _floor_material.get_shader_parameter(&"ground_painting_repeat_floor") == true
-		_floor_material.set_shader_parameter(&"biome_edge_texture",
-			biome.floor_texture if repeat_floor else biome.surround_texture)
+	if _floor_material.get_shader_parameter(&"use_repeatable_floor") == true:
+		_floor.texture = FOREST_FLOOR
+	elif painted:
+		_floor_material.set_shader_parameter(&"biome_edge_texture", biome.surround_texture)
 	else:
 		_floor_material.set_shader_parameter(&"ground_painting", biome.surround_texture)
 		var rim: Texture2D = biome.rim_texture
@@ -925,6 +924,8 @@ func step(delta: float, defer_pose := false) -> void:
 	if (playing and (not _low_power or vortex_level)) or (vortex_level and last_phase == Session.Phase.EXITING):
 		_mist_time += delta
 		_floor_material.set_shader_parameter(&"mist_time", _mist_time)
+		if _forest_scenery != null and not _low_power:
+			(_forest_scenery.material as ShaderMaterial).set_shader_parameter(&"wind_time", _mist_time)
 	if last_phase != Session.Phase.PAUSED:
 		_pickup_effects.advance(delta)
 		_forage_reactions.advance(delta)

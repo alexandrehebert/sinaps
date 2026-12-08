@@ -54,6 +54,7 @@ func use_surface(texture: Texture2D, floor_material: ShaderMaterial, black_hole:
 	_split_amber_warp = split_amber_warp
 	floor_material.set_shader_parameter(&"has_vortex_surface", texture != null)
 	floor_material.set_shader_parameter(&"vortex_surface", texture)
+	floor_material.set_shader_parameter(&"vortex_black_hole", black_hole)
 	if _warp != null:
 		_warp.set_shader_parameter(&"has_painted_vortices", texture != null)
 		_warp.set_shader_parameter(&"vortex_black_hole", black_hole)

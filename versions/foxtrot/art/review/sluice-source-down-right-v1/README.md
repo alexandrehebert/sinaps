@@ -18,7 +18,7 @@ original top-left panel.
 
 The native Godot capture verified the three cels in order, arrow-key steering,
 the slider, the middle cel's bandana tint mask, and tail clearance. See the
-[play and capture commands](../../../README.md#original-art-turn-milestones).
+[play and capture commands](../../../archive/MILESTONES.md#original-art-steering-milestones).
 
 Both directions passed at 60 Hz with 214 native frames, 6/9/9 bend ticks by
 cel, 119 px/s and 7 px of tail clearance. The Down → Right capture shows

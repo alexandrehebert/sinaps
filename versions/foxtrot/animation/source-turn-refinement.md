@@ -55,7 +55,7 @@ shadow are drawn by Godot. Review the four-pane diff before accepting the pose.
 The source file used by the extractor is the byte-identical copy of the
 attachment at
 [full-turn.png](../art/review/sluice-b-bandana-turn-concepts-v17/full-turn.png).
-Use the [Foxtrot review commands](../README.md#original-art-turn-milestones)
+Use the [Foxtrot review commands](../archive/MILESTONES.md#original-art-steering-milestones)
 to reproduce the capture, compare it with the retained left turn, and check
 the final frame.
 

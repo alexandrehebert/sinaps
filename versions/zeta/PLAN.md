@@ -1,6 +1,6 @@
 # Zeta Plan
 
-**This roadmap is specific to the Zeta prototype. Epsilon is the current version of SINAPS**, and [Epsilon's roadmap](../epsilon/PLAN.md) is the default project plan. The milestones below apply when work on Zeta is explicitly requested.
+This roadmap applies to the Zeta browser prototype. Use the [Foxtrot plan](../foxtrot/PLAN.md) for the current SINAPS game.
 
 The browser workshop is the completed foundation. The next milestone is to choose a renderer for Charlie in the browser. Use the imported art for like-for-like renderer measurements and the approved Godot v10 comparison as the artistic reference. [Workshop](README.md) · [Approved Godot comparison](../epsilon/art/previews/round-17-arena/reference-pose/comparison-v10.png)
 

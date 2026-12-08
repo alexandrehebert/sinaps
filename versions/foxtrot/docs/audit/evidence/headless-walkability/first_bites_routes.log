@@ -1,0 +1,6 @@
+Check: first_bites_routes
+Command: ['<repo>/versions/foxtrot/tools/Launch-foxtrot.command', '--headless', '--script', 'res://tests/check_first_bites_routes.gd']
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: all 240 First Bites fruit layouts have a complete winning route.

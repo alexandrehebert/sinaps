@@ -623,7 +623,7 @@ Live source: `versions/foxtrot/art/runtime/sluice-source-milestone-v1/diagonal-l
 ## Sources, prompts and reports
 
 - [SKILL.md](../assets/a2/a2fd9bc6b6a26bf5c6fcbf30f4f08c48e3123cf1d162cda88e9eada8495d95ee.md.txt) — `.agents/skills/sinaps-delivery/SKILL.md` (no longer in working files)
-- [deploy-charlie.yml](../assets/9c/9c0c3491dcc7805f59d9a8242c0589dd4f0cf92da26825945c622b7683682c18.yml) — [.github/workflows/deploy-charlie.yml](../../.github/workflows/deploy-charlie.yml)
+- [deploy-charlie.yml](../assets/9c/9c0c3491dcc7805f59d9a8242c0589dd4f0cf92da26825945c622b7683682c18.yml) — `.github/workflows/deploy-charlie.yml` (no longer in working files)
 - [quality.yml](../assets/4d/4d9a5c0f56e6502a1780a696b4757ffe70dbc0d277cdb6285bdc8d88b547923c.yml) — [.github/workflows/quality.yml](../../.github/workflows/quality.yml)
 - [.gitignore](../assets/65/65d84169571b896d8bfb40d581c713fdc0528fd20d4beaf1780a3d024d606cbb) — [.gitignore](../../.gitignore)
 - [AGENTS.md](../assets/1e/1e8a62a50d9269ca264e15210e2541ddad4f7f253a9e568e15213f413ab7a012.md.txt) — [AGENTS.md](../../AGENTS.md)

@@ -1,5 +1,9 @@
 # Painted Forest campaign
 
+The [Forest kit compositions](../forest-kit-v1/README.md) are the current
+scene designs. These paintings document the original woodland and supply
+the registered river, precipice, and gate artwork used by the kit.
+
 Each map was generated as a complete location with ImageGen using First Bites
 as the style reference and the prior live map at the same scale as a layout guide.
 The [campaign reference board](campaign-reference-board.webp) shows the five
@@ -48,8 +52,8 @@ The bake fills only the spaces under moving sprites from the
 Charlie’s head spans 85 native pixels. The painted shutters lift from the
 same thresholds used by the game. The blue and amber vortex centers
 remain 310 px apart across the river and 558 px apart across the precipice.
-The artwork fades into a darker repeat of the Forest floor beyond the
-canvas in wider and taller views. The existing scene boundaries still
+The artwork stays opaque and a darker repeat of the Forest floor continues
+beyond its canvas in wider and taller views. The existing scene boundaries still
 define the playable area.
 
 For Vortex Riff, the working painting places the brass-lined keyhole at source

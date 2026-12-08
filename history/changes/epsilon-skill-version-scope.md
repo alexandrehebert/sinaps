@@ -1,6 +1,6 @@
 # Keep the Epsilon delivery skill inside Epsilon
 
-[Main changelog](../../CHANGELOG.md) · [History guide](../README.md) · [Previous change](versions-folder-reorganization.md)
+[Main changelog](../../CHANGELOG.md) · [History guide](../README.md) · [Previous change](versions-folder-reorganization.md) · [Next change](epsilon-documentation-maintenance.md)
 
 Remove the repository-root copy of the Epsilon delivery skill and its metadata.
 

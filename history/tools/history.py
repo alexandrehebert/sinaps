@@ -262,8 +262,8 @@ def render_page(entry, previous, following, relocations=None):
 
 def render_changelog(entries):
     page = ROOT / "CHANGELOG.md"
-    lines = ["# SINAPS changelog", "", "One page per retained change, with its images, videos, prompts and source files. Epsilon is the current project; legacy versions and the separate Zeta prototype are explicitly labeled.", "",
-             "[How to browse and record a change](history/README.md) · [Current Epsilon plan](versions/epsilon/PLAN.md)", "",
+    lines = ["# SINAPS changelog", "", "One page per retained change, with its images, videos, prompts and source files.", "",
+             "[How to browse and record a change](history/README.md) · [Epsilon roadmap](versions/epsilon/PLAN.md)", "",
              "The earlier history was reconstructed from the surviving archive. Round and version order is retained; missing dates and unrecorded intermediate states are not invented. Displayed assets are immutable snapshots.", "",
              "## Changes", "", "Newest archive sequence first. Unknown dates indicate missing historical evidence, not the import date.", "",
              "| Sequence | Change | Date | Status |", "| --- | --- | --- | --- |"]
@@ -289,7 +289,7 @@ The former `screenshots` folder is now `history`. Its saved motion-grid image is
 - [Entry descriptions](entries/) contain the ordered source metadata for each page.
 - [Snapshot index](index.json) records each original path, SHA-256 hash, file size and archived path.
 - [Assets](assets/) contains content-addressed copies. Identical bytes share a copy across entries. Working art remains in its project directories.
-- [Current Epsilon documentation](../versions/epsilon/README.md) describes the current implementation and approved visual reference.
+- [Epsilon documentation](../versions/epsilon/README.md) describes the retained Godot review build and its approved fixed visual reference.
 
 ## Reading the older history
 

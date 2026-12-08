@@ -1,0 +1,218 @@
+{
+  "canopy-bends": {
+    "canvas": [
+      1550,
+      1170
+    ],
+    "key_anchor": [
+      465,
+      399
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "compact": {
+    "canvas": [
+      990,
+      850
+    ],
+    "key_anchor": [
+      495,
+      673
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "desert": {
+    "canvas": [
+      1550,
+      1330
+    ],
+    "key_anchor": [
+      775,
+      1099
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "forest": {
+    "canvas": [
+      1550,
+      1330
+    ],
+    "key_anchor": [
+      775,
+      1099
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "jade-galleries": {
+    "canvas": [
+      1550,
+      1170
+    ],
+    "key_anchor": [
+      1023,
+      833
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "large-map": {
+    "canvas": [
+      1050,
+      840
+    ],
+    "key_anchor": [
+      773,
+      451
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "portal-crossing": {
+    "canvas": [
+      1390,
+      880
+    ],
+    "key_anchor": [
+      943,
+      440
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "sea": {
+    "canvas": [
+      1550,
+      1330
+    ],
+    "key_anchor": [
+      775,
+      1099
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "snow": {
+    "canvas": [
+      1550,
+      1330
+    ],
+    "key_anchor": [
+      775,
+      1099
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "switchyard": {
+    "canvas": [
+      1550,
+      1170
+    ],
+    "key_anchor": [
+      1023,
+      833
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "temple": {
+    "canvas": [
+      1550,
+      1330
+    ],
+    "key_anchor": [
+      775,
+      1099
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "the-key": {
+    "canvas": [
+      1140,
+      840
+    ],
+    "key_anchor": [
+      632,
+      513
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "tidebreak": {
+    "canvas": [
+      1550,
+      1170
+    ],
+    "key_anchor": [
+      465,
+      399
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "tropical": {
+    "canvas": [
+      1550,
+      1330
+    ],
+    "key_anchor": [
+      775,
+      1099
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "upright-portals": {
+    "canvas": [
+      1050,
+      840
+    ],
+    "key_anchor": [
+      773,
+      451
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "urban": {
+    "canvas": [
+      1550,
+      1330
+    ],
+    "key_anchor": [
+      775,
+      1099
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "volcanic": {
+    "canvas": [
+      1550,
+      1330
+    ],
+    "key_anchor": [
+      775,
+      1099
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  },
+  "vortex-riff": {
+    "canvas": [
+      2730,
+      900
+    ],
+    "key_anchor": [
+      1954,
+      574
+    ],
+    "key_width": 36,
+    "cell_pitch": 62
+  }
+}

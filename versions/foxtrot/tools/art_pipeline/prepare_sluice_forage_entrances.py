@@ -4,7 +4,7 @@ from math import sin, pi
 
 from PIL import Image, ImageDraw
 
-from prepare_sluice_forage_v2 import CEL_SIZE, OUTPUT as FORAGE
+from prepare_sluice_forage_v2 import CEL_SIZE, OUTPUT as FORAGE, SHADOW_SIZE, shadow_cel
 from prepare_sluice_forage_v2 import SHADOW_OUTPUT as FORAGE_SHADOWS
 
 OUTPUT = FORAGE.with_name("sluice-forage-entrances.png")
@@ -195,7 +195,6 @@ def main():
         column = item % 4 if item < 12 else 0
         resting = cel(atlas, column, row)
         shadow = cel(shadow_atlas, column, row)
-        pivot = (48, shadow.getbbox()[3] - 3)
         for frame in range(FRAMES):
             sprite = resting
             footprint = shadow
@@ -205,7 +204,9 @@ def main():
                 else:
                     column, dx, dy = INSECTS[item - 12][frame]
                     sprite = pose(cel(atlas, column, row), shift=(dx, dy))
-                footprint = pose(shadow, pivot=pivot, scale=(.78 + .22 * frame / (FRAMES - 1), 1))
+                width = .78 + .22 * frame / (FRAMES - 1)
+                scaled = pose(shadow, scale=(width, 1)).getchannel("A")
+                footprint = shadow_cel(scaled.resize((SHADOW_SIZE, SHADOW_SIZE), Image.Resampling.NEAREST))
             position = (frame * CEL_SIZE, item * CEL_SIZE)
             result.paste(sprite, position)
             shadows.paste(footprint, position)

@@ -1,0 +1,42 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API 4.1 Metal - 90.5 - Compatibility - Using Device: Apple - Apple M1 Pro
+
+CAPTURE 1-spawn scene=res://game/sluice/play/sluice_first_bites.tscn route= head=(2, 8) phase=0 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(150.0, 159.0)
+FIRST_BITES seed=42 food=[(3, 5), (7, 2), (9, 5)]
+CAPTURE 1-food-1 scene=res://game/sluice/play/sluice_first_bites.tscn route=RUUU head=(3, 5) phase=1 score=1 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(150.0, 159.0)
+CAPTURE 1-food-2 scene=res://game/sluice/play/sluice_first_bites.tscn route=RUUURRRRUUU head=(7, 2) phase=1 score=2 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(150.0, 159.0)
+CAPTURE 1-food-3 scene=res://game/sluice/play/sluice_first_bites.tscn route=RUUURRRRUUURRDDD head=(9, 5) phase=1 score=3 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(150.0, 159.0)
+CAPTURE 1-gate scene=res://game/sluice/play/sluice_first_bites.tscn route=RUUURRRRUUURRDDDRRRUUUUULLLLLL head=(6, 0) phase=1 score=3 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(150.0, 159.0)
+CAPTURE 1-win scene=res://game/sluice/play/sluice_first_bites.tscn route=RUUURRRRUUURRDDDRRRUUUUULLLLLLU head=(6, -1) phase=4 score=3 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(150.0, 159.0)
+COMPLETED scene=res://game/sluice/play/sluice_first_bites.tscn route=RUUURRRRUUURRDDDRRRUUUUULLLLLLU
+CAPTURE 2-spawn scene=res://game/sluice/play/sluice_key_level.tscn route= head=(2, 5) phase=0 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(274.0, 190.0)
+CAPTURE 2-key scene=res://game/sluice/play/sluice_key_level.tscn route=RRR head=(5, 5) phase=1 score=0 key=true image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(274.0, 190.0)
+CAPTURE 2-unlocking scene=res://game/sluice/play/sluice_key_level.tscn route=RRRULUUUUU head=(4, 0) phase=1 score=0 key=true image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(274.0, 190.0)
+CAPTURE 2-win scene=res://game/sluice/play/sluice_key_level.tscn route=RRRULUUUUU head=(4, -1) phase=4 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(274.0, 190.0)
+COMPLETED scene=res://game/sluice/play/sluice_key_level.tscn route=RRRULUUUUU
+CAPTURE 3-spawn scene=res://game/sluice/play/sluice_portal_crossing.tscn route= head=(2, 3) phase=0 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(88.0, 221.0)
+CAPTURE 3-approach scene=res://game/sluice/play/sluice_portal_crossing.tscn route=R head=(3, 3) phase=1 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(88.0, 221.0)
+CAPTURE 3-transit scene=res://game/sluice/play/sluice_portal_crossing.tscn route=RR head=(4, 3) phase=1 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(88.0, 221.0)
+CAPTURE 3-emergence scene=res://game/sluice/play/sluice_portal_crossing.tscn route=RR head=(10, 3) phase=1 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(88.0, 221.0)
+CAPTURE 3-viewport-1440x700 scene=res://game/sluice/play/sluice_portal_crossing.tscn route=RR head=(10, 3) phase=1 score=0 key=false image=(1802, 876) window=(1440, 700) scale=[0.79911208152771, 0.79908674955368] camera=(436.0, 221.0)
+CAPTURE 3-viewport-650x1100 scene=res://game/sluice/play/sluice_portal_crossing.tscn route=RR head=(10, 3) phase=1 score=0 key=false image=(1106, 1871) window=(650, 1100) scale=[0.58770340681076, 0.58792090415955] camera=(88.0, 718.0)
+CAPTURE 3-key scene=res://game/sluice/play/sluice_portal_crossing.tscn route=RRR head=(11, 3) phase=1 score=0 key=true image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(88.0, 221.0)
+CAPTURE 3-win scene=res://game/sluice/play/sluice_portal_crossing.tscn route=RRRUUUU head=(11, -1) phase=4 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(88.0, 221.0)
+COMPLETED scene=res://game/sluice/play/sluice_portal_crossing.tscn route=RRRUUUU
+CAPTURE 4-spawn scene=res://game/sluice/play/sluice_vortex_pass.tscn route= head=(2, 3) phase=0 score=0 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(96.0, 221.0)
+CAPTURE 4-approach scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRR head=(12, 3) phase=1 score=1 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(-239.0, 221.0)
+CAPTURE 4-transit scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRRR head=(13, 3) phase=1 score=1 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(-554.0, 221.0)
+CAPTURE 4-emergence scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRRR head=(23, 3) phase=1 score=1 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(-873.0, 221.0)
+CAPTURE 4-viewport-1440x700 scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRRR head=(23, 3) phase=1 score=1 key=false image=(1802, 876) window=(1440, 700) scale=[0.79911208152771, 0.79908674955368] camera=(-525.0, 221.0)
+CAPTURE 4-viewport-650x1100 scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRRR head=(23, 3) phase=1 score=1 key=false image=(1106, 1871) window=(650, 1100) scale=[0.58770340681076, 0.58792090415955] camera=(-873.0, 718.0)
+CAPTURE 4-key scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRRRRRRRDD head=(27, 5) phase=1 score=1 key=true image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(-1152.0, 221.0)
+CAPTURE 4-exiting scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRRRRRRRDDRRRRRRUUUU head=(33, 1) phase=5 score=1 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(-1222.0, 221.0)
+CAPTURE 4-win scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRRRRRRRDDRRRRRRUUUU head=(33, 1) phase=4 score=1 key=false image=(1106, 876) window=(1106, 876) scale=[1.0, 1.0] camera=(-1222.0, 221.0)
+COMPLETED scene=res://game/sluice/play/sluice_vortex_pass.tscn route=RRRRRRRRRRRRRRRDDRRRRRRUUUU
+CAPTURE 5-spawn scene=res://game/sluice/play/sluice_threefold_gate_forest.tscn route= head=(3, 8) phase=0 score=0 key=false image=(1138, 1010) window=(1138, 1010) scale=[1.0, 1.0] camera=(104.0, 164.0)
+CAPTURE 5-two-food scene=res://game/sluice/play/sluice_threefold_gate_forest.tscn route=DRRRRR head=(8, 9) phase=1 score=2 key=false image=(1138, 1010) window=(1138, 1010) scale=[1.0, 1.0] camera=(104.0, 164.0)
+CAPTURE 5-plates scene=res://game/sluice/play/sluice_threefold_gate_forest.tscn route=DRRRRRRRRRUULLLLLLLLUULUURRRRRRRRDDDDDLLLL head=(7, 8) phase=1 score=5 key=false image=(1138, 1010) window=(1138, 1010) scale=[1.0, 1.0] camera=(104.0, 164.0)
+CAPTURE 5-gate scene=res://game/sluice/play/sluice_threefold_gate_forest.tscn route=DRRRRRRRRRUULLLLLLLLUULUURRRRRRRRDDDDDLLLLLLUUUUUURRR head=(8, 2) phase=1 score=5 key=false image=(1138, 1010) window=(1138, 1010) scale=[1.0, 1.0] camera=(104.0, 164.0)
+CAPTURE 5-win scene=res://game/sluice/play/sluice_threefold_gate_forest.tscn route=DRRRRRRRRRUULLLLLLLLUULUURRRRRRRRDDDDDLLLLLLUUUUUURRRU head=(8, 1) phase=4 score=5 key=false image=(1138, 1010) window=(1138, 1010) scale=[1.0, 1.0] camera=(104.0, 164.0)
+COMPLETED scene=res://game/sluice/play/sluice_threefold_gate_forest.tscn route=DRRRRRRRRRUULLLLLLLLUULUURRRRRRRRDDDDDLLLLLLUUUUUURRRU
+PASS: five seeded Forest campaign routes and rendered checkpoints.

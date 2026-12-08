@@ -12,23 +12,16 @@ views in the same change as the in-game artwork.
 
 ## Forest campaign
 
-[Forest kit v1](forest-kit-v1/README.md) assembles The Key from registered
-biome materials, trees, foliage, and rocks around the existing gameplay
-layout. Its populated proof and runtime ground are rebuilt from the same
-placements.
+The [approved First Bites clearing](live/forest-repeat-floor-first-bites.webp)
+sets the Forest palette and scale. All five maps use the
+[Forest kit](forest-kit-v1/README.md) for a shared floor tile, independent
+plants, and their own landmark artwork. The kit index links each populated
+composition to its placements and gameplay anchors.
 
-The live Forest campaign continues past the edges of these compositions
-with a repeating floor texture at native pitch. The authored scenery and
-gameplay boundaries stay in their map coordinates.
-
-[Generated Forest compositions and registration](forest-campaign-painted-v1/README.md)
-cover The Key, Portal Crossing, Vortex Riff, and Threefold Gate. Portal
-Crossing uses the larger foliage and rock shapes of First Bites around
-broad, muted river bands based on the earlier volcanic current. The Vortex
-Riff composition includes the inset keyhole and its guide documents the
-stone outcrop's collision footprint. First Bites
-uses its registered foliage and fruit-altar composition below. The
-[earlier Forest layout references](forest-campaign/README.md) remain available.
+The [registered Forest paintings](forest-campaign-painted-v1/README.md)
+supply the local river, ravine, and gate surround crops. Their prompts and the
+[earlier Forest layouts](forest-campaign/README.md) remain available as
+source history.
 
 ## Working artwork and sources
 
@@ -119,16 +112,13 @@ The same approach follows the stepped Biome Court in all eight terrain types.
 The [generated paintings, guides and prompts](painted-boundaries/) document the full-map designs.
 The [current boundary compositions](painted-boundaries/uniform-registration/) and [First Bites clearing](first-bites-expanded/uniform-registration/) use the same scale on both axes. The [registration tool](../../../tools/art_pipeline/prepare_playable_boundary_paint.py) bakes the placed campaign ground and court edge layers.
 
-First Bites derives its terrain and foliage from the registered
-[paint and depth source](first-bites-expanded/uniform-registration/forest-ground-depth.png).
-The [populated depth study](first-bites-expanded/uniform-registration/foreground-depth-review.webp)
-shows the raised west, south, and east leaves in context.
-See [First Bites foliage registration](first-bites-expanded/FOREGROUND.md)
-for the bake, the rendered regression test, and the earlier mask revisions.
+First Bites uses the [shared floor and plant placements](forest-kit-v1/first-bites-populated.webp).
+The [foliage registration notes](first-bites-expanded/FOREGROUND.md) explain
+the alignment of its animated plant layers and foreground depth.
 
 | Map | Working artwork | Sources and layout |
 | --- | --- | --- |
-| First Bites | [Registered foliage, fog and fruit altars](first-bites-moss-altars-v1/registered-foliage.webp) | [Generated full map](first-bites-moss-altars-v1/generated.png) · [Altar reference and prompts](first-bites-moss-altars-v1/prompt.md) · [Altar sprite bake](../../../tools/art_pipeline/prepare_first_bites_altars.py) · [Previous stone study](first-bites-expanded/larger-stones-closed.webp) · [Fog crossing Charlie](forest-fog-over-charlie.webp) · [Earlier foliage study](forest-foliage-wind-closed.png) · [Foliage bend bake](../../../tools/art_pipeline/prepare_first_bites_foliage.py) · [Root door studies](../first-bites-root-door-v3/README.md) |
+| First Bites (earlier painted clearing) | [Registered foliage, fog and fruit altars](first-bites-moss-altars-v1/registered-foliage.webp) | [Generated full map](first-bites-moss-altars-v1/generated.png) · [Altar reference and prompts](first-bites-moss-altars-v1/prompt.md) · [Altar sprite bake](../../../tools/art_pipeline/prepare_first_bites_altars.py) · [Previous stone study](first-bites-expanded/larger-stones-closed.webp) · [Fog crossing Charlie](forest-fog-over-charlie.webp) · [Earlier foliage study](forest-foliage-wind-closed.png) · [Foliage bend bake](../../../tools/art_pipeline/prepare_first_bites_foliage.py) · [Root door studies](../first-bites-root-door-v3/README.md) |
 | The Key (earlier Desert art) | [Foreground sand crossing Charlie](desert-storm-over-charlie.webp) · [Sandstorm over the court](desert-storm-front.png) | [Foreground ribbon bake](../../../tools/art_pipeline/prepare_the_key_foreground_storm.py) · [Storm front bake](../../../tools/art_pipeline/prepare_the_key_storm_front.py) · [Sand squalls, dry scrub and a dust devil](desert-squalls.png) · [Painted sandstone edge](painted-boundaries/desert.webp) · [Locked baseline](desert.png) · [First rim wind study](desert-wind.png) · [Squall and scrub bake](../../../tools/art_pipeline/prepare_the_key_squalls.py) · [Keyhole design](../campaign-keyholes-v1/desert.png) · [Original housing artwork](../campaign-scenery-v1/desert-concept.png) · [Layout](../campaign-scenery-v1/desert-layout.png) |
 | Portal Crossing (earlier Snow art) | [Forest-style ice vortexes](forest-vortex-campaign/portal-crossing-shaded-open.webp) · [Sealed amber](forest-vortex-campaign/portal-crossing-shaded-sealed.webp) · [Snow crossing Charlie](portal-snow-over-charlie.webp) · [Spindrift, glacier haze and ice glints](portal-crossing-spindrift.webp) | [Foreground weather bake](../../../tools/art_pipeline/prepare_foreground_weather.py) · [Weather bake](../../../tools/art_pipeline/prepare_portal_crossing_weather.py) · [Ice gate with its projected shadow](snow-exit-shadow/portal-crossing.webp) · [Integrated vortexes](biome-vortexes/portal-crossing.webp) · [Ice shelves and closed gate](snow.png) · [Keyhole design](../campaign-keyholes-v1/snow.png) · [Layout](../campaign-scenery-v1/snow-layout.png) |
 | Vortex Riff (earlier Volcanic art) | [Forest-style basalt vortexes](forest-vortex-campaign/vortex-riff-shaded-open.webp) · [Sealed amber](forest-vortex-campaign/vortex-riff-shaded-sealed.webp) · [Registered gate, clean apron, and route carvings](vortex-riff-gate-v2/populated-map-clean-apron.webp) · [Earlier apron](vortex-riff-gate-v2/populated-map.webp) | [Gate registration](vortex-riff-gate-v2/README.md) · [Carving layer and art brief](vortex-riff-arrows-v1/) · [Contained lava crests](vortex-riff-lava-contained.webp) · [Liquid coverage](volcanic-lava-liquid-v3.png) · [Liquid art brief](volcanic-lava-v3.txt) · [Integrated vortexes](biome-vortexes/vortex-riff.webp) · [Basalt corridor and furnace gate](volcanic.png) · [Full-map painting](../biome-doors-in-context-v1/volcanic.png) · [Earlier current study](vortex-riff-lava-current.webp) · [Earlier vent smoke and embers](vortex-riff-embers-and-smoke.webp) · [Keyhole design](../campaign-keyholes-v1/volcanic.png) |

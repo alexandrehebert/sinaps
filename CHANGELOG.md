@@ -1,8 +1,8 @@
 # SINAPS changelog
 
-One page per retained change, with its images, videos, prompts and source files. Epsilon is the current project; legacy versions and the separate Zeta prototype are explicitly labeled.
+One page per retained change, with its images, videos, prompts and source files.
 
-[How to browse and record a change](history/README.md) · [Current Epsilon plan](versions/epsilon/PLAN.md)
+[How to browse and record a change](history/README.md) · [Epsilon roadmap](versions/epsilon/PLAN.md)
 
 The earlier history was reconstructed from the surviving archive. Round and version order is retained; missing dates and unrecorded intermediate states are not invented. Displayed assets are immutable snapshots.
 
@@ -12,6 +12,7 @@ Newest archive sequence first. Unknown dates indicate missing historical evidenc
 
 | Sequence | Change | Date | Status |
 | --- | --- | --- | --- |
+| 25.17 | [Refresh Epsilon documentation and shared history navigation](history/changes/epsilon-documentation-maintenance.md) | 2026-12-06 | verified |
 | 25.16 | [Keep the Epsilon delivery skill inside Epsilon](history/changes/epsilon-skill-version-scope.md) | 2026-12-02 | documented |
 | 25.15 | [Organize versions and scope Epsilon delivery tooling](history/changes/versions-folder-reorganization.md) | 2026-12-01 | verified |
 | 25.14 | [Launch Godot outside the Codex sandbox](history/changes/godot-outside-sandbox.md) | 2026-12-01 | documented |

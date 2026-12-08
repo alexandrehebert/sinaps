@@ -1,6 +1,8 @@
 # Working in Epsilon
 
-These rules supplement the [repository instructions](../../AGENTS.md). Epsilon is the current Godot project; [PLAN.md](PLAN.md) is its current roadmap.
+These rules apply to the retained Epsilon project and supplement the
+[repository instructions](../../AGENTS.md). See the [Epsilon roadmap](PLAN.md)
+for its remaining work.
 
 ## Visual and gameplay contracts
 

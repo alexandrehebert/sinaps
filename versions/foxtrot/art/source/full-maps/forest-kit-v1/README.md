@@ -1,30 +1,61 @@
 # Forest kit v1
 
-The Forest kit fixes the 62 px cell pitch and reuses approved Forest paint.
-The [kit manifest](kit.json) lists the floor and woodland materials and
-the native cutouts for oak roots, canopy, fern, mossy boulders, and small
-ground cover. The cutouts use the existing Forest assets and the First
-Bites ground painting. The shared Forest biome resource supplies the
-gate frames and gameplay materials.
+The Forest uses three pieces. The repeatable floor comes from an open
+patch of the [approved First Bites clearing](../live/forest-repeat-floor-first-bites.webp).
+Each level can add its own landmark artwork. Plants are independent
+native-size sprites cut from the same First Bites painting.
 
-[The Key layout](the-key.json) assembles the kit around an existing route.
-It defines the earth edge, ordered plant and rock placements in board
-pixels, and the snake, key, and exit cells. The
-[populated proof](the-key-populated.webp) shows the assembled map at native
-size. The playable scene loads the baked ground and places the shared
-Forest gate and key through its existing game logic. The
-[earlier populated painting](../forest-campaign-painted-v1/the-key-populated.png)
-and its prompt are preserved. The oak and crown shapes use the approved
-Portal Crossing painting, uniformly registered at its existing 0.735×
-scale. Floor and fern paint come from First Bites. The kit keeps their
-native texel sizes after registration.
+| Map | Layout | Populated working artwork |
+| --- | --- | --- |
+| First Bites | [Placement and gameplay anchors](first-bites.json) | [Painted clearing with shared scenery, fruit altars, Charlie, and gate](first-bites-populated.webp) |
+| The Key | [Placement and gameplay anchors](the-key.json) | [Clearing, Charlie, key, and gate](the-key-populated.webp) |
+| Portal Crossing | [Placement and gameplay anchors](portal-crossing.json) | [River, portals, key, and gate](portal-crossing-populated.webp) |
+| Vortex Riff | [Placement and gameplay anchors](vortex-riff.json) | [Precipice, portals, carvings, and gate](vortex-riff-populated.webp) |
+| Threefold Gate | [Placement and gameplay anchors](threefold-gate.json) | [Sanctuary, fruit, pressure plates, and gate](threefold-gate-populated.webp) |
 
-Run `python3 versions/foxtrot/tools/art_pipeline/prepare_forest_kit.py`
-with Pillow and NumPy to regenerate the populated proof and runtime ground.
-Pass a layout name from this folder to compose a different map. The
-layout controls the floor regions and placements; the kit controls texture,
-silhouette, anchor, and scale.
-The map registration check reconstructs both from the registered kit and
-compares their pixels. Each placement can translate or reflect an approved
-piece. It keeps the same native scale and silhouette. Larger woods or
-clearings come from different layouts and combinations of pieces.
+The layout files place everything in board pixels at a 62 px cell pitch.
+Rivers and the ravine are cropped along their banks and keep their registered
+origins. Gate surrounds sit in their own sprites above the floor. The river
+and ravine continue vertically beyond the board.
+
+The [kit manifest](kit.json) records the floor sample, plant silhouettes,
+and planting pivots. The art bake trims painted dirt and cast shadows from
+between the leaves. The live scene bends the plant tips while keeping the
+roots fixed. Foreground plants draw over Charlie using their own alpha.
+
+Earlier full-map paintings and the [First Bites kit study](first-bites-kit-study.webp)
+remain available as source references. The runnable scenes load only the
+shared floor and the placed pieces.
+
+Single-map bakes previously wrote shared floor and plant textures while
+leaving other proofs and scene offsets stale. The bake now requires `--all`:
+it renders every layout and checks for conflicting shared outputs before
+publishing any of them. A reported file replacement error triggers rollback;
+an interrupted process or a failed rollback can still require manual
+recovery. Check for existing edits to generated proofs, scenes and textures
+and preserve or integrate them before running the bake. Rebuild all maps
+with the [Foxtrot Python environment](../../../../README.md#python-tooling),
+then run the map registration check:
+
+```sh
+(
+set -eu
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/art_pipeline/prepare_forest_kit.py --all
+versions/foxtrot/.venv/bin/python versions/foxtrot/tools/art_pipeline/check_map_registration.py
+)
+```
+
+The bake covers the JSON layouts in this kit; it does not discover arbitrary
+consumers outside that set. Review other maps and dependent art when shared
+assets change. Exercise the guard with:
+
+```sh
+versions/foxtrot/.venv/bin/python -m unittest discover -s versions/foxtrot/tests -p 'test_forest_kit_bake.py'
+```
+
+Changing the food, snake, portal, gate or other artwork included in populated
+proofs can also require regenerating affected proofs. Before rebuilding,
+review the dependencies and existing working-tree changes; these commands
+write generated files. The check detects bake drift, not visual quality:
+review all affected compositions and live scenes as described in the
+[verification guide](../../../../VERIFICATION.md).

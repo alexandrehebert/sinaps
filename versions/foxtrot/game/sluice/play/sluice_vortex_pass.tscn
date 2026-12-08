@@ -1,25 +1,25 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
 [ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-painted-vortex-riff-arrows.png" id="3"]
 [ext_resource type="Resource" path="res://game/sluice/art/biomes/forest.tres" id="4"]
 [ext_resource type="Shader" path="res://game/sluice/play/sluice_floor.gdshader" id="5"]
-[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-painted-vortex-riff-ground.png" id="6"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/vortex-riff-channel.png" id="6"]
 
 [ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-portal-seal-vortex-paint.png" id="vortex_paint"]
 
 [ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-painted-vortex-riff-shutter.png" id="shutter"]
 
+[ext_resource type="PackedScene" path="res://game/sluice/art/biomes/forest-kit-v1/vortex-riff.tscn" id="kit"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_forest"]
 resource_local_to_scene = true
 shader = ExtResource("5")
-shader_parameter/use_ground_painting = true
-shader_parameter/painted_ground_overhang_shade = 0.0
-shader_parameter/ground_painting_edge_fade = 76.0
-shader_parameter/ground_painting_repeat_floor = true
+shader_parameter/has_floor_channel = true
+shader_parameter/use_repeatable_floor = true
 shader_parameter/ground_painting = ExtResource("6")
-shader_parameter/ground_painting_origin = Vector2(-265, -255)
+shader_parameter/ground_painting_origin = Vector2(833, -255)
 
 [node name="FoxtrotVortexPass" instance=ExtResource("1")]
 extra_board_padding = Vector2i(72, 154)
@@ -31,10 +31,12 @@ metadata/vortex_level = true
 [node name="Floor" parent="." index="0"]
 material = SubResource("ShaderMaterial_forest")
 
-[node name="Ambience" parent="Board" index="1"]
+[node name="ForestScenery" parent="Board" index="0" instance=ExtResource("kit")]
+
+[node name="Ambience" parent="Board" index="2"]
 visible = false
 
-[node name="FloorArrows" type="Node2D" parent="Board" index="2"]
+[node name="FloorArrows" type="Node2D" parent="Board" index="3"]
 texture_filter = 1
 
 [node name="WestLane" type="Sprite2D" parent="Board/FloorArrows"]
@@ -79,7 +81,7 @@ texture = ExtResource("3")
 region_enabled = true
 region_rect = Rect2(336, 0, 56, 44)
 
-[node name="CourtExit" parent="Board" index="8" instance=ExtResource("2")]
+[node name="CourtExit" parent="Board" index="9" instance=ExtResource("2")]
 
 [node name="PaintedExit" type="Sprite2D" parent="Board"]
 position = Vector2(2033, 21)

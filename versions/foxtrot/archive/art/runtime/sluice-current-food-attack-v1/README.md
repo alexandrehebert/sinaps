@@ -38,7 +38,7 @@ nearest-neighbor filtering and transparent pixels; the frames themselves need
 no per-view re-alignment.
 
 The source painting is
-[`art/source/sluice-current-food-attack-grid-v1.png`](../../../source/sluice-current-food-attack-grid-v1.png).
+[`art/source/sluice-current-food-attack-grid-v1.png`](../../../../art/source/sluice-current-food-attack-grid-v1.png).
 The repeatable registration command is `python3
 versions/foxtrot/tools/art_pipeline/prepare_food_attack_heads.py` from the repository root
 in the Foxtrot art environment (Pillow required).

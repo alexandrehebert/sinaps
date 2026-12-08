@@ -1,0 +1,6 @@
+Check: frame_budget
+Command: ['<repo>/versions/foxtrot/tools/Launch-foxtrot.command', '--headless', '--script', 'res://tests/check_frame_budget.gd']
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: 59.94 Hz cadence, single missed deadline, sustained slowdown, and insufficient play time.

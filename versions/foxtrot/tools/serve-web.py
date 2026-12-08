@@ -145,7 +145,7 @@ def publish(server, work_dir):
     with tempfile.TemporaryDirectory(dir=work_dir) as staging:
         build = Path(staging) / "site"
         result = subprocess.run(
-            [str(TOOLS / "build-pages.sh"), str(build)],
+            [str(TOOLS / "build-pages.sh"), str(build), "--desktop-only"],
             cwd=PROJECT,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

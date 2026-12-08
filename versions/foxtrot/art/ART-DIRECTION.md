@@ -12,18 +12,28 @@ stone shapes, props, emblems and palette. [Sabotage Studio press kit](https://sa
 
 ## Full-map art workflow
 
-The [Forest kit](source/full-maps/forest-kit-v1/README.md) is the source of
-truth for reusable Forest floor, ground cover, leaves, mossy
-rocks, and trees. Build map layouts by placing those pieces and using the
-shared Forest gate and portal assets. Approve a new reusable piece at
-native scale beside the existing kit before using it across the biome.
-Use a full-map artwork pass for a unique landmark such as a precipice or
-river, with existing kit pieces providing the surrounding visual language.
+The [painted First Bites clearing](source/full-maps/live/forest-repeat-floor-first-bites.webp)
+and [Forest kit](source/full-maps/forest-kit-v1/README.md) document the current
+baseline, not a required aesthetic for a redesign. Their repeated floor,
+separate plants and landmark crops can read as a collage. For a revised
+Forest, use the [design skill](../.agents/skills/foxtrot-forest-design/SKILL.md)
+to develop coherent materials, silhouettes, lighting and transitions across
+First Bites and Portal Crossing together. Preserve the liked snake, vortex,
+key, food and animations. Keep gameplay anchors and pixel scale; redesign
+surrounding scenery and ground where needed.
+
+Author plant silhouettes and ground contacts deliberately in each populated
+composition. Where separate reusable sprites are appropriate, provide clean
+alpha, a ground pivot and attached crowns; validate their depth and motion.
+Choose shared sprites, terrain layers or a hybrid based on the pilot rather
+than requiring the current repeating floor and cutouts. A unique river or
+precipice must join its banks, ground and vegetation as one place.
 
 Apply the required [full-map art skill](../.agents/skills/foxtrot-full-map-art/SKILL.md)
 to each affected map. Confirm the current populated map against a live 1×
-capture and use its current in-game designs in references and previews. Use
-legacy assets only when the user explicitly requests them. Design in a
+capture as a baseline, keeping protected assets and gameplay anchors visible
+while developing revised scenery. Use legacy assets only when the user
+explicitly requests them. Design in a
 populated composition, index the source in
 [Full-map artwork](source/full-maps/README.md), then derive and register the
 runtime layers. Refresh the [current in-game references](source/full-maps/live/README.md)
@@ -79,9 +89,10 @@ registered sprite maps to one native gameplay pixel at rest. Use nearest
 sampling. During gameplay, scale both axes together and expand the viewport
 to the window's aspect ratio. Use fractional display scaling between 1×, 2×
 and other native multiples. Keep the registered painting at native pitch
-within the viewport and blend into the biome's repeating exterior at its
-edges. Forest campaign maps repeat the floor material in board coordinates
-beyond the authored woodland, with the outer ground shaded for contrast.
+within the viewport. The current Forest campaign repeats its floor beyond
+the authored woodland; revised Forest compositions may use a different
+approach if they cover supported viewports without seams. Attach any
+separately animated canopy sprites to their trunks.
 Movement, animation, and projection can deform art within the shared
 viewport.
 
@@ -113,24 +124,27 @@ Inspect the sprite beside Charlie, forage, its terrain, and nearby mechanisms
 at 1×. Evaluate the visible size of edge steps, bevels, clusters, and accents.
 A larger canvas can hold a larger object while keeping the same pixel pitch.
 
-Match the amount of detail in First Bites, The Key, and Portal Crossing.
+For the current maps, compare the amount of detail in First Bites, The Key,
+and Portal Crossing. For a Forest redesign, establish that balance in the
+paired pilot rather than treating the existing floor as the target.
 Put all four opening maps and the affected campaign maps on a shared art
 board before revising individual plates. Keep the value changes that show
 material, depth, and lighting within a shape. Quiet the floor by reducing
 repeated tiny highlights and seams. Preserve larger changes in stone,
 wood, water, and foliage tones, along with readable pickup and gate silhouettes.
 
-Run `python3 versions/foxtrot/tools/art_pipeline/check_sluice_pixel_art.py`
-with Pillow 10.1 or newer. Foxtrot's source CI runs the same check. It verifies
+Run `versions/foxtrot/.venv/bin/python versions/foxtrot/tools/art_pipeline/check_sluice_pixel_art.py`
+with the [Foxtrot Python environment](../README.md#python-tooling).
+Foxtrot's source CI runs the same check. It verifies
 registered dimensions, project sampling defaults, terrain and vortex grids,
 and the housing fit, color, and alpha limits. Use live review to judge composition
 and detail. Run the portal traversal check when changing portal sprites,
 sampling, or viewport fitting.
 
 Rebuild the upright portal energy and floor cracks with
-`python3 versions/foxtrot/tools/art_pipeline/prepare_sluice_upright_portals.py`.
+`versions/foxtrot/.venv/bin/python versions/foxtrot/tools/art_pipeline/prepare_sluice_upright_portals.py`.
 To reproduce the historical fitted housings, use
-`python3 versions/foxtrot/tools/art_pipeline/prepare_sluice_fitted_housings.py`.
+`versions/foxtrot/.venv/bin/python versions/foxtrot/tools/art_pipeline/prepare_sluice_fitted_housings.py`.
 
 ## Palette and placement
 
@@ -152,6 +166,10 @@ To reproduce the historical fitted housings, use
 
 ## Biome terrain
 
+These settings describe the existing terrain pipeline. A revised Forest
+pilot may change its repeated-floor dimensions and construction after
+approval; preserve the native pitch, sampling and static-art proportions.
+
 | Property | Foxtrot standard |
 | --- | --- |
 | Reference | Start from the biome's assigned exit, Charlie at gameplay scale, forage, and a frame of the active portal or vortex. Use them together to judge scale and color. [Biome reference sheets](source/biome-terrain-v2/) |
@@ -162,7 +180,7 @@ To reproduce the historical fitted housings, use
 | Effects | Reserve bright cores, strong color accents, and animation for the existing portal, door, and pickup effects. Keep glowing marks and broad soft halos out of static terrain. Verify that a vortex still reads at its center and the door opening remains clear. |
 
 Bake the source atlas with
-`python3 versions/foxtrot/tools/art_pipeline/prepare_sluice_terrain.py` and run
+`versions/foxtrot/.venv/bin/python versions/foxtrot/tools/art_pipeline/prepare_sluice_terrain.py` and run
 the same command with `--check` to verify the registered dimensions, palette,
 pixel grid, and rim transparency. Use Pillow 10.1 or newer.
 Review each level in-game at native scale with the door, snake, key or fruit,

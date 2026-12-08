@@ -10,9 +10,14 @@ const SIGILS := [
 	[],
 	[".....#.....", "..#..#..#..", "...#.#.#...", ".#########.", "...#.#.#...", "..#..#..#..", ".....#....."],
 	[".....#.....", ".....##....", "..#..###...", "..##.###...", "..######...", "...####....", "....##....."],
+	["....###....", "...#####...", "..##.#.##..", "..#..#..#..", "..##.#.##..", "...#####...", "....###...."],
+	[".....#.....", "...##.##...", "..#.#.#.#..", "..#.#.#.#..", "...#.#.#...", "....###....", ".....#....."],
+	[".......##..", ".....####..", "...#####...", "..#####....", "..####.....", "...#.......", "..#........"],
+	[".....#.....", "....#.#....", "...#.###...", "..#.#.#.#..", "...###.#...", "....#.#....", ".....#....."],
 ]
-const SIGIL_TOP := [24, 0, 28, 26]
-const ACCENTS := [Color("#b6cb73"), Color("#ffdf92"), Color("#beeef6"), Color("#ff995c")]
+const SIGIL_TOP := [24, 0, 28, 26, 21, 20, 22, 20]
+const ACCENTS := [Color("#b6cb73"), Color("#ffdf92"), Color("#beeef6"), Color("#ff995c"),
+	Color("#dca36b"), Color("#d6c9a8"), Color("#b4cc6c"), Color("#90ba9a")]
 const DESERT_CAPSTONE_BEVEL := Rect2i(69, 13, 47, 2)
 const DESERT_INLAY := [
 	Rect2i(76, 16, 34, 4),
@@ -34,6 +39,10 @@ const PANEL_COLORS := [
 	[Color("#653b30"), Color("#b97653"), Color("#d49a67"), Color("#f4d2a1")],
 	[Color("#39556b"), Color("#7097b0"), Color("#a9d0dc"), Color("#d3eef1")],
 	[Color("#2e2530"), Color("#635358"), Color("#92726f"), Color("#df8460")],
+	[Color("#332a2c"), Color("#655252"), Color("#957160"), Color("#dba06d")],
+	[Color("#333238"), Color("#70655b"), Color("#9a8b78"), Color("#b7c9bb")],
+	[Color("#2f382b"), Color("#5d6842"), Color("#818d50"), Color("#b6c56b")],
+	[Color("#3d3c3b"), Color("#867c65"), Color("#b5a48b"), Color("#91b397")],
 ]
 
 
@@ -44,14 +53,19 @@ static func draw(biome: int, core: Image) -> Array[Image]:
 		1: _desert(frame)
 		2: _snow(frame)
 		3: _volcanic(frame)
+	return register_frame(frame, core, biome)
+
+
+static func register_frame(frame: Image, core: Image, biome: int) -> Array[Image]:
 	var glow := Image.create_empty(SIZE.x, SIZE.y, false, Image.FORMAT_RGBA8)
 	var sigil: Array = SIGILS[biome]
 	for y in sigil.size():
 		for x in sigil[y].length():
 			if sigil[y][x] == "#":
 				var rect := Rect2i(82 + x * 2, SIGIL_TOP[biome] + y * 2, 2, 2)
-				frame.fill_rect(rect, ACCENTS[biome])
-				glow.fill_rect(rect, Color(1, 1, 1, 0.85))
+				if biome < 4 or frame.get_pixelv(rect.get_center()).a > 0.5:
+					frame.fill_rect(rect, ACCENTS[biome])
+					glow.fill_rect(rect, Color(1, 1, 1, 0.85))
 	if biome == 1:
 		for band in DESERT_INLAY:
 			glow.fill_rect(band, Color(1, 1, 1, 0.85))
@@ -224,9 +238,10 @@ static func _ground_detail(img: Image, biome: int, variation: int) -> void:
 			_poly(img, Color("#a75047"), [12, 25, 14, 20, 21, 18, 22, 19, 17, 22, 15, 26])
 
 
-static func paint_shutter(sheet: Image, mask: Image, biome: int, keyed: bool) -> Image:
+static func paint_shutter(sheet: Image, mask: Image, biome: int, keyed: bool, socket: Image = null) -> Image:
 	var result := sheet.duplicate() as Image
 	var palette: Array = PANEL_COLORS[biome]
+	var socket_bounds := Rect2i(Vector2i.ZERO, socket.get_size()) if socket != null else Rect2i()
 	for frame in PANEL_OFFSETS.size():
 		var origin := Vector2i(frame % 8, frame >> 3) * PANEL_CEL
 		for y in range(12, 96):
@@ -237,8 +252,13 @@ static func paint_shutter(sheet: Image, mask: Image, biome: int, keyed: bool) ->
 					continue
 				if mask.get_pixelv(p).a > 0.5:
 					var local: Vector2i = Vector2i(x, y) - PANEL_OFFSETS[frame] - Vector2i(68, 66)
-					if not (keyed and local.abs().x <= 7 and local.abs().y <= 7):
-						result.set_pixelv(p, _paint_panel(local, palette, biome))
+					if keyed and socket == null and local.abs().x <= 7 and local.abs().y <= 7:
+						continue
+					var panel := _paint_panel(local, palette, biome)
+					var fitting_pixel := local + Vector2i(10, 10)
+					if socket_bounds.has_point(fitting_pixel):
+						panel = panel.blend(socket.get_pixelv(fitting_pixel))
+					result.set_pixelv(p, panel)
 				elif not (x >= 37 and x <= 98 and y >= 89):
 					# Dress the stone lip and recess while preserving its painted highlights.
 					var shade := clampf((source.get_luminance() - 0.04) / 0.50, 0.0, 1.0)
@@ -275,5 +295,25 @@ static func _paint_panel(p: Vector2i, palette: Array, biome: int) -> Color:
 			var row := p.y + floori(abs(p.x) * 0.38)
 			tone = 0 if posmod(row, 16) < 4 else (2 if posmod(row, 16) < 6 else 1)
 			if abs(row + 16) <= 1 and posmod(p.x, 7) <= 1:
+				tone = 3
+		4: # Riveted metal panels.
+			var joint := posmod(p.x + 8, 19)
+			tone = 0 if joint < 2 else (2 if joint < 4 else 1)
+			if p.y in [-17, -16, 12, 13]:
+				tone = 3 if posmod(p.x, 12) < 2 else 0
+		5: # Salt-worn planks and iron straps.
+			var plank := posmod(p.y + 5, 11)
+			tone = 0 if plank == 0 else (2 if plank < 3 else 1)
+			if abs(p.x) in [16, 17]:
+				tone = 3 if plank == 5 else 0
+		6: # Staggered jungle slats bound at the edges.
+			var strip := posmod(p.x + floori(p.y * 0.22), 11)
+			tone = 0 if strip < 2 else (2 if strip < 4 else 1)
+			if abs(p.x) in [20, 21] and posmod(p.y, 9) < 2:
+				tone = 3
+		7: # Limestone courses around a stepped jade diamond.
+			var course := posmod(p.y + 4, 14)
+			tone = 0 if course == 0 else (2 if course < 3 else 1)
+			if abs(p.x) + abs(p.y + 17) in [11, 12]:
 				tone = 3
 	return palette[tone]

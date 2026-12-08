@@ -1,6 +1,6 @@
 # SINAPS development history
 
-Start with the [main changelog](../CHANGELOG.md). Each change has its own English page, a description, all retained visual assets, and links to prompts, editable sources and reports. There are 177 change pages and 6997 distinct archived files, including 3342 images and videos.
+Start with the [main changelog](../CHANGELOG.md). Each change has its own English page, a description, all retained visual assets, and links to prompts, editable sources and reports. There are 178 change pages and 7005 distinct archived files, including 3342 images and videos.
 
 The former `screenshots` folder is now `history`. Its saved motion-grid image is preserved in [inbox](inbox/motion-grid-guide-v6-user-saved.png), retains its association with motion v6, and shares an immutable snapshot with the identical engine capture.
 
@@ -10,7 +10,7 @@ The former `screenshots` folder is now `history`. Its saved motion-grid image is
 - [Entry descriptions](entries/) contain the ordered source metadata for each page.
 - [Snapshot index](index.json) records each original path, SHA-256 hash, file size and archived path.
 - [Assets](assets/) contains content-addressed copies. Identical bytes share a copy across entries. Working art remains in its project directories.
-- [Current Epsilon documentation](../versions/epsilon/README.md) describes the current implementation and approved visual reference.
+- [Epsilon documentation](../versions/epsilon/README.md) describes the retained Godot review build and its approved fixed visual reference.
 
 ## Reading the older history
 

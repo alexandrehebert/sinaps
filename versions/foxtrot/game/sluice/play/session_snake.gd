@@ -156,22 +156,6 @@ func setup(session: Session, bandana_index: int, low_power := false) -> void:
 			material.set_shader_parameter("forage_portal_half_cell", Session.CELL_SIZE * 0.5)
 
 
-func set_foreground_cover(ground: Texture2D, origin: Vector2, atlas: Texture2D, frame_size: Vector2) -> void:
-	var size := ground.get_size()
-	var bounds := Vector4(origin.x, origin.y, size.x, size.y)
-	for material in [_body_ink, _bandana_ink, _tongue_ink, _shadow_ink, _key_ink]:
-		material.set_shader_parameter(&"foreground_cover", ground)
-		material.set_shader_parameter(&"foreground_cover_bounds", bounds)
-		material.set_shader_parameter(&"foreground_frames", atlas)
-		material.set_shader_parameter(&"foreground_frame_size", frame_size)
-
-
-func set_foreground_frames(frames: PackedVector4Array) -> void:
-	for material in [_body_ink, _bandana_ink, _tongue_ink, _shadow_ink, _key_ink]:
-		material.set_shader_parameter(&"foreground_frame_rects", frames)
-		material.set_shader_parameter(&"foreground_frame_count", frames.size())
-
-
 func set_vortex_shadow_aperture(aperture: float, entry_aperture := 1.0) -> void:
 	_shadow_ink.set_shader_parameter(&"vortex_shadow_exit_aperture", aperture)
 	_shadow_ink.set_shader_parameter(&"vortex_shadow_entry_aperture", entry_aperture)

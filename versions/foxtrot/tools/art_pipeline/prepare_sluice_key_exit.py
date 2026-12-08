@@ -3,17 +3,17 @@
 import json
 from pathlib import Path
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
 from sluice_key_exit_drawings import (
-    ANCHOR, DOOR_FLOOR_INSET, DOOR_OPENING, INNER_INK, MONUMENT_ANCHOR, SIZE, Cel, door_paving, door_shutter,
-    exit_door, exit_monument, exit_passage, key as draw_key, key_bow_paint, key_from_above,
+    ANCHOR, DOOR_FLOOR_INSET, DOOR_OPENING, MONUMENT_ANCHOR, SIZE, Cel, door_paving, door_shutter,
+    exit_door, exit_monument, exit_passage, key_bow_paint, key_from_above,
     monument_light,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
 GAME_ART = ROOT / "game/sluice/art"
 OUTPUT = GAME_ART / "key-exit-v2"
-REVIEW = ROOT / "art/review/sluice-key-exit-v2"
+KEY_SOURCE = ROOT / "art/source/full-maps/round-key"
 # Position of the closed mouth and the clockwise blade angle in each registered cel.
 CARRY = {
     "right": ((133, 64), 0),
@@ -38,15 +38,6 @@ CARRY = {
 def load(path):
     with Image.open(path) as image:
         return image.convert("RGBA")
-
-
-def ink(image):
-    solid = image.getchannel("A")
-    inner = solid.filter(ImageFilter.MaxFilter(3))
-    outlined = Image.new("RGBA", image.size, INNER_INK)
-    outlined.putalpha(inner)
-    outlined.alpha_composite(image)
-    return outlined
 
 
 def at(image, size, position):
@@ -183,10 +174,11 @@ def carry_overlay(key, head, grip, angle, rear_facing):
     center = 48
     size = (2 * center, 2 * center)
     x, y = ANCHOR
-    # The frontal bite closes across the neck. From behind, the bow sits
-    # farther under the muzzle, with its rear edge registered to the grip.
-    hold_x = x - 16 if rear_facing else x - 1
-    padded = at(key, size, (center - hold_x, center - (y - 2)))
+    # Keep the previous bite anchors and show only the blade beyond the jaw.
+    neck = x - 1
+    hold_x = x - 16 if rear_facing else neck
+    visible_blade = key.crop((neck, 0, key.width, key.height))
+    padded = at(visible_blade, size, (center + neck - hold_x, center - (y - 2)))
     if 90 < angle < 270:
         # Roll the blade before turning left so its teeth still face the floor.
         padded = ImageOps.flip(padded)
@@ -201,9 +193,6 @@ def carry_overlay(key, head, grip, angle, rear_facing):
         overlay.putalpha(ImageChops.subtract(overlay.getchannel("A"), head_alpha))
         return overlay, origin
 
-    # Trim the finished outline at the mouth as a single edge. A cut before
-    # adding ink would leave an outlined end cap between the blade and the jaw.
-    padded.paste((0, 0, 0, 0), (0, 0, center, size[1]))
     lip_overlap = padded.copy()
     # Taper only over the muzzle. In diagonal poses the shaft clears the
     # silhouette sooner on one side, where its full outline must still show.
@@ -221,47 +210,13 @@ def carry_overlay(key, head, grip, angle, rear_facing):
     return contact, origin
 
 
-def preview(key, doors, monument, paving, carry):
-    board = load(GAME_ART / "board.png")
-    font = ImageFont.load_default(size=14)
-    panel = Image.new("RGB", (520, 218 + 4 * 122), "#30231f")
-    draw = ImageDraw.Draw(panel)
-    draw.text((10, 7), "Foxtrot · Key and exit", fill="#ffdfa6", font=font)
-
-    for index, (door, label) in enumerate(zip(doors, ("Locked", "Open"))):
-        tile = board.crop((0, 0, 245, 158))
-        tile.alpha_composite(paving, (122 - 93, 94 - 31))
-        tile.alpha_composite(monument,
-                             (122 - MONUMENT_ANCHOR[0], 94 + DOOR_FLOOR_INSET - MONUMENT_ANCHOR[1]))
-        tile.alpha_composite(door, (122 - ANCHOR[0], 94 + DOOR_FLOOR_INSET - ANCHOR[1]))
-        x = 10 + 255 * index
-        panel.paste(tile, (x, 29))
-        draw.text((x, 191), label, fill="#ffdfa6", font=font)
-
-    key = key.crop(key.getbbox())
-    panel.paste(key, (466, 1), key)
-    for index, (facing, (head, overlay, offset)) in enumerate(carry.items()):
-        tile = board.crop((62, 62, 183, 161))
-        head = ink(head)
-        left, top, right, bottom = head.getbbox()
-        x = (tile.width - min(left, offset[0]) - max(right, offset[0] + overlay.width)) // 2
-        y = (tile.height - min(top, offset[1]) - max(bottom, offset[1] + overlay.height)) // 2
-        tile.alpha_composite(head, (x, y))
-        tile.alpha_composite(overlay, (x + offset[0], y + offset[1]))
-        column = 10 + index % 4 * 126
-        row = 214 + index // 4 * 122
-        panel.paste(tile, (column, row))
-        draw.text((column, row + 102), facing.replace("-", " "), fill="#ffdfa6", font=font)
-
-    panel.save(REVIEW / "key-and-exit-native.png", optimize=True)
-
-
 def main():
-    REVIEW.mkdir(parents=True, exist_ok=True)
     (OUTPUT / "carry").mkdir(parents=True, exist_ok=True)
-    key = Cel()
-    draw_key(key)
-    pickup = key.finish()
+    held_key = load(KEY_SOURCE / "key-paint.png")
+    pickup = Image.new("RGBA", held_key.size)
+    x, y = ANCHOR
+    ImageDraw.Draw(pickup).ellipse((x - 20, y - 5, x + 23, y + 11), fill=(25, 24, 33, 60))
+    pickup.alpha_composite(held_key)
     pickup.save(OUTPUT / "key-pickup.png", optimize=True)
     outlined_key_bows().save(OUTPUT / "key-in-lock.png", optimize=True)
     locked, opened, opening = door_frames()
@@ -277,9 +232,7 @@ def main():
     paving = door_paving()
     paving.save(OUTPUT / "door-paving.png", optimize=True)
 
-    held_key = key_without_shadow(key.paint)
-    held_key_from_above = key_without_shadow(key_from_above(key.paint))
-    carry = {}
+    held_key_from_above = key_from_above(held_key)
     placements = {}
     for facing, (grip, angle) in CARRY.items():
         head = load(GAME_ART / "heads/bite" / f"{facing}-close.png")
@@ -290,7 +243,6 @@ def main():
         overlay = overlay.crop(bounds)
         offset = (origin[0] + bounds[0], origin[1] + bounds[1])
         overlay.save(OUTPUT / "carry" / f"{facing}.png", optimize=True)
-        carry[facing] = (head, overlay, offset)
         placements[facing] = {"top_left": offset, "grip": grip}
 
     manifest = {
@@ -313,7 +265,6 @@ def main():
         lines.append(f'\t"{facing}": [preload(CARRY + "{facing}.png"), Vector2({x}, {y})],')
     lines.append("}")
     (ROOT / "game/sluice/play/sluice_key_art.gd").write_text("\n".join(lines) + "\n")
-    preview(pickup, (locked, opened), monument, paving, carry)
 
 
 if __name__ == "__main__":

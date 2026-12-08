@@ -4,9 +4,15 @@ extends SceneTree
 const OUTPUT := "res://game/sluice/art/biomes/"
 const Drawings := preload("res://tools/art_pipeline/sluice_biome_drawings.gd")
 const DOOR_ART := "res://game/sluice/art/key-exit-v2/"
+const PAINTED_FACES := "res://art/source/campaign-shutters-v1/"
+const FOREST_FACES := "res://art/source/first-bites-root-door-v3/forest-registered-faces.png"
+const BASALT_KEYHOLE := "res://art/source/campaign-keyholes-v1/volcanic-registered-keyhole.png"
 const PERIOD := 8 * 62
 const STONE_SIZE := 31
 const BIOMES := ["forest", "desert", "snow", "volcanic"]
+const PAINTED_CAMPAIGN_DOORS := ["desert", "snow"]
+const MAP_ART_DOORS := ["forest", "volcanic", "urban", "sea", "tropical", "temple"]
+const EXPANSION := ["urban", "sea", "tropical", "temple"]
 const GROUND := [
 	[Color("#40583c"), Color("#526b48"), Color("#738354")],
 	[Color("#9d6444"), Color("#c48d57"), Color("#e2b879")],
@@ -16,12 +22,11 @@ const GROUND := [
 
 
 func _initialize() -> void:
-	var core := _read_door("door-open.png")
 	var keyed := _read_door("door-opening.png")
 	var keyless := _read_door("door-keyless-opening.png")
 	var shutter_mask := _read_door("door-shutter-shadow.png")
 	var sheet_size := Drawings.PANEL_CEL * Vector2i(8, 2)
-	if core.get_size() != Drawings.PANEL_CEL or keyed.get_size() != sheet_size \
+	if keyed.get_size() != sheet_size \
 			or keyless.get_size() != sheet_size or shutter_mask.get_size() != sheet_size:
 		push_error("Expected the registered v2 door cels and shutter mask.")
 		quit(1)
@@ -29,27 +34,158 @@ func _initialize() -> void:
 	var broad := _noise(810, 0.023)
 	var calm := _noise(138, 0.014)
 	var detail := _noise(279, 0.16)
-	for biome in BIOMES.size():
-		var prefix: String = OUTPUT + BIOMES[biome]
-		var exit := Drawings.draw(biome, core)
-		var shutter := Drawings.paint_shutter(keyed, shutter_mask, biome, true)
-		var keyless_shutter := Drawings.paint_shutter(keyless, shutter_mask, biome, false)
+	var expansion := "--expansion" in OS.get_cmdline_user_args()
+	var campaign_doors_only := "--campaign-doors" in OS.get_cmdline_user_args()
+	var map_doors_only := "--map-doors" in OS.get_cmdline_user_args()
+	var all_biomes := BIOMES + EXPANSION
+	var names := MAP_ART_DOORS if map_doors_only else (EXPANSION if expansion else BIOMES)
+	if map_doors_only and "--forest" in OS.get_cmdline_user_args():
+		names = ["forest"]
+	for name: String in names:
+		var biome := all_biomes.find(name)
+		var painted_face := name in PAINTED_CAMPAIGN_DOORS
+		if campaign_doors_only and not painted_face and name != "volcanic":
+			continue
+		var prefix := OUTPUT + name
+		if not (campaign_doors_only or map_doors_only or expansion):
+			var ground_noise := calm if biome in [0, 2] else broad
+			if not (_save(_floor(biome, ground_noise, detail), prefix + "-floor.png")
+					and _save(Drawings.draw_surround(biome), prefix + "-surround.png")):
+				quit(1)
+				return
+		if name in MAP_ART_DOORS:
+			if not _bake_map_shutters(name, biome, shutter_mask, keyed, keyless):
+				quit(1)
+				return
+			continue
+		var shutter: Image
+		var keyless_shutter: Image
 		var first_cel := Rect2i(Vector2i.ZERO, Drawings.PANEL_CEL)
-		var last_cel := Rect2i(sheet_size - Drawings.PANEL_CEL, Drawings.PANEL_CEL)
-		var ground_noise := calm if biome in [0, 2] else broad
-		if not (_save(_floor(biome, ground_noise, detail), prefix + "-floor.png")
-				and _save(Drawings.draw_surround(biome), prefix + "-surround.png")
-				and _save(exit[0], prefix + "-exit.png")
-				and _save(exit[1], prefix + "-exit-shadow.png")
-				and _save(exit[2], prefix + "-exit-glow.png")
-				and _save(shutter, prefix + "-shutter.png")
+		if painted_face:
+			var recess := Image.new()
+			var load_error := recess.load_png_from_buffer(FileAccess.get_file_as_bytes(prefix + "-open.png"))
+			if load_error != OK or recess.get_size() != Drawings.PANEL_CEL:
+				push_error("Run prepare_campaign_doors.py before baking the painted shutters for " + name)
+				quit(1)
+				return
+			var faces := Image.new()
+			var faces_path := PAINTED_FACES + name + "-registered-faces.png"
+			var face_error := faces.load_png_from_buffer(FileAccess.get_file_as_bytes(faces_path))
+			if face_error != OK or faces.get_size() != Drawings.PANEL_CEL * Vector2i(2, 1):
+				push_error("Run prepare_campaign_doors.py to register the shutter artwork for " + name)
+				quit(1)
+				return
+			shutter = _fit_painted_shutter(shutter_mask, recess, faces.get_region(first_cel))
+			var keyless_face := Rect2i(Vector2i(Drawings.PANEL_CEL.x, 0), Drawings.PANEL_CEL)
+			keyless_shutter = _fit_painted_shutter(shutter_mask, recess, faces.get_region(keyless_face))
+		if not (_save(shutter, prefix + "-shutter.png")
 				and _save(keyless_shutter, prefix + "-keyless-shutter.png")
 				and _save(shutter.get_region(first_cel), prefix + "-locked.png")
-				and _save(keyless_shutter.get_region(first_cel), prefix + "-keyless.png")
-				and _save(shutter.get_region(last_cel), prefix + "-open.png")):
+				and _save(keyless_shutter.get_region(first_cel), prefix + "-keyless.png")):
 			quit(1)
 			return
 	quit()
+
+
+func _bake_map_shutters(name: String, biome: int, mask: Image, keyed: Image, keyless: Image) -> bool:
+	var prefix := OUTPUT + name
+	var recess := Image.new()
+	var recess_error := recess.load_png_from_buffer(FileAccess.get_file_as_bytes(prefix + "-open.png"))
+	if recess_error != OK or recess.get_size() != Drawings.PANEL_CEL:
+		push_error("Bake the full-map doorway for " + name + " before preparing its shutters.")
+		return false
+	var socket: Image
+	if name == "volcanic":
+		socket = Image.new()
+		var socket_error := socket.load_png_from_buffer(FileAccess.get_file_as_bytes(BASALT_KEYHOLE))
+		if socket_error != OK or socket.get_size() != Vector2i(21, 21):
+			push_error("Run prepare_campaign_doors.py to register the basalt keyhole.")
+			return false
+	if name == "forest":
+		return _bake_forest_doors(prefix, recess)
+	var first := Rect2i(Vector2i.ZERO, Drawings.PANEL_CEL)
+	var shutter := _fit_painted_shutter(mask, recess, Drawings.paint_shutter(keyed, mask, biome, true, socket), true)
+	var keyless_shutter := _fit_painted_shutter(mask, recess, Drawings.paint_shutter(keyless, mask, biome, false), true)
+	return (_save(shutter, prefix + "-shutter.png")
+			and _save(keyless_shutter, prefix + "-keyless-shutter.png")
+			and _save(shutter.get_region(first), prefix + "-locked.png")
+			and _save(keyless_shutter.get_region(first), prefix + "-keyless.png"))
+
+
+func _bake_forest_doors(prefix: String, recess: Image) -> bool:
+	var faces := Image.new()
+	var cel := Rect2i(Vector2i.ZERO, Drawings.PANEL_CEL)
+	if faces.load_png_from_buffer(FileAccess.get_file_as_bytes(FOREST_FACES)) != OK \
+			or faces.get_size() != cel.size * Vector2i(2, 1):
+		push_error("Bake the Forest full-map closed gate before preparing its doors.")
+		return false
+	var keyed := faces.get_region(cel)
+	var keyless := faces.get_region(Rect2i(Vector2i(cel.size.x, 0), cel.size))
+	var shadow := Image.create_empty(cel.size.x * 8, cel.size.y * 2, false, Image.FORMAT_RGBA8)
+	var keyed_swing := _swing_forest_leaves(recess, keyed, shadow)
+	var keyless_swing := _swing_forest_leaves(recess, keyless)
+	return (_save(keyed_swing, prefix + "-shutter.png")
+			and _save(keyless_swing, prefix + "-keyless-shutter.png")
+			and _save(shadow, prefix + "-door-swing-shadow.png")
+			and _save(keyed, prefix + "-locked.png")
+			and _save(keyless, prefix + "-keyless.png"))
+
+
+func _swing_forest_leaves(recess: Image, face: Image, shadow: Image = null) -> Image:
+	var cel := Rect2i(Vector2i.ZERO, Drawings.PANEL_CEL)
+	var result := Image.create_empty(cel.size.x * 8, cel.size.y * 2, false, Image.FORMAT_RGBA8)
+	var passage := recess.get_used_rect()
+	var seam := cel.size.x / 2.0
+	var last_frame := Drawings.PANEL_OFFSETS.size() - 1
+	for frame in range(last_frame + 1):
+		var origin := Vector2i(frame % 8, frame >> 3) * cel.size
+		result.blit_rect(recess, cel, origin)
+		if frame == last_frame:
+			continue
+		var angle := smoothstep(4.0, float(last_frame), float(frame)) * PI * 0.5
+		var depth := sin(angle)
+		var width := cos(angle)
+		for x in range(passage.position.x, passage.end.x):
+			var left := x < seam
+			var hinge := passage.position.x if left else passage.end.x - 1
+			var side := signf(seam - hinge)
+			var leaf_tip := seam - 1.0 if left else seam
+			var inside_edge := absf(leaf_tip - hinge)
+			var distance := absf(x - hinge)
+			var across := distance / width
+			var edge := across > inside_edge
+			if distance > inside_edge * width + roundf(depth * 2.0):
+				continue
+			var source_x := roundi(hinge + side * minf(across, inside_edge))
+			# The latch side recedes into the doorway as each leaf turns on its jamb.
+			var rise := roundi(absf(source_x - hinge) * depth * 0.30)
+			for y in range(passage.position.y, passage.end.y - rise):
+				var pixel := Vector2i(x, y)
+				var paint := face.get_pixel(source_x, y + rise)
+				if paint.a <= 0.5 or recess.get_pixelv(pixel).a <= 0.5:
+					continue
+				result.set_pixelv(origin + pixel, paint.darkened(0.42 if edge else depth * 0.12))
+				if shadow != null:
+					shadow.set_pixelv(origin + pixel, Color.WHITE)
+	return result
+
+
+func _fit_painted_shutter(mask: Image, recess: Image, face: Image, animated_face := false) -> Image:
+	var result := Image.create_empty(mask.get_width(), mask.get_height(), false, Image.FORMAT_RGBA8)
+	var passage := recess.get_used_rect()
+	var cel := Rect2i(Vector2i.ZERO, Drawings.PANEL_CEL)
+	for frame in Drawings.PANEL_OFFSETS.size():
+		var origin := Vector2i(frame % 8, frame >> 3) * Drawings.PANEL_CEL
+		var offset: Vector2i = Drawings.PANEL_OFFSETS[frame]
+		result.blit_rect(recess, cel, origin)
+		for y in range(passage.position.y, passage.end.y):
+			for x in range(passage.position.x, passage.end.x):
+				var local := Vector2i(x, y)
+				var pixel := origin + local
+				if recess.get_pixelv(local).a > 0.5 and mask.get_pixelv(pixel).a > 0.5:
+					var paint_pixel := pixel if animated_face else local - offset
+					result.set_pixelv(pixel, face.get_pixelv(paint_pixel))
+	return result
 
 
 func _read_door(file: String) -> Image:

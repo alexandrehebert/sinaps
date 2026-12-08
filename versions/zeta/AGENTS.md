@@ -1,6 +1,6 @@
 # Working in SINAPS Zeta
 
-- **Epsilon is the current version of SINAPS.** These instructions apply when work on Zeta is explicitly requested. For general project status and next steps, use [Epsilon's plan](../epsilon/PLAN.md).
+- These instructions apply to Zeta. Use the [Foxtrot plan](../foxtrot/PLAN.md) for the current SINAPS game.
 - Start with [README.md](README.md), [ARCHITECTURE.md](ARCHITECTURE.md), and [PLAN.md](PLAN.md). Keep the Phaser and TypeScript implementation in `versions/zeta/` and preserve other versions and work in progress.
 - Verify Phaser calls against the installed version in `package-lock.json` and the package types. Use Scenes for screen lifecycle and loading, and small TypeScript views for character components. Validate incoming JSON and dispose of global and DOM listeners on shutdown and destroy.
 - Keep grid rules, input intentions, and gameplay events in engine-independent TypeScript. `ReviewClock` controls the cosmetic study. A fixed-step gameplay clock is still planned.

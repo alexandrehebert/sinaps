@@ -50,17 +50,38 @@ func _run() -> void:
 		_check(packed_level != null, "The player pack must include " + path)
 		if packed_level == null:
 			continue
-		var level := packed_level.instantiate()
+		var level := packed_level.instantiate() as Game
+		_check(level != null, "The packed level must instantiate the game: " + path)
+		if level == null:
+			continue
+		root.add_child(level)
 		var floor_node := level.get_node("Floor") as TextureRect
 		var material := floor_node.material as ShaderMaterial
-		_check(material.get_shader_parameter(&"ground_painting") is Texture2D,
-			"The packed level must resolve its ground painting: " + path)
-		var scenery := level.get_node_or_null("Board/Scenery")
+		_check(material.get_shader_parameter(&"use_repeatable_floor") == true
+			and floor_node.texture == Game.FOREST_FLOOR,
+			"The packed level must resolve its repeatable Forest floor: " + path)
+		var has_channel: bool = path in [SceneFlow.PORTAL_LEVEL, SceneFlow.VORTEX_RIFF]
+		_check((material.get_shader_parameter(&"has_floor_channel") == true) == has_channel,
+			"The packed level must use the expected channel setting: " + path)
+		if has_channel:
+			_check(material.get_shader_parameter(&"ground_painting") is Texture2D,
+				"The packed level must resolve its channel texture: " + path)
+		var scenery := level.get_node_or_null("Board/ForestScenery")
+		_check(scenery != null and scenery.get_child_count() > 1,
+			"The packed level must contain its Forest scenery: " + path)
 		if scenery != null:
-			for prop: Sprite2D in scenery.get_children():
-				var atlas := prop.texture as AtlasTexture
-				_check(atlas != null and atlas.atlas != null,
-					"The packed scenery must resolve the texture for " + str(prop.name))
+			var foreground := scenery.get_node_or_null("Foreground")
+			_check(foreground != null and foreground.get_child_count() > 0,
+				"The packed level must contain its Forest foreground: " + path)
+			for prop in scenery.get_children():
+				if prop == foreground:
+					continue
+				_check(prop is Sprite2D and prop.texture is Texture2D,
+					"The packed scenery must resolve the texture for " + str(prop.name) + ": " + path)
+			if foreground != null:
+				for prop in foreground.get_children():
+					_check(prop is Sprite2D and prop.texture is Texture2D,
+						"The packed foreground must resolve the texture for " + str(prop.name) + ": " + path)
 		level.free()
 	if DisplayServer.get_name() == "headless":
 		if not _failed:

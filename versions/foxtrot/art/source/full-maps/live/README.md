@@ -3,20 +3,44 @@
 These populated references come from the live Foxtrot scenes at 1× on the
 Compatibility renderer in Chrome. They show the starting state, with Charlie
 and the available gameplay pieces in place. The captures keep the native 62 × 62 tile pitch. The new Forest views include the player HUD. Vortex Riff is framed wide enough to show
-its entire route in one view. Past the painted scenery, the Forest views
+its entire route in one view. Beyond their scenery, the Forest views
 continue with the shared floor material.
 
 | Scene | Current populated view |
 | --- | --- |
-| First Bites | [Forest clearing](forest-repeat-floor-first-bites.webp) |
-| The Key | [Forest kit clearing](forest-repeat-floor-the-key.webp) |
-| Portal Crossing | [Simplified woodland and river](forest-repeat-floor-portal-crossing.webp) |
-| Vortex Riff | [Forest precipice and inset keyhole](forest-repeat-floor-vortex-riff.webp) |
+| First Bites | [Clearing with the shared floor and animated plants](first-bites-composed-forest.webp) |
+| The Key | [Woodland around the shared gate](the-key-composed-forest.webp) |
+| Portal Crossing | [River and its separate banks](portal-crossing-composed-forest.webp) |
+| Vortex Riff | [Ravine and rock gate](vortex-riff-composed-forest.webp) |
 | Switchyard | [Drainworks](switchyard.webp) |
 | Tidebreak | [Harbor](tidebreak-vortex-opening.webp) |
 | Canopy Bends | [Ravine](canopy-bends.webp) |
 | Jade Galleries | [Hillside temple](jade-galleries.webp) |
-| Threefold Gate | [Terraced sanctuary](forest-repeat-floor-threefold-gate.webp) |
+| Threefold Gate | [Gate, pressure plates, and undergrowth](threefold-gate-composed-forest.webp) |
+
+The previous painted Forest review includes [First Bites](first-bites-painted-forest.webp),
+[The Key](the-key-painted-forest.webp), [Portal Crossing](portal-crossing-painted-forest.webp),
+[Vortex Riff](vortex-riff-painted-forest.webp), and [Threefold Gate](threefold-gate-painted-forest.webp).
+
+The earlier expanded kit pass covered [First Bites](first-bites-forest-variety.webp),
+[The Key](the-key-forest-variety.webp), [Portal Crossing](portal-crossing-forest-variety.webp),
+[Vortex Riff](vortex-riff-forest-variety.webp), and [Threefold Gate](threefold-gate-forest-variety.webp).
+
+The [earlier First Bites capture](first-bites-painted-clearing.webp) shows the
+painted clearing before the shared scenery was placed. The first pass with the
+First Bites kit covered [The Key](the-key-first-bites-art.webp),
+[Portal Crossing](portal-crossing-first-bites-art.webp),
+[Vortex Riff](vortex-riff-first-bites-art.webp), and
+[Threefold Gate](threefold-gate-first-bites-art.webp).
+
+The earlier Forest review includes [First Bites](forest-reference-first-bites.webp),
+[The Key](forest-shared-kit-the-key.webp), [Portal Crossing](forest-shared-kit-portal-crossing.webp),
+[Vortex Riff](forest-shared-kit-vortex-riff.webp), and
+[Threefold Gate](forest-shared-kit-threefold-gate.webp).
+
+The [previous Portal Crossing](forest-standalone-portal-crossing.webp) and
+[Vortex Riff](forest-standalone-vortex-riff.webp) captures show the wider gray
+patch around the vortex mouths.
 
 The [first painted Vortex Riff capture](forest-painted-vortex-riff.webp) records the earlier gate and boundary.
 

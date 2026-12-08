@@ -110,6 +110,7 @@ func _read_png(path: String, previous: Texture2D) -> Texture2D:
 			or Vector2(image.get_size()) != previous.get_size()):
 		art_reload_failures.append(path)
 		return previous
+	image.fix_alpha_edges()
 	return ImageTexture.create_from_image(image)
 
 
