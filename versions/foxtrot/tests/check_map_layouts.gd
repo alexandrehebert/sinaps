@@ -156,7 +156,9 @@ func _check_export_roots() -> void:
 		_check(false, "Cannot load the Foxtrot export presets.")
 		return
 	var roots := PackedStringArray([Flow.LANDING, Flow.LEVEL_SELECT])
-	roots.append_array(PackedStringArray(Flow.FOREST_LEVELS))
+	roots.append_array(PackedStringArray(Flow.LEVELS))
+	for scene in ["first_bites", "key_garden/the_key", "crossing/portal_crossing", "ridge/vortex_pass"]:
+		roots.append("res://debug/sluice/autumn/maple/%s.tscn" % scene)
 	_check(ProjectSettings.get_setting("rendering/textures/vram_compression/import_etc2_astc", false),
 		"Universal macOS player export requires ETC2/ASTC texture imports.")
 	var checked: Array[String] = []
