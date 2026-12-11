@@ -1,0 +1,88 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/gate.gd" id="s_gate"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_gate.png" id="shade_gate"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/post_left.png" id="post_left"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/post_right.png" id="post_right"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/panel_left.png" id="panel_left"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/panel_right.png" id="panel_right"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/ring_left.png" id="ring_left"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/ring_right.png" id="ring_right"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/roof.png" id="roof"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/beam.png" id="beam"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/arch.png" id="arch"]
+
+[sub_resource type="Gradient" id="PassageShade"]
+offsets = PackedFloat32Array(0, 0.54, 0.64, 0.75, 0.87, 0.97, 1)
+colors = PackedColorArray(0.055, 0.027, 0.04, 1, 0.055, 0.027, 0.04, 1, 0.055, 0.027, 0.04, 0.96, 0.055, 0.027, 0.04, 0.76, 0.055, 0.027, 0.04, 0.32, 0.055, 0.027, 0.04, 0, 0.055, 0.027, 0.04, 0)
+
+[sub_resource type="GradientTexture2D" id="PassageDepth"]
+gradient = SubResource("PassageShade")
+width = 1
+height = 132
+fill_to = Vector2(0, 1)
+
+[node name="Gate" type="Node2D"]
+script = ExtResource("s_gate")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("shade_gate")
+position = Vector2(8, -1)
+
+[node name="WestPost" type="Sprite2D" parent="."]
+texture = ExtResource("post_left")
+centered = false
+position = Vector2(-217, -142)
+
+[node name="EastPost" type="Sprite2D" parent="."]
+texture = ExtResource("post_right")
+centered = false
+position = Vector2(62, -142)
+
+[node name="Opening" type="Control" parent="."]
+clip_contents = true
+offset_left = -62.0
+offset_top = -132.0
+offset_right = 62.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Recess" type="TextureRect" parent="Opening"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("PassageDepth")
+expand_mode = 1
+
+[node name="Left" type="Sprite2D" parent="Opening"]
+texture = ExtResource("panel_left")
+position = Vector2(31, 66)
+
+[node name="Ring" type="Sprite2D" parent="Opening/Left"]
+texture = ExtResource("ring_left")
+position = Vector2(17, 8)
+
+[node name="Right" type="Sprite2D" parent="Opening"]
+texture = ExtResource("panel_right")
+position = Vector2(93, 66)
+
+[node name="Ring" type="Sprite2D" parent="Opening/Right"]
+texture = ExtResource("ring_right")
+position = Vector2(-18, 8)
+
+[node name="Beam" type="Sprite2D" parent="."]
+texture = ExtResource("beam")
+position = Vector2(0.5, -143.5)
+
+[node name="Roof" type="Sprite2D" parent="."]
+texture = ExtResource("roof")
+position = Vector2(0, -190)
+
+[node name="Arch" type="Sprite2D" parent="."]
+texture = ExtResource("arch")
+position = Vector2(0, -84)
+

@@ -1,0 +1,6 @@
+Check: map_layouts
+Command: ['/Users/axoune/Projects/axoon/sinaps/versions/foxtrot/tools/Launch-foxtrot.command', '--headless', '--script', 'res://tests/check_map_layouts.gd']
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: authored map rows, reset isolation and all three campaign export roots.

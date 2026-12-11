@@ -1,0 +1,117 @@
+extends Node
+const Game := preload("res://game/sluice/play/sluice_game.gd")
+const Session := Game.Session
+const Surface := preload("res://review/forest_live_v2/material.gd")
+const Catalog := preload("res://review/forest_live_v2/catalog.gd")
+const TICK := 1.0 / Session.STEPS_PER_SECOND
+
+var _view: SubViewport
+var _game: Game
+var _errors: Array[String] = []
+
+func _ready() -> void:
+	_run.call_deferred()
+
+func _run() -> void:
+	_view = SubViewport.new()
+	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_view)
+	for path: String in Catalog.MAPS:
+		var model: Dictionary = Catalog.MAPS[path]
+		await _review(path, model)
+	if _errors.is_empty():
+		print("PASS: Forest live-style v2 populated maps, anchors and reversible surfaces.")
+	else:
+		for error in _errors:
+			push_error("Forest live-style v2 failed: " + error)
+	get_tree().quit(0 if _errors.is_empty() else 1)
+
+func _review(path: String, model: Dictionary) -> void:
+	if _game != null:
+		_game.free()
+	_view.size = model.view
+	_game = (load(path) as PackedScene).instantiate() as Game
+	_view.add_child(_game)
+	_game.set_physics_process(false)
+	_game.session._rng.seed = 42
+	_game._restart()
+	_game._layout_view()
+	var key: String = model.name.replace("-", "_")
+	var floor_before: Texture2D = _game._floor.texture
+	var channel: Variant = _game._floor_material.get_shader_parameter(&"ground_painting")
+	var placements := _state()
+	_expect(_game._board.position == model.board_origin, key + " camera centered at the native reference origin")
+	_data(key, placements)
+	await _capture(key + "_current")
+	if not model.has("texture_path"):
+		return
+	var texture := load(model.texture_path) as Texture2D
+	Surface.apply(_game, texture, model.origin)
+	_expect(_state() == placements, key + " keeps all walkability and anchors")
+	_expect(_game._floor_material.get_shader_parameter(&"ground_painting") == channel, key + " retains landmark channel")
+	await _capture(key + "_boundary")
+	_game._playable_boundary.hide()
+	await _capture(key + "_concept")
+	_game._playable_boundary.show()
+	Surface.restore(_game, floor_before)
+	_expect(_game._floor.texture == floor_before and _state() == placements, key + " restores original surface")
+	Surface.apply(_game, texture, model.origin)
+	if key in ["first_bites", "vortex_riff"]:
+		for size: Vector2i in [Vector2i(650, 1100), Vector2i(1440, 900)]:
+			_view.size = size
+			await get_tree().process_frame
+			await get_tree().process_frame
+			var view_area := Rect2(-_game._board.position, Vector2(size))
+			_expect(Rect2(model.origin, texture.get_size()).encloses(view_area), key + " authored coverage at " + str(size))
+			await _capture("%s_%dx%d" % [key, size.x, size.y])
+	if key == "vortex_riff":
+		_view.size = Vector2i(1106, 876)
+		await get_tree().process_frame
+		_game._steer(Vector2i.RIGHT)
+		_game.step(TICK * (_game.session.blue_pool.x - _game.session.cells[0].x))
+		_game.step(TICK * _game.session.portal_step_scale() * 0.5)
+		await _capture("vortex_riff_intake")
+		_game.step(TICK * _game.session.portal_step_scale() * 0.5)
+		_expect(_game.session.cells[0] == _game.session.amber_pool + Vector2i.RIGHT, "Riff landing unchanged")
+		await _capture("vortex_riff_emergence")
+
+func _cell(value: Vector2i) -> Array[int]:
+	return [value.x, value.y]
+
+func _state() -> Dictionary:
+	var s := _game.session
+	var cells: Array[String] = []
+	for y in s.board_size.y:
+		var row := ""
+		for x in s.board_size.x:
+			row += "." if s.is_walkable(Vector2i(x, y)) else "#"
+		cells.append(row)
+	var food: Array = []
+	for spot: Vector2i in s.placed_forage:
+		food.append([spot.x, spot.y, s.placed_forage[spot]])
+	if s.fruit.x >= 0 and s.fruit.y >= 0 and s.fruit.x < s.board_size.x and s.fruit.y < s.board_size.y and food.is_empty():
+		food.append([s.fruit.x, s.fruit.y, s.forage_type])
+	var plates: Array = []
+	for spot: Vector2i in s.pressure_plates:
+		plates.append(_cell(spot))
+	var view := _game._board.position
+	return {"origin": [view.x, view.y], "viewport": [_view.size.x, _view.size.y], "pitch": Session.CELL_SIZE,
+		"walkable": cells, "head": _cell(s.cells[0]), "door": _cell(s.door_cell),
+		"key": _cell(s.key_cell), "blue": _cell(s.blue_vortex), "amber": _cell(s.amber_vortex),
+		"food": food, "plates": plates}
+
+func _capture(key: String) -> void:
+	for path in ["Title", "Version", "Levels", "Score", "FrameRate", "Minimap", "Status", "Objective"]:
+		_game.get_node(path).hide()
+	_game._joystick_hint.hide()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := _view.get_texture().get_image()
+	print("FRAME:", key, ":", Marshalls.raw_to_base64(image.save_png_to_buffer()))
+
+func _data(key: String, value: Dictionary) -> void:
+	print("LAYOUT:", key, ":", JSON.stringify(value))
+
+func _expect(ok: bool, description: String) -> void:
+	if not ok:
+		_errors.append(description)

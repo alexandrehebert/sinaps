@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" uid="uid://bjk560qibsscf" path="res://game/sluice/art/biomes/desert-campaign-props.png" id="1"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-scrub-sway.png" id="2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stone"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 136, 92)
+filter_clip = true
+
+[node name="Scenery" type="Node2D"]
+texture_filter = 1
+modulate = Color(0.96, 0.91, 0.83, 1)
+
+[node name="WestScrub" type="Sprite2D" parent="."]
+position = Vector2(-45, 104)
+texture = ExtResource("2")
+hframes = 9
+
+[node name="WestStones" type="Sprite2D" parent="."]
+position = Vector2(-69, 323)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="NorthWestStones" type="Sprite2D" parent="."]
+position = Vector2(120, -51)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="NorthEastScrub" type="Sprite2D" parent="."]
+position = Vector2(415, -41)
+texture = ExtResource("2")
+hframes = 9
+
+[node name="EastStones" type="Sprite2D" parent="."]
+position = Vector2(629, 158)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="EastScrub" type="Sprite2D" parent="."]
+position = Vector2(602, 375)
+texture = ExtResource("2")
+hframes = 9
+
+[node name="SouthWestScrub" type="Sprite2D" parent="."]
+position = Vector2(99, 546)
+texture = ExtResource("2")
+hframes = 9
+
+[node name="SouthEastStones" type="Sprite2D" parent="."]
+position = Vector2(443, 549)
+texture = SubResource("AtlasTexture_stone")

@@ -1,0 +1,78 @@
+extends "res://review/native.gd"
+## A frozen right-facing check in the real player rig. Gameplay code is stock.
+
+const ART := preload("res://game/sluice/presentation/sluice_art.gd")
+const CLOTH := preload("res://game/sluice/art/heads/bandana/right-dye.png")
+const DESIGN := {
+	"willow": Color("#a9ab63"), "flint": Color("#b97754"),
+	"limestone": Color("#628b88"), "bramble": Color("#baa378"),
+	"lichen": Color("#a86f58"),
+}
+
+
+func _run() -> void:
+	_view = SubViewport.new()
+	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_view)
+	_setup(FIRST_BITES, "first_bites", Vector2i(1360, 1078))
+	_proposal(true)
+	var directions := [Vector2i.RIGHT, Vector2i.UP, Vector2i.RIGHT]
+	var targets := [Vector2i(4, 8), Vector2i(4, 6), Vector2i(6, 6)]
+	for index in directions.size():
+		_game._steer(directions[index])
+		_game.step(STEP * 2.0)
+		if _game.session.cells[0] != targets[index]:
+			push_error("Rig preview failed: route missed %s" % targets[index])
+			return
+	var snake = _game.snake
+	if snake._facing != "right" or snake._bandana.texture.resource_path != CLOTH.resource_path:
+		push_error("Rig preview failed: unexpected facing or bandana cel")
+		return
+	for sprite in _game._placed_food.values() + _game._placed_food_shadows.values():
+		sprite.hide()
+	_game._floor_material.set_shader_parameter(&"show_forage_stones", false)
+	var occupied := []
+	for cell: Vector2i in _game.session.cells:
+		if not _game.session.is_walkable(cell):
+			push_error("Rig preview failed: body cell outside playable area")
+			return
+		occupied.append([cell.x, cell.y])
+	var head_transform: Transform2D = snake._head.transform
+	var brush_socket: Vector2 = _game._board.position + head_transform * ART.SOCKETS["right"]
+	var ground: Vector2 = _game._board.position + Session.cell_center(targets[-1])
+	var station := []
+	for point: Vector2 in snake.pose.centerline:
+		var world: Vector2 = _game._board.position + point
+		station.append([world.x, world.y])
+	print("LAYOUT:rig:", JSON.stringify({
+		"occupied_head_first": occupied, "right_socket_px": [90, 81],
+		"posed_socket": [brush_socket.x, brush_socket.y],
+		"head_cell_center": [ground.x, ground.y], "rail": station,
+		"bandana_tip_px": [80, 113], "cel": [145, 152], "pitch": Session.CELL_SIZE,
+	}))
+	await _capture("baseline")
+	# Use the default color-preserving group composite. The production
+	# shader's draw_outline=false branch is a shadow compositor.
+	snake._outline.material = null
+	snake._bandana_group.material = null
+	snake._head_ink.set_shader_parameter(&"raw_skin", true)
+	snake._head_ink.set_shader_parameter(&"ink_skin", false)
+	snake._paint.set_shader_parameter(&"show_source_cream", false)
+	_game._playable_boundary.hide()
+	for key: String in DESIGN:
+		var path := "res://review/forest-cels/" + key
+		var head := load(path + "-head.png") as Texture2D
+		var body := load(path + "-body.png") as Texture2D
+		if head == null or body == null or head.get_size() != CLOTH.get_size():
+			push_error("Rig preview failed: incompatible fitted head " + key)
+			return
+		snake._head.texture = head
+		snake._head_base_texture = head
+		snake._bandana_ink.set_shader_parameter(&"head_mask", head)
+		snake._paint.set_shader_parameter(&"source_back_paint", body)
+		snake._dye.set_shader_parameter(&"bandana_color", DESIGN[key])
+		if snake._bandana.transform != head_transform or snake._head.transform != head_transform:
+			push_error("Rig preview failed: candidate changed the pivot or cloth transform")
+			return
+		await _capture(key)
+	print("PASS: five Forest head fits, common legal rail and stock right bandana.")

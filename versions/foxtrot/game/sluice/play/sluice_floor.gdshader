@@ -39,6 +39,7 @@ uniform sampler2D floor_detail_texture : source_color, filter_nearest, repeat_di
 uniform vec2 door_paving_origin = vec2(-100.0);
 uniform bool show_forage_stones = false;
 uniform vec3 forage_stones[3];
+uniform vec4 autumn_altars[3]; // Contact in the scenery atlas, then region size.
 uniform vec4 door_paving_clay : source_color = vec4(0.945098, 0.549020, 0.329412, 1.0);
 uniform vec4 floor_light : source_color = vec4(1.0, 0.87, 0.54, 1.0);
 uniform vec4 edge_shadow : source_color = vec4(0.52, 0.36, 0.24, 1.0);
@@ -142,7 +143,17 @@ vec3 paint_forage_stones(vec3 ground, vec2 board_tiles) {
 	float cel_size = atlas_size.y;
 	for (int i = 0; i < 3; i++) {
 		vec3 stone = forage_stones[i];
-		vec2 pixel = (board_tiles - stone.xy) * 62.0 + cel_size * 0.5;
+		vec2 offset = (board_tiles - stone.xy) * 62.0;
+		vec4 altar = autumn_altars[int(stone.z)];
+		if (altar.z > 0.0) {
+			if (all(lessThan(abs(offset), altar.zw * 0.5))) {
+				vec2 uv = (altar.xy + offset) / vec2(textureSize(ground_painting, 0));
+				vec4 slab = textureLod(ground_painting, uv, 0.0);
+				ground = mix(ground, slab.rgb, slab.a);
+			}
+			continue;
+		}
+		vec2 pixel = offset + cel_size * 0.5;
 		if (all(greaterThanEqual(pixel, vec2(0.0))) && all(lessThan(pixel, vec2(cel_size)))) {
 			vec2 atlas_pixel = pixel + vec2(stone.z * cel_size, 0.0);
 			vec4 paint = texture(floor_detail_texture, atlas_pixel / atlas_size);
@@ -401,10 +412,48 @@ vec4 tiled_floor(vec2 board_uv, vec2 board_tiles, vec4 tile) {
 	return vec4(floor_color, tile.a);
 }
 
+uniform vec2 autumn_size = vec2(0.0);
+uniform vec2 soil_tiles[4];
+vec2 soil_uv(vec2 pixel) {
+	vec2 p = mod(floor(pixel), 512.0);
+	ivec2 quadrant = ivec2(p / 256.0);
+	vec2 origin = soil_tiles[quadrant.x + 2 * quadrant.y];
+	return (origin + mod(p, 256.0) + 0.5) / vec2(textureSize(ground_painting, 0));
+}
+// Sample in board pixels before altar, portal, arrow and exit illumination.
+uniform bool key_light_enabled = false;
+uniform vec2 key_light_center = vec2(0.0);
+
+vec3 illuminate_key_soil(vec3 soil, vec2 ground) {
+	vec2 offset = (ground - key_light_center) / vec2(104.0, 48.0);
+	float falloff = 1.0 - smoothstep(0.0, 1.0, length(offset));
+	// Modulate the soil itself. Keep dark crevices and roll off bright grains.
+	vec3 gain = vec3(0.76, 0.91, 0.14) * falloff * (0.7 + 0.3 * falloff);
+	return soil * (1.0 + gain) / (1.0 + gain * soil * soil);
+}
+
+uniform float autumn_clock = -1.0;
+vec3 autumn_clouds(vec3 soil, vec2 ground) {
+	if (autumn_clock < 0.0) {
+		return soil;
+	}
+	// Two irregular cloud banks cross the dark soil. Keep highlights warm
+	// in the moving gaps and leave gameplay cues and the threshold clear.
+	vec2 p = ground - vec2(86.0, 16.0) * autumn_clock;
+	float front = cos(p.x * 0.008 + p.y * 0.003 + sin(p.y * 0.015) * 0.78);
+	float broken = sin(p.y * 0.014 - p.x * 0.006) * 0.52
+		+ cos(p.x * 0.023 + p.y * 0.017) * 0.28
+		+ sin(p.y * 0.038 - p.x * 0.016) * 0.12;
+	float cover = smoothstep(-0.20, 0.72, front + broken);
+	float clear_sill = smoothstep(82.0, 151.0, length(ground - exit_light_center));
+	vec3 light = mix(vec3(1.07, 1.055, 1.035), vec3(0.68, 0.72, 0.79), cover * 0.85);
+	return soil * mix(vec3(1.0), light, clear_sill);
+}
+
 vec4 painted_ground(vec2 board_uv) {
 	vec2 board_size = board_cells * 62.0;
 	vec2 ground = board_uv * board_size;
-	vec2 painting_size = vec2(textureSize(ground_painting, 0));
+	vec2 painting_size = autumn_size.x > 0.0 ? autumn_size : vec2(textureSize(ground_painting, 0));
 	vec2 board_tiles = floor_tile_coords(board_uv);
 	vec2 pixel = board_tiles * 62.0 - ground_painting_origin;
 	vec2 margin = min(pixel, painting_size - pixel);
@@ -418,8 +467,11 @@ vec4 painted_ground(vec2 board_uv) {
 	if (edge_distance <= 0.0) {
 		return vec4(exterior, 1.0);
 	}
-	vec4 ground_paint = textureLod(ground_painting, pixel / painting_size, 0.0);
-	vec3 paint = ground_paint.rgb;
+	vec4 ground_paint = textureLod(ground_painting, autumn_size.x > 0.0 ? soil_uv(pixel) : pixel / painting_size, 0.0);
+	vec3 paint = autumn_clouds(ground_paint.rgb, ground);
+	if (key_light_enabled) {
+		paint = illuminate_key_soil(paint, ground);
+	}
 	if (show_forage_stones) {
 		paint = paint_forage_stones(paint, board_tiles);
 	}

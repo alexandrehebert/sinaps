@@ -1,0 +1,927 @@
+{
+  "portal_win_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      498.0,
+      -249.0
+    ],
+    "cell": [
+      11,
+      -1
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 4,
+    "score": 0,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "portal_emergence_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      440.0,
+      -183.0
+    ],
+    "cell": [
+      10,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "first_gate_phone": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      219.0,
+      -187.0
+    ],
+    "cell": [
+      6,
+      0
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 3,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "riff_key_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      1490.0,
+      -249.0
+    ],
+    "cell": [
+      27,
+      5
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 1,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "riff_emergence_tall": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      1101.0,
+      -233.0
+    ],
+    "cell": [
+      23,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 1,
+    "size": [
+      650,
+      900
+    ]
+  },
+  "portal_west_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      -56.0,
+      -183.0
+    ],
+    "cell": [
+      2,
+      3
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "riff_exit_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      1862.0,
+      -249.0
+    ],
+    "cell": [
+      33,
+      1
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 5,
+    "score": 1,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "portal_fit_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      -88.0,
+      -1012.0
+    ],
+    "cell": [
+      2,
+      3
+    ],
+    "crossing": false,
+    "output": [
+      360,
+      800
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      1106,
+      2458
+    ]
+  },
+  "portal_intake_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      117.0,
+      -183.0
+    ],
+    "cell": [
+      4,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "riff_emergence_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      1246.0,
+      -183.0
+    ],
+    "cell": [
+      23,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 1,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "portal_west_limit": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      -104.0,
+      -183.0
+    ],
+    "cell": [
+      0,
+      2
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "first_fit_phone": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      -150.0,
+      -950.0
+    ],
+    "cell": [
+      2,
+      8
+    ],
+    "crossing": false,
+    "output": [
+      360,
+      800
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      1106,
+      2458
+    ]
+  },
+  "riff_emergence_wide": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      766.0,
+      -163.0
+    ],
+    "cell": [
+      23,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 1,
+    "size": [
+      1320,
+      760
+    ]
+  },
+  "riff_fit_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      -96.0,
+      -1012.0
+    ],
+    "cell": [
+      2,
+      3
+    ],
+    "crossing": false,
+    "output": [
+      360,
+      800
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      1106,
+      2458
+    ]
+  },
+  "riff_transit_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      926.0,
+      -183.0
+    ],
+    "cell": [
+      13,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 1,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "riff_current_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      -56.0,
+      -183.0
+    ],
+    "cell": [
+      2,
+      3
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "first_north_short": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      270.0,
+      -136.0
+    ],
+    "cell": [
+      12,
+      0
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 3,
+    "size": [
+      640,
+      360
+    ]
+  },
+  "first_east_phone": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      550.0,
+      -146.0
+    ],
+    "cell": [
+      12,
+      5
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 3,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "riff_win_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      1862.0,
+      -249.0
+    ],
+    "cell": [
+      33,
+      1
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 4,
+    "score": 1,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "portal_approach_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      53.0,
+      -183.0
+    ],
+    "cell": [
+      3,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "first_win_phone": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      188.0,
+      -187.0
+    ],
+    "cell": [
+      6,
+      -1
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 4,
+    "score": 3,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "portal_key_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      467.0,
+      -249.0
+    ],
+    "cell": [
+      11,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "portal_transit_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      248.0,
+      -183.0
+    ],
+    "cell": [
+      4,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "first_west_phone": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      -56.0,
+      -146.0
+    ],
+    "cell": [
+      2,
+      8
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "portal_current_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      -56.0,
+      -183.0
+    ],
+    "cell": [
+      2,
+      3
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "riff_intake_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      709.0,
+      -183.0
+    ],
+    "cell": [
+      13,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 1,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "first_south_short": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      -104.0,
+      294.0
+    ],
+    "cell": [
+      0,
+      8
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      640,
+      360
+    ]
+  },
+  "portal_south_short": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      -104.0,
+      170.0
+    ],
+    "cell": [
+      0,
+      6
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      640,
+      360
+    ]
+  },
+  "portal_emergence_tall": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      295.0,
+      -233.0
+    ],
+    "cell": [
+      10,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      650,
+      900
+    ]
+  },
+  "riff_west_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      -56.0,
+      -183.0
+    ],
+    "cell": [
+      2,
+      3
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "first_current_phone": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      -56.0,
+      -146.0
+    ],
+    "cell": [
+      2,
+      8
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 0,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "portal_east_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      604.0,
+      -249.0
+    ],
+    "cell": [
+      14,
+      3
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "portal_exit_phone": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      498.0,
+      -249.0
+    ],
+    "cell": [
+      11,
+      -1
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 5,
+    "score": 0,
+    "size": [
+      430,
+      932
+    ]
+  },
+  "riff_approach_phone": {
+    "board": [
+      36,
+      7
+    ],
+    "camera": [
+      611.0,
+      -183.0
+    ],
+    "cell": [
+      12,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 1,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "first_west_limit": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      -104.0,
+      -146.0
+    ],
+    "cell": [
+      0,
+      7
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      360,
+      800
+    ]
+  },
+  "portal_emergence_wide": {
+    "board": [
+      15,
+      7
+    ],
+    "camera": [
+      -195.0,
+      -163.0
+    ],
+    "cell": [
+      10,
+      3
+    ],
+    "crossing": true,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 0,
+    "size": [
+      1320,
+      760
+    ]
+  },
+  "first_east_wide": {
+    "board": [
+      13,
+      9
+    ],
+    "camera": [
+      -257.0,
+      -106.0
+    ],
+    "cell": [
+      12,
+      5
+    ],
+    "crossing": false,
+    "output": [
+      0,
+      0
+    ],
+    "phase": 1,
+    "score": 3,
+    "size": [
+      1320,
+      760
+    ]
+  }
+}

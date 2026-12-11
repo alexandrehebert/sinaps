@@ -1,0 +1,47 @@
+[gd_resource type="Resource" load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://nxeo3lsa28nr" path="res://game/sluice/art/biomes/tropical-terrain-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b3mu1mpr1skb4" path="res://game/sluice/art/biomes/tropical-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://bmr8oe6l6esc7" path="res://game/sluice/art/biomes/tropical-terrain-exterior.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cdkxox3rn4lun" path="res://game/sluice/art/biomes/tropical-terrain-rim.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://b1fwmmqijbwwc" path="res://game/sluice/art/biomes/tropical-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://jo1q26ddd11j" path="res://game/sluice/art/biomes/tropical-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://d21v87ieulhai" path="res://game/sluice/art/biomes/tropical-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://hqvno701qwth" path="res://game/sluice/art/biomes/tropical-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://c5w6gc1egwkc3" path="res://game/sluice/art/biomes/tropical-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://r16mhlbtmek3" path="res://game/sluice/art/biomes/tropical-open.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://beue6rj10u8wf" path="res://game/sluice/art/biomes/tropical-vortex-rim.png" id="14"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/tropical-vortex-paint.png" id="15"]
+
+[ext_resource type="Texture2D" uid="uid://cha55ybe4fnbc" path="res://game/sluice/art/biomes/tropical-map-ground.png" id="29"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/tropical-court-edge-paint.png" id="edge_paint"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/tropical-exit-arrow.png" id="exit_arrow"]
+
+[resource]
+court_edge_paint = ExtResource("edge_paint")
+script = ExtResource("1")
+forage_habitat = 6
+court_ground_texture = ExtResource("29")
+court_ground_origin = Vector2(-145, -145)
+court_ground_backdrop = Color(0.10, 0.14, 0.07, 1.0)
+vortex_surface = ExtResource("15")
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+surround_texture = ExtResource("4")
+rim_texture = ExtResource("12")
+exit_arrow = ExtResource("exit_arrow")
+exit_glow = ExtResource("6")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+vortex_rim = ExtResource("14")
+vortex_art = 0
+floor_light = Color(0.82, 0.79, 0.47, 1)
+edge_shadow = Color(0.32, 0.42, 0.22, 1)
+edge_light = Color(0.60, 0.66, 0.38, 1)

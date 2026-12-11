@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://game/sluice/sluice_turn_demo.tscn" id="1"]
+
+[node name="LeftToDown" instance=ExtResource("1")]
+route = 3

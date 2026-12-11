@@ -1,0 +1,24 @@
+extends RefCounted
+## Board-space framing for the disposable review project.
+
+const WEST_EAST := 104.0
+const NORTH := 160.0
+const SOUTH := 96.0
+
+
+static func offset(board: Vector2, view: Vector2, focus: Vector2) -> Vector2:
+	var low := Vector2(-WEST_EAST, -NORTH)
+	var high := board + Vector2(WEST_EAST, SOUTH) - view
+	# Leave headroom under the fixed HUD when the camera scrolls vertically.
+	var wanted := focus - view * Vector2(0.5, 0.55)
+	var centered := (board - view) * 0.5
+	return -Vector2(
+		axis(wanted.x, low.x, high.x, centered.x),
+		axis(wanted.y, low.y, high.y, centered.y)
+	).floor()
+
+
+static func axis(wanted: float, low: float, high: float, centered: float) -> float:
+	if high < low:
+		return centered
+	return clampf(wanted, low, high)

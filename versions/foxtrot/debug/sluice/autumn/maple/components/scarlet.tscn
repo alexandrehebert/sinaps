@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_leaf.png" id="shade_leaf"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/scarlet.png" id="scarlet"]
+
+[node name="Scarlet" type="Node2D"]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("shade_leaf")
+position = Vector2(3, 5)
+
+[node name="Leaf" type="Sprite2D" parent="."]
+texture = ExtResource("scarlet")
+position = Vector2(0, 0)
+

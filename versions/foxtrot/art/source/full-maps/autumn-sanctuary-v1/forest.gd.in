@@ -1,0 +1,128 @@
+extends "res://game/sluice/play/sluice_map_ambience.gd"
+## All scenery uses the live board transform. The only full-size texture is bare soil.
+const Catalog := preload("res://review/catalog.gd")
+const Wind := preload("res://review/wind.gdshader")
+const Gate := preload("res://review/gate.gd")
+const Session := preload("res://game/sluice/play/sluice_session.gd")
+const LEAF_COLORS := [Color.WHITE, Color("#ffc690"), Color("#f5b276")]
+const LEAF_COUNT := 6
+var _floor: ShaderMaterial
+var _breezes := {}
+var _leaves: Array[Sprite2D] = []
+var _river := false
+var _reduced := false
+var _board_size: Vector2
+var _session: Session
+var _origin: Vector2
+var _sources: Array[Vector2]
+var wind_enabled := true
+var clouds_enabled := true
+var leaves_enabled := true
+
+func install(game, level: String) -> void:
+	var info: Dictionary = Catalog.MAPS[level]
+	_origin = Vector2(info.origin[0],info.origin[1])
+	_session = game.session
+	_board_size = Vector2(_session.board_size) * Session.CELL_SIZE
+	_sources = [
+		Vector2(-105,35), Vector2(_board_size.x*0.19,-132), Vector2(-99,_board_size.y*0.53),
+		Vector2(_board_size.x*0.68,-151), Vector2(_board_size.x-111,-92), Vector2(_board_size.x*0.36,-132)
+	]
+	_floor = game._floor_material
+	_river = level == "portal_crossing"
+	_reduced = game._low_power
+	game._forest_scenery.hide()
+	game._board.add_child(self)
+	game._board.move_child(self,0)
+	game._map_ambience = self
+	_floor.set_shader_parameter(&"use_ground_painting",true)
+	_floor.set_shader_parameter(&"ground_painting",load("res://review/earth.png"))
+	_floor.set_shader_parameter(&"ground_painting_origin",-_origin)
+	_floor.set_shader_parameter(&"ground_painting_edge_fade",0.5)
+	_floor.set_shader_parameter(&"painted_ground_overhang_shade",0.0)
+	for layer in info.layers:
+		var id: String = layer[0]
+		if id == "earth":
+			continue
+		var pivot: Array = Catalog.ASSETS[id].pivot
+		var sprite := Sprite2D.new()
+		sprite.name = id
+		sprite.texture = load("res://review/"+id+".png")
+		sprite.centered = false
+		sprite.position = Vector2(layer[1]-pivot[0],layer[2]-pivot[1])-_origin
+		add_child(sprite,true)
+		if "-crown-" in id:
+			sprite.material = wind_material(2.5,0.95)
+		elif id in ["scarlet-maple","copper-maple","spruce","sumac"]:
+			sprite.material = wind_material(1.5 if id == "spruce" else 2.5,0.66)
+		elif id in ["grass","fern"]:
+			sprite.material = wind_material(3.4,0.83)
+		if sprite.material:
+			sprite.set_instance_shader_parameter(&"phase",sprite.position.dot(Vector2(0.006,0.002)))
+	Gate.install(game,self)
+	for index in LEAF_COUNT:
+		var leaf := Sprite2D.new()
+		leaf.texture = load("res://review/red-leaf.png" if index%2 == 0 else "res://review/gold-leaf.png")
+		leaf.modulate = LEAF_COLORS[index%3]
+		add_child(leaf)
+		_leaves.append(leaf)
+	restart(_session.point_at(_session.head_station()))
+
+func wind_material(reach: float, fixed_from: float) -> ShaderMaterial:
+	var key := Vector2(reach,fixed_from)
+	if not _breezes.has(key):
+		var mat := ShaderMaterial.new()
+		mat.shader = Wind
+		mat.set_shader_parameter(&"reach",reach)
+		mat.set_shader_parameter(&"fixed_from",fixed_from)
+		_breezes[key] = mat
+	return _breezes[key]
+
+func _update_weather(head: Vector2) -> void:
+	var bend := wind_enabled and not _reduced
+	for mat: ShaderMaterial in _breezes.values():
+		mat.set_shader_parameter(&"seconds",_elapsed if bend else -1.0)
+	_floor.set_shader_parameter(&"autumn_clock",_elapsed if clouds_enabled and not _reduced else -1.0)
+	for i in _leaves.size():
+		var leaf := _leaves[i]
+		if not leaves_enabled or (_reduced and i >= 2):
+			leaf.hide()
+			continue
+		var period := 8.4 + 0.47*i
+		var progress := fposmod(_elapsed+1.59*i,period)/(5.0+0.25*i)
+		leaf.visible = progress < 1.0
+		if leaf.visible:
+			drift(leaf,i,progress,head)
+
+func drift(leaf: Sprite2D, index: int, progress: float, head: Vector2) -> void:
+	var start := _sources[index]
+	var angle := progress*TAU + index
+	var flutter := Vector2(14.0*sin(angle),8.0*sin(angle*2.0))
+	var gust := pow(maxf(0.0,cos(_elapsed*0.78-start.x*0.0027-2.1)),6.0)
+	var point := start + Vector2(228+index*16,_board_size.y*0.8)*progress + flutter
+	point.x += gust*14.0
+	var floating := false
+	if _river and index in [1,5]:
+		# Land inside the two blocked columns and follow the current south.
+		var channel_x := 7.0*Session.CELL_SIZE
+		var landing := 0.56 if index == 1 else 0.36
+		var fall := minf(1.0,progress/landing)
+		point = start.lerp(Vector2(channel_x,55+index*12),fall) + flutter*(1.0-fall)
+		floating = progress >= landing
+		if floating:
+			var drift_time := (progress-landing)/(1.0-landing)
+			point.y += drift_time*305
+			point.x += 11.0*sin(drift_time*TAU)
+	leaf.position = point.round()
+	leaf.rotation = snappedf(0.42*sin(angle) if floating else angle*1.6,PI/12.0)
+	leaf.scale.x = 1.0 if floating else 0.45+0.55*absf(cos(angle*2.0))
+	var opacity := smoothstep(0.0,0.14,progress)*(1.0-smoothstep(0.79,1.0,progress))
+	opacity *= smoothstep(50,94,point.distance_to(head-Vector2(0,26)))
+	opacity *= smoothstep(68,112,point.distance_to(_session.door_ground()))
+	if _river:
+		for cell in [_session.blue_vortex,_session.amber_vortex,_session.key_cell]:
+			opacity *= smoothstep(50,84,point.distance_to(Session.cell_center(cell)))
+	else:
+		for cell: Vector2i in _session.placed_forage:
+			opacity *= smoothstep(43,69,point.distance_to(Session.cell_center(cell)))
+	leaf.modulate.a = opacity*(0.80 if floating else 0.93)

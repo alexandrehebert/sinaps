@@ -36,3 +36,4 @@ enum VortexArt { GALAXY, SNOW, SAND, VOLCANIC }
 @export var floor_light := Color("#ffde8a")
 @export var edge_shadow := Color("#855c3d")
 @export var edge_light := Color("#ba8754")
+@export var boundary_tint := Color.TRANSPARENT

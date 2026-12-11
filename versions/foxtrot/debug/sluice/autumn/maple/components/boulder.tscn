@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_prop.png" id="shade_prop"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/boulder.png" id="boulder"]
+
+[node name="Boulder" type="Node2D"]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("shade_prop")
+position = Vector2(7, -3)
+
+[node name="Stone" type="Sprite2D" parent="."]
+texture = ExtResource("boulder")
+position = Vector2(0, 0)
+offset = Vector2(0, -23)
+

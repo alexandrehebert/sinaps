@@ -1,0 +1,164 @@
+extends Node
+## Review only. Stage with the two registered cleanup textures in a disposable project.
+
+const Game := preload("res://game/sluice/play/sluice_game.gd")
+const Session := Game.Session
+const STEP := 1.0 / Session.STEPS_PER_SECOND
+const SEED := 42
+const FIRST_BITES := preload("res://game/sluice/play/sluice_first_bites.tscn")
+const PORTAL_CROSSING := preload("res://game/sluice/play/sluice_portal_crossing.tscn")
+
+var _view: SubViewport
+var _game: Game
+var _terrain: Texture2D
+var _terrain_origin: Vector2
+var _original_ground: Texture2D
+var _original_ground_origin: Vector2
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	if DisplayServer.get_name() == "headless":
+		push_error("Forest review requires a renderer.")
+		get_tree().quit(1)
+		return
+	_view = SubViewport.new()
+	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_view)
+	await _review_first_bites()
+	await _review_portal_crossing()
+	print("PASS: Forest proposal previews and current game comparisons captured.")
+	get_tree().quit()
+
+
+func _review_first_bites() -> void:
+	_setup(FIRST_BITES, "first_bites", Vector2i(1360, 1078))
+	await _capture_initial("first_bites")
+	_game._steer(Vector2i.RIGHT)
+	_game.step(STEP * 2.0)
+	_game._steer(Vector2i.UP)
+	_game.step(STEP * 0.43)
+	await _pair("first_bites_turn")
+	# Two deterministic held poses of the settling bend.
+	_game.step(STEP * 0.32)
+	await _pair("first_bites_turn_late")
+	await _framing("first_bites")
+
+
+func _review_portal_crossing() -> void:
+	_setup(PORTAL_CROSSING, "portal_crossing", Vector2i(1440, 954))
+	await _capture_initial("portal_crossing")
+	_game._steer(Vector2i.RIGHT)
+	_game.step(STEP * 2.0)
+	var crossing := STEP * _game.session.portal_step_scale()
+	_game.step(crossing * 0.49)
+	await _pair("portal_crossing_intake")
+	_game.step(crossing * 0.51)
+	await _pair("portal_crossing_split")
+	await _framing("portal_crossing")
+	_game.step(STEP)
+	_game._steer(Vector2i.UP)
+	_game.step(STEP * 3.0)
+	await _pair("portal_crossing_sealed")
+
+
+func _setup(level: PackedScene, name: String, size: Vector2i) -> void:
+	if _game != null:
+		_game.free()
+	_view.size = size
+	_game = level.instantiate() as Game
+	_view.add_child(_game)
+	_game.set_physics_process(false)
+	_game.session._rng.seed = SEED
+	_game._restart()
+	_game._layout_view()
+	_terrain = load("res://review/" + name + "_terrain.png") as Texture2D
+	_terrain_origin = -_game._board.position
+	_original_ground = _game._floor_material.get_shader_parameter(&"ground_painting")
+	var origin: Variant = _game._floor_material.get_shader_parameter(&"ground_painting_origin")
+	_original_ground_origin = origin if origin is Vector2 else Vector2.ZERO
+	var walkable: Array[String] = []
+	var session := _game.session
+	for y in session.board_size.y:
+		var row := ""
+		for x in session.board_size.x:
+			row += "." if session.is_walkable(Vector2i(x, y)) else "#"
+		walkable.append(row)
+	var food: Array = []
+	for cell: Vector2i in session.placed_forage:
+		food.append([cell.x, cell.y, session.placed_forage[cell]])
+	var board := _game._board.position
+	print("LAYOUT:", name, ":", JSON.stringify({
+		"origin": [board.x, board.y], "viewport": [size.x, size.y],
+		"pitch": Session.CELL_SIZE, "seed": SEED, "walkable": walkable,
+		"head": _cell(session.cells[0]), "door": _cell(session.door_cell),
+		"key": _cell(session.key_cell), "blue": _cell(session.blue_vortex),
+		"amber": _cell(session.amber_vortex), "food": food,
+	}))
+
+
+func _cell(value: Vector2i) -> Array[int]:
+	return [value.x, value.y]
+
+
+func _proposal(enabled: bool) -> void:
+	var floor := _game._floor_material
+	floor.set_shader_parameter(&"use_ground_painting", enabled)
+	floor.set_shader_parameter(&"ground_painting", _terrain if enabled else _original_ground)
+	floor.set_shader_parameter(&"ground_painting_origin", _terrain_origin if enabled else _original_ground_origin)
+	floor.set_shader_parameter(&"ground_painting_edge_fade", 0.5 if enabled else 36.0)
+	floor.set_shader_parameter(&"painted_ground_overhang_shade", 0.0 if enabled else 0.18)
+	_game._forest_scenery.visible = not enabled
+	_game.get_node("Board/CourtExit/Door").visible = not enabled
+	if _game._painted_exit != null:
+		_game._painted_exit.visible = not enabled
+
+
+func _capture_initial(name: String) -> void:
+	await _pair(name + "_spawn")
+	_game._playable_boundary.hide()
+	await _capture(name + "_clean")
+	var shadows: Array[CanvasItem] = [_game.snake._shadow]
+	for shadow: Sprite2D in _game._placed_food_shadows.values():
+		if shadow.visible:
+			shadows.append(shadow)
+	for shadow in shadows:
+		shadow.hide()
+	await _capture(name + "_shadow_off")
+	for shadow in shadows:
+		shadow.show()
+	_game._playable_boundary.show()
+
+
+func _pair(name: String) -> void:
+	_proposal(false)
+	await _capture(name + "_current")
+	_proposal(true)
+	await _capture(name + "_proposal")
+
+
+func _framing(name: String) -> void:
+	var full := _view.size
+	for size: Vector2i in [Vector2i(1320, 760), Vector2i(980, 1100)]:
+		_view.size = size
+		_game._layout_view()
+		_proposal(true)
+		await _capture("%s_%d_%d" % [name, size.x, size.y])
+	_view.size = full
+	_game._layout_view()
+
+
+func _capture(name: String) -> void:
+	for path in ["Title", "Version", "Levels", "Score", "FrameRate", "Minimap", "Status", "Objective"]:
+		_game.get_node(path).hide()
+	_game._joystick_hint.hide()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := _view.get_texture().get_image()
+	if OS.has_feature("web"):
+		print("FRAME:", name, ":", Marshalls.raw_to_base64(image.save_png_to_buffer()))
+	else:
+		image.save_png(OS.get_environment("FOXTROT_VERIFY_FRAMES").path_join(name + ".png"))

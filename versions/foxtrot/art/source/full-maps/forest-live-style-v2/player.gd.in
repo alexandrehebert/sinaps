@@ -1,0 +1,39 @@
+extends Node
+## Starts with the proposed art in the disposable export. F2 changes only art.
+
+const Game := preload("res://game/sluice/play/sluice_game.gd")
+const Surface := preload("res://review/forest_live_v2/material.gd")
+const Slot := preload("res://review/forest_live_v2/catalog.gd")
+var active := true
+
+func _ready() -> void:
+	get_tree().node_added.connect(_node_added)
+
+func _node_added(node: Node) -> void:
+	if node is Game and node.get_parent() == get_tree().root:
+		_setup.call_deferred(node)
+
+func _setup(game: Game) -> void:
+	if not is_instance_valid(game) or not Slot.MAPS.has(game.scene_file_path):
+		return
+	game.set_meta(&"pilot_base_floor", game._floor.texture)
+	_refresh(game)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not event is InputEventKey or not event.pressed or event.echo or event.physical_keycode != KEY_F2:
+		return
+	var game := get_tree().current_scene as Game
+	if game != null and game.has_meta(&"pilot_base_floor"):
+		active = not active
+		_refresh(game)
+		get_viewport().set_input_as_handled()
+
+func _refresh(game: Game) -> void:
+	var model: Dictionary = Slot.MAPS[game.scene_file_path]
+	if active and model.has("texture_path"):
+		Surface.apply(game, load(model.texture_path) as Texture2D, model.origin)
+	else:
+		Surface.restore(game, game.get_meta(&"pilot_base_floor"))
+	var label := game.get_node("Version") as Label
+	var state := "Live reference" if not model.has("texture_path") else ("Prototype v2" if active else "Current")
+	label.text = "Foxtrot · " + state + " · F2 compare"

@@ -1,0 +1,120 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-understory-bend.png" id="1"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-crown-bend.png" id="2"]
+[ext_resource type="Shader" path="res://game/sluice/play/first_bites_foliage.gdshader" id="3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_understory"]
+shader = ExtResource("3")
+
+[node name="Foliage" type="Node2D"]
+
+[node name="Crowns" type="Node2D" parent="."]
+
+[node name="Layer1" type="Sprite2D" parent="Crowns"]
+position = Vector2(296, 0)
+texture = ExtResource("2")
+centered = false
+hframes = 11
+vframes = 2
+frame_coords = Vector2i(5, 0)
+
+[node name="Layer2" type="Sprite2D" parent="Crowns"]
+position = Vector2(720, 0)
+texture = ExtResource("2")
+centered = false
+hframes = 11
+vframes = 2
+frame_coords = Vector2i(5, 1)
+
+[node name="Leaves" type="Node2D" parent="."]
+
+[node name="Layer1" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(136, 384)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 0)
+
+[node name="Layer2" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(1092, 438)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 1)
+
+[node name="Layer3" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(160, 792)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 2)
+
+[node name="Layer4" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(1140, 670)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 3)
+
+[node name="Layer5" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(116, 280)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 4)
+
+[node name="Layer6" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(1058, 330)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 5)
+
+[node name="Layer7" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(216, 590)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 6)
+
+[node name="Layer8" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(1030, 652)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 7)
+
+[node name="Layer9" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(880, 770)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 8)
+
+[node name="Layer10" type="Sprite2D" parent="Leaves"]
+material = SubResource("ShaderMaterial_understory")
+position = Vector2(244, 70)
+texture = ExtResource("1")
+centered = false
+hframes = 13
+vframes = 10
+frame_coords = Vector2i(6, 9)

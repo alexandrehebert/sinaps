@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/foliage.gd" id="wind"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/pine_limb.png" id="pine_limb"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/foliage/pine_spray.png" id="pine_spray"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_tree.png" id="shade_tree"]
+
+[node name="PineBranch" type="Node2D"]
+
+[node name="Contact" type="Sprite2D" parent="."]
+texture = ExtResource("shade_tree")
+position = Vector2(0,-6)
+scale = Vector2(0.72,0.72)
+
+[node name="Wood" type="Sprite2D" parent="."]
+texture = ExtResource("pine_limb")
+position = Vector2(-88, -52)
+
+[node name="Needles" type="Sprite2D" parent="."]
+texture = ExtResource("pine_spray")
+position = Vector2(-102, -100)
+script = ExtResource("wind")
+reach = 2.0

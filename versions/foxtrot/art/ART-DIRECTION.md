@@ -12,6 +12,8 @@ stone shapes, props, emblems and palette. [Sabotage Studio press kit](https://sa
 
 ## Full-map art workflow
 
+Keep terrain free of props. Build scenery from independently placeable scenes with explicit pivots, draw order, contact shadows and animation owners. Never animate a flattened painting through a motion mask or color selection. Verify that hiding scenery reveals clean terrain and that wind moves only the intended sprites. Check visible fallen leaves both during wind and with their layer hidden. Follow the [Maple composition guide](source/full-maps/autumn-sanctuary-v1/maple-kit/README.md).
+
 The [painted First Bites clearing](source/full-maps/live/forest-repeat-floor-first-bites.webp)
 and [Forest kit](source/full-maps/forest-kit-v1/README.md) document the current
 baseline, not a required aesthetic for a redesign. Their repeated floor,
@@ -29,6 +31,20 @@ Choose shared sprites, terrain layers or a hybrid based on the pilot rather
 than requiring the current repeating floor and cutouts. A unique river or
 precipice must join its banks, ground and vegetation as one place.
 
+Design detail for both the finished scene and production: establish reusable
+material and plant families, clean contact and depth layers, and map-specific
+landmark interfaces. Demonstrate a representative layered piece and
+transition in context as specified by the full-map art skill. This tests
+feasibility without replacing the populated source or forcing all scenery into
+tiles, repetitive cutouts or a flatter style.
+
+For new biome and substantial scenery work, use the full-map art skill's
+compact 1× style board and separate labeled asset atlas to compare actual
+rendered assets, variants and effects with the scenery. Establish consistent
+pixel clusters, palette, lighting, outlines and shadows while allowing
+intentional differences between materials. References guide generation and
+review; they do not guarantee faithful output or replace the populated source.
+
 Apply the required [full-map art skill](../.agents/skills/foxtrot-full-map-art/SKILL.md)
 to each affected map. Confirm the current populated map against a live 1×
 capture as a baseline, keeping protected assets and gameplay anchors visible
@@ -38,6 +54,28 @@ populated composition, index the source in
 [Full-map artwork](source/full-maps/README.md), then derive and register the
 runtime layers. Refresh the [current in-game references](source/full-maps/live/README.md)
 with the same change. Save the original, references and prompts with the artwork.
+
+Generated actors in a populated painting can drift from the game's protected
+assets: a tail may be cut off, outlines omitted or shadows invented. Treat
+them as illustrative, and review a separately labeled runtime-faithful view
+against an actual 1× game render. Keep the original populated painting as the
+source; the additional preview does not replace it. The full-map art skill
+specifies the complete-silhouette, outline, shadow and motion checks, and
+requires explicit approval before adopting any outline change.
+
+Keep the outline treatment coherent across Charlie's head and body, bandana,
+food and key. Compare their rendered thickness, color and visual weight
+together at native scale, distinguishing generated-art drift from existing
+runtime differences. Account for shape and legibility rather than forcing an
+identical width everywhere. Record and present unexplained differences;
+preserve the current runtime appearance unless the user approves a change.
+
+For layout review, accompany each clean composition with a separate registered
+grid and the actual dashed playable boundary. Derive positions from the
+affected session and confirm them against the live scene; do not bake grid
+guides or the separately rendered boundary into static scenery. Check cell
+anchors, clearance and exit approach without forcing natural-looking details
+to align to every grid line.
 
 Set the physical scale with Charlie and a recognizable piece of forage.
 Compare nearby slabs, foliage, fixtures, and doors at the 62-pixel cell pitch.
@@ -108,6 +146,14 @@ cover expanded viewports at the same pitch. Use framing or padding when
 needed to fit a different aspect ratio. At 1×, compare landmark proportions
 in the source and the bake. Check wide and tall windows for distortion,
 seams, and gaps.
+
+Design the landscape outside the playable boundary with the full map, including
+continuations of rivers, banks and other landmarks wherever supported camera
+views can reveal them. If an extension is needed, use authored surroundings
+or transitions consistent with the composition instead of an unrelated
+repeating fallback. Preserve collision boundaries: the added scenery is not
+playable. Check the entire visible area at camera limits and during movement,
+not only a centered crop.
 
 | Artwork | Native registration and detail |
 | --- | --- |

@@ -1,0 +1,72 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
+[ext_resource type="Resource" path="res://game/sluice/art/biomes/forest.tres" id="3"]
+[ext_resource type="Shader" path="res://game/sluice/play/sluice_floor.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-painted-threefold-gate-plates.png" id="6"]
+
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-painted-threefold-gate-shutter.png" id="shutter"]
+
+[ext_resource type="PackedScene" path="res://game/sluice/art/biomes/forest-kit-v1/threefold-gate.tscn" id="kit"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/floor.png" id="shared_floor"]
+
+[sub_resource type="AtlasTexture" id="Plate1"]
+atlas = ExtResource("6")
+region = Rect2(0, 0, 200, 76)
+
+[sub_resource type="AtlasTexture" id="Plate2"]
+atlas = ExtResource("6")
+region = Rect2(0, 76, 200, 76)
+
+[sub_resource type="AtlasTexture" id="Plate3"]
+atlas = ExtResource("6")
+region = Rect2(0, 152, 200, 76)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ground"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+
+[node name="FoxtrotThreefoldGate" instance=ExtResource("1")]
+extra_board_padding = Vector2i(88, 128)
+biome = ExtResource("3")
+repeatable_floor = ExtResource("shared_floor")
+fruit_growth = 3
+single_map_fruit = true
+map_rows = PackedStringArray("###############", "########E######", "###.........###", "##.P.........##", "#..........P..#", "#.............#", "#...5.........#", "#...........3.#", "T..S...P......#", "#....1..2..4..#", "###.........###")
+
+[node name="Floor" parent="." index="0"]
+material = SubResource("ShaderMaterial_ground")
+
+[node name="ForestScenery" parent="Board" index="0" instance=ExtResource("kit")]
+
+[node name="PressurePlates" type="Node2D" parent="Board" index="2"]
+
+[node name="Plate1" type="Sprite2D" parent="Board/PressurePlates"]
+position = Vector2(217, 217)
+texture = SubResource("Plate1")
+hframes = 2
+
+[node name="Plate2" type="Sprite2D" parent="Board/PressurePlates"]
+position = Vector2(713, 279)
+texture = SubResource("Plate2")
+hframes = 2
+
+[node name="Plate3" type="Sprite2D" parent="Board/PressurePlates"]
+position = Vector2(465, 527)
+texture = SubResource("Plate3")
+hframes = 2
+
+[node name="CourtExit" parent="Board" index="8" instance=ExtResource("2")]
+
+[node name="PaintedExit" type="Sprite2D" parent="Board"]
+position = Vector2(487, 31)
+texture = ExtResource("shutter")
+centered = false
+hframes = 12
+metadata/integrated_gate = true
+
+[node name="Title" parent="." index="3"]
+text = "sinaps · Threefold Gate"

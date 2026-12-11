@@ -13,7 +13,7 @@ capture times, not necessarily the state after subsequent edits.
   reviewed working-tree scope by path and SHA-256: 229 source/data files,
   683 decoded PNGs and two indexed SVGs. It includes all 145 Godot
   script, scene, resource and shader files under `game/` and `debug/`,
-  all 17 current Godot test files, the initial literal graph, literal PNG
+  all 17 Godot test files present at the original snapshot, the initial literal graph, literal PNG
   references in those runtime/Debug files, selected dynamically constructed
   image families, configuration, localization, packaging, workflows, Forest
   placement data, and the Forest/check and character/key/forage Python

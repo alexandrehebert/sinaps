@@ -4,15 +4,8 @@ extends Node2D
 signal pointer_started
 signal direction_changed(direction: Vector2i)
 
-const BASE_RADIUS := 30.0
-const HINT_RADIUS := BASE_RADIUS + 4.0
-const GRIP_RADIUS := 10.0
-const CIRCLE_POINTS := 64
-const RIM_WIDTH := 8.0
-const EDGE_WIDTH := 1.5
-const EDGE_COLOR := Color(0.12, 0.13, 0.08, 0.76)
-const RIM_COLOR := Color(0.56, 0.50, 0.27, 0.76)
-const GRIP_COLOR := Color(0.62, 0.60, 0.35, 0.76)
+const Glass := preload("res://game/sluice/play/hud_glass.gd")
+const HINT_RADIUS := 34.0
 const TRAVEL := 30.0
 const DEAD_ZONE := 10.0
 const NO_POINTER := -1
@@ -22,22 +15,26 @@ var menu_buttons: Array[Button] = []
 var placeholder: Node2D
 
 var _pointer := NO_POINTER
+var _press_position := Vector2.ZERO
 var _offset := Vector2.ZERO
 var _direction := Vector2i.ZERO
 
-func _draw() -> void:
-	# Draw the HUD directly so its transparent areas never sample the board's screen buffer.
-	var edge_offset := (RIM_WIDTH - EDGE_WIDTH) * 0.5
-	draw_arc(Vector2.ZERO, BASE_RADIUS + edge_offset, 0.0, TAU, CIRCLE_POINTS, EDGE_COLOR, EDGE_WIDTH)
-	draw_arc(Vector2.ZERO, BASE_RADIUS - edge_offset, 0.0, TAU, CIRCLE_POINTS, EDGE_COLOR, EDGE_WIDTH)
-	draw_arc(Vector2.ZERO, BASE_RADIUS, 0.0, TAU, CIRCLE_POINTS, RIM_COLOR, RIM_WIDTH - EDGE_WIDTH * 2.0)
-	var grip := _offset.round()
-	draw_circle(grip, GRIP_RADIUS - EDGE_WIDTH, GRIP_COLOR)
-	draw_arc(grip, GRIP_RADIUS - EDGE_WIDTH * 0.5, 0.0, TAU, CIRCLE_POINTS, EDGE_COLOR, EDGE_WIDTH)
+@onready var _glass := Glass.new()
+
+
+func _ready() -> void:
+	add_child(_glass)
+	fit_glass(_glass, 1.0, false)
+
+
+static func fit_glass(panel: Glass, factor: float, idle: bool) -> void:
+	var radius := HINT_RADIUS * factor
+	panel.fit(Rect2(-Vector2.ONE * radius, Vector2.ONE * radius * 2.0), radius, true, idle)
 
 
 func _begin(index: int, at: Vector2) -> void:
 	_pointer = index
+	_press_position = at
 	var parent := get_parent() as Node2D
 	var to_local := parent.get_global_transform_with_canvas().affine_inverse()
 	position = to_local * at
@@ -50,10 +47,24 @@ func _begin(index: int, at: Vector2) -> void:
 	pointer_started.emit()
 
 
+# The lazy artwork swap replaces the HUD in the same viewport. Keep the
+# existing drag without re-emitting pointer_started or repeating a turn.
+func resume_drag(previous: Node2D) -> void:
+	if previous._pointer == NO_POINTER:
+		return
+	_pointer = previous._pointer
+	_press_position = previous._press_position
+	position = previous.position
+	_offset = previous._offset
+	_direction = previous._direction
+	show()
+	_glass.move_grip(_offset.limit_length(HINT_RADIUS * 0.62))
+
+
 func release() -> void:
 	_pointer = NO_POINTER
 	_offset = Vector2.ZERO
-	queue_redraw()
+	_glass.move_grip(_offset.limit_length(HINT_RADIUS * 0.62))
 	_direction = Vector2i.ZERO
 	hide()
 
@@ -100,9 +111,10 @@ func _over_menu(at: Vector2) -> bool:
 
 
 func _drag(at: Vector2) -> void:
-	var delta := get_global_transform_with_canvas().affine_inverse() * at
+	# The ring can snap to the placeholder. Steering stays relative to the press.
+	var delta := get_global_transform_with_canvas().affine_inverse().basis_xform(at - _press_position)
 	_offset = delta.limit_length(TRAVEL)
-	queue_redraw()
+	_glass.move_grip(_offset.limit_length(HINT_RADIUS * 0.62))
 	var direction := Vector2i.ZERO
 	var local_dead_zone := DEAD_ZONE / scale.x
 	if delta.length_squared() >= local_dead_zone * local_dead_zone:

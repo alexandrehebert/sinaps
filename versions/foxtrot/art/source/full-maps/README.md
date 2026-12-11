@@ -1,8 +1,38 @@
 # Foxtrot full-map artwork
 
+[Portal Crossing · river geology painting](autumn-sanctuary-v1/portal-crossing-study/river-geology/composition.png) · [Registered playable shores](autumn-sanctuary-v1/portal-crossing-study/river-geology/painted-shores/README.md) · [Midstream stone registration](autumn-sanctuary-v1/portal-crossing-study/river-geology/midstream/README.md) · [Earlier stone sheet](autumn-sanctuary-v1/portal-crossing-study/river-geology/stone-sheet.png)
+
+[Portal Crossing · sandstone falls and downstream banks](autumn-sanctuary-v1/portal-crossing-study/sandstone-falls/clean.webp) · [Registered grid](autumn-sanctuary-v1/portal-crossing-study/sandstone-falls/grid.webp)
+
+[Portal Crossing · forest stone riverbanks](autumn-sanctuary-v1/portal-crossing-study/forest-stone/clean.webp) · [Gameplay grid](autumn-sanctuary-v1/portal-crossing-study/forest-stone/grid.webp) · [Shoreline comparison](autumn-sanctuary-v1/portal-crossing-study/forest-stone/shoreline.png)
+
+[Autumn Falls vortex comparison at 1×](autumn-sanctuary-v1/portal-crossing-study/review/vortex-before-after.png) · [Playable Autumn Falls](autumn-sanctuary-v1/portal-crossing-study/README.md) · [Live 1×](autumn-sanctuary-v1/portal-crossing-study/review/clean.png) · [Boundary](autumn-sanctuary-v1/portal-crossing-study/review/boundary.png)
+
+[Portal Crossing · pine study](autumn-sanctuary-v1/portal-crossing-study/portal-crossing-pines.png) · [Original waterfall study](autumn-sanctuary-v1/portal-crossing-study/portal-crossing.png) · [Pine prompt](autumn-sanctuary-v1/portal-crossing-study/pine-prompt.txt) · [Original reference](autumn-sanctuary-v1/portal-crossing-study/references/clean.png) · [Gameplay grid](autumn-sanctuary-v1/portal-crossing-study/review/grid.png) · [Prompt](autumn-sanctuary-v1/portal-crossing-study/prompt.txt)
+
+[The Key · Lantern Garden](autumn-sanctuary-v1/key-garden/README.md) · [Populated design](autumn-sanctuary-v1/key-garden/lantern-garden.png) · [Live layout](autumn-sanctuary-v1/key-garden/key_level.json) · [Working layout · low lock and continuous planks](autumn-sanctuary-v1/key-garden/review/clean.png)
+
+The [First Bites composition](../../../debug/sluice/autumn/maple/first_bites.tscn) uses unmarked sandstone slabs with a narrow beveled rim and the same three cell anchors.
+
+[Composable First Bites kit](autumn-sanctuary-v1/maple-kit/README.md) uses the [approved populated painting](autumn-sanctuary-v1/maple-sanctuary-study/first-bites.png) for the map-specific giant maple around the gateway and the [fixed gameplay anchors](autumn-sanctuary-v1/maple-kit/review/first_bites.json).
+
+[First Bites Debug · Maple Sanctuary](autumn-sanctuary-v1/maple-kit/README.md) · [Approved painting](autumn-sanctuary-v1/maple-sanctuary-study/first-bites.png) · [Live 1×](autumn-sanctuary-v1/maple-kit/review/first_bites_boundary.png)
+
+[Earlier Autumn sandstone design](autumn-sanctuary-v1/modular/sandstone/README.md) · [First Bites](autumn-sanctuary-v1/modular/review/fixed/first_bites_clean.png) · [Portal Crossing](autumn-sanctuary-v1/modular/review/portal_crossing_clean.png)
+
+[Original altar study](autumn-sanctuary-v1/modular/altars/populated.png) · [Source layers and prompts](autumn-sanctuary-v1/modular/altars/prompts.md) · [Earlier fixed triangle](autumn-sanctuary-v1/modular/review/fixed/first_bites_clean.png)
+
+[Autumn Sanctuary modular atlas](autumn-sanctuary-v1/modular/README.md) pairs the
+[First Bites master](first-bites-forest-directions-v1/autumn-sanctuary.png)
+with [Portal Crossing](autumn-sanctuary-v1/sources/portal-crossing.png)
+for isolated visual review. The shared open gate is shown in [both Autumn scenes](autumn-sanctuary-v1/modular/README.md#open-gate). See the populated [clearing](autumn-sanctuary-v1/modular/review/fixed/first_bites_clean.png)
+and [river crossing](autumn-sanctuary-v1/modular/review/portal_crossing_clean.png).
+
 [Map scale review](map-scale-review.md) compares scenery with Charlie and forage.
 
 ## Current in-game references
+
+[Forest campaign and autumn Debug views](live/README.md) show the honey-gold playable boundary rendered over the populated maps.
 
 Start new designs and previews with the affected map’s
 [current populated capture](live/README.md). The gallery covers the campaign,
@@ -25,9 +55,43 @@ source history.
 
 ## Working artwork and sources
 
+The [diagnostic snake study](greybox-snake-v1/README.md) records the tapered
+greybox character in all five populated diagnostic maps; it does not replace
+the player snake or production map artwork.
+
+The [Sunlit First Bites concept](forest-sunlit-concept/README.md) explores
+a grass clearing with cool woodland shade and a snake and bandana painted
+together in the full scene.
+
+The [Forest paired pilot v3](forest-pilot-v3/README.md) proposes clay,
+limestone and sage woodland for First Bites and Portal Crossing, with
+isolated Web play and native-scale camera and scenery-depth evidence.
+
+The [slate snake in First Bites](forest-pilot-v3-slate-snake/README.md) is a
+new character concept drawn in the complete v3 clearing, with an enlarged
+detail and a separate gameplay-grid comparison.
+
+The [snake design concepts](snake-concepts-2026-12-08/README.md) include
+three Charlie variations and three fresh directions in populated map
+illustrations. They do not change the runtime character.
+
+The [paired Forest prototype v2](forest-pilot-live-river-v2/README.md)
+contains fresh First Bites and Portal Crossing paintings using the live
+river's water and stones as the material reference. Both await visual approval.
+
+The [live-style Forest prototype v2](forest-live-style-v2/README.md)
+uses live Portal Crossing as the reference for four new Forest ground
+compositions in an isolated player.
+
 Use the populated working compositions below to edit and bake the artwork.
 Preserve the original paintings and prompts in their source folders when
 publishing a revision.
+
+The [Forest visual pilot](forest-pilot-v1/README.md) pairs the proposed
+First Bites and Portal Crossing compositions at their native gameplay pitch.
+The [revised Forest pair](forest-pilot-v2/README.md) compares both at 1×
+with the registered grid and the current game actors. Both await visual
+approval before runtime integration.
 
 The [shared campaign art board](campaign-style-board/README.md) shows the
 four opening maps and the next four side by side. Use it to compare
@@ -122,7 +186,7 @@ the alignment of its animated plant layers and foreground depth.
 | The Key (earlier Desert art) | [Foreground sand crossing Charlie](desert-storm-over-charlie.webp) · [Sandstorm over the court](desert-storm-front.png) | [Foreground ribbon bake](../../../tools/art_pipeline/prepare_the_key_foreground_storm.py) · [Storm front bake](../../../tools/art_pipeline/prepare_the_key_storm_front.py) · [Sand squalls, dry scrub and a dust devil](desert-squalls.png) · [Painted sandstone edge](painted-boundaries/desert.webp) · [Locked baseline](desert.png) · [First rim wind study](desert-wind.png) · [Squall and scrub bake](../../../tools/art_pipeline/prepare_the_key_squalls.py) · [Keyhole design](../campaign-keyholes-v1/desert.png) · [Original housing artwork](../campaign-scenery-v1/desert-concept.png) · [Layout](../campaign-scenery-v1/desert-layout.png) |
 | Portal Crossing (earlier Snow art) | [Forest-style ice vortexes](forest-vortex-campaign/portal-crossing-shaded-open.webp) · [Sealed amber](forest-vortex-campaign/portal-crossing-shaded-sealed.webp) · [Snow crossing Charlie](portal-snow-over-charlie.webp) · [Spindrift, glacier haze and ice glints](portal-crossing-spindrift.webp) | [Foreground weather bake](../../../tools/art_pipeline/prepare_foreground_weather.py) · [Weather bake](../../../tools/art_pipeline/prepare_portal_crossing_weather.py) · [Ice gate with its projected shadow](snow-exit-shadow/portal-crossing.webp) · [Integrated vortexes](biome-vortexes/portal-crossing.webp) · [Ice shelves and closed gate](snow.png) · [Keyhole design](../campaign-keyholes-v1/snow.png) · [Layout](../campaign-scenery-v1/snow-layout.png) |
 | Vortex Riff (earlier Volcanic art) | [Forest-style basalt vortexes](forest-vortex-campaign/vortex-riff-shaded-open.webp) · [Sealed amber](forest-vortex-campaign/vortex-riff-shaded-sealed.webp) · [Registered gate, clean apron, and route carvings](vortex-riff-gate-v2/populated-map-clean-apron.webp) · [Earlier apron](vortex-riff-gate-v2/populated-map.webp) | [Gate registration](vortex-riff-gate-v2/README.md) · [Carving layer and art brief](vortex-riff-arrows-v1/) · [Contained lava crests](vortex-riff-lava-contained.webp) · [Liquid coverage](volcanic-lava-liquid-v3.png) · [Liquid art brief](volcanic-lava-v3.txt) · [Integrated vortexes](biome-vortexes/vortex-riff.webp) · [Basalt corridor and furnace gate](volcanic.png) · [Full-map painting](../biome-doors-in-context-v1/volcanic.png) · [Earlier current study](vortex-riff-lava-current.webp) · [Earlier vent smoke and embers](vortex-riff-embers-and-smoke.webp) · [Keyhole design](../campaign-keyholes-v1/volcanic.png) |
-| Urban Court | [Painted paving ridges](forest-vortex-courts/urban-shaded-open.webp) · [Sealed amber](forest-vortex-courts/urban-shaded-sealed.webp) | [Forest adaptation sources](forest-vortex-courts/README.md) · [Drainworks apron and bronze grate](urban-drainworks/urban-court-populated.png) · [Drainworks sources](urban-drainworks/README.md) |
+| Urban Court | [Bretzel size study](urban-forage/court-size-study.webp) · [Painted paving ridges](forest-vortex-courts/urban-shaded-open.webp) · [Sealed amber](forest-vortex-courts/urban-shaded-sealed.webp) | [Forest adaptation sources](forest-vortex-courts/README.md) · [Drainworks apron and bronze grate](urban-drainworks/urban-court-populated.png) · [Drainworks sources](urban-drainworks/README.md) |
 | Snow Court | [Painted ice ridges](forest-vortex-courts/snow-shaded-open.webp) · [Sealed amber](forest-vortex-courts/snow-shaded-sealed.webp) | [Forest adaptation sources](forest-vortex-courts/README.md) · [Earlier raised glacier pair](snow-court-glacier-portals/README.md) |
 | Volcanic Court | [Painted basalt ridges](forest-vortex-courts/volcanic-shaded-open.webp) · [Sealed amber](forest-vortex-courts/volcanic-shaded-sealed.webp) | [Forest adaptation sources](forest-vortex-courts/README.md) · [Earlier basalt paint](volcanic-court-portal-seal/open.png) |
 | Desert Court | [Painted sandstone ridges](forest-vortex-courts/desert-shaded-open.webp) · [Sealed amber](forest-vortex-courts/desert-shaded-sealed.webp) | [Forest adaptation sources](forest-vortex-courts/README.md) · [Earlier sandstone paint](desert-court-portal-seal/open.png) |
@@ -162,7 +226,7 @@ Vortex Riff's liquid coverage uses the full map at one texel per 2 × 2 gameplay
 
 | Map | Working composition | Layout |
 | --- | --- | --- |
-| Switchyard · Urban | [Drainworks painting](urban-drainworks/switchyard-populated.png) · [Open map](urban-drainworks/sluice_switchyard-open.webp) | Sidewalk flags, cropped wall footings and raised pipe islands set the routes at snake scale. |
+| Switchyard · Urban | [Bretzel size study](urban-forage/yard-size-study.webp) · [Drainworks painting](urban-drainworks/switchyard-populated.png) · [Open map](urban-drainworks/sluice_switchyard-open.webp) | Sidewalk flags, cropped wall footings and raised pipe islands set the routes at snake scale. |
 | Tidebreak · Sea | [Painted dock vortexes](populated-campaign-v1/tidebreak-v2.png) · [Harbor painting](biome-campaign/uniform-registration/tidebreak-populated.webp) · [Open gate](biome-campaign/uniform-registration/sluice_tidebreak-open.webp) | Wet plank grain, tinted seawater and broken foam frame both whirlpools. |
 | Canopy Bends · Tropical | [Ravine painting](biome-campaign/uniform-registration/canopy_bends-populated.webp) · [Open gate](biome-campaign/uniform-registration/sluice_canopy_bends-open.webp) | Dappled clay and layered canopy colors frame the streams and root gate. |
 | Jade Galleries · Temple | [Hillside painting](biome-campaign/uniform-registration/jade_galleries-populated.webp) · [Foreground stonework marked on the populated map](biome-campaign/uniform-registration/jade_galleries-foreground-review.webp) · [Open gate](biome-campaign/uniform-registration/sluice_jade_galleries-open.webp) | Warm sandstone faces and cool recesses frame the jade inlays and temple gate. The [foreground contours](biome-campaign/uniform-registration/jade_galleries-foreground.json) follow stonework at the original painting's scale. |
@@ -175,3 +239,23 @@ document the current designs and their open-door derivatives. The
 [architectural paintings](biome-campaign/world/prompts.md) remain in the source history. The
 [registration tool](../../../tools/art_pipeline/prepare_biome_campaign.py)
 fits the painted routes and extracts the moving shutters.
+
+The [Portal Crossing river motion study](autumn-sanctuary-v1/portal-crossing-study/river-motion/) keeps the autumn Debug water design and native-scale review together.
+
+The [two-tier waterfall motion study](autumn-sanctuary-v1/portal-crossing-study/waterfall-motion/README.md) registers the two lips, landing shelves and outgoing ripples on the populated autumn Portal Crossing.
+
+The [Windcut Ravine design for Vortex Riff](autumn-sanctuary-v1/vortex-riff-study/README.md) explores a dry autumn precipice with a wind-bent rim pine and a carved ridge gate. It includes the populated source, current live anchors, and a separate boundary and grid review. This earlier study was never baked into the game.
+
+The approved [Golden Ridge composition](autumn-sanctuary-v1/vortex-riff-study/golden-ridge/README.md) supersedes the Windcut study for playable Vortex Riff in Debug. Its source is preserved at the original aspect ratio.
+
+The [dense Golden Ridge composition](autumn-sanctuary-v1/vortex-riff-study/golden-ridge/dense-forest/composition.png) establishes the continuous woodland edges for playable Debug Vortex Riff.
+
+The [current playable Vortex Riff](autumn-sanctuary-v1/vortex-riff-study/golden-ridge/review/clean.webp) uses three directional carvings and [drifting ravine fog](autumn-sanctuary-v1/vortex-riff-study/golden-ridge/review/fog-motion.webp).
+
+The [portrait Vortex Riff capture](autumn-sanctuary-v1/vortex-riff-study/golden-ridge/review/portrait_west.webp) shows the extended woodland beyond the clearing at 1020 × 1542.
+
+The [shared foliage study](autumn-sanctuary-v1/maple-kit/foliage-style/populated.png) sets the size of pine sprays and golden leaf clusters against the original First Bites red maple.
+
+The [southern tree-line comparison](autumn-sanctuary-v1/vortex-riff-study/golden-ridge/review/southern-depth.webp) records the portrait overlap between individual red crowns and rooted trees.
+
+The [orange grove and roots](autumn-sanctuary-v1/maple-kit/foliage-style/orange-grove.webp) use the layered First Bites canopies and rooted trunk sprites at the Golden Ridge placements.

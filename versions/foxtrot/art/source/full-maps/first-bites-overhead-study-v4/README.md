@@ -1,0 +1,7 @@
+# First Bites overhead study 4
+
+[Watchful Charlie](first-bites.png) uses [study 3](../first-bites-overhead-study-v3/first-bites.png) as its reference. This is a generated expression study for the overhead clearing.
+
+## Exact prompt
+
+Edit only Charlie, the olive snake in the lower left of this full pixel art game map. Give him a mature, cool, wary, slightly dangerous look. The strongest change must be his expression: erase the smile completely, use a short perfectly level closed mouth line with a faint downturn at the rear. Narrow, half-lidded amber eyes with dark vertical slits under strong low angular natural brow scales, gazing intently to the right. Give the head a lower, flatter crown, a strong cheek and a slightly longer squared-off tapered snout like a real snake in three-quarter side profile. The silhouette should feel lean, seasoned and alert, with quiet confidence. Keep a restrained cream jaw strip and tiny gold forehead diamonds. No cute round cheeks, no grin, no oversized eyes, no human eyebrows, no fangs or theatrical anger. Keep Charlie's upright three-quarter SIDE VIEW like the fruit, the orange scarf around his neck with a natural folded point, the same short olive L body with gold diamonds and tapered tail, same pose, location and size. Preserve the exact full landscape framing and overhead forest clearing, warm palette, hatch, trees and all three fruit pedestals. Same crisp chunky pixel art with dark contours. No text, panels, or UI. Return one complete full-bleed map.

@@ -37,6 +37,11 @@ window/size/window_height_override=744
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 
+[gui]
+
+theme/custom="res://game/startup/foxtrot_theme.tres"
+
+
 [input]
 
 steer_left={
@@ -72,6 +77,7 @@ locale/translations=PackedStringArray("res://localization/en.po", "res://localiz
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
+textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.032, 0.055, 0.086, 1)

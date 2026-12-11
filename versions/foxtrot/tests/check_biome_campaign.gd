@@ -1,6 +1,7 @@
 extends SceneTree
 ## Drive the campaign expansion through level selection and each gate mechanism.
 
+const FOREST_FLOOR_PATH := "res://game/sluice/art/biomes/forest-kit-v1/floor.png"
 const Game := preload("res://game/sluice/play/sluice_game.gd")
 const Flow := Game.SceneFlow
 const Session := Game.Session
@@ -110,7 +111,7 @@ func _check_map_fit(game: Game) -> void:
 	var forest_campaign := game.scene_file_path == Flow.THREEFOLD_GATE
 	if forest_campaign:
 		_check(game._floor_material.get_shader_parameter(&"use_repeatable_floor") == true
-			and game._floor.texture == Game.FOREST_FLOOR,
+			and game._floor.texture.resource_path == FOREST_FLOOR_PATH,
 			"Threefold Gate repeats the same floor inside and outside the board.")
 	else:
 		_check(game._floor_material.get_shader_parameter(&"biome_edge_texture") == game.biome.surround_texture,

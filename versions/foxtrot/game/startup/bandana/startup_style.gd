@@ -16,14 +16,6 @@ static func style_action(button: Button) -> void:
 	button.add_theme_stylebox_override("normal", style(Color("803e42"), GOLD, 2))
 	button.add_theme_stylebox_override("hover", style(Color("994c4c"), CREAM, 2))
 	button.add_theme_stylebox_override("pressed", style(Color("693336"), GOLD, 2))
-	button.add_theme_stylebox_override("focus", focus_style())
-
-
-static func focus_style() -> StyleBoxFlat:
-	var style := style(Color.TRANSPARENT, CREAM, 2)
-	style.draw_center = false
-	style.set_expand_margin_all(3)
-	return style
 
 
 static func style(fill: Color, edge: Color, border: int, top_padding := 0) -> StyleBoxFlat:
@@ -32,5 +24,7 @@ static func style(fill: Color, edge: Color, border: int, top_padding := 0) -> St
 	style.border_color = edge
 	style.set_border_width_all(border)
 	style.set_corner_radius_all(9)
+	# Keep the text area independent of the thicker selected border.
+	style.set_content_margin_all(1)
 	style.content_margin_top = top_padding
 	return style

@@ -1,0 +1,48 @@
+shader_type canvas_item;
+render_mode unshaded;
+
+// Board-spaced samples of the existing rendered rail, relative to this sprite.
+uniform vec3 sections[64];
+uniform int section_count;
+uniform bool front_layer;
+uniform sampler2D near_skin : filter_nearest, repeat_disable;
+varying vec2 plant_pixel;
+
+void vertex() {
+	plant_pixel = VERTEX;
+}
+
+bool near_body_or_rim(vec2 uv, vec2 pixel_size) {
+	if (texture(near_skin, uv).r >= 0.5) {
+		return true;
+	}
+	for (int step = 1; step <= 2; step++) {
+		vec2 edge = pixel_size * float(step);
+		if (texture(near_skin, uv + vec2(edge.x, 0.0)).r >= 0.5
+				|| texture(near_skin, uv - vec2(edge.x, 0.0)).r >= 0.5
+				|| texture(near_skin, uv + vec2(0.0, edge.y)).r >= 0.5
+				|| texture(near_skin, uv - vec2(0.0, edge.y)).r >= 0.5) {
+			return true;
+		}
+	}
+	return false;
+}
+
+void fragment() {
+	float distance_squared = 4096.0;
+	bool over_actor = false;
+	for (int i = 0; i < section_count; i++) {
+		vec2 from_section = plant_pixel - sections[i].xy;
+		float candidate = dot(from_section, from_section);
+		if (candidate < distance_squared) {
+			distance_squared = candidate;
+			over_actor = sections[i].z > 0.5;
+		}
+	}
+	// A curve can put near skin closer to the previous far section's center.
+	// Its actual submitted triangles take precedence over the rail estimate.
+	over_actor = over_actor && !near_body_or_rim(UV, TEXTURE_PIXEL_SIZE);
+	if (over_actor != front_layer) {
+		discard;
+	}
+}

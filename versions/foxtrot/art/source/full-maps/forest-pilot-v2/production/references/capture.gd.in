@@ -1,0 +1,214 @@
+extends Node
+## Actual campaign scenes, scripted at fixed logical time for review.
+
+const Game := preload("res://game/sluice/play/sluice_game.gd")
+const Session := Game.Session
+const Bandanas := preload("res://game/startup/bandana/bandana_choice.gd")
+const FIRST := preload("res://game/sluice/play/sluice_first_bites.tscn")
+const PORTAL := preload("res://game/sluice/play/sluice_portal_crossing.tscn")
+const RIFF := preload("res://game/sluice/play/sluice_vortex_pass.tscn")
+const STEP := 1.0 / Session.STEPS_PER_SECOND
+const RECORD_FPS := 24
+const NATIVE_FIRST := Vector2i(1360, 1078)
+const NATIVE_PORTAL := Vector2i(1440, 954)
+
+var _view: SubViewport
+var _game: Game
+var _errors: Array[String] = []
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	if DisplayServer.get_name() == "headless":
+		push_error("Forest references failed: rendering is required")
+		get_tree().quit(1)
+		return
+	_view = SubViewport.new()
+	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_view)
+	await _first()
+	await _portal()
+	await _transit("riff_stock", RIFF, Vector2i(720, 560), false)
+	await _transit("riff_follow", RIFF, Vector2i(430, 800), true)
+	await _transit("portal_follow", PORTAL, Vector2i(430, 800), true)
+	if _errors.is_empty():
+		print("PASS: Forest reference atlas and consecutive camera samples.")
+	else:
+		for message in _errors:
+			push_error("Forest references failed: " + message)
+	get_tree().quit(0 if _errors.is_empty() else 1)
+
+
+func _setup(level: PackedScene, size: Vector2i, profile := 0, follow := false) -> void:
+	if _game != null:
+		_game.free()
+	get_tree().set_meta(Bandanas.SELECTION, profile)
+	_view.size = size
+	_game = level.instantiate() as Game
+	if follow:
+		_game.set_meta(&"viewport_review", true)
+	_view.add_child(_game)
+	_game.set_physics_process(false)
+	_game.session._rng.seed = 42
+	_game._restart()
+	_game._layout_view()
+
+
+func _first() -> void:
+	for index in Bandanas.NAMES.size():
+		_setup(FIRST, NATIVE_FIRST, index)
+		await _still("first_" + Bandanas.NAMES[index].to_lower())
+	_setup(FIRST, NATIVE_FIRST)
+	_move(Vector2i.RIGHT, 2)
+	_game._steer(Vector2i.UP)
+	_game.step(STEP * 0.24)
+	await _still("first_turn_entry")
+	_game.step(STEP * 0.33)
+	await _still("first_turn_middle")
+	_game.step(STEP * 0.43)
+	await _still("first_turn_exit")
+	_setup(FIRST, NATIVE_FIRST)
+	var s := _game.session
+	var food := s.placed_forage.keys()
+	food.sort()
+	for cell: Vector2i in food:
+		_move(Vector2i.RIGHT, cell.x - s.cells[0].x)
+		var vertical := cell.y - s.cells[0].y
+		if cell == food[0]:
+			var direction := Vector2i(0, signi(vertical))
+			_move(direction, absi(vertical) - 1)
+			_game._steer(direction)
+			_game.step(STEP * 0.86)
+			await _still("first_bite")
+			_game.step(STEP * 0.14)
+		else:
+			_move(Vector2i(0, signi(vertical)), absi(vertical))
+	_expect(s.score == 3, "First Bites gathers all three forage variants")
+	_move(Vector2i.RIGHT, s.board_size.x - 1 - s.cells[0].x)
+	_move(Vector2i.UP, s.cells[0].y)
+	_move(Vector2i.LEFT, s.cells[0].x - s.door_cell.x)
+	_expect(s.door_open, "First Bites shutter opens")
+	await _still("first_gate_open")
+
+
+func _portal() -> void:
+	_setup(PORTAL, NATIVE_PORTAL)
+	var s := _game.session
+	await _still("portal_idle")
+	_move(Vector2i.RIGHT, 1)
+	_game.step(STEP * 0.65)
+	await _still("portal_approach")
+	_game.step(STEP * 0.35)
+	var interval := STEP * s.portal_step_scale()
+	_game.step(interval * 0.42)
+	await _still("portal_intake")
+	_game.step(interval * 0.58)
+	await _still("portal_emergence")
+	_expect(s.cells[0] == s.amber_pool + Vector2i.RIGHT, "Portal Crossing original landing")
+	_game.step(STEP * 0.83)
+	await _still("portal_key_lift")
+	_game.step(STEP * 0.17)
+	_expect(s.has_key, "floor key enters the carry animation")
+	await _still("portal_key_pickup")
+	_move(Vector2i.UP, 3)
+	_expect(s.has_key and not s.crossing_pending(false), "Portal Crossing carries the key after tail clearance")
+	await _still("portal_key_carried")
+	_move(Vector2i.UP, 1)
+	_game.step(Session.DOOR_USE_SECONDS * 0.52)
+	await _still("portal_key_insertion")
+	for index in 60:
+		if s.door_opening_progress() >= 0.45:
+			break
+		_game.step(1.0 / 30.0)
+	_expect(s.door_opening_progress() < 0.65, "shutter atlas has an actual intermediate pose")
+	await _still("portal_gate_opening")
+	_game.step(Session.DOOR_OPEN_SECONDS * 0.55)
+	await _still("portal_gate_open")
+	for index in 84:
+		if s.phase == Session.Phase.WON or s.phase == Session.Phase.LOST:
+			break
+		_game.step(1.0 / 30.0)
+	_expect(s.phase == Session.Phase.WON, "Portal Crossing reaches victory")
+
+
+func _transit(name: String, scene: PackedScene, size: Vector2i, follow: bool) -> void:
+	_setup(scene, size, Bandanas.DEFAULT, follow)
+	var s := _game.session
+	# Stamp each submitted frame from early approach through both rail ends.
+	_move(Vector2i.RIGHT, maxi(0, s.blue_pool.x - s.cells[0].x - 2))
+	_game._steer(Vector2i.RIGHT)
+	var samples: Array[Dictionary] = []
+	var previous := _game._board.position.x
+	var saw_crossing := false
+	var recover_frames := 0
+	var turned := false
+	for index in 150:
+		if not turned and s.cells[0].x == s.key_cell.x:
+			_game._steer(Vector2i.UP if scene == PORTAL else Vector2i.DOWN)
+			turned = true
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var current := _game._board.position.x
+		var phase := s.crossing_pending(false)
+		saw_crossing = saw_crossing or phase
+		if not turned:
+			_expect(current <= previous, name + " does not reverse during rightward approach")
+		previous = current
+		var state := _state()
+		state["index"] = index
+		state["turned"] = turned
+		samples.append(state)
+		var image := _view.get_texture().get_image()
+		print("CLIP:", name + "_%03d" % index, ":", Marshalls.raw_to_base64(image.save_jpg_to_buffer(0.88)))
+		if saw_crossing and not phase:
+			recover_frames += 1
+		if recover_frames >= 10:
+			break
+		_game.step(1.0 / RECORD_FPS)
+	_expect(saw_crossing and recover_frames >= 10 and s.phase == Session.Phase.RUNNING,
+		name + " records approach, transit and tail clearance without collision")
+	_expect(samples.back()["camera"][0] != samples[0]["camera"][0], name + " exercises camera movement")
+	print("LAYOUT:", name, ":", JSON.stringify({"fps": RECORD_FPS, "frames": samples}))
+
+
+func _move(direction: Vector2i, count: int) -> void:
+	if count > 0:
+		_game._steer(direction)
+		_game.step(STEP * count)
+
+
+func _state() -> Dictionary:
+	var s := _game.session
+	var head := s.point_at(s.head_station())
+	var door := s.door_ground()
+	var origin := _game._board.position
+	return {
+		"scene": _game.scene_file_path,
+		"size": [_view.size.x, _view.size.y],
+		"camera": [origin.x, origin.y],
+		"head": [head.x, head.y], "door": [door.x, door.y],
+		"cell": [s.cells[0].x, s.cells[0].y], "station": s.head_station(),
+		"crossing": s.crossing_pending(false), "blue": [s.blue_vortex.x, s.blue_vortex.y],
+		"amber": [s.amber_vortex.x, s.amber_vortex.y],
+		"phase": s.phase, "key": s.has_key,
+		"door_open": s.door_open, "open_fraction": s.door_opening_progress(),
+		"insertion": s.door_use_progress(), "seed": 42,
+	}
+
+
+func _still(name: String) -> void:
+	for path in ["Title", "Version", "Levels", "Score", "FrameRate", "Minimap", "Status", "Objective"]:
+		_game.get_node(path).hide()
+	_game._joystick_hint.hide()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	print("LAYOUT:", name, ":", JSON.stringify(_state()))
+	print("FRAME:", name, ":", Marshalls.raw_to_base64(_view.get_texture().get_image().save_png_to_buffer()))
+
+
+func _expect(ok: bool, message: String) -> void:
+	if not ok:
+		_errors.append(message)

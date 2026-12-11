@@ -1,0 +1,170 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _run (res://tests/check_forest_greybox.gd:43)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _run (res://tests/check_forest_greybox.gd:43)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _run (res://tests/check_forest_greybox.gd:61)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _run (res://tests/check_forest_greybox.gd:61)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _step_both (res://tests/check_forest_greybox.gd:240)
+       [2] _move (res://tests/check_forest_greybox.gd:233)
+       [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:199)
+       [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _step_both (res://tests/check_forest_greybox.gd:240)
+              [2] _move (res://tests/check_forest_greybox.gd:233)
+              [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:199)
+              [4] _run (res://tests/check_forest_greybox.gd:64)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _step_both (res://tests/check_forest_greybox.gd:240)
+       [2] _move (res://tests/check_forest_greybox.gd:233)
+       [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+       [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _step_both (res://tests/check_forest_greybox.gd:240)
+              [2] _move (res://tests/check_forest_greybox.gd:233)
+              [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+              [4] _run (res://tests/check_forest_greybox.gd:64)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _step_both (res://tests/check_forest_greybox.gd:240)
+       [2] _move (res://tests/check_forest_greybox.gd:233)
+       [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+       [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _step_both (res://tests/check_forest_greybox.gd:240)
+              [2] _move (res://tests/check_forest_greybox.gd:233)
+              [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+              [4] _run (res://tests/check_forest_greybox.gd:64)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _step_both (res://tests/check_forest_greybox.gd:240)
+       [2] _move (res://tests/check_forest_greybox.gd:233)
+       [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+       [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _step_both (res://tests/check_forest_greybox.gd:240)
+              [2] _move (res://tests/check_forest_greybox.gd:233)
+              [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+              [4] _run (res://tests/check_forest_greybox.gd:64)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _step_both (res://tests/check_forest_greybox.gd:240)
+       [2] _move (res://tests/check_forest_greybox.gd:233)
+       [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+       [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _step_both (res://tests/check_forest_greybox.gd:240)
+              [2] _move (res://tests/check_forest_greybox.gd:233)
+              [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+              [4] _run (res://tests/check_forest_greybox.gd:64)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _step_both (res://tests/check_forest_greybox.gd:240)
+       [2] _move (res://tests/check_forest_greybox.gd:233)
+       [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+       [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _step_both (res://tests/check_forest_greybox.gd:240)
+              [2] _move (res://tests/check_forest_greybox.gd:233)
+              [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+              [4] _run (res://tests/check_forest_greybox.gd:64)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _step_both (res://tests/check_forest_greybox.gd:240)
+       [2] _move (res://tests/check_forest_greybox.gd:233)
+       [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+       [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _step_both (res://tests/check_forest_greybox.gd:240)
+              [2] _move (res://tests/check_forest_greybox.gd:233)
+              [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+              [4] _run (res://tests/check_forest_greybox.gd:64)
+ERROR: Node not found: "VortexWarp" (relative to "/root/ForestGreybox/Game").
+   at: get_node (scene/main/node.cpp:1964)
+   GDScript backtrace (most recent call first):
+       [0] _compare (res://tests/check_forest_greybox.gd:260)
+       [1] _step_both (res://tests/check_forest_greybox.gd:240)
+       [2] _move (res://tests/check_forest_greybox.gd:233)
+       [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+       [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'visible' on a base object of type 'null instance'.
+          at: _compare (res://tests/check_forest_greybox.gd:260)
+          GDScript backtrace (most recent call first):
+              [0] _compare (res://tests/check_forest_greybox.gd:260)
+              [1] _step_both (res://tests/check_forest_greybox.gd:240)
+              [2] _move (res://tests/check_forest_greybox.gd:233)
+              [3] _follow_first_bites_food (res://tests/check_forest_greybox.gd:201)
+              [4] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key '_court_exit' on a base object of type 'previously freed'.
+          at: _check_restored_art (res://tests/check_forest_greybox.gd:302)
+          GDScript backtrace (most recent call first):
+              [0] _check_restored_art (res://tests/check_forest_greybox.gd:302)
+              [1] _follow_first_bites_food (res://tests/check_forest_greybox.gd:203)
+              [2] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid access to property or key 'session' on a base object of type 'previously freed'.
+          at: _follow_first_bites_food (res://tests/check_forest_greybox.gd:199)
+          GDScript backtrace (most recent call first):
+              [0] _follow_first_bites_food (res://tests/check_forest_greybox.gd:199)
+              [1] _run (res://tests/check_forest_greybox.gd:64)
+SCRIPT ERROR: Invalid call. Nonexistent function 'step' in base 'previously freed'.
+          at: _step_both (res://tests/check_forest_greybox.gd:238)
+          GDScript backtrace (most recent call first):
+              [0] _step_both (res://tests/check_forest_greybox.gd:238)
+              [1] _run (res://tests/check_forest_greybox.gd:65)
+SCRIPT ERROR: Invalid access to property or key 'session' on a base object of type 'previously freed'.
+          at: _run (res://tests/check_forest_greybox.gd:67)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/check_forest_greybox.gd:67)

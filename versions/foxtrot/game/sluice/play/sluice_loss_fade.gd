@@ -4,7 +4,7 @@ extends Node2D
 const MASK_PIXEL := 4.0
 # Leave room for the fallen head and the full falloff past the board edge.
 const MASK_PADDING := 336.0
-const FADE_SECONDS := 0.42
+const FADE_SECONDS := preload("res://game/sluice/play/sluice_run_timing.gd").FADE_SECONDS
 
 var _elapsed := 0.0
 var _mask_grid_origin := Vector2.ZERO

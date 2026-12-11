@@ -1,0 +1,81 @@
+extends Node2D
+## Native scale review overlays. No guide is baked into the game surfaces.
+var layout: Dictionary
+var images := {}
+var atlas := false
+const INK := Color("#f9e6bc")
+
+func label(at: Vector2, text: String, size := 18) -> void:
+	draw_string(ThemeDB.fallback_font, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, INK)
+
+func _draw() -> void:
+	if atlas:
+		draw_atlas()
+		return
+	if not images.is_empty():
+		draw_comparison()
+		return
+	var origin := Vector2(layout.origin[0],layout.origin[1])
+	var rows: Array = layout.walkable
+	var pitch: float = layout.pitch
+	for y in rows.size():
+		for x in rows[y].length():
+			var cell := Rect2(origin+Vector2(x,y)*pitch, Vector2.ONE*pitch)
+			if rows[y][x] == "#":
+				draw_rect(cell, Color(0.9,0.18,0.08,0.31))
+			draw_rect(cell, Color(0.98,0.91,0.72,0.3),false,1)
+			draw_circle(cell.get_center(),1.6,INK)
+	var markers := {"Start":layout.head, "Exit":layout.door, "Key":layout.key,
+		"Blue":layout.blue, "Amber":layout.amber}
+	for i in layout.food.size():
+		markers["F"+str(i+1)] = layout.food[i]
+	for key in markers:
+		var p: Array = markers[key]
+		if p[0] < 0:
+			continue
+		var pos := origin + Vector2(p[0],p[1])*pitch
+		draw_rect(Rect2(pos,Vector2(pitch,pitch*2 if key=="Exit" else pitch)),INK,false,2)
+		draw_rect(Rect2(pos,Vector2(51,18)), Color("#182520"))
+		label(pos+Vector2(3,14),key,13)
+
+func draw_comparison() -> void:
+	draw_rect(Rect2(0,0,1160,780),Color("#18201f"))
+	label(Vector2(32,44),"Foxtrot   /   Live actors at 1×     ·     Godot Web     ·     seed 42",24)
+	for i in 2:
+		var x := 32+i*560
+		var suffix := "_current" if i==0 else "_clean"
+		label(Vector2(x,89),"Current Forest" if i==0 else "Autumn Sanctuary",20)
+		for row in [["first_bites",Rect2(262,657,270,190),0,112],
+				["first_bites",Rect2(627,322,220,190),283,112],
+				["portal_crossing",Rect2(466,374,550,190),0,336],
+				["portal_crossing",Rect2(708,70,510,200),0,558]]:
+			draw_texture_rect_region(images[row[0]+suffix],Rect2(Vector2(x+row[2],row[3]),row[1].size),row[1])
+
+func draw_atlas() -> void:
+	draw_rect(Rect2(0,0,1510,1270),Color("#1c2323"))
+	label(Vector2(34,46),"AUTUMN SANCTUARY    /    Shared pieces and map edges",28)
+	label(Vector2(34,78),"Foxtrot   ·   1× board pixels   ·   river detail and detached wind-driven crowns",17)
+	var rows := [
+		["scarlet-maple","copper-maple","spruce","housing"],
+		["sumac","stone","fern","grass","red-leaves","gold-leaves"],
+		["door-left","door-right","contact","earth","riverbank"],
+		["first_bites-north-crown-0","first_bites-west-crown-0","first_bites-east-crown-1","first_bites-south-crown-0"],
+		["portal_crossing-north-crown-1","portal_crossing-west-crown-0","portal_crossing-east-crown-0","portal_crossing-south-crown-0"]
+	]
+	var top := 104
+	for index in rows.size():
+		var row: Array = rows[index]
+		var width := floori(1450.0/row.size())
+		var height: int = [343,170,201,205,205][index]
+		for column in row.size():
+			var name: String = row[column]
+			var tex := load("res://review/"+name+".png") as Texture2D
+			images[name] = tex
+			var pos := Vector2(30+column*width,top)
+			var box := Vector2(width-12,height-48)
+			draw_rect(Rect2(pos,box),Color("#353b37"))
+			var extent := tex.get_size().min(box)
+			var start := ((tex.get_size()-extent)*0.5).floor()
+			draw_texture_rect_region(tex,Rect2(pos+((box-extent)*0.5).floor(),extent),Rect2(start,extent))
+			label(pos+Vector2(0,box.y+23),name.replace("_"," ").replace("-"," · ").capitalize(),16)
+		top += height

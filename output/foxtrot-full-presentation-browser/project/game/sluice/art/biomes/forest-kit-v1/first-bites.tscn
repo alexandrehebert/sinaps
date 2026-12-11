@@ -1,0 +1,345 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Shader" path="res://game/sluice/play/forest_plant_wind.gdshader" id="wind"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/oak.png" id="oak"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/forked-oak.png" id="forked-oak"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/broadleaf.png" id="broadleaf"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/fan-fern.png" id="fan-fern"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/woodland-shrub.png" id="woodland-shrub"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/creeping-fern.png" id="creeping-fern"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/upright-fern.png" id="upright-fern"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/ground-leaves.png" id="ground-leaves"]
+
+[sub_resource type="ShaderMaterial" id="Wind"]
+resource_local_to_scene = true
+shader = ExtResource("wind")
+
+[node name="ForestScenery" type="Node2D"]
+texture_filter = 1
+material = SubResource("Wind")
+
+[node name="Oak1" type="Sprite2D" parent="."]
+position = Vector2(-68, 171)
+offset = Vector2(-107, -176)
+centered = false
+texture = ExtResource("oak")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 0.313
+
+[node name="Oak2" type="Sprite2D" parent="."]
+position = Vector2(195, -34)
+offset = Vector2(-107, -176)
+centered = false
+texture = ExtResource("oak")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 2.297
+scale = Vector2(-1, 1)
+
+[node name="Forked-Oak3" type="Sprite2D" parent="."]
+position = Vector2(665, -29)
+offset = Vector2(-83, -154)
+centered = false
+texture = ExtResource("forked-oak")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 2.159
+
+[node name="Oak4" type="Sprite2D" parent="."]
+position = Vector2(866, 174)
+offset = Vector2(-107, -176)
+centered = false
+texture = ExtResource("oak")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 6.193
+scale = Vector2(-1, 1)
+
+[node name="Forked-Oak5" type="Sprite2D" parent="."]
+position = Vector2(-74, 483)
+offset = Vector2(-83, -154)
+centered = false
+texture = ExtResource("forked-oak")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 2.419
+scale = Vector2(-1, 1)
+
+[node name="Oak6" type="Sprite2D" parent="."]
+position = Vector2(857, 531)
+offset = Vector2(-107, -176)
+centered = false
+texture = ExtResource("oak")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 2.292
+
+[node name="Oak7" type="Sprite2D" parent="."]
+position = Vector2(397, 691)
+offset = Vector2(-107, -176)
+centered = false
+texture = ExtResource("oak")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 3.715
+scale = Vector2(-1, 1)
+
+[node name="Forked-Oak8" type="Sprite2D" parent="."]
+position = Vector2(-103, 657)
+offset = Vector2(-83, -154)
+centered = false
+texture = ExtResource("forked-oak")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 3.260
+
+[node name="Broadleaf9" type="Sprite2D" parent="."]
+position = Vector2(-45, 98)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 0.101
+
+[node name="Broadleaf10" type="Sprite2D" parent="."]
+position = Vector2(79, -19)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 0.894
+scale = Vector2(-1, 1)
+
+[node name="Broadleaf11" type="Sprite2D" parent="."]
+position = Vector2(723, -6)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 3.074
+
+[node name="Broadleaf12" type="Sprite2D" parent="."]
+position = Vector2(850, 84)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 5.355
+scale = Vector2(-1, 1)
+
+[node name="Fan-Fern13" type="Sprite2D" parent="."]
+position = Vector2(116, 11)
+offset = Vector2(-47, -56)
+centered = false
+texture = ExtResource("fan-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.585
+scale = Vector2(-1, 1)
+
+[node name="Woodland-Shrub14" type="Sprite2D" parent="."]
+position = Vector2(247, -17)
+offset = Vector2(-34, -36)
+centered = false
+texture = ExtResource("woodland-shrub")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 3.092
+
+[node name="Woodland-Shrub15" type="Sprite2D" parent="."]
+position = Vector2(553, -5)
+offset = Vector2(-34, -36)
+centered = false
+texture = ExtResource("woodland-shrub")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 0.871
+
+[node name="Creeping-Fern16" type="Sprite2D" parent="."]
+position = Vector2(815, 118)
+offset = Vector2(-30, -39)
+centered = false
+texture = ExtResource("creeping-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 5.138
+scale = Vector2(-1, 1)
+
+[node name="Broadleaf17" type="Sprite2D" parent="."]
+position = Vector2(-33, 217)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.090
+scale = Vector2(-1, 1)
+
+[node name="Upright-Fern18" type="Sprite2D" parent="."]
+position = Vector2(-21, 260)
+offset = Vector2(-26, -52)
+centered = false
+texture = ExtResource("upright-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.547
+
+[node name="Woodland-Shrub19" type="Sprite2D" parent="."]
+position = Vector2(-69, 320)
+offset = Vector2(-34, -36)
+centered = false
+texture = ExtResource("woodland-shrub")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.343
+scale = Vector2(-1, 1)
+
+[node name="Fan-Fern20" type="Sprite2D" parent="."]
+position = Vector2(-45, 375)
+offset = Vector2(-47, -56)
+centered = false
+texture = ExtResource("fan-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 2.040
+
+[node name="Ground-Leaves21" type="Sprite2D" parent="."]
+position = Vector2(57, 342)
+offset = Vector2(-43, -50)
+centered = false
+texture = ExtResource("ground-leaves")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 3.135
+
+[node name="Creeping-Fern22" type="Sprite2D" parent="."]
+position = Vector2(-17, 455)
+offset = Vector2(-30, -39)
+centered = false
+texture = ExtResource("creeping-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 2.964
+scale = Vector2(-1, 1)
+
+[node name="Broadleaf23" type="Sprite2D" parent="."]
+position = Vector2(-33, 518)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 3.197
+
+[node name="Fan-Fern24" type="Sprite2D" parent="."]
+position = Vector2(838, 253)
+offset = Vector2(-47, -56)
+centered = false
+texture = ExtResource("fan-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 0.099
+scale = Vector2(-1, 1)
+
+[node name="Woodland-Shrub25" type="Sprite2D" parent="."]
+position = Vector2(861, 324)
+offset = Vector2(-34, -36)
+centered = false
+texture = ExtResource("woodland-shrub")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 0.895
+
+[node name="Upright-Fern26" type="Sprite2D" parent="."]
+position = Vector2(813, 404)
+offset = Vector2(-26, -52)
+centered = false
+texture = ExtResource("upright-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 0.831
+
+[node name="Broadleaf27" type="Sprite2D" parent="."]
+position = Vector2(848, 442)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.552
+scale = Vector2(-1, 1)
+
+[node name="Ground-Leaves28" type="Sprite2D" parent="."]
+position = Vector2(730, 474)
+offset = Vector2(-43, -50)
+centered = false
+texture = ExtResource("ground-leaves")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 0.242
+scale = Vector2(-1, 1)
+
+[node name="Creeping-Fern29" type="Sprite2D" parent="."]
+position = Vector2(817, 516)
+offset = Vector2(-30, -39)
+centered = false
+texture = ExtResource("creeping-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.667
+
+[node name="Broadleaf30" type="Sprite2D" parent="."]
+position = Vector2(48, 577)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 4.663
+
+[node name="Woodland-Shrub31" type="Sprite2D" parent="."]
+position = Vector2(305, 579)
+offset = Vector2(-34, -36)
+centered = false
+texture = ExtResource("woodland-shrub")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.735
+scale = Vector2(-1, 1)
+
+[node name="Broadleaf32" type="Sprite2D" parent="."]
+position = Vector2(506, 604)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 4.523
+scale = Vector2(-1, 1)
+
+[node name="Ground-Leaves33" type="Sprite2D" parent="."]
+position = Vector2(594, 566)
+offset = Vector2(-43, -50)
+centered = false
+texture = ExtResource("ground-leaves")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 5.401
+
+[node name="Fan-Fern34" type="Sprite2D" parent="."]
+position = Vector2(611, 597)
+offset = Vector2(-47, -56)
+centered = false
+texture = ExtResource("fan-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 5.839
+
+[node name="Broadleaf35" type="Sprite2D" parent="."]
+position = Vector2(755, 620)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.589
+scale = Vector2(-1, 1)
+
+[node name="Foreground" type="Node2D" parent="."]
+z_index = 1
+
+[node name="Fan-Fern1" type="Sprite2D" parent="Foreground"]
+position = Vector2(2, 429)
+offset = Vector2(-47, -56)
+centered = false
+texture = ExtResource("fan-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 3.029
+scale = Vector2(-1, 1)
+
+[node name="Broadleaf2" type="Sprite2D" parent="Foreground"]
+position = Vector2(259, 603)
+offset = Vector2(-68, -75)
+centered = false
+texture = ExtResource("broadleaf")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.305
+
+[node name="Fan-Fern3" type="Sprite2D" parent="Foreground"]
+position = Vector2(747, 591)
+offset = Vector2(-47, -56)
+centered = false
+texture = ExtResource("fan-fern")
+material = SubResource("Wind")
+instance_shader_parameters/wind_phase = 1.282
+scale = Vector2(-1, 1)

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/foliage.gd" id="s_foliage"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_amber.png" id="crown_amber"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_rust.png" id="crown_rust"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_copper.png" id="crown_copper"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_crimson.png" id="crown_crimson"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_gold.png" id="crown_gold"]
+
+[node name="Grove" type="Node2D"]
+
+[node name="Crown1" type="Sprite2D" parent="."]
+texture = ExtResource("crown_amber")
+position = Vector2(-172, -63)
+scale = Vector2(1.22, 1.22)
+
+[node name="Crown2" type="Sprite2D" parent="."]
+texture = ExtResource("crown_rust")
+position = Vector2(58, -88)
+scale = Vector2(1.26, 1.26)
+
+[node name="Crown3" type="Sprite2D" parent="."]
+texture = ExtResource("crown_copper")
+position = Vector2(179, -6)
+scale = Vector2(1.05, 1.05)
+script = ExtResource("s_foliage")
+
+[node name="Crown4" type="Sprite2D" parent="."]
+texture = ExtResource("crown_crimson")
+position = Vector2(-205, 43)
+scale = Vector2(1.11, 1.11)
+
+[node name="Crown5" type="Sprite2D" parent="."]
+texture = ExtResource("crown_gold")
+position = Vector2(4, 22)
+scale = Vector2(1.05, 1.05)
+script = ExtResource("s_foliage")
+
+[node name="Crown6" type="Sprite2D" parent="."]
+texture = ExtResource("crown_amber")
+position = Vector2(106, 92)
+scale = Vector2(1.1, 1.1)
+

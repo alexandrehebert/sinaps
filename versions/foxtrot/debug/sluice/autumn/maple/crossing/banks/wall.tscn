@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/moss_steps.png" id="moss_steps"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/sloped_bank.png" id="sloped_bank"]
+
+[node name="Wall" type="Node2D"]
+texture_filter = 1
+
+[node name="MossSteps1" type="Sprite2D" parent="."]
+texture = ExtResource("moss_steps")
+position = Vector2(7, -16)
+scale = Vector2(0.91, 0.91)
+
+[node name="SlopedBank2" type="Sprite2D" parent="."]
+texture = ExtResource("sloped_bank")
+position = Vector2(-6, 13)
+scale = Vector2(0.9, 0.9)

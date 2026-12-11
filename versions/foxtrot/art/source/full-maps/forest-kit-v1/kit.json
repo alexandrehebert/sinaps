@@ -1,5 +1,12 @@
 {
   "cell_pitch": 62,
+  "maps": {
+    "first-bites": "game/sluice/play/sluice_first_bites.tscn",
+    "the-key": "game/sluice/play/sluice_key_level.tscn",
+    "portal-crossing": "game/sluice/play/sluice_portal_crossing.tscn",
+    "vortex-riff": "game/sluice/play/sluice_vortex_pass.tscn",
+    "threefold-gate": "game/sluice/play/sluice_threefold_gate_forest.tscn"
+  },
   "scenery_source": "forest-expanded-ground.png",
   "floor_sample": [484, 486, 796, 704],
   "pieces": {

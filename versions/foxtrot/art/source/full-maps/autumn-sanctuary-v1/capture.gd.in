@@ -1,0 +1,315 @@
+extends Control
+const Game := preload("res://game/sluice/play/sluice_game.gd")
+const Forest := preload("res://review/forest.gd")
+const Guide := preload("res://review/guide.gd")
+const Session := Game.Session
+const STEP := 1.0 / Session.STEPS_PER_SECOND
+var view: SubViewport
+var game: Game
+var errors: Array[String] = []
+var references := {}
+var movie := false
+
+func _ready() -> void:
+	run.call_deferred()
+
+func run() -> void:
+	print("Autumn capture starting")
+	view = SubViewport.new()
+	view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(view)
+	if OS.has_feature("web"):
+		movie = JavaScriptBridge.eval("new URLSearchParams(location.search).get('review')") == "motion"
+	if movie:
+		await review("first_bites",Vector2i(1360,1078))
+		await review("portal_crossing",Vector2i(1440,954))
+		print("PASS: Autumn motion")
+		return
+	view.size = Vector2i(1510,1270)
+	print("Drawing live kit atlas")
+	var sheet := Guide.new()
+	sheet.atlas = true
+	view.add_child(sheet)
+	await capture("atlas")
+	sheet.free()
+	await review("first_bites",Vector2i(1360,1078))
+	await review("portal_crossing",Vector2i(1440,954))
+	game.free()
+	await comparison()
+	if errors.is_empty():
+		print("PASS: Forest proposal Autumn Sanctuary, two registered scenes and exits")
+	else:
+		print("Review failed ",errors)
+	# The Web capture harness closes Chrome after it has flushed all frames.
+
+func expect(ok: bool, reason: String) -> void:
+	if not ok:
+		errors.append(reason)
+
+func cell(p: Vector2i) -> Array:
+	return [p.x,p.y]
+
+func state() -> Dictionary:
+	var s := game.session
+	var rows := []
+	for y in s.board_size.y:
+		var row := ""
+		for x in s.board_size.x:
+			row += "." if s.is_walkable(Vector2i(x,y)) else "#"
+		rows.append(row)
+	var food := []
+	for p: Vector2i in s.placed_forage:
+		food.append([p.x,p.y,s.placed_forage[p]])
+	return {"origin":cell(game._board.position),"viewport":cell(view.size),"pitch":Session.CELL_SIZE,
+		"seed":42,"head":cell(s.cells[0]),"blue":cell(s.blue_vortex),"amber":cell(s.amber_vortex),
+		"key":cell(s.key_cell),"door":cell(s.door_cell),"walkable":rows,"food":food}
+
+func capture(name: String) -> void:
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var frame := view.get_texture().get_image()
+	if name.ends_with("_current") or name.ends_with("_clean"):
+		references[name] = ImageTexture.create_from_image(frame)
+	print("FRAME:",name,":",Marshalls.raw_to_base64(frame.save_png_to_buffer()))
+
+func comparison() -> void:
+	view.size = Vector2i(1160,780)
+	var board := Guide.new()
+	board.images = references
+	view.add_child(board)
+	await capture("comparison")
+	board.free()
+
+func review(level: String, size: Vector2i) -> void:
+	if game != null:
+		game.free()
+	view.size = size
+	game = (load("res://game/sluice/play/sluice_"+level+".tscn") as PackedScene).instantiate() as Game
+	view.add_child(game)
+	game.set_physics_process(false)
+	game.session._rng.seed = 42
+	game._restart()
+	game._layout_view()
+	for path in ["Title","Version","Levels","Score","FrameRate","Minimap","Status","Objective"]:
+		game.get_node(path).hide()
+	game._joystick_hint.hide()
+	var layout := state()
+	print("LAYOUT:",level,":",JSON.stringify(layout))
+	if not movie:
+		await capture(level+"_current")
+	var forest := Forest.new()
+	var origin := -game._board.position
+	forest.install(game,level)
+	expect(layout == state() and forest._origin == -origin,level+" placement")
+	game._playable_boundary.hide()
+	if movie:
+		await motion(level)
+		return
+	await capture(level+"_clean")
+	await weather_check(level,forest)
+	game._playable_boundary.show()
+	await capture(level+"_boundary")
+	var guide := Guide.new()
+	guide.layout = layout
+	guide.z_index = 4000
+	view.add_child(guide)
+	await capture(level+"_grid")
+	guide.free()
+	game.set_meta(&"viewport_review",true)
+	for frame in [Vector2i(1320,760),Vector2i(650,900),size]:
+		view.size = frame
+		game._layout_view()
+		expect(Rect2(origin,Vector2(size)).encloses(Rect2(-game._board.position,Vector2(frame))),level+" coverage")
+		if frame != size:
+			await capture(level+"_"+str(frame.x))
+	if level == "first_bites":
+		await forage()
+	else:
+		await crossing()
+	expect(game.session.phase == Session.Phase.WON,level+" completion")
+	game.step(Game.RunTiming.FADE_SECONDS + 0.1)
+	await capture(level+"_victory")
+	var sill := game._board.position + Vector2((game.session.door_cell.x + 0.5) * Session.CELL_SIZE, 0)
+	var sample := Vector2i(sill) + Vector2i(0, -24)
+	var light := view.get_texture().get_image().get_pixelv(sample)
+	expect(light.r > 0.4 and light.g > 0.22 and light.r > light.b, level+" lit after victory fade")
+	expect(not game._floor_material.get_shader_parameter(&"show_exit_arrow"), level+" arrow cleared")
+	game._restart()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var closed := view.get_texture().get_image().get_pixelv(sample)
+	expect(closed.r < light.r, level+" closed panels cover passage on restart")
+	await long_body(level)
+
+func motion(level: String) -> void:
+	# Use the real READY clock at fixed sample times, independent of rendering speed.
+	for index in 48:
+		game.step(1.0/12.0)
+		await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		var image := view.get_texture().get_image()
+		image.convert(Image.FORMAT_RGB8)
+		print("CLIP:",level,"_",index,":",Marshalls.raw_to_base64(image.save_webp_to_buffer(true,0.90)))
+
+func weather_frame(forest: Forest, time: float, effect: String) -> Image:
+	forest.wind_enabled = effect in ["wind","all"]
+	forest.clouds_enabled = effect in ["cloud","all"]
+	forest.leaves_enabled = effect in ["leaves","all"]
+	forest._elapsed = time
+	forest.advance(0.0,game.session.point_at(game.session.head_station()))
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	return view.get_texture().get_image()
+
+func weather_check(level: String, forest: Forest) -> void:
+	var first := level == "first_bites"
+	var crown := Rect2i(510,840,250,125) if first else Rect2i(210,805,240,125)
+	var foot := Rect2i(583,1000,92,60) if first else Rect2i(225,105,90,54)
+	var soil := Rect2i(416,313,122,68)
+	var quiet := await weather_frame(forest,0.0,"off")
+	await capture(level+"_calm")
+	var wind := await weather_frame(forest,2.85,"wind")
+	expect(quiet.get_region(crown).get_data() != wind.get_region(crown).get_data(), level+" moving crown")
+	expect(quiet.get_region(foot).get_data() == wind.get_region(foot).get_data(),level+" anchored trunk")
+	var shift := Vector2i(51,-33)
+	game._board.position += Vector2(shift)
+	var rest_shifted := await weather_frame(forest,0.0,"off")
+	var shifted := await weather_frame(forest,2.85,"wind")
+	game._board.position -= Vector2(shift)
+	# Compare the wind silhouette independently of the floor and screen shading.
+	var moved := 0
+	var mismatch := 0
+	for y in range(crown.position.y,crown.end.y):
+		for x in range(crown.position.x,crown.end.x):
+			var p := Vector2i(x,y)
+			var changed := quiet.get_pixelv(p) != wind.get_pixelv(p)
+			var after := rest_shifted.get_pixelv(p+shift) != shifted.get_pixelv(p+shift)
+			moved += int(changed)
+			mismatch += int(changed != after)
+	print(level," moving pixels ",moved," shift mismatches ",mismatch)
+	expect(moved > 100 and mismatch < moved*0.01,level+" board-space wind")
+	var shade := await weather_frame(forest,9.5,"cloud")
+	expect(quiet.get_region(soil).get_data() != shade.get_region(soil).get_data(),level+" ground shadow")
+	var airborne := await weather_frame(forest,1.75,"leaves")
+	expect(quiet.get_data() != airborne.get_data(),level+" airborne leaves")
+	if not first:
+		var leaf := forest._leaves[1]
+		var landing := leaf.position
+		await weather_frame(forest,2.45,"leaves")
+		expect(absf(leaf.position.x-434.0) <= 12.0 and leaf.position.y > landing.y,level+" current")
+	forest._reduced = true
+	await weather_frame(forest,2.85,"all")
+	expect(forest._leaves.slice(2).all(func(leaf): return not leaf.visible),level+" reduced leaf pool")
+	expect(forest._floor.get_shader_parameter(&"autumn_clock") < 0.0,level+" reduced shadow")
+	forest._reduced = false
+	for active in [false,true]:
+		game.session._rng.seed = 42
+		game._restart()
+		await weather_frame(forest,0.0,"all" if active else "off")
+		game._steer(Vector2i.RIGHT)
+		var start := Time.get_ticks_usec()
+		for i in 12:
+			game.step(STEP/12.0)
+			await get_tree().process_frame
+			await RenderingServer.frame_post_draw
+		print(level," weather=",active," 12-frame Web sample (ms) ",(Time.get_ticks_usec()-start)/1000.0)
+	game.session._rng.seed = 42
+	game._restart()
+	await weather_frame(forest,5.8,"all")
+	await capture(level+"_recovery")
+	await weather_frame(forest,2.85,"all")
+	await capture(level+"_gust")
+	game._steer(Vector2i.RIGHT)
+	game.step(0.03)
+	game.session.toggle_pause()
+	var paused := forest._elapsed
+	game.step(0.75)
+	expect(game.session.phase == Session.Phase.PAUSED and forest._elapsed == paused,level+" pause")
+	game.session.toggle_pause()
+	game.step(0.02)
+	expect(forest._elapsed > paused,level+" resume")
+	game.session._rng.seed = 42
+	game._restart()
+	expect(forest._elapsed == 0.0,level+" weather restart")
+	for path in ["Title","Version","Levels","Score","FrameRate","Minimap","Status","Objective"]:
+		game.get_node(path).hide()
+	game._joystick_hint.hide()
+
+func long_body(level: String) -> void:
+	# Fixture-only growth exercises both lanes next to a back-plane fern.
+	var first := level == "first_bites"
+	game.session._rng.seed = 42
+	game._restart()
+	var plant := Sprite2D.new()
+	plant.texture = load("res://review/fern.png")
+	plant.centered = false
+	plant.position = Vector2(-77,205 if first else 267)
+	game._map_ambience.add_child(plant)
+	var route := ["R8","U5","L10","D1","R1"] if first else ["U2","R3","D3","L5","D1","R1"]
+	var directions := {"R":Vector2i.RIGHT,"U":Vector2i.UP,"L":Vector2i.LEFT,"D":Vector2i.DOWN}
+	var s := game.session
+	for index in route.size():
+		if index == (0 if first else 2):
+			s._pending_growth = 30
+		var direction: Vector2i = directions[route[index][0]]
+		game._steer(direction)
+		for i in int(route[index].substr(1)):
+			var start := s.cells[0]
+			for tick in 60:
+				game.step(STEP/16.0)
+				if s.cells[0] != start or s.phase != Session.Phase.RUNNING:
+					break
+			expect(s.cells[0] == start+direction,level+" long route")
+	expect(s.cells.size() >= 14 and s.phase == Session.Phase.RUNNING,level+" growth")
+	await capture(level+"_long")
+
+func move(direction: Vector2i, steps: float) -> void:
+	game._steer(direction)
+	game.step(STEP*steps)
+
+func forage() -> void:
+	var s := game.session
+	var cells := s.placed_forage.keys()
+	cells.sort()
+	for p: Vector2i in cells:
+		move(Vector2i.RIGHT,p.x-s.cells[0].x)
+		var dy := p.y-s.cells[0].y
+		move(Vector2i(0,signi(dy)),absi(dy))
+		expect(s.cells[0]==p,"forage")
+	move(Vector2i.RIGHT,12-s.cells[0].x)
+	move(Vector2i.UP,0.43)
+	await capture("first_turn")
+	game.step(STEP*4.57)
+	move(Vector2i.LEFT,6)
+	expect(s.score==3 and s.door_open,"forage gate")
+	await capture("first_open")
+	move(Vector2i.UP,1)
+	game.step(Session.DOOR_OPEN_SECONDS+Session.DOOR_EXIT_SECONDS)
+
+func crossing() -> void:
+	var s := game.session
+	move(Vector2i.RIGHT,2)
+	var transit := STEP*s.portal_step_scale()
+	game.step(transit*0.49)
+	await capture("portal_intake")
+	game.step(transit*0.51)
+	expect(s.cells[0]==s.amber_pool+Vector2i.RIGHT,"landing")
+	await capture("portal_split")
+	move(Vector2i.RIGHT,4)
+	expect(s.has_key and not s.crossing_pending(false),"key and tail clearance")
+	move(Vector2i.UP,1)
+	move(Vector2i.LEFT,3)
+	move(Vector2i.UP,3)
+	for tick in 120:
+		if s.door_opening_progress() >= 0.48:
+			break
+		game.step(0.012)
+	expect(s.door_opening_progress() >= 0.48 and s.door_opening_progress() < 0.55,"opening fraction")
+	await capture("portal_opening")
+	for tick in 100:
+		if s.phase == Session.Phase.EXITING:
+			break
+		game.step(0.012)
+	expect(s.phase==Session.Phase.EXITING,"keyed gate")
+	await capture("portal_open")
+	game.step(Session.DOOR_EXIT_SECONDS)

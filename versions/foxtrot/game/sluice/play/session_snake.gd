@@ -9,7 +9,11 @@ const KeyArt := preload("res://game/sluice/play/sluice_key_art.gd")
 const FallenFit := preload("res://game/sluice/play/sluice_fallen_fit.gd")
 const Tongue := preload("res://game/sluice/presentation/sluice_tongue.gd")
 const Session := preload("res://game/sluice/play/sluice_session.gd")
+const RunPose := preload("res://game/sluice/presentation/sluice_run_pose.gd")
+const PortalPose := preload("res://game/sluice/presentation/sluice_portal_pose.gd")
+const VortexDeformation := preload("res://game/sluice/presentation/sluice_vortex_deformation.gd")
 const SessionBody := preload("res://game/sluice/play/session_body.gd")
+const VortexRailPose := preload("res://game/sluice/presentation/body/sluice_vortex_rail_pose.gd")
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const FACINGS := ["right", "down-right", "down", "down-left", "left", "up-left", "up", "up-right"]
 const READY_IDLE_CYCLE := 4.1
@@ -42,6 +46,7 @@ const FALLEN_POSES := [
 
 var pose: Dictionary
 var _session: Session
+var _vortex_visuals: VortexDeformation.State
 var _profile := ""
 var _idle_motion := 1.0
 var _textures: Dictionary[String, Texture2D]
@@ -78,13 +83,16 @@ var _has_depth_scenery := false
 @onready var _head_shadow: Polygon2D = $"../SnakeShadow/Head"
 
 
-func setup(session: Session, bandana_index: int, low_power := false) -> void:
+func setup(session: Session, bandana_index: int, low_power: bool,
+		vortex_visuals: VortexDeformation.State) -> void:
 	_session = session
+	_vortex_visuals = vortex_visuals
 	_profile = Bandanas.ART_PROFILES[bandana_index]
 	_idle_motion = {"coral": 1.2, "cyan": 0.65, "ivory": 0.45}.get(_profile, 1.0)
 	_textures.clear()
 	_blink.set_profile(_profile)
 	_body.session = session
+	_body.vortex_visuals = vortex_visuals
 	_body.low_power = low_power
 	_body.max_half_width = 18.0
 	_body.vertical_half_width_reduction = 2.0
@@ -239,11 +247,16 @@ func set_fixed_prop_masks(key: Texture2D, frame: Texture2D, scenery: Sprite2D = 
 		material.set_shader_parameter("glacier_portal_ground_y", portal_ground_y)
 		if scenery != null:
 			var scenery_uv := Vector2(scenery_size) / Vector2(atlas_size)
+			var bounds := scenery.get_rect()
+			bounds.position += scenery.position
 			material.set_shader_parameter("scenery_shape_region",
 				Vector4(float(scenery_start) / atlas_size.x, 0.0, scenery_uv.x, scenery_uv.y))
 			material.set_shader_parameter("scenery_bounds",
-				Vector4(scenery.position.x, scenery.position.y, scenery_size.x, scenery_size.y))
+				Vector4(bounds.position.x, bounds.position.y, bounds.size.x, bounds.size.y))
 			material.set_shader_parameter("scenery_ground_y", float(scenery.get_meta(&"ground_y")))
+		else:
+			# The new atlas no longer owns the old scenery slot.
+			material.set_shader_parameter("scenery_bounds", Vector4.ZERO)
 
 
 func set_placed_forage_cover(atlas: Texture2D, cel_size: Vector2, placements: PackedVector3Array) -> void:
@@ -294,15 +307,16 @@ func render_pose() -> void:
 	var ground := _session.point_at(station)
 	var ground_y := ground.y
 	if follow_spiral:
-		ground = _session.point_at(station, true)
-	var forward := _session.direction_at(station, follow_spiral)
-	var side_intake := _session.upright_side_intake()
-	var threshold := _session.upright_head_threshold()
+		ground = VortexRailPose.point_at(_session, station, _vortex_visuals.raised)
+	var forward := VortexRailPose.direction_at(_session, station, _vortex_visuals.raised) \
+		if follow_spiral else _session.direction_at(station)
+	var side_intake := PortalPose.upright_side_intake(_session)
+	var threshold := PortalPose.upright_head_threshold(_session)
 	var sink := _session.portal_sink_at(station) if not defeated else 0.0
-	var pull := _session.portal_visual_pull()
-	var target := _session.portal_head_target() if follow_spiral else Session.NO_FRUIT
-	var intake := _session.portal_head_intake(target) if target != Session.NO_FRUIT else 0.0
-	var twirling := follow_spiral and _session.portal_head_twirl()
+	var pull := PortalPose.visual_pull(_session)
+	var target := PortalPose.head_target(_session) if follow_spiral else Session.NO_FRUIT
+	var intake := PortalPose.head_intake(_session, target) if target != Session.NO_FRUIT else 0.0
+	var twirling := follow_spiral and PortalPose.head_twirl(_session)
 	var being_swallowed := twirling and target != Session.NO_FRUIT
 	var exiting := _session.phase == Session.Phase.EXITING
 	var exit_distance := INF
@@ -311,29 +325,29 @@ func render_pose() -> void:
 		if distance >= 0.0:
 			exit_distance = distance / Session.CELL_SIZE
 	var reassembly := smoothstep(0.07, 0.88, exit_distance)
-	if exit_distance < Session.PORTAL_RETURN_REACH / Session.CELL_SIZE:
+	if exit_distance < PortalPose.RETURN_REACH / Session.CELL_SIZE:
 		forward = _session.direction_at(station)
-	var face_forward := _session.portal_entry_direction() if being_swallowed else forward
+	var face_forward := PortalPose.entry_direction(_session) if being_swallowed else forward
 	var in_current := pull > 0.0 or twirling or sink > 0.0 or is_finite(threshold) or side_intake >= 0.0
 	var glance := Vector2.ZERO if in_current else _forage_glance(ground, forward)
 	ground += _body.portal_tether_offset(station)
-	var alignment := _session.door_alignment()
+	var alignment := RunPose.door_alignment(_session)
 	var surface_ground := ground + Vector2.UP * _body.surface_lift_at(ground)
 	var head_rail := surface_ground
 	if alignment > 0.0:
-		head_rail = ground.lerp(_session.door_approach_point(), alignment)
+		head_rail = ground.lerp(RunPose.door_approach_point(_session), alignment)
 		face_forward = forward.lerp(Vector2.UP, alignment).normalized()
 		ground_y = head_rail.y
 	var head_ground := head_rail + _turn_key_offset(face_forward)
 	# Passing beside a pool can stretch the face without letting the rim cut through it.
 	var rim_weight := smoothstep(0.0, 0.08, intake)
-	var doorway_stretch := _session.door_entry_stretch(ground_y)
+	var doorway_stretch := RunPose.door_entry_stretch(_session, ground_y)
 	var exit_depth := 0.0
-	var exit_stretch := _session.door_stretch_at(station)
+	var exit_stretch := RunPose.door_stretch_at(_session, station)
 	var recess_scale := 1.0
 	if exiting:
 		# Keep the head socket on the same stretched rail as the body.
-		var draw_shift := Session.DOOR_PULL_PIXELS * exit_stretch
+		var draw_shift := RunPose.DOOR_PULL_PIXELS * exit_stretch
 		head_rail.y -= draw_shift
 		head_ground.y -= draw_shift
 		ground_y -= draw_shift
@@ -342,11 +356,11 @@ func render_pose() -> void:
 		head_ground.y -= 5.0 * hop
 		# Let the head recede under the arch while the rail pulls it forward.
 		recess_scale = lerpf(1.0, 0.37, smoothstep(0.08, 0.32, progress))
-		exit_depth = _session.door_depth_at(station + 11.0)
+		exit_depth = RunPose.door_depth_at(_session, station + 11.0)
 	var glance_strength := glance.length()
 	var glance_dip := 0.0
 	var upcoming := _session.upcoming_turn()
-	var opening_look := _session.opening_look_weight()
+	var opening_look := RunPose.opening_look_weight(_session)
 	var look := face_forward.lerp(Vector2(1.0, 1.0).normalized(), opening_look)
 	var facing_index := posmod(roundi(look.angle() / (PI * 0.25)), FACINGS.size())
 	var facing: String = FACINGS[facing_index]
@@ -386,7 +400,7 @@ func render_pose() -> void:
 		var shade := tint.get_luminance()
 		_shadow.self_modulate = Color(shade, shade, shade, tint.a) if defeated else tint
 	var skin_seat: Rect2 = Art.SKIN_SEATS[facing]
-	var opacity := Session.portal_opacity(sink)
+	var opacity := PortalPose.opacity(sink)
 	var scale := Vector2.ONE * lerpf(1.0, 0.22, sqrt(sink))
 	scale *= lerpf(0.72, 1.0, smoothstep(0.24, 0.70, exit_distance))
 	if being_swallowed:
@@ -394,7 +408,7 @@ func render_pose() -> void:
 		scale *= lerpf(1.0, 0.33, smoothstep(0.38, 0.64, intake))
 	scale *= Vector2.ONE.lerp(Vector2(0.77, 1.17), doorway_stretch)
 	scale *= Vector2(lerpf(1.0, 0.36, exit_stretch), recess_scale)
-	opacity *= _session.door_opacity_at(station)
+	opacity *= RunPose.door_opacity_at(_session, station)
 	var portal_bend := Vector3.ZERO
 	if not defeated and side_intake >= 0.0:
 		var across := absf(ground.x - Session.cell_center(_session.blue_pool).x)
@@ -409,7 +423,7 @@ func render_pose() -> void:
 		var blue_x := Session.cell_center(_session.blue_pool).x
 		var amber_x := Session.cell_center(_session.amber_pool).x
 		var across := minf(absf(ground.x - blue_x), absf(ground.x - amber_x))
-		var upright_pull := Session.upright_pull(ground.y - threshold)
+		var upright_pull := PortalPose.upright_pull(ground.y - threshold)
 		upright_pull *= 1.0 - smoothstep(14.0, 61.0, across)
 		var transit_scale := Vector2(1.29, 0.71).lerp(Vector2(0.71, 1.29), forward.y * forward.y)
 		scale = Vector2.ONE.lerp(transit_scale, upright_pull)
@@ -442,7 +456,7 @@ func render_pose() -> void:
 	_dye.set_shader_parameter(&"portal_opacity", opacity)
 	_head_ink.set_shader_parameter(&"doorway_depth", exit_depth)
 	_dye.set_shader_parameter(&"doorway_depth", exit_depth)
-	var doorway_fade := Vector2(Session.DOOR_DARK_START, Session.DOOR_DARK_END) if exiting else Vector2.ZERO
+	var doorway_fade := Vector2(RunPose.DOOR_DARK_START, RunPose.DOOR_DARK_END) if exiting else Vector2.ZERO
 	_paint.set_shader_parameter(&"doorway_fade_range", doorway_fade)
 	for material in [_head_ink, _dye, _bandana_ink]:
 		material.set_shader_parameter(&"portal_bend", portal_bend)
@@ -450,7 +464,7 @@ func render_pose() -> void:
 		or _session.portal_crossing_pending() or intake_dissolve > 0.0
 	_body_ink.set_shader_parameter(&"soft_portal_edges", translucent)
 	_bandana_ink.set_shader_parameter(&"soft_portal_edges", translucent)
-	var contacts := _session.portal_contacts() if follow_spiral else Vector2.ZERO
+	var contacts := PortalPose.contacts(_session) if follow_spiral else Vector2.ZERO
 	var vortex_ink_fade := Vector2(smoothstep(0.02, 0.22, contacts.x), smoothstep(0.02, 0.22, contacts.y))
 	for material in [_body_ink, _bandana_ink]:
 		material.set_shader_parameter(&"vortex_ink_fade", vortex_ink_fade)
@@ -480,7 +494,7 @@ func render_pose() -> void:
 		_render_living_head(origin, Vector2i((glance * GLANCE_PIXELS).round()))
 		_sync_head_layers(idle_weight)
 	var pivot := _head.transform * skin_seat.get_center()
-	var pool := _session.nearest_pool_center(ground)
+	var pool := VortexDeformation.nearest_center(_session, ground)
 	var flank_pull := Vector2.ZERO
 	if follow_spiral and not exiting:
 		if target != Session.NO_FRUIT:
@@ -488,7 +502,7 @@ func render_pose() -> void:
 		var toward := (pool - pivot).normalized()
 		if toward == Vector2.ZERO:
 			toward = face_forward
-		var strength := _session.portal_flank_pull(ground).length()
+		var strength := VortexDeformation.flank_pull(_session, _vortex_visuals, ground).length()
 		if target != Session.NO_FRUIT:
 			strength = maxf(strength * 1.55, 1.05 * smoothstep(0.0, 0.30, intake))
 		var outward_stretch := 1.0 - smoothstep(0.28, 0.80, exit_distance)
@@ -513,7 +527,7 @@ func render_pose() -> void:
 		material.set_shader_parameter("head_ground_y", ground_y)
 		material.set_shader_parameter("door_front_weight", smoothstep(0.27, 0.78, doorway_stretch))
 	_dye.set_shader_parameter("head_ground_y", ground_y)
-	if _has_depth_scenery or _session.raised_floor_portals:
+	if _has_depth_scenery or _vortex_visuals.raised:
 		_body_ink.set_shader_parameter("head_ground_y", ground_y)
 	if _session.upright_portals:
 		_update_upright_pose(station, ground, threshold, side_intake)
@@ -525,8 +539,8 @@ func render_pose() -> void:
 
 func _turn_key_offset(forward: Vector2) -> Vector2:
 	var progress := _session.door_use_progress()
-	var reach := _session.door_reach_weight()
-	var hop_progress := smoothstep(Session.DOOR_HOP_START, Session.DOOR_HOP_CONTACT, progress)
+	var reach := RunPose.door_reach_weight(_session)
+	var hop_progress := smoothstep(RunPose.DOOR_HOP_START, Session.DOOR_HOP_CONTACT, progress)
 	var pullback := smoothstep(0.0, 0.22, progress) * (1.0 - hop_progress)
 	var hop := sin(PI * hop_progress)
 	var shake_weight := smoothstep(0.46, 0.55, progress) * (1.0 - smoothstep(0.79, 0.94, progress))
@@ -545,7 +559,7 @@ func _update_upright_pose(station: float, ground: Vector2, threshold: float, sid
 	# Keep the live head and cloth below the same depth limit as the body.
 	var clip := 0.0
 	if entering and (not entering_from_side or side_intake > 0.0):
-		clip = maxf(0.0, (threshold - Session.UPRIGHT_MOUTH_DEPTH - _head.position.y) / _head.scale.y)
+		clip = maxf(0.0, (threshold - PortalPose.UPRIGHT_MOUTH_DEPTH - _head.position.y) / _head.scale.y)
 	var behind := not (entering or entering_from_side) and _body._behind_portal(station, ground)
 	for material in [_head_ink, _dye]:
 		material.set_shader_parameter("portal_clip_top", clip)
@@ -556,7 +570,7 @@ func _update_upright_pose(station: float, ground: Vector2, threshold: float, sid
 	if _session.crossing_pending(true):
 		var blue := Session.cell_center(_session.blue_pool)
 		var amber := Session.cell_center(_session.amber_pool)
-		fade = Vector4(blue.x, amber.x, blue.y, Session.UPRIGHT_MOUTH_DEPTH)
+		fade = Vector4(blue.x, amber.x, blue.y, PortalPose.UPRIGHT_MOUTH_DEPTH)
 	for material in [_body_ink, _bandana_ink, _shadow_ink]:
 		material.set_shader_parameter("portal_fade", fade)
 	for material in [_body_ink, _bandana_ink]:

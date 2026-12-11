@@ -2,6 +2,7 @@ extends Node2D
 ## Non-scoring forage reactions on the floor and above the snake.
 
 const Session := preload("res://game/sluice/play/sluice_session.gd")
+const VortexDeformation := preload("res://game/sluice/presentation/sluice_vortex_deformation.gd")
 const ATLAS := preload("res://game/sluice/art/forage/sluice-forage-reactions.png")
 const CEL := Vector2(96, 96)
 const FRAMES := 8
@@ -27,6 +28,7 @@ class Reaction:
 
 
 var session: Session
+var vortex_visuals: VortexDeformation.State
 var _reactions: Array[Reaction] = []
 
 @onready var _airborne: Node2D = $Airborne
@@ -95,7 +97,7 @@ func _draw_airborne() -> void:
 
 func _draw_cel(layer: Node2D, reaction: Reaction, center: Vector2, alpha := 1.0) -> void:
 	var facing := Vector2(-1, 1) if reaction.travel.x < 0.0 else Vector2.ONE
-	var stretch := session.portal_stretch(center)
+	var stretch := VortexDeformation.stretch(session, vortex_visuals, center)
 	stretch.origin = center.round()
 	layer.draw_set_transform_matrix(stretch.scaled_local(facing))
 	var source := Rect2(Vector2(_frame(reaction), reaction.item) * CEL, CEL)

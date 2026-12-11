@@ -80,4 +80,3 @@ func _style_choice(button: Button) -> void:
 	button.add_theme_stylebox_override("hover", Style.style(Color("1c3d42"), Style.GOLD, 1))
 	button.add_theme_stylebox_override("pressed", Style.style(Color("28464a"), Style.GOLD, 2))
 	button.add_theme_stylebox_override("hover_pressed", Style.style(Color("28464a"), Style.GOLD, 2))
-	button.add_theme_stylebox_override("focus", Style.focus_style())

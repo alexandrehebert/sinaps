@@ -1,0 +1,44 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
+[ext_resource type="Resource" path="res://game/sluice/art/biomes/forest.tres" id="3"]
+[ext_resource type="Shader" path="res://game/sluice/play/sluice_floor.gdshader" id="4"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/portal-crossing-channel.png" id="5"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-portal-seal-vortex-paint.png" id="vortex_paint"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-painted-portal-crossing-shutter.png" id="shutter"]
+
+[ext_resource type="PackedScene" path="res://game/sluice/art/biomes/forest-kit-v1/portal-crossing.tscn" id="kit"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/floor.png" id="shared_floor"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_forest"]
+resource_local_to_scene = true
+shader = ExtResource("4")
+shader_parameter/has_floor_channel = true
+shader_parameter/ground_painting = ExtResource("5")
+shader_parameter/ground_painting_origin = Vector2(325, -80)
+
+[node name="FoxtrotPortalCrossing" instance=ExtResource("1")]
+extra_board_padding = Vector2i(72, 154)
+biome = ExtResource("3")
+repeatable_floor = ExtResource("shared_floor")
+vortex_surface_override = ExtResource("vortex_paint")
+metadata/intro_level = 3
+
+[node name="Floor" parent="." index="0"]
+material = SubResource("ShaderMaterial_forest")
+
+[node name="ForestScenery" parent="Board" index="0" instance=ExtResource("kit")]
+
+[node name="CourtExit" parent="Board" index="8" instance=ExtResource("2")]
+
+[node name="PaintedExit" type="Sprite2D" parent="Board"]
+position = Vector2(680, -87)
+texture = ExtResource("shutter")
+centered = false
+hframes = 12
+metadata/integrated_gate = true
+metadata/keyhole_offset = Vector2(-1, -28)

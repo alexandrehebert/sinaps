@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/foliage/birch.png" id="art"]
+
+[node name="birch" type="Node2D"]
+texture_filter = 1
+
+[node name="Artwork" type="Sprite2D" parent="."]
+position = Vector2(-161, -301)
+centered = false
+texture = ExtResource("art")

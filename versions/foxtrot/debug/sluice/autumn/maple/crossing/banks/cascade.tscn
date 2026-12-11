@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/moss_steps.png" id="moss_steps"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/cantilever.png" id="cantilever"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/moss_overhang.png" id="moss_overhang"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/broken_ramp.png" id="broken_ramp"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/sloped_bank.png" id="sloped_bank"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/low_spur.png" id="low_spur"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/current.png" id="current"]
+
+[node name="Cascade" type="Node2D"]
+texture_filter = 1
+
+[node name="Channel" type="Polygon2D" parent="."]
+texture = ExtResource("current")
+polygon = PackedVector2Array(77, 42, 99, 29, 128, 28, 152, 39, 157, 104, 141, 131, 161, 178, 150, 199, 126, 207, 96, 209, 66, 198, 57, 182, 79, 120)
+uv = PackedVector2Array(54, 18, 74, 8, 102, 7, 120, 15, 127, 80, 120, 110, 142, 160, 128, 180, 107, 190, 75, 192, 46, 182, 35, 165, 59, 98)
+
+[node name="MossSteps1" type="Sprite2D" parent="."]
+texture = ExtResource("moss_steps")
+position = Vector2(80, 38)
+scale = Vector2(0.81, 0.81)
+
+[node name="MossSteps2" type="Sprite2D" parent="."]
+texture = ExtResource("moss_steps")
+position = Vector2(151, 35)
+scale = Vector2(0.94, 0.94)
+
+[node name="Cantilever3" type="Sprite2D" parent="."]
+texture = ExtResource("cantilever")
+position = Vector2(49, 86)
+scale = Vector2(1.01, 1.01)
+
+[node name="MossOverhang4" type="Sprite2D" parent="."]
+texture = ExtResource("moss_overhang")
+position = Vector2(169, 78)
+scale = Vector2(1.08, 1.08)
+
+[node name="BrokenRamp5" type="Sprite2D" parent="."]
+texture = ExtResource("broken_ramp")
+position = Vector2(63, 113)
+scale = Vector2(0.93, 0.93)
+
+[node name="SlopedBank6" type="Sprite2D" parent="."]
+texture = ExtResource("sloped_bank")
+position = Vector2(171, 116)
+scale = Vector2(0.93, 0.93)
+
+[node name="MossOverhang7" type="Sprite2D" parent="."]
+texture = ExtResource("moss_overhang")
+position = Vector2(46, 152)
+scale = Vector2(1.09, 1.09)
+
+[node name="Cantilever8" type="Sprite2D" parent="."]
+texture = ExtResource("cantilever")
+position = Vector2(178, 151)
+scale = Vector2(1.13, 1.13)
+
+[node name="LowSpur9" type="Sprite2D" parent="."]
+texture = ExtResource("low_spur")
+position = Vector2(52, 191)
+scale = Vector2(0.98, 0.98)
+
+[node name="MossSteps10" type="Sprite2D" parent="."]
+texture = ExtResource("moss_steps")
+position = Vector2(178, 189)
+scale = Vector2(0.93, 0.93)

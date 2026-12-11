@@ -18,6 +18,14 @@ Rivers and the ravine are cropped along their banks and keep their registered
 origins. Gate surrounds sit in their own sprites above the floor. The river
 and ravine continue vertically beyond the board.
 
+The gameplay layout comes from `sluice_map_layout.gd` and the Forest
+configuration in `sluice_forest_levels.gd`. The session owns the live run. The kit
+JSON mirrors its board and gameplay anchors for authoring and adds planting
+pivots, draw roles and landmark crops. The First Bites `preview_altars` are
+illustrative placements in the existing proof. The live game samples its
+own forage cells. [Foundation checks](../../../../docs/audit/forest-map-foundation.md)
+compare the real anchors, collisions and art registrations.
+
 The [kit manifest](kit.json) records the floor sample, plant silhouettes,
 and planting pivots. The art bake trims painted dirt and cast shadows from
 between the leaves. The live scene bends the plant tips while keeping the
@@ -28,9 +36,22 @@ remain available as source references. The runnable scenes load only the
 shared floor and the placed pieces.
 
 Single-map bakes previously wrote shared floor and plant textures while
-leaving other proofs and scene offsets stale. The bake now requires `--all`:
-it renders every layout and checks for conflicting shared outputs before
-publishing any of them. A reported file replacement error triggers rollback;
+leaving other proofs and scene offsets stale. The bake requires `--all`.
+The kit manifest names the owning scene for every layout. Each scene declares
+its floor, scenery and any channel resources. The bake stages all layouts,
+checks scene-local references and native channel origins, and rejects links
+to missing staged resources or unregistered consumers in the active
+`game/` and `debug/` trees. Use literal Godot resource paths for kit art so
+the validator can find its owners. It also resolves imported kit texture UIDs
+and checks scene inheritance and instancing of the registered maps.
+
+The original First Bites overlay used to fail this guard because it instances
+the existing board. `validate_preview` recognizes only the declared diagnostic
+wrapper with an unchanged Game instance. Keep the wrapper test and the real
+`--all --check` run together. A new board, property override, extra instance,
+nested child or direct kit reference needs review. Never exempt all of Debug.
+
+A reported file replacement error triggers rollback;
 an interrupted process or a failed rollback can still require manual
 recovery. Check for existing edits to generated proofs, scenes and textures
 and preserve or integrate them before running the bake. Rebuild all maps
@@ -45,16 +66,18 @@ versions/foxtrot/.venv/bin/python versions/foxtrot/tools/art_pipeline/check_map_
 )
 ```
 
-The bake covers the JSON layouts in this kit; it does not discover arbitrary
-consumers outside that set. Review other maps and dependent art when shared
-assets change. Exercise the guard with:
+Append `--check` to `--all` to build in memory and compare the staged scenes
+and decoded artwork with the current files. That path preserves the original
+files on disk. Exercise the guard with:
 
 ```sh
 versions/foxtrot/.venv/bin/python -m unittest discover -s versions/foxtrot/tests -p 'test_forest_kit_bake.py'
 ```
 
 Changing the food, snake, portal, gate or other artwork included in populated
-proofs can also require regenerating affected proofs. Before rebuilding,
+proofs can also require regenerating affected proofs. Those inputs have
+separate source pipelines and may serve maps or biomes outside this kit.
+Before rebuilding,
 review the dependencies and existing working-tree changes; these commands
 write generated files. The check detects bake drift, not visual quality:
 review all affected compositions and live scenes as described in the

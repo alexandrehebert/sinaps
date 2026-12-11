@@ -1,0 +1,57 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" uid="uid://bph7fmuo4f0u1" path="res://game/sluice/art/biomes/volcanic-campaign-props.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stone"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 136, 92)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_accent"]
+atlas = ExtResource("1")
+region = Rect2(136, 0, 72, 54)
+filter_clip = true
+
+[node name="Scenery" type="Node2D"]
+texture_filter = 1
+modulate = Color(0.99, 0.91, 0.92, 1)
+
+[node name="WestShelterRubble" type="Sprite2D" parent="."]
+position = Vector2(98, -58)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="WestShoulderRocks" type="Sprite2D" parent="."]
+position = Vector2(290, 486)
+texture = SubResource("AtlasTexture_accent")
+
+[node name="WestLaneRubble" type="Sprite2D" parent="."]
+position = Vector2(562, 490)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="WestApproachRocks" type="Sprite2D" parent="."]
+position = Vector2(773, -38)
+texture = SubResource("AtlasTexture_accent")
+
+[node name="WestBankRubble" type="Sprite2D" parent="."]
+position = Vector2(866, 498)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="EastBankRubble" type="Sprite2D" parent="."]
+position = Vector2(1330, -60)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="EastLandingRocks" type="Sprite2D" parent="."]
+position = Vector2(1448, 479)
+texture = SubResource("AtlasTexture_accent")
+
+[node name="KeyShoulderRubble" type="Sprite2D" parent="."]
+position = Vector2(1705, 493)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="ExitShoulderRocks" type="Sprite2D" parent="."]
+position = Vector2(1980, -39)
+texture = SubResource("AtlasTexture_accent")
+
+[node name="EastEdgeRubble" type="Sprite2D" parent="."]
+position = Vector2(2305, 251)
+texture = SubResource("AtlasTexture_stone")

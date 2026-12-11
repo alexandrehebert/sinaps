@@ -1,0 +1,26 @@
+uniform vec2 autumn_size = vec2(0.0);
+uniform vec2 soil_tiles[4];
+vec2 soil_uv(vec2 pixel) {
+	vec2 p = mod(floor(pixel), 512.0);
+	ivec2 quadrant = ivec2(p / 256.0);
+	vec2 origin = soil_tiles[quadrant.x + 2 * quadrant.y];
+	return (origin + mod(p, 256.0) + 0.5) / vec2(textureSize(ground_painting, 0));
+}
+// Sample in board pixels before altar, portal, arrow and exit illumination.
+uniform float autumn_clock = -1.0;
+vec3 autumn_clouds(vec3 soil, vec2 ground) {
+	if (autumn_clock < 0.0) {
+		return soil;
+	}
+	// Two irregular cloud banks cross the dark soil. Keep highlights warm
+	// in the moving gaps and leave gameplay cues and the threshold clear.
+	vec2 p = ground - vec2(86.0, 16.0) * autumn_clock;
+	float front = cos(p.x * 0.008 + p.y * 0.003 + sin(p.y * 0.015) * 0.78);
+	float broken = sin(p.y * 0.014 - p.x * 0.006) * 0.52
+		+ cos(p.x * 0.023 + p.y * 0.017) * 0.28
+		+ sin(p.y * 0.038 - p.x * 0.016) * 0.12;
+	float cover = smoothstep(-0.20, 0.72, front + broken);
+	float clear_sill = smoothstep(82.0, 151.0, length(ground - exit_light_center));
+	vec3 light = mix(vec3(1.07, 1.055, 1.035), vec3(0.68, 0.72, 0.79), cover * 0.85);
+	return soil * mix(vec3(1.0), light, clear_sill);
+}

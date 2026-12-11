@@ -1,0 +1,26 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+SCRIPT ERROR: Parse Error: Cannot infer the type of "original_session" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:90)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "frozen_head" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:99)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "frozen_idle" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:100)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "frozen_mist" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:101)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "paused_station" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:113)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "vertical" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:206)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "b" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:252)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "current_session" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:346)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "apertures" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:349)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "current_session" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:368)
+SCRIPT ERROR: Parse Error: Cannot infer the type of "shade" variable because the value doesn't have a set type.
+          at: GDScript::reload (res://tests/check_forest_greybox.gd:372)
+ERROR: Failed to load script "res://tests/check_forest_greybox.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript.cpp:2907)

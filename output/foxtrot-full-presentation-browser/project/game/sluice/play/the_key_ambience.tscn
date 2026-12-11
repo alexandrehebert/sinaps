@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/the_key_ambience.gd" id="1"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-cloud-shadow.png" id="2"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-sand-squall.png" id="3"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-dust-devil.png" id="4"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-storm-bank.png" id="5"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-storm-crossing-veil.png" id="6"]
+
+[sub_resource type="Shader" id="Shader_storm_veil"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+uniform vec2 face_in_veil;
+uniform vec2 veil_origin;
+
+void fragment() {
+	vec2 pixel = UV / TEXTURE_PIXEL_SIZE;
+	vec2 world = pixel + veil_origin;
+	float face = mix(0.48, 1.0, smoothstep(12.0, 51.0, length(pixel - face_in_veil)));
+	float key = mix(0.12, 1.0, smoothstep(23.0, 65.0, length(world - vec2(341.0, 341.0))));
+	float gate = mix(0.12, 1.0, smoothstep(45.0, 103.0, length(world - vec2(279.0, -45.0))));
+	COLOR.a *= min(face, min(key, gate));
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_storm_veil"]
+resource_local_to_scene = true
+shader = SubResource("Shader_storm_veil")
+
+[node name="TheKeyAmbience" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="CloudShadow" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+centered = false
+
+[node name="WestGust" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+centered = false
+
+[node name="EastGust" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+centered = false
+
+[node name="SouthGust" type="Sprite2D" parent="."]
+texture = ExtResource("3")
+centered = false
+
+[node name="DustDevil" type="Sprite2D" parent="."]
+texture = ExtResource("4")
+centered = false
+hframes = 12
+
+[node name="UpperBank" type="Sprite2D" parent="."]
+texture = ExtResource("5")
+centered = false
+
+[node name="LowerBank" type="Sprite2D" parent="."]
+texture = ExtResource("5")
+flip_h = true
+centered = false
+
+[node name="StormVeil" type="Sprite2D" parent="."]
+z_index = 1
+material = SubResource("ShaderMaterial_storm_veil")
+texture = ExtResource("6")
+centered = false
+
+[node name="CloseGrit" type="Node2D" parent="StormVeil"]

@@ -1,0 +1,16 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+OpenGL API OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium)) - Compatibility - Using Device: WebKit - WebKit WebGL
+Build configuration: Emscripten 4.0.20, single-threaded, no GDExtension support.
+Joystick hint over parapet: 3110 ring and 373 caption pixels.
+Food at stairwell lintel: 703 covered, 1649 visible, 0 incorrect pixels.
+Food at stairwell lintel (1418, 876): 703 covered, 1649 visible, 0 incorrect pixels.
+Food at stairwell lintel (980, 1116): 703 covered, 1649 visible, 0 incorrect pixels.
+Snake behind south parapet (0): 35 covered, 7352 visible, 0 incorrect pixels.
+Snake behind south parapet (1): 153 covered, 7318 visible, 0 incorrect pixels.
+Snake behind south parapet (2): 381 covered, 7258 visible, 0 incorrect pixels.
+Snake behind south parapet (3): 520 covered, 7527 visible, 0 incorrect pixels.
+Charlie passing the western pillar: 334 snake pixels over the pillar face.
+Charlie passing the eastern pillar: 809 snake pixels over the pillar face.
+Charlie passing the east end of the lintel: 610 snake pixels over the pillar face.
+Charlie behind the lintel: 519 covered, 3845 visible, 0 incorrect pixels.
+PASS: Jade Galleries foreground covers snake and food overlaps at native scale.

@@ -2,6 +2,10 @@ extends "res://game/sluice/presentation/body/snake_body_mesh.gd"
 ## Uses the player's recorded path as the rail for the shared snake mesh.
 
 const Session := preload("res://game/sluice/play/sluice_session.gd")
+const RunPose := preload("res://game/sluice/presentation/sluice_run_pose.gd")
+const PortalPose := preload("res://game/sluice/presentation/sluice_portal_pose.gd")
+const VortexDeformation := preload("res://game/sluice/presentation/sluice_vortex_deformation.gd")
+const VortexRailPose := preload("res://game/sluice/presentation/body/sluice_vortex_rail_pose.gd")
 const FORAGE_HALF_SPAN := Session.CELL_SIZE * 0.65
 const FORAGE_HALF_OUTSET := 6.0
 const BEND_LOOK_DISTANCE := 18.0
@@ -17,6 +21,7 @@ const PLATE_SLOPE_SIZE := Vector2(20.0, 16.0)
 const PLATE_RISE := 8.0
 
 var session: Session
+var vortex_visuals: VortexDeformation.State
 var low_power := false
 var _head_station := 0.0
 var _floor_crossing := false
@@ -92,20 +97,23 @@ func _travel_distance(_progress: float) -> float:
 
 
 func _rail_point(station: float) -> Vector2:
-	var point := session.point_at(station, _floor_rail_distortion)
+	var point := VortexRailPose.point_at(session, station, vortex_visuals.raised) \
+		if _floor_rail_distortion else session.point_at(station)
 	if _floor_crossing:
 		point += portal_tether_offset(station)
 	if _door_exit:
-		point += Vector2.UP * Session.DOOR_PULL_PIXELS * session.door_stretch_at(station)
+		point += Vector2.UP * RunPose.DOOR_PULL_PIXELS * RunPose.door_stretch_at(session, station)
 	return point
 
 
 func _section_pull(anchor: Vector2) -> Vector2:
-	return session.portal_flank_pull(anchor)
+	return VortexDeformation.flank_pull(session, vortex_visuals, anchor)
 
 func _rail_tangent(station: float) -> Vector2:
-	var direction := session.direction_at(station, _floor_rail_distortion)
-	return direction.normalized() if session.has_floor_vortices and not _floor_rail_distortion else direction
+	if _floor_rail_distortion:
+		return VortexRailPose.direction_at(session, station, vortex_visuals.raised)
+	var direction := session.direction_at(station)
+	return direction.normalized() if session.has_floor_vortices else direction
 
 
 func _rail_break_between(from: float, to: float) -> bool:
@@ -119,21 +127,21 @@ func _rail_width_scale(station: float) -> float:
 		var blue := Session.cell_center(session.blue_pool)
 		var amber := Session.cell_center(session.amber_pool)
 		var across := minf(absf(point.x - blue.x), absf(point.x - amber.x))
-		upright_width -= 0.30 * Session.upright_pull(point.y - blue.y) * (1.0 - smoothstep(12.0, 26.0, across))
+		upright_width -= 0.30 * PortalPose.upright_pull(point.y - blue.y) * (1.0 - smoothstep(12.0, 26.0, across))
 	# Thin the painted strip as it wraps the center, then taper into the throat.
 	var portal_width := 1.0
 	if _floor_crossing:
 		var distance := session.portal_distance_at(station)
 		var sink := 1.0 - smoothstep(0.0, Session.CELL_SIZE * 0.5, absf(distance))
-		var body_pull := session.portal_body_pull(station, distance)
+		var body_pull := PortalPose.body_pull(session, station, distance)
 		portal_width -= 0.50 * body_pull + 0.38 * sqrt(sink)
-	var door_width := lerpf(1.0, 0.36, session.door_stretch_at(station)) if _door_exit else 1.0
+	var door_width := lerpf(1.0, 0.36, RunPose.door_stretch_at(session, station)) if _door_exit else 1.0
 	return upright_width * portal_width * door_width
 
 
 func portal_tether_offset(station: float) -> Vector2:
 	var distance := session.portal_distance_at(station)
-	var pull := session.portal_body_pull(station, distance)
+	var pull := PortalPose.body_pull(session, station, distance)
 	if is_zero_approx(pull):
 		return Vector2.ZERO
 	# Tension stretches the trailing paint outside the tight part of the coil.
@@ -142,20 +150,20 @@ func portal_tether_offset(station: float) -> Vector2:
 
 
 func _rail_opacity(station: float) -> float:
-	var portal_opacity := Session.portal_opacity(session.portal_sink_at(station)) if _floor_crossing else 1.0
-	var door_opacity := session.door_opacity_at(station) if _door_exit else 1.0
+	var portal_opacity := PortalPose.opacity(session.portal_sink_at(station)) if _floor_crossing else 1.0
+	var door_opacity := RunPose.door_opacity_at(session, station) if _door_exit else 1.0
 	return portal_opacity * door_opacity
 
 
 func _rail_floor_y(station: float) -> float:
-	return session.upright_floor(station)
+	return PortalPose.upright_floor(session, station)
 
 
 func surface_lift_at(point: Vector2) -> float:
 	var lift := 0.0
 	for cell: Vector2i in session.forage_altars:
 		lift = maxf(lift, _tread_lift(point - Session.cell_center(cell),
-			ALTAR_TREAD_HALF_SIZE, ALTAR_SLOPE_SIZE, Session.FORAGE_ALTAR_RISE))
+			ALTAR_TREAD_HALF_SIZE, ALTAR_SLOPE_SIZE, RunPose.FORAGE_ALTAR_RISE))
 	# Pressing a plate changes its inset while the stone collar still supports Charlie.
 	for cell in session.pressure_plates:
 		lift = maxf(lift, _tread_lift(point - Session.cell_center(cell),
@@ -170,4 +178,4 @@ static func _tread_lift(offset: Vector2, tread: Vector2, slope_size: Vector2, ri
 
 func _behind_portal(station: float, point: Vector2) -> bool:
 	return session.upright_portals and point.y < Session.cell_center(session.blue_pool).y \
-		and not is_finite(session.upright_floor(station))
+		and not is_finite(PortalPose.upright_floor(session, station))

@@ -16,3 +16,7 @@ static func fraction_at(elapsed: float, mode: Mode) -> float:
 			return 0.0
 		_:
 			return elapsed
+
+
+static func slow_entry_fraction_at(elapsed: float) -> float:
+	return elapsed - 0.5 * sin(TAU * elapsed) / TAU

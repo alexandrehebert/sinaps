@@ -33,9 +33,15 @@ func _run() -> void:
 	quit(int(_failed))
 
 
+func _check_menu_focus() -> void:
+	for button: Button in current_scene.find_children("*", "Button", true, false):
+		_check(button.get_theme_stylebox("focus") is StyleBoxEmpty, "%s must have no focus outline." % button.name)
+
+
 func _check_landing() -> void:
 	change_scene_to_file(Flow.LANDING)
 	await scene_changed
+	_check_menu_focus()
 	var portrait := current_scene.get_node("%Portrait") as TextureRect
 	var choices := current_scene.get_node("%Choices") as HBoxContainer
 	var first := choices.get_child(0) as Button
@@ -51,8 +57,15 @@ func _check_landing() -> void:
 		_check(expected != null and expected.get_size() == Vector2(976, 704), "Incorrect selector art dimensions.")
 	(current_scene.get_node("%Next") as Button).pressed.emit()
 	await scene_changed
+	_check_menu_focus()
 	_check(current_scene.scene_file_path == Flow.LEVEL_SELECT
 		and Bandanas.current_index(self) == Bandanas.COLORS.size() - 1, "Next must carry the selected snake forward.")
+	for choice: Button in current_scene.get_node("%Levels").get_children():
+		var normal := choice.get_theme_stylebox("normal")
+		for state in ["hover", "pressed", "hover_pressed"]:
+			var box := choice.get_theme_stylebox(state)
+			_check(box.get_offset() == normal.get_offset() and box.get_minimum_size() == normal.get_minimum_size(),
+				"%s must keep its text in place when %s." % [choice.name, state])
 
 
 func _check_level(index: int, level: String) -> void:

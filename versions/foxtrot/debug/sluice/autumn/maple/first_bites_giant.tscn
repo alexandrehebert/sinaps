@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/giant_collar.png" id="giant_collar"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/giant_west.png" id="giant_west"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/giant_east.png" id="giant_east"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_tree.png" id="shade_tree"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_garnet.png" id="crown_garnet"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_crimson.png" id="crown_crimson"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_copper.png" id="crown_copper"]
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/foliage.gd" id="wind"]
+
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/scarlet.tscn" id="leaf"]
+
+[node name="GiantMaple" type="Node2D"]
+
+[node name="WestShade" type="Sprite2D" parent="."]
+texture = ExtResource("shade_tree")
+position = Vector2(-257, -14)
+
+[node name="EastShade" type="Sprite2D" parent="."]
+texture = ExtResource("shade_tree")
+position = Vector2(220, -16)
+
+[node name="Collar" type="Sprite2D" parent="."]
+texture = ExtResource("giant_collar")
+position = Vector2(-299, -280)
+centered = false
+
+[node name="WestRoots" type="Sprite2D" parent="."]
+texture = ExtResource("giant_west")
+position = Vector2(-469, -157)
+centered = false
+
+[node name="EastRoots" type="Sprite2D" parent="."]
+texture = ExtResource("giant_east")
+position = Vector2(125, -162)
+centered = false
+
+[node name="WestCrown" type="Sprite2D" parent="."]
+texture = ExtResource("crown_garnet")
+position = Vector2(-210, -259)
+script = ExtResource("wind")
+reach = 2.0
+
+[node name="EastCrown" type="Sprite2D" parent="."]
+texture = ExtResource("crown_crimson")
+position = Vector2(223, -261)
+script = ExtResource("wind")
+reach = 2.0
+
+[node name="TopCrown" type="Sprite2D" parent="."]
+texture = ExtResource("crown_copper")
+position = Vector2(0, -329)
+script = ExtResource("wind")
+reach = 2.0
+
+[node name="EastLeaf" parent="." instance=ExtResource("leaf")]
+position = Vector2(259, -82)
+scale = Vector2(1.17, 1.17)
+
+[node name="WestLeaf" parent="." instance=ExtResource("leaf")]
+position = Vector2(-253, -51)
+rotation = -0.45

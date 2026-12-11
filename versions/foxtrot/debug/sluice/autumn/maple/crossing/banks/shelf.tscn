@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/sloped_bank.png" id="sloped_bank"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/flagstones.png" id="flagstones"]
+
+[node name="Shelf" type="Node2D"]
+texture_filter = 1
+
+[node name="SlopedBank1" type="Sprite2D" parent="."]
+texture = ExtResource("sloped_bank")
+position = Vector2(1, -6)
+
+[node name="Flagstones2" type="Sprite2D" parent="."]
+texture = ExtResource("flagstones")
+position = Vector2(6, 19)
+scale = Vector2(0.62, 0.62)

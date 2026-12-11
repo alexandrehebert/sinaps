@@ -2,6 +2,7 @@ extends Node2D
 ## Floor dust follows tail travel. Collision accents draw over the loss fade.
 
 const Session := preload("res://game/sluice/play/sluice_session.gd")
+const VortexDeformation := preload("res://game/sluice/presentation/sluice_vortex_deformation.gd")
 const DUST_SPACING := 16.0
 const DUST_SECONDS := 0.30
 const DUST_LIGHT := Color("bd9364")
@@ -27,6 +28,7 @@ class Puff:
 
 
 var session: Session
+var vortex_visuals: VortexDeformation.State
 var _puffs: Array[Puff] = []
 var _dust_distance := 0.0
 var _dust_side := 1.0
@@ -95,7 +97,7 @@ func _draw() -> void:
 		var t := puff.age / DUST_SECONDS
 		var alpha := (1.0 - smoothstep(0.15, 1.0, t)) * 0.64
 		var point := (puff.origin + puff.drift * puff.age).round()
-		draw_set_transform_matrix(session.portal_stretch_about(point))
+		draw_set_transform_matrix(VortexDeformation.stretch_about(session, vortex_visuals, point))
 		var spread := floorf(t * 4.0)
 		draw_rect(Rect2(point + Vector2(-4 - spread, 0), Vector2(8 + spread * 2, 3)),
 			Color(DUST_SHADE, alpha))
@@ -108,7 +110,7 @@ func _draw() -> void:
 func _draw_impact() -> void:
 	if _impact_age >= _impact_seconds:
 		return
-	_impact_layer.draw_set_transform_matrix(session.portal_stretch_about(_impact_center))
+	_impact_layer.draw_set_transform_matrix(VortexDeformation.stretch_about(session, vortex_visuals, _impact_center))
 	var t := _impact_age / _impact_seconds
 	var travel := 1.0 - (1.0 - t) * (1.0 - t)
 	var alpha := 1.0 - smoothstep(0.35, 1.0, t)

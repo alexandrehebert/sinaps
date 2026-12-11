@@ -76,6 +76,8 @@ func _run() -> void:
 	_check(session.cells[0] == Vector2i(2, 4), "A committed bend must finish before the next turn.")
 
 	_check_wall_steering(game)
+	_check_portal_redirect_window()
+	_check_slow_entry_preview(game)
 
 	if not _failed:
 		print("PASS: Foxtrot Game keyboard steering corrections and late wall turns.")
@@ -132,6 +134,102 @@ func _check_wall_steering(game: Game) -> void:
 	game.step(STEP * 0.5)
 	_check(session.phase == Session.Phase.RUNNING and session.cells[0] == Vector2i(6, 7),
 		"An invalid attempt must leave time for the open turn at a corner.")
+
+
+func _check_portal_redirect_window() -> void:
+	for sample in [0.49, 0.55, 0.60]:
+		var session := Session.new(false, false, false, false, false, Session.IntroLevel.PORTAL)
+		session.steer(Vector2i.RIGHT)
+		session.advance(STEP * 2.0)
+		session.advance(STEP * 0.01)
+		var crossing := session._rail.back() as Session.PortalRail
+		if crossing == null:
+			_check(false, "The portal redirect fixture must enter the floor crossing.")
+			continue
+		session._segment_progress = sample
+		session.steer(Vector2i.UP)
+		var expected := Vector2.UP if sample < 0.60 else Vector2.RIGHT
+		_check(crossing._exit == expected,
+			"Portal steering keeps its existing dive and resurfacing window at %s." % sample)
+
+
+func _check_slow_entry_preview(game: Game) -> void:
+	var session := game.session
+	_check(not session.slow_entry_preview and not session.disable_wall_escape,
+		"The player game retains original movement and wall steering by default.")
+	var epsilon := 0.001
+	var entry_speed: float = Session.Motion.slow_entry_fraction_at(epsilon) / epsilon
+	var exit_speed: float = (1.0 - Session.Motion.slow_entry_fraction_at(1.0 - epsilon)) / epsilon
+	_check(is_equal_approx(Session.Motion.slow_entry_fraction_at(1.0), 1.0)
+		and absf(entry_speed - 0.5) < 0.001 and absf(exit_speed - entry_speed) < 0.001,
+		"Slow-entry cells must finish on time with matching entry and exit speeds.")
+	session.slow_entry_preview = true
+	session.disable_wall_escape = true
+	for elapsed_seconds in [0.130, 0.132]:
+		_press(KEY_R)
+		session.fruit = Session.NO_FRUIT
+		_press(KEY_RIGHT)
+		game.step(elapsed_seconds)
+		var station := session.head_station()
+		var head := session.point_at(station)
+		var tail := session.tail_station()
+		_press(KEY_DOWN)
+		_check(session.point_at(station).is_equal_approx(head) and session.tail_station() == tail,
+			"Steering must not jump the head or tail.")
+		game.step(STEP - elapsed_seconds)
+		var expected := Vector2i(3, 6) if elapsed_seconds < 0.131 else Vector2i(4, 5)
+		_check(session.cells[0] == expected,
+			"The slow-entry turn window must end between 130 and 132 ms.")
+
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 0.75)
+	var before := session.head_station()
+	session.slow_entry_preview = false
+	game.step(STEP * 0.05)
+	_check(session.head_station() > before
+		and is_equal_approx(session.segment_progress, Session.Motion.slow_entry_fraction_at(0.8)),
+		"Switching modes mid-cell must finish the current glide without jumping.")
+	game.step(STEP * 0.45)
+	_check(is_equal_approx(session.segment_progress, Session.Motion.fraction_at(0.25, Session.Motion.Mode.QUICK)),
+		"The new glide must begin at the next cell.")
+
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 0.5)
+	before = session.head_station()
+	session.slow_entry_preview = true
+	game.step(STEP * 0.05)
+	_check(session.head_station() > before
+		and is_equal_approx(session.segment_progress, Session.Motion.fraction_at(0.55, Session.Motion.Mode.QUICK)),
+		"Switching to slow-entry mid-cell must not move the head backward.")
+	game.step(STEP * 0.70)
+	_check(is_equal_approx(session.segment_progress, Session.Motion.slow_entry_fraction_at(0.25)),
+		"Slow-entry glide must begin at the next cell.")
+
+	session.slow_entry_preview = true
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 4.4)
+	_press(KEY_UP)
+	_check(session.next_heading == Vector2i.RIGHT and not (session._rail.back() is Session.WallTurnRail),
+		"The slow-entry preview must not use the late wall escape.")
+	game.step(STEP * 0.6)
+	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.WALL,
+		"Missing the normal turn window at a wall must cause a collision.")
+	session.slow_entry_preview = false
+	_press(KEY_R)
+	session.fruit = Session.NO_FRUIT
+	_press(KEY_RIGHT)
+	game.step(STEP * 4.5)
+	_press(KEY_UP)
+	game.step(STEP * 0.5)
+	_check(session.phase == Session.Phase.LOST and session.collision == Session.Collision.WALL,
+		"The wall escape must stay disabled when the original glide is selected.")
+	session.disable_wall_escape = false
 
 
 func _press(code: Key) -> void:

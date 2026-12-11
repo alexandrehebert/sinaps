@@ -1,0 +1,839 @@
+{
+	"assets": {
+		"contact": {
+			"pivot": [
+				75,
+				17
+			],
+			"size": [
+				150,
+				34
+			]
+		},
+		"copper-maple": {
+			"pivot": [
+				155,
+				255
+			],
+			"size": [
+				310,
+				287
+			]
+		},
+		"door-left": {
+			"pivot": [
+				47,
+				102
+			],
+			"size": [
+				47,
+				102
+			]
+		},
+		"door-right": {
+			"pivot": [
+				0,
+				102
+			],
+			"size": [
+				47,
+				102
+			]
+		},
+		"earth": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				1440,
+				1078
+			]
+		},
+		"fern": {
+			"pivot": [
+				65,
+				70
+			],
+			"size": [
+				130,
+				79
+			]
+		},
+		"first_bites-east": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				256,
+				1122
+			]
+		},
+		"first_bites-east-crown-0": {
+			"pivot": [
+				97,
+				224
+			],
+			"size": [
+				195,
+				224
+			]
+		},
+		"first_bites-east-crown-1": {
+			"pivot": [
+				100,
+				210
+			],
+			"size": [
+				200,
+				210
+			]
+		},
+		"first_bites-east-crown-2": {
+			"pivot": [
+				104,
+				164
+			],
+			"size": [
+				209,
+				164
+			]
+		},
+		"first_bites-north": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				1402,
+				300
+			]
+		},
+		"first_bites-north-crown-0": {
+			"pivot": [
+				132,
+				105
+			],
+			"size": [
+				265,
+				105
+			]
+		},
+		"first_bites-north-crown-1": {
+			"pivot": [
+				132,
+				110
+			],
+			"size": [
+				264,
+				110
+			]
+		},
+		"first_bites-south": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				1402,
+				310
+			]
+		},
+		"first_bites-south-crown-0": {
+			"pivot": [
+				200,
+				194
+			],
+			"size": [
+				400,
+				194
+			]
+		},
+		"first_bites-south-crown-1": {
+			"pivot": [
+				184,
+				155
+			],
+			"size": [
+				369,
+				155
+			]
+		},
+		"first_bites-south-crown-2": {
+			"pivot": [
+				121,
+				176
+			],
+			"size": [
+				243,
+				176
+			]
+		},
+		"first_bites-west": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				258,
+				1122
+			]
+		},
+		"first_bites-west-crown-0": {
+			"pivot": [
+				106,
+				258
+			],
+			"size": [
+				213,
+				258
+			]
+		},
+		"first_bites-west-crown-1": {
+			"pivot": [
+				94,
+				200
+			],
+			"size": [
+				188,
+				200
+			]
+		},
+		"gold-leaf": {
+			"pivot": [
+				7,
+				5
+			],
+			"size": [
+				14,
+				11
+			]
+		},
+		"gold-leaves": {
+			"pivot": [
+				29,
+				30
+			],
+			"size": [
+				58,
+				34
+			]
+		},
+		"grass": {
+			"pivot": [
+				41,
+				53
+			],
+			"size": [
+				82,
+				59
+			]
+		},
+		"housing": {
+			"pivot": [
+				171,
+				190
+			],
+			"size": [
+				341,
+				222
+			]
+		},
+		"portal_crossing-east": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				256,
+				1024
+			]
+		},
+		"portal_crossing-east-crown-0": {
+			"pivot": [
+				82,
+				179
+			],
+			"size": [
+				165,
+				179
+			]
+		},
+		"portal_crossing-east-crown-1": {
+			"pivot": [
+				105,
+				209
+			],
+			"size": [
+				211,
+				209
+			]
+		},
+		"portal_crossing-north": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				1536,
+				300
+			]
+		},
+		"portal_crossing-north-crown-0": {
+			"pivot": [
+				163,
+				116
+			],
+			"size": [
+				326,
+				116
+			]
+		},
+		"portal_crossing-north-crown-1": {
+			"pivot": [
+				120,
+				126
+			],
+			"size": [
+				240,
+				126
+			]
+		},
+		"portal_crossing-south": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				1536,
+				269
+			]
+		},
+		"portal_crossing-south-crown-0": {
+			"pivot": [
+				194,
+				189
+			],
+			"size": [
+				389,
+				189
+			]
+		},
+		"portal_crossing-south-crown-1": {
+			"pivot": [
+				126,
+				120
+			],
+			"size": [
+				253,
+				120
+			]
+		},
+		"portal_crossing-south-crown-2": {
+			"pivot": [
+				138,
+				175
+			],
+			"size": [
+				276,
+				175
+			]
+		},
+		"portal_crossing-west": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				258,
+				1024
+			]
+		},
+		"portal_crossing-west-crown-0": {
+			"pivot": [
+				90,
+				201
+			],
+			"size": [
+				180,
+				201
+			]
+		},
+		"portal_crossing-west-crown-1": {
+			"pivot": [
+				77,
+				169
+			],
+			"size": [
+				155,
+				169
+			]
+		},
+		"red-leaf": {
+			"pivot": [
+				7,
+				5
+			],
+			"size": [
+				14,
+				10
+			]
+		},
+		"red-leaves": {
+			"pivot": [
+				36,
+				43
+			],
+			"size": [
+				72,
+				48
+			]
+		},
+		"riverbank": {
+			"pivot": [
+				0,
+				0
+			],
+			"size": [
+				348,
+				1024
+			]
+		},
+		"scarlet-maple": {
+			"pivot": [
+				146,
+				239
+			],
+			"size": [
+				292,
+				268
+			]
+		},
+		"spruce": {
+			"pivot": [
+				105,
+				215
+			],
+			"size": [
+				211,
+				242
+			]
+		},
+		"stone": {
+			"pivot": [
+				66,
+				81
+			],
+			"size": [
+				132,
+				91
+			]
+		},
+		"sumac": {
+			"pivot": [
+				82,
+				79
+			],
+			"size": [
+				165,
+				89
+			]
+		}
+	},
+	"maps": {
+		"first_bites": {
+			"canvas": [
+				1360,
+				1078
+			],
+			"door_layers": [
+				"door-left",
+				"door-right"
+			],
+			"layers": [
+				[
+					"earth",
+					0,
+					0
+				],
+				[
+					"first_bites-west",
+					-21,
+					-22
+				],
+				[
+					"first_bites-west-crown-0",
+					85,
+					323
+				],
+				[
+					"first_bites-west-crown-1",
+					73,
+					605
+				],
+				[
+					"first_bites-east",
+					1125,
+					-22
+				],
+				[
+					"first_bites-east-crown-0",
+					1283,
+					332
+				],
+				[
+					"first_bites-east-crown-1",
+					1281,
+					656
+				],
+				[
+					"first_bites-east-crown-2",
+					1276,
+					820
+				],
+				[
+					"first_bites-south",
+					-21,
+					790
+				],
+				[
+					"first_bites-south-crown-0",
+					655,
+					995
+				],
+				[
+					"first_bites-south-crown-1",
+					953,
+					1100
+				],
+				[
+					"first_bites-south-crown-2",
+					345,
+					1100
+				],
+				[
+					"first_bites-north",
+					-21,
+					-22
+				],
+				[
+					"first_bites-north-crown-0",
+					365,
+					83
+				],
+				[
+					"first_bites-north-crown-1",
+					981,
+					88
+				],
+				[
+					"scarlet-maple",
+					612,
+					162
+				],
+				[
+					"copper-maple",
+					778,
+					176
+				],
+				[
+					"contact",
+					680,
+					258
+				],
+				[
+					"housing",
+					680,
+					260
+				],
+				[
+					"contact",
+					26,
+					196
+				],
+				[
+					"spruce",
+					26,
+					196
+				],
+				[
+					"contact",
+					505,
+					230
+				],
+				[
+					"stone",
+					505,
+					230
+				],
+				[
+					"contact",
+					813,
+					254
+				],
+				[
+					"fern",
+					813,
+					254
+				],
+				[
+					"contact",
+					567,
+					249
+				],
+				[
+					"grass",
+					567,
+					249
+				],
+				[
+					"gold-leaves",
+					358,
+					279
+				],
+				[
+					"red-leaves",
+					857,
+					279
+				],
+				[
+					"contact",
+					1190,
+					930
+				],
+				[
+					"sumac",
+					1190,
+					930
+				],
+				[
+					"contact",
+					225,
+					887
+				],
+				[
+					"fern",
+					225,
+					887
+				],
+				[
+					"gold-leaves",
+					1025,
+					845
+				]
+			],
+			"origin": [
+				277,
+				260
+			],
+			"sill": [
+				680,
+				260
+			],
+			"source_translation": [
+				-21,
+				-22
+			]
+		},
+		"portal_crossing": {
+			"canvas": [
+				1440,
+				954
+			],
+			"door_layers": [
+				"door-left",
+				"door-right"
+			],
+			"layers": [
+				[
+					"earth",
+					0,
+					0
+				],
+				[
+					"portal_crossing-west",
+					-58,
+					-34
+				],
+				[
+					"portal_crossing-west-crown-0",
+					32,
+					267
+				],
+				[
+					"portal_crossing-west-crown-1",
+					19,
+					584
+				],
+				[
+					"portal_crossing-east",
+					1222,
+					-34
+				],
+				[
+					"portal_crossing-east-crown-0",
+					1395,
+					311
+				],
+				[
+					"portal_crossing-east-crown-1",
+					1372,
+					637
+				],
+				[
+					"portal_crossing-south",
+					-58,
+					721
+				],
+				[
+					"portal_crossing-south-crown-0",
+					343,
+					990
+				],
+				[
+					"portal_crossing-south-crown-1",
+					905,
+					917
+				],
+				[
+					"portal_crossing-south-crown-2",
+					1340,
+					990
+				],
+				[
+					"portal_crossing-north",
+					-58,
+					-34
+				],
+				[
+					"portal_crossing-north-crown-0",
+					362,
+					82
+				],
+				[
+					"portal_crossing-north-crown-1",
+					1224,
+					92
+				],
+				[
+					"riverbank",
+					527,
+					-34
+				],
+				[
+					"scarlet-maple",
+					900,
+					162
+				],
+				[
+					"copper-maple",
+					1066,
+					176
+				],
+				[
+					"contact",
+					968,
+					258
+				],
+				[
+					"housing",
+					968,
+					260
+				],
+				[
+					"contact",
+					1352,
+					306
+				],
+				[
+					"spruce",
+					1352,
+					306
+				],
+				[
+					"contact",
+					1112,
+					232
+				],
+				[
+					"stone",
+					1112,
+					232
+				],
+				[
+					"contact",
+					1092,
+					263
+				],
+				[
+					"grass",
+					1092,
+					263
+				],
+				[
+					"contact",
+					852,
+					254
+				],
+				[
+					"fern",
+					852,
+					254
+				],
+				[
+					"gold-leaves",
+					400,
+					237
+				],
+				[
+					"red-leaves",
+					1002,
+					737
+				],
+				[
+					"contact",
+					202,
+					799
+				],
+				[
+					"sumac",
+					202,
+					799
+				],
+				[
+					"contact",
+					814,
+					762
+				],
+				[
+					"fern",
+					814,
+					762
+				],
+				[
+					"contact",
+					491,
+					744
+				],
+				[
+					"grass",
+					491,
+					744
+				]
+			],
+			"origin": [
+				255,
+				260
+			],
+			"sill": [
+				968,
+				260
+			],
+			"source_translation": [
+				-58,
+				-34
+			]
+		}
+	}
+}

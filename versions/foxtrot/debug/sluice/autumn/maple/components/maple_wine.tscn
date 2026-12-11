@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_tree.png" id="shade_tree"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/trunk_lean.png" id="trunk_lean"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_crimson.png" id="crown_crimson"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_garnet.png" id="crown_garnet"]
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/foliage.gd" id="s_foliage"]
+
+[node name="MapleWine" type="Node2D"]
+
+[node name="Contact" type="Sprite2D" parent="."]
+texture = ExtResource("shade_tree")
+position = Vector2(12, -9)
+
+[node name="Trunk" type="Sprite2D" parent="."]
+texture = ExtResource("trunk_lean")
+position = Vector2(0, -98)
+
+[node name="LowerCrown" type="Sprite2D" parent="."]
+texture = ExtResource("crown_garnet")
+position = Vector2(-7, -136)
+script = ExtResource("s_foliage")
+reach = 2.0
+
+[node name="UpperCrown" type="Sprite2D" parent="."]
+texture = ExtResource("crown_crimson")
+position = Vector2(58, -199)
+script = ExtResource("s_foliage")
+reach = 4.0
+

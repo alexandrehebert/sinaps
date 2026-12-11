@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/masonry.png" id="masonry"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_prop.png" id="shade_prop"]
+
+[node name="Masonry" type="Node2D"]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, -3)
+texture = ExtResource("shade_prop")
+
+[node name="Body" type="Sprite2D" parent="."]
+position = Vector2(0, -56.5)
+texture = ExtResource("masonry")

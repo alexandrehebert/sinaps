@@ -14,19 +14,10 @@ from prepare_first_bites_expanded import SOURCE as FOREST, render_ground as rend
 from prepare_first_bites_foliage import FOLIAGE_SCENE, foliage_atlases, foliage_scene, ground_with_depth
 from prepare_forest_exterior import MAPS as FOREST_EXTERIORS, join_painting
 from prepare_forest_campaign import MAPS as FOREST_MAPS, SOURCES as FOREST_CAMPAIGN, compose_populated, ground_for, plate_atlas
-from prepare_forest_kit import LIBRARY, SOURCE as FOREST_KIT, build as build_forest_kit, floor_tile, landmarks, read_layout, scenery_scene
+from prepare_forest_kit import check_outputs, validated_outputs
 from prepare_painted_forest_campaign import bake as bake_painted_forest
 from prepare_playable_boundary_paint import CAMPAIGN, RUNTIME, render_campaign, render_courts
 from prepare_urban_drainworks import SOURCE as DRAINWORKS, portal_drain_art
-
-FOREST_SCENES = {
-    "first-bites": "sluice_first_bites",
-    "the-key": "sluice_key_level",
-    "portal-crossing": "sluice_portal_crossing",
-    "vortex-riff": "sluice_vortex_pass",
-    "threefold-gate": "sluice_threefold_gate_forest",
-}
-
 
 def check_pixels(path, expected):
     with Image.open(path) as baked:
@@ -89,14 +80,6 @@ def check_scale_manifest(manifest, ranges):
                                      f"expected {low:.0f}–{high:.0f}px beside Charlie and forage")
 
 
-def check_forest_channel_origin(name, layout, scene_text):
-    channel = landmarks(layout).get("channel")
-    if channel:
-        origin = f"shader_parameter/ground_painting_origin = Vector2{channel[1]}"
-        if origin not in scene_text:
-            raise ValueError(f"{name} floor channel origin differs from its cropped artwork: {channel[1]}")
-
-
 def check():
     check_placement()
     check_landmark_scale()
@@ -104,17 +87,8 @@ def check():
         for name, (origin, fringe) in FOREST_EXTERIORS.items():
             with Image.open(RUNTIME / f"{name}.png") as painting:
                 check_pixels(RUNTIME / f"{name}-joined.png", join_painting(painting, floor, origin, fringe))
-    kit, _ = read_layout("first-bites")
-    check_pixels(LIBRARY / "floor.png", floor_tile(kit))
-    for name, scene_name in FOREST_SCENES.items():
-        check_pixels(FOREST_KIT / f"{name}-populated.webp", build_forest_kit(name))
-        scene, pieces = scenery_scene(name)
-        if (LIBRARY / f"{name}.tscn").read_text() != scene:
-            raise ValueError(f"{name} runtime scenery differs from its populated layout")
-        for piece, sprite in pieces.items():
-            check_pixels(LIBRARY / f"{piece}.png", sprite)
-        _, layout = read_layout(name)
-        check_forest_channel_origin(name, layout, (PLAY / f"{scene_name}.tscn").read_text())
+    _, forest_outputs = validated_outputs()
+    check_outputs(forest_outputs)
     placements = json.loads((UNIFORM / "placement.json").read_text())
     for layout in json.loads((EXPANSION / "layouts.json").read_text()):
         if layout.get("wide_painting"):

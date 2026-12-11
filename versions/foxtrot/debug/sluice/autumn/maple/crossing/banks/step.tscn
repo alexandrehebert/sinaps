@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/split_stone.png" id="split_stone"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/river_geology/moss_steps.png" id="moss_steps"]
+
+[node name="Step" type="Node2D"]
+texture_filter = 1
+
+[node name="SplitStone1" type="Sprite2D" parent="."]
+texture = ExtResource("split_stone")
+position = Vector2(6, -15)
+scale = Vector2(0.77, 0.77)
+
+[node name="MossSteps2" type="Sprite2D" parent="."]
+texture = ExtResource("moss_steps")
+position = Vector2(-2, 9)
+scale = Vector2(0.89, 0.89)

@@ -1,0 +1,6 @@
+Check: snake_motion
+Command: ['/Users/axoune/Projects/axoon/sinaps/versions/foxtrot/tools/Launch-foxtrot.command', '--headless', '--script', 'res://tests/check_snake_motion.gd']
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: quick glide, turn, growth, pause, cloth motion, and split snake meshes.

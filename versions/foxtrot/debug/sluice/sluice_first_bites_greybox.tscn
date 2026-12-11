@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_first_bites.tscn" id="1"]
+[ext_resource type="Script" path="res://debug/sluice/sluice_first_bites_greybox.gd" id="2"]
+
+[node name="FirstBitesGreybox" type="Node2D"]
+
+[node name="Game" parent="." instance=ExtResource("1")]
+
+[node name="Greybox" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("2")
+
+[node name="ModeHint" type="Label" parent="."]
+z_index = 4
+offset_left = 16.0
+offset_top = 72.0
+offset_right = 400.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "G: switch greybox / artwork"

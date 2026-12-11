@@ -1,0 +1,47 @@
+[gd_resource type="Resource" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://bxrca7pade80l" path="res://game/sluice/art/biomes/desert-terrain-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://b6m0kmeq8mugn" path="res://game/sluice/art/biomes/desert-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cahuc2nb7276k" path="res://game/sluice/art/biomes/desert-terrain-exterior.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dvfpgr60v6mf6" path="res://game/sluice/art/biomes/desert-terrain-rim.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://bxsl0yct8wieo" path="res://game/sluice/art/biomes/desert-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://bnouumcvninyl" path="res://game/sluice/art/biomes/desert-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://b0k5cy6xk2bmf" path="res://game/sluice/art/biomes/desert-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://cs0o541atj0ey" path="res://game/sluice/art/biomes/desert-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://c6egfb63gqjik" path="res://game/sluice/art/biomes/desert-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://crx1n1ahnelo4" path="res://game/sluice/art/biomes/desert-open.png" id="11"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-forest-style-vortex-paint.png" id="15"]
+
+[ext_resource type="Texture2D" uid="uid://bhjc3f2flrd0q" path="res://game/sluice/art/biomes/desert-keyhole-warning.png" id="16"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-court-edge-paint.png" id="edge_paint"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/desert-exit-arrow.png" id="exit_arrow"]
+
+[resource]
+court_edge_paint = ExtResource("edge_paint")
+script = ExtResource("1")
+forage_habitat = 1
+vortex_surface = ExtResource("15")
+vortex_black_hole = true
+vortex_crown_lensing = true
+vortex_ground_shade = 0.36
+vortex_amber_seals = true
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+surround_texture = ExtResource("4")
+rim_texture = ExtResource("12")
+exit_arrow = ExtResource("exit_arrow")
+exit_glow = ExtResource("6")
+exit_key_warning = ExtResource("16")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+vortex_art = 2
+floor_light = Color(1.0, 0.85, 0.58, 1)
+edge_shadow = Color(0.57, 0.39, 0.25, 1)
+edge_light = Color(0.85, 0.64, 0.41, 1)

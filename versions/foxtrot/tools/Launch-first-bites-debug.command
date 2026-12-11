@@ -16,7 +16,7 @@ trap stop HUP INT TERM
 printf '%s\n' 'First Bites reopens when Godot exits. Press Ctrl+C here to stop.'
 
 while :; do
-    "$tool_dir/Launch-foxtrot.command" --debug --maximized res://game/sluice/play/sluice_first_bites.tscn &
+    "$tool_dir/Launch-foxtrot.command" --debug --maximized res://game/sluice/play/sluice_first_bites.tscn -- --full-map &
     game_pid=$!
     wait "$game_pid" || :
     game_pid=

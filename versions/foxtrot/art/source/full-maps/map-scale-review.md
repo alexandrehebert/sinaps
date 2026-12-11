@@ -1,5 +1,30 @@
 # Foxtrot map scale review
 
+In Urban Court and Switchyard, the original bretzel's 76 × 72 px ink silhouette
+overhung the 62 px movement cell. The revised drawing occupies 56 × 52 px.
+Check its idle silhouette against one cell at 1× and verify the final entrance
+frame matches it. The [Urban Court baseline](urban-forage/court-baseline.webp)
+and [Switchyard baseline](urban-forage/yard-baseline.webp) show the original
+pickup at the same spawn locations as the revised captures.
+
+The [Autumn Falls grid](autumn-sanctuary-v1/portal-crossing-study/review/grid.png) keeps both vortex centers 310 px apart across the 124 px gap. The 128 px double door sits directly above the key at x968. Its seal stays 36 px above the sill.
+
+The [Maple Sanctuary grid](autumn-sanctuary-v1/maple-kit/review/first_bites_grid.png)
+has its board origin at (301, 280) in the 1× review. The berries and pear
+remain 372 px apart at (518, 435) and (890, 435). The apple at (704, 683)
+aligns with the 124 px opening at x = 704. Fruit centers rise 8 px above
+the cell centers.
+
+In the [earlier First Bites grid](autumn-sanctuary-v1/modular/review/fixed/first_bites_grid.png)
+the upper centers are 372 px apart at (494, 415) and (866, 415). The apple
+is four cells below at (680, 663), centered under the door.
+
+The [Autumn Sanctuary review](autumn-sanctuary-v1/README.md) uses the
+existing 62 px cell pitch. The 94 px clear doorway spans about 1.1 Charlie
+head widths and 1.45 crabapple widths. Its two native 47 × 102 panels
+share a sill at y = 260 in both full-map captures. See the
+[1× comparison](autumn-sanctuary-v1/review/comparison.png).
+
 Charlie’s right-facing head spans 85 native pixels and the crabapple spans
 65. A gameplay cell is 62 pixels. Use the visible artwork bounds for scale
 comparisons. The transparent sprite canvas includes poses, shadows or offsets.
@@ -38,6 +63,42 @@ edge of First Bites have visible bounds of 106 × 66 px and 64 × 34 px.
 Those bounds match the source cutouts and the populated composition before
 wind bends the leaf tips. The Key's integrated gate remains at the
 original center of the north approach.
+
+In the [Forest pilot proofs](forest-pilot-v1/README.md), the First Bites
+crabapple altar and closed shutter span 160 and 77 native pixels respectively.
+Portal Crossing's 68 px shutter and roughly 36 px key body bracket the scale
+of the two mouths, which remain 310 px apart. Both proofs use square 62 px
+cells and the same native scale as the current Web captures. Recheck these
+bounds and the 124 px blocked gap after the pilot is registered in-game.
+
+In the [revised Forest review](forest-pilot-v2/README.md), First Bites'
+painted door leaves span about 79 source pixels and 77 px at 1×. Portal
+Crossing's leaves span about 77 source pixels and 72 px at 1×, beside a
+68 px current shutter. The 124 px blocked gap and 310 px center distance
+come from the live Portal Crossing grid. These are flattened concept
+measurements. The separate shutters and their clearances await fitting.
+
+The [live-river Forest prototype v2](forest-pilot-live-river-v2/README.md)
+places the new painted door leaves at approximately 83 and 74 source pixels
+wide for First Bites and Portal Crossing, respectively. The registered
+Godot reviews show about 81 and 69 native pixels. The runtime crabapple
+and key keep their existing scales, and the measured layout still places
+the portal centers 310 px apart.
+
+In the [paired Forest prototype v3](forest-pilot-v3/README.md), the
+painted door leaves span about 78 source pixels and 76 native pixels
+in First Bites, and about 72 source pixels and 67 native pixels in
+Portal Crossing. The game-rendered crabapple (65 px) and floor key
+(36 px) retain the current visual scale. The fern cutout is 206 × 141 px
+with its root at (68, 121). The material transitions use the original
+124 px blocked gap and 310 px portal-center separation.
+
+The [production feasibility fern](forest-pilot-v2/production/README.md)
+uses the same 188 × 123 px layer canvas and (83, 109) root pivot on
+First Bites and Portal Crossing. Its width is about three 62 px cells
+including the projecting fronds, with the root outside the usable lane.
+Both contexts are compared against the native Charlie and the previously
+registered gate and forage or portal landmarks.
 
 The [painted Forest campaign](forest-campaign-painted-v1/README.md) records
 source and runtime landmark dimensions for The Key, Portal Crossing,
@@ -150,3 +211,11 @@ Portal Crossing and 558 pixels in Vortex Riff. Compare the fixed northern
 gate, the 36-pixel key, and the 62-pixel route tiles in both the composition
 and the live frame. Vortex Riff retains the stone approach carving three
 cells west of the blue mouth.
+
+The [Portal Crossing river study](autumn-sanctuary-v1/portal-crossing-study/river-motion/README.md) changes surface motion only. The first river stone retains its 50 × 30 source at 0.87 uniform scale, the movement pitch stays at 62 pixels, and the sill remains at (968, 260) in the native Debug composition.
+
+In the [waterfall motion study](autumn-sanctuary-v1/portal-crossing-study/waterfall-motion/README.md), the two 240 × 220 source frames retain their shared native origin. The upper and lower drops span 53 and 54 pixels from crest to impact. Neither the landmark nor the gameplay grid has been resized.
+
+The [Vortex Riff ravine proposal](autumn-sanctuary-v1/vortex-riff-study/README.md) compares the complete painting at one uniform scale against a 62-pixel cell and 248-pixel blocked gap. Its registration overlay identifies cliff edges and the southern canopy that still need painting corrections before any runtime bake.
+
+Portal Crossing’s [painted-bank comparison](autumn-sanctuary-v1/portal-crossing-study/river-geology/painted-shores/comparison.png) uses one 0.935 scale on both axes for the source formations. The registered Debug capture retains the 62-pixel cell pitch, the key at (11, 3), and the portal cells at (4, 3) and (9, 3).

@@ -1,0 +1,53 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Texture2D" uid="uid://dr3jyamgqixgx" path="res://game/sluice/art/biomes/snow-campaign-props.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stone"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 136, 92)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_accent"]
+atlas = ExtResource("1")
+region = Rect2(136, 0, 72, 54)
+filter_clip = true
+
+[node name="Scenery" type="Node2D"]
+texture_filter = 1
+modulate = Color(0.92, 0.96, 1, 1)
+
+[node name="WestShelfDrift" type="Sprite2D" parent="."]
+position = Vector2(-72, 119)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="NorthWestShelfRocks" type="Sprite2D" parent="."]
+position = Vector2(156, -34)
+texture = SubResource("AtlasTexture_accent")
+
+[node name="NorthWestLedge" type="Sprite2D" parent="."]
+position = Vector2(282, -53)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="SouthWestShelfRocks" type="Sprite2D" parent="."]
+position = Vector2(93, 471)
+texture = SubResource("AtlasTexture_accent")
+
+[node name="SouthWestShelfDrift" type="Sprite2D" parent="."]
+position = Vector2(281, 492)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="SouthEastShelfRocks" type="Sprite2D" parent="."]
+position = Vector2(570, 476)
+texture = SubResource("AtlasTexture_accent")
+
+[node name="SouthEastShelfDrift" type="Sprite2D" parent="."]
+position = Vector2(794, 492)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="NorthEastShelfDrift" type="Sprite2D" parent="."]
+position = Vector2(582, -57)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="EastLedgeRocks" type="Sprite2D" parent="."]
+position = Vector2(976, 207)
+texture = SubResource("AtlasTexture_accent")

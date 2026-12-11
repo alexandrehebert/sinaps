@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/moss_west.png" id="moss_west"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/moss_east.png" id="moss_east"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/moss_post.png" id="moss_post"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/root_west.png" id="root_west"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/root_east.png" id="root_east"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/root_runner.png" id="root_runner"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/root_tip.png" id="root_tip"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_prop.png" id="shade"]
+
+[node name="SillRoots" type="Node2D"]
+
+[node name="WestContact" type="Sprite2D" parent="."]
+texture = ExtResource("shade")
+position = Vector2(-107, 10)
+self_modulate = Color(1, 1, 1, 0.72)
+
+[node name="EastContact" type="Sprite2D" parent="."]
+texture = ExtResource("shade")
+position = Vector2(124, 11)
+self_modulate = Color(1, 1, 1, 0.72)
+
+[node name="RunnerContact" type="Sprite2D" parent="."]
+texture = ExtResource("shade")
+position = Vector2(-203, 10)
+self_modulate = Color(1, 1, 1, 0.6)
+
+[node name="MossWest" type="Sprite2D" parent="."]
+texture = ExtResource("moss_west")
+centered = false
+position = Vector2(-110, -25)
+
+[node name="MossEast" type="Sprite2D" parent="."]
+texture = ExtResource("moss_east")
+centered = false
+position = Vector2(47, -2)
+
+[node name="MossPost" type="Sprite2D" parent="."]
+texture = ExtResource("moss_post")
+centered = false
+position = Vector2(90, -30)
+
+[node name="RootWest" type="Sprite2D" parent="."]
+texture = ExtResource("root_west")
+centered = false
+position = Vector2(-134, -28)
+
+[node name="RootEast" type="Sprite2D" parent="."]
+texture = ExtResource("root_east")
+centered = false
+position = Vector2(104, -20)
+
+[node name="RootRunner" type="Sprite2D" parent="."]
+texture = ExtResource("root_runner")
+centered = false
+position = Vector2(-235, -9)
+
+[node name="RootTip" type="Sprite2D" parent="."]
+texture = ExtResource("root_tip")
+centered = false
+position = Vector2(87, 13)

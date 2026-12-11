@@ -1,0 +1,29 @@
+{
+  "frame_size": [160, 112],
+  "facings": {
+    "right": {
+      "texture": "right.png",
+      "rail_socket": [65, 75],
+      "neck_seat": [46, 68, 7, 3],
+      "opaque_bounds": [24, 25, 105, 63]
+    },
+    "left": {
+      "texture": "left.png",
+      "rail_socket": [95, 75],
+      "neck_seat": [108, 67, 7, 3],
+      "opaque_bounds": [31, 25, 105, 62]
+    },
+    "down": {
+      "texture": "down.png",
+      "rail_socket": [80, 51],
+      "neck_seat": [75, 32, 11, 5],
+      "opaque_bounds": [38, 22, 84, 68]
+    },
+    "up": {
+      "texture": "up.png",
+      "rail_socket": [80, 73],
+      "neck_seat": [75, 78, 11, 5],
+      "opaque_bounds": [42, 20, 77, 72]
+    }
+  }
+}

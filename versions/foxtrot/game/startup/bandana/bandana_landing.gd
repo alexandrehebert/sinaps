@@ -95,7 +95,6 @@ func _ready() -> void:
 		choice.add_theme_stylebox_override("hover", Style.style(Color("1c3d42"), dye, 1, 29))
 		choice.add_theme_stylebox_override("pressed", Style.style(Color("28464a"), Style.GOLD, 2, 29))
 		choice.add_theme_stylebox_override("hover_pressed", Style.style(Color("28464a"), Style.GOLD, 2, 29))
-		choice.add_theme_stylebox_override("focus", Style.focus_style())
 		choice.draw.connect(_draw_swatch.bind(choice, index))
 		choice.pressed.connect(_select.bind(index))
 		_choices.add_child(choice)

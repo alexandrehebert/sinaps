@@ -1,0 +1,42 @@
+{
+  "willow": {
+    "label": "Willow / twin ribbons",
+    "color": "#7b9ca5",
+    "tip": [
+      42,
+      98
+    ]
+  },
+  "flint": {
+    "label": "Flint / square bib",
+    "color": "#b78447",
+    "tip": [
+      85,
+      105
+    ]
+  },
+  "limestone": {
+    "label": "Limestone / forked pennant",
+    "color": "#779c8b",
+    "tip": [
+      79,
+      113
+    ]
+  },
+  "bramble": {
+    "label": "Bramble / diagonal sash",
+    "color": "#baa58b",
+    "tip": [
+      49,
+      103
+    ]
+  },
+  "lichen": {
+    "label": "Lichen / rolled kerchief",
+    "color": "#aa6b60",
+    "tip": [
+      103,
+      102
+    ]
+  }
+}

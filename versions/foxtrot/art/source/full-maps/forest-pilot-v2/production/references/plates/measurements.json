@@ -1,0 +1,467 @@
+{
+  "palette": {
+    "source": "fan-fern-authored.png",
+    "native_width": 188,
+    "pivot": [
+      83,
+      109
+    ],
+    "foreground_outline": [
+      [
+        7,
+        83
+      ],
+      [
+        39,
+        75
+      ],
+      [
+        62,
+        85
+      ],
+      [
+        80,
+        92
+      ],
+      [
+        91,
+        81
+      ],
+      [
+        110,
+        72
+      ],
+      [
+        133,
+        75
+      ],
+      [
+        148,
+        92
+      ],
+      [
+        154,
+        115
+      ],
+      [
+        126,
+        115
+      ],
+      [
+        103,
+        116
+      ],
+      [
+        41,
+        115
+      ],
+      [
+        7,
+        105
+      ]
+    ],
+    "contact": [
+      [
+        72,
+        109
+      ],
+      [
+        83,
+        105
+      ],
+      [
+        93,
+        106
+      ],
+      [
+        109,
+        112
+      ],
+      [
+        111,
+        115
+      ],
+      [
+        103,
+        118
+      ],
+      [
+        80,
+        116
+      ],
+      [
+        70,
+        113
+      ]
+    ],
+    "size": [
+      188,
+      123
+    ],
+    "opaque_width": 188,
+    "palette": "restrained",
+    "highlight_percentile_before": 165,
+    "highlight_percentile_after": 140
+  },
+  "clips": {
+    "riff_stock": {
+      "fps": 24,
+      "count": 122,
+      "viewport": [
+        720,
+        560
+      ],
+      "duration_ms": 5083,
+      "camera_span": 1023.0,
+      "largest_frame_delta": 27.0,
+      "first_active": 11,
+      "last_active": 111,
+      "checkpoints": [
+        {
+          "frame": 0,
+          "camera": [
+            -322.0,
+            63.0
+          ],
+          "cell": [
+            11,
+            3
+          ]
+        },
+        {
+          "frame": 11,
+          "camera": [
+            -385.0,
+            63.0
+          ],
+          "cell": [
+            12,
+            3
+          ]
+        },
+        {
+          "frame": 61,
+          "camera": [
+            -1098.0,
+            63.0
+          ],
+          "cell": [
+            23,
+            3
+          ]
+        },
+        {
+          "frame": 111,
+          "camera": [
+            -1345.0,
+            63.0
+          ],
+          "cell": [
+            27,
+            3
+          ]
+        },
+        {
+          "frame": 121,
+          "camera": [
+            -1345.0,
+            63.0
+          ],
+          "cell": [
+            27,
+            4
+          ]
+        }
+      ]
+    },
+    "riff_follow": {
+      "fps": 24,
+      "count": 122,
+      "viewport": [
+        430,
+        800
+      ],
+      "duration_ms": 5083,
+      "camera_span": 1023.0,
+      "largest_frame_delta": 27.0,
+      "first_active": 11,
+      "last_active": 111,
+      "checkpoints": [
+        {
+          "frame": 0,
+          "camera": [
+            -467.0,
+            183.0
+          ],
+          "cell": [
+            11,
+            3
+          ]
+        },
+        {
+          "frame": 11,
+          "camera": [
+            -529.0,
+            183.0
+          ],
+          "cell": [
+            12,
+            3
+          ]
+        },
+        {
+          "frame": 61,
+          "camera": [
+            -1242.0,
+            183.0
+          ],
+          "cell": [
+            23,
+            3
+          ]
+        },
+        {
+          "frame": 111,
+          "camera": [
+            -1490.0,
+            183.0
+          ],
+          "cell": [
+            27,
+            3
+          ]
+        },
+        {
+          "frame": 121,
+          "camera": [
+            -1490.0,
+            183.0
+          ],
+          "cell": [
+            27,
+            4
+          ]
+        }
+      ]
+    },
+    "portal_follow": {
+      "fps": 24,
+      "count": 111,
+      "viewport": [
+        430,
+        800
+      ],
+      "duration_ms": 4625,
+      "camera_span": 589.0,
+      "largest_frame_delta": 16.0,
+      "first_active": 11,
+      "last_active": 100,
+      "checkpoints": [
+        {
+          "frame": 0,
+          "camera": [
+            91.0,
+            183.0
+          ],
+          "cell": [
+            2,
+            3
+          ]
+        },
+        {
+          "frame": 11,
+          "camera": [
+            29.0,
+            183.0
+          ],
+          "cell": [
+            3,
+            3
+          ]
+        },
+        {
+          "frame": 56,
+          "camera": [
+            -404.0,
+            183.0
+          ],
+          "cell": [
+            4,
+            3
+          ]
+        },
+        {
+          "frame": 100,
+          "camera": [
+            -498.0,
+            183.0
+          ],
+          "cell": [
+            11,
+            1
+          ]
+        },
+        {
+          "frame": 110,
+          "camera": [
+            -498.0,
+            183.0
+          ],
+          "cell": [
+            11,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "outline_samples": {
+    "head crown": {
+      "frame": "first_gold",
+      "start": [
+        410,
+        720
+      ],
+      "step": [
+        0,
+        1
+      ],
+      "rgb": [
+        [
+          19,
+          21,
+          16
+        ],
+        [
+          19,
+          21,
+          16
+        ],
+        [
+          30,
+          34,
+          25
+        ],
+        [
+          30,
+          34,
+          25
+        ],
+        [
+          69,
+          79,
+          53
+        ]
+      ]
+    },
+    "body outer side": {
+      "frame": "first_gold",
+      "start": [
+        292,
+        750
+      ],
+      "step": [
+        1,
+        0
+      ],
+      "rgb": [
+        [
+          19,
+          21,
+          16
+        ],
+        [
+          19,
+          21,
+          16
+        ],
+        [
+          30,
+          34,
+          25
+        ],
+        [
+          30,
+          34,
+          25
+        ],
+        [
+          84,
+          96,
+          65
+        ]
+      ]
+    },
+    "crabapple left": {
+      "frame": "first_gold",
+      "start": [
+        716,
+        405
+      ],
+      "step": [
+        1,
+        0
+      ],
+      "rgb": [
+        [
+          19,
+          21,
+          16
+        ],
+        [
+          19,
+          21,
+          16
+        ],
+        [
+          30,
+          34,
+          25
+        ],
+        [
+          30,
+          34,
+          25
+        ],
+        [
+          166,
+          40,
+          41
+        ]
+      ]
+    },
+    "key upper shaft": {
+      "frame": "portal_idle",
+      "start": [
+        981,
+        471
+      ],
+      "step": [
+        0,
+        1
+      ],
+      "rgb": [
+        [
+          23,
+          25,
+          25
+        ],
+        [
+          23,
+          25,
+          25
+        ],
+        [
+          222,
+          164,
+          80
+        ],
+        [
+          246,
+          204,
+          118
+        ]
+      ]
+    }
+  }
+}

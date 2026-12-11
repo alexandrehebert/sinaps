@@ -1,0 +1,50 @@
+[gd_resource type="Resource" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://c7xglhkmehlnw" path="res://game/sluice/art/biomes/urban-terrain-floor.png" id="2"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-drainworks-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://ctpndysxyojh3" path="res://game/sluice/art/biomes/urban-terrain-exterior.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://ceyvdojv3n4vo" path="res://game/sluice/art/biomes/urban-terrain-rim.png" id="12"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-drainworks-keyed-shutter.png" id="7"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-drainworks-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-drainworks-locked.png" id="9"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-drainworks-keyless.png" id="10"]
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-drainworks-open.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://cbobk5hoku6a6" path="res://game/sluice/art/biomes/urban-vortex-rim.png" id="14"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-forest-style-vortex-paint.png" id="15"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-drainworks-ground.png" id="29"]
+
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/urban-exit-arrow.png" id="exit_arrow"]
+
+[resource]
+script = ExtResource("1")
+forage_habitat = 4
+court_ground_texture = ExtResource("29")
+court_ground_origin = Vector2(-145, -145)
+court_ground_backdrop = Color(0.12, 0.15, 0.15, 1.0)
+vortex_surface = ExtResource("15")
+vortex_black_hole = true
+vortex_crown_lensing = true
+vortex_ground_shade = 0.36
+vortex_amber_seals = true
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+exit_frame_offset = Vector2(-93, -122)
+exit_keyhole_offset = Vector2(0, -33)
+exit_open_effect_strength = 0.42
+surround_texture = ExtResource("4")
+rim_texture = ExtResource("12")
+exit_arrow = ExtResource("exit_arrow")
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+vortex_rim = ExtResource("14")
+vortex_art = 2
+floor_light = Color(0.77, 0.66, 0.63, 1)
+edge_shadow = Color(0.25, 0.30, 0.28, 1)
+edge_light = Color(0.61, 0.58, 0.44, 1)

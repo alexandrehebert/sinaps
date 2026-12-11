@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/lamp_base.png" id="lamp_base"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/lamp_cap.png" id="lamp_cap"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_prop.png" id="shade_prop"]
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/key_garden/light.gd" id="light"]
+
+[node name="StoneLantern" type="Node2D"]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(4, 0)
+texture = ExtResource("shade_prop")
+
+[node name="Pedestal" type="Sprite2D" parent="."]
+position = Vector2(0, -59)
+texture = ExtResource("lamp_base")
+
+[node name="Cap" type="Sprite2D" parent="."]
+position = Vector2(-1, -151)
+texture = ExtResource("lamp_cap")
+
+[node name="Light" type="Node2D" parent="."]
+position = Vector2(0, -96)
+script = ExtResource("light")
+radius = 74.0
+intensity = 0.52

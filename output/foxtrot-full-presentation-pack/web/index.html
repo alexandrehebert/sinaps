@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>sinaps - Is Not A Plain Snake</title>
+    <meta name="description" content="Sinaps Is Not A Plain Snake. Guide Charlie through portals, collect fruit, and find the key to unlock the exit.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="sinaps - Is Not A Plain Snake">
+    <meta property="og:description" content="Sinaps Is Not A Plain Snake. Guide Charlie through portals, collect fruit, and find the key to unlock the exit.">
+    <meta property="og:url" content="https://alexandrehebert.github.io/sinaps/foxtrot/">
+    <meta property="og:image" content="https://alexandrehebert.github.io/sinaps/foxtrot/social-preview.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1154">
+    <meta property="og:image:height" content="1005">
+    <meta property="og:image:alt" content="Pixel art of Charlie wearing a gold bandana beneath the SINAPS title.">
+    <style>
+        body { margin: 0; overflow: hidden; background: #081421; color: white; }
+        #canvas { display: block; image-rendering: pixelated; touch-action: none; }
+        #canvas:focus { outline: none; }
+        #status {
+            position: fixed;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: #081421;
+        }
+        #status-splash {
+            position: absolute;
+            inset: 0;
+            margin: auto;
+            max-width: 100%;
+            max-height: 100%;
+        }
+        #status-splash.fullsize--true { width: 100%; height: 100%; object-fit: contain; }
+        #status-splash.use-filter--false { image-rendering: pixelated; }
+        #status-progress {
+            position: absolute;
+            bottom: 10%;
+            width: min(50vw, 40vh, 24rem);
+            accent-color: #e3a53c;
+        }
+        #status-notice, noscript {
+            position: relative;
+            margin: 1rem;
+            padding: 1rem;
+            border: 1px solid #9b5943;
+            border-radius: 0.5rem;
+            background: #382525;
+            font: 1rem system-ui, sans-serif;
+            white-space: pre-line;
+        }
+    </style>
+    <link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+    <canvas id="canvas" inert>Your browser does not support canvas.</canvas>
+    <div id="status">
+        <img id="status-splash" class="show-image--true fullsize--true use-filter--false" alt="" fetchpriority="high" hidden>
+        <progress id="status-progress" aria-label="Loading SINAPS"></progress>
+        <div id="status-notice" role="alert" hidden></div>
+        <noscript>Enable JavaScript to play SINAPS.</noscript>
+    </div>
+    <script>
+        const engineUrl = 'index.js';
+        const releasePattern = /^[a-f0-9]{32}$/;
+
+        async function openLatestRelease() {
+            const current = /^game-([a-f0-9]{32})\.js$/.exec(engineUrl)?.[1];
+            if (!current) return false;
+
+            const page = new URL(location.href);
+            const manifest = new URL('./release.txt', page);
+            const now = Date.now();
+            manifest.searchParams.set('check', now);
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 3000);
+            try {
+                const response = await fetch(manifest, { cache: 'no-store', signal: controller.signal });
+                if (!response.ok) return false;
+                const latest = (await response.text()).trim();
+                if (!releasePattern.test(latest) || latest === current || page.searchParams.get('release') === latest) {
+                    return false;
+                }
+                page.searchParams.set('release', latest);
+                page.searchParams.set('refresh', now);
+                location.replace(page);
+                return true;
+            } catch {
+                return false;
+            } finally {
+                clearTimeout(timeout);
+            }
+        }
+
+        function loadEngine() {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = engineUrl;
+                script.onload = resolve;
+                script.onerror = () => reject(new Error('Could not load sinaps. Reload the page to try again.'));
+                document.head.append(script);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const pageTitle = document.title;
+            if (await openLatestRelease()) return;
+
+            const minimumDisplayMs = 1200;
+            const canvas = document.getElementById('canvas');
+            const status = document.getElementById('status');
+            const splash = document.getElementById('status-splash');
+            const progress = document.getElementById('status-progress');
+            const notice = document.getElementById('status-notice');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            const gameKeys = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'Enter', 'KeyR']);
+            const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+            const focusGame = () => {
+                if (!canvas.inert && document.hasFocus() && document.activeElement === document.body) {
+                    canvas.focus({ preventScroll: true });
+                }
+            };
+
+            window.addEventListener('focus', focusGame);
+            window.addEventListener('pageshow', focusGame);
+            document.addEventListener('visibilitychange', focusGame);
+            // Focusing the canvas does not retarget a key event already sent to the page.
+            window.addEventListener('keydown', event => {
+                if (canvas.inert || event.target !== document.body || !gameKeys.has(event.code)
+                        || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) {
+                    return;
+                }
+                canvas.focus({ preventScroll: true });
+                canvas.dispatchEvent(new KeyboardEvent(event.type, event));
+                event.preventDefault();
+            });
+
+            splash.src = 'index.png';
+            const splashDisplay = splash.decode().then(() => {
+                if (status.isConnected && splash.classList.contains('show-image--true')) {
+                    splash.hidden = false;
+                    if (!reducedMotion.matches) {
+                        splash.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: 'ease-out' });
+                    }
+                }
+                return delay(minimumDisplayMs);
+            }, () => delay(minimumDisplayMs));
+
+            try {
+                await loadEngine();
+                const missing = Engine.getMissingFeatures({ threads: false });
+                if (missing.length) {
+                    throw new Error('Your browser is missing features required to play SINAPS.\n' + missing.join('\n'));
+                }
+                const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":40071188,"index.wasm":37700666},"focusCanvas":false,"gdextensionLibs":[],"godotPoolSize":4});
+                await engine.startGame({
+                    args: new URLSearchParams(location.search).get('performance') === '1' ? ['--', '--performance'] : [],
+                    onProgress(current, total) {
+                        if (total > 0) {
+                            progress.max = total;
+                            progress.value = current;
+                        } else {
+                            progress.removeAttribute('value');
+                        }
+                    },
+                });
+                // Godot sets the tab title to the project name during startup.
+                document.title = pageTitle;
+            } catch (error) {
+                console.error(error);
+                progress.hidden = true;
+                notice.textContent = error.message || String(error);
+                notice.hidden = false;
+                return;
+            }
+
+            progress.value = progress.max;
+            // Cap the extra wait if the separate splash image request stalls.
+            await Promise.race([splashDisplay, delay(minimumDisplayMs * 2)]);
+            if (!reducedMotion.matches) {
+                await status.animate([{ opacity: 1 }, { opacity: 0 }], {
+                    duration: 320, easing: 'ease-in-out', fill: 'forwards',
+                }).finished;
+            }
+            status.remove();
+            canvas.inert = false;
+            focusGame();
+            if (document.querySelector('link[rel="manifest"]') && 'serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./worker.js').catch(error => {
+                    console.warn('SINAPS offline setup did not complete.', error);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

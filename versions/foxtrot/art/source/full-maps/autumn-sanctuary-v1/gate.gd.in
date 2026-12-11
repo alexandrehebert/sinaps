@@ -1,0 +1,59 @@
+extends Node2D
+## Show the session's opening fraction by retracting both panels into the jambs.
+const LEFT := preload("res://review/door-left.png")
+const RIGHT := preload("res://review/door-right.png")
+var session
+var opened := -1
+var passage: ImageTexture
+
+func _ready() -> void:
+	# Match the opening cut in bake.gd. Keep the light behind the panels and Charlie.
+	var width := LEFT.get_width()
+	var height := LEFT.get_height()
+	var light := Image.create(width * 2, height, false, Image.FORMAT_RGBA8)
+	for y in height:
+		for x in width * 2:
+			var offset := Vector2(x - width, min(y - 46, 0))
+			if y < 46 and offset.length() > 46.0:
+				continue
+			var distance := Vector2((x - width) / float(width), (height - y) / float(height)).length()
+			var glow := snappedf(1.0 - smoothstep(0.0, 1.22, distance), 0.05)
+			var color := Color("#572514").lerp(Color("#f18a32"), glow)
+			light.set_pixel(x, y, color.lerp(Color("#ffe39b"), glow * glow * glow))
+	passage = ImageTexture.create_from_image(light)
+
+static func install(game, scenery: Node2D) -> void:
+	game.get_node("Board/CourtExit/Door").hide()
+	if game._painted_exit != null:
+		game._painted_exit.hide()
+	var gate = load("res://review/gate.gd").new()
+	gate.session = game.session
+	gate.position = Vector2((game.session.door_cell.x + 0.5) * 62, 0)
+	scenery.add_child(gate)
+	gate._process(0.0)
+
+func _process(_delta: float) -> void:
+	var amount := roundi(LEFT.get_width() * session.door_opening_progress())
+	if amount != opened:
+		opened = amount
+		queue_redraw()
+
+func _draw() -> void:
+	var width := LEFT.get_width() - opened
+	if opened > 0:
+		draw_texture(passage, Vector2(-LEFT.get_width(), -LEFT.get_height()))
+	if width <= 0:
+		return
+	var height := LEFT.get_height()
+	if opened == 0:
+		draw_texture(LEFT, Vector2(-width,-height))
+		draw_texture(RIGHT, Vector2(0,-height))
+		return
+	# Clip moving panels to the stationary circular arch.
+	for x in range(opened, LEFT.get_width()):
+		var top := 46 if x >= 46 else ceili(46.0-sqrt(46.0*46.0-x*x))
+		var column := Vector2(1,height-top)
+		draw_texture_rect_region(RIGHT,Rect2(Vector2(x,top-height),column),
+			Rect2(Vector2(x-opened,top),column))
+		draw_texture_rect_region(LEFT,Rect2(Vector2(-x-1,top-height),column),
+			Rect2(Vector2(LEFT.get_width()-1-x+opened,top),column))

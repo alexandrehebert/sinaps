@@ -1,0 +1,229 @@
+{
+  "layouts": {
+    "shared_maps": [
+      "first_bites",
+      "portal_crossing"
+    ],
+    "fern": {
+      "source": "fan-fern-authored.png",
+      "native_width": 188,
+      "pivot": [
+        83,
+        109
+      ],
+      "foreground_outline": [
+        [
+          7,
+          83
+        ],
+        [
+          39,
+          75
+        ],
+        [
+          62,
+          85
+        ],
+        [
+          80,
+          92
+        ],
+        [
+          91,
+          81
+        ],
+        [
+          110,
+          72
+        ],
+        [
+          133,
+          75
+        ],
+        [
+          148,
+          92
+        ],
+        [
+          154,
+          115
+        ],
+        [
+          126,
+          115
+        ],
+        [
+          103,
+          116
+        ],
+        [
+          41,
+          115
+        ],
+        [
+          7,
+          105
+        ]
+      ],
+      "contact": [
+        [
+          72,
+          109
+        ],
+        [
+          83,
+          105
+        ],
+        [
+          93,
+          106
+        ],
+        [
+          109,
+          112
+        ],
+        [
+          111,
+          115
+        ],
+        [
+          103,
+          118
+        ],
+        [
+          80,
+          116
+        ],
+        [
+          70,
+          113
+        ]
+      ],
+      "size": [
+        188,
+        123
+      ],
+      "opaque_width": 188
+    },
+    "maps": {
+      "first_bites": {
+        "scene": "res://game/sluice/play/sluice_first_bites.tscn",
+        "origin": [
+          -397,
+          -321
+        ],
+        "native_reference_origin": [
+          -277,
+          -260
+        ],
+        "reference_frame": [
+          1360,
+          1078
+        ],
+        "foot": [
+          -12,
+          275
+        ],
+        "far_y": 217,
+        "near_y": 279,
+        "grow_after": 0,
+        "route": [
+          "R8",
+          "U5",
+          "L10",
+          "D1",
+          "R1"
+        ]
+      },
+      "portal_crossing": {
+        "scene": "res://game/sluice/play/sluice_portal_crossing.tscn",
+        "origin": [
+          -335,
+          -383
+        ],
+        "native_reference_origin": [
+          -255,
+          -260
+        ],
+        "reference_frame": [
+          1440,
+          954
+        ],
+        "foot": [
+          -12,
+          337
+        ],
+        "far_y": 279,
+        "near_y": 341,
+        "grow_after": 2,
+        "route": [
+          "U2",
+          "R3",
+          "D3",
+          "L5",
+          "D1",
+          "R1"
+        ],
+        "riverbank_bounds": [
+          586,
+          0,
+          944,
+          1200
+        ],
+        "recomposed_exact": true
+      }
+    }
+  },
+  "rendered": {
+    "first_bites": {
+      "bend_contacts": 84,
+      "bend_row_disagreements": 2,
+      "crop_size": [
+        188,
+        123
+      ],
+      "existing_mask_wrong": 189,
+      "far": 392,
+      "foot": [
+        -12.0,
+        275.0
+      ],
+      "near": 17,
+      "outside_wrong": 0,
+      "section_wrong": 0,
+      "snake_cells": 29,
+      "whole_front_wrong": 17,
+      "whole_rear_wrong": 392,
+      "motion_stations": [
+        1570.5344,
+        1595.1949,
+        1610.3725
+      ]
+    },
+    "portal_crossing": {
+      "bend_contacts": 86,
+      "bend_row_disagreements": 2,
+      "crop_size": [
+        188,
+        123
+      ],
+      "existing_mask_wrong": 190,
+      "far": 397,
+      "foot": [
+        -12.0,
+        337.0
+      ],
+      "near": 18,
+      "outside_wrong": 0,
+      "section_wrong": 0,
+      "snake_cells": 14,
+      "whole_front_wrong": 18,
+      "whole_rear_wrong": 397,
+      "motion_stations": [
+        950.5344,
+        975.1949,
+        990.3725
+      ]
+    }
+  }
+}

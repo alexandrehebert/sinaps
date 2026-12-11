@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_prop.png" id="shade_prop"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/bracken.png" id="bracken"]
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/foliage.gd" id="s_foliage"]
+
+[node name="Bracken" type="Node2D"]
+
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("shade_prop")
+position = Vector2(7, -3)
+self_modulate = Color(1, 1, 1, 0.65)
+
+[node name="Fronds" type="Sprite2D" parent="."]
+texture = ExtResource("bracken")
+position = Vector2(0, 0)
+offset = Vector2(0, -43)
+script = ExtResource("s_foliage")
+reach = 2.0
+motion = 1
+

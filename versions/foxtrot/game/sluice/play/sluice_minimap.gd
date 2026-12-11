@@ -2,6 +2,7 @@ extends Control
 ## Screen-space overview of the board and the snake's ground path.
 
 const Session := preload("res://game/sluice/play/sluice_session.gd")
+const Glass := preload("res://game/sluice/play/hud_glass.gd")
 const PADDING := 8.0
 const CORNER_RADIUS := 9
 const SAMPLE_SPACING := Session.CELL_SIZE / 4.0
@@ -18,7 +19,7 @@ var _floor_spans: Array[Rect2] = []
 var _world_size := Vector2.ZERO
 var _map_scale := 1.0
 var _camera_rect := Rect2()
-var _backing := StyleBoxFlat.new()
+@onready var _backing := Glass.new()
 var _shadow: Color
 var _floor: Color
 var _visible_floor: Color
@@ -27,11 +28,14 @@ var _trail_rim: Color
 var _head: Color
 
 
+func _ready() -> void:
+	add_child(_backing)
+
+
 func setup(session: Session, body: Color, bandana: Color) -> void:
 	_session = session
 	_trail = body
 	_head = bandana
-	_backing.set_corner_radius_all(CORNER_RADIUS)
 	_world_size = Vector2(session.board_size) * Session.CELL_SIZE
 	_floor_spans.clear()
 	# Cache horizontal runs so drawing a solid floor needs one rectangle per row.
@@ -47,17 +51,17 @@ func setup(session: Session, body: Color, bandana: Color) -> void:
 
 
 func set_palette(light: Color, shadow: Color) -> void:
-	_shadow = shadow.darkened(0.58)
-	_backing.bg_color = Color(_shadow, 0.56)
-	_floor = Color(shadow.lerp(light, 0.12), 0.83)
-	_visible_floor = Color(light, 0.28)
-	_trail_rim = Color(light.lightened(0.45), 0.93)
+	_shadow = Color("#24150f")
+	_floor = Color(Color("#b18a69").lerp(shadow, 0.18), 0.22)
+	_visible_floor = Color(Color("#ffe5bd").lerp(light, 0.12), 0.25)
+	_trail_rim = Color("#ffebce")
 	queue_redraw()
 
 
 func fit(max_map_size: Vector2) -> void:
 	_map_scale = minf(max_map_size.x / _world_size.x, max_map_size.y / _world_size.y)
 	size = _world_size * _map_scale + Vector2.ONE * (2.0 * PADDING)
+	_backing.fit(Rect2(Vector2.ZERO, size), CORNER_RADIUS)
 	queue_redraw()
 
 
@@ -72,7 +76,6 @@ func _draw() -> void:
 	var cell_size := Session.CELL_SIZE * _map_scale
 	var camera := Rect2(_map_point(_camera_rect.position), _camera_rect.size * _map_scale)
 	var show_camera := _camera_rect.has_area() and not _camera_rect.size.is_equal_approx(_world_size)
-	draw_style_box(_backing, Rect2(Vector2.ZERO, size))
 	for span in _floor_spans:
 		var terrain := _terrain_rect(span, cell_size)
 		draw_rect(terrain, _floor)

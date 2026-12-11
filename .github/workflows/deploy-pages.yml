@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             versions/foxtrot/game
+            versions/foxtrot/debug
             versions/foxtrot/tools
             versions/foxtrot/tests
             versions/foxtrot/art/source/biome-doors-in-context-v1

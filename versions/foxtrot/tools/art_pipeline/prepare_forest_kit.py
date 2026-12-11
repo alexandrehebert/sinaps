@@ -5,15 +5,24 @@ from io import BytesIO
 import json
 import os
 from pathlib import Path
+import re
 from tempfile import mkdtemp
 
 from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 from prepare_forest_campaign import ART, PITCH, art, cell_xy, compose_populated, place
 
-SOURCE = Path(__file__).resolve().parents[2] / "art/source/full-maps/forest-kit-v1"
+PROJECT = Path(__file__).resolve().parents[2]
+SOURCE = PROJECT / "art/source/full-maps/forest-kit-v1"
 TEXTURES = ART / "biomes"
 LIBRARY = TEXTURES / "forest-kit-v1"
+LIBRARY_PATH = LIBRARY.relative_to(PROJECT).as_posix()
+KIT_REFERENCE = re.compile(r'\bres://' + re.escape(LIBRARY_PATH) + r'/[^"\s\x27]*')
+UID_REFERENCE = re.compile(r'uid://[a-z0-9]+')
+RUNTIME_SUFFIXES = {".tscn", ".tres", ".gd", ".gdshader", ".gdshaderinc"}
+# Both groups store planting pivots in board pixels. The foreground uses a
+# fixed draw order. Only a separate, static DepthScenery needs actor clipping.
+PLANT_LAYERS = (("scenery", "."), ("foreground", "Foreground"))
 LEAF_PIECES = {"fern", "fan-fern", "upright-fern", "creeping-fern", "woodland-shrub",
               "ground-leaves", "broadleaf", "crown", "low-crown", "broadleaf-bush"}
 
@@ -143,18 +152,7 @@ def read_layout(layout_name):
 
 def build(layout_name="the-key"):
     kit, layout = read_layout(layout_name)
-    if kit["cell_pitch"] != PITCH:
-        raise ValueError("Forest kit pixels must use the gameplay cell pitch.")
-    columns, rows = layout["board"]
-    for marker in ("start", "key"):
-        if marker not in layout:
-            continue
-        x, y = layout[marker]
-        if not (0 <= x < columns and 0 <= y < rows):
-            raise ValueError(f"{layout_name} puts {marker} outside the clearing.")
-    exit_x, exit_y = layout["exit"]
-    if not (0 <= exit_x < columns and -1 <= exit_y < rows):
-        raise ValueError(f"{layout_name} puts the exit outside the board and its north edge.")
+    validate_layout(layout_name, kit, layout)
     margin = layout["margin"]
     ground = repeat_floor(kit, layout)
     proof = ground.copy()
@@ -197,7 +195,7 @@ def scenery_scene(layout_name):
         nodes.extend(("", '[node name="GateSurround" type="Sprite2D" parent="."]',
                       f"position = Vector2{position}", "centered = false",
                       f'texture = ExtResource("{layout_name}-gate")'))
-    for layer, parent in (("scenery", "."), ("foreground", "Foreground")):
+    for layer, parent in PLANT_LAYERS:
         if layer == "foreground":
             nodes.extend(("", '[node name="Foreground" type="Node2D" parent="."]', "z_index = 1"))
         for index, (name, _, _, root, mirror) in enumerate(
@@ -252,6 +250,185 @@ def render_all(layouts):
     return outputs
 
 
+def validate_layout(name, kit, layout):
+    def pair(value, label):
+        if not isinstance(value, list) or len(value) != 2 or any(type(axis) is not int for axis in value):
+            raise ValueError(f"{name}: {label} must contain two integer coordinates")
+        return value
+
+    if kit["cell_pitch"] != PITCH:
+        raise ValueError("Forest kit pixels must use the gameplay cell pitch")
+    columns, rows = pair(layout["board"], "board")
+    if min(columns, rows) <= 0 or min(pair(layout["margin"], "margin")) < 0:
+        raise ValueError(f"{name}: board dimensions must be positive and margins nonnegative")
+    anchors = {"start": layout["start"], "exit": layout["exit"]}
+    anchors.update({label: layout[label] for label in ("key", "fruit") if label in layout})
+    vortices = layout.get("vortices")
+    if "vortices" in layout and (not isinstance(vortices, list) or len(vortices) != 2
+                                or vortices[0] == vortices[1]):
+        raise ValueError(f"{name}: expected two distinct vortex anchors")
+    for group in ("vortices", "plates", "arrows"):
+        anchors.update({f"{group}[{index}]": cell for index, cell in enumerate(layout.get(group, ()))})
+    for label, value in anchors.items():
+        x, y = pair(value, label)
+        min_y = -1 if label == "exit" else 0
+        if not (0 <= x < columns and min_y <= y < rows):
+            raise ValueError(f"{name}: {label} is outside the board")
+    if "gate_panel" in layout:
+        pair(layout["gate_panel"], "gate_panel")
+
+
+def campaign_maps(kit):
+    maps = kit.get("maps")
+    if not isinstance(maps, dict) or not maps or any(not isinstance(path, str) for path in maps.values()):
+        raise ValueError("Forest kit maps must declare the scene path for each layout")
+    layouts = {path.stem for path in SOURCE.glob("*.json")} - {"kit"}
+    if layouts != maps.keys():
+        raise ValueError(f"Forest manifest must name one scene for every layout "
+                         f"(missing layouts: {sorted(maps.keys() - layouts)}, "
+                         f"unregistered layouts: {sorted(layouts - maps.keys())})")
+    if len(set(maps.values())) != len(maps):
+        raise ValueError("Forest layouts must point to distinct campaign scenes")
+    if any(not path.startswith("game/") or ".." in Path(path).parts or not path.endswith(".tscn")
+           for path in maps.values()):
+        raise ValueError("Forest manifest maps must use project-relative game scene paths")
+    return maps
+
+
+def validate_map_bindings(name, scene, has_channel):
+    resources = dict(re.findall(
+        r'^\[ext_resource [^\n]*path="res://([^"]+)"[^\n]*id="([^"]+)"\]$', scene, re.MULTILINE))
+
+    def require(target, label, pattern, text):
+        resource_id = resources.get(f"{LIBRARY_PATH}/{target}")
+        if resource_id is None or not re.search(pattern.format(re.escape(resource_id)), text, re.MULTILINE):
+            raise ValueError(f"{name} must bind {target} to {label} in its campaign scene")
+
+    nodes = re.split(r"^(?=\[node )", scene, maxsplit=2, flags=re.MULTILINE)
+    require("floor.png", "repeatable_floor", r'^repeatable_floor = ExtResource\("{}"\)$',
+            nodes[1] if len(nodes) > 1 else "")
+    require(f"{name}.tscn", "Board/ForestScenery",
+            r'^\[node name="ForestScenery" parent="Board" [^\n]*instance=ExtResource\("{}"\)\]$', scene)
+    if has_channel:
+        floor = re.search(r'^\[node name="Floor" parent="\."[^\n]*\]\n([^\[]*)',
+                          scene, re.MULTILINE)
+        material = re.search(r'^material = SubResource\("([^"]+)"\)$', floor[1], re.MULTILINE) if floor else None
+        shader = re.search(
+            rf'^\[sub_resource type="ShaderMaterial" id="{re.escape(material[1])}"\]\n([^\[]*)',
+            scene, re.MULTILINE) if material else None
+        if shader is None or not re.search(r'^shader_parameter/has_floor_channel = true$', shader[1], re.MULTILINE):
+            raise ValueError(f"{name} must enable its channel in the material used by Floor")
+        require(f"{name}-channel.png", "Floor ground_painting",
+                r'^shader_parameter/ground_painting = ExtResource\("{}"\)$', shader[1])
+
+
+FIRST_BITES_PREVIEW = "debug/sluice/sluice_first_bites_greybox.tscn"
+
+
+def validate_preview(scene, maps):
+    """Allow the original overlay only while Game remains an untouched instance."""
+    board = "res://" + maps["first-bites"]
+    declaration = f'[ext_resource type="PackedScene" path="{board}" id="1"]'
+    instance = '[node name="Game" parent="." instance=ExtResource("1")]'
+    lines = [line.strip() for line in scene.splitlines() if line.strip()]
+    # Keep the board declaration and the entire instance section exact. The
+    # diagnostic siblings can still change their drawing and hint properties.
+    headers = [line for line in lines if line.startswith("[")]
+    expected = [
+        declaration,
+        '[ext_resource type="Script" path="res://debug/sluice/sluice_first_bites_greybox.gd" id="2"]',
+        '[node name="FirstBitesGreybox" type="Node2D"]',
+        instance,
+        '[node name="Greybox" type="Node2D" parent="."]',
+        '[node name="ModeHint" type="Label" parent="."]',
+    ]
+    if (headers[1:] != expected or lines[1:6] != expected[:5]
+            or scene.count(board) != 1 or scene.count('ExtResource("1")') != 1):
+        raise ValueError(f"Unexpected Forest board or override in {FIRST_BITES_PREVIEW}")
+
+
+def validate_consumers(outputs, maps, project=PROJECT):
+    """Resolve exact references against the staged kit, before replacing any outputs."""
+    library = project / LIBRARY_PATH
+    staged = {path.relative_to(project).as_posix(): data for path, data in outputs.items()
+              if path.parent == library}
+    generated_scenes = {f"{LIBRARY_PATH}/{name}.tscn" for name in maps}
+    dependent_scenes = {path: name for name, path in maps.items()}
+    if not generated_scenes <= staged.keys():
+        raise ValueError(f"Missing staged Forest scenery: {sorted(generated_scenes - staged.keys())}")
+    uids = {}
+    for import_file in library.glob("*.import"):
+        uid = UID_REFERENCE.search(import_file.read_text())
+        if uid:
+            target = import_file.with_suffix("").relative_to(project).as_posix()
+            uids[uid.group()] = target
+
+    runtime = {}
+    for directory in ("game", "debug"):
+        root = project / directory
+        if not root.is_dir():
+            raise ValueError(f"Missing Forest dependency scan root: {root}")
+        for file in root.rglob("*"):
+            if file.suffix in RUNTIME_SUFFIXES:
+                path = file.relative_to(project).as_posix()
+                if path not in generated_scenes:
+                    runtime[path] = file.read_text()
+    if not dependent_scenes.keys() <= runtime.keys():
+        raise ValueError(f"Missing Forest map scenes: {sorted(dependent_scenes.keys() - runtime.keys())}")
+    runtime.update({path: staged[path].decode() for path in generated_scenes})
+    # Inherited or instanced campaign boards also consume the kit. A second
+    # map needs an explicit layout, even if its only link is the base scene.
+    campaign_scene_paths = {"res://" + path for path in dependent_scenes}
+    for path, scene in sorted(runtime.items()):
+        references = {reference.removeprefix("res://") for reference in KIT_REFERENCE.findall(scene)}
+        references.update(uids[uid] for uid in UID_REFERENCE.findall(scene) if uid in uids)
+        if path in dependent_scenes:
+            name = dependent_scenes[path]
+            required = {f"{LIBRARY_PATH}/{name}.tscn", f"{LIBRARY_PATH}/floor.png"}
+            channel_path = f"{LIBRARY_PATH}/{name}-channel.png"
+            if channel_path in staged:
+                required.add(channel_path)
+            if references != required:
+                raise ValueError(f"{name} Forest dependencies in {path}: "
+                                 f"missing {sorted(required - references)}, unexpected {sorted(references - required)}")
+            validate_map_bindings(name, scene, channel_path in staged)
+        elif path == FIRST_BITES_PREVIEW and not references:
+            validate_preview(scene, maps)
+        elif path not in generated_scenes:
+            if references or (path.endswith((".tscn", ".tres"))
+                              and any(scene_path in scene for scene_path in campaign_scene_paths)):
+                raise ValueError(f"Unregistered Forest kit consumer {path}: {sorted(references)}")
+        missing = references - staged.keys()
+        if missing:
+            raise ValueError(f"{path} references missing staged Forest outputs: {sorted(missing)}")
+
+
+def validated_outputs():
+    kit = json.loads((SOURCE / "kit.json").read_text())
+    maps = campaign_maps(kit)
+    outputs = render_all(sorted(maps))
+    validate_consumers(outputs, maps)
+    for name, scene in maps.items():
+        _, layout = read_layout(name)
+        channel = landmarks(layout).get("channel")
+        if channel and f"shader_parameter/ground_painting_origin = Vector2{channel[1]}" not in (
+                PROJECT / scene).read_text():
+            raise ValueError(f"{name} floor channel origin differs from its cropped artwork: {channel[1]}")
+    return maps, outputs
+
+
+def check_outputs(outputs):
+    for path, content in outputs.items():
+        if path.suffix == ".tscn":
+            matches = path.read_bytes() == content
+        else:
+            with Image.open(path) as actual, Image.open(BytesIO(content)) as expected:
+                matches = actual.size == expected.size and not ImageChops.difference(
+                    actual.convert("RGBA"), expected.convert("RGBA")).getbbox(alpha_only=False)
+        if not matches:
+            raise ValueError(f"{path} differs from the staged Forest kit bake")
+
+
 def publish(outputs):
     # Stage beside each destination so each replacement stays on its filesystem.
     staging = {}
@@ -303,19 +480,22 @@ def publish(outputs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    layouts = sorted(path.stem for path in SOURCE.glob("*.json") if path.name != "kit.json")
-    parser.add_argument("layout", nargs="?", choices=layouts,
-                        help="single-map builds are unsafe; use --all")
+    parser.add_argument("layout", nargs="?", help="single-map builds are unsafe; use --all")
     parser.add_argument("--all", action="store_true", help="rebuild every Forest kit map")
+    parser.add_argument("--check", action="store_true", help="compare staged outputs without publishing")
     args = parser.parse_args()
     if args.layout or not args.all:
         parser.error("single-map builds can leave shared outputs inconsistent; use --all")
-    if not layouts:
-        parser.error("no Forest kit layouts found")
-    outputs = render_all(layouts)
-    LIBRARY.mkdir(exist_ok=True)
-    publish(outputs)
-    print(f"Rebuilt {len(layouts)} Forest maps and {len(outputs)} outputs.")
+    try:
+        maps, outputs = validated_outputs()
+        if args.check:
+            check_outputs(outputs)
+        else:
+            publish(outputs)
+    except (OSError, ValueError, KeyError) as error:
+        parser.exit(1, f"Forest kit: {error}\n")
+    action = "Verified" if args.check else "Rebuilt"
+    print(f"{action} {len(outputs)} outputs for {', '.join(sorted(maps))}.")
 
 
 if __name__ == "__main__":

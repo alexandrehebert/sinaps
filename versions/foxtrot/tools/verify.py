@@ -17,19 +17,29 @@ PROJECT = TOOLS.parent
 LAUNCHER = TOOLS / "Launch-foxtrot.command"
 GODOT_ERROR = re.compile(r"^\s*(?:SCRIPT ERROR|SHADER ERROR|ERROR):", re.MULTILINE)
 SCRIPT_CHECKS = {
+    "maple_composition": "PASS: Maple components preserve independent motion, anchors and gate travel.",
     "portal_traversal": "PASS: four-way steering into blue,",
     "biome_campaign": "PASS: Forest selection,",
     "forest_registration": "PASS: Forest artwork anchors and walkability match the five live campaign maps.",
-    "first_bites_routes": "PASS: all 240 First Bites fruit layouts have a complete winning route.",
+    "map_layouts": "PASS: authored map rows, reset isolation and all three campaign export roots.",
+    "first_bites_routes": "PASS: First Bites keeps fixed altars on restart and has a complete winning route.",
+    "first_bites_greybox": "PASS: First Bites greybox switches presentation without changing the winning route.",
+    "forest_greybox": "PASS: all five Forest greybox routes match the artwork presentation.",
+    "forest_shell_independence": "PASS: all five diagnostic shells start without loading current-world artwork.",
     "forage_entrances": "PASS: biome forage pools, all 42 entrances and key reactions,",
     "frame_budget": "PASS: 59.94 Hz cadence,",
     "steering_corrections": "PASS: Foxtrot Game keyboard steering corrections and late wall turns.",
+    "snake_motion": "PASS: quick glide, turn, growth, pause, cloth motion, and split snake meshes.",
     "bite_facings": "PASS: registered bite and chew faces, straight anticipation and two diagonal pickups.",
     "snake_personalities": "PASS: snake portraits, registered cels and selected artwork in all five Forest levels.",
     "debug_startup": "PASS: F5 splash follows wide and tall windows and opens Debug.",
 }
 RENDERED_CHECKS = {
+    "maple_wind": "PASS: Maple crowns move while separate fallen leaves stay fixed.",
+    "forest_greybox_rendering": "PASS: greybox grid and snake render at four window sizes and across portals.",
     "first_bites_foliage": "PASS: First Bites animates its own foreground sprites and draws them over Charlie.",
+    "forest_section_depth": "PASS: one Forest snake passes both in front of and behind the same oak.",
+    "portal_crossing_overlap": "PASS: Portal Crossing renders a split body, a clear river and a sealed amber exit.",
     "jade_galleries_foreground": "PASS: Jade Galleries foreground covers snake and food",
 }
 
@@ -101,7 +111,7 @@ def record_browser_reports(output, reports):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, help="Create this directory for logs and failure frames.")
-    parser.add_argument("--headless-only", action="store_true", help="Skip the two rendered tests.")
+    parser.add_argument("--headless-only", action="store_true", help="Skip the rendered tests.")
     parser.add_argument(
         "--browser-report", action="append", type=Path, default=[],
         help="Record a browser frame-budget JSON sample. Repeat for multiple samples.",

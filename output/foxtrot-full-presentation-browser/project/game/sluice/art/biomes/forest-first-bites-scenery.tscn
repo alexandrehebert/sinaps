@@ -1,0 +1,54 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-clearing-props.png" id="1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_boulders"]
+atlas = ExtResource("1")
+region = Rect2(0, 0, 124, 76)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_stone"]
+atlas = ExtResource("1")
+region = Rect2(124, 0, 64, 46)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_leaves"]
+atlas = ExtResource("1")
+region = Rect2(188, 0, 64, 46)
+filter_clip = true
+
+[node name="Scenery" type="Node2D"]
+texture_filter = 1
+modulate = Color(0.87, 0.87, 0.86, 1)
+
+[node name="WestBoulders" type="Sprite2D" parent="."]
+position = Vector2(-65, 125)
+texture = SubResource("AtlasTexture_boulders")
+
+[node name="WestLeaves" type="Sprite2D" parent="."]
+position = Vector2(-41, 313)
+texture = SubResource("AtlasTexture_leaves")
+
+[node name="NorthWestLeaves" type="Sprite2D" parent="."]
+position = Vector2(119, -26)
+texture = SubResource("AtlasTexture_leaves")
+
+[node name="NorthEastStone" type="Sprite2D" parent="."]
+position = Vector2(389, -27)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="EastLeaves" type="Sprite2D" parent="."]
+position = Vector2(600, 105)
+texture = SubResource("AtlasTexture_leaves")
+
+[node name="EastBoulders" type="Sprite2D" parent="."]
+position = Vector2(621, 265)
+texture = SubResource("AtlasTexture_boulders")
+
+[node name="SouthEastStone" type="Sprite2D" parent="."]
+position = Vector2(431, 521)
+texture = SubResource("AtlasTexture_stone")
+
+[node name="SouthWestLeaves" type="Sprite2D" parent="."]
+position = Vector2(154, 533)
+texture = SubResource("AtlasTexture_leaves")

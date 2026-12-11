@@ -1,0 +1,45 @@
+[gd_resource type="Resource" load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://game/sluice/play/sluice_biome.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://ckkeo8h4n7c5q" path="res://game/sluice/art/biomes/forest-terrain-floor.png" id="2"]
+[ext_resource type="Texture2D" uid="uid://cra3ko1s4ytdy" path="res://game/sluice/art/biomes/forest-exit.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://e8o4583u5rcq" path="res://game/sluice/art/biomes/forest-terrain-exterior.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://cl4dmi6j4bo03" path="res://game/sluice/art/biomes/forest-terrain-rim.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://w2h5u0kry0p8" path="res://game/sluice/art/biomes/forest-exit-glow.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://d4j0gwwpbxu0c" path="res://game/sluice/art/biomes/forest-shutter.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dt456ql5swm5k" path="res://game/sluice/art/biomes/forest-keyless-shutter.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://djjq7mmpmu1ok" path="res://game/sluice/art/biomes/forest-locked.png" id="9"]
+[ext_resource type="Texture2D" uid="uid://7ard1gkni2gm" path="res://game/sluice/art/biomes/forest-keyless.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://dfgnljf15si03" path="res://game/sluice/art/biomes/forest-open.png" id="11"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-portal-seal-vortex-paint.png" id="15"]
+
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-court-edge-paint.png" id="edge_paint"]
+
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-exit-arrow.png" id="exit_arrow"]
+
+[resource]
+court_edge_paint = ExtResource("edge_paint")
+script = ExtResource("1")
+forage_habitat = 0
+vortex_surface = ExtResource("15")
+vortex_black_hole = true
+vortex_crown_lensing = true
+vortex_amber_seals = true
+floor_texture = ExtResource("2")
+exit_frame = ExtResource("3")
+exit_frame_offset = Vector2(-144, -156)
+surround_texture = ExtResource("4")
+rim_texture = ExtResource("12")
+exit_arrow = ExtResource("exit_arrow")
+exit_glow = ExtResource("6")
+exit_open_effect_strength = 0.22
+keyed_shutter = ExtResource("7")
+keyless_shutter = ExtResource("8")
+locked_door = ExtResource("9")
+keyless_door = ExtResource("10")
+open_door = ExtResource("11")
+floor_light = Color(0.69, 0.72, 0.43, 1)
+edge_shadow = Color(0.34, 0.4, 0.24, 1)
+edge_light = Color(0.57, 0.62, 0.37, 1)

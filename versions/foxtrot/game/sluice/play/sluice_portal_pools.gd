@@ -4,6 +4,10 @@ extends Node2D
 const REVERSAL_SECONDS := 0.28
 const RELEASE_SECONDS := 0.095
 const Biome := preload("res://game/sluice/play/sluice_biome.gd")
+const Session := preload("res://game/sluice/play/sluice_session.gd")
+const VortexDeformation := preload("res://game/sluice/presentation/sluice_vortex_deformation.gd")
+const OPEN_SECONDS := VortexDeformation.OPEN_SECONDS
+const SEAL_SECONDS := VortexDeformation.SEAL_SECONDS
 const CORE_COLORS := {
 	Biome.VortexArt.GALAXY: [Color(0.24, 0.42, 0.56), Color(0.24, 0.42, 0.56)],
 	Biome.VortexArt.SNOW: [Color("#1673ed"), Color("#da3452")],

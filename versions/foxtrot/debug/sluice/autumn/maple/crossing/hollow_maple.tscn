@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/hollow_maple.png" id="wood"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_tree.png" id="shade_tree"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_garnet.png" id="crown_garnet"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_crimson.png" id="crown_crimson"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_copper.png" id="crown_copper"]
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/foliage.gd" id="wind"]
+
+
+[node name="GiantMaple" type="Node2D"]
+
+[node name="WestShade" type="Sprite2D" parent="."]
+texture = ExtResource("shade_tree")
+position = Vector2(-257, -14)
+
+[node name="EastShade" type="Sprite2D" parent="."]
+texture = ExtResource("shade_tree")
+position = Vector2(233, -12)
+
+[node name="Trunk" type="Sprite2D" parent="."]
+position = Vector2(-319, -481)
+texture = ExtResource("wood")
+self_modulate = Color(0.91, 0.85, 0.81, 1)
+centered = false
+
+[node name="WestCrown" type="Sprite2D" parent="."]
+texture = ExtResource("crown_garnet")
+position = Vector2(-210, -259)
+script = ExtResource("wind")
+reach = 2.0
+
+[node name="EastCrown" type="Sprite2D" parent="."]
+texture = ExtResource("crown_crimson")
+position = Vector2(223, -261)
+script = ExtResource("wind")
+reach = 2.0
+
+[node name="TopCrown" type="Sprite2D" parent="."]
+texture = ExtResource("crown_copper")
+position = Vector2(0, -329)
+script = ExtResource("wind")
+reach = 2.0

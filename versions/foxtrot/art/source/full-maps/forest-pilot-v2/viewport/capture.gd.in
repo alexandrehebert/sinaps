@@ -1,0 +1,264 @@
+extends Node
+## Scripted gameplay on the real scenes. Only the staging copy has the camera hook.
+
+const Game := preload("res://game/sluice/play/sluice_game.gd")
+const Session := Game.Session
+const STEP := 1.0 / Session.STEPS_PER_SECOND
+const PHONE := Vector2i(360, 800)
+const PHONE_LARGE := Vector2i(430, 932)
+const TALL := Vector2i(650, 1100)
+const STANDARD := Vector2i(1106, 876)
+const WIDE := Vector2i(1440, 900)
+const SHORT := Vector2i(640, 360)
+const LEVELS := {
+	"first": preload("res://game/sluice/play/sluice_first_bites.tscn"),
+	"portal": preload("res://game/sluice/play/sluice_portal_crossing.tscn"),
+	"riff": preload("res://game/sluice/play/sluice_vortex_pass.tscn"),
+}
+const ART_ORIGINS := {"first": Vector2(-397, -321), "portal": Vector2(-335, -383)}
+const KEYS := {
+	Vector2i.UP: KEY_UP, Vector2i.DOWN: KEY_DOWN, Vector2i.LEFT: KEY_LEFT, Vector2i.RIGHT: KEY_RIGHT,
+}
+
+var _view: SubViewport
+var _game: Game
+var _map := ""
+var _errors: Array[String] = []
+var _terrain: Texture2D
+var _walkable: PackedByteArray
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	_view = SubViewport.new()
+	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_view)
+	for name: String in LEVELS:
+		_setup(name, _fit_all_view(PHONE), false, false)
+		await _capture(name + "_fit_phone", PHONE)
+		_setup(name, PHONE, true, false)
+		await _capture(name + "_current_phone")
+		_setup(name, PHONE, true, name != "riff")
+		if name != "riff":
+			await _near_limits()
+			_setup(name, PHONE, true, true)
+		match name:
+			"first": await _first_bites()
+			"portal": await _crossing(false)
+			"riff": await _crossing(true)
+	if _errors.is_empty():
+		print("PASS: responsive camera routes, coverage, resize, HUD anchors and minimap.")
+	else:
+		for message in _errors:
+			push_error("Viewport review failed: " + message)
+	get_tree().quit(0 if _errors.is_empty() else 1)
+
+
+func _fit_all_view(output: Vector2i) -> Vector2i:
+	var scale_factor := minf(float(output.x) / STANDARD.x, float(output.y) / STANDARD.y)
+	return Vector2i((Vector2(output) / scale_factor).round())
+
+
+func _setup(name: String, size: Vector2i, follow: bool, paintings: bool) -> void:
+	if _game != null:
+		_game.free()
+	_map = name
+	_view.size = size
+	_game = (LEVELS[name] as PackedScene).instantiate() as Game
+	if follow:
+		_game.set_meta(&"viewport_review", true)
+	_view.add_child(_game)
+	_game.set_physics_process(false)
+	_game.session._rng.seed = 42
+	_game._restart()
+	_game.get_node("Levels").show()
+	_game._layout_view()
+	_terrain = null
+	if paintings:
+		_terrain = load("res://review/" + name + "_wide.png") as Texture2D
+		var floor := _game._floor_material
+		floor.set_shader_parameter(&"use_ground_painting", true)
+		floor.set_shader_parameter(&"ground_painting", _terrain)
+		floor.set_shader_parameter(&"ground_painting_origin", ART_ORIGINS[name])
+		floor.set_shader_parameter(&"ground_painting_edge_fade", 0.5)
+		floor.set_shader_parameter(&"painted_ground_overhang_shade", 0.0)
+		_game._forest_scenery.hide()
+		_game.get_node("Board/CourtExit/Door").hide()
+		if _game._painted_exit != null:
+			_game._painted_exit.hide()
+	_walkable = _layout_signature()
+
+
+func _move(direction: Vector2i, count: float) -> void:
+	if count <= 0.0:
+		return
+	var key: Key = KEYS[direction]
+	var press := InputEventKey.new()
+	press.physical_keycode = key
+	press.keycode = key
+	press.pressed = true
+	_view.push_input(press, true)
+	_game.step(STEP * count)
+	var release := press.duplicate() as InputEventKey
+	release.pressed = false
+	_view.push_input(release, true)
+
+
+func _resize(size: Vector2i) -> void:
+	var before := _game.session.cells.duplicate()
+	var station := _game.session.head_station()
+	_view.size = size
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_expect(_game._floor.size == Vector2(size), "floor follows real resize signal")
+	_expect(_game.session.cells == before and _game.session.head_station() == station,
+		"resize preserves occupied cells and progress")
+
+
+func _first_bites() -> void:
+	await _capture("first_west_phone")
+	var s := _game.session
+	var food := s.placed_forage.keys()
+	food.sort()
+	for cell: Vector2i in food:
+		_move(Vector2i.RIGHT, cell.x - s.cells[0].x)
+		var dy := cell.y - s.cells[0].y
+		_move(Vector2i(0, signi(dy)), absi(dy))
+		_expect(s.cells[0] == cell and s.phase == Session.Phase.RUNNING, "First Bites forage reached")
+	_move(Vector2i.RIGHT, s.board_size.x - 1 - s.cells[0].x)
+	await _capture("first_east_phone")
+	await _resize(WIDE)
+	await _capture("first_east_wide")
+	await _resize(SHORT)
+	_move(Vector2i.UP, s.cells[0].y)
+	await _capture("first_north_short")
+	_move(Vector2i.LEFT, s.cells[0].x - s.door_cell.x)
+	_expect(s.score == 3 and s.door_open, "First Bites gate opens after three food")
+	await _resize(PHONE_LARGE)
+	await _capture("first_gate_phone")
+	_move(Vector2i.UP, 1)
+	_game.step(Session.DOOR_OPEN_SECONDS + Session.DOOR_EXIT_SECONDS)
+	_expect(s.phase == Session.Phase.WON, "First Bites exit completes")
+	await _capture("first_win_phone")
+
+
+func _near_limits() -> void:
+	var start := _game.session.cells[0]
+	# Inject a drag through the real joystick input path, then steer west.
+	var touch := InputEventScreenTouch.new()
+	touch.position = Vector2(98.0, 460.0)
+	touch.pressed = true
+	_view.push_input(touch, true)
+	var drag := InputEventScreenDrag.new()
+	drag.position = touch.position + Vector2(0.0, -55.0)
+	_view.push_input(drag, true)
+	_game.step(STEP)
+	touch.pressed = false
+	_view.push_input(touch, true)
+	_expect(_game.session.cells[0] == start + Vector2i.UP, "synthetic touch drag steers north")
+	_move(Vector2i.LEFT, _game.session.cells[0].x)
+	await _capture(_map + "_west_limit")
+	await _resize(SHORT)
+	_move(Vector2i.DOWN, _game.session.board_size.y - 1 - _game.session.cells[0].y)
+	await _capture(_map + "_south_short")
+
+
+func _crossing(riff: bool) -> void:
+	var s := _game.session
+	await _capture(_map + "_west_phone")
+	_move(Vector2i.RIGHT, s.blue_pool.x - s.cells[0].x - 1)
+	_game.step(STEP * 0.65)
+	await _capture(_map + "_approach_phone")
+	_game.step(STEP * 0.35)
+	var crossing := STEP * s.portal_step_scale()
+	_game.step(crossing * 0.23)
+	var intake_offset := _game._board.position.x
+	await _capture(_map + "_intake_phone")
+	_game.step(crossing * 0.26)
+	_expect(_game._board.position.x < intake_offset, "camera tracks continuous portal focus")
+	await _capture(_map + "_transit_phone")
+	_game.step(crossing * 0.51)
+	_expect(s.cells[0] == s.amber_pool + Vector2i.RIGHT, "portal landing preserved")
+	await _capture(_map + "_emergence_phone")
+	await _resize(WIDE)
+	await _capture(_map + "_emergence_wide")
+	await _resize(TALL)
+	await _capture(_map + "_emergence_tall")
+	await _resize(PHONE_LARGE)
+	_move(Vector2i.RIGHT, s.key_cell.x - s.cells[0].x)
+	if riff:
+		_move(Vector2i.DOWN, s.key_cell.y - s.cells[0].y)
+	_expect(s.has_key, "key collected at its original cell")
+	await _capture(_map + "_key_phone")
+	if riff:
+		_move(Vector2i.RIGHT, s.door_cell.x - s.cells[0].x)
+	else:
+		_move(Vector2i.RIGHT, s.board_size.x - 1 - s.cells[0].x)
+		_expect(not s.crossing_pending(false), "tail cleared by the east camera limit")
+		await _capture("portal_east_phone")
+		_move(Vector2i.UP, 1)
+		_move(Vector2i.LEFT, s.cells[0].x - s.door_cell.x)
+	_expect(not s.crossing_pending(false), "tail clear before leaving the portal route")
+	_move(Vector2i.UP, s.cells[0].y - s.door_cell.y)
+	_game.step(Session.DOOR_USE_SECONDS + Session.DOOR_OPEN_SECONDS + 0.02)
+	_expect(s.phase == Session.Phase.EXITING, "keyed exit begins")
+	await _capture(_map + "_exit_phone")
+	_game.step(Session.DOOR_EXIT_SECONDS)
+	_expect(s.phase == Session.Phase.WON, "keyed exit completes")
+	await _capture(_map + "_win_phone")
+
+
+func _layout_signature() -> PackedByteArray:
+	var cells := PackedByteArray()
+	for y in range(-1, _game.session.board_size.y + 1):
+		for x in range(-1, _game.session.board_size.x + 1):
+			cells.append(int(_game.session.is_walkable(Vector2i(x, y))))
+	return cells
+
+
+func _capture(name: String, fit_to := Vector2i.ZERO) -> void:
+	var size := Vector2(_view.size)
+	var visible_world := Rect2(-_game._board.position, size)
+	var s := _game.session
+	var board_bounds := Rect2(Vector2.ZERO, Vector2(s.board_size) * Session.CELL_SIZE)
+	_expect(_game._minimap._camera_rect == visible_world.intersection(board_bounds),
+		"minimap viewport matches clipped board transform")
+	_expect(_layout_signature() == _walkable, "walkability and exterior unchanged")
+	if _terrain != null:
+		_expect(Rect2(ART_ORIGINS[_map], _terrain.get_size()).encloses(visible_world),
+			"entire viewport inside non-playable painting")
+	if _game.has_meta(&"viewport_review") and s.phase != Session.Phase.WON:
+		var head := s.point_at(s.head_station()) + _game._board.position
+		if not s.crossing_pending(false):
+			_expect(Rect2(Vector2.ZERO, size).grow(-30.0).has_point(head), "head inside safe viewport")
+			if _game._minimap.visible:
+				_expect(not _game._minimap.get_rect().intersects(Rect2(head - Vector2(40, 40), Vector2(80, 80))),
+					"minimap clears the head silhouette")
+		for node_name in ["Title", "Levels", "Score", "Minimap", "Status", "Objective"]:
+			var node := _game.get_node(node_name) as Control
+			if node.visible:
+				_expect(Rect2(Vector2.ZERO, size).encloses(node.get_rect()), node_name + " inside viewport")
+		_expect(not _game.get_node("Title").get_rect().intersects(_game._levels.get_rect()),
+			"level selector clears the title")
+		if _game._objective.visible:
+			_expect(not _game._objective.get_rect().intersects(_game._status.get_rect()),
+				"navigation message clears the status")
+	var metadata := {
+		"size": [_view.size.x, _view.size.y], "output": [fit_to.x, fit_to.y],
+		"camera": [visible_world.position.x, visible_world.position.y],
+		"cell": [s.cells[0].x, s.cells[0].y], "score": s.score, "phase": s.phase,
+		"board": [s.board_size.x, s.board_size.y], "crossing": s.crossing_pending(false),
+	}
+	print("LAYOUT:", name, ":", JSON.stringify(metadata))
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	var image := _view.get_texture().get_image()
+	print("FRAME:", name, ":", Marshalls.raw_to_base64(image.save_png_to_buffer()))
+
+
+func _expect(condition: bool, message: String) -> void:
+	if not condition:
+		_errors.append(_map + ": " + message)

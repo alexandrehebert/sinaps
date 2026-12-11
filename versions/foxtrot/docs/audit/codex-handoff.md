@@ -1,5 +1,8 @@
 # SINAPS Foxtrot: audit report and refactoring handoff
 
+> Historical snapshot. See the [stabilization record](stabilization-2026-12-10.md)
+> for current ownership, dependency checks and verification limits.
+
 **Audience:** a developer or coding agent working with the SINAPS repository.
 This document combines the audit, proposed project guidelines, external
 research, implementation sequence and acceptance gates. It is a handoff,
@@ -111,8 +114,11 @@ Details, source citations and evidence are in the [full audit](context-audit.md)
    mesh-warp or corner-pin static map art. Correct bad placement in the
    source. Animated deformation is a separate, existing behavior.
 4. **Preserve gameplay first.** Keep current routes, objectives, controls,
-   timing, growth, portals, camera, minimap, pause and restart unless the
-   user approves a specific change.
+   timing, growth, portals, minimap, pause and restart unless the user approves
+   a specific change. The user accepts camera following on narrow screens
+   instead of shrinking Charlie to fit the whole board; treat that as an
+   intentional presentation change to design and verify, not a change to
+   walkability or a blanket approval of other camera changes.
 5. **Protect the user's work.** Do not delete history, overwrite originals,
    reset unrelated changes, commit, push or deploy without a request.
 6. **Keep work version-local.** Foxtrot code, tools, artwork and docs belong
@@ -137,6 +143,13 @@ Define a small Forest **visual grammar** shared by both pilot maps:
   both sides. Treat ravines, gate thresholds and clearings similarly. Avoid
   hard rectangular crop boundaries or a detailed landmark pasted on a
   repeating floor.
+- **Viewport surroundings:** design the landscape and landmark continuations
+  beyond the playable area for supported portrait and landscape camera views,
+  including camera movement and limits. Match any extension to the populated
+  composition; do not stretch it or turn outside scenery into walkable area.
+  Establish supported dimensions and readability targets, and verify on real
+  devices where available. Following Charlie on narrow screens is acceptable;
+  document any unverified sizes, transitions or devices.
 - **Local character within a shared family:** First Bites is a readable
   clearing; Portal Crossing must also convey separation and traversal.
   Their shared materials and plants should clearly belong to the same

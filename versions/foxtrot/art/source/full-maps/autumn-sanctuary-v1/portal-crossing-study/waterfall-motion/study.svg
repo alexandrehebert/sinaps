@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="954" viewBox="0 0 1440 954">
+<title>Waterfall motion registration on the populated autumn crossing</title>
+<image width="1440" height="954" xlink:href="baseline.webp"/>
+<!-- Spring sprite origin in the native game frame. -->
+<g transform="translate(575 49)" fill="none" stroke-linecap="round">
+ <g stroke="#d6fcf2" opacity=".78">
+  <path d="M109 55 Q106 58 105 64 L105 76 M115 68 L114 86 M122 84 L122 101"/>
+  <path d="M102 125 Q99 128 99 134 L99 144 M110 139 L110 156 M118 153 L118 173"/>
+ </g>
+ <g stroke="#a1dcdc" opacity=".9">
+  <path d="M105 116 Q98 111 93 114 M119 116 Q123 109 127 112 M97 120 Q104 124 114 123"/>
+  <path d="M99 184 Q93 176 88 179 M115 186 Q125 175 132 181 M91 190 Q98 194 106 194 M119 193 Q126 193 133 190"/>
+ </g>
+</g></svg>

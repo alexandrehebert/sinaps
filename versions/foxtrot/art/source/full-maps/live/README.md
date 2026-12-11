@@ -1,5 +1,11 @@
 # Current Foxtrot map references
 
+Forest uses a honey-gold dashed guide over both woodland and autumn terrain.
+The guide has its own tint in `forest.tres`. The minimap and ground retain
+their edge palette. The earlier HUD-free First Bites views show the fixed
+pickup cells in [Debug](../autumn-sanctuary-v1/maple-kit/review/first_bites_boundary.png)
+and [the campaign](../autumn-sanctuary-v1/modular/review/fixed/first_bites_current.png).
+
 These populated references come from the live Foxtrot scenes at 1× on the
 Compatibility renderer in Chrome. They show the starting state, with Charlie
 and the available gameplay pieces in place. The captures keep the native 62 × 62 tile pitch. The new Forest views include the player HUD. Vortex Riff is framed wide enough to show
@@ -8,15 +14,15 @@ continue with the shared floor material.
 
 | Scene | Current populated view |
 | --- | --- |
-| First Bites | [Clearing with the shared floor and animated plants](first-bites-composed-forest.webp) |
-| The Key | [Woodland around the shared gate](the-key-composed-forest.webp) |
-| Portal Crossing | [River and its separate banks](portal-crossing-composed-forest.webp) |
-| Vortex Riff | [Ravine and rock gate](vortex-riff-composed-forest.webp) |
-| Switchyard | [Drainworks](switchyard.webp) |
+| First Bites | [Campaign](first-bites-gold-guide.webp) · [Debug Maple Sanctuary](../autumn-sanctuary-v1/maple-kit/review/first_bites_boundary.png) |
+| The Key | [Campaign](the-key-gold-guide.webp) · [Debug Lantern Garden](../autumn-sanctuary-v1/key-garden/review/boundary.png) |
+| Portal Crossing | [Campaign](portal-crossing-gold-guide.webp) · [Debug Autumn river](../autumn-sanctuary-v1/portal-crossing-study/river-geology/midstream/boundary.webp) · [Motion](../autumn-sanctuary-v1/portal-crossing-study/river-motion/painted-current.webp) · [Waterfall](../autumn-sanctuary-v1/portal-crossing-study/waterfall-motion/falls.webp) |
+| Vortex Riff | [Campaign](vortex-riff-gold-guide.webp) · [Debug Golden Ridge](../autumn-sanctuary-v1/vortex-riff-study/golden-ridge/review/boundary.webp) |
+| Switchyard | [Drainworks](switchyard.webp) · [Bretzel pickup](switchyard-bretzel.webp) |
 | Tidebreak | [Harbor](tidebreak-vortex-opening.webp) |
 | Canopy Bends | [Ravine](canopy-bends.webp) |
 | Jade Galleries | [Hillside temple](jade-galleries.webp) |
-| Threefold Gate | [Gate, pressure plates, and undergrowth](threefold-gate-composed-forest.webp) |
+| Threefold Gate | [Gate, pressure plates, and undergrowth](threefold-gate-gold-guide.webp) |
 
 The previous painted Forest review includes [First Bites](first-bites-painted-forest.webp),
 [The Key](the-key-painted-forest.webp), [Portal Crossing](portal-crossing-painted-forest.webp),
@@ -60,7 +66,7 @@ The prior campaign presentations remain available for reference.
 [Desert](desert-court-forest-style-idle.webp) ([open](desert-court-forest-style-idle-open.webp)) ·
 [Snow](snow-court-forest-style-idle.webp) ([open](snow-court-forest-style-idle-open.webp)) ·
 [Volcanic](volcanic-court-forest-style-idle.webp) ([open](volcanic-court-forest-style-idle-open.webp)) ·
-[Urban](urban-court-forest-style-idle.webp) ([open](urban-court-forest-style-idle-open.webp)) ·
+[Urban bretzel pickup](urban-court-bretzel.webp) · [Urban](urban-court-forest-style-idle.webp) ([open](urban-court-forest-style-idle-open.webp)) ·
 [Sea](sea-vortex-opening.webp) · [Tropical](tropical-vortex-opening.webp) · [Temple](temple-vortex-opening.webp)
 
 The [glacier portal animation](../../../review/snow-court-glacier-portals/crossing.webp)

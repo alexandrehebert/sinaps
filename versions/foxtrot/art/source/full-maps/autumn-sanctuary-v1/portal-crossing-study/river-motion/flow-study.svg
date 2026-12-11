@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="954" viewBox="0 0 1440 954">
+  <title>Portal Crossing river movement study</title>
+  <image width="1440" height="954" xlink:href="before.webp"/>
+  <!-- Native game coordinates. Transparent ink indicates the calm central reach. -->
+  <path fill="#074352" opacity=".45" d="M675 252 Q685 258 712 254 Q718 271 734 291 Q727 309 708 338 Q692 360 713 381 L698 386 Q682 361 686 344 Q713 308 711 290 Q688 268 675 252Z"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#9bcac0" opacity=".7" stroke-width="2" d="M680 403 Q686 393 697 394 M678 407 Q677 413 679 418 M719 405 Q724 412 719 425 M716 430 l-3 5"/>
+    <path stroke="#71b5b4" opacity=".65" stroke-width="2" d="M682 425 l4 7 M689 437 l2 3 M681 257 l-2 4 M690 267 l3 6 M710 290 l2 6 M708 306 l-4 8 M692 352 l1 5"/>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+Check: forest_greybox
+Command: ['/Users/axoune/Projects/axoon/sinaps/versions/foxtrot/tools/Launch-foxtrot.command', '--headless', '--script', 'res://tests/check_forest_greybox.gd']
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: all five Forest greybox routes match the artwork presentation.

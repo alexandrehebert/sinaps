@@ -1,5 +1,8 @@
 # Foxtrot: project context and audit
 
+> Historical snapshot. See the [stabilization record](stabilization-2026-12-10.md)
+> for current ownership, dependency checks and verification limits.
+
 ## Evidence and limits
 
 This is an evidence-based audit and implementation brief, not a claim that
@@ -136,6 +139,7 @@ about whether it is reachable, correct, unused or safe to remove.
 | --- | --- | --- |
 | P0, visual direction | Repeated floor and cutout vegetation meet individually painted channels and gates without a shared transition language. This is visible in the five current map proofs and route frames, not a diagnosis of every reported glitch. | Design the First Bites/Portal Crossing pair as complete populated compositions using a shared Forest grammar; review at native scale and in motion. Keep Charlie, the vortex, key, food and their animation language. |
 | P0, source integrity | The former single-map Forest bake could rewrite shared outputs without rebuilding the other maps. The kit now rejects single-map builds and stages all kit layouts; polygon/color extraction, external consumers and separate channel origins remain cross-file contracts. | Keep the all-layout guard and identify dependencies outside the kit. Verify independent anchors, rendered seams and untouched source art, not just bake equality. |
+| P1, viewport and surroundings | Uniformly fitted boards can leave extra viewport space around a small map; the user reports that the repeated background can look inconsistent with the map. The tall Portal Crossing capture below shows the river continuing through repeated floor; the extent of the mismatch across devices and the proposed art is not yet verified. | Establish supported viewport and readability targets, then design coherent surroundings and landmark continuations for all visible camera positions. Evaluate a following camera on narrow screens instead of shrinking Charlie solely to fit the whole board; keep the playable layout unchanged and verify navigation and presentation in motion. |
 | P1, layering | Sprite order, shader cover, foreground layers, alpha thresholds and portal screen warps all participate in overlaps; a long snake can occupy both sides of an object at once. | Give every piece a pivot and depth ownership, split authored front/back layers where useful, and retain per-section clipping where an overlap fixture demonstrates it is required. |
 | P1, change safety | Core session and controller concentrate geometry, transitions and display decisions; scene/export lists and authoring coordinates are repeated. | Characterize current routes, then extract one responsibility at a time around a validated level contract. Test actual packaged resources and preserve Debug and player behavior. |
 | P1, delivery | Publishing checks a triggering run but checks out a moving branch; PR and push verification differ. | Bind each release to the checked revision, make required checks explicit and exercise successive-push/failure scenarios before relying on the gate. |

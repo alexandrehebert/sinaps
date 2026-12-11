@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_board.tscn" id="1"]
 [ext_resource type="PackedScene" path="res://game/sluice/play/sluice_court_exit.tscn" id="2"]
@@ -7,15 +7,15 @@
 
 [ext_resource type="PackedScene" path="res://game/sluice/art/biomes/forest-kit-v1/the-key.tscn" id="kit"]
 
+[ext_resource type="Texture2D" path="res://game/sluice/art/biomes/forest-kit-v1/floor.png" id="shared_floor"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_forest"]
 resource_local_to_scene = true
 shader = ExtResource("4")
-shader_parameter/use_repeatable_floor = true
 
 [node name="FoxtrotKeyLevel" instance=ExtResource("1")]
-extra_board_padding = Vector2i(72, 154)
 biome = ExtResource("3")
-metadata/intro_level = 2
+repeatable_floor = ExtResource("shared_floor")
 
 [node name="Floor" parent="." index="0"]
 material = SubResource("ShaderMaterial_forest")

@@ -1,0 +1,9 @@
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: upright portals play inside full Debug and F1 restores the turn demo.
+PASS: three introductory exits, Next Level progression to Vortex Riff, and F1.
+PASS: the standalone compact floor-portal playtest works in both directions.
+PASS: the larger Sluice court playtest switches between all eight biomes in place.
+PASS: upright exit uses painted closing and opening cels and draws below Charlie when shut.
+PASS: level selection, scrolling camera, chasm collision and Vortex Riff completion.
+PASS: four-way steering into blue, amber remnant walkover, split rail, collisions, large-map goal and F1.

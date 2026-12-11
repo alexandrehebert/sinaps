@@ -1,0 +1,412 @@
+extends Node
+## Compare the same real snake pose with rear, front and section depth.
+
+const Game := preload("res://game/sluice/play/sluice_game.gd")
+const Session := Game.Session
+const STEP := 1.0 / Session.STEPS_PER_SECOND
+const ROOT := "res://review/production/"
+const DEPTH := preload("res://review/production/fern-depth.gdshader")
+const DIRECTIONS := {
+	"U": Vector2i.UP, "D": Vector2i.DOWN, "L": Vector2i.LEFT, "R": Vector2i.RIGHT,
+}
+
+var _review: Dictionary
+var _view: SubViewport
+var _game: Game
+var _plant: Node2D
+var _cover: Sprite2D
+var _rear_material: ShaderMaterial
+var _front_material: ShaderMaterial
+var _candidate_depth := false
+var _terrain: Texture2D
+var _name := ""
+var _spec: Dictionary
+var _failures: Array[String] = []
+
+
+func _ready() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	if DisplayServer.get_name() == "headless":
+		push_error("Forest production failed: a Godot renderer is required")
+		get_tree().quit(1)
+		return
+	_review = JSON.parse_string(FileAccess.get_file_as_string(ROOT + "production-layout.json"))
+	_view = SubViewport.new()
+	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(_view)
+	for name: String in _review.shared_maps:
+		_setup(name)
+		await _review_map()
+	_setup("portal_crossing")
+	await _portal_route()
+	if _failures.is_empty():
+		print("PASS: Forest production depth, contact, coverage and portal checkpoints.")
+	else:
+		for reason in _failures:
+			push_error("Forest production failed: " + reason)
+	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _point(coords: Array) -> Vector2:
+	return Vector2(coords[0], coords[1])
+
+
+func _setup(name: String) -> void:
+	if _game != null:
+		_game.free()
+	_name = name
+	_spec = _review.maps[name]
+	_view.size = Vector2i(_point(_spec.reference_frame))
+	var level := load(_spec.scene) as PackedScene
+	_game = level.instantiate() as Game
+	_view.add_child(_game)
+	_game.set_physics_process(false)
+	_game.session._rng.seed = 42
+	_game._restart()
+	_game._layout_view()
+	_terrain = load(ROOT + name + ".png") as Texture2D
+	var material := _game._floor_material
+	material.set_shader_parameter(&"use_ground_painting", true)
+	material.set_shader_parameter(&"ground_painting", _terrain)
+	material.set_shader_parameter(&"ground_painting_origin", _point(_spec.origin))
+	material.set_shader_parameter(&"ground_painting_edge_fade", 0.5)
+	material.set_shader_parameter(&"painted_ground_overhang_shade", 0.0)
+	_game._forest_scenery.hide()
+	_game.get_node("Board/CourtExit/Door").hide()
+	if _game._painted_exit != null:
+		_game._painted_exit.hide()
+
+	var pivot := _point(_review.fern.pivot)
+	_plant = Node2D.new()
+	_plant.position = _point(_spec.foot)
+	_game._board.add_child(_plant)
+	_game._board.move_child(_plant, 0)
+	_rear_material = ShaderMaterial.new()
+	_rear_material.shader = DEPTH
+	_front_material = ShaderMaterial.new()
+	_front_material.shader = DEPTH
+	_front_material.set_shader_parameter(&"front_layer", true)
+	for path in ["fern-contact", "fern-back", "fern-front"]:
+		var layer := _sprite(path)
+		layer.position = -pivot
+		if path != "fern-contact":
+			layer.material = _rear_material
+		_plant.add_child(layer)
+	_cover = _sprite("fern-cover")
+	_cover.position = _plant.position - pivot
+	_cover.set_meta(&"ground_y", _plant.position.y)
+	_cover.material = _front_material
+	_cover.z_index = 30
+	_game._board.add_child(_cover)
+	_cover.hide()
+	_set_depth(true)
+	var original_origin := -_point(_spec.native_reference_origin)
+	_expect(_game._board.position == original_origin, "native reference origin preserved")
+
+
+func _sprite(name: String) -> Sprite2D:
+	var layer := Sprite2D.new()
+	layer.texture = load(ROOT + name + ".png") as Texture2D
+	layer.centered = false
+	layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	return layer
+
+
+func _set_depth(enabled: bool) -> void:
+	_candidate_depth = enabled
+	_cover.visible = enabled
+	_sync_depth()
+
+
+func _set_existing_clip(enabled: bool) -> void:
+	_game._depth_scenery = _cover if enabled else null
+	_game._refresh_exit_masks()
+	# Match the regular head-depth binding without resubmitting a held pose.
+	var s := _game.session
+	_game.snake._body_ink.set_shader_parameter(&"head_ground_y", s.point_at(s.head_station()).y)
+
+
+func _sync_depth() -> void:
+	var points := PackedVector3Array()
+	var near_skin := Image.create_empty(_cover.texture.get_width(), _cover.texture.get_height(), false, Image.FORMAT_L8)
+	if _candidate_depth:
+		var pose: Dictionary = _game.snake.pose
+		var rail: PackedVector2Array = pose.centerline
+		var s := _game.session
+		var depths := PackedFloat32Array()
+		depths.resize(rail.size())
+		var reach := Rect2(_cover.position, _cover.texture.get_size()).grow(66.0)
+		for i in rail.size():
+			var station := lerpf(s.tail_station(), s.head_station(), float(i) / (rail.size() - 1))
+			depths[i] = s.point_at(station).y
+		for i in range(0, rail.size(), 2):
+			if reach.has_point(rail[i]):
+				var local := rail[i] - _cover.position
+				points.append(Vector3(local.x, local.y, float(depths[i] < _plant.position.y)))
+		_raster_near_skin(near_skin, depths)
+	_expect(points.size() <= 64, "local sampler stays within the prototype's section limit")
+	var count := mini(64, points.size())
+	points.resize(64)
+	var near_texture := ImageTexture.create_from_image(near_skin)
+	for material in [_rear_material, _front_material]:
+		material.set_shader_parameter(&"sections", points)
+		material.set_shader_parameter(&"section_count", count)
+		material.set_shader_parameter(&"near_skin", near_texture)
+
+
+func _raster_near_skin(mask: Image, depths: PackedFloat32Array) -> void:
+	var arrays := _game.snake._body._skin.mesh.surface_get_arrays(0)
+	var vertices: PackedVector2Array = arrays[Mesh.ARRAY_VERTEX]
+	var indices: PackedInt32Array = arrays[Mesh.ARRAY_INDEX]
+	for index in range(0, indices.size(), 3):
+		var left := indices[index]
+		var middle := indices[index + 1]
+		var right := indices[index + 2]
+		@warning_ignore("integer_division")
+		var depth := Vector3(depths[left / 2], depths[middle / 2], depths[right / 2])
+		if maxf(maxf(depth.x, depth.y), depth.z) < _plant.position.y:
+			continue
+		var a := vertices[left] - _cover.position
+		var b := vertices[middle] - _cover.position
+		var c := vertices[right] - _cover.position
+		_raster_triangle(mask, a, b, c, depth)
+
+
+func _raster_triangle(mask: Image, a: Vector2, b: Vector2, c: Vector2, depth: Vector3) -> void:
+	var side_b := b - a
+	var side_c := c - a
+	var area := side_b.cross(side_c)
+	if is_zero_approx(area):
+		return
+	var first := Vector2i(a.min(b).min(c).floor()).max(Vector2i.ZERO)
+	var last := Vector2i(a.max(b).max(c).ceil()).min(mask.get_size())
+	for y in range(first.y, last.y):
+		for x in range(first.x, last.x):
+			var relative := Vector2(x + 0.5, y + 0.5) - a
+			var u := relative.cross(side_c) / area
+			var v := side_b.cross(relative) / area
+			if u >= 0.0 and v >= 0.0 and u + v <= 1.0:
+				var ground := depth.dot(Vector3(1.0 - u - v, u, v))
+				if ground >= _plant.position.y:
+					mask.set_pixel(x, y, Color.WHITE)
+
+
+func _review_map() -> void:
+	await _save("populated")
+	for index in _spec.route.size():
+		if index == int(_spec.grow_after):
+			# Portal Crossing's original spawn tail occupies (0, 4). Let it
+			# advance before extending the body for the return through that lane.
+			_game.session._pending_growth = 30
+		var step_text: String = _spec.route[index]
+		_move_cells(DIRECTIONS[step_text[0]], int(step_text.substr(1)))
+	_expect(_game.session.phase == Session.Phase.RUNNING, "long route active")
+	_expect(_game.session.cells.size() >= 14, "fixture reached a long body")
+	_expect(_game.session.cells[0].y == floori(float(_spec.near_y) / Session.CELL_SIZE),
+		"near reach uses intended lane")
+	var station := _game.session.head_station()
+	for index in 3:
+		_game.step(STEP * [0.24, 0.37, 0.34][index])
+		_expect(_game.session.head_station() > station, "motion checkpoint advances")
+		station = _game.session.head_station()
+		await _save("motion_" + str(index))
+
+	await _compare_depth()
+	await _save("long")
+	await _resize_and_save(Vector2i(1440, 900), "wide")
+	await _resize_and_save(Vector2i(980, 1100), "tall")
+
+
+func _compare_depth() -> void:
+	_game.snake._shadow.hide()
+	_game.snake.hide()
+	_cover.hide()
+	_set_depth(false)
+	var only_plant := await _detail()
+	_plant.hide()
+	var only_soil := await _detail()
+	_plant.show()
+	_game.snake.show()
+	_set_depth(false)
+	var actor_over := await _detail()
+	_plant.z_index = 30
+	var plant_over := await _detail()
+	_plant.z_index = 0
+	_set_existing_clip(true)
+	var existing_clip := await _detail()
+	_set_existing_clip(false)
+	_set_depth(true)
+	var section_depth := await _detail()
+	_set_depth(false)
+	var restored := await _detail()
+	_expect(restored.get_data() == actor_over.get_data(), "mask off restores comparison")
+	_expect(_game.snake._paint.get_shader_parameter(&"scenery_bounds") == Vector4.ZERO,
+		"mask removal clears the shader bounds")
+
+	var alpha := _cover.texture.get_image()
+	var far_count := 0
+	var near_count := 0
+	var rear_errors := 0
+	var front_errors := 0
+	var section_errors := 0
+	var outside_errors := 0
+	var old_mask_errors := 0
+	var bend_contacts := 0
+	var bend_row_disagreements := 0
+	for y in alpha.get_height():
+		var board_y := _cover.position.y + y
+		var far := absi(int(board_y) - int(_spec.far_y)) <= 13
+		var near := absi(int(board_y) - int(_spec.near_y)) <= 13
+		for x in alpha.get_width():
+			var pixel := Vector2i(x, y)
+			var a := alpha.get_pixelv(pixel).a
+			if a < 0.01:
+				outside_errors += int(_delta(actor_over.get_pixelv(pixel), section_depth.get_pixelv(pixel)) > 0.025)
+			var board_x := x + _cover.position.x
+			if a < 0.98 or not (far or near) or board_x < 44.0:
+				continue
+			var plant := only_plant.get_pixelv(pixel)
+			var actor := actor_over.get_pixelv(pixel)
+			if _delta(plant, only_soil.get_pixelv(pixel)) < 0.04 or _delta(actor, plant) < 0.12:
+				continue
+			var expected := plant if far else actor
+			var disagreement := int(_delta(section_depth.get_pixelv(pixel), expected) > 0.025)
+			# The row-only oracle applies to the straight reaches. At the inside
+			# of the bend, lifted ink and ground samples can belong to either row.
+			if board_x < Session.CELL_SIZE * 0.5 + 18.0:
+				bend_contacts += 1
+				bend_row_disagreements += disagreement
+				continue
+			far_count += int(far)
+			near_count += int(near)
+			rear_errors += int(_delta(actor, expected) > 0.025)
+			front_errors += int(_delta(plant_over.get_pixelv(pixel), expected) > 0.025)
+			section_errors += disagreement
+			old_mask_errors += int(_delta(existing_clip.get_pixelv(pixel), expected) > 0.025)
+
+	_expect(far_count >= 35 and near_count >= 12, "both reaches have enough opposed opaque contacts")
+	_expect(rear_errors > 0 and front_errors > 0, "neither whole-sprite order can represent both reaches")
+	_expect(section_errors == 0 and outside_errors == 0, "section mask separates contacts without outside bleed")
+	_metadata("depth", {
+		"far": far_count, "near": near_count, "whole_rear_wrong": rear_errors,
+		"whole_front_wrong": front_errors, "section_wrong": section_errors,
+		"existing_mask_wrong": old_mask_errors,
+		"bend_contacts": bend_contacts, "bend_row_disagreements": bend_row_disagreements,
+		"outside_wrong": outside_errors, "snake_cells": _game.session.cells.size(),
+		"foot": _spec.foot, "crop_size": [alpha.get_width(), alpha.get_height()],
+	})
+	_emit("whole_rear", actor_over)
+	_emit("whole_front", plant_over)
+	_emit("existing_clip", existing_clip)
+	_emit("sections", section_depth)
+	_set_depth(true)
+	_game.snake._shadow.show()
+
+
+func _portal_route() -> void:
+	_move(Vector2i.RIGHT, 2.0)
+	var interval := STEP * _game.session.portal_step_scale()
+	_game.step(interval * 0.49)
+	await _save("intake")
+	_game.step(interval * 0.51)
+	_expect(_game.session.cells[0] == _game.session.amber_pool + Vector2i.RIGHT,
+		"portal landing on its original cell")
+	await _save("emergence")
+	_move(Vector2i.RIGHT, 1.0)
+	_expect(_game.session.has_key, "original floor key collected")
+	_move(Vector2i.UP, 3.0)
+	_expect(not _game.session.crossing_pending(false), "tail clears the river crossing")
+	await _save("tail_clear")
+
+
+func _move(direction: Vector2i, cells: float) -> void:
+	_game._steer(direction)
+	_game.step(STEP * cells)
+
+
+func _move_cells(direction: Vector2i, count: int) -> void:
+	var s := _game.session
+	_game._steer(direction)
+	for i in count:
+		var start := s.cells[0]
+		for attempt in 60:
+			_game.step(STEP / 16.0)
+			if s.cells[0] != start or s.phase != Session.Phase.RUNNING:
+				break
+		if s.cells[0] != start + direction:
+			_expect(false, "movement %s from %s stopped at %s with collision %s" % [
+				direction, start, s.cells[0], s.collision,
+			])
+			return
+
+
+func _resize_and_save(size: Vector2i, name: String) -> void:
+	_view.size = size
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await _save(name)
+
+
+func _prepare_capture() -> void:
+	for path in ["Title", "Version", "Levels", "Score", "FrameRate", "Minimap", "Status", "Objective"]:
+		_game.get_node(path).hide()
+	_game._joystick_hint.hide()
+	await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+
+
+func _detail() -> Image:
+	await _prepare_capture()
+	return _view.get_texture().get_image().get_region(
+		Rect2i(Vector2i(_game._board.position + _cover.position), _cover.texture.get_size()))
+
+
+func _save(name: String) -> void:
+	_sync_depth()
+	_expect(_plant.position == _point(_spec.foot), "root pivot stays fixed through motion and resize")
+	var world_view := Rect2(-_game._board.position, Vector2(_view.size))
+	_expect(Rect2(_point(_spec.origin), _terrain.get_size()).encloses(world_view), "full view covered")
+	await _prepare_capture()
+	var board := _game._board.position
+	var s := _game.session
+	var rows: Array[String] = []
+	for y in s.board_size.y:
+		var row := ""
+		for x in s.board_size.x:
+			row += "." if s.is_walkable(Vector2i(x, y)) else "#"
+		rows.append(row)
+	var food: Array = []
+	for cell: Vector2i in s.placed_forage:
+		food.append([cell.x, cell.y, s.placed_forage[cell]])
+	_metadata(name, {
+		"viewport": [_view.size.x, _view.size.y], "origin": [board.x, board.y], "pitch": Session.CELL_SIZE,
+		"walkable": rows, "door": _cell(s.door_cell), "seed": 42, "food": food,
+		"head": _cell(s.cells[0]), "key": _cell(s.key_cell), "blue": _cell(s.blue_vortex),
+		"amber": _cell(s.amber_vortex), "station": s.head_station(), "count": s.cells.size(),
+		"foot": _spec.foot,
+	})
+	_emit(name, _view.get_texture().get_image())
+
+
+func _cell(cell: Vector2i) -> Array[int]:
+	return [cell.x, cell.y]
+
+
+func _metadata(key: String, payload: Dictionary) -> void:
+	print("LAYOUT:", _name + "_" + key, ":", JSON.stringify(payload))
+
+
+func _emit(key: String, image: Image) -> void:
+	print("FRAME:", _name + "_" + key, ":", Marshalls.raw_to_base64(image.save_png_to_buffer()))
+
+
+func _delta(a: Color, b: Color) -> float:
+	return maxf(absf(a.r - b.r), maxf(absf(a.g - b.g), absf(a.b - b.b)))
+
+
+func _expect(condition: bool, reason: String) -> void:
+	if not condition:
+		_failures.append(_name + ": " + reason)

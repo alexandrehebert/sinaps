@@ -63,7 +63,11 @@ On macOS, open the editor with
 **sinaps** and Charlie’s icon.
 
 Open [Launch-first-bites-debug.command](tools/Launch-first-bites-debug.command)
-to start **First Bites** in a maximized **sinaps Debug** window. The Terminal
+to start **First Bites** with [Maple Sanctuary](art/source/full-maps/autumn-sanctuary-v1/maple-kit/README.md)
+in a maximized **sinaps Debug** window. The launcher fits the full scene.
+Open [Launch-the-key-debug.command](tools/Launch-the-key-debug.command) for **The Key** in the [Lantern Garden](art/source/full-maps/autumn-sanctuary-v1/key-garden/README.md).
+Portal Crossing retains its [Autumn atlas](art/source/full-maps/autumn-sanctuary-v1/modular/README.md). Embedded comparison views and exported players keep their
+existing artwork. The Terminal
 launcher reopens the same level when Godot quits or is force-quit. Press
 **Ctrl+C** in that Terminal to stop the game and its automatic relaunch.
 
@@ -71,13 +75,53 @@ Open [project.godot](project.godot) and press **F5 → Game**. Exported
 players open the bandana selector directly. Choose a snake, press **Next**,
 select a level and press **Play**. Use **Back** in the selector to change
 bandana and **Levels** or **Esc** during play to choose a level again.
+
+Menus keep keyboard focus for navigation. The shared Foxtrot theme leaves the
+focus style empty because the former per-button ring doubled the selected
+border on startup. Keep selection styling separate from focus.
+The thicker selected border used to increase the bottom padding and lift the
+map name. Keep content margins identical across all button states.
+
 Gold is the default. The game remembers your most recently played choice.
 [Character artwork](art/review/bandana-personalities-v1/README.md)
 
 Use **arrow keys**, **WASD**, or a touch or mouse drag to start and steer.
+Drag from wherever you press. The ring stays centered when you press near
+its edge, but the grip follows your movement from that starting point.
 Release the drag to hide the joystick. Press **Space** to pause and **R** to
 restart. Fruit scores and grows Charlie. Wall or body collisions end the run.
 Tap, click or press **R** on the result screen to play again.
+
+For a development-only First Bites greybox, launch
+`versions/foxtrot/tools/Launch-foxtrot.command res://debug/sluice/sluice_first_bites_greybox.tscn`
+from the repository root. Press **G** to switch between the diagnostic shapes
+and existing artwork without restarting the run. This isolated prototype is
+not part of the player export; only First Bites is supported. It hides the
+original board rather than replacing its rendering work.
+
+For all five Forest maps, launch
+`versions/foxtrot/tools/Launch-foxtrot.command res://debug/sluice/sluice_forest_greybox.tscn`.
+Press **1–5** to select a map and **G** to switch between diagnostic world
+shapes and the existing artwork without restarting. The same session, HUD,
+minimap, camera and controls are used in both modes. **Next Level** keeps
+the selected mode; **Levels** opens the normal selector and leaves the
+diagnostic preview. The first switch preserves an active mouse or touch drag. While the
+diagnostic view is active, artwork canvases are hidden and recurring pose,
+scenery and effect updates are suspended. Diagnostic mode
+initially constructs only the shared game shell; the current-art scene is
+created on the first artwork switch around the same session. The shared
+controller does not preload the current-world artwork. Returning to art
+samples the current run; transient effects missed while hidden are not
+replayed. This development scene is not included in player exports.
+
+The five-map preview starts with an experimental slow-entry glide. Press **T**
+to compare it with the original glide at the same 2.2 cells per second. The selection persists through map
+changes, restart and artwork switches, and takes effect on the next cell if
+changed mid-movement. Both preview modes disable the special late wall turn;
+the regular game retains its original movement and steering.
+The diagnostic snake uses a tapered green shape with a directional eye,
+inspired by the frost-ring motion study. Its [full-map study](art/source/full-maps/greybox-snake-v1/README.md)
+preserves the prior diagnostic view and candidate compositions.
 
 The top-right minimap traces the playable terrain in the biome's colors.
 The head dot matches the selected snake's bandana, and the trail matches its
@@ -92,9 +136,9 @@ The level selector groups five levels under **Forest**. After a win, choose
 **Next Level** to continue with the same bandana. Threefold Gate ends the
 Forest campaign. Enter each exit from the south.
 
-1. **First Bites** scatters three different fruits on mossy stones across a 13 × 9 clearing.
-   Each run samples new spots across the left, middle, and right of the clearing,
-   with fruit in both the north and south halves.
+1. **First Bites** places berries and a pear on the same upper row of a 13 × 9 clearing.
+   A crabapple sits centered below them. Every restart keeps the berries at
+   (3, 2), the pear at (9, 2) and the crabapple at (6, 6), counting from zero.
    Eat all three in any order to lift the keyless exit shutter.
    Enter the open door from below.
 2. **The Key** has one key on the floor. Pick it up and carry it to the exit.
@@ -252,7 +296,13 @@ for the earlier pose and route reviews.
 
 ## Code layout and verification
 
-- `game/sluice/play/` contains the continuous board, gameplay session, and snake renderer.
+- `game/sluice/sluice_scene_flow.gd` owns the campaign paths and order.
+  `play/sluice_forest_levels.gd` selects rules by scene path for the board
+  and diagnostic shell. `play/sluice_map_layout.gd` owns geometry and
+  `play/sluice_session.gd` advances the run. These paths are under `game/sluice/`.
+- `game/sluice/play/sluice_game_core.gd` owns controls, HUD and camera.
+  `sluice_game.gd` adds the artwork and uses the pose and effect adapters
+  under `game/sluice/presentation/`.
 - `game/sluice/routes/` contains the individual turn demo scenes used by Debug and capture.
 - `debug/sluice/` contains the F5 workspace, viewport preview, comparisons, and PNG export.
 - `archive/` contains runnable Moonwell scenes, earlier turn experiments, and the turn gallery.

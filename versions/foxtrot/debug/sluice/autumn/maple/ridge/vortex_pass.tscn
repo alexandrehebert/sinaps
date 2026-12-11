@@ -1,0 +1,1196 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/ridge/birch.tscn" id="birch"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/ridge/bent_pine.tscn" id="bent_pine"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/ridge/red_maple.tscn" id="red_maple"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/ridge/housing.tscn" id="housing"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/tall_pine.tscn" id="tall_pine"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/pine.tscn" id="young_pine"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/maple_copper.tscn" id="maple_copper"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/maple_gold.tscn" id="maple_gold"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/fern.tscn" id="fern"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/tuft.tscn" id="tuft"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/sedge.tscn" id="sedge"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/bracken.tscn" id="bracken"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/scarlet.tscn" id="scarlet"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/tangerine.tscn" id="tangerine"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/honey.tscn" id="honey"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/sunlight.tscn" id="sunlight"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/ridge/ravine.png" id="ravine"]
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/ridge/ridge.gd" id="script"]
+
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/grove_shadow.tscn" id="grove_shadow"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/grove_ruby.tscn" id="grove_ruby"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/grove_bonfire.tscn" id="grove_bonfire"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/fan.tscn" id="fan"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/boulder.tscn" id="boulder"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/frond.tscn" id="frond"]
+[ext_resource type="PackedScene" path="res://debug/sluice/autumn/maple/components/bush.tscn" id="bush"]
+
+[ext_resource type="Shader" path="res://debug/sluice/autumn/maple/ridge/ravine_fog.gdshader" id="fog_shader"]
+
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/components/outer_canopy.gd" id="outer_canopy"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_rust.png" id="outer_rust"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_garnet.png" id="outer_garnet"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_copper.png" id="outer_copper"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_crimson.png" id="outer_crimson"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/crown_amber.png" id="outer_amber"]
+
+[sub_resource type="FastNoiseLite" id="FogNoise"]
+seed = 204
+frequency = 0.017
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="Vapor"]
+width = 128
+height = 128
+seamless = true
+generate_mipmaps = false
+noise = SubResource("FogNoise")
+
+[sub_resource type="ShaderMaterial" id="RavineFog"]
+resource_local_to_scene = true
+shader = ExtResource("fog_shader")
+shader_parameter/vapor = SubResource("Vapor")
+
+[node name="GoldenRidge" type="Node2D"]
+texture_filter = 1
+script = ExtResource("script")
+
+
+[node name="DistantCanopy" type="Node2D" parent="." node_paths=PackedStringArray("foreground")]
+script = ExtResource("outer_canopy")
+foreground = NodePath("../NearCanopy")
+crowns = Array[Texture2D]([ExtResource("outer_rust"), ExtResource("outer_garnet"), ExtResource("outer_copper"), ExtResource("outer_crimson"), ExtResource("outer_amber")])
+clearing = Rect2(-430, -188, 3092, 792)
+
+[node name="OuterWood" type="Node2D" parent="."]
+
+[node name="GroveShadow101" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(-455, -279)
+scale = Vector2(1.10, 1.10)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveRuby102" parent="OuterWood" instance=ExtResource("grove_ruby")]
+position = Vector2(-100, -317)
+scale = Vector2(1.11, 1.11)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveBonfire103" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(235, -259)
+scale = Vector2(1.05, 1.05)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveShadow104" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(625, -268)
+scale = Vector2(1.10, 1.10)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveRuby105" parent="OuterWood" instance=ExtResource("grove_ruby")]
+position = Vector2(870, -313)
+scale = Vector2(1.03, 1.03)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveBonfire106" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(1320, -347)
+scale = Vector2(1.07, 1.07)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveShadow107" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(1680, -304)
+scale = Vector2(1.15, 1.15)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveRuby108" parent="OuterWood" instance=ExtResource("grove_ruby")]
+position = Vector2(2050, -270)
+scale = Vector2(1.00, 1.00)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveBonfire109" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(2370, -296)
+scale = Vector2(1.15, 1.15)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveShadow110" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(2750, -290)
+scale = Vector2(0.99, 0.99)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveShadow111" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(-420, 929)
+scale = Vector2(1.04, 1.04)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveRuby112" parent="OuterWood" instance=ExtResource("grove_ruby")]
+position = Vector2(-90, 923)
+scale = Vector2(1.19, 1.19)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveBonfire113" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(320, 952)
+scale = Vector2(1.00, 1.00)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveShadow114" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(640, 917)
+scale = Vector2(1.11, 1.11)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveRuby115" parent="OuterWood" instance=ExtResource("grove_ruby")]
+position = Vector2(884, 923)
+scale = Vector2(1.10, 1.10)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveBonfire116" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(1360, 889)
+scale = Vector2(1.10, 1.10)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveShadow117" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(1660, 903)
+scale = Vector2(0.98, 0.98)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveRuby118" parent="OuterWood" instance=ExtResource("grove_ruby")]
+position = Vector2(2010, 914)
+scale = Vector2(1.04, 1.04)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveBonfire119" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(2380, 923)
+scale = Vector2(1.17, 1.17)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveShadow120" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(2710, 867)
+scale = Vector2(1.15, 1.15)
+modulate = Color(0.58, 0.53, 0.51, 1)
+
+[node name="GroveRuby121" parent="OuterWood" instance=ExtResource("grove_ruby")]
+position = Vector2(-410, 0)
+scale = Vector2(1.02, 1.02)
+modulate = Color(0.64, 0.58, 0.54, 1)
+
+[node name="GroveShadow122" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(-410, 220)
+scale = Vector2(1.02, 1.02)
+modulate = Color(0.64, 0.58, 0.54, 1)
+
+[node name="GroveBonfire123" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(-410, 465)
+scale = Vector2(1.02, 1.02)
+modulate = Color(0.64, 0.58, 0.54, 1)
+
+[node name="GroveBonfire124" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(-410, 685)
+scale = Vector2(1.02, 1.02)
+modulate = Color(0.64, 0.58, 0.54, 1)
+
+[node name="GroveRuby125" parent="OuterWood" instance=ExtResource("grove_ruby")]
+position = Vector2(2610, 0)
+scale = Vector2(1.02, 1.02)
+modulate = Color(0.64, 0.58, 0.54, 1)
+
+[node name="GroveBonfire126" parent="OuterWood" instance=ExtResource("grove_bonfire")]
+position = Vector2(2610, 220)
+scale = Vector2(1.02, 1.02)
+modulate = Color(0.64, 0.58, 0.54, 1)
+
+[node name="GroveShadow127" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(2610, 465)
+scale = Vector2(1.02, 1.02)
+modulate = Color(0.64, 0.58, 0.54, 1)
+
+[node name="GroveShadow128" parent="OuterWood" instance=ExtResource("grove_shadow")]
+position = Vector2(2610, 685)
+scale = Vector2(1.02, 1.02)
+modulate = Color(0.64, 0.58, 0.54, 1)
+
+[node name="Ravine" type="Sprite2D" parent="."]
+texture = ExtResource("ravine")
+
+[node name="Fog" type="ColorRect" parent="Ravine"]
+material = SubResource("RavineFog")
+offset_left = -67.0
+offset_right = 67.0
+offset_top = -749.0
+offset_bottom = 749.0
+mouse_filter = 2
+
+
+[node name="DistantBough1" type="Sprite2D" parent="."]
+position = Vector2(946, -539)
+texture = ExtResource("outer_rust")
+modulate = Color(0.71, 0.64, 0.65, 1)
+
+[node name="DistantBough2" type="Sprite2D" parent="."]
+position = Vector2(1170, -540)
+texture = ExtResource("outer_garnet")
+modulate = Color(0.71, 0.64, 0.65, 1)
+
+[node name="DistantBough3" type="Sprite2D" parent="."]
+position = Vector2(1080, -580)
+texture = ExtResource("outer_copper")
+modulate = Color(0.71, 0.64, 0.65, 1)
+
+[node name="DistantBough4" type="Sprite2D" parent="."]
+position = Vector2(960, 969)
+texture = ExtResource("outer_crimson")
+modulate = Color(0.71, 0.64, 0.65, 1)
+
+[node name="DistantBough5" type="Sprite2D" parent="."]
+position = Vector2(1190, 974)
+texture = ExtResource("outer_amber")
+modulate = Color(0.71, 0.64, 0.65, 1)
+
+[node name="DistantBough6" type="Sprite2D" parent="."]
+position = Vector2(1065, 1000)
+texture = ExtResource("outer_rust")
+modulate = Color(0.71, 0.64, 0.65, 1)
+
+[node name="GroundLeaves" type="Node2D" parent="."]
+
+[node name="honey1" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(-46, 93)
+scale = Vector2(0.55, 0.55)
+
+[node name="scarlet2" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(-73, 92)
+scale = Vector2(0.7, 0.7)
+
+[node name="scarlet3" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(-75, 98)
+scale = Vector2(0.55, 0.55)
+
+[node name="scarlet4" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(173, 73)
+scale = Vector2(0.7, 0.7)
+
+[node name="tangerine5" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(190, 61)
+scale = Vector2(0.85, 0.85)
+
+[node name="honey6" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(197, 58)
+scale = Vector2(0.55, 0.55)
+
+[node name="tangerine7" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(585, 48)
+scale = Vector2(0.55, 0.55)
+
+[node name="tangerine8" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(570, 24)
+scale = Vector2(0.7, 0.7)
+
+[node name="scarlet9" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(565, 45)
+scale = Vector2(0.55, 0.55)
+
+[node name="tangerine10" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(743, 117)
+scale = Vector2(0.55, 0.55)
+
+[node name="scarlet11" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(697, 126)
+scale = Vector2(0.55, 0.55)
+
+[node name="honey12" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(746, 121)
+scale = Vector2(0.85, 0.85)
+
+[node name="honey13" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(871, 32)
+scale = Vector2(0.55, 0.55)
+
+[node name="tangerine14" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(860, 32)
+scale = Vector2(0.85, 0.85)
+
+[node name="scarlet15" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(110, 375)
+scale = Vector2(0.7, 0.7)
+
+[node name="tangerine16" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(92, 381)
+scale = Vector2(0.55, 0.55)
+
+[node name="honey17" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(147, 359)
+scale = Vector2(0.55, 0.55)
+
+[node name="honey18" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(467, 412)
+scale = Vector2(0.7, 0.7)
+
+[node name="honey19" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(428, 410)
+scale = Vector2(0.7, 0.7)
+
+[node name="tangerine20" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(451, 386)
+scale = Vector2(0.55, 0.55)
+
+[node name="honey21" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(421, 386)
+scale = Vector2(0.85, 0.85)
+
+[node name="tangerine22" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(798, 401)
+scale = Vector2(0.7, 0.7)
+
+[node name="honey23" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(793, 419)
+scale = Vector2(0.85, 0.85)
+
+[node name="tangerine24" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(787, 391)
+scale = Vector2(0.7, 0.7)
+
+[node name="tangerine25" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(755, 398)
+scale = Vector2(0.55, 0.55)
+
+[node name="tangerine26" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(1369, 25)
+scale = Vector2(0.85, 0.85)
+
+[node name="honey27" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(1353, 22)
+scale = Vector2(0.85, 0.85)
+
+[node name="tangerine28" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(1347, 28)
+scale = Vector2(0.85, 0.85)
+
+[node name="scarlet29" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(1369, 37)
+scale = Vector2(0.55, 0.55)
+
+[node name="honey30" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(1491, 77)
+scale = Vector2(0.7, 0.7)
+
+[node name="tangerine31" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(1487, 94)
+scale = Vector2(0.55, 0.55)
+
+[node name="tangerine32" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(1778, 205)
+scale = Vector2(0.7, 0.7)
+
+[node name="honey33" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(1793, 195)
+scale = Vector2(0.7, 0.7)
+
+[node name="honey34" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(1814, 215)
+scale = Vector2(0.55, 0.55)
+
+[node name="honey35" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(1927, 57)
+scale = Vector2(0.85, 0.85)
+
+[node name="honey36" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(1953, 63)
+scale = Vector2(0.7, 0.7)
+
+[node name="tangerine37" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(2215, 181)
+scale = Vector2(0.85, 0.85)
+
+[node name="honey38" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(2177, 186)
+scale = Vector2(0.55, 0.55)
+
+[node name="tangerine39" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(1676, 410)
+scale = Vector2(0.55, 0.55)
+
+[node name="scarlet40" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(1695, 400)
+scale = Vector2(0.7, 0.7)
+
+[node name="honey41" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(1706, 412)
+scale = Vector2(0.85, 0.85)
+
+[node name="tangerine42" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(1710, 411)
+scale = Vector2(0.7, 0.7)
+
+[node name="honey43" parent="GroundLeaves" instance=ExtResource("honey")]
+position = Vector2(1496, 370)
+scale = Vector2(0.7, 0.7)
+
+[node name="scarlet44" parent="GroundLeaves" instance=ExtResource("scarlet")]
+position = Vector2(1470, 389)
+scale = Vector2(0.55, 0.55)
+
+[node name="tangerine45" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(1475, 380)
+scale = Vector2(0.7, 0.7)
+
+[node name="tangerine46" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(2204, 406)
+scale = Vector2(0.7, 0.7)
+
+[node name="tangerine47" parent="GroundLeaves" instance=ExtResource("tangerine")]
+position = Vector2(2194, 412)
+scale = Vector2(0.55, 0.55)
+
+[node name="Grounded" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="tall_pine48" parent="Grounded" instance=ExtResource("tall_pine")]
+position = Vector2(-240, -78)
+scale = Vector2(1.1, 1.1)
+
+[node name="maple_gold49" parent="Grounded" instance=ExtResource("maple_gold")]
+position = Vector2(330, -115)
+scale = Vector2(1.25, 1.25)
+
+[node name="birch50" parent="Grounded" instance=ExtResource("birch")]
+position = Vector2(620, -107)
+scale = Vector2(1.18, 1.18)
+
+[node name="young_pine51" parent="Grounded" instance=ExtResource("young_pine")]
+position = Vector2(1285, -98)
+
+[node name="tall_pine52" parent="Grounded" instance=ExtResource("tall_pine")]
+position = Vector2(1750, -95)
+scale = Vector2(1.3, 1.3)
+
+[node name="red_maple53" parent="Grounded" instance=ExtResource("red_maple")]
+position = Vector2(2300, -61)
+scale = Vector2(1.2, 1.2)
+
+[node name="birch54" parent="Grounded" instance=ExtResource("birch")]
+position = Vector2(70, -31)
+scale = Vector2(1.14, 1.14)
+
+[node name="red_maple55" parent="Grounded" instance=ExtResource("red_maple")]
+position = Vector2(432, -12)
+scale = Vector2(0.96, 0.96)
+
+[node name="bent_pine56" parent="Grounded" instance=ExtResource("bent_pine")]
+position = Vector2(871, -9)
+scale = Vector2(1.04, 1.04)
+
+[node name="tall_pine57" parent="Grounded" instance=ExtResource("tall_pine")]
+position = Vector2(1339, -8)
+scale = Vector2(1.23, 1.23)
+
+[node name="birch58" parent="Grounded" instance=ExtResource("birch")]
+position = Vector2(1625, 6)
+scale = Vector2(1.12, 1.12)
+
+[node name="young_pine59" parent="Grounded" instance=ExtResource("young_pine")]
+position = Vector2(1840, 17)
+scale = Vector2(0.9, 0.9)
+
+[node name="birch60" parent="Grounded" instance=ExtResource("birch")]
+position = Vector2(-139, 122)
+scale = Vector2(0.9, 0.9)
+
+[node name="tall_pine61" parent="Grounded" instance=ExtResource("tall_pine")]
+position = Vector2(2370, 140)
+scale = Vector2(1.08, 1.08)
+
+[node name="bracken62" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(-58, 20)
+scale = Vector2(0.8, 0.8)
+
+[node name="fern63" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(373, -4)
+scale = Vector2(0.9, 0.9)
+
+[node name="tuft64" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(705, 5)
+scale = Vector2(0.8, 0.8)
+
+[node name="sedge65" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(879, 6)
+scale = Vector2(0.65, 0.65)
+
+[node name="bracken66" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(1408, 4)
+scale = Vector2(0.74, 0.74)
+
+[node name="fern67" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(1690, 11)
+scale = Vector2(0.8, 0.8)
+
+[node name="tuft68" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(1940, 58)
+scale = Vector2(0.65, 0.65)
+
+[node name="fern69" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(2220, 103)
+scale = Vector2(0.9, 0.9)
+
+[node name="Housing" parent="Grounded" instance=ExtResource("housing")]
+position = Vector2(2077, 124)
+
+[node name="sunlight71" parent="Grounded" instance=ExtResource("sunlight")]
+position = Vector2(-190, -235)
+scale = Vector2(0.93, 0.93)
+
+
+[node name="MapleGold129" parent="Grounded" instance=ExtResource("maple_gold")]
+position = Vector2(-262, 268)
+scale = Vector2(0.99, 0.99)
+
+[node name="Birch130" parent="Grounded" instance=ExtResource("birch")]
+position = Vector2(-176, 347)
+scale = Vector2(0.85, 0.85)
+
+[node name="YoungPine131" parent="Grounded" instance=ExtResource("young_pine")]
+position = Vector2(-200, 470)
+scale = Vector2(0.77, 0.77)
+
+[node name="MapleCopper132" parent="Grounded" instance=ExtResource("maple_copper")]
+position = Vector2(-66, 66)
+scale = Vector2(0.79, 0.79)
+
+[node name="RedMaple133" parent="Grounded" instance=ExtResource("red_maple")]
+position = Vector2(80, 74)
+scale = Vector2(0.74, 0.74)
+
+[node name="YoungPine134" parent="Grounded" instance=ExtResource("young_pine")]
+position = Vector2(196, 22)
+scale = Vector2(0.90, 0.90)
+
+[node name="TallPine135" parent="Grounded" instance=ExtResource("tall_pine")]
+position = Vector2(300, 57)
+scale = Vector2(0.96, 0.96)
+
+[node name="TallPine136" parent="Grounded" instance=ExtResource("tall_pine")]
+position = Vector2(548, 65)
+scale = Vector2(1.02, 1.02)
+
+[node name="MapleCopper137" parent="Grounded" instance=ExtResource("maple_copper")]
+position = Vector2(690, 36)
+scale = Vector2(0.85, 0.85)
+
+[node name="TallPine138" parent="Grounded" instance=ExtResource("tall_pine")]
+position = Vector2(777, 60)
+scale = Vector2(1.05, 1.05)
+
+[node name="MapleCopper139" parent="Grounded" instance=ExtResource("maple_copper")]
+position = Vector2(1290, 48)
+scale = Vector2(1.02, 1.02)
+
+[node name="MapleCopper140" parent="Grounded" instance=ExtResource("maple_copper")]
+position = Vector2(1462, 65)
+scale = Vector2(1.05, 1.05)
+
+[node name="YoungPine141" parent="Grounded" instance=ExtResource("young_pine")]
+position = Vector2(1553, -18)
+scale = Vector2(0.95, 0.95)
+
+[node name="TallPine142" parent="Grounded" instance=ExtResource("tall_pine")]
+position = Vector2(1751, 34)
+scale = Vector2(0.91, 0.91)
+
+[node name="MapleCopper143" parent="Grounded" instance=ExtResource("maple_copper")]
+position = Vector2(1865, 70)
+scale = Vector2(0.90, 0.90)
+
+[node name="YoungPine144" parent="Grounded" instance=ExtResource("young_pine")]
+position = Vector2(1974, -65)
+scale = Vector2(1.00, 1.00)
+
+[node name="Birch145" parent="Grounded" instance=ExtResource("birch")]
+position = Vector2(2183, -29)
+scale = Vector2(1.02, 1.02)
+
+[node name="MapleGold146" parent="Grounded" instance=ExtResource("maple_gold")]
+position = Vector2(2284, 88)
+scale = Vector2(0.84, 0.84)
+
+[node name="MapleCopper147" parent="Grounded" instance=ExtResource("maple_copper")]
+position = Vector2(2412, 250)
+scale = Vector2(1.04, 1.04)
+
+[node name="YoungPine148" parent="Grounded" instance=ExtResource("young_pine")]
+position = Vector2(2485, 380)
+scale = Vector2(0.97, 0.97)
+
+[node name="MapleCopper149" parent="Grounded" instance=ExtResource("maple_copper")]
+position = Vector2(2405, 488)
+scale = Vector2(0.78, 0.78)
+
+[node name="Frond165" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(-150, 317)
+scale = Vector2(0.84, 0.84)
+
+[node name="Frond166" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(-159, 323)
+scale = Vector2(0.71, 0.71)
+
+[node name="Sedge167" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(-109, 316)
+scale = Vector2(0.65, 0.65)
+
+[node name="Tuft168" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(-132, 298)
+scale = Vector2(0.57, 0.57)
+
+[node name="Frond169" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(0, 174)
+scale = Vector2(0.73, 0.73)
+
+[node name="Bush170" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(-20, 183)
+scale = Vector2(0.89, 0.89)
+
+[node name="Fern171" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(-22, 182)
+scale = Vector2(0.67, 0.67)
+
+[node name="Fan172" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(-44, 185)
+scale = Vector2(0.90, 0.90)
+
+[node name="Bush173" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(9, 93)
+scale = Vector2(0.81, 0.81)
+
+[node name="Frond174" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(27, 109)
+scale = Vector2(0.81, 0.81)
+
+[node name="Bush175" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(15, 95)
+scale = Vector2(0.98, 0.98)
+
+[node name="Sedge176" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(86, 87)
+scale = Vector2(0.82, 0.82)
+
+[node name="Bracken177" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(198, 67)
+scale = Vector2(0.66, 0.66)
+
+[node name="Sedge178" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(181, 47)
+scale = Vector2(0.66, 0.66)
+
+[node name="Tuft179" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(235, 62)
+scale = Vector2(0.88, 0.88)
+
+[node name="Bush180" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(215, 41)
+scale = Vector2(0.95, 0.95)
+
+[node name="Bracken181" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(385, 60)
+scale = Vector2(0.56, 0.56)
+
+[node name="Tuft182" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(420, 42)
+scale = Vector2(0.70, 0.70)
+
+[node name="Sedge183" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(385, 57)
+scale = Vector2(0.61, 0.61)
+
+[node name="Frond184" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(345, 43)
+scale = Vector2(0.95, 0.95)
+
+[node name="Sedge185" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(525, 91)
+scale = Vector2(0.74, 0.74)
+
+[node name="Sedge186" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(527, 67)
+scale = Vector2(0.55, 0.55)
+
+[node name="Fan187" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(504, 83)
+scale = Vector2(0.67, 0.67)
+
+[node name="Bush188" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(560, 84)
+scale = Vector2(0.75, 0.75)
+
+[node name="Sedge189" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(694, 81)
+scale = Vector2(0.62, 0.62)
+
+[node name="Tuft190" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(734, 75)
+scale = Vector2(0.78, 0.78)
+
+[node name="Bracken191" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(734, 74)
+scale = Vector2(0.54, 0.54)
+
+[node name="Fan192" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(703, 84)
+scale = Vector2(0.99, 0.99)
+
+[node name="Fern193" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(868, 36)
+scale = Vector2(0.84, 0.84)
+
+[node name="Frond194" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(843, 43)
+scale = Vector2(0.83, 0.83)
+
+[node name="Frond195" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(876, 59)
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush196" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(923, 51)
+scale = Vector2(0.97, 0.97)
+
+[node name="Fern197" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(1285, 63)
+scale = Vector2(0.70, 0.70)
+
+[node name="Frond198" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(1335, 82)
+scale = Vector2(0.97, 0.97)
+
+[node name="Fern199" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(1307, 79)
+scale = Vector2(0.95, 0.95)
+
+[node name="Bush200" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(1306, 67)
+scale = Vector2(0.98, 0.98)
+
+[node name="Tuft201" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(1470, 82)
+scale = Vector2(0.71, 0.71)
+
+[node name="Bush202" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(1462, 99)
+scale = Vector2(0.62, 0.62)
+
+[node name="Bush203" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(1460, 78)
+scale = Vector2(0.86, 0.86)
+
+[node name="Sedge204" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1468, 82)
+scale = Vector2(0.72, 0.72)
+
+[node name="Fan205" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(1656, 43)
+scale = Vector2(0.73, 0.73)
+
+[node name="Sedge206" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1665, 67)
+scale = Vector2(0.72, 0.72)
+
+[node name="Bush207" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(1588, 65)
+scale = Vector2(0.93, 0.93)
+
+[node name="Sedge208" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1612, 65)
+scale = Vector2(0.99, 0.99)
+
+[node name="Sedge209" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1837, 96)
+scale = Vector2(0.77, 0.77)
+
+[node name="Bracken210" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(1853, 80)
+scale = Vector2(0.63, 0.63)
+
+[node name="Fern211" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(1832, 66)
+scale = Vector2(0.81, 0.81)
+
+[node name="Bracken212" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(1759, 68)
+scale = Vector2(0.63, 0.63)
+
+[node name="Bush213" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(1940, 80)
+scale = Vector2(0.77, 0.77)
+
+[node name="Bracken214" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(1961, 96)
+scale = Vector2(0.57, 0.57)
+
+[node name="Bracken215" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(1947, 88)
+scale = Vector2(0.66, 0.66)
+
+[node name="Frond216" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(1965, 74)
+scale = Vector2(0.54, 0.54)
+
+[node name="Sedge217" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(2255, 142)
+scale = Vector2(0.77, 0.77)
+
+[node name="Sedge218" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(2200, 131)
+scale = Vector2(0.80, 0.80)
+
+[node name="Bracken219" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(2244, 141)
+scale = Vector2(0.97, 0.97)
+
+[node name="Fern220" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(2177, 135)
+scale = Vector2(0.78, 0.78)
+
+[node name="Frond221" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(2362, 247)
+scale = Vector2(0.97, 0.97)
+
+[node name="Bush222" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(2337, 265)
+scale = Vector2(0.56, 0.56)
+
+[node name="Fern223" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(2283, 272)
+scale = Vector2(0.91, 0.91)
+
+[node name="Bush224" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(2342, 265)
+scale = Vector2(0.81, 0.81)
+
+[node name="Bush225" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(2358, 377)
+scale = Vector2(0.66, 0.66)
+
+[node name="Frond226" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(2327, 404)
+scale = Vector2(0.93, 0.93)
+
+[node name="Fan227" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(2343, 406)
+scale = Vector2(0.71, 0.71)
+
+[node name="Bracken228" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(2287, 406)
+scale = Vector2(0.94, 0.94)
+
+[node name="Bush229" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(-117, 471)
+scale = Vector2(0.71, 0.71)
+
+[node name="Tuft230" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(-142, 469)
+scale = Vector2(0.72, 0.72)
+
+[node name="Tuft231" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(-160, 448)
+scale = Vector2(0.81, 0.81)
+
+[node name="Bush232" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(-86, 469)
+scale = Vector2(0.66, 0.66)
+
+[node name="Sedge233" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(53, 438)
+scale = Vector2(0.84, 0.84)
+
+[node name="Fern234" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(-6, 424)
+scale = Vector2(0.60, 0.60)
+
+[node name="Fern235" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(69, 432)
+scale = Vector2(0.88, 0.88)
+
+[node name="Fan236" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(39, 420)
+scale = Vector2(0.90, 0.90)
+
+[node name="Fern237" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(268, 488)
+scale = Vector2(0.71, 0.71)
+
+[node name="Fan238" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(277, 487)
+scale = Vector2(0.89, 0.89)
+
+[node name="Tuft239" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(254, 504)
+scale = Vector2(0.82, 0.82)
+
+[node name="Bush240" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(224, 505)
+scale = Vector2(0.75, 0.75)
+
+[node name="Fern241" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(454, 453)
+scale = Vector2(0.93, 0.93)
+
+[node name="Frond242" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(425, 476)
+scale = Vector2(0.84, 0.84)
+
+[node name="Fan243" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(457, 466)
+scale = Vector2(0.83, 0.83)
+
+[node name="Bush244" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(442, 481)
+scale = Vector2(0.93, 0.93)
+
+[node name="Frond245" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(691, 456)
+scale = Vector2(0.63, 0.63)
+
+[node name="Tuft246" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(735, 441)
+scale = Vector2(0.84, 0.84)
+
+[node name="Sedge247" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(674, 440)
+scale = Vector2(0.91, 0.91)
+
+[node name="Sedge248" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(672, 440)
+scale = Vector2(0.67, 0.67)
+
+[node name="Bracken249" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(913, 487)
+scale = Vector2(0.61, 0.61)
+
+[node name="Frond250" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(902, 478)
+scale = Vector2(0.62, 0.62)
+
+[node name="Sedge251" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(866, 488)
+scale = Vector2(0.68, 0.68)
+
+[node name="Fan252" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(871, 466)
+scale = Vector2(0.60, 0.60)
+
+[node name="Sedge253" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1313, 457)
+scale = Vector2(0.93, 0.93)
+
+[node name="Sedge254" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1371, 480)
+scale = Vector2(0.96, 0.96)
+
+[node name="Sedge255" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1366, 472)
+scale = Vector2(0.89, 0.89)
+
+[node name="Fan256" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(1350, 464)
+scale = Vector2(0.65, 0.65)
+
+[node name="Sedge257" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1519, 452)
+scale = Vector2(0.90, 0.90)
+
+[node name="Sedge258" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1486, 460)
+scale = Vector2(0.67, 0.67)
+
+[node name="Bracken259" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(1515, 450)
+scale = Vector2(0.70, 0.70)
+
+[node name="Fern260" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(1483, 456)
+scale = Vector2(0.69, 0.69)
+
+[node name="Frond261" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(1636, 487)
+scale = Vector2(0.88, 0.88)
+
+[node name="Fern262" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(1666, 469)
+scale = Vector2(0.57, 0.57)
+
+[node name="Tuft263" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(1597, 467)
+scale = Vector2(0.98, 0.98)
+
+[node name="Bush264" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(1604, 488)
+scale = Vector2(0.69, 0.69)
+
+[node name="Bush265" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(1942, 467)
+scale = Vector2(0.62, 0.62)
+
+[node name="Fan266" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(1943, 469)
+scale = Vector2(0.84, 0.84)
+
+[node name="Bush267" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(1894, 466)
+scale = Vector2(0.87, 0.87)
+
+[node name="Sedge268" parent="Grounded" instance=ExtResource("sedge")]
+position = Vector2(1885, 475)
+scale = Vector2(0.55, 0.55)
+
+[node name="Tuft269" parent="Grounded" instance=ExtResource("tuft")]
+position = Vector2(2105, 463)
+scale = Vector2(0.73, 0.73)
+
+[node name="Fan270" parent="Grounded" instance=ExtResource("fan")]
+position = Vector2(2181, 462)
+scale = Vector2(0.86, 0.86)
+
+[node name="Bush271" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(2133, 471)
+scale = Vector2(0.98, 0.98)
+
+[node name="Bush272" parent="Grounded" instance=ExtResource("bush")]
+position = Vector2(2106, 452)
+scale = Vector2(0.83, 0.83)
+
+[node name="Fern273" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(2248, 422)
+scale = Vector2(0.79, 0.79)
+
+[node name="Frond274" parent="Grounded" instance=ExtResource("frond")]
+position = Vector2(2237, 427)
+scale = Vector2(0.72, 0.72)
+
+[node name="Bracken275" parent="Grounded" instance=ExtResource("bracken")]
+position = Vector2(2267, 451)
+scale = Vector2(0.75, 0.75)
+
+[node name="Fern276" parent="Grounded" instance=ExtResource("fern")]
+position = Vector2(2229, 441)
+scale = Vector2(0.94, 0.94)
+
+[node name="Boulder277" parent="Grounded" instance=ExtResource("boulder")]
+position = Vector2(180, 48)
+scale = Vector2(0.48, 0.48)
+
+[node name="Boulder278" parent="Grounded" instance=ExtResource("boulder")]
+position = Vector2(581, 73)
+scale = Vector2(0.48, 0.48)
+
+[node name="Boulder279" parent="Grounded" instance=ExtResource("boulder")]
+position = Vector2(1475, 65)
+scale = Vector2(0.48, 0.48)
+
+[node name="Boulder280" parent="Grounded" instance=ExtResource("boulder")]
+position = Vector2(2244, 108)
+scale = Vector2(0.48, 0.48)
+
+[node name="Boulder281" parent="Grounded" instance=ExtResource("boulder")]
+position = Vector2(365, 477)
+scale = Vector2(0.48, 0.48)
+
+[node name="Boulder282" parent="Grounded" instance=ExtResource("boulder")]
+position = Vector2(900, 449)
+scale = Vector2(0.48, 0.48)
+
+[node name="Boulder283" parent="Grounded" instance=ExtResource("boulder")]
+position = Vector2(1337, 464)
+scale = Vector2(0.48, 0.48)
+
+[node name="Boulder284" parent="Grounded" instance=ExtResource("boulder")]
+position = Vector2(2011, 471)
+scale = Vector2(0.48, 0.48)
+
+[node name="NearCanopy" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="red_maple72" parent="NearCanopy" instance=ExtResource("red_maple")]
+position = Vector2(-118, 610)
+scale = Vector2(1.12, 1.12)
+
+[node name="young_pine73" parent="NearCanopy" instance=ExtResource("young_pine")]
+position = Vector2(241, 636)
+scale = Vector2(0.9, 0.9)
+
+[node name="birch74" parent="NearCanopy" instance=ExtResource("birch")]
+position = Vector2(474, 667)
+scale = Vector2(1.02, 1.02)
+
+[node name="tall_pine75" parent="NearCanopy" instance=ExtResource("tall_pine")]
+position = Vector2(812, 670)
+scale = Vector2(1.07, 1.07)
+
+[node name="red_maple76" parent="NearCanopy" instance=ExtResource("red_maple")]
+position = Vector2(1430, 662)
+scale = Vector2(1.06, 1.06)
+
+[node name="young_pine77" parent="NearCanopy" instance=ExtResource("young_pine")]
+position = Vector2(1724, 607)
+scale = Vector2(0.76, 0.76)
+
+[node name="birch78" parent="NearCanopy" instance=ExtResource("birch")]
+position = Vector2(1970, 687)
+scale = Vector2(1.04, 1.04)
+
+[node name="tall_pine79" parent="NearCanopy" instance=ExtResource("tall_pine")]
+position = Vector2(2376, 628)
+scale = Vector2(1.15, 1.15)
+
+[node name="Birch150" parent="NearCanopy" instance=ExtResource("birch")]
+position = Vector2(-258, 576)
+scale = Vector2(1.04, 1.04)
+
+[node name="MapleCopper151" parent="NearCanopy" instance=ExtResource("maple_copper")]
+position = Vector2(-4, 630)
+scale = Vector2(0.82, 0.82)
+
+[node name="YoungPine152" parent="NearCanopy" instance=ExtResource("young_pine")]
+position = Vector2(108, 590)
+scale = Vector2(0.89, 0.89)
+
+[node name="YoungPine153" parent="NearCanopy" instance=ExtResource("young_pine")]
+position = Vector2(349, 636)
+scale = Vector2(0.83, 0.83)
+
+[node name="TallPine154" parent="NearCanopy" instance=ExtResource("tall_pine")]
+position = Vector2(585, 630)
+scale = Vector2(0.91, 0.91)
+
+[node name="TallPine155" parent="NearCanopy" instance=ExtResource("tall_pine")]
+position = Vector2(682, 579)
+scale = Vector2(0.82, 0.82)
+
+[node name="TallPine156" parent="NearCanopy" instance=ExtResource("tall_pine")]
+position = Vector2(899, 662)
+scale = Vector2(0.81, 0.81)
+
+[node name="RedMaple157" parent="NearCanopy" instance=ExtResource("red_maple")]
+position = Vector2(1312, 640)
+scale = Vector2(0.89, 0.89)
+
+[node name="TallPine158" parent="NearCanopy" instance=ExtResource("tall_pine")]
+position = Vector2(1525, 649)
+scale = Vector2(0.94, 0.94)
+
+[node name="MapleCopper159" parent="NearCanopy" instance=ExtResource("maple_copper")]
+position = Vector2(1620, 718)
+scale = Vector2(1.07, 1.07)
+
+[node name="MapleCopper160" parent="NearCanopy" instance=ExtResource("maple_copper")]
+position = Vector2(1827, 725)
+scale = Vector2(1.02, 1.02)
+
+[node name="Birch161" parent="NearCanopy" instance=ExtResource("birch")]
+position = Vector2(2076, 685)
+scale = Vector2(1.00, 1.00)
+
+[node name="YoungPine162" parent="NearCanopy" instance=ExtResource("young_pine")]
+position = Vector2(2208, 622)
+scale = Vector2(1.02, 1.02)
+
+[node name="YoungPine163" parent="NearCanopy" instance=ExtResource("young_pine")]
+position = Vector2(2282, 661)
+scale = Vector2(1.03, 1.03)
+
+[node name="TallPine164" parent="NearCanopy" instance=ExtResource("tall_pine")]
+position = Vector2(2550, 635)
+scale = Vector2(1.07, 1.07)

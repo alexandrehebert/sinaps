@@ -1,0 +1,28 @@
+shader_type canvas_item;
+render_mode unshaded;
+
+// The clock is owned by MapAmbience so pause, restart and capture agree.
+uniform float seconds = 0.0;
+uniform float reach = 2.0;
+uniform float fixed_from = 0.78;
+instance uniform float phase = 0.0;
+varying float displacement;
+const float PAD = 5.0;
+
+void vertex() {
+	float wave = seconds * 1.8 - phase;
+	float gust = pow(max(0.0, cos(seconds * 0.78 - phase * 0.45 - 2.1)), 6.0);
+	displacement = seconds < 0.0 ? 0.0 : reach * (0.52 * sin(wave) + 0.19 * sin(wave * 1.73) + 0.75 * gust);
+	VERTEX.x += (UV.x * 2.0 - 1.0) * PAD;
+}
+
+void fragment() {
+	float width = 1.0 / TEXTURE_PIXEL_SIZE.x;
+	float flex = 1.0 - smoothstep(0.04, fixed_from, UV.y);
+	float shift = round(displacement * flex);
+	float x = (UV.x * (width + 2.0 * PAD) - PAD - shift) / width;
+	if (x < 0.0 || x >= 1.0) {
+		discard;
+	}
+	COLOR = texture(TEXTURE, vec2(x, UV.y));
+}

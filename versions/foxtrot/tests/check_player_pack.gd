@@ -4,6 +4,7 @@ extends SceneTree
 const Bandanas := preload("res://game/startup/bandana/bandana_choice.gd")
 const SceneFlow := preload("res://game/sluice/sluice_scene_flow.gd")
 const Session := preload("res://game/sluice/play/sluice_session.gd")
+const FOREST_FLOOR_PATH := "res://game/sluice/art/biomes/forest-kit-v1/floor.png"
 const Game := preload("res://game/sluice/play/sluice_game.gd")
 const Routes := preload("res://game/sluice/sluice_turn_routes.gd")
 const Steering := preload("res://game/sluice/sluice_turn_input.gd")
@@ -58,7 +59,7 @@ func _run() -> void:
 		var floor_node := level.get_node("Floor") as TextureRect
 		var material := floor_node.material as ShaderMaterial
 		_check(material.get_shader_parameter(&"use_repeatable_floor") == true
-			and floor_node.texture == Game.FOREST_FLOOR,
+			and floor_node.texture.resource_path == FOREST_FLOOR_PATH,
 			"The packed level must resolve its repeatable Forest floor: " + path)
 		var has_channel: bool = path in [SceneFlow.PORTAL_LEVEL, SceneFlow.VORTEX_RIFF]
 		_check((material.get_shader_parameter(&"has_floor_channel") == true) == has_channel,

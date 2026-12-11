@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/panel_left.png" id="panel_left"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/panel_right.png" id="panel_right"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/seal_left.png" id="seal_left"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/seal_right.png" id="seal_right"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/arch.png" id="arch"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/key_garden/sprites/crest.png" id="crest"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_gate.png" id="shade_gate"]
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/gate.gd" id="gate"]
+
+[sub_resource type="Gradient" id="PassageShade"]
+offsets = PackedFloat32Array(0, 0.54, 0.64, 0.75, 0.87, 0.97, 1)
+colors = PackedColorArray(0.055, 0.027, 0.04, 1, 0.055, 0.027, 0.04, 1, 0.055, 0.027, 0.04, 0.96, 0.055, 0.027, 0.04, 0.76, 0.055, 0.027, 0.04, 0.32, 0.055, 0.027, 0.04, 0, 0.055, 0.027, 0.04, 0)
+
+[sub_resource type="GradientTexture2D" id="PassageDepth"]
+gradient = SubResource("PassageShade")
+width = 1
+height = 190
+fill_to = Vector2(0, 1)
+
+
+[node name="Gate" type="Node2D"]
+script = ExtResource("gate")
+
+[node name="Shadow" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("shade_gate")
+[node name="Opening" type="Control" parent="."]
+clip_contents = true
+offset_left = -80.0
+offset_top = -190.0
+offset_right = 80.0
+offset_bottom = 0.0
+mouse_filter = 2
+
+[node name="Recess" type="TextureRect" parent="Opening"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("PassageDepth")
+expand_mode = 1
+
+
+[node name="Left" type="Sprite2D" parent="Opening"]
+position = Vector2(40, 95)
+texture = ExtResource("panel_left")
+
+[node name="Seal" type="Sprite2D" parent="Opening/Left"]
+position = Vector2(24, 50)
+texture = ExtResource("seal_left")
+
+[node name="Right" type="Sprite2D" parent="Opening"]
+position = Vector2(120, 95)
+texture = ExtResource("panel_right")
+
+[node name="Seal" type="Sprite2D" parent="Opening/Right"]
+position = Vector2(-24, 50)
+texture = ExtResource("seal_right")
+
+[node name="Arch" type="Sprite2D" parent="."]
+position = Vector2(-160, -244)
+texture = ExtResource("arch")
+centered = false
+
+[node name="Crest" type="Sprite2D" parent="."]
+position = Vector2(-176, -302)
+texture = ExtResource("crest")
+centered = false

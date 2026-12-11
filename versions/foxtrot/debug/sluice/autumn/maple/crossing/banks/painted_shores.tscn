@@ -1,0 +1,253 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/headwater_shingle.png" id="headwater_shingle"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/headwater_shelf.png" id="headwater_shelf"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/headwater_split.png" id="headwater_split"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/undercut_bend.png" id="undercut_bend"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/outwash_pebbles.png" id="outwash_pebbles"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/high_overhang.png" id="high_overhang"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/gravel_bar.png" id="gravel_bar"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/pool_shoal.png" id="pool_shoal"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/shoal_tail.png" id="shoal_tail"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/mossy_bluff.png" id="mossy_bluff"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/bend_skerries.png" id="bend_skerries"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/projecting_lip.png" id="projecting_lip"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/split_buttress.png" id="split_buttress"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/low_terrace.png" id="low_terrace"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/gravel_spit.png" id="gravel_spit"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/sheltered_steps.png" id="sheltered_steps"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/lower_shelf.png" id="lower_shelf"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/moss_ribbon.png" id="moss_ribbon"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/scattered_chips.png" id="scattered_chips"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/shingle_point.png" id="shingle_point"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/western_chips.png" id="western_chips"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/mossy_scree.png" id="mossy_scree"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/downstream_spur.png" id="downstream_spur"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/scree_finger.png" id="scree_finger"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/water_side_chip.png" id="water_side_chip"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/lower_moss.png" id="lower_moss"]
+
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/painted_banks/outlet_shale.png" id="outlet_shale"]
+
+[node name="PaintedBanks" type="Node2D"]
+texture_filter = 1
+
+[node name="HeadwaterShingle1" type="Sprite2D" parent="."]
+texture = ExtResource("headwater_shingle")
+position = Vector2(-95, -6)
+scale = Vector2(0.935, 0.935)
+
+[node name="HeadwaterShelf2" type="Sprite2D" parent="."]
+texture = ExtResource("headwater_shelf")
+position = Vector2(61, -6)
+scale = Vector2(0.935, 0.935)
+
+[node name="HeadwaterSplit3" type="Sprite2D" parent="."]
+texture = ExtResource("headwater_split")
+position = Vector2(94, 13)
+scale = Vector2(0.935, 0.935)
+
+[node name="UndercutBend4" type="Sprite2D" parent="."]
+texture = ExtResource("undercut_bend")
+position = Vector2(-106, 54)
+scale = Vector2(0.935, 0.935)
+
+[node name="OutwashPebbles5" type="Sprite2D" parent="."]
+texture = ExtResource("outwash_pebbles")
+position = Vector2(-107, 98)
+scale = Vector2(0.935, 0.935)
+
+[node name="HighOverhang6" type="Sprite2D" parent="."]
+texture = ExtResource("high_overhang")
+position = Vector2(75, 101)
+scale = Vector2(0.935, 0.935)
+
+[node name="GravelBar7" type="Sprite2D" parent="."]
+texture = ExtResource("gravel_bar")
+position = Vector2(-77, 143)
+scale = Vector2(0.935, 0.935)
+
+[node name="PoolShoal8" type="Sprite2D" parent="."]
+texture = ExtResource("pool_shoal")
+position = Vector2(76, 165)
+scale = Vector2(0.935, 0.935)
+
+[node name="ShoalTail9" type="Sprite2D" parent="."]
+texture = ExtResource("shoal_tail")
+position = Vector2(106, 194)
+scale = Vector2(0.935, 0.935)
+
+[node name="MossyBluff10" type="Sprite2D" parent="."]
+texture = ExtResource("mossy_bluff")
+position = Vector2(-30, 221)
+scale = Vector2(0.935, 0.935)
+
+[node name="BendSkerries11" type="Sprite2D" parent="."]
+texture = ExtResource("bend_skerries")
+position = Vector2(103, 226)
+scale = Vector2(0.935, 0.935)
+
+[node name="ProjectingLip12" type="Sprite2D" parent="."]
+texture = ExtResource("projecting_lip")
+position = Vector2(-115, 298)
+scale = Vector2(0.935, 0.935)
+
+[node name="SplitButtress13" type="Sprite2D" parent="."]
+texture = ExtResource("split_buttress")
+position = Vector2(38, 284)
+scale = Vector2(0.935, 0.935)
+
+[node name="LowTerrace14" type="Sprite2D" parent="."]
+texture = ExtResource("low_terrace")
+position = Vector2(-92, 343)
+scale = Vector2(0.935, 0.935)
+
+[node name="GravelSpit15" type="Sprite2D" parent="."]
+texture = ExtResource("gravel_spit")
+position = Vector2(-147, 449)
+scale = Vector2(0.935, 0.935)
+
+[node name="ShelteredSteps16" type="Sprite2D" parent="."]
+texture = ExtResource("sheltered_steps")
+position = Vector2(48, 395)
+scale = Vector2(0.935, 0.935)
+
+[node name="LowerShelf17" type="Sprite2D" parent="."]
+texture = ExtResource("lower_shelf")
+position = Vector2(127, 435)
+scale = Vector2(0.935, 0.935)
+
+[node name="MossRibbon18" type="Sprite2D" parent="."]
+texture = ExtResource("moss_ribbon")
+position = Vector2(72, 477)
+scale = Vector2(0.935, 0.935)
+
+[node name="ScatteredChips19" type="Sprite2D" parent="."]
+texture = ExtResource("scattered_chips")
+position = Vector2(57, 28)
+scale = Vector2(0.935, 0.935)
+
+[node name="ShinglePoint20" type="Sprite2D" parent="."]
+texture = ExtResource("shingle_point")
+position = Vector2(81, 39)
+scale = Vector2(0.935, 0.935)
+
+[node name="WesternChips21" type="Sprite2D" parent="."]
+texture = ExtResource("western_chips")
+position = Vector2(-42, 176)
+scale = Vector2(0.935, 0.935)
+
+[node name="MossyScree22" type="Sprite2D" parent="."]
+texture = ExtResource("mossy_scree")
+position = Vector2(-75, 262)
+scale = Vector2(0.935, 0.935)
+
+[node name="DownstreamSpur23" type="Sprite2D" parent="."]
+texture = ExtResource("downstream_spur")
+position = Vector2(90, 327)
+scale = Vector2(0.935, 0.935)
+
+[node name="ScreeFinger24" type="Sprite2D" parent="."]
+texture = ExtResource("scree_finger")
+position = Vector2(-132, 404)
+scale = Vector2(0.935, 0.935)
+
+[node name="WaterSideChip25" type="Sprite2D" parent="."]
+texture = ExtResource("water_side_chip")
+position = Vector2(-139, 382)
+scale = Vector2(0.935, 0.935)
+
+[node name="LowerMoss26" type="Sprite2D" parent="."]
+texture = ExtResource("lower_moss")
+position = Vector2(-78, 484)
+scale = Vector2(0.935, 0.935)
+
+[node name="OutletShale27" type="Sprite2D" parent="."]
+texture = ExtResource("outlet_shale")
+position = Vector2(111, 531)
+scale = Vector2(0.935, 0.935)
+
+[node name="OutwashPebbles28" type="Sprite2D" parent="."]
+texture = ExtResource("outwash_pebbles")
+position = Vector2(-47, 565)
+scale = Vector2(0.76, 0.76)
+
+[node name="BendSkerries29" type="Sprite2D" parent="."]
+texture = ExtResource("bend_skerries")
+position = Vector2(74, 573)
+scale = Vector2(0.81, 0.81)
+
+[node name="ProjectingLip30" type="Sprite2D" parent="."]
+texture = ExtResource("projecting_lip")
+position = Vector2(-61, 613)
+scale = Vector2(0.76, 0.76)
+
+[node name="ShelteredSteps31" type="Sprite2D" parent="."]
+texture = ExtResource("sheltered_steps")
+position = Vector2(62, 621)
+scale = Vector2(0.81, 0.81)
+
+[node name="GravelBar32" type="Sprite2D" parent="."]
+texture = ExtResource("gravel_bar")
+position = Vector2(-42, 669)
+scale = Vector2(0.76, 0.76)
+
+[node name="ShoalTail33" type="Sprite2D" parent="."]
+texture = ExtResource("shoal_tail")
+position = Vector2(65, 677)
+scale = Vector2(0.81, 0.81)
+
+[node name="MossyBluff34" type="Sprite2D" parent="."]
+texture = ExtResource("mossy_bluff")
+position = Vector2(-39, 728)
+scale = Vector2(0.76, 0.76)
+
+[node name="HighOverhang35" type="Sprite2D" parent="."]
+texture = ExtResource("high_overhang")
+position = Vector2(55, 736)
+scale = Vector2(0.81, 0.81)
+
+[node name="GravelSpit36" type="Sprite2D" parent="."]
+texture = ExtResource("gravel_spit")
+position = Vector2(-48, 788)
+scale = Vector2(0.76, 0.76)
+
+[node name="OutletShale37" type="Sprite2D" parent="."]
+texture = ExtResource("outlet_shale")
+position = Vector2(59, 796)
+scale = Vector2(0.81, 0.81)
+
+[node name="LowTerrace38" type="Sprite2D" parent="."]
+texture = ExtResource("low_terrace")
+position = Vector2(-43, 834)
+scale = Vector2(0.76, 0.76)
+
+[node name="PoolShoal39" type="Sprite2D" parent="."]
+texture = ExtResource("pool_shoal")
+position = Vector2(60, 842)
+scale = Vector2(0.81, 0.81)

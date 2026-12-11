@@ -1,0 +1,13 @@
+extends RefCounted
+## Runtime registration used only by the staged prototype.
+
+static func apply(game: Node, art: Texture2D, origin: Vector2) -> void:
+	var floor: TextureRect = game._floor
+	floor.texture = art
+	game._floor_material.set_shader_parameter(&"pilot_floor_enabled", true)
+	game._floor_material.set_shader_parameter(&"pilot_floor_origin", origin)
+
+
+static func restore(game: Node, art: Texture2D) -> void:
+	game._floor.texture = art
+	game._floor_material.set_shader_parameter(&"pilot_floor_enabled", false)

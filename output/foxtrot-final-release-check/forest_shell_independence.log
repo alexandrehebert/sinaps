@@ -1,0 +1,6 @@
+Check: forest_shell_independence
+Command: ['/Users/axoune/Projects/axoon/sinaps/versions/foxtrot/tools/Launch-foxtrot.command', '--headless', '--script', 'res://tests/check_forest_shell_independence.gd']
+
+Godot Engine v4.6.3.stable.official.7d41c59c4 - https://godotengine.org
+
+PASS: all five diagnostic shells start without loading current-world artwork.

@@ -5,6 +5,7 @@ const Game := preload("res://game/sluice/play/sluice_game.gd")
 const Flow := Game.SceneFlow
 const Session := Game.Session
 const LAYOUT_ROOT := "res://art/source/full-maps/forest-kit-v1/"
+const KIT_RES := "res://game/sluice/art/biomes/forest-kit-v1/"
 const MAPS := {
 	"first-bites": Flow.PLAYER_SCENE,
 	"the-key": Flow.KEY_LEVEL,
@@ -52,7 +53,19 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	var kit: Variant = JSON.parse_string(FileAccess.get_file_as_string(LAYOUT_ROOT + "kit.json"))
+	if not kit is Dictionary or kit.get("cell_pitch") != Session.CELL_SIZE or not kit.get("maps") is Dictionary:
+		_fail("The Forest kit must declare its campaign map consumers at the gameplay cell pitch.")
+		quit(1)
+		return
+	_check(kit.maps.size() == Flow.LEVELS.size(), "The Forest kit covers all active campaign levels.")
+	# Root scenes opt into Debug scenery. Register the campaign kit in its
+	# embedded presentation and check root replacements in portal traversal.
+	var host := Node.new()
+	root.add_child(host)
 	for name: String in MAPS:
+		_check("res://" + str(kit.maps.get(name, "")) == MAPS[name],
+			"%s: registered kit consumer differs from the live scene." % name)
 		var path := LAYOUT_ROOT + name + ".json"
 		var file := FileAccess.open(path, FileAccess.READ)
 		if file == null:
@@ -63,18 +76,21 @@ func _run() -> void:
 			_fail("%s: invalid layout JSON: %s." % [name, parser.get_error_message()])
 			continue
 		var layout: Dictionary = parser.data
-		var result := change_scene_to_file(MAPS[name])
-		if result != OK:
-			_fail("%s: cannot open scene (error %s)." % [name, result])
+		var scene := load(MAPS[name]) as PackedScene
+		if scene == null:
+			_fail("%s: cannot open scene." % name)
 			continue
-		await scene_changed
-		var game := current_scene as Game
+		var game := scene.instantiate() as Game
 		if game == null:
 			_fail("%s: scene does not use the game controller." % name)
 			continue
+		host.add_child(game)
 		game.set_physics_process(false)
 		_check_layout(name, layout, game)
 		_check_walkability(name, game.session)
+		_check_scenery(name, layout, game)
+		game.free()
+	host.free()
 	if not _failed:
 		print("PASS: Forest artwork anchors and walkability match the five live campaign maps.")
 	quit(1 if _failed else 0)
@@ -82,11 +98,15 @@ func _run() -> void:
 
 func _check_layout(name: String, layout: Dictionary, game: Game) -> void:
 	var session := game.session
+	var to_board := game._board.get_global_transform().affine_inverse()
 	_expect_cell(name, "board", layout.get("board"), session.board_size)
 	_expect_cell(name, "start", layout.get("start"), session.cells[0])
 	_expect_cell(name, "exit", layout.get("exit"), session.door_cell)
 	if layout.has("key"):
 		_expect_cell(name, "key", layout.key, session.key_cell)
+		var key := game.get_node("Board/CourtExit/Key") as Sprite2D
+		_check((to_board * key.global_position).is_equal_approx(Session.cell_center(session.key_cell)),
+			"%s: the key sprite uses the gameplay cell center." % name)
 	else:
 		_check(session.key_cell == Session.NO_FRUIT, "%s: unexpected gameplay key." % name)
 	if layout.has("vortices"):
@@ -96,6 +116,9 @@ func _check_layout(name: String, layout: Dictionary, game: Game) -> void:
 		else:
 			_expect_cell(name, "blue vortex", vortices[0], session.blue_vortex)
 			_expect_cell(name, "amber vortex", vortices[1], session.amber_vortex)
+			_check((to_board * game._portals.blue.global_position).is_equal_approx(Session.cell_center(session.blue_vortex))
+				and (to_board * game._portals.amber.global_position).is_equal_approx(Session.cell_center(session.amber_vortex)),
+				"%s: painted vortexes use the gameplay cell centers." % name)
 	else:
 		_check(not session.has_floor_vortices, "%s: unexpected gameplay vortices." % name)
 	if layout.has("fruit"):
@@ -120,7 +143,49 @@ func _check_layout(name: String, layout: Dictionary, game: Game) -> void:
 			_expect_cell(name, "gate panel pixels", layout.gate_panel, Vector2i(game._painted_exit.position))
 	else:
 		_check(game._painted_exit == null, "%s: gate panel is missing from the layout." % name)
+	var door := game.get_node("Board/CourtExit/Door") as Node2D
+	_check((to_board * door.global_position).is_equal_approx(session.door_ground()),
+		"%s: door position differs from the gameplay sill." % name)
 	_check_channel(name, layout, game)
+
+
+func _check_scenery(name: String, layout: Dictionary, game: Game) -> void:
+	_check(game.repeatable_floor != null and game.repeatable_floor.resource_path == KIT_RES + "floor.png"
+		and game._floor.texture == game.repeatable_floor
+		and game._floor_material.get_shader_parameter(&"use_repeatable_floor") == true,
+		"%s: repeatable terrain must resolve from the map scene." % name)
+	var scenery := game.get_node_or_null("Board/ForestScenery") as Node2D
+	var front := game.get_node_or_null("Board/ForestScenery/Foreground") as Node2D
+	if scenery == null or front == null:
+		_fail("%s: missing the back or front Forest layer." % name)
+		return
+	_check(scenery.get_index() < game.snake.get_index() and scenery.z_index == game.snake.z_index
+		and front.z_index == 1 and front.z_as_relative,
+		"%s: forest back and front must draw below and above the actor respectively." % name)
+	var back := scenery.get_children().filter(
+		func(child: Node) -> bool: return child is Sprite2D and child.material == scenery.material)
+	var to_board := game._board.get_global_transform().affine_inverse()
+	_check_placements(name, layout.get("scenery", []), back, to_board)
+	_check_placements(name, layout.get("foreground", []), front.get_children(), to_board)
+
+
+func _check_placements(name: String, placements: Array, sprites: Array, to_board: Transform2D) -> void:
+	if sprites.size() != placements.size():
+		_fail("%s: plant layer count differs from its layout." % name)
+		return
+	for index in placements.size():
+		var entry: Array = placements[index]
+		var plant := sprites[index] as Sprite2D
+		var mirror := entry.size() == 4 and bool(entry[3])
+		if plant == null or plant.texture == null:
+			_fail("%s: %s is missing its plant sprite." % [name, entry])
+			continue
+		var in_board := to_board * plant.get_global_transform()
+		_check(plant.texture.resource_path == KIT_RES + "%s.png" % entry[0]
+			and in_board.origin.is_equal_approx(Vector2(entry[1], entry[2]))
+			and in_board.x.is_equal_approx(Vector2.LEFT if mirror else Vector2.RIGHT)
+			and in_board.y.is_equal_approx(Vector2.DOWN),
+			"%s: %s changed its texture, planting pivot or native proportions." % [name, entry])
 
 
 func _check_channel(name: String, layout: Dictionary, game: Game) -> void:

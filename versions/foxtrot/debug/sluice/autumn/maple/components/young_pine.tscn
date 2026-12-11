@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://debug/sluice/autumn/maple/pine_needles.gd" id="wind"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/trunk_lean.png" id="trunk_lean"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/foliage/fir_crown.png" id="fir_crown"]
+[ext_resource type="Texture2D" path="res://debug/sluice/autumn/maple/sprites/shade_tree.png" id="shade_tree"]
+
+[node name="YoungPine" type="Node2D"]
+
+[node name="Contact" type="Sprite2D" parent="."]
+texture = ExtResource("shade_tree")
+position = Vector2(-4, -21)
+scale = Vector2(0.72,0.72)
+
+[node name="Wood" type="Sprite2D" parent="."]
+texture = ExtResource("trunk_lean")
+position = Vector2(0, -55.385000000000005)
+scale = Vector2(0.53, 0.53)
+
+[node name="Needles" type="Sprite2D" parent="."]
+texture = ExtResource("fir_crown")
+position = Vector2(0, -164)
+script = ExtResource("wind")
+reach = 4.5

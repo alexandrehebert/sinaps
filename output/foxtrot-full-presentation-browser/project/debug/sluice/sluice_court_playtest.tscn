@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://game/sluice/play/sluice_level_one.tscn" id="1"]
+[ext_resource type="Script" path="res://debug/sluice/sluice_court_playtest.gd" id="2"]
+
+[node name="SluiceCourtPlaytest" instance=ExtResource("1")]
+script = ExtResource("2")
+bidirectional_vortices = true
+metadata/expanded_court = true
+
+[node name="BiomePicker" type="OptionButton" parent="."]
+z_index = 4
+offset_right = 180.0
+offset_bottom = 38.0
+focus_mode = 0
+theme_override_colors/font_color = Color(1, 0.88, 0.67, 1)
+theme_override_font_sizes/font_size = 17
+tooltip_text = "Change the biome on the current board."
