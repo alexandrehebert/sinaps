@@ -24,7 +24,7 @@ func _run() -> void:
 	_check_eyes()
 	await _check_landing()
 	for index in Bandanas.COLORS.size():
-		for level in Flow.LEVELS:
+		for level in Flow.FOREST_LEVELS:
 			await _check_level(index, level)
 	if Flow.supports_debug():
 		_check_turns()

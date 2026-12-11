@@ -230,10 +230,8 @@ func _ready() -> void:
 	if plates != null:
 		_pressure_plate_sprites.assign(plates.get_children())
 		_refresh_pressure_plates()
-	# The maximized Debug launcher opens the level directly. Keep embedded
-	# comparisons, greyboxes and exported players independent of Debug art.
-	if get_parent() == get_tree().root and SceneFlow.supports_debug() \
-			and scene_file_path in [SceneFlow.PLAYER_SCENE, SceneFlow.KEY_LEVEL, SceneFlow.PORTAL_LEVEL, SceneFlow.VORTEX_RIFF]:
+	# Install the Autumn scenery on player maps and direct development launches.
+	if get_parent() == get_tree().root and scene_file_path in SceneFlow.LEVELS:
 		var autumn := load("res://debug/sluice/autumn/forest.gd") as Script
 		var map_id := scene_file_path.get_file().get_basename().trim_prefix("sluice_")
 		autumn.new().install(self, map_id)

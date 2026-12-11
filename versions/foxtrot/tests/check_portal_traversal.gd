@@ -2367,10 +2367,10 @@ func _check_vortex_pass(compact: Game) -> void:
 	var overlay := game._run_result.get_rect()
 	var center_offset := (overlay.get_center() - game.get_viewport_rect().get_center()).abs()
 	_check(game._run_result.visible and game._result_art.texture == Game.YOU_WIN_TITLE
-		and game._next_level.is_visible_in_tree()
-		and game._next_level_index == Flow.LEVELS.find(Flow.THREEFOLD_GATE)
+		and not game._next_level.is_visible_in_tree()
+		and game._next_level_index == -1
 		and center_offset.x <= 0.5 and center_offset.y <= 0.5,
-		"Vortex Riff's centered win panel offers Threefold Gate as the next level.")
+		"Vortex Riff's centered win panel ends the playtest.")
 	game.step(Game.LossFade.FADE_SECONDS)
 	var locale := TranslationServer.get_locale()
 	TranslationServer.set_locale("fr")

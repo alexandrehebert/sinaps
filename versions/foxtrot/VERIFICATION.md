@@ -518,3 +518,5 @@ submitted snake pose. Recheck the camera highlight, trail split and markers
 through the crossing. On loss, build the distance mask around the finite
 trail samples and the full fade radius. Verify that the crop preserves the
 four-pixel sampling grid and the distant fade when the snake crosses a portal.
+
+For the four-map Autumn playtest, run the pack check from an empty project directory and inspect startup errors as well as the PASS line. The global theme previously failed to load because scene-based exports omitted its project-settings path. Keep the theme in each player export preset and verify the Autumn composition loads on all four maps.

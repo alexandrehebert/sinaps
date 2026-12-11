@@ -66,8 +66,7 @@ Open [Launch-first-bites-debug.command](tools/Launch-first-bites-debug.command)
 to start **First Bites** with [Maple Sanctuary](art/source/full-maps/autumn-sanctuary-v1/maple-kit/README.md)
 in a maximized **sinaps Debug** window. The launcher fits the full scene.
 Open [Launch-the-key-debug.command](tools/Launch-the-key-debug.command) for **The Key** in the [Lantern Garden](art/source/full-maps/autumn-sanctuary-v1/key-garden/README.md).
-Portal Crossing retains its [Autumn atlas](art/source/full-maps/autumn-sanctuary-v1/modular/README.md). Embedded comparison views and exported players keep their
-existing artwork. The Terminal
+Portal Crossing retains its [Autumn atlas](art/source/full-maps/autumn-sanctuary-v1/modular/README.md). The desktop and mobile playtests use Autumn scenery on all four maps. The Terminal
 launcher reopens the same level when Godot quits or is force-quit. Press
 **Ctrl+C** in that Terminal to stop the game and its automatic relaunch.
 
@@ -132,8 +131,8 @@ and amber rings mark the portals. The exit changes from a closed peach gate
 to an open green gate. Pressure plates are purple squares that turn green
 while the snake holds them down.
 
-The level selector groups five levels under **Forest**. After a win, choose
-**Next Level** to continue with the same bandana. Threefold Gate ends the
+The level selector groups four playtest levels under **Forest**. After a win, choose
+**Next Level** to continue with the same bandana. Vortex Riff ends the
 Forest campaign. Enter each exit from the south.
 
 1. **First Bites** places berries and a pear on the same upper row of a 13 × 9 clearing.
@@ -146,7 +145,8 @@ Forest campaign. Enter each exit from the south.
    blue floor portal to reach that platform, then collect the key and use the door.
 4. **Vortex Riff** is the existing 36 × 7 corridor. The camera follows Charlie
    along the stone arrows to the blue vortex, then to the key and exit.
-5. **Threefold Gate** has three floor plates spaced across the northwest,
+
+The development-only **Threefold Gate** has three floor plates spaced across the northwest,
    northeast and south of the courtyard. Fruit appears one piece at a time
    and keeps appearing after five pickups. Each pickup grows Charlie by
    three segments over successive moves. Charlie climbs over the plates
@@ -391,7 +391,7 @@ The single-threaded build runs on static hosting such as GitHub Pages.
 The Pages build also exports **Foxtrot Mobile Web** at `/sinaps/foxtrot/mobile/`.
 It supports high-density displays and uses larger run-result text. Its
 low-power profile uses fewer snake mesh sections and skips decorative floor
-mist. All five Forest levels, touch steering, portal animations, and vortex terrain
+mist. All four playtest levels, touch steering, portal animations, and vortex terrain
 distortion are available in the mobile build. Launch the native player with
 `-- --low-power` to use the same gameplay profile on a low-power computer.
 See the [60 FPS release check](VERIFICATION.md#60-fps-release-check) for

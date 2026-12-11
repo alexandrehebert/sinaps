@@ -61,14 +61,14 @@ func _run() -> void:
 
 
 func _check_routes(preview_rules: bool, slow: bool) -> void:
-	for index in Flow.LEVELS.size():
+	for index in Flow.FOREST_LEVELS.size():
 		preview._open_level(index)
 		game = preview.game
 		game.set_physics_process(false)
-		normal = (load(Flow.LEVELS[index]) as PackedScene).instantiate()
+		normal = (load(Flow.FOREST_LEVELS[index]) as PackedScene).instantiate()
 		root.add_child(normal)
 		normal.set_physics_process(false)
-		var model_host := (load(Flow.LEVELS[index]) as PackedScene).instantiate() as Game
+		var model_host := (load(Flow.FOREST_LEVELS[index]) as PackedScene).instantiate() as Game
 		root.add_child(model_host)
 		model = model_host.session
 		model_host.free()
@@ -216,11 +216,11 @@ func _check_routes(preview_rules: bool, slow: bool) -> void:
 		_check(preview.presentation.enabled and not game._board.visible
 			and game.session.phase == Session.Phase.READY,
 			"Restart preserves the selected presentation.")
-		if index + 1 < Flow.LEVELS.size():
+		if Flow.next_level_index(game.scene_file_path) >= 0:
 			game._next_level.pressed.emit()
 			await process_frame
 			await process_frame
-			_check(preview.level_index == index + 1 and preview.game.scene_file_path == Flow.LEVELS[index + 1]
+			_check(preview.level_index == index + 1 and preview.game.scene_file_path == Flow.FOREST_LEVELS[index + 1]
 				and preview.presentation.enabled and get_meta(Flow.LEVEL_SELECTION, -1) == index + 1,
 				"Next Level retains the diagnostic mode and campaign selection.")
 		normal.queue_free()

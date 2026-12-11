@@ -42,8 +42,8 @@ func _check_campaign_openings() -> void:
 		[Vector2i(2, 3), Vector2i(1, 3), Vector2i(0, 3), Vector2i(0, 4)],
 		[Vector2i(3, 8), Vector2i(2, 8), Vector2i(1, 8), Vector2i(0, 8)],
 	]
-	for index in Flow.LEVELS.size():
-		var scene := (load(Flow.LEVELS[index]) as PackedScene).instantiate()
+	for index in Flow.FOREST_LEVELS.size():
+		var scene := (load(Flow.FOREST_LEVELS[index]) as PackedScene).instantiate()
 		root.add_child(scene)
 		var session: Session = scene.session
 		var layout: MapLayout = session._map_layout
@@ -156,7 +156,7 @@ func _check_export_roots() -> void:
 		_check(false, "Cannot load the Foxtrot export presets.")
 		return
 	var roots := PackedStringArray([Flow.LANDING, Flow.LEVEL_SELECT])
-	roots.append_array(PackedStringArray(Flow.LEVELS))
+	roots.append_array(PackedStringArray(Flow.FOREST_LEVELS))
 	_check(ProjectSettings.get_setting("rendering/textures/vram_compression/import_etc2_astc", false),
 		"Universal macOS player export requires ETC2/ASTC texture imports.")
 	var checked: Array[String] = []

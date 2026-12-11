@@ -24,9 +24,9 @@ func _open_level(index: int) -> void:
 	level_index = index
 	if _greybox_enabled:
 		game = Shell.instantiate()
-		game.scene_file_path = Flow.LEVELS[index]
+		game.scene_file_path = Flow.FOREST_LEVELS[index]
 	else:
-		game = (load(Flow.LEVELS[index]) as PackedScene).instantiate()
+		game = (load(Flow.FOREST_LEVELS[index]) as PackedScene).instantiate()
 	game.name = "Game"
 	add_child(game)
 	game.session.slow_entry_preview = _slow_entry
@@ -57,7 +57,7 @@ func _create_artwork() -> void:
 	var was_physics_processing := shell.is_physics_processing()
 	presentation.reparent(self)
 	remove_child(shell)
-	var artwork: Variant = (load(Flow.LEVELS[level_index]) as PackedScene).instantiate()
+	var artwork: Variant = (load(Flow.FOREST_LEVELS[level_index]) as PackedScene).instantiate()
 	game = artwork
 	artwork.name = "Game"
 	artwork.supplied_session = current_session

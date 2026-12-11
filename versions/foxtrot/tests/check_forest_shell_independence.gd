@@ -26,14 +26,14 @@ func _initialize() -> void:
 func _run() -> void:
 	var preview := Preview.instantiate()
 	root.add_child(preview)
-	for index in Flow.LEVELS.size():
+	for index in Flow.FOREST_LEVELS.size():
 		preview._open_level(index)
 		_check(preview.game.diagnostic_shell and preview.game._board.get_child_count() == 0,
 			"Diagnostic map %d must not construct artwork nodes." % index)
 		for path: String in ART_RESOURCES:
 			_check(not ResourceLoader.has_cached(path),
 				"Diagnostic map %d must not load artwork dependency %s." % [index, path])
-		for path: String in Flow.LEVELS:
+		for path: String in Flow.FOREST_LEVELS:
 			_check(not ResourceLoader.has_cached(path),
 				"Diagnostic map %d must not load artwork scene %s." % [index, path])
 	var session: RefCounted = preview.game.session

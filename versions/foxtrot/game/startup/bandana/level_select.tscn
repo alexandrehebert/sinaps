@@ -104,12 +104,6 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "4 · Vortex Riff"
 
-[node name="ThreefoldGate" type="Button" parent="Menu/LevelScroll/ListMargin/ForestGroup/Levels"]
-custom_minimum_size = Vector2(0, 68)
-layout_mode = 2
-theme_override_font_sizes/font_size = 22
-text = "5 · Threefold Gate"
-
 [node name="Actions" type="HBoxContainer" parent="Menu"]
 layout_mode = 2
 theme_override_constants/separation = 12

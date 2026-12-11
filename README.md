@@ -1,7 +1,7 @@
 # SINAPS Is Not A Plain Snake
 
 SINAPS is a series of grid-based Snake games and prototypes. **Foxtrot is
-the current version**, with a five-level Forest campaign in Godot and a workspace
+the current version**, with a four-level Forest playtest in Godot and a workspace
 for reviewing snake animation and biome artwork.
 
 - Play the campaign or run it locally. [Web playtest](https://alexandrehebert.github.io/sinaps/foxtrot/) · [Foxtrot guide](versions/foxtrot/README.md)

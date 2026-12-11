@@ -23,9 +23,9 @@ func _run() -> void:
 	_check(not SceneFlow.supports_debug(), "The player pack must omit Debug.")
 	for path in SceneFlow.DEMO_SCENES.values():
 		_check(not ResourceLoader.exists(path), "The player pack must omit turn demos.")
-	for path in [SceneFlow.SWITCHYARD, SceneFlow.TIDEBREAK, SceneFlow.CANOPY_BENDS, SceneFlow.JADE_GALLERIES]:
+	for path in [SceneFlow.SWITCHYARD, SceneFlow.TIDEBREAK, SceneFlow.CANOPY_BENDS, SceneFlow.JADE_GALLERIES, SceneFlow.THREEFOLD_GATE]:
 		_check(not ResourceLoader.exists(path), "The player pack must omit inactive levels: " + path)
-	for directory in ["archive", "art", "debug", "tools", "tests", "animation"]:
+	for directory in ["archive", "art", "tools", "tests", "animation"]:
 		_check(not DirAccess.dir_exists_absolute("res://" + directory), "Unexpected packed directory: " + directory)
 	if _failed or change_scene_to_file(main_scene) != OK:
 		quit(1)
@@ -56,13 +56,15 @@ func _run() -> void:
 		if level == null:
 			continue
 		root.add_child(level)
+		_check(level._map_ambience != null and level._map_ambience.get_script().resource_path == "res://debug/sluice/autumn/forest.gd" and level._map_ambience.get("composition") != null,
+			"The player pack must install the Autumn composition: " + path)
 		var floor_node := level.get_node("Floor") as TextureRect
 		var material := floor_node.material as ShaderMaterial
 		_check(material.get_shader_parameter(&"use_repeatable_floor") == true
 			and floor_node.texture.resource_path == FOREST_FLOOR_PATH,
 			"The packed level must resolve its repeatable Forest floor: " + path)
 		var has_channel: bool = path in [SceneFlow.PORTAL_LEVEL, SceneFlow.VORTEX_RIFF]
-		_check((material.get_shader_parameter(&"has_floor_channel") == true) == has_channel,
+		_check(material.get_shader_parameter(&"has_floor_channel") == false,
 			"The packed level must use the expected channel setting: " + path)
 		if has_channel:
 			_check(material.get_shader_parameter(&"ground_painting") is Texture2D,
@@ -86,7 +88,7 @@ func _run() -> void:
 		level.free()
 	if DisplayServer.get_name() == "headless":
 		if not _failed:
-			print("PASS: player pack contains all five Forest maps and omits inactive levels and Debug.")
+			print("PASS: player pack contains four Autumn Forest maps and omits inactive levels and Debug.")
 		quit(int(_failed))
 		return
 	change_scene_to_file("res://game/sluice/play/sluice_board.tscn")

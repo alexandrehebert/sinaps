@@ -58,7 +58,7 @@ func _run() -> void:
 		_fail("The Forest kit must declare its campaign map consumers at the gameplay cell pitch.")
 		quit(1)
 		return
-	_check(kit.maps.size() == Flow.LEVELS.size(), "The Forest kit covers all active campaign levels.")
+	_check(kit.maps.size() == Flow.FOREST_LEVELS.size(), "The Forest kit covers all active campaign levels.")
 	# Root scenes opt into Debug scenery. Register the campaign kit in its
 	# embedded presentation and check root replacements in portal traversal.
 	var host := Node.new()

@@ -26,29 +26,33 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	set_meta(Flow.LEVEL_SELECTION, 8)
+	set_meta(Flow.LEVEL_SELECTION, 4)
 	change_scene_to_file(Flow.LEVEL_SELECT)
 	await scene_changed
 	var choices: Container = current_scene.get_node("%Levels")
-	_check(choices.get_child_count() == 5 and Flow.LEVELS.size() == 5,
-		"Only the five Forest maps must appear in the campaign selector.")
+	_check(choices.get_child_count() == 4 and Flow.LEVELS.size() == 4,
+		"Only the four playtest maps must appear in the campaign selector.")
 	_check((choices.get_child(0) as Button).button_pressed,
 		"A previously selected slot outside the campaign must fall back to First Bites.")
 	var disabled := [Flow.SWITCHYARD, Flow.TIDEBREAK, Flow.CANOPY_BENDS, Flow.JADE_GALLERIES]
 	for path: String in disabled:
 		_check(path not in Flow.LEVELS and Flow.next_level_index(path) == -1,
 			"Disabled maps must be outside campaign navigation: " + path)
-	Flow.open_level(self, 8)
+	Flow.open_level(self, 4)
 	await process_frame
 	_check(current_scene.scene_file_path == Flow.LEVEL_SELECT, "Disabled slots must not launch.")
-	(choices.get_node("ThreefoldGate") as Button).pressed.emit()
+	(choices.get_node("VortexRiff") as Button).pressed.emit()
 	(current_scene.get_node("%Play") as Button).pressed.emit()
 	await scene_changed
 	var game := current_scene as Game
-	if game == null or game.scene_file_path != Flow.THREEFOLD_GATE:
-		_check(false, "The fifth slot must launch Threefold Gate.")
+	if game == null or game.scene_file_path != Flow.VORTEX_RIFF:
+		_check(false, "The fourth slot must launch Vortex Riff.")
 		quit(1)
 		return
+	_check(Flow.next_level_index(Flow.VORTEX_RIFF) == -1, "The playtest ends at Vortex Riff.")
+	change_scene_to_file(Flow.THREEFOLD_GATE)
+	await scene_changed
+	game = current_scene as Game
 	game.set_physics_process(false)
 	_check_map_fit(game)
 	_check_pressure_puzzle(game, ROUTES[Flow.THREEFOLD_GATE])

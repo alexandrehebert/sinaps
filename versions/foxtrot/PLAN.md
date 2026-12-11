@@ -1,6 +1,6 @@
 # Foxtrot plan
 
-Foxtrot's current playable build is the five-level Forest campaign. The
+Foxtrot's current playable build is the four-level Forest playtest. The
 [README](README.md#current-godot-build) is the reference for the level order,
 controls and launch paths. The [scene catalog](game/sluice/sluice_scene_flow.gd)
 owns campaign order and navigation.
