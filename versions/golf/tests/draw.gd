@@ -239,9 +239,12 @@ func run() -> void:
 				quit(1)
 				return
 			for t in [0.04,0.49,0.68,1.0]:
+				# Exercise the accessibility overlays during movement and at rest.
+				board.colorblind = t == 0.68 or t == 1.0
 				board.sync(w,t,false)
 				await process_frame
 				samples += 1
+			board.colorblind = false
 		if w.status != "won":
 			printerr("FAIL draw route ",level.rows)
 			quit(1)

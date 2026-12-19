@@ -804,7 +804,7 @@ const DATA = [
 	{
 		"title": "Quarter Turn",
 		"biome": "volcano",
-		"hint": "Turn the handle toward the green notch.",
+		"hint": "Turn the handle toward the target ring.",
 		"rows": [
 			"...LL...#....",
 			"....L...#....",

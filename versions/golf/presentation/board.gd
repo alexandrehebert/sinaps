@@ -321,11 +321,40 @@ func eye_state() -> Snake.Eyes:
 	return Snake.Eyes.OPEN
 
 
-func _countdown(cell: Vector2i, moves: int, color: Color) -> void:
+func _check_mark(pos: Vector2, radius: float) -> void:
+	draw_circle(pos, radius, INK, true, -1, true)
+	draw_arc(pos, radius - 2, 0, TAU, 28, Color.WHITE, 4, true)
+	var tick := PackedVector2Array([pos + Vector2(-.5, 0) * radius,
+		pos + Vector2(-.13, .36) * radius, pos + Vector2(.53, -.36) * radius])
+	draw_polyline(tick, Color.WHITE, radius * .28, true)
+
+
+func _warning_sign(pos: Vector2) -> void:
+	# Leave the countdown above the triangle visible.
+	var corners := PackedVector2Array([pos + Vector2(0,-29), pos + Vector2(33,26), pos + Vector2(-33,26)])
+	draw_colored_polygon(corners, Color.WHITE)
+	corners.append(corners[0])
+	draw_polyline(corners, INK, 5, true)
+	draw_line(pos + Vector2(0,-8), pos + Vector2(0,7), INK, 7, true)
+	draw_circle(pos + Vector2(0,15), 3.8, INK, true, -1, true)
+
+
+func _target_ring(pos: Vector2) -> void:
+	for i in 8:
+		var start := TAU * i / 8
+		draw_arc(pos, 33, start, start + .52, 6, INK, 14, true)
+		draw_arc(pos, 33, start, start + .52, 6, Color.WHITE, 8, true)
+
+
+func _countdown(cell: Vector2i, moves: int, color: Color, timed := false) -> void:
 	var pos := Snake.center(cell)
+	var urgent := colorblind and timed and moves <= 2
 	draw_circle(pos, 32, INK, true, -1, true)
 	draw_arc(pos, 30, 0, TAU, 28, color, 5, true)
-	draw_string(ThemeDB.fallback_font, pos + Vector2(-40,15), str(moves), HORIZONTAL_ALIGNMENT_CENTER, 80, 41, color)
+	if urgent:
+		draw_string_outline(ThemeDB.fallback_font, pos + Vector2(-40,17), str(moves), HORIZONTAL_ALIGNMENT_CENTER, 80, 48, 2, Color.WHITE)
+	draw_string(ThemeDB.fallback_font, pos + Vector2(-40,17 if urgent else 15), str(moves),
+		HORIZONTAL_ALIGNMENT_CENTER, 80, 48 if urgent else 41, Color.WHITE if urgent else color)
 
 
 func _stone_position() -> Vector2:
@@ -357,7 +386,15 @@ func _devices(time: float) -> void:
 		_mark(Biomes.EMITTER, pos, 100, Vector2(world.emitters[p]).angle())
 		if world.level.get("pulse",false) and not world.switched:
 			for i in 4 - world.tick % 4:
-				draw_circle(pos + Vector2(i*16-24,-37), 6, DANGER if world.tick % 8 < 4 else MINT)
+				var dot := pos + Vector2(i*16-24,-37)
+				var active: bool = world.tick % 8 < 4
+				if colorblind:
+					draw_circle(dot, 8, INK, true, -1, true)
+					draw_circle(dot, 6, Color.WHITE, true, -1, true)
+					if not active:
+						draw_circle(dot, 3.5, INK, true, -1, true)
+				else:
+					draw_circle(dot, 6, DANGER if active else MINT)
 	for p in world.beam:
 		var pos := Snake.center(p)
 		var half := Vector2(world.beam[p]) * 50
@@ -373,8 +410,13 @@ func _devices(time: float) -> void:
 			var moves: int = 6 - world.tick % 8
 			for i in moves:
 				draw_circle(pos + Vector2((i-(moves-1)*.5)*14,-37), 5, DANGER if moves <= 2 else GOLDEN)
+			if colorblind and moves <= 2:
+				_warning_sign(pos + Vector2(0,5))
 	for p in world.notches:
-		_mark(Biomes.NOTCH, Snake.center(p))
+		if not colorblind:
+			_mark(Biomes.NOTCH, Snake.center(p))
+		elif not world.handles.values().has(p):
+			_target_ring(Snake.center(p))
 	for pivot in world.handles:
 		var pos := Snake.center(pivot)
 		var arm := Vector2(world.handles[pivot] - pivot)
@@ -386,12 +428,24 @@ func _devices(time: float) -> void:
 		_mark(Biomes.WHEEL, pos)
 		_mark(Biomes.KNOB, end)
 		if world.notches.has(world.handles[pivot]):
-			draw_arc(end,36,0,TAU,32,MINT,7,true)
+			if not colorblind:
+				draw_arc(end,36,0,TAU,32,MINT,7,true)
+			elif reduced or t >= .75 or previous.handles[pivot] == world.handles[pivot]:
+				_check_mark(end, 30)
+			else:
+				_target_ring(Snake.center(world.handles[pivot]))
 	for source in world.lanes:
 		var center := Snake.center(source)
 		for y in world.height:
 			var pos: Vector2 = center + Vector2.DOWN * y * 100
 			draw_rect(Rect2(pos-Vector2(42,50),Vector2(84,100)),Color(DANGER,.13))
+			if colorblind:
+				for side in [-1, 1]:
+					var edge := pos + Vector2(side * 42, 0)
+					draw_line(edge - Vector2(0,50), edge + Vector2(0,50), INK, 9)
+					for y_offset in [-36, -3, 30]:
+						var stripe := edge + Vector2(0, y_offset)
+						draw_line(stripe - Vector2(0,8), stripe + Vector2(0,8), Color.WHITE, 6)
 			draw_polyline(PackedVector2Array([pos+Vector2(-23,-10),pos+Vector2(0,7),pos+Vector2(23,-10)]),Color(DANGER,.65),8,true)
 
 
@@ -439,6 +493,8 @@ func _draw():
 			_mark(PRESSED, pos, 100.0, 0.0, Color(Color.WHITE, depth))
 	for p in world.switches:
 		_mark(LATCHED if world.pressed(p) else SWITCH, Snake.center(p))
+		if colorblind and world.pressed(p):
+			_check_mark(Snake.center(p) + Vector2(0,-3), 31)
 	for p in world.doors:
 		var pos := Snake.center(p)
 		var pending: bool = not world.door_open and world.body.has(p)
@@ -456,6 +512,8 @@ func _draw():
 		var phase: String = world.trap_phase()
 		var glyph: int = {"safe": SAFE, "warning": WARNING, "active": ACTIVE, "disabled": Biomes.DISABLED}[phase]
 		_mark(glyph, Snake.center(p))
+		if colorblind and phase == "warning":
+			_warning_sign(Snake.center(p) + Vector2(0,6))
 		var color: Color = {"safe": MINT, "warning": GOLDEN, "active": DANGER, "disabled": MINT}[phase]
 		var remaining: int = world.trap_countdown()
 		for i in remaining:
@@ -478,14 +536,19 @@ func _draw():
 		var exit_mark: int = EXIT_MARKS[world.level.get("exit_dir", Vector2i.RIGHT)] if world.exit_open() else LOCK
 		_mark(exit_mark, Snake.center(world.exit_cell))
 	Snake.paint(self, world, previous, t, eye_state(), biome)
+	# A tail or seated stone covers the plate, so mark its exposed corner last.
+	if colorblind:
+		for p in world.plates:
+			if plate_depth(p) > .5:
+				_check_mark(Snake.center(p) + Vector2(29,-29), 20)
 	_rockfalls()
 	if world.remaining > 0:
 		for p in world.doors:
 			if not world.body.has(p) and world.door_open:
-				_countdown(p,world.remaining,DANGER if world.remaining <= 2 else MINT)
+				_countdown(p,world.remaining,DANGER if world.remaining <= 2 else MINT,true)
 		for p in world.timer_pads:
 			if not world.body.has(p):
-				_countdown(p,world.remaining,GOLDEN)
+				_countdown(p,world.remaining,GOLDEN,true)
 	if world.enemy.x >= 0:
 		var patrol: Array = world.level.patrol
 		var heading: Vector2i = patrol[(world.tick+1) % patrol.size()] - world.enemy

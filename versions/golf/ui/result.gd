@@ -27,7 +27,7 @@ func explanation(hud, reason: String) -> String:
 		"Collect the food":
 			return hud.tr("Eat all the fruit before exiting.")
 		"Hit your body": return hud.tr("You ran into your own tail.")
-		"Rotary lever": return hud.tr("Push the handle sideways into the green ring.")
+		"Rotary lever": return hud.tr("Push the handle sideways into the target ring.")
 		"Rockfall": return hud.tr("Cross behind the rolling boulder.")
 		"Eruption": return hud.tr("Clear the vent before it erupts.")
 		"Lava": return hud.tr("Stay off the molten rock.")

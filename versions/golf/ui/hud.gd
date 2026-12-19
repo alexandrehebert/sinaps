@@ -352,7 +352,7 @@ func lesson(id: String) -> Array:
 		"rockfall":
 			return [game.board.rock_marker(),Biomes.ROLLER,tr("Rockfall"),tr("Cross behind the rolling boulder.")]
 		"lever":
-			return [w.handles.values().front(),Biomes.KNOB,tr("Rotary lever"),tr("Push the handle sideways into the green ring.")]
+			return [w.handles.values().front(),Biomes.KNOB,tr("Rotary lever"),tr("Push the handle sideways into the target ring.")]
 		"vent":
 			return [w.vents.keys().front(),Biomes.VENT,tr("Eruption"),tr("Each dot is one move. Clear the vent with your whole body.")]
 		"patrol":
