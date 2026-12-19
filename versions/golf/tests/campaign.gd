@@ -7,7 +7,35 @@ const Turns = preload("res://input/turns.gd")
 var errors := 0
 
 
+func check_progression() -> void:
+	var profile = preload("res://app/profile.gd").new()
+	profile.values.complete = ["Awakening", "Patrol", "Synapse"]
+	profile.values.positions = {"default": 9, "forest": 1, "circuit": 2}
+	var expected := {"default":"Lock & Key", "forest":"Hollow", "circuit":"Capacitor"}
+	var previous_complexity := 0
+	var previous_steps := 0
+	for id in Catalog.CAMPAIGNS:
+		var maps := Catalog.all(id)
+		check(maps.size() == 8, id+" campaign length")
+		check(maps[profile.level_index(id,maps)].title == expected[id], id+" legacy position")
+		profile.values.positions[id] = maps.back().title
+		check(profile.level_index(id,maps) == maps.size()-1,id+" saved title")
+		# Count distinct mechanics used, grouping the two ends of each ring pair.
+		var complexity := 0
+		var steps := 0
+		for level in maps:
+			steps += level.solution.length()
+			var cells := "".join(level.rows)
+			for symbol in "fkACSPbT":
+				complexity += int(symbol in cells)
+			complexity += int(level.has("patrol"))
+		check(complexity > previous_complexity,id+" should combine more mechanics")
+		previous_complexity = complexity
+		check(steps > previous_steps,id+" should have longer routes on average")
+		previous_steps = steps
+
 func _initialize() -> void:
+	check_progression()
 	var levels := Catalog.all()
 	var names := {}
 	for level in levels:

@@ -78,6 +78,9 @@ msgstr "長さ"
 msgid "BEST"
 msgstr "最高記録"
 
+msgid "Speed"
+msgstr "スピード"
+
 msgid "SPEED"
 msgstr "スピード"
 
@@ -92,6 +95,9 @@ msgstr "%d / %d クリア"
 
 msgid "Back"
 msgstr "戻る"
+
+msgid "Settings"
+msgstr "設定"
 
 msgid "Paused"
 msgstr "一時停止"
@@ -290,3 +296,81 @@ msgstr "石を押す先がふさがっていました。"
 
 msgid "The patrol caught you."
 msgstr "見回りの敵に捕まりました。"
+
+msgid "Camera"
+msgstr "カメラ"
+
+msgid "Full map"
+msgstr "マップ全体"
+
+msgid "Follow snake"
+msgstr "ヘビを追う"
+
+msgid "Origins"
+msgstr "起源"
+
+msgid "Forest"
+msgstr "森"
+
+msgid "Finish %s to unlock"
+msgstr "「%s」クリアで解放"
+
+msgid "%s unlocked"
+msgstr "「%s」を解放"
+
+msgid "Clearing"
+msgstr "空き地"
+
+msgid "Hollow"
+msgstr "木のうろ"
+
+msgid "Canopy"
+msgstr "林冠"
+
+msgid "Roots"
+msgstr "根"
+
+msgid "Treetops"
+msgstr "梢"
+
+msgid "Heartwood"
+msgstr "心材"
+
+msgid "Find both keys."
+msgstr "鍵を2つとも見つけよう。"
+
+msgid "Power the gate and collect the key."
+msgstr "ゲートに電力を送り、鍵を取ろう。"
+
+msgid "Circuit"
+msgstr "回路"
+
+msgid "Pulse"
+msgstr "パルス"
+
+msgid "Relay"
+msgstr "リレー"
+
+msgid "Capacitor"
+msgstr "コンデンサー"
+
+msgid "Parallel"
+msgstr "並列"
+
+msgid "Loopback"
+msgstr "ループ"
+
+msgid "Overdrive"
+msgstr "過負荷"
+
+msgid "Collect three charges and power the gate."
+msgstr "電荷を3つ集めてゲートに電力を送ろう。"
+
+msgid "Leave a stone on each plate."
+msgstr "各プレートに石を1つずつ置こう。"
+
+msgid "Collect charges to grow"
+msgstr "電荷を集めて成長しよう"
+
+msgid "Charges left  %d"
+msgstr "残りの電荷  %d"

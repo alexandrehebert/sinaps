@@ -29,8 +29,30 @@ func run() -> void:
 				printerr("FAIL fruit changed or exit unlocked early")
 				quit(1)
 				return
-	if seen.size() != board.FRUITS.size():
+	if seen.size() != board.biome.fruits.size():
 		printerr("FAIL fruit rotation")
+		quit(1)
+		return
+	var original: Dictionary = board.biome
+	var forest = preload("res://levels/catalog.gd").all("forest")[0]
+	var berries := {}
+	for attempt in 2:
+		var puzzle = World.new(forest)
+		board.sync(puzzle, 1, attempt == 1)
+		if board.biome.snake == original.snake or board.biome.floor == original.floor or board.biome.walls == original.walls:
+			printerr("FAIL forest terrain")
+			quit(1)
+			return
+		for glyph in board.fruit_marks.values():
+			if glyph in original.fruits or glyph not in board.biome.fruits:
+				printerr("FAIL forest food")
+				quit(1)
+				return
+			berries[glyph] = true
+		await process_frame
+	board.sync(World.new(first), 1, false)
+	if berries.size() != 3 or board.biome != original:
+		printerr("FAIL berry rotation or default biome restoration")
 		quit(1)
 		return
 	for reduced in [false,true]:

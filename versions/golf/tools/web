@@ -1,11 +1,11 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")/.."
+if [ "${1:-}" = --serve ]; then
+  exec python3 -B tools/preview.py
+fi
 mkdir -p build/export
 touch build/.gdignore
 tools/golf --headless --import
 tools/golf --headless --export-release Web "$PWD/build/export/index.html"
 python3 -B tools/package_web.py
-if [ "${1:-}" = --serve ]; then
-  exec python3 -m http.server 8147 --bind 127.0.0.1 --directory build/web
-fi

@@ -20,8 +20,41 @@ async function run(){
     await page.locator("#canvas:not([inert])").waitFor()
     await delay(750)
     await key("Enter")
+    // At 1100x800 the four Campaign controls occupy the top-right 268x42.
+    const header = {x:722,y:16,width:268,height:42}
+    const hover = async (x,y,clip=header)=>{
+      await page.mouse.move(x,y)
+      await delay(90)
+      return page.screenshot({clip})
+    }
+    const covered = async name=>{
+      await delay(220)
+      const idle = await hover(8,8)
+      for(const x of [780,869,919,969]){
+        assert.ok(idle.equals(await hover(x,37)),name+" leaked hover at "+x)
+      }
+    }
+    const idle = await hover(8,8)
+    assert.ok(!idle.equals(await hover(969,37)),"Pause must highlight in play")
+    await key("Escape")
+    await covered("Pause")
+    const sound = {x:405,y:273,width:290,height:42}
+    assert.ok(!(await hover(8,8,sound)).equals(await hover(550,294,sound)),"Settings must still highlight")
+    await key("Escape")
+    await delay(220)
+    await page.mouse.click(869,37)
+    await covered("Levels")
+    await key("Escape")
+    await key("m")
+    await covered("Modes")
+    await key("Escape")
+    await key("l")
+    await covered("Language")
+    await key("Escape")
+    await key("Escape")
     await key("ArrowRight")
     await delay(2900)
+    await covered("Game over")
     await snap("desktop")
     await resize(390,844)
     await snap("phone")

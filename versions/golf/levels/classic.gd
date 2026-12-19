@@ -1,5 +1,11 @@
 extends RefCounted
 
+# Multipliers relative to the campaign clock. Each of the first 30 pickups adds 0.02×.
+const BASE_PACE := {"default": 1.0, "forest": 1.15, "circuit": 1.30}
+
+static func pace(biome: String, length: int) -> float:
+	return BASE_PACE[biome] + clampi(length - 3, 0, 30) * 0.02
+
 const ROWS := [
 	"............",
 	"............",

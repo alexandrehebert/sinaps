@@ -4,11 +4,10 @@ extends Node2D
 
 const Snake = preload("res://presentation/snake.gd")
 const Marks = preload("res://presentation/marks.svg")
+const Biomes = preload("res://presentation/biomes.gd")
 enum { WALL, FOOD, KEY, LOCK, EXIT, AQUA, GOLD, PLATE, PRESSED, SWITCH, LATCHED,
 	GATE, ROCK, SAFE, WARNING, ACTIVE, PATROL, VIOLET, PINK, BEZEL, SOCKET,
-	EXIT_UP, EXIT_DOWN, EXIT_LEFT, GATE_VERTICAL,
-	BANANA, GRAPES, MELON, BERRY, CHERRIES, PEAR, PINEAPPLE, ORANGE, KIWI }
-const FRUITS := [FOOD, BANANA, GRAPES, MELON, BERRY, CHERRIES, PEAR, PINEAPPLE, ORANGE, KIWI]
+	EXIT_UP, EXIT_DOWN, EXIT_LEFT, GATE_VERTICAL, PATROL_ARROW }
 const EXIT_MARKS := {Vector2i.RIGHT: EXIT, Vector2i.UP: EXIT_UP,
 	Vector2i.DOWN: EXIT_DOWN, Vector2i.LEFT: EXIT_LEFT}
 const PORTAL_GLYPHS := {"A": AQUA, "B": GOLD, "C": VIOLET, "F": PINK}
@@ -33,6 +32,8 @@ var pending_contact := false
 var contact_fraction := 1.0
 var contact_point := Vector2.ZERO
 var boxes := {}
+var biome_id := "default"
+var biome: Dictionary = Biomes.DATA.default
 var fruit_marks := {}
 var _next_fruit := {}
 var terrain := Node2D.new()
@@ -49,26 +50,32 @@ func _assign_fruit(state) -> void:
 	fruit_marks.clear()
 	if state.food.is_empty():
 		return
+	var fruits: Array = biome.fruits
 	var title: String = state.level.get("title", "")
-	var index: int = _next_fruit.get(title, state.level.get("fruit_start", 0))
+	var rotation := [biome_id, title]
+	var index: int = _next_fruit.get(rotation, state.level.get("fruit_start", 0))
 	# Assign once in layout order so eating one fruit never changes another.
 	for cell in state.food:
-		fruit_marks[cell] = FRUITS[index % FRUITS.size()]
+		fruit_marks[cell] = fruits[index % fruits.size()]
 		index += 1
-	_next_fruit[title] = index % FRUITS.size()
+	_next_fruit[rotation] = index % fruits.size()
 
 
-func sync(state, fraction: float, low_motion: bool):
+func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 	reduced = low_motion
 	var fresh: bool = state != world
+	var id: String = classic_biome if state.classic else state.level.get("biome", "default")
+	if fresh or id != biome_id:
+		biome_id = id
+		biome = Biomes.DATA.get(id, Biomes.DATA.default)
+		_assign_fruit(state)
+		terrain.queue_redraw()
 	if fresh:
 		world = state
-		_assign_fruit(state)
 		pending_contact = false
 		contact_fraction = 1.0
 		pending_win = false
 		effects.clear()
-		terrain.queue_redraw()
 		clock = 0
 	if reduced:
 		pending_contact = false
@@ -159,15 +166,17 @@ func _draw_terrain():
 		return
 	terrain.draw_set_transform(Vector2.ZERO, 0, UNIT)
 	var rect := Rect2(Vector2.ZERO, Vector2(world.width, world.height) * 100)
-	_panel(Rect2(rect.position + Vector2(0, 5), rect.size).grow(17), Color("060e1c"), 38)
-	_panel(rect.grow(14), Color("39526c"), 35)
-	_panel(rect.grow(10), Color("132236"), 31)
-	_panel(rect, Color("192b41"), 24)
+	_panel(Rect2(rect.position + Biomes.DROP, rect.size).grow(17), Biomes.SHADOW, 38)
+	_panel(rect.grow(14), biome.rim, 35)
+	_panel(rect.grow(10), biome.inset, 31)
+	_panel(rect, biome.floor, 24)
 	for x in range(1, world.width):
 		for y in range(1, world.height):
-			terrain.draw_circle(Vector2(x, y) * 100, 3, Color("3c526b"), true, -1, true)
+			terrain.draw_circle(Vector2(x, y) * 100, 3, biome.grid, true, -1, true)
+	var walls: Array = biome.walls
 	for p in world.walls:
-		terrain.draw_texture_rect_region(Marks, Rect2(Vector2(p)*100, Vector2(100,100)), _region(WALL))
+		var wall: int = walls[(p.x + p.y) % walls.size()]
+		terrain.draw_texture_rect_region(Marks, Rect2(Vector2(p)*100, Vector2(100,100)), _region(wall))
 	var patrol: Array = world.level.get("patrol", [])
 	for i in patrol.size():
 		var a := Snake.center(patrol[i])
@@ -204,6 +213,28 @@ func aperture(p: Vector2i) -> float:
 	return opening
 
 
+func _portal(p: Vector2i, time: float) -> void:
+	var letter: String = world.level.rows[p.y][p.x]
+	var glyph: int = PORTAL_GLYPHS[letter]
+	var pos := Snake.center(p)
+	var opening := aperture(p)
+	var angle := rim_angle(glyph, time)
+	if not biome.has("portals"):
+		_mark(glyph, pos)
+		_iris(pos, opening, BLADE_COLOR[glyph])
+		_mark(BEZEL, pos, 100.0, angle)
+		return
+
+	# Keep the frame fixed while the petals or traces retract toward its rim.
+	var index := "ABCF".find(letter)
+	_mark(biome.portals[index], pos)
+	var count: int = biome.blade_counts[index]
+	for i in count:
+		var turn := angle + TAU * i / count
+		var offset := Vector2.UP.rotated(turn) * (24.0 * opening)
+		_mark(biome.blades[index], pos + offset, 100.0 - 74.0 * opening, turn)
+
+
 func _iris(pos: Vector2, opening: float, color: Color) -> void:
 	const TURN := TAU / 6.0
 	const SHADES := [0.91, 0.73, 0.6]
@@ -218,7 +249,7 @@ func _iris(pos: Vector2, opening: float, color: Color) -> void:
 		blade.append(pos + Vector2.from_angle(a + TURN) * radius)
 		draw_colored_polygon(blade, Color(color, SHADES[i % 3]))
 		blade.append(blade[0])
-		draw_polyline(blade, Color("050c19"), 2.5, true)
+		draw_polyline(blade, Color("242a34"), 2.5, true)
 
 
 func plate_depth(cell: Vector2i) -> float:
@@ -243,11 +274,7 @@ func _draw():
 	draw_set_transform(Vector2.ZERO, 0, UNIT)
 	var time := 0.0 if reduced else clock
 	for p in world.portals:
-		var glyph: int = PORTAL_GLYPHS[world.level.rows[p.y][p.x]]
-		var pos := Snake.center(p)
-		_mark(glyph, pos)
-		_iris(pos, aperture(p), BLADE_COLOR[glyph])
-		_mark(BEZEL, pos, 100.0, rim_angle(glyph, time))
+		_portal(p, time)
 	for p in world.plates:
 		var pos := Snake.center(p)
 		_mark(SOCKET, pos)
@@ -266,9 +293,10 @@ func _draw():
 		if not reduced and world.door_open != previous.open and not pending:
 			open = lerpf(1 - open, open, smoothstep(0, 0.65, t))
 		var axis := gate_axis(p)
-		for side in [-1, 1]:
-			var rail: Vector2 = pos + axis.orthogonal() * (42 * side)
-			draw_line(rail - axis * 36, rail + axis * 36, GOLDEN if pending else MINT, 8, true)
+		if open > 0:
+			for side in [-1, 1]:
+				var rail: Vector2 = pos + axis.orthogonal() * (42 * side)
+				draw_line(rail - axis * 36, rail + axis * 36, GOLDEN if pending else MINT, 8, true)
 		if open < 1:
 			_mark(GATE_VERTICAL if axis == Vector2.DOWN else GATE, pos, 100 * (1-open))
 	for p in world.traps:
@@ -292,11 +320,13 @@ func _draw():
 	if not world.classic:
 		var exit_mark: int = EXIT_MARKS[world.level.get("exit_dir", Vector2i.RIGHT)] if world.exit_open() else LOCK
 		_mark(exit_mark, Snake.center(world.exit_cell))
-	Snake.paint(self, world, previous, t, eye_state())
+	Snake.paint(self, world, previous, t, eye_state(), biome)
 	if world.enemy.x >= 0:
 		var patrol: Array = world.level.patrol
 		var heading: Vector2i = patrol[(world.tick+1) % patrol.size()] - world.enemy
-		_mark(PATROL, Snake.center(previous.enemy).lerp(Snake.center(world.enemy), t), 100, Vector2(heading).angle())
+		var pos := Snake.center(previous.enemy).lerp(Snake.center(world.enemy), t)
+		_mark(PATROL, pos)
+		_mark(PATROL_ARROW, pos, 100, Vector2(heading).angle())
 	for fx in effects:
 		if fx.type == "spikes" and snapshot.trap_phase != "active":
 			continue
@@ -306,7 +336,7 @@ func _draw():
 		draw_circle(hit, 43, DANGER, false, 7, true)
 		for sign_y in [-1, 1]:
 			var d := Vector2(14, sign_y*14)
-			draw_line(hit - d, hit + d, Color.WHITE, 7, true)
+			draw_line(hit - d, hit + d, DANGER, 7, true)
 
 
 func _effect(kind: String, pos: Vector2, phase: float):

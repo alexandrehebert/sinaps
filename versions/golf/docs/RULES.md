@@ -4,7 +4,15 @@
 
 ## Classic
 
-The [12 × 10 arena](../art/classic.svg) starts with a three-cell snake facing one fruit. After every pickup the world chooses uniformly from unoccupied cells using the run seed. The final pickup fills the board and wins without spawning another fruit. Body and edge collisions end the run. The score is total length, including the initial three cells. The clock multiplier is `min(1.60, 1 + 0.02 × (length − 3))`. Speed reaches the cap at length 33. Campaign keeps its original timing.
+The [12 × 10 arena](../art/classic.svg) starts with a three-cell snake facing one fruit. After every pickup the world chooses uniformly from unoccupied cells using the run seed. The final pickup fills the board and wins without spawning another fruit. Body and edge collisions end the run. The score is total length, including the initial three cells. [Classic speed](../levels/classic.gd) is `base + 0.02 × clamp(length − 3, 0, 30)`. Campaign keeps its 285 ms step in every biome.
+
+| Biome | Starting speed | Speed at length 33 and above |
+| --- | ---: | ---: |
+| Origins | 1.00× | 1.60× |
+| Forest | 1.15× | 1.75× |
+| Circuit | 1.30× | 1.90× |
+
+Changing biomes on Home applies the new base when you resume Classic. Your growth bonus, progress through the current step, body and food positions stay intact. The best length is shared. All pickups remain edible.
 
 ## One Campaign movement tick
 

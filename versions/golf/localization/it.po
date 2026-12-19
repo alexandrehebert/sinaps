@@ -78,6 +78,9 @@ msgstr "LUNGHEZZA"
 msgid "BEST"
 msgstr "RECORD"
 
+msgid "Speed"
+msgstr "Velocità"
+
 msgid "SPEED"
 msgstr "VELOCITÀ"
 
@@ -92,6 +95,9 @@ msgstr "%d / %d completati"
 
 msgid "Back"
 msgstr "Indietro"
+
+msgid "Settings"
+msgstr "Impostazioni"
 
 msgid "Paused"
 msgstr "In pausa"
@@ -290,3 +296,81 @@ msgstr "La pietra era bloccata."
 
 msgid "The patrol caught you."
 msgstr "La pattuglia ti ha preso."
+
+msgid "Camera"
+msgstr "Telecamera"
+
+msgid "Full map"
+msgstr "Mappa intera"
+
+msgid "Follow snake"
+msgstr "Segui il serpente"
+
+msgid "Origins"
+msgstr "Origini"
+
+msgid "Forest"
+msgstr "Foresta"
+
+msgid "Finish %s to unlock"
+msgstr "Completa %s per sbloccare"
+
+msgid "%s unlocked"
+msgstr "%s sbloccata"
+
+msgid "Clearing"
+msgstr "Radura"
+
+msgid "Hollow"
+msgstr "Cavità"
+
+msgid "Canopy"
+msgstr "Chioma"
+
+msgid "Roots"
+msgstr "Radici"
+
+msgid "Treetops"
+msgstr "Cime"
+
+msgid "Heartwood"
+msgstr "Durame"
+
+msgid "Find both keys."
+msgstr "Trova entrambe le chiavi."
+
+msgid "Power the gate and collect the key."
+msgstr "Attiva il cancello e prendi la chiave."
+
+msgid "Circuit"
+msgstr "Circuito"
+
+msgid "Pulse"
+msgstr "Impulso"
+
+msgid "Relay"
+msgstr "Relè"
+
+msgid "Capacitor"
+msgstr "Condensatore"
+
+msgid "Parallel"
+msgstr "Parallelo"
+
+msgid "Loopback"
+msgstr "Ritorno"
+
+msgid "Overdrive"
+msgstr "Sovraccarico"
+
+msgid "Collect three charges and power the gate."
+msgstr "Raccogli tre cariche e attiva il cancello."
+
+msgid "Leave a stone on each plate."
+msgstr "Lascia una pietra su ogni piastra."
+
+msgid "Collect charges to grow"
+msgstr "Raccogli cariche per crescere"
+
+msgid "Charges left  %d"
+msgstr "Cariche rimaste  %d"

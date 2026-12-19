@@ -8,7 +8,7 @@ config/custom_user_dir_name="Godot/app_userdata/SINAPS Golf"
 config/custom_user_dir_name.linux="godot/app_userdata/SINAPS Golf"
 boot_splash/image="res://ui/brand/splash.png"
 boot_splash/fullsize=false
-boot_splash/bg_color=Color(0.043,0.078,0.141,1)
+boot_splash/bg_color=Color(0.133333,0.137255,0.12549,1)
 run/main_scene="res://app/main.tscn"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 

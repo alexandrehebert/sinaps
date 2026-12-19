@@ -1,6 +1,12 @@
 # Authoring Golf puzzles
 
+Each biome has eight puzzles. Origins introduces movement and individual mechanics through Borrowed Time. Forest adds Patrol and combines growth, portals and plates in Two Places. Circuit opens with a patrol in Pulse, adds timed spikes to Relay, Loopback and Parallel, and ends with Synapse. The authored routes total 105, 135 and 153 steps respectively. Treat route length and the number of mechanics as design checks. Playtest the transitions with new players.
+
+Preserve titles when moving puzzles so existing clears follow them. Keep the [previous catalog and compositions](../art/archive/before-balanced-campaigns/) for comparison. Run the campaign and flow tests after reordering to verify legacy positions, routes and unlocks.
+
 Append a dictionary to `DATA` in [the catalog](../levels/catalog.gd). Use a unique title, a short hint and equal-width strings. Each shipped map uses 13 columns and 9 rows. The first character in the first row is cell (0, 0). Coordinates increase right and down. Keep the field order and double quotes used by the catalog so [the composition tool](../art/compose.py) can read it.
+
+Omit `biome` for the slate Origins board. Add `"biome": "forest",` or `"biome": "circuit",` after the title for the other campaigns. Circuit draws `f` as a charge. The biome determines campaign membership. Entries in `CAMPAIGNS` define unlock order. Keep titles unique across campaigns because saved clears and replays use them. All three styles use the same collision and growth rules. See [biome artwork](ART.md#biomes).
 
 ```gdscript
 {
@@ -40,7 +46,7 @@ From the repository root, run `python3 versions/golf/art/compose.py` and review 
 
 ## Campaign checks
 
-The winning routes exercise all twelve boards. The tests also check that a tight return in Crossroads hits the body, and that rushing straight into Borrowed Time or Patrol fails. Counterweight ends with a stone on each plate.
+The winning routes exercise all 24 boards. The tests also check that a tight return in Crossroads hits the body, and that rushing straight into Borrowed Time or Patrol fails. Counterweight ends with a stone on each plate.
 
 In Two Places the head starts at length three. Only the two fruit can extend it. The plate at (3, 4) is five steps from the gate at (10, 4), counting the jump from (4, 4) to (7, 4) as one step. Gate entry reads the plate before movement, so a five-cell snake can just enter as its tail releases the plate. The catalog flag `growth_food` tells the camera to point out the necessary fruit before the plate. It has no effect on the exit lock or game rules. Leave it unset for optional fruit. The winning replay reaches the plate on tick 11, crosses the portal on tick 13 and enters the gate on tick 16. Attempts with zero fruit, one fruit or a detour after eating both fail at the gate.
 

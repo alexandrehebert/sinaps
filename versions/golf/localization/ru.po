@@ -78,6 +78,9 @@ msgstr "ДЛИНА"
 msgid "BEST"
 msgstr "РЕКОРД"
 
+msgid "Speed"
+msgstr "Скорость"
+
 msgid "SPEED"
 msgstr "СКОРОСТЬ"
 
@@ -92,6 +95,9 @@ msgstr "Пройдено %d / %d"
 
 msgid "Back"
 msgstr "Назад"
+
+msgid "Settings"
+msgstr "Настройки"
 
 msgid "Paused"
 msgstr "Пауза"
@@ -290,3 +296,81 @@ msgstr "Камень некуда было сдвинуть."
 
 msgid "The patrol caught you."
 msgstr "Патруль поймал змейку."
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Full map"
+msgstr "Вся карта"
+
+msgid "Follow snake"
+msgstr "За змейкой"
+
+msgid "Origins"
+msgstr "Истоки"
+
+msgid "Forest"
+msgstr "Лес"
+
+msgid "Finish %s to unlock"
+msgstr "Пройди «%s», чтобы открыть"
+
+msgid "%s unlocked"
+msgstr "Открыто «%s»"
+
+msgid "Clearing"
+msgstr "Поляна"
+
+msgid "Hollow"
+msgstr "Дупло"
+
+msgid "Canopy"
+msgstr "Полог"
+
+msgid "Roots"
+msgstr "Корни"
+
+msgid "Treetops"
+msgstr "Кроны"
+
+msgid "Heartwood"
+msgstr "Сердцевина"
+
+msgid "Find both keys."
+msgstr "Найди оба ключа."
+
+msgid "Power the gate and collect the key."
+msgstr "Подай питание на ворота и возьми ключ."
+
+msgid "Circuit"
+msgstr "Контур"
+
+msgid "Pulse"
+msgstr "Импульс"
+
+msgid "Relay"
+msgstr "Реле"
+
+msgid "Capacitor"
+msgstr "Конденсатор"
+
+msgid "Parallel"
+msgstr "Параллель"
+
+msgid "Loopback"
+msgstr "Петля"
+
+msgid "Overdrive"
+msgstr "Перегрузка"
+
+msgid "Collect three charges and power the gate."
+msgstr "Собери три заряда и подай питание на ворота."
+
+msgid "Leave a stone on each plate."
+msgstr "Оставь по камню на каждой плите."
+
+msgid "Collect charges to grow"
+msgstr "Собирай заряды, чтобы расти"
+
+msgid "Charges left  %d"
+msgstr "Осталось зарядов  %d"

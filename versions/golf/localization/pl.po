@@ -78,6 +78,9 @@ msgstr "DŁUGOŚĆ"
 msgid "BEST"
 msgstr "REKORD"
 
+msgid "Speed"
+msgstr "Prędkość"
+
 msgid "SPEED"
 msgstr "PRĘDKOŚĆ"
 
@@ -92,6 +95,9 @@ msgstr "Ukończono %d / %d"
 
 msgid "Back"
 msgstr "Wstecz"
+
+msgid "Settings"
+msgstr "Ustawienia"
 
 msgid "Paused"
 msgstr "Pauza"
@@ -290,3 +296,81 @@ msgstr "Kamień był zablokowany."
 
 msgid "The patrol caught you."
 msgstr "Patrol złapał węża."
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Full map"
+msgstr "Cała mapa"
+
+msgid "Follow snake"
+msgstr "Śledź węża"
+
+msgid "Origins"
+msgstr "Początki"
+
+msgid "Forest"
+msgstr "Las"
+
+msgid "Finish %s to unlock"
+msgstr "Ukończ %s, aby odblokować"
+
+msgid "%s unlocked"
+msgstr "Odblokowano %s"
+
+msgid "Clearing"
+msgstr "Polana"
+
+msgid "Hollow"
+msgstr "Dziupla"
+
+msgid "Canopy"
+msgstr "Baldachim"
+
+msgid "Roots"
+msgstr "Korzenie"
+
+msgid "Treetops"
+msgstr "Wierzchołki"
+
+msgid "Heartwood"
+msgstr "Twardziel"
+
+msgid "Find both keys."
+msgstr "Znajdź oba klucze."
+
+msgid "Power the gate and collect the key."
+msgstr "Zasil bramę i zbierz klucz."
+
+msgid "Circuit"
+msgstr "Obwód"
+
+msgid "Pulse"
+msgstr "Impuls"
+
+msgid "Relay"
+msgstr "Przekaźnik"
+
+msgid "Capacitor"
+msgstr "Kondensator"
+
+msgid "Parallel"
+msgstr "Równolegle"
+
+msgid "Loopback"
+msgstr "Pętla"
+
+msgid "Overdrive"
+msgstr "Przeciążenie"
+
+msgid "Collect three charges and power the gate."
+msgstr "Zbierz trzy ładunki i zasil bramę."
+
+msgid "Leave a stone on each plate."
+msgstr "Zostaw kamień na każdej płycie."
+
+msgid "Collect charges to grow"
+msgstr "Zbieraj ładunki, by rosnąć"
+
+msgid "Charges left  %d"
+msgstr "Pozostałe ładunki  %d"

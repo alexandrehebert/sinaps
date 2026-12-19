@@ -18,13 +18,13 @@ async function run() {
       await page.waitForTimeout(200)
       await page.screenshot({path:path.join(__dirname,"../build/review/hint-"+name+".png"),clip:{x:0,y:56,width:390,height:582}})
     }
-    await page.touchscreen.tap(190,505)
+    await page.touchscreen.tap(190,548)
     await key("F2")
     await key("Tab")
-    for(let level=1;level<=12;level++){
+    for(let level=1;level<=8;level++){
       if(level>1) await key("]")
       await snap(level)
-      const samples = {1:[3,8],7:[2],10:[11,16],11:[9],12:[3,14,19]}[level]
+      const samples = {1:[3,8],7:[2],2:[6,12],5:[9],8:[3,6,9]}[level]
       if(!samples) continue
       await key("F8")
       await key("Space")
@@ -34,7 +34,7 @@ async function run() {
       }
     }
     assert.deepEqual(errors,[])
-    console.log("Captured 12 campaign openings and 9 objective transitions")
+    console.log("Captured 8 Origins openings and 9 objective transitions")
   } finally {await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Classic = preload("res://levels/classic.gd")
 const World = preload("res://simulation/world.gd")
 const Turns = preload("res://input/turns.gd")
 const PERIOD := 0.285
@@ -9,6 +10,7 @@ var started := false
 var paused := false
 var elapsed := 0.0
 var speed := 1.0
+var classic_biome := "default"
 var tape := ""
 var playback := ""
 var modified := false
@@ -32,7 +34,7 @@ func pause(value: bool) -> void:
 func pace() -> float:
 	if not world.classic:
 		return 1.0
-	return clampf(1.0 + (world.body.size() - 3) * .02, 1.0, 1.6)
+	return Classic.pace(classic_biome, world.body.size())
 
 func advance(delta: float) -> bool:
 	if not started or paused:

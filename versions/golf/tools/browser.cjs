@@ -66,7 +66,7 @@ async function run(){
     await key("r")
     await page.mouse.click(870,37)
     await snap("levels")
-    await page.mouse.click(455,260)
+    await page.mouse.click(455,312)
     await delay(250)
     await key("ArrowRight")
     // Pre-buffer each turn on the preceding step, like a quick player.
@@ -82,12 +82,12 @@ async function run(){
     await key("F2")
     await key("[")
     await key("Tab")
-    for(let i=1;i<=12;i++){
+    for(let i=1;i<=8;i++){
       if(i!==1) await key("]")
       await delay(90)
       const finished=page.waitForEvent("console",{predicate:m=>m.text().includes("GOLF ")&&m.text().includes(" won "),timeout:25000})
       await key("F8")
-      if([4,7,10,12].includes(i)) await snap("level-"+i,i===10?3810:810)
+      if([4,7,8].includes(i)) await snap("level-"+i,810)
       const msg=await finished
       if(i===1&&!msg.text().includes("Awakening")) throw Error("Unexpected starting level after keyboard run")
     }

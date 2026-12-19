@@ -90,9 +90,9 @@ func change_length(delta: int) -> void:
 
 func details(hud, rect: Rect2, run) -> void:
 	var text := "T%d  ×%s   %s   %s  %s" % [run.world.tick,run.speed, "HOLD" if run.paused else "LIVE",run.turns.pending,note]
-	hud.label(text,rect,14,hud.MINT)
+	hud.label(text,rect,14,hud.accent_color)
 	if not hud.compact:
-		hud.label(run.tape.right(48),Rect2(rect.position+Vector2(0,29),rect.size),13,hud.SOFT)
+		hud.label(run.tape.right(48),Rect2(rect.position+Vector2(0,29),rect.size),13,hud.soft)
 
 func _draw() -> void:
 	if not overlay or not game.developer:
