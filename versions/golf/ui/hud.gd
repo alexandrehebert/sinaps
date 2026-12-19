@@ -108,7 +108,7 @@ func update_fonts() -> void:
 	bold.variation_embolden = .55
 
 func studio() -> bool:
-	return bounds.x >= 970 and bounds.y >= 560 and bounds.x >= bounds.y * 1.25
+	return bounds.x >= 800 and bounds.y >= 560 and bounds.x >= bounds.y * 1.25
 
 func portrait_footer() -> int:
 	return 142 if game.profile.values.controls == "swipe" else 196

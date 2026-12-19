@@ -18,11 +18,15 @@ var _fade: Tween
 var _loader
 var _reduced_motion
 var _idle_time := 0.0
+var _motes := Node2D.new()
 
 func _init() -> void:
 	if OS.has_feature("web"):
 		_reduced_motion = JavaScriptBridge.get_interface("window").matchMedia("(prefers-reduced-motion: reduce)")
 		_loader = JavaScriptBridge.get_interface("sinapsLanding")
+	_motes.show_behind_parent = true
+	_motes.draw.connect(_draw_motes)
+	add_child(_motes)
 	texture = preload("res://ui/brand/mascot.jpg")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	var fade := ShaderMaterial.new()
@@ -42,6 +46,7 @@ func _process(delta: float) -> void:
 		if _idle_time > 0.0:
 			_idle_time = 0.0
 			material.set_shader_parameter("pose",Vector4.ZERO)
+			_set_scenery(Vector2.ZERO)
 		return
 	_idle_time += delta
 	# Let the web loader settle before the first breath.
@@ -53,7 +58,28 @@ func _process(delta: float) -> void:
 	var sway := sin(phase)
 	var blink := Motion.blink(t,Motion.BREATH,1.9)
 	var pose := Vector4(12.0*sway, -8.0*breath, .045*sway, blink)
-	material.set_shader_parameter("pose",pose*smoothstep(0.0,.6,t))
+	var strength := smoothstep(0.0,.6,t)
+	material.set_shader_parameter("pose",pose*strength)
+	_set_scenery(Vector2(t,strength))
+
+func _set_scenery(idle: Vector2) -> void:
+	get_parent().sky.material.set_shader_parameter("idle",idle)
+	_motes.queue_redraw()
+
+func _draw_motes() -> void:
+	var t := _idle_time - .8
+	if t <= 0.0:
+		return
+	var tint := _accent.lerp(Color.WHITE,.35)
+	var span := float(texture.get_height())
+	for i in 18:
+		var depth := fmod(i*.618,1.0)
+		var cycle := fmod(i*.41421356 + t/(12.0+9.0*depth),1.0)
+		var x := lerpf(-.72,.47,depth) + .038*sin(t*.48+i)
+		var point := Vector2(x, .155-.68*cycle)*span
+		var radius := 1.8 + 2.2*fmod(i*.713,1.0)
+		tint.a = .33*sin(PI*cycle)*smoothstep(0.0,1.8,t)
+		_motes.draw_circle(point,radius,tint,true,-1,true)
 
 func blending() -> bool:
 	return _fade != null and _fade.is_running()
@@ -130,11 +156,11 @@ func paint(hud) -> void:
 	var studio: bool = hud.studio()
 	if studio:
 		var spread := minf(300,size.x*.207)
-		hero_x = center - spread
+		hero_x = size.x*.27
 		menu_x = center + spread
-		width = minf(440,size.x*.41)
+		width = clampf(size.x*.41,360,440)
 		height = minf(size.y*.57,spread*1.72)
-		hero_top = size.y*.565 - height*.422/.59
+		hero_top = size.y*.61 - height*.422/.59
 		card_top = size.y*.5 - 152
 	# The snake fills the upper 59% of its source image.
 	var art_height := height / .59
@@ -149,6 +175,7 @@ func paint(hud) -> void:
 	var sky: ShaderMaterial = hud.sky.material
 	sky.set_shader_parameter("show_mascot",visible)
 	sky.set_shader_parameter("side_by_side",wide or studio)
+	sky.set_shader_parameter("portrait",size.y > size.x)
 	sky.set_shader_parameter("home_world",PALETTES.find(_neutral_tab)-1)
 	sky.set_shader_parameter("anchor",position / size)
 	sky.set_shader_parameter("extent",Vector2.ONE * (art_height if visible else size.y*.5) / size)
