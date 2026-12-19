@@ -5,18 +5,16 @@ extends Node2D
 const Snake = preload("res://presentation/snake.gd")
 const Marks = preload("res://presentation/marks.svg")
 const Biomes = preload("res://presentation/biomes.gd")
-enum { WALL, FOOD, KEY, LOCK, EXIT, AQUA, GOLD, PLATE, PRESSED, SWITCH, LATCHED,
-	GATE, ROCK, SAFE, WARNING, ACTIVE, PATROL, VIOLET, PINK, BEZEL, SOCKET,
+enum { WALL, FOOD, KEY, LOCK, EXIT, PLATE, PRESSED, SWITCH, LATCHED,
+	GATE, ROCK, SAFE, WARNING, ACTIVE, PATROL, SOCKET,
 	EXIT_UP, EXIT_DOWN, EXIT_LEFT, GATE_VERTICAL, PATROL_ARROW }
 const EXIT_MARKS := {Vector2i.RIGHT: EXIT, Vector2i.UP: EXIT_UP,
 	Vector2i.DOWN: EXIT_DOWN, Vector2i.LEFT: EXIT_LEFT}
-const PORTAL_GLYPHS := {"A": AQUA, "B": GOLD, "C": VIOLET, "F": PINK}
-const BLADE_COLOR := {AQUA: Color("73dbff"), GOLD: Color("ffaf43"),
-	VIOLET: Color("ccacff"), PINK: Color("ff92ce")}
+const PORTAL_PAIRS := "ABCF"
 const MINT := Snake.MINT
 const GOLDEN := Color("ffaf43")
 const DANGER := Color("ff5871")
-const LILAC := Color("ccacff")
+const LILAC := Biomes.POWER_COLOR
 const INK := Color("0b1424")
 const UNIT := Vector2.ONE * 0.01
 
@@ -201,8 +199,8 @@ func _mark(id: int, p: Vector2, extent := 100.0, angle := 0.0, tint := Color.WHI
 	draw_set_transform(Vector2.ZERO, 0, UNIT)
 
 
-static func rim_angle(glyph: int, time: float) -> float:
-	return time * (-0.82 if glyph in [AQUA, VIOLET] else 0.82)
+static func rim_angle(index: int, time: float) -> float:
+	return time * (-0.82 if index % 2 == 0 else 0.82)
 
 
 # Read the interpolated head, never a line across the gap between portals.
@@ -221,41 +219,17 @@ func aperture(p: Vector2i) -> float:
 
 func _portal(p: Vector2i, time: float) -> void:
 	var letter: String = world.level.rows[p.y][p.x]
-	var glyph: int = PORTAL_GLYPHS[letter]
+	var index := PORTAL_PAIRS.find(letter)
 	var pos := Snake.center(p)
 	var opening := aperture(p)
-	var angle := rim_angle(glyph, time)
-	if not biome.has("portals"):
-		_mark(glyph, pos)
-		_iris(pos, opening, BLADE_COLOR[glyph])
-		_mark(BEZEL, pos, 100.0, angle)
-		return
-
-	# Keep the frame fixed while the petals or traces retract toward its rim.
-	var index := "ABCF".find(letter)
+	var angle := rim_angle(index, time)
 	_mark(biome.portals[index], pos)
 	var count: int = biome.blade_counts[index]
+	var travel := 19.0 if count == 4 else 24.0
 	for i in count:
 		var turn := angle + TAU * i / count
-		var offset := Vector2.UP.rotated(turn) * (24.0 * opening)
+		var offset := Vector2.UP.rotated(turn) * (travel * opening)
 		_mark(biome.blades[index], pos + offset, 100.0 - 74.0 * opening, turn)
-
-
-func _iris(pos: Vector2, opening: float, color: Color) -> void:
-	const TURN := TAU / 6.0
-	const SHADES := [0.91, 0.73, 0.6]
-	var radius := lerpf(10.0, 34.0, opening)
-	# Extend each side of the hexagon until it intersects the outer ring.
-	var offset := TURN - asin(radius * sin(TURN) / 37.0)
-	for i in 6:
-		var a := TURN * i + opening * 0.64
-		var blade := PackedVector2Array([pos + Vector2.from_angle(a) * radius])
-		for j in 9:
-			blade.append(pos + Vector2.from_angle(a + offset + TURN * j / 8.0) * 37.0)
-		blade.append(pos + Vector2.from_angle(a + TURN) * radius)
-		draw_colored_polygon(blade, Color(color, SHADES[i % 3]))
-		blade.append(blade[0])
-		draw_polyline(blade, Color("242a34"), 2.5, true)
 
 
 func plate_depth(cell: Vector2i) -> float:
@@ -308,7 +282,7 @@ func _draw():
 		if open > 0:
 			for side in [-1, 1]:
 				var rail: Vector2 = pos + axis.orthogonal() * (42 * side)
-				draw_line(rail - axis * 36, rail + axis * 36, GOLDEN if pending else MINT, 8, true)
+				draw_line(rail - axis * 36, rail + axis * 36, GOLDEN if pending else MINT, Biomes.RIM, true)
 		if open < 1:
 			_mark(GATE_VERTICAL if axis == Vector2.DOWN else GATE, pos, 100 * (1-open))
 	for p in world.traps:
@@ -354,7 +328,8 @@ func _draw():
 func _effect(kind: String, pos: Vector2, phase: float):
 	var tint := MINT
 	match kind:
-		"eat", "key": tint = GOLDEN
+		"eat": tint = GOLDEN
+		"key": tint = Biomes.KEY_COLOR
 		"switch", "plate", "door": tint = LILAC
 		"spikes", "loss", "collapse": tint = DANGER
 		"portal": tint = Color("73dbff")

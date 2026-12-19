@@ -25,7 +25,7 @@ func display(source, group: Dictionary, unit: float) -> void:
 			tint = board.MINT
 		"key":
 			glyph = board.KEY
-			tint = board.GOLDEN
+			tint = board.Biomes.KEY_COLOR
 		"switch":
 			glyph = board.SWITCH
 			tint = board.LILAC

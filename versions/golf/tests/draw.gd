@@ -115,11 +115,11 @@ func run() -> void:
 			quit(1)
 			return
 	# Check continuous rim rotation through a full revolution.
-	for glyph in board.BLADE_COLOR:
-		var prev := board.rim_angle(glyph, 0.0)
-		var velocity := board.rim_angle(glyph, 1.0)
+	for index in board.PORTAL_PAIRS.length():
+		var prev := board.rim_angle(index, 0.0)
+		var velocity := board.rim_angle(index, 1.0)
 		for frame in range(1, 481):
-			var angle := board.rim_angle(glyph, frame / 60.0)
+			var angle := board.rim_angle(index, frame / 60.0)
 			if not is_equal_approx(angle - prev, velocity / 60.0) or velocity == 0.0:
 				printerr("FAIL portal rotation at frame ", frame)
 				quit(1)
@@ -145,8 +145,9 @@ func run() -> void:
 		return
 	var samples := 0
 	var layouts := preload("res://levels/catalog.gd").all()
-	for pair in ["AB","CF"]:
-		layouts.append({"rows":["H%s#%s.E" % [pair[0],pair[1]]],"dir":Vector2i.RIGHT,"solution":"R.."})
+	for id in Biomes.DATA:
+		for pair in ["AB","CF"]:
+			layouts.append({"biome":id,"rows":["H%s#%s.E" % [pair[0],pair[1]]],"dir":Vector2i.RIGHT,"solution":"R.."})
 	for level in layouts:
 		var w = World.new(level)
 		board.sync(w,1,false)

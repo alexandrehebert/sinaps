@@ -59,13 +59,14 @@ def shadow_of(glyph):
     return f'<g opacity="{SHADOW_OPACITY}" transform="translate(0 {SHADOW_DROP})">{silhouette}</g>'
 
 
-def wall_base(color):
-    return box(3, 2, 94, 91, WALL_RADIUS, color)
+def wall(base, face, light):
+    # Walls share one raised lip and stay quieter than the interactive rims.
+    return (box(3, 2, 94, 91, WALL_RADIUS, base)
+            + box(3, 2, 94, 81, WALL_RADIUS, light)
+            + box(3, 6, 94, 81, WALL_RADIUS, face))
 
 
-# Curved sandstone layers follow the rounded edge of the Origins blocks.
-tile = wall_base("#75384b")
-tile += box(3, 2, 94, 81, WALL_RADIUS, "#ffb078") + box(3, 6, 94, 81, WALL_RADIUS, "#c96b51")
+tile = wall("#75384b", "#c96b51", "#ffb078")
 tile += fill("M3 42 C33 56 59 23 97 35 V68 Q97 87 78 87 H22 Q3 87 3 68Z", "#b85a50")
 tile += fill("M3 64 C35 73 60 43 97 54 V68 Q97 87 78 87 H22 Q3 87 3 68Z", "#a34b4d")
 tile += stroke("M19 15 Q22 13 27 13 H43", "#ffbf89", 4)
@@ -134,73 +135,39 @@ for i in range(8):
     kiwi += dot(round(50+15*math.cos(angle)), round(46+15*math.sin(angle)), 2.5, "#40532c")
 kiwi += glint(28, 41)
 
-arrow = stroke("M30 47 H68 M52 30 L69 47 L52 64", "#d5ffef", 8)
-
-
-def lens(color, diamond=False):
-    glyph = dot(50, 50, 46, "#242a34")
-    glyph += ring(50, 50, 43, color, 5)
-    if diamond:
-        glyph += stroke("M50 3 L97 50 L50 97 L3 50 Z", "#ffefce", 4)
-    return glyph
-
-
-def bezel():
-    accents = stroke("M50 7 A43 43 0 0 1 80.4 19.6", "#ffffff", 5)
-    accents += stroke("M85.2 25.3 L87.3 28.5 M89 32 L90.4 35.3", "#482744", 6)
-    return "".join(f'<g transform="rotate({a} 50 50)">{accents}</g>'
-                         for a in (0,120,240))
-
-
-def aperture(color, opening):
-    # The seam of each blade continues the edge of the hexagonal pupil.
-    r = 10 + 24 * opening
-    turn = math.pi/3
-    offset = turn - math.asin(r*math.sin(turn)/37)
-
-    def point(radius, angle):
-        return f"{50+radius*math.cos(angle):.3f} {50+radius*math.sin(angle):.3f}"
-
-    parts = []
-    for i in range(6):
-        a = turn*i + opening*0.64
-        shape = (f"M{point(r,a)} L{point(37,a+offset)} A37 37 0 0 1 "
-                 f"{point(37,a+offset+turn)} L{point(r,a+turn)} Z")
-        parts.append(f'<path d="{shape}" fill="{color}" fill-opacity="{[.91,.73,.6][i%3]}" '
-                     'stroke="#242a34" stroke-width="2.5" stroke-linejoin="round"/>')
-    return "".join(parts) + bezel()
+# At a 30px cell the rim is 1.8px and the main mark is 2.4px.
+RIM = 6
+SIGN = 8
+KEY = "#ffc256"
+POWER = lilac
+CURRENT = "#75e1ff"
+SAFE = "#c397a5"
+arrow = stroke("M30 47 H68 M52 30 L69 47 L52 64", MINT, SIGN)
 
 
 portal_colors = {"aqua": ice, "gold": apricot, "violet": lilac, "pink": "#ff92ce"}
 
 
 # The cap travels nine units down into the socket. Share the gate's engraving.
-diamond = "M36 45 L50 31 L64 45 L50 59 Z"
-patrol = fill("M50 7 L93 50 L50 93 L7 50Z", rose) + dot(50, 50, 23, "#581936")
+diamond = "M37 47 L50 34 L63 47 L50 60 Z"
 patrol_arrow = stroke("M45 40 L56 50 L45 60", "#fff0e7", 7)
 # Reserve the board enum in order. The themed layers below fill the empty slots.
-slots = ("wall food key lock exit aqua gold plate pressed switch latched door rock safe "
-         "warning active enemy violet pink bezel socket exit_UP exit_DOWN exit_LEFT "
+slots = ("wall food key lock exit plate pressed switch latched door rock safe "
+         "warning active enemy socket exit_UP exit_DOWN exit_LEFT "
          "vertical_door patrol_arrow")
 marks = dict.fromkeys(slots.split(), "")
-marks.update(wall=tile, food=fruit, aqua=lens(ice), gold=lens(apricot), violet=lens(lilac, True),
-             pink=lens("#ff92ce", True), bezel=bezel(), patrol_arrow=patrol_arrow)
+marks.update(wall=tile, food=fruit, patrol_arrow=patrol_arrow)
 
 varieties = dict(banana=banana, grapes=grapes, melon=melon, berry=berry, cherries=cherries,
                  pear=pear, pineapple=pineapple, orange=orange, kiwi=kiwi)
 marks.update(varieties)
 # A cut log fills the same rounded footprint as a stone wall.
-log = wall_base("#623d30")
-log += stroke("M18 75 v10 M35 77 v13 M61 78 v10 M82 71 v13", "#986044", 5)
-log += box(3, 2, 94, 79, WALL_RADIUS, "#996345") + box(9, 6, 82, 69, 17, "#dcab70")
-log += box(11, 11, 78, 63, 16, "#c38a57")
-log += stroke("M29 61 C9 45 24 19 49 19 C88 16 90 62 56 63 C25 65 25 30 49 31 C67 30 69 51 52 51 Q43 51 46 42", "#a56b45", 4)
-log += stroke("M89 29 l-14 7 6 4", "#845038", 3)
-moss = fill("M4 31 Q1 2 25 2 H54 Q54 14 41 15 Q36 29 22 24 Q17 36 4 31", "#427440")
-moss += fill("M4 23 Q4 2 24 2 H53 Q48 10 35 10 Q28 22 18 17 Q12 25 4 23", "#91bf59")
-moss += stroke("M13 11 l9 -4", "#c6df79", 4)
+log = wall("#603f32", "#ad744b", "#d5a06d")
+log += stroke("M29 64 Q7 30 44 21 C82 13 93 62 58 67 C29 70 26 37 49 37 Q67 37 57 52", "#875338", 6)
+moss = fill("M4 28 Q4 3 24 3 H49 Q44 16 32 15 Q26 28 14 23Z", "#8eb960")
+moss += stroke("M14 13 L23 9", "#c6df79", 4)
 marks["stump"] = log + moss
-marks["mossy_stump"] = log + '<g transform="translate(100 82) rotate(180)">' + moss + '</g>'
+marks["mossy_stump"] = log + '<g transform="translate(100 90) rotate(180)">' + moss + '</g>'
 
 def bramble(light, dark):
     cluster = ""
@@ -217,10 +184,9 @@ for x,y in [(33,43), (66,44), (48,64)]:
 marks["cloudberry"] = bramble("#ffb435", "#d96025")
 
 # Keep static walls quieter than charges and powered mechanisms.
-chip = wall_base("#24295a") + box(3, 2, 94, 85, WALL_RADIUS, "#626cc0")
-chip += box(3, 6, 94, 81, WALL_RADIUS, "#394482")
-chip += stroke("M23 35 H41 L60 54 H77", "#5663a7", 5)
-marks["chip"] = chip + dot(23, 35, 5, "#5663a7")
+chip = wall("#24295a", "#394482", "#626cc0")
+chip += stroke("M23 35 H41 L60 54 H77", "#6876b7", 6)
+marks["chip"] = chip + dot(23, 35, 7, "#6876b7") + dot(77, 54, 7, "#6876b7")
 for name, face, edge in [("ion", "#56eeff", "#1580bc"), ("plasma", "#ff68d9", "#a32397"),
                          ("spark", "#ffe574", "#f17c35")]:
     cell = "M50 10 L83 29 V65 L50 84 L17 65 V29 Z"
@@ -228,18 +194,13 @@ for name, face, edge in [("ion", "#56eeff", "#1580bc"), ("plasma", "#ff68d9", "#
     marks[name] += fill("M56 23 L32 51 H47 L42 71 L68 42 H53 Z", face)
 
 # Branching coral on a submerged rock and a faceted sheet of ice.
-reef = wall_base("#14435a") + box(3, 2, 94, 82, WALL_RADIUS, "#27758a")
-reef += box(6, 8, 88, 73, 16, "#206378")
-coral = "M49 71 V34 M49 51 Q25 51 25 33 V24 M49 59 Q73 59 73 42 V36 M49 42 Q61 42 61 25"
-reef += stroke(coral, "#103f59", 14) + stroke(coral, "#60caba", 9)
-reef += dot(25, 23, 5, "#b7f1d5") + dot(61, 24, 5, "#b7f1d5")
-marks["coral"] = reef
-iceberg = wall_base("#455799") + box(3, 2, 94, 82, WALL_RADIUS, "#a3defb")
-iceberg += fill("M4 31 L33 10 L73 14 L96 35 V65 L73 83 H23 L4 64Z", "#738fdb")
-iceberg += fill("M4 31 L33 10 L73 14 L55 43Z", "#c2edff")
-iceberg += fill("M4 31 L55 43 L23 83 L4 64Z", "#90bef1")
-iceberg += fill("M55 43 L96 35 L73 83 L23 83Z", "#6084c5")
-iceberg += stroke("M16 34 L55 43 L77 39 M55 43 L40 61", "#d6faff", 3)
+reef = wall("#14435a", "#206378", "#3891a1")
+coral = "M49 71 V26 M49 51 Q25 51 25 33 V28 M49 59 Q73 59 73 42 V36"
+marks["coral"] = reef + stroke(coral, "#4eada9", 9)
+iceberg = wall("#394d8b", "#6084c5", "#99c8f3")
+iceberg += fill("M5 29 L37 8 L75 11 L95 34 L54 43Z", "#8db9eb")
+iceberg += fill("M5 29 L54 43 L22 82 L5 63Z", "#739cda")
+iceberg += stroke("M20 34 L54 43 L79 37 M54 43 L39 61", "#add9fa", 5)
 marks["ice"] = iceberg
 for name, tint, base in [("guava", "#ff7884", "#be365e"), ("mango", "#ffbe52", "#d55e26"),
                          ("lime", "#b0ed61", "#5d982d")]:
@@ -292,7 +253,7 @@ marks["capacitor"] = box(40, 8, 20, 12, 3, "#ffed9b") + box(25,17,50,65,10,"#ffb
 marks["capacitor"] += box(31,23,38,53,6,"#422c5e") + stroke("M40 36 H60 M40 49 H60 M40 62 H60","#fff69a",7)
 marks["atom"] = dot(50,50,11,"#fff196") + radial('<ellipse cx="50" cy="50" rx="16" ry="37" stroke="#69ffb5" stroke-width="5" fill="none"/>',3)
 marks["diode"] = layered("M50 9 L89 47 L50 85 L11 47Z","#ff80c3","#9f338e")
-marks["diode"] += fill("M25 47 L50 22 L75 47 L50 72Z","#302459") + stroke("M45 36 L58 47 L45 58",cream,7)
+marks["diode"] += fill("M25 47 L50 22 L75 47 L50 72Z","#302459") + stroke("M45 36 L58 47 L45 58",cream,SIGN)
 
 marks["starfish"] = layered("M50 7 L61 34 L92 38 L69 57 L76 85 L50 69 L24 85 L31 57 L8 38 L39 34Z","#ffc157","#e96642")
 marks["starfish"] += radial(dot(50,31,4,cream),5) + dot(50,50,7,"#ff8145")
@@ -309,8 +270,8 @@ marks["lantern"] = radial(fill("M50 46 L29 24 L50 9 L71 24Z","#ffad49"),4)
 marks["lantern"] += dot(50,50,21,"#fff5ab") + dot(50,50,11,"#ffb04a")
 
 # Only recessed portals and parts drawn on top of a housing are flat.
-overlays = {"bezel", "plate", "pressed", "patrol_arrow"}
-for name in marks.keys() - portal_colors.keys() - overlays:
+overlays = {"patrol_arrow"}
+for name in marks.keys() - overlays:
     if marks[name]:
         marks[name] = shadow_of(marks[name]) + marks[name]
 
@@ -323,87 +284,91 @@ for biome, style in biomes.items():
     marks["logo_" + biome] = f'<g transform="scale({100/256})">{logo}</g>'
 
 
-# The frame, key bow and raised teeth carry local materials. The power,
-# lock, pressure and hazard symbols retain their meaning in every world.
+# Each material has a dark enamel face and a muted stone accent. Keep
+# interaction colors separate so a lit control reads the same on every floor.
 materials = {
-    "default": ("#713344", "#ff9e67", "#ffca62", "#ed9fff", "#ffb582"),
-    "forest": ("#48432c", "#9cdd66", "#ffe467", "#dbb1ff", "#c98b51"),
-    "circuit": ("#272255", "#64dbff", "#ffbf42", "#bb94ff", "#768bea"),
-    "reef": ("#103859", "#5de0cf", "#ffd64d", "#f4a6fa", "#60bbba"),
-    "glacier": ("#292e61", "#99daff", "#ffbb45", "#c7aaff", "#a4d4f6"),
+    "default": ("#412135", "#eda077"),
+    "forest": ("#183127", "#d3ad73"),
+    "circuit": ("#1a2144", "#8b9df5"),
+    "reef": ("#0c3045", "#71cabc"),
+    "glacier": ("#22294c", "#a2cbf6"),
 }
 
 
 def devices(name):
-    base, trim, gold, power, stone = materials[name]
+    base, stone = materials[name]
+    gold, power = KEY, POWER
     if name == "default":
         edge = "M22 5 H78 Q94 5 94 21 V74 Q94 88 78 88 H22 Q6 88 6 74 V21 Q6 5 22 5Z"
-        motif = stroke("M10 63 Q16 61 21 65 M79 34 Q85 31 90 32",trim,5)
-        bow = ring(32,65,16,gold,10) + radial(stroke("M32 40 V45",gold,5),8,32,65)
+        accent = stroke("M15 54 Q20 51 24 52", stone, 5)
+        bow = ring(32,65,16,gold,10) + radial(stroke("M32 40 V45",gold,5),6,32,65)
         teeth = "M13 73 L33 28 L50 63 L67 28 L87 73Z"
     elif name == "forest":
         edge = "M6 23 Q10 5 48 6 Q92 2 94 26 L91 72 Q88 90 49 87 Q7 91 7 68Z"
-        motif = fill("M8 42 Q5 19 27 17 Q26 33 8 42 M92 55 Q93 79 70 78 Q73 61 92 55",trim)
-        bow = stroke("M46 51 Q48 84 13 82 Q9 47 46 51Z",gold,9) + fill("M54 42 Q40 31 43 18 Q61 24 54 42",trim)
+        accent = fill("M15 57 Q12 43 25 39 Q26 51 15 57Z", stone)
+        bow = stroke("M46 51 Q48 84 13 82 Q9 47 46 51Z",gold,9) + fill("M54 42 Q40 31 43 18 Q61 24 54 42",gold)
         teeth = "M12 73 Q30 55 28 27 Q46 38 50 63 Q54 38 72 27 Q70 55 88 73Z"
     elif name == "circuit":
         edge = "M22 5 H78 L94 21 V72 L78 88 H22 L6 72 V21Z"
-        motif = stroke("M8 39 H16 V25 M92 54 H84 V68",trim,4) + dot(16,25,4,trim) + dot(84,68,4,trim)
-        bow = stroke("M12 56 L31 46 L48 56 V75 L30 85 L12 75Z",gold,9) + dot(30,66,5,trim)
+        accent = stroke("M15 53 V43 H21", stone, 5)
+        bow = stroke("M12 56 L31 46 L48 56 V75 L30 85 L12 75Z",gold,9) + dot(30,66,5,gold)
         teeth = "M12 73 V55 H21 V41 H29 V28 H38 V45 H45 V62 H55 V45 H62 V28 H71 V41 H79 V55 H88 V73Z"
     elif name == "reef":
         edge = "M7 26 Q7 5 32 9 Q50 0 68 9 Q93 5 93 26 Q100 46 92 66 Q90 90 64 85 Q50 92 36 85 Q10 90 8 66 Q0 46 7 26Z"
-        motif = dot(16,30,6,trim) + dot(23,20,3,cream) + dot(84,64,6,trim) + dot(77,74,3,cream)
-        bow = ring(32,65,16,gold,9) + dot(32,65,7,"#fff3ef") + dot(16,43,5,trim) + dot(25,31,3,cream)
+        accent = dot(18,43,4,stone) + dot(20,53,2.5,stone)
+        bow = ring(32,65,16,gold,9) + dot(32,65,7,"#fff3ef") + dot(16,43,5,gold) + dot(25,31,3,cream)
         teeth = "M12 73 Q25 59 16 33 Q44 40 50 65 Q56 40 84 33 Q75 59 88 73Z"
     else:
         edge = "M6 30 L31 5 H69 L94 30 V64 L69 88 H31 L6 64Z"
-        motif = fill("M7 32 L31 7 L21 33 L12 48Z M93 61 L68 86 L79 58 L88 44Z",trim)
-        bow = stroke("M9 65 L31 43 L53 65 L31 87Z",gold,9) + fill("M23 65 L31 53 L39 65 L31 77Z",trim)
+        accent = fill("M13 51 L21 38 L22 53 L16 58Z", stone)
+        bow = stroke("M9 65 L31 43 L53 65 L31 87Z",gold,9) + fill("M23 65 L31 53 L39 65 L31 77Z",gold)
         teeth = "M12 73 L24 46 L36 24 L46 59 L55 64 L69 24 L76 49 L88 73Z"
 
-    def frame(color):
-        return fill(edge,base) + stroke(edge,color,6) + motif
+    # Two short, low-contrast accents stay outside the central symbol.
+    detail = f'<g opacity=".58">{radial(accent, 2, 50, 47)}</g>'
 
-    inset = f'<g transform="translate(9 8) scale(.82)">{motif}</g>'
+    def frame(color, face=base, *, decorated=True):
+        return fill(edge, face) + stroke(edge, color, RIM) + (detail if decorated else "")
+
     art = {}
     art["key"] = stroke("M42 56 L77 21 M60 39 L72 51 M74 25 L84 35",gold,11) + bow
     art["key"] += stroke("M48 46 L73 21",cream,3)
-    art["lock"] = frame(gold) + stroke("M37 49 V39 A13 13 0 0 1 63 39 V49",cream,7)
+    art["lock"] = frame(gold) + stroke("M37 49 V39 A13 13 0 0 1 63 39 V49",cream,SIGN)
     art["lock"] += box(29,44,42,26,6,gold) + dot(50,56,5,base)
     for suffix, angle in [("",0),("_UP",-90),("_DOWN",90),("_LEFT",180)]:
         art["exit"+suffix] = frame(MINT) + f'<g transform="rotate({angle} 50 47)">{arrow}</g>'
     for vertical in [False,True]:
-        bars = "M26 22 V71 M74 22 V71" if vertical else "M29 21 H71 M29 72 H71"
-        art["vertical_door" if vertical else "door"] = frame(power) + stroke(bars,power,8) + stroke(diamond,"#ffecff",7)
-    art["socket"] = fill(edge,base) + stroke(edge,stone,5)
-    for powered, color in [(False,power),(True,MINT)]:
-        cap = box(15,12,70,66,16,color) + box(21,18,58,54,11,base)
-        art["pressed" if powered else "plate"] = cap + (fill(diamond,color) if powered else stroke(diamond,color,6))
-        art["latched" if powered else "switch"] = (dot(50,48,41,base) + ring(50,46,38,color,6)
-            + stroke("M37 29 A22 22 0 1 0 63 29 M50 21 V45",color,7) + inset)
-    art["rock"] = dot(50,49,42,base) + dot(50,44,39,stone) + inset
-    art["rock"] += stroke("M35 46 H65 M50 31 V61",base,8) + stroke("M28 23 L38 17",cream,5)
-    for state, color in [("safe","#b5929e"),("warning",apricot),("active",rose),("disabled",MINT)]:
-        plate_bg = fill(edge,base) + stroke(edge,color,4) + motif
+        bars = "M25 26 V68 M75 26 V68" if vertical else "M29 22 H71 M29 72 H71"
+        art["vertical_door" if vertical else "door"] = frame(power, decorated=False) + stroke(bars,power,RIM) + stroke(diamond,power,SIGN)
+    art["socket"] = fill(edge, base) + stroke(edge, stone, RIM)
+    for powered, color in [(False, power), (True, MINT)]:
+        # Let the lit rim show around a stone, even after the nine-unit drop.
+        transform = "translate(0 -6)" if powered else "translate(10 9) scale(.8)"
+        cap = f'<g transform="{transform}">{frame(color)}</g>'
+        art["pressed" if powered else "plate"] = cap + (fill(diamond,color) if powered else stroke(diamond,color,SIGN))
+        art["latched" if powered else "switch"] = (dot(50,47,42,base) + ring(50,47,42,color,RIM)
+            + detail + stroke("M38 30 A21 21 0 1 0 62 30 M50 22 V44",color,SIGN))
+    art["rock"] = dot(50,47,41,base) + ring(50,47,41,stone,RIM) + detail
+    art["rock"] += stroke("M35 47 H65 M50 32 V62",stone,SIGN)
+    for state, color in [("safe",SAFE),("warning",apricot),("active",rose),("disabled",MINT)]:
+        plate_bg = frame(color)
         if state == "active":
-            plate_bg += fill(teeth,rose) + stroke(teeth,"#ffac9b",3)
+            plate_bg += fill(teeth,rose)
         elif state == "disabled":
-            plate_bg += stroke("M30 48 L44 62 L71 33",MINT,8)
+            plate_bg += stroke("M30 48 L44 62 L71 33",MINT,SIGN)
         else:
-            plate_bg += stroke("M23 65 L37 39 L50 65 L63 39 L77 65",color,6)
+            plate_bg += stroke("M26 65 L38 39 L50 65 L62 39 L74 65",color,SIGN)
         art[state] = plate_bg
-    art["enemy"] = patrol + f'<g transform="translate(17 19) scale(.66)">{motif}</g>'
-    art["enemy"] += dot(50,50,21,"#581936") + ring(50,50,23,base,4)
-    art["bridge"] = fill(edge,base) + stroke("M15 17 V77 M85 17 V77",trim,5)
-    art["bridge"] += stroke("M22 25 H78 M22 47 H78 M22 69 H78",stone,13)
-    art["bridge"] += stroke("M54 17 L43 39 L57 51 L44 76",base,6)
-    art["pit"] = fill(edge,"#090e21") + stroke(edge,"#c95568",4) + stroke("M36 33 L64 61 M36 61 L64 33","#d46971",6)
-    art["current"] = fill(edge,base) + motif + stroke("M29 25 L49 47 L29 69 M52 25 L72 47 L52 69","#7aeaff",8)
+    patrol = "M50 5 L94 49 L50 91 L6 49Z"
+    art["enemy"] = fill(patrol, "#581936") + stroke(patrol, rose, RIM) + ring(50,50,21,rose,RIM)
+    art["bridge"] = frame(stone) + stroke("M30 27 H70 M30 47 H70 M30 67 H70",stone,SIGN)
+    art["bridge"] += stroke("M56 19 L43 39 L57 51 L44 76",base,RIM)
+    art["pit"] = frame(rose, "#090e21") + stroke("M35 32 L65 62 M35 62 L65 32",rose,SIGN)
+    art["current"] = frame(CURRENT) + stroke("M32 29 L48 47 L32 65 M53 29 L69 47 L53 65",CURRENT,SIGN)
     shield = "M20 30 L50 19 L80 30 Q81 68 50 84 Q19 68 20 30Z"
-    art["shield"] = leaf + fill(shield,"#29c698") + stroke(shield,"#baffdf",5)
+    art["shield"] = leaf + fill(shield,"#29c698") + stroke(shield,"#baffdf",RIM)
     art["shield"] += fill("M50 23 L77 32 Q77 63 50 81Z","#13938b")
-    art["shield"] += stroke("M38 48 H62 M50 36 V60","#ffffff",8)
+    art["shield"] += stroke("M38 48 H62 M50 36 V60","#ffffff",SIGN)
     return art
 
 
@@ -417,68 +382,50 @@ for name, style in biomes.items():
         style["devices"][symbol] = slot
 
 
-def forest_portal(color, alternate):
-    # A vine winds around the pool. The second pair has four broad lobes.
-    count = 4 if alternate else 6
-    frame = dot(50, 50, 39, "#105044") + ring(50, 50, 38, "#95c969", 5)
-    leaf = "M27 18 Q35 -1 61 5 Q52 24 27 18Z"
-    frame += radial(fill(leaf, "#618e42") + stroke("M31 16 Q42 9 54 8", "#c9e879", 4), count)
-    frame += ring(50, 50, 33, color, 3)
-    petal = fill("M38 24 Q61 23 54 42 Q35 43 38 24Z", color)
-    petal += stroke("M43 28 Q50 31 51 37", "#fff9d6", 3)
-    return frame, petal, count
+# Shared ring and blade clearance. The first link has six vanes, the
+# second four and a diamond rim, so pairing works without color alone.
+vanes = {
+    "default": "M37 23 Q48 14 62 20 L54 36 L44 37Z",
+    "forest": "M37 20 Q59 13 59 35 Q39 44 37 20Z",
+    "circuit": "M40 21 L50 17 L60 21 V30 L50 26 L40 30Z",
+    "reef": "M38 24 Q39 15 50 21 Q61 15 62 24 Q50 47 38 24Z",
+    "glacier": "M38 24 L54 17 L60 30 L46 37Z",
+}
 
 
-def circuit_portal(color, alternate):
-    # Cut corners identify the first link, a diamond identifies the second.
-    path = ("M50 3 L97 50 L50 97 L3 50Z" if alternate else
-            "M30 8 H70 L92 30 V70 L70 92 H30 L8 70 V30Z")
-    frame = fill(path, "#222c63") + stroke(path, color, 5)
-    frame += radial(stroke("M50 5 V13" if alternate else "M39 8 H61", "#efffff", 5), 4)
-    blade = fill("M36 25 L50 17 L64 25 V36 L50 29 L36 36Z", color)
-    blade += stroke("M44 41 L50 38 L56 41", "#efffff", 3)
-    return frame, blade, 4
+def portal_layers(biome, color, alternate):
+    base, _ = materials[biome]
+    if alternate:
+        edge = "M43 7 Q50 0 57 7 L93 43 Q100 50 93 57 L57 93 Q50 100 43 93 L7 57 Q0 50 7 43Z"
+        frame = fill(edge, base) + stroke(edge, color, RIM)
+    else:
+        frame = dot(50, 50, 43, base) + ring(50, 50, 43, color, RIM)
+    blade = fill(vanes[biome], color)
+    if alternate:
+        blade = f'<g transform="translate(6 6) scale(.88)">{blade}</g>'
+    return frame, blade, 4 if alternate else 6
 
 
-def reef_portal(color, alternate):
-    count = 5 if alternate else 7
-    frame = dot(50,50,43,"#07243f") + ring(50,50,39,color,5)
-    frame += radial(dot(50,9,7,"#2889a3") + dot(48,7,3,"#ddffff"),count)
-    blade = fill("M35 27 Q46 9 65 27 Q58 47 35 27",color) + stroke("M44 26 L54 23","#e6ffff",3)
-    return frame, blade, count
-
-
-def glacier_portal(color, alternate):
-    count = 4 if alternate else 6
-    frame = dot(50,50,40,"#202458") + ring(50,50,36,color,4)
-    frame += radial(fill("M34 15 L50 2 L66 15 L50 12Z","#cfedff"),count)
-    blade = fill("M32 22 L54 15 L62 32 L42 41Z",color) + fill("M32 22 L54 15 L42 41Z","#ebfbff")
-    return frame, blade, count
-
-
-# Append the flat layers after the raised marks so existing atlas slots stay fixed.
-for biome, design in [("forest", forest_portal), ("circuit", circuit_portal),
-                      ("reef", reef_portal), ("glacier", glacier_portal)]:
+for biome, style in biomes.items():
     frames, blades, counts = [], [], []
     for name, color in portal_colors.items():
-        frame, blade, count = design(color, name in ("violet", "pink"))
+        frame, blade, count = portal_layers(biome, color, name in ("violet", "pink"))
         key = biome + "_" + name
         marks[key], marks[key + "_blade"] = frame, blade
         frames.append(key)
         blades.append(key + "_blade")
         counts.append(count)
-    biomes[biome].update(portals=frames, blades=blades, blade_counts=counts)
+    style.update(portals=frames, blades=blades, blade_counts=counts)
 
 
 def portal(style, name, opening):
-    if "portals" not in style:
-        return marks[name] + aperture(portal_colors[name], opening)
     index = list(portal_colors).index(name)
     frame = marks[style["portals"][index]]
     blade = marks[style["blades"][index]]
     count = style["blade_counts"][index]
     scale = 1 - 0.74 * opening
-    part = f'<g transform="translate(50 {50-24*opening}) scale({scale}) translate(-50 -50)">{blade}</g>'
+    travel = 19 if count == 4 else 24
+    part = f'<g transform="translate(50 {50-travel*opening}) scale({scale}) translate(-50 -50)">{blade}</g>'
     return frame + radial(part, count)
 
 
@@ -511,7 +458,7 @@ def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wal
             if name:
                 if name == "wall":
                     name = walls[(x + y) % len(walls)]
-                glyph = glyph_for(name)
+                glyph = "" if name in portal_colors else glyph_for(name)
                 if c in directions:
                     glyph = f'<g transform="rotate({directions[c]} 50 50)">{glyph}</g>'
                 if name == "food":
@@ -533,7 +480,7 @@ def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wal
                     vertical = ("#" + line + "#")[x:x+3] == "#D#"
                     glyph = glyph_for("vertical_door" if vertical else "door")
                     if loaded:
-                        glyph = stroke("M8 14 V86 M92 14 V86" if vertical else "M14 8 H86 M14 92 H86", MINT, 8)
+                        glyph = stroke("M8 14 V86 M92 14 V86" if vertical else "M14 8 H86 M14 92 H86", MINT, RIM)
                 if name in portal_colors:
                     pair = "AB" if c in "AB" else "CF"
                     distance = min(distances[k] for k in pair)
@@ -584,7 +531,8 @@ def atlas():
 def biome_script():
     names = list(marks)
     lines = ["# Generated by art/compose.py --atlas alongside marks.svg.", "extends RefCounted", "",
-             f"const COLUMNS := {COLUMNS}",
+             f"const COLUMNS := {COLUMNS}", f"const RIM := {RIM}",
+             f'const KEY_COLOR := Color("{KEY}")', f'const POWER_COLOR := Color("{POWER}")',
              *[f"const {k.upper()} := {names.index(k)}" for k in ("disabled","bridge","pit","current","shield")], f'const SHADOW := Color(Color("{SHADOW_INK}"), {SHADOW_OPACITY})',
              f'const DROP := Vector2(0, {SHADOW_DROP})', "", "const DATA := {"]
     for name, style in biomes.items():
