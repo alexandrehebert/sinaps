@@ -2,6 +2,8 @@
 
 Every launch opens Home. Home shows a sage green snake with no biome selected unless you have started an unfinished campaign. Tap a biome above the mode cards or use ← and → to preview it. When the row fills up, use the side arrows to browse more biomes. Dimmed biomes with a padlock show their unlock requirement when tapped. Esc cancels the preview. With no selection, Campaign opens the first unfinished campaign, or Origins after all campaigns are complete. Choose Campaign or Classic by tapping a card or using ↑ and ↓, then Enter. Home highlights your last mode and shows campaign progress and your Classic best. Use **Pause → Home** to leave an attempt and select the same mode to resume it during this session.
 
+On the web, use your phone’s Back button or browser Back gesture to pause. Go back again to reach Home. Back closes one submenu at a time and takes you from a result to Home. From Home, the browser handles Back normally. You can resume the same attempt by selecting its mode before leaving the page.
+
 Open **Settings** beside the language on Home or press **P** to change sound, reduced motion, haptics, language or the Classic camera. Back or Esc returns to Home with your selection intact.
 
 Use the mode button at the top of the board or press **M** to switch games. The picker pauses the current attempt. Choosing the current mode resumes play. Switching starts a fresh attempt and remembers your choice on this device.

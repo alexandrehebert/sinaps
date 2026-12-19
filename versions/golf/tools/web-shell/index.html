@@ -125,6 +125,45 @@
     }
     source.decode().then(() => paintMascot()).catch(() => { source.hidden = false; });
 
+    // Same-URL entries let the browser own edge gestures and Back at Home.
+    // In-game buttons can skip several entries. Wait for that traversal before
+    // applying any newer destination, so a quick tap cannot race history.go().
+    window.sinapsNavigation = (() => {
+      let notify, pending = false, destination = 'home';
+      const current = () => history.state?.sinaps || 'home';
+      function sync(path) {
+        destination = path;
+        if (pending || current() === path) return;
+        const here = current().split('/');
+        const next = path.split('/');
+        let shared = 1;
+        while (shared < here.length && here[shared] === next[shared]) shared++;
+        if (shared < here.length) {
+          pending = true;
+          history.go(shared - here.length);
+          return;
+        }
+        for (let i = shared; i < next.length; i++) {
+          history.pushState({sinaps: next.slice(0, i + 1).join('/')}, '');
+        }
+      }
+      addEventListener('popstate', () => {
+        if (pending) {
+          pending = false;
+          sync(destination);
+        } else if (notify) {
+          notify(current());
+        }
+      });
+      return {
+        connectGame(callback) {
+          notify = callback;
+          if (!history.state?.sinaps) history.replaceState({sinaps: 'home'}, '');
+        },
+        sync
+      };
+    })();
+
     // Read only the four steering labels. Physical controls work even when
     // the browser does not expose a layout or rejects the request.
     window.sinapsKeyboard = {

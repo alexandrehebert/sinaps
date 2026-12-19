@@ -37,6 +37,8 @@ var developer := false
 var touch := false
 var testing := false
 var last_view := Vector2.ZERO
+var web_navigation: JavaScriptObject
+var web_callback: JavaScriptObject
 
 func _ready() -> void:
 	language = Languages.apply(profile.values.language, not testing)
@@ -56,6 +58,11 @@ func _ready() -> void:
 	for id in CAMPAIGNS:
 		campaigns[id] = Catalog.all(id)
 	_select_campaign(home_target())
+	if OS.has_feature("web"):
+		web_navigation = JavaScriptBridge.get_interface("sinapsNavigation")
+		if web_navigation:
+			web_callback = JavaScriptBridge.create_callback(_web_traverse)
+			web_navigation.connectGame(web_callback)
 	show_menu("home")
 	refresh()
 
@@ -131,6 +138,7 @@ func _start(definition: Dictionary, custom := false) -> void:
 	hud.hits.clear()
 	steering.reset()
 	session = Session.new(definition)
+	_sync_navigation()
 	session.classic_biome = campaign
 	hud.update_grip(hud.GRIP_TIME)
 	session.modified = custom or developer
@@ -170,6 +178,7 @@ func after_step() -> void:
 	var w = session.world
 	if w.status != "playing":
 		steering.reset()
+		_sync_navigation()
 	if developer and not testing and w.status != "playing":
 		meter.report(w,get_viewport_rect().size)
 	cues.play(w.events,profile.values.sound,profile.values.haptics)
@@ -209,11 +218,13 @@ func refresh() -> void:
 		inspector.queue_redraw()
 		hud.queue_redraw()
 
-func show_menu(page: String) -> void:
+func show_menu(page: String, language_parent := "") -> void:
 	hud.queue_redraw()
 	hud.hits.clear()
 	if page == "language":
 		language_back = menu if at_home or menu == "settings" else "pause"
+		if not language_parent.is_empty():
+			language_back = language_parent
 	if page == "pause" and at_home:
 		page = "home"
 	if page == "pause" and session and session.world.status != "playing":
@@ -235,11 +246,48 @@ func show_menu(page: String) -> void:
 	steering.reset()
 	if session:
 		session.pause(not page.is_empty())
+	_sync_navigation()
+
+# "run" is the safe return point for both the pause and result overlays.
+func navigation_path() -> String:
+	var path := "home" if at_home else "home/run"
+	if menu == "language":
+		if language_back == "settings":
+			path += "/settings"
+		return path + "/language"
+	if menu in ["settings", "levels", "modes"]:
+		return path + "/" + menu
+	if menu.is_empty() and session and session.world.status == "playing":
+		return path + "/play"
+	return path
+
+func _sync_navigation() -> void:
+	if web_navigation:
+		web_navigation.sync(navigation_path())
+
+func _web_traverse(args: Array) -> void:
+	var path: String = args[0]
+	var in_run := path.begins_with("home/run")
+	if path == "home" or (in_run and not session):
+		show_menu("home")
+		return
+	at_home = not in_run
+	window_area.visible = in_run
+	match path.get_file():
+		"language":
+			var parent := path.get_base_dir().get_file()
+			show_menu("language","pause" if parent == "run" else parent)
+		"run":
+			show_menu("pause")
+		"play":
+			show_menu("" if session.world.status == "playing" else "pause")
+		"settings", "levels", "modes":
+			show_menu(path.get_file())
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_node_ready():
 		keyboard.refresh()
-	if session and session.world.status == "playing" and not at_home and what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+	if session and session.world.status == "playing" and menu.is_empty() and not at_home and what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
 		show_menu("pause")
 
 func action(id: String) -> void:

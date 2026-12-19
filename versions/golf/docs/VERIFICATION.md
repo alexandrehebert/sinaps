@@ -156,3 +156,9 @@ The toolbar drew hover highlights before the overlay cleared its hit targets. Re
 The collision cross had a separate white stroke. Both strokes of the cross and the ring share the board's danger color. From Awakening, steer up into the wall and inspect the marker before Game Over appears. Compare with the [wall collision composition](../art/wall-hit.svg). The eyes keep their dark crosses.
 
 The Classic camera used two separate buttons, so it lacked the label and current value shown together for other preferences. Check that **Camera** matches the Language row width on Home and in Classic Pause → Settings. Tap twice to verify both values and confirm the paused run stays intact. Campaign Pause → Settings should omit this row.
+
+## Browser navigation
+
+With the Web build running and Playwright on NODE_PATH, run `node tools/check-navigation.cjs http://127.0.0.1:8147/`. The mobile Chromium check covers Back and Forward, nested settings, the level picker, bounded history through pause and resume, and leaving Home for the previous site.
+
+On Android Chrome and iOS Safari, enter from another page and try the system Back button or edge gesture. Check that a cancelled gesture leaves the current screen intact. Complete the gesture during play, then verify that the board stays paused. Open Settings → Language, switch apps, and return. Back should walk through Settings, Pause and Home before leaving the game. Also check that Back from a win or loss returns directly to Home.
