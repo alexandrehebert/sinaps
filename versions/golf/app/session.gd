@@ -36,14 +36,15 @@ func pause(value: bool) -> void:
 
 func pace() -> float:
 	if not world.classic:
-		return 1.0
+		return World.FLOW_SPEED if world.flows.has(world.body.front()) else 1.0
 	return Classic.pace(classic_biome, world.body.size())
 
 func advance(delta: float) -> bool:
 	if not started or paused:
 		return false
 	# Keep elapsed in simulation seconds so growth never jumps the draw fraction.
-	var advance_by := minf(delta, 0.1) * speed * pace()
+	var rate := pace()
+	var advance_by := minf(delta, 0.1) * speed * rate
 	# Finish terminal movement without advancing the simulation again.
 	if world.status != "playing":
 		elapsed = minf(PERIOD, elapsed + advance_by)
@@ -53,6 +54,9 @@ func advance(delta: float) -> bool:
 		return false
 	elapsed -= PERIOD
 	step()
+	# The fraction of this frame after a current boundary uses the new pace.
+	if not world.flows.is_empty():
+		elapsed *= pace()/rate
 	return true
 
 func step() -> void:

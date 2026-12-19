@@ -368,8 +368,13 @@ func _countdown(cell: Vector2i, moves: int, color: Color, timed := false) -> voi
 func _stone_position() -> Vector2:
 	var path: Array = world.slide
 	var phase := t * (path.size()-1)
-	var i := mini(floori(phase),path.size()-2)
-	return Snake.center(path[i]).lerp(Snake.center(path[i+1]),phase-i)
+	# A push resolves in one move. Spend less of that move on each water tile.
+	for i in range(1,path.size()):
+		var duration: float = 1.0 / world.FLOW_SPEED if world.flows.has(path[i]) else 1.0
+		if phase < duration:
+			return Snake.center(path[i-1]).lerp(Snake.center(path[i]),phase/duration)
+		phase -= duration
+	return Snake.center(path.back())
 
 
 # A stream spans a whole straight run. Its particles enter and leave at

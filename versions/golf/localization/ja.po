@@ -591,8 +591,8 @@ msgstr "石を押して光線を遮ろう。"
 msgid "Cross when the beam is off. Each dot is one move before it switches."
 msgstr "光線が消えたら渡ろう。点1つが切り替えまでの1手。"
 
-msgid "The water carries you and stones along the arrows."
-msgstr "水流はヘビと石を矢印の方向へ運ぶ。"
+msgid "Currents carry you and stones at 1.5× speed along the arrows."
+msgstr "水流はヘビと石を矢印の方向へ1.5倍速で運ぶ。"
 
 msgid "You and stones slide straight. Queue a turn for the far side."
 msgstr "ヘビも石も直進する。氷を出た後の方向を先に入力しよう。"

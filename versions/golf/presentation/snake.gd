@@ -8,7 +8,7 @@ const MINT := Biomes.DATA.circuit.snake
 const INK := Color("0b1424")
 const OFFSET := Vector2(50, 50)
 
-enum Eyes { OPEN, BLINK, CROSSED }
+enum Eyes { OPEN, BLINK, CROSSED, HIDDEN }
 
 
 static func center(cell: Vector2i) -> Vector2:
@@ -66,7 +66,7 @@ static func _body(canvas: CanvasItem, points: PackedVector2Array, tail: bool, st
 
 
 static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float, eyes: Eyes, style: Dictionary, blink: float):
-	if scale <= 0.01:
+	if scale <= 0.01 or eyes == Eyes.HIDDEN:
 		return
 	canvas.draw_circle(p, 39 * scale, style.shade, true, -1, true)
 	p.y -= 4 * scale
@@ -119,7 +119,7 @@ static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eye
 			face = old_head.lerp(head, t)
 	# Preblend once so overlapping strokes and taper circles cannot deepen the shadow.
 	var shadow: Color = style.floor.blend(Biomes.SHADOW)
-	if size > 0.01:
+	if size > 0.01 and eyes != Eyes.HIDDEN:
 		canvas.draw_circle(face + Biomes.DROP * size, 39 * size, shadow, true, -1, true)
 	if body.size() == 1:
 		_face(canvas, face, direction, size, eyes, style, blink)

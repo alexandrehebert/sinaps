@@ -391,7 +391,7 @@ func lesson(id: String) -> Array:
 		"pulse":
 			return [w.emitters.keys().front(),Biomes.EMITTER,tr("Electric barrier"),tr("Cross when the beam is off. Each dot is one move before it switches.")]
 		"flow":
-			return [w.flows.keys().front(),Biomes.FLOW,tr("Jet stream"),tr("The water carries you and stones along the arrows.")]
+			return [w.flows.keys().front(),Biomes.FLOW,tr("Jet stream"),tr("Currents carry you and stones at 1.5× speed along the arrows.")]
 		"ice":
 			return [w.ice.keys().front(),Biomes.FROST,tr("Ice floor"),tr("You and stones slide straight. Queue a turn for the far side.")]
 		"crossing":

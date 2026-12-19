@@ -17,7 +17,7 @@ Use the gamepad button in Pause or press **M** to switch games. The picker pause
 - **Origins** has a peach snake and eight sunset puzzles with layered sandstone walls. Step on the stopwatch to open a timed gate. The number on the open gate counts moves, including the last move into the gate. Revisit the stopwatch to restart it. Clear all eight in any order to unlock Forest.
 - **Forest** has a golden snake, berries and mossy stumps. Pink minus berries remove up to two tail segments, leaving at least two. Clear its eight puzzles to unlock Circuit.
 - **Circuit** has an electric mint snake, blue light, etched walls and eight puzzles. Collect the hexagonal charges to grow. Switches cut power to electric barriers. Stones block the beam. Pulsing beams alternate four moves on and four off. Keep your tail clear. Clear Circuit to unlock Reef.
-- **Reef** pairs a pink snake with branching coral walls. Turquoise currents carry snakes and stones around bends in the direction of the arrows. Solve all eight puzzles to unlock Glacier.
+- **Reef** pairs a pink snake with branching coral walls. Turquoise currents carry snakes and stones along the arrows at 1.5× speed. Normal speed returns on leaving the current. Solve all eight puzzles to unlock Glacier.
 - **Glacier** has eight ice mazes with a frost-blue snake, berries and faceted walls. On ice, keep sliding straight and queue a turn for the first dry tile. Pushed stones slide to the first free tile beyond the ice or stop against an obstacle. Clear Glacier to unlock Volcano.
 - **Volcano** adds eight puzzles from Cinder Run to Inferno. Push a purple stone into lava to turn one tile into a permanent basalt crossing for that attempt. You can cross it in any direction. Leave enough stones for pressure plates. Avoid the remaining lava, cross the red lanes behind rolling boulders, and move your whole body off the vents before the dots run out. Vents erupt for two moves every eight moves. Push the gold lever from the side to swing it a quarter turn into the target ring. All wheels and other controls must be active together to enter the gate.
 - **Battle** is coming soon. The disabled Home card previews online and offline multiplayer.
@@ -58,7 +58,7 @@ Choose **Controls** in Home or Pause → Settings to switch between **Joystick**
 
 Start a touch away from the side and bottom edges to leave room for phone gestures. Once the joystick is active, you can drag anywhere. Mouse drags can still start anywhere outside the buttons. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
 
-When the camera follows the snake and part of the board is offscreen, a minimap appears in the upper-right corner of the playfield. It fades as your head approaches. The white frame tracks the visible area. The white dot marks your head and colored dots show current goals.
+When the camera follows the snake and part of the board is offscreen, a minimap appears in the upper-right corner of the playfield. It fades as your head approaches. The white frame tracks the visible area. The white dot marks your head. Colored dots show current goals.
 
 In Classic, tap **Camera** in **Pause → Settings** or **Home → Settings** to switch between **Full map** and **Follow snake**. Mobile defaults to **Follow snake** and desktop defaults to **Full map**. Your choice is saved on this device. Follow snake zooms in on the head in either orientation and points to offscreen pickups. This Classic camera choice is independent of Reduced Motion.
 

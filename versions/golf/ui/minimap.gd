@@ -41,10 +41,13 @@ func sync(follow: bool) -> void:
 	# Follow the rendered head without drawing a path across portal jumps.
 	head = Vector2(w.body.front())
 	var old := Vector2(board.previous.head)
-	if old.distance_squared_to(head) <= 1:
+	var entry = w.breaks.get(0)
+	if w.body.size() == 1:
+		entry = w.portals.get(w.body.front())
+	if entry == null:
 		head = old.lerp(head,board.t)
-	elif board.t < .5:
-		head = old
+	elif board.t < .5 and old != head:
+		head = old.lerp(Vector2(entry),board.t*2)
 	head += Vector2.ONE*.5
 
 	# Keep nearby play visible. Measure in HUD units, even on high-DPI phones.
@@ -95,8 +98,9 @@ func _draw() -> void:
 			tint = board.MINT
 		draw_circle(point,unit*.59,hud.ink,true,-1,true)
 		draw_circle(point,unit*.43,tint,true,-1,true)
-	for i in range(1,w.body.size()):
-		draw_circle((Vector2(w.body[i])+Vector2.ONE*.5)*unit,unit*.52,board.biome.snake,true,-1,true)
-	var pos := head*unit
-	draw_circle(pos,unit*.76,hud.ink,true,-1,true)
-	draw_circle(pos,unit*.58,hud.WHITE,true,-1,true)
+	# Share the board's curves, tail motion and separate strips at portals.
+	draw_set_transform(Vector2.ZERO,0,Vector2.ONE*(unit/100.0))
+	board.Snake.paint(self,w,board.previous,board.t,board.Snake.Eyes.HIDDEN,board.biome,0.0)
+	draw_set_transform(Vector2.ZERO)
+	draw_circle(head*unit,unit*.76,hud.ink,true,-1,true)
+	draw_circle(head*unit,unit*.58,hud.WHITE,true,-1,true)

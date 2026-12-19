@@ -11,6 +11,19 @@ func _initialize() -> void:
 func run() -> void:
 	var board = preload("res://presentation/board.gd").new()
 	root.add_child(board)
+	var channel = World.new({"rows":["Hbd..","..r.E"],"dir":Vector2i.RIGHT})
+	board.sync(channel,1,false)
+	channel.step()
+	board.sync(channel,1.0/3.0,false)
+	if not board._stone_position().is_equal_approx(Vector2(250,100)):
+		printerr("FAIL current accelerates stone through bend")
+		quit(1)
+		return
+	board.sync(channel,.85,false)
+	if not board._stone_position().is_equal_approx(Vector2(350,150)):
+		printerr("FAIL stone settles at channel exit")
+		quit(1)
+		return
 	# Check the same mask used by the pool shader, including edge cells and holes.
 	var pool = World.new({"rows":["LL.L","H.LE"],"dir":Vector2i.RIGHT})
 	board.sync(pool,1,false)

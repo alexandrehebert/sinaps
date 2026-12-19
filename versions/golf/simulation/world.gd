@@ -2,6 +2,7 @@ extends RefCounted
 ## Deterministic one-cell steps. Input buffering and clocks live outside the world.
 
 const Layout = preload("res://simulation/layout.gd")
+const FLOW_SPEED := 1.5
 const ABSENT := Vector2i(-1, -1)
 
 var level: Dictionary

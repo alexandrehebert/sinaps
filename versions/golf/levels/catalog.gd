@@ -476,7 +476,7 @@ const DATA = [
 	{
 		"title": "Lagoon",
 		"biome": "reef",
-		"hint": "The water carries you and stones along the arrows.",
+		"hint": "Currents carry you and stones at 1.5× speed along the arrows.",
 		"rows": [
 			".....#.......",
 			".....#..###..",

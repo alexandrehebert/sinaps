@@ -10,6 +10,17 @@ func check(value: bool, context: String):
 		errors += 1
 
 func _initialize() -> void:
+	var reef := Session.new({"rows":["Hd..",".r.E"],"dir":Vector2i.RIGHT})
+	reef.steer(Vector2i.RIGHT)
+	reef.advance(.05)
+	check(reef.pace() == 1.5 and is_equal_approx(reef.elapsed,.075),"current accelerates entry")
+	for frame in 7:
+		reef.advance(.05)
+	check(reef.world.body.front() == Vector2i(2,1) and reef.pace() == 1.0,"normal pace after bend")
+	check(is_equal_approx(reef.elapsed,.02),"exit preserves remaining frame time")
+	reef.steer(Vector2i.UP)
+	reef.step()
+	check(reef.world.body.front() == Vector2i(2,0),"steering after current")
 	var ice = Session.new({"rows":["Hi.E","...."],"dir":Vector2i.RIGHT})
 	ice.step()
 	ice.steer(Vector2i.DOWN)

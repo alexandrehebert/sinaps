@@ -591,8 +591,8 @@ msgstr "推动石头挡住光束。"
 msgid "Cross when the beam is off. Each dot is one move before it switches."
 msgstr "光束关闭时穿过。每个点代表下次切换前的一步。"
 
-msgid "The water carries you and stones along the arrows."
-msgstr "水流会带着你和石头沿箭头移动。"
+msgid "Currents carry you and stones at 1.5× speed along the arrows."
+msgstr "水流会带着你和石头沿箭头方向以1.5倍速移动。"
 
 msgid "You and stones slide straight. Queue a turn for the far side."
 msgstr "你和石头都会直线滑行，可提前输入离开冰面后的转向。"
