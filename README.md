@@ -1,7 +1,7 @@
 # SINAPS Is Not A Plain Snake
 
 
-[Play SINAPS](https://alexandrehebert.github.io/sinaps/) opens **Golf**, the default version with a 12-level Campaign and Classic mode. [Source and local setup](versions/golf/README.md) · [Foxtrot playtest](https://alexandrehebert.github.io/sinaps/foxtrot/)
+[Play SINAPS](https://alexandrehebert.github.io/sinaps/) opens **Golf**, the default version with a 12-level Campaign and Classic mode. [Source and local setup](versions/golf/README.md).
 
 ## /alpha
 

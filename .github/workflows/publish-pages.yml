@@ -24,22 +24,12 @@ jobs:
       pages: read
     env:
       GODOT_VERSION: '4.6.3'
-      FOXTROT_SHA: 'cb14b49cc1db7da856cef4c4628f1a9684bf59da'
     steps:
       - name: Check out the default game
         uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: versions/golf
-
-      - name: Check out the previous Foxtrot release
-        uses: actions/checkout@v6
-        with:
-          ref: ${{ env.FOXTROT_SHA }}
-          path: previous
-          persist-credentials: false
-          sparse-checkout: |
-            versions/foxtrot
 
       - name: Install Godot and the Web release template
         shell: bash
@@ -66,29 +56,10 @@ jobs:
             exit 1
           fi
 
-      - name: Export Foxtrot
-        shell: bash
-        run: |
-          set -euo pipefail
-          site="$RUNNER_TEMP/sinaps-pages"
-          log="$RUNNER_TEMP/foxtrot-export.log"
-          previous/versions/foxtrot/tools/build-pages.sh "$site" 2>&1 | tee "$log"
-          if grep -E '^(SCRIPT ERROR:|ERROR:)' "$log"; then
-            exit 1
-          fi
-          git -C previous rev-parse HEAD > "$site/foxtrot/source.txt"
-
-      - name: Serve Golf at the site root
-        shell: bash
-        run: |
-          set -euo pipefail
-          site="$RUNNER_TEMP/sinaps-pages"
-          cp versions/golf/build/web/index.* "$site/"
-          git rev-parse HEAD > "$site/source.txt"
-          mkdir -p "$site/golf"
-          echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><title>SINAPS</title><a href="../">Play SINAPS</a>' > "$site/golf/index.html"
+          site="versions/golf/build/web"
+          test -s "$site/index.html"
           test -s "$site/index.release.json"
-          test -s "$site/foxtrot/index.html"
+          git rev-parse HEAD > "$site/source.txt"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
@@ -96,7 +67,7 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ runner.temp }}/sinaps-pages
+          path: versions/golf/build/web
 
   deploy:
     needs: build
