@@ -8,6 +8,11 @@ const WORDMARK := preload("res://ui/brand/wordmark.svg")
 const PALETTES := ["", "default", "forest", "circuit", "reef", "glacier", "volcano"]
 var _weights := PackedFloat32Array()
 var _target := -1
+var _neutral_tab := "default"
+var _accent: Color
+var _ink: Color
+var _soft: Color
+var _panel: Color
 var _fade: Tween
 var _loader
 var _reduced_motion
@@ -49,26 +54,43 @@ func _process(delta: float) -> void:
 	var pose := Vector4(12.0*sway, -8.0*breath, .045*sway, blink)
 	material.set_shader_parameter("pose",pose*smoothstep(0.0,.6,t))
 
-func _blend(amount: float, start: PackedFloat32Array, sky: ShaderMaterial) -> void:
+func blending() -> bool:
+	return _fade != null and _fade.is_running()
+
+func _blend(amount: float, start: PackedFloat32Array, hud) -> void:
+	var sky: ShaderMaterial = hud.sky.material
 	var base := Color.BLACK
+	_accent = Color(0,0,0,0)
+	_ink = Color(0,0,0,0)
+	_soft = Color(0,0,0,0)
+	_panel = Color(0,0,0,0)
 	for i in PALETTES.size():
 		_weights[i] = lerpf(start[i], 1.0 if i == _target else 0.0, amount)
+		var style: Dictionary = hud.NEUTRAL if i == 0 else Biomes.DATA[PALETTES[i]]
+		_accent += style.snake * _weights[i]
+		_ink += style.background * _weights[i]
+		_soft += style.soft * _weights[i]
+		_panel += style.panel * _weights[i]
 		if i > 0:
-			base += Biomes.DATA[PALETTES[i]].background * _weights[i]
+			base += style.background * _weights[i]
 	material.set_shader_parameter("weights", _weights)
 	sky.set_shader_parameter("weights", _weights)
 	sky.set_shader_parameter("base", base)
+	if amount > 0.0 and hud.game.menu == "home":
+		hud.queue_redraw()
 
 func _preview(hud) -> void:
 	var next := PALETTES.find(hud.game.preview)
-	var animate: bool = hud.game.profile.values.motion and not _weights.is_empty()
+	if next == 0:
+		_neutral_tab = hud.game.home_target()
+	var animate: bool = hud.game.profile.values.motion and not prefers_reduced_motion() and not _weights.is_empty()
 	if next == _target and (animate or _weights[next] == 1.0):
 		return
 	_target = next
 	if _fade:
 		_fade.kill()
 	_weights.resize(PALETTES.size())
-	var blend := _blend.bind(_weights.duplicate(), hud.sky.material)
+	var blend := _blend.bind(_weights.duplicate(), hud)
 	if not animate:
 		blend.call(1.0)
 		return
@@ -145,12 +167,12 @@ func paint(hud) -> void:
 	var bottom := top + battle_height + 4
 	footer(hud,menu_x,bottom,width)
 	if not wide and not game.touch and bottom+66 < size.y:
-		hud.label(tr("Enter to play"),Rect2(20,bottom+42,size.x-40,24),14,hud.soft)
+		hud.label(tr("Enter to play"),Rect2(20,bottom+42,size.x-40,24),14,_soft)
 
 # Preview only. No hit target, selection outline or launch action.
 func battle_card(hud, rect: Rect2) -> void:
-	var tint := Color(hud.soft, .64)
-	hud.divider(rect.position+Vector2(12,-5), rect.size.x-24)
+	var tint := Color(_soft, .64)
+	hud.divider(rect.position+Vector2(12,-5), rect.size.x-24,_soft)
 	var center := rect.get_center()
 	var icon := Vector2(rect.position.x+43,center.y)
 	for side in [-1,1]:
@@ -164,7 +186,7 @@ func battle_card(hud, rect: Rect2) -> void:
 	var badge_width := minf(116,hud.bold.get_string_size(soon,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+20)
 	var badge := Rect2(rect.end.x-badge_width-14,center.y-13,badge_width,26)
 	hud.box(badge,Color(hud.WHITE,.075),13)
-	hud.label(soon,badge.grow(-4),12,hud.soft,true)
+	hud.label(soon,badge.grow(-4),12,_soft,true)
 	var width := badge.position.x-rect.position.x-90
 	hud.label(tr("Battle"),Rect2(rect.position.x+84,center.y-25,width,28),20,tint,true,HORIZONTAL_ALIGNMENT_LEFT)
 	hud.label(tr("Online or offline"),Rect2(rect.position.x+84,center.y+2,width,21),14,tint,false,HORIZONTAL_ALIGNMENT_LEFT)
@@ -178,26 +200,26 @@ func footer(hud, menu_x: float, top: float, width: float) -> void:
 		var button := Rect2(menu_x-half if id == "language" else menu_x,top,half,42)
 		hud.hits[id] = button
 		if button.has_point(hud.hover):
-			hud.box(button,hud.panel,12)
+			hud.box(button,_panel,12)
 		var caption := language if id == "language" else tr("Settings")
 		var span := minf(half-42,hud.bold.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)
 		var c := button.get_center() - Vector2(span*.5+4,0)
-		Icons.draw(hud,Icons.LANGUAGE if id == "language" else Icons.SETTINGS,c,20,hud.soft)
-		hud.label(caption,Rect2(c.x+18,c.y-20,span+1,40),15,hud.soft,true)
+		Icons.draw(hud,Icons.LANGUAGE if id == "language" else Icons.SETTINGS,c,20,_soft)
+		hud.label(caption,Rect2(c.x+18,c.y-20,span+1,40),15,_soft,true)
 
 func mode_card(hud, rect: Rect2, classic: bool) -> void:
 	var game = hud.game
 	var selected: bool = game.select_classic == classic
 	var id := "classic" if classic else "campaign"
-	var accent: Color = hud.accent_color
-	var heading_color: Color = hud.ink if selected else hud.WHITE
+	var accent: Color = _accent
+	var heading_color: Color = _ink if selected else hud.WHITE
 	hud.hits[id] = rect
-	hud.action_surface(rect,selected)
+	hud.action_surface(rect,selected,accent)
 	var x := rect.position.x
 	var y := rect.get_center().y - 43
 	var icon := Vector2(x+43,y+43)
-	var detail_color: Color = hud.ink.lerp(accent,.19) if selected else hud.soft
-	Icons.draw(hud,Icons.APPLE if classic else Icons.LEVELS,icon,30,hud.ink if selected else accent)
+	var detail_color: Color = _ink.lerp(accent,.19) if selected else _soft
+	Icons.draw(hud,Icons.APPLE if classic else Icons.LEVELS,icon,30,_ink if selected else accent)
 	var heading := tr("Classic") if classic else tr("Campaign")
 	var detail: String = tr("Best  %d") % game.profile.values.best_length if classic else hud.campaign_progress(game.home_target())
 	var same: bool = classic or game.home_target() == game.campaign
@@ -217,33 +239,38 @@ func mode_card(hud, rect: Rect2, classic: bool) -> void:
 		hud.label(caption,Rect2(speed_x,y+46,72,26),detail_size,detail_color)
 	hud.label(heading,Rect2(x+84,y+12,text_width,36),24 if hud.studio() else 22,heading_color,true,HORIZONTAL_ALIGNMENT_LEFT)
 	hud.label(detail,Rect2(x+84,y+46,text_width,26),detail_size,detail_color,false,HORIZONTAL_ALIGNMENT_LEFT)
-	hud.chevron(Vector2(rect.end.x-24,y+43),Vector2.RIGHT,heading_color if selected else hud.soft)
+	hud.chevron(Vector2(rect.end.x-24,y+43),Vector2.RIGHT,heading_color if selected else _soft)
 
 # The current biome has a name. The other five use the actual wall textures.
 func studio_tabs(hud, area: Rect2) -> void:
 	var game = hud.game
-	var current: String = game.home_target()
 	var ids: Array = game.CAMPAIGNS.keys()
 	var named := area.size.x >= 318
 	var step := clampf((area.size.x-146)/(ids.size()-1),44,54) if named else area.size.x/ids.size()
 	var active_width := area.size.x-step*(ids.size()-1)
 	var x := area.position.x
+	var marker := 0.0
+	# Share the space for the label between tabs as they slide. The same
+	# weights drive the artwork, even when a new tap interrupts the tween.
 	for id in ids:
-		var active: bool = id == current
+		var weight: float = _weights[PALETTES.find(id)]
+		if id == _neutral_tab:
+			weight += _weights[0]
+		marker += weight * (ids.find(id)*step + (20.0 if named else step*.5))
 		var locked: bool = not game.unlocked(id)
-		var tab := Rect2(x,area.position.y,active_width if active else step,area.size.y)
+		var tab := Rect2(x,area.position.y,lerpf(step,active_width,weight),area.size.y)
 		x = tab.end.x
 		var center := tab.get_center()
 		if not locked:
 			hud.hits["biome/"+id] = tab
 			if tab.has_point(hud.hover):
 				hud.box(tab.grow(-2),Color(hud.WHITE,.08),12)
-		if active and not named:
-			hud.box(tab.grow(-2),Color(hud.accent_color,.22),12)
-		if active and named:
-			center.x = tab.position.x+20
-			hud.label(tr(game.CAMPAIGNS[id]),Rect2(center.x+23,tab.position.y,active_width-49,area.size.y),
-					18,hud.WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
+		if named:
+			center.x = tab.position.x + lerpf(step*.5,20.0,weight)
+			var opacity := smoothstep(.60,.96,weight)
+			if opacity > 0.0:
+				var name_rect := Rect2(center.x+23,tab.position.y,active_width-49,area.size.y)
+				hud.label(tr(game.CAMPAIGNS[id]),name_rect,18,Color(hud.WHITE,opacity),true,HORIZONTAL_ALIGNMENT_LEFT)
 		var tile := Rect2(center-Vector2(14,14),Vector2(28,28))
 		hud.draw_texture_rect_region(game.board.Marks,tile,game.board._region(Biomes.DATA[id].walls[0]),
 				Color(Color.WHITE,.43 if locked else 1.0))
@@ -252,3 +279,4 @@ func studio_tabs(hud, area: Rect2) -> void:
 			hud.box(Rect2(center-Vector2(5.5,2),Vector2(11,9)),hud.WHITE,2)
 		elif game.cleared(id) == game.campaigns[id].size():
 			Icons.draw(hud,Icons.CHECK,center,19,hud.WHITE)
+	hud.box(Rect2(area.position.x+marker-10,area.end.y-4,20,3),_accent,2)

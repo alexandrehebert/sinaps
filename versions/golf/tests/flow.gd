@@ -370,6 +370,31 @@ func check_home_tabs() -> void:
 			check(tab.position.x >= right and tab.end.x <= scene.hud.bounds.x, "phone biome spacing "+id)
 			right = tab.end.x
 			check(scene.hud.hit(tab.get_center()*scene.hud.scale) == "biome/"+id,"phone biome input "+id)
+	# Switch again mid-slide. Colors and touch targets follow the same weights.
+	var landing = scene.hud.landing
+	scene.profile.values.motion = false
+	scene.action("biome/default")
+	await process_frame
+	check(landing._accent.is_equal_approx(scene.hud.accent_color), "instant biome color")
+	var start_color: Color = landing._accent
+	scene.profile.values.motion = true
+	scene.action("biome/forest")
+	await process_frame
+	landing._fade.pause()
+	landing._fade.custom_step(.18)
+	await process_frame
+	var middle: Color = landing._accent
+	check(not middle.is_equal_approx(start_color) and not middle.is_equal_approx(scene.hud.accent_color), "intermediate menu color")
+	var first_tab: Rect2 = scene.hud.hits["biome/default"]
+	var second_tab: Rect2 = scene.hud.hits["biome/forest"]
+	check(first_tab.size.x > 54 and second_tab.size.x > 54 and is_equal_approx(first_tab.end.x,second_tab.position.x), "shared label space")
+	scene.action("biome/reef")
+	await process_frame
+	var progress: float = landing._weights[landing.PALETTES.find("reef")]
+	check(landing._accent.is_equal_approx(middle.lerp(scene.hud.accent_color,progress)), "interrupted fade starts from current color")
+	landing._fade.custom_step(.5)
+	await process_frame
+	check(landing._accent.is_equal_approx(scene.hud.accent_color) and not landing.blending(), "settled menu color")
 	# Interrupt the first transition before it settles, then reverse.
 	scene.action("settings")
 	check(scene.hud.motion.offset.x > 0, "settings enters from right")
@@ -382,6 +407,51 @@ func check_home_tabs() -> void:
 	scene.action("motion")
 	scene.action("home")
 	check(scene.hud.motion.offset == Vector2.ZERO and scene.hud.self_modulate.a == 1, "instant reduced motion navigation")
+	phone.free()
+
+func check_preview_back() -> void:
+	var phone := SubViewport.new()
+	phone.size = Vector2i(390,844)
+	root.add_child(phone)
+	var scene = Game.instantiate()
+	scene.testing = true
+	scene.profile = Profile.new(true, ConfigFile.new())
+	phone.add_child(scene)
+	scene.action("campaign")
+	await process_frame
+	check(not scene.tips.is_empty() and scene.navigation_path() == "home/run", "tutorial has Home as parent")
+	check(scene.hud.hits.has("home") and not scene.hud.hits.has("pause"), "tutorial Home icon")
+	scene.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
+	check(scene.menu.is_empty() and scene.session.paused, "focus loss preserves tutorial")
+	scene.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	check(scene.at_home and scene.profile.values.seen_tips.is_empty(), "Back leaves tutorial without acknowledging")
+	scene.navigate_to("home/run")
+	check(scene.briefing and not scene.tips.is_empty() and scene.menu.is_empty(), "Forward restores tutorial")
+	while not scene.tips.is_empty():
+		scene.advance_briefing()
+	scene.action("levels")
+	scene.go_back()
+	check(scene.briefing and scene.menu.is_empty(), "level picker returns to Ready")
+	scene.go_back()
+	check(scene.at_home, "Ready Back goes Home")
+	for mode in ["campaign","classic"]:
+		scene.profile.values.tutorial = false
+		scene.action(mode)
+		await process_frame
+		check(scene.briefing and scene.hud.hits.has("home") and not scene.hud.hits.has("pause"), mode+" Ready toolbar")
+		scene.pointer(1,scene.hud.hits.home.get_center()*scene.hud.scale,true)
+		check(scene.at_home and scene.session.paused, mode+" Home icon")
+		scene.action(mode)
+		scene.key(KEY_ESCAPE)
+		check(scene.at_home, mode+" Ready Esc")
+		scene.action(mode)
+		scene.advance_briefing()
+		await process_frame
+		check(scene.navigation_path() == "home/run/play" and scene.hud.hits.has("pause") and not scene.hud.hits.has("home"), mode+" Play restores Pause")
+		scene.go_back()
+		check(scene.menu == "pause", mode+" Back after Play pauses")
+		scene.go_back()
+		check(scene.at_home, mode+" paused Back goes Home")
 	phone.free()
 
 func check_ready_zoom() -> void:
@@ -439,6 +509,7 @@ func check_ready_zoom() -> void:
 
 func run():
 	await check_home_tabs()
+	await check_preview_back()
 	check_ready_zoom()
 	var cfg := ConfigFile.new()
 	check(Profile.new(true, cfg).values.classic_follow, "Mobile Classic defaults to Follow snake")

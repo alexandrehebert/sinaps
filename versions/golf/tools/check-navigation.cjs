@@ -35,8 +35,15 @@ async function run() {
     await tap(195,650,"home") // Battle is a preview only.
     await tap(280,700,"home/settings")
     await back("home")
-    await tap(195,465,"home/run/play")
-    await tap(195,722,"home/run/play") // Acknowledge the fruit lesson.
+    await tap(195,465,"home/run") // Tutorial.
+    await back("home")
+    await page.goForward()
+    await expect("home/run")
+    await tap(195,722,"home/run") // Acknowledge the fruit lesson.
+    await back("home") // Ready goes straight Home.
+    await tap(195,465,"home/run")
+    await tap(353,37,"home") // Header Home.
+    await tap(195,465,"home/run")
     await tap(195,722,"home/run/play") // Confirm the board preview.
     // An OS Back swipe sends a press and possibly a drag before cancellation.
     // The idle ring must stay in place through both, even as the finger moves in.
@@ -72,7 +79,7 @@ async function run() {
     await tap(195,458,"home/run/play")
     assert.equal(await page.evaluate(() => history.length),length)
     await back("home/run")
-    await tap(72,306,"home/run/levels")
+    await tap(28,306,"home/run/levels")
     await back("home/run")
     await tap(120,407,"home")
     await page.goBack()

@@ -144,7 +144,6 @@ func _start(definition: Dictionary, custom := false) -> void:
 	hud.hits.clear()
 	steering.reset()
 	session = Session.new(definition)
-	history.sync(navigation_path())
 	session.classic_biome = campaign
 	hud.update_grip(hud.GRIP_TIME)
 	session.modified = custom or developer
@@ -208,6 +207,8 @@ func prepare_tips() -> void:
 func set_briefing(active: bool) -> void:
 	zoom_elapsed = ZOOM_TIME
 	briefing = active
+	if not at_home:
+		history.sync(navigation_path())
 	session.pause(active or not menu.is_empty())
 	last_view = Vector2.ZERO
 	hud.hits.clear()
@@ -333,7 +334,8 @@ func show_menu(page: String, language_parent := "") -> void:
 		session.pause(briefing or not page.is_empty())
 	history.sync(navigation_path())
 
-# "run" is the safe return point for both the pause and result overlays.
+# Preview, Pause and results sit one Back action from Home. Only active
+# gameplay adds a history entry above the paused run.
 func navigation_path() -> String:
 	var path := "home" if at_home else "home/run"
 	if menu == "language":
@@ -342,7 +344,7 @@ func navigation_path() -> String:
 		return path + "/language"
 	if menu in ["settings", "levels", "modes"]:
 		return path + "/" + menu
-	if menu.is_empty() and session and session.world.status == "playing":
+	if menu.is_empty() and not briefing and session and session.world.status == "playing":
 		return path + "/play"
 	return path
 
@@ -364,7 +366,7 @@ func navigate_to(path: String) -> void:
 			var parent := path.get_base_dir().get_file()
 			show_menu("language","pause" if parent == "run" else parent)
 		"run":
-			show_menu("pause")
+			show_menu("" if briefing else "pause")
 		"play":
 			show_menu("" if session.world.status == "playing" else "pause")
 		"settings", "levels", "modes":
@@ -379,7 +381,7 @@ func _notification(what: int) -> void:
 		return
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		keyboard.refresh()
-	if session and session.world.status == "playing" and menu.is_empty() and not at_home and what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+	if session and session.world.status == "playing" and menu.is_empty() and not at_home and not briefing and what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
 		show_menu("pause")
 
 func action(id: String) -> void:
@@ -503,7 +505,7 @@ func key(code: int) -> void:
 			select_classic = not select_classic
 	elif at_home:
 		return
-	elif menu.is_empty() and session.world.status != "playing" and code == KEY_ESCAPE:
+	elif menu.is_empty() and (briefing or session.world.status != "playing") and code == KEY_ESCAPE:
 		show_menu("home")
 	elif code in [KEY_ESCAPE,KEY_P]:
 		show_menu("pause" if menu.is_empty() else "")

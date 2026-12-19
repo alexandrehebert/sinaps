@@ -51,11 +51,13 @@ var hover: Vector2:
 	set(value): pointer_position = value
 var cards := {}
 
+const NEUTRAL := {
+	"logo": Biomes.DATA.default.logo, "background": Color("#101612"),
+	"panel": Color("#242d27"), "soft": Color("#b7c1af"), "snake": Color("#c9e6a3")
+}
+
 func apply_biome(id: String) -> void:
-	var style: Dictionary = Biomes.DATA[id] if not id.is_empty() else {
-		"logo": Biomes.DATA.default.logo, "background": Color("#101612"),
-		"panel": Color("#242d27"), "soft": Color("#b7c1af"), "snake": Color("#c9e6a3")
-	}
+	var style: Dictionary = Biomes.DATA[id] if not id.is_empty() else NEUTRAL
 	logo = game.board._region(style.logo)
 	ink = style.background
 	panel = style.panel
@@ -160,6 +162,10 @@ func box(rect: Rect2, color: Color, radius: int = 14) -> void:
 		var style := StyleBoxFlat.new()
 		style.bg_color = color
 		style.set_corner_radius_all(radius)
+		# Interpolated colors are transient and rarely reused.
+		if landing.blending():
+			draw_style_box(style,rect)
+			return
 		cards[key] = style
 	draw_style_box(cards[key],rect)
 
@@ -182,8 +188,8 @@ const ACTION_ICONS := {
 	"classic_follow": Icons.CAMERA, "settings": Icons.SETTINGS,
 }
 
-func divider(from: Vector2, width: float) -> void:
-	draw_line(from, from + Vector2(width,0), Color(soft,.18), 1.0)
+func divider(from: Vector2, width: float, tint: Color = soft) -> void:
+	draw_line(from, from + Vector2(width,0), Color(tint,.18), 1.0)
 
 func menu_surface(rect: Rect2) -> void:
 	var pad := clampf(minf(rect.position.x,rect.position.y)-5,0,26)
@@ -191,9 +197,9 @@ func menu_surface(rect: Rect2) -> void:
 	box(surface.grow(1),Color(soft,.16),SURFACE_RADIUS+1)
 	box(surface,ink.lerp(panel,.38),SURFACE_RADIUS)
 
-func action_surface(rect: Rect2, selected: bool) -> void:
+func action_surface(rect: Rect2, selected: bool, accent: Color = accent_color) -> void:
 	if selected or rect.has_point(hover):
-		var fill := accent_color if selected else Color(WHITE,.07)
+		var fill := accent if selected else Color(WHITE,.07)
 		if selected and rect.has_point(hover):
 			fill = fill.lightened(.12)
 		box(rect,fill,mini(22,roundi(rect.size.y*.24)))
@@ -500,7 +506,7 @@ func header(left: float, span: float, y: float, run) -> void:
 	label(tr("Classic") if classic else tr("Campaign"),Rect2(mode_x+4,y,86,42),15,WHITE,true)
 	chevron(Vector2(mode_x+98,y+24),Vector2.DOWN,accent_color)
 	var right := left + span
-	for id in ["pause","retry","levels"]:
+	for id in ["home" if game.briefing else "pause","retry","levels"]:
 		if classic and id == "levels":
 			continue
 		var rect := Rect2(right-42,y,42,42)
