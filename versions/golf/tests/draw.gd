@@ -1,0 +1,128 @@
+extends SceneTree
+## Exercise draw callbacks between ticks. This can catch script errors without
+## a GPU, but cannot detect incorrect pixels or provide performance evidence.
+const World = preload("res://simulation/world.gd")
+const Turns = preload("res://input/turns.gd")
+
+func _initialize() -> void:
+	call_deferred("run")
+
+func run() -> void:
+	var board = preload("res://presentation/board.gd").new()
+	root.add_child(board)
+	var first = preload("res://levels/catalog.gd").all()[0]
+	var seen := {}
+	for attempt in 4:
+		var opening = World.new(first)
+		board.sync(opening,1,false)
+		var assigned: Dictionary = board.fruit_marks.duplicate()
+		if assigned.size() != 3 or not first.require_food:
+			printerr("FAIL opening fruit count")
+			quit(1)
+			return
+		for glyph in assigned.values():
+			seen[glyph] = true
+		for letter in first.solution:
+			opening.step(Turns.decode(letter))
+			board.sync(opening,1,false)
+			if board.fruit_marks != assigned or opening.exit_open() != opening.food.is_empty():
+				printerr("FAIL fruit changed or exit unlocked early")
+				quit(1)
+				return
+	if seen.size() != board.FRUITS.size():
+		printerr("FAIL fruit rotation")
+		quit(1)
+		return
+	for reduced in [false,true]:
+		var cycle = World.new({"rows":["ooH............E","...T....T......."],"dir":Vector2i.RIGHT})
+		board.sync(cycle,1,reduced)
+		for tick in range(1,12):
+			cycle.step()
+			for fraction in [0.0,0.5,1.0]:
+				board.sync(cycle,fraction,reduced)
+				var expected_count := 2 if tick % 6 == 4 and fraction == 0.0 and not reduced else 0
+				if board.effects.size() != expected_count or board.effects.any(func(fx): return fx.type != "spikes"):
+					printerr("FAIL trap pulse at tick ",tick," fraction ",fraction)
+					quit(1)
+					return
+				board.effects.clear()
+	for row in ["ooH...TE", "ooH.T.E"]:
+		var trap = World.new({"rows":[row],"dir":Vector2i.RIGHT})
+		board.sync(trap,1,false)
+		for tick in 4:
+			trap.step()
+			board.sync(trap,1,false)
+		var expected := Vector2(600,50) if row == "ooH...TE" else Vector2(450,50)
+		if board.impact_position() != expected or board.effects.back().pos != expected:
+			printerr("FAIL spike impact position ",row)
+			quit(1)
+			return
+	for row in ["oHP.DE", "oHbP.DE"]:
+		var circuit = World.new({"rows":[row],"dir":Vector2i.RIGHT})
+		var plate := Vector2i(row.find("P"),0)
+		board.sync(circuit,1,false)
+		circuit.step()
+		for part in [0.0, 0.4, 1.0]:
+			board.sync(circuit,part,false)
+			if not is_equal_approx(board.plate_depth(plate), smoothstep(0.12,0.68,part)):
+				printerr("FAIL plate travel ",row)
+				quit(1)
+				return
+		board.sync(circuit,0,true)
+		if board.plate_depth(plate) != 1.0:
+			printerr("FAIL reduced motion plate state")
+			quit(1)
+			return
+	# Check continuous rim rotation through a full revolution.
+	for glyph in board.BLADE_COLOR:
+		var prev := board.rim_angle(glyph, 0.0)
+		var velocity := board.rim_angle(glyph, 1.0)
+		for frame in range(1, 481):
+			var angle := board.rim_angle(glyph, frame / 60.0)
+			if not is_equal_approx(angle - prev, velocity / 60.0) or velocity == 0.0:
+				printerr("FAIL portal rotation at frame ", frame)
+				quit(1)
+				return
+			prev = angle
+	var crossing = World.new({"rows":["ooH..A#B....E"],"dir":Vector2i.RIGHT})
+	var mouth := Vector2i(5,0)
+	board.sync(crossing,1,false)
+	var openings := [board.aperture(mouth)]
+	for i in 7:
+		crossing.step()
+		for part in [0.0, 0.5, 1.0]:
+			board.sync(crossing,part,false)
+			var amount := board.aperture(mouth)
+			if amount != board.aperture(crossing.portals[mouth]) or (part == 0.0 and not is_equal_approx(amount, openings.back())):
+				printerr("FAIL aperture continuity at tick ", crossing.tick)
+				quit(1)
+				return
+			openings.append(amount)
+	if openings[0] != 0.0 or not (0 < openings[3] and openings[3] < openings[6]) or openings.slice(6,17).min() != 1.0 or openings[-1] != 0.0:
+		printerr("FAIL aperture approach, transit or release ", openings)
+		quit(1)
+		return
+	var samples := 0
+	var layouts := preload("res://levels/catalog.gd").all()
+	for pair in ["AB","CF"]:
+		layouts.append({"rows":["H%s#%s.E" % [pair[0],pair[1]]],"dir":Vector2i.RIGHT,"solution":"R.."})
+	for level in layouts:
+		var w = World.new(level)
+		board.sync(w,1,false)
+		await process_frame
+		for c in level.solution:
+			w.step(Turns.decode(c))
+			if w.doors.has(w.body[0]) and board.gate_axis(w.body[0]).cross(Vector2(w.dir)) != 0.0:
+				printerr("FAIL gate rails cross the route in ",level.title)
+				quit(1)
+				return
+			for t in [0.04,0.49,0.68,1.0]:
+				board.sync(w,t,false)
+				await process_frame
+				samples += 1
+		if w.status != "won":
+			printerr("FAIL draw route ",level.rows)
+			quit(1)
+			return
+	print("Board interpolation — %d samples" % samples)
+	quit()

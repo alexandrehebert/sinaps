@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Campaign"
+msgstr "Кампания"
+
+msgid "Classic"
+msgstr "Классика"
+
+msgid "Game mode"
+msgstr "Режим игры"
+
+msgid "Campaign complete"
+msgstr "Кампания пройдена"
+
+msgid "Level clear"
+msgstr "Уровень пройден"
+
+msgid "Board full"
+msgstr "Поле заполнено"
+
+msgid "Length %d"
+msgstr "Длина %d"
+
+msgid "Play again"
+msgstr "Сыграть ещё"
+
+msgid "Next level"
+msgstr "Следующий"
+
+msgid "Try again"
+msgstr "Ещё раз"
+
+msgid "Drag anywhere to steer"
+msgstr "Веди пальцем в любом месте"
+
+msgid "Arrow keys or %s to steer"
+msgstr "Управление стрелками или %s"
+
+msgid "Eat fruit and keep growing"
+msgstr "Ешь фрукты и расти"
+
+msgid "Exit open"
+msgstr "Выход открыт"
+
+msgid "Exit locked"
+msgstr "Выход заперт"
+
+msgid "Keys left  %d"
+msgstr "Осталось ключей  %d"
+
+msgid "Fruit left  %d"
+msgstr "Осталось фруктов  %d"
+
+msgid "Gate open"
+msgstr "Ворота открыты"
+
+msgid "Gate closed"
+msgstr "Ворота закрыты"
+
+msgid "R   Retry      ·      Esc   Pause"
+msgstr "R   Заново      ·      Esc   Пауза"
+
+msgid "Keep moving until you reach the exit"
+msgstr "Двигайся до самого выхода"
+
+msgid "Drag anywhere to turn"
+msgstr "Для поворота проведи пальцем по экрану"
+
+msgid "Best  %d"
+msgstr "Рекорд  %d"
+
+msgid "LENGTH"
+msgstr "ДЛИНА"
+
+msgid "BEST"
+msgstr "РЕКОРД"
+
+msgid "SPEED"
+msgstr "СКОРОСТЬ"
+
+msgid "Grow as long as you can. Speed builds with length."
+msgstr "Расти без остановки. Длинная змейка быстрее!"
+
+msgid "Solve the puzzles and reach each exit."
+msgstr "Решай головоломки и добирайся до выхода."
+
+msgid "%d / %d cleared"
+msgstr "Пройдено %d / %d"
+
+msgid "Back"
+msgstr "Назад"
+
+msgid "Paused"
+msgstr "Пауза"
+
+msgid "Sound"
+msgstr "Звук"
+
+msgid "Reduced motion"
+msgstr "Меньше анимации"
+
+msgid "Haptics"
+msgstr "Вибрация"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Off"
+msgstr "Выкл."
+
+msgid "Levels"
+msgstr "Уровни"
+
+msgid "Restart"
+msgstr "Заново"
+
+msgid "Resume"
+msgstr "Продолжить"
+
+msgid "Choose a level"
+msgstr "Выбери уровень"
+
+msgid "Language"
+msgstr "Язык"
+
+msgid "Automatic"
+msgstr "Автоматически"
+
+msgid "Wall"
+msgstr "Стена"
+
+msgid "Closed gate"
+msgstr "Закрытые ворота"
+
+msgid "Spikes"
+msgstr "Шипы"
+
+msgid "Collect the key"
+msgstr "Возьми ключ"
+
+msgid "Collect the food"
+msgstr "Собери фрукты"
+
+msgid "Hit your body"
+msgstr "Столкновение с собой"
+
+msgid "Blocked boulder"
+msgstr "Камень застрял"
+
+msgid "Patrol crossing"
+msgstr "На пути патруля"
+
+msgid "Awakening"
+msgstr "Пробуждение"
+
+msgid "Eat all three fruits, then reach the exit."
+msgstr "Съешь все три фрукта и доберись до выхода."
+
+msgid "Lock & Key"
+msgstr "Замок и ключ"
+
+msgid "Find the key to unlock the exit."
+msgstr "Найди ключ, чтобы открыть выход."
+
+msgid "Elsewhere"
+msgstr "В другом месте"
+
+msgid "Enter a ring. Keep your heading."
+msgstr "Войди в кольцо и двигайся прямо."
+
+msgid "Crossroads"
+msgstr "Перекрёсток"
+
+msgid "Take a wide loop before coming back."
+msgstr "Перед возвращением сделай большой круг."
+
+msgid "Connection"
+msgstr "Связь"
+
+msgid "Hit the switch. The gate stays open."
+msgstr "Нажми на кнопку. Ворота останутся открыты."
+
+msgid "Hold On"
+msgstr "Держись"
+
+msgid "Hold the plate with your tail."
+msgstr "Удерживай плиту хвостом."
+
+msgid "Heavy Lifting"
+msgstr "Тяжёлая работа"
+
+msgid "Leave the stone on the plate."
+msgstr "Оставь камень на плите."
+
+msgid "Borrowed Time"
+msgstr "На исходе времени"
+
+msgid "Mind your tail as the spikes rise."
+msgstr "Береги хвост, когда поднимаются шипы."
+
+msgid "Patrol"
+msgstr "Патруль"
+
+msgid "Let the patrol pass before crossing."
+msgstr "Пропусти патруль, прежде чем пересечь путь."
+
+msgid "Two Places"
+msgstr "Два места"
+
+msgid "Grow to hold the plate across the gap."
+msgstr "Вырасти, чтобы удержать плиту с другой стороны."
+
+msgid "Counterweight"
+msgstr "Противовес"
+
+msgid "Use the switch and hold both plates."
+msgstr "Нажми на кнопку и удерживай обе плиты."
+
+msgid "Synapse"
+msgstr "Синапс"
+
+msgid "Find the switch and bring the key back."
+msgstr "Найди кнопку и вернись с ключом."
+
+msgid "Eat fruit. Avoid the edges and your tail."
+msgstr "Ешь фрукты. Избегай краёв и своего хвоста."
+
+msgid "Game download"
+msgstr "Загрузка игры"
+
+msgid "Loading…"
+msgstr "Загрузка…"
+
+msgid "Loading %d%%"
+msgstr "Загрузка %d%%"
+
+msgid "Starting…"
+msgstr "Запуск…"
+
+msgid "Could not check the latest release."
+msgstr "Не удалось проверить последнюю версию."
+
+msgid "Invalid release information."
+msgstr "Некорректные данные о версии."
+
+msgid "The update is still publishing. Try again shortly."
+msgstr "Обновление ещё идёт. Повтори попытку чуть позже."
+
+msgid "Could not download the game."
+msgstr "Не удалось скачать игру."
+
+msgid "Your browser needs %s"
+msgstr "Браузеру требуется %s"
+
+msgid "Could not start SINAPS."
+msgstr "Не удалось запустить SINAPS."
+
+msgid "Home"
+msgstr "Главная"
+
+msgid "Enter to play"
+msgstr "Нажми Enter, чтобы играть"
+
+msgid "Game over"
+msgstr "Игра окончена"
+
+msgid "You hit a wall."
+msgstr "Змейка врезалась в стену."
+
+msgid "You hit a closed gate."
+msgstr "Змейка врезалась в закрытые ворота."
+
+msgid "The spikes caught you."
+msgstr "Змейка попала на шипы."
+
+msgid "Collect the key before exiting."
+msgstr "Перед выходом подбери ключ."
+
+msgid "Eat all the fruit before exiting."
+msgstr "Перед выходом съешь все фрукты."
+
+msgid "You ran into your own tail."
+msgstr "Змейка врезалась в свой хвост."
+
+msgid "The stone had nowhere to move."
+msgstr "Камень некуда было сдвинуть."
+
+msgid "The patrol caught you."
+msgstr "Патруль поймал змейку."

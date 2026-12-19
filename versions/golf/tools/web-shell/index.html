@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="$GODOT_SPLASH_COLOR">
+  <title>$GODOT_PROJECT_NAME</title>
+  $GODOT_HEAD_INCLUDE
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; overflow: hidden; background: $GODOT_SPLASH_COLOR; color: #f1f6ff; font: 16px system-ui, sans-serif }
+    canvas { display: block; outline: none; touch-action: none }
+    #status { position: fixed; inset: 0; display: grid; place-items: center; background: inherit; isolation: isolate; text-align: center; overflow: hidden }
+    .brand { position: relative; width: min(70vw, 264px) }
+    .mascot { mix-blend-mode: lighten; display: flex; justify-content: center; align-items: center; height: min(42vh, 78vw, 390px) }
+    .mascot .mark { flex: none; width: auto; pointer-events: none; height: min(63vh, 117vw, 585px); transform: translateY(12%); mask-image: radial-gradient(ellipse 50% 49% at 50% 41%, black 65%, transparent 100%) }
+    h1 { font-size: clamp(26px,6vmin,40px); letter-spacing: .22em; padding-left: .22em; position: relative; margin: clamp(10px,3vh,32px) 0 clamp(15px,4vh,32px) }
+    progress, p, button { position: relative }
+    progress { display: block; appearance: none; width: 100%; height: 7px; border: none; background: #233850; border-radius: 8px; overflow: hidden; color: #7df6cd }
+    progress::-webkit-progress-bar { background: #233850 }
+    progress::-webkit-progress-value { background: #7df6cd; border-radius: 8px }
+    progress::-moz-progress-bar { background: #7df6cd; border-radius: 8px }
+    p { color: #acbed5; font-size: 14px; margin: 14px 0 0; font-variant-numeric: tabular-nums }
+    button { margin-top: 16px; padding: 12px 24px; border: 0; border-radius: 12px; font: inherit; background: #7df6cd; color: #0b1424; cursor: pointer }
+    [hidden] { display: none }
+    @media (prefers-reduced-motion: no-preference) {
+      progress::-webkit-progress-value { transition: width .15s linear }
+      .mascot { animation: breathe 2.4s ease-in-out infinite alternate }
+      @keyframes breathe { to { transform: translateY(-5px) } }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas" tabindex="0" aria-label="SINAPS" inert></canvas>
+  <div id="status">
+    <main class="brand">
+      <div class="mascot"><img class="mark" src="$GODOT_SPLASH" alt=""></div>
+      <h1>SINAPS</h1>
+      <progress value="0" max="100" aria-label="Game download"></progress>
+      <p role="status">Loading…</p>
+      <button hidden onclick="location.reload()">Try again</button>
+      <noscript>Enable JavaScript to play SINAPS.</noscript>
+    </main>
+  </div>
+  <script>
+    const config = $GODOT_CONFIG;
+    const engineUrl = '$GODOT_URL';
+    const release = '';
+    const overlay = document.querySelector('#status');
+    const bar = overlay.querySelector('progress');
+    const notice = overlay.querySelector('p');
+    const canvas = document.querySelector('#canvas');
+
+    // Read only the four steering labels. Physical controls work even when
+    // the browser does not expose a layout or rejects the request.
+    window.sinapsKeyboard = {
+      async read(notify) {
+        const revision = this.revision = (this.revision || 0) + 1;
+        this.notify = notify;
+        let labels = '';
+        try {
+          const map = await navigator.keyboard.getLayoutMap();
+          const keys = ['KeyW', 'KeyA', 'KeyS', 'KeyD'].map(code => map.get(code));
+          if (keys.every(key => key?.length === 1)) labels = keys.join('');
+        } catch (_) {}
+        if (revision === this.revision) notify(labels);
+      }
+    };
+    navigator.keyboard?.addEventListener?.('layoutchange', () => {
+      const keyboard = window.sinapsKeyboard;
+      if (keyboard.notify) keyboard.read(keyboard.notify);
+    });
+
+    const catalogs = {};
+    let preferred;
+    try { preferred = localStorage.getItem('sinaps.locale'); } catch (_) {}
+    const language = navigator.language.split('-')[0].toLowerCase();
+    const locale = Object.hasOwn(catalogs, preferred) ? preferred :
+      Object.keys(catalogs).find(code => code.split('_')[0] === language) || 'en';
+    document.documentElement.lang = locale.replace('_', '-');
+    const text = key => catalogs[locale]?.[key] || key;
+    bar.setAttribute('aria-label', text('Game download'));
+    notice.textContent = text('Loading…');
+    overlay.querySelector('button').textContent = text('Try again');
+
+    class LaunchError extends Error {}
+
+    async function boot() {
+      // Direct editor exports work without the versioned publishing step.
+      if (release) {
+        const response = await fetch('index.release.json?check=' + Date.now(), {
+          cache: 'no-store', signal: AbortSignal.timeout(10000)
+        });
+        if (!response.ok) throw new LaunchError(text('Could not check the latest release.'));
+        const latest = (await response.json()).release;
+        if (!/^[a-f0-9]{20}$/.test(latest)) throw new LaunchError(text('Invalid release information.'));
+        if (latest !== release) {
+          const url = new URL(location.href);
+          if (url.searchParams.get('release') === latest) throw new LaunchError(text('The update is still publishing. Try again shortly.'));
+          url.searchParams.set('release', latest);
+          location.replace(url);
+          return;
+        }
+      }
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.onload = resolve;
+        script.onerror = () => reject(new LaunchError(text('Could not download the game.')));
+        script.src = engineUrl;
+        document.head.append(script);
+      });
+      const missing = Engine.getMissingFeatures({threads: $GODOT_THREADS_ENABLED});
+      if (missing.length) throw new LaunchError(text('Your browser needs %s').replace('%s', missing.join(', ')));
+      const engine = new Engine(config);
+      await engine.startGame({
+        onProgress(current, total) {
+          if (total <= 0) return;
+          bar.value = Math.max(bar.value, Math.floor(current * 100 / total));
+          notice.textContent = bar.value === 100 ? text('Starting…') : text('Loading %d%%').replace('%d', bar.value).replace('%%', '%');
+        }
+      });
+      bar.value = 100;
+      notice.textContent = text('Starting…');
+      // Keep the cover over the engine boot frame, then hand input to the game.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        overlay.remove();
+        canvas.inert = false;
+        canvas.focus();
+      }));
+    }
+
+    boot().catch(error => {
+      console.error(error);
+      bar.hidden = true;
+      notice.textContent = error instanceof LaunchError ? error.message : text('Could not start SINAPS.');
+      overlay.querySelector('button').hidden = false;
+    });
+  </script>
+</body>
+</html>

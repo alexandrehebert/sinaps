@@ -1,10 +1,11 @@
-name: Publish Foxtrot playtest to GitHub Pages
+name: Publish SINAPS to GitHub Pages
 
 on:
-  workflow_run:
-    workflows: [Check Foxtrot Pages source]
-    types: [completed]
-    branches: [codex/foxtrot-full-repo]
+  push:
+    branches: [master]
+    paths:
+      - versions/golf/**
+      - .github/workflows/publish-pages.yml
   workflow_dispatch:
 
 permissions: {}
@@ -15,12 +16,7 @@ concurrency:
 
 jobs:
   build:
-    if: >-
-      github.ref_name == github.event.repository.default_branch &&
-      (github.event_name == 'workflow_dispatch' ||
-        (github.event.workflow_run.conclusion == 'success' &&
-          github.event.workflow_run.event == 'push' &&
-          github.event.workflow_run.head_repository.full_name == github.repository))
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -28,11 +24,19 @@ jobs:
       pages: read
     env:
       GODOT_VERSION: '4.6.3'
+      FOXTROT_SHA: 'cb14b49cc1db7da856cef4c4628f1a9684bf59da'
     steps:
-      - name: Check out source
+      - name: Check out the default game
         uses: actions/checkout@v6
         with:
-          ref: refs/heads/codex/foxtrot-full-repo
+          persist-credentials: false
+          sparse-checkout: versions/golf
+
+      - name: Check out the previous Foxtrot release
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.FOXTROT_SHA }}
+          path: previous
           persist-credentials: false
           sparse-checkout: |
             versions/foxtrot
@@ -52,17 +56,39 @@ jobs:
           unzip -jo "$RUNNER_TEMP/templates.tpz" templates/web_nothreads_release.zip -d "$template_dir"
           echo "GODOT_BIN=$RUNNER_TEMP/$engine" >> "$GITHUB_ENV"
 
+      - name: Check and export Golf
+        shell: bash
+        run: |
+          set -euo pipefail
+          versions/golf/tools/check
+          versions/golf/tools/web 2>&1 | tee "$RUNNER_TEMP/golf-export.log"
+          if grep -E '^(SCRIPT ERROR:|ERROR:)' "$RUNNER_TEMP/golf-export.log"; then
+            exit 1
+          fi
+
       - name: Export Foxtrot
         shell: bash
         run: |
           set -euo pipefail
           site="$RUNNER_TEMP/sinaps-pages"
           log="$RUNNER_TEMP/foxtrot-export.log"
-          versions/foxtrot/tools/build-pages.sh "$site" 2>&1 | tee "$log"
+          previous/versions/foxtrot/tools/build-pages.sh "$site" 2>&1 | tee "$log"
           if grep -E '^(SCRIPT ERROR:|ERROR:)' "$log"; then
             exit 1
           fi
-          git rev-parse HEAD > "$site/foxtrot/source.txt"
+          git -C previous rev-parse HEAD > "$site/foxtrot/source.txt"
+
+      - name: Serve Golf at the site root
+        shell: bash
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/sinaps-pages"
+          cp versions/golf/build/web/index.* "$site/"
+          git rev-parse HEAD > "$site/source.txt"
+          mkdir -p "$site/golf"
+          echo '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=../"><title>SINAPS</title><a href="../">Play SINAPS</a>' > "$site/golf/index.html"
+          test -s "$site/index.release.json"
+          test -s "$site/foxtrot/index.html"
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

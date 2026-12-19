@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Campaign"
+msgstr "Kampagne"
+
+msgid "Classic"
+msgstr "Klassisch"
+
+msgid "Game mode"
+msgstr "Spielmodus"
+
+msgid "Campaign complete"
+msgstr "Kampagne geschafft"
+
+msgid "Level clear"
+msgstr "Level geschafft"
+
+msgid "Board full"
+msgstr "Spielfeld voll"
+
+msgid "Length %d"
+msgstr "Länge %d"
+
+msgid "Play again"
+msgstr "Nochmal spielen"
+
+msgid "Next level"
+msgstr "Nächstes Level"
+
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+msgid "Drag anywhere to steer"
+msgstr "Zum Steuern irgendwo ziehen"
+
+msgid "Arrow keys or %s to steer"
+msgstr "Mit Pfeiltasten oder %s steuern"
+
+msgid "Eat fruit and keep growing"
+msgstr "Iss Obst und wachse weiter"
+
+msgid "Exit open"
+msgstr "Ausgang offen"
+
+msgid "Exit locked"
+msgstr "Ausgang gesperrt"
+
+msgid "Keys left  %d"
+msgstr "Schlüssel übrig  %d"
+
+msgid "Fruit left  %d"
+msgstr "Früchte übrig  %d"
+
+msgid "Gate open"
+msgstr "Tor offen"
+
+msgid "Gate closed"
+msgstr "Tor zu"
+
+msgid "R   Retry      ·      Esc   Pause"
+msgstr "R   Neustart      ·      Esc   Pause"
+
+msgid "Keep moving until you reach the exit"
+msgstr "Bleib bis zum Ausgang in Bewegung"
+
+msgid "Drag anywhere to turn"
+msgstr "Zum Abbiegen irgendwo ziehen"
+
+msgid "Best  %d"
+msgstr "Rekord  %d"
+
+msgid "LENGTH"
+msgstr "LÄNGE"
+
+msgid "BEST"
+msgstr "REKORD"
+
+msgid "SPEED"
+msgstr "TEMPO"
+
+msgid "Grow as long as you can. Speed builds with length."
+msgstr "Wachse immer weiter. Mit der Länge steigt das Tempo."
+
+msgid "Solve the puzzles and reach each exit."
+msgstr "Löse die Rätsel und finde jeden Ausgang."
+
+msgid "%d / %d cleared"
+msgstr "%d / %d geschafft"
+
+msgid "Back"
+msgstr "Zurück"
+
+msgid "Paused"
+msgstr "Pause"
+
+msgid "Sound"
+msgstr "Ton"
+
+msgid "Reduced motion"
+msgstr "Weniger Bewegung"
+
+msgid "Haptics"
+msgstr "Vibration"
+
+msgid "On"
+msgstr "Ein"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Levels"
+msgstr "Level"
+
+msgid "Restart"
+msgstr "Neustart"
+
+msgid "Resume"
+msgstr "Fortsetzen"
+
+msgid "Choose a level"
+msgstr "Level wählen"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Wall"
+msgstr "Wand"
+
+msgid "Closed gate"
+msgstr "Tor geschlossen"
+
+msgid "Spikes"
+msgstr "Stacheln"
+
+msgid "Collect the key"
+msgstr "Hol den Schlüssel"
+
+msgid "Collect the food"
+msgstr "Sammle das Obst"
+
+msgid "Hit your body"
+msgstr "Selbst getroffen"
+
+msgid "Blocked boulder"
+msgstr "Stein blockiert"
+
+msgid "Patrol crossing"
+msgstr "Patrouille gekreuzt"
+
+msgid "Awakening"
+msgstr "Erwachen"
+
+msgid "Eat all three fruits, then reach the exit."
+msgstr "Iss alle drei Früchte und erreiche den Ausgang."
+
+msgid "Lock & Key"
+msgstr "Schloss und Schlüssel"
+
+msgid "Find the key to unlock the exit."
+msgstr "Finde den Schlüssel zum Ausgang."
+
+msgid "Elsewhere"
+msgstr "Anderswo"
+
+msgid "Enter a ring. Keep your heading."
+msgstr "Geh durch den Ring und bleib auf Kurs."
+
+msgid "Crossroads"
+msgstr "Kreuzung"
+
+msgid "Take a wide loop before coming back."
+msgstr "Mach vor der Rückkehr einen weiten Bogen."
+
+msgid "Connection"
+msgstr "Verbindung"
+
+msgid "Hit the switch. The gate stays open."
+msgstr "Betätige den Schalter. Das Tor bleibt offen."
+
+msgid "Hold On"
+msgstr "Durchhalten"
+
+msgid "Hold the plate with your tail."
+msgstr "Halte die Platte mit dem Schwanz gedrückt."
+
+msgid "Heavy Lifting"
+msgstr "Schwerstarbeit"
+
+msgid "Leave the stone on the plate."
+msgstr "Lass den Stein auf der Platte liegen."
+
+msgid "Borrowed Time"
+msgstr "Auf Zeit"
+
+msgid "Mind your tail as the spikes rise."
+msgstr "Achte auf den Schwanz, wenn die Stacheln hochfahren."
+
+msgid "Patrol"
+msgstr "Patrouille"
+
+msgid "Let the patrol pass before crossing."
+msgstr "Lass die Patrouille zuerst vorbei."
+
+msgid "Two Places"
+msgstr "Zwei Orte"
+
+msgid "Grow to hold the plate across the gap."
+msgstr "Wachse, um die Platte auch drüben gedrückt zu halten."
+
+msgid "Counterweight"
+msgstr "Gegengewicht"
+
+msgid "Use the switch and hold both plates."
+msgstr "Nutze den Schalter und halte beide Platten gedrückt."
+
+msgid "Synapse"
+msgstr "Synapse"
+
+msgid "Find the switch and bring the key back."
+msgstr "Finde den Schalter und bring den Schlüssel zurück."
+
+msgid "Eat fruit. Avoid the edges and your tail."
+msgstr "Iss Obst. Meide den Rand und deinen Schwanz."
+
+msgid "Game download"
+msgstr "Spiel herunterladen"
+
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+msgid "Loading %d%%"
+msgstr "Lädt %d%%"
+
+msgid "Starting…"
+msgstr "Spiel startet…"
+
+msgid "Could not check the latest release."
+msgstr "Die aktuelle Version konnte nicht geprüft werden."
+
+msgid "Invalid release information."
+msgstr "Ungültige Versionsdaten."
+
+msgid "The update is still publishing. Try again shortly."
+msgstr "Das Update läuft noch. Versuche es gleich noch einmal."
+
+msgid "Could not download the game."
+msgstr "Spiel konnte nicht heruntergeladen werden."
+
+msgid "Your browser needs %s"
+msgstr "Dein Browser benötigt %s"
+
+msgid "Could not start SINAPS."
+msgstr "SINAPS konnte nicht gestartet werden."
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "Enter to play"
+msgstr "Mit Enter spielen"
+
+msgid "Game over"
+msgstr "Spiel vorbei"
+
+msgid "You hit a wall."
+msgstr "Du bist gegen eine Wand gestoßen."
+
+msgid "You hit a closed gate."
+msgstr "Du bist gegen ein geschlossenes Tor gestoßen."
+
+msgid "The spikes caught you."
+msgstr "Die Stacheln haben dich getroffen."
+
+msgid "Collect the key before exiting."
+msgstr "Hol vor dem Ausgang den Schlüssel."
+
+msgid "Eat all the fruit before exiting."
+msgstr "Iss zuerst alle Früchte."
+
+msgid "You ran into your own tail."
+msgstr "Du hast deinen Schwanz gerammt."
+
+msgid "The stone had nowhere to move."
+msgstr "Der Stein war blockiert."
+
+msgid "The patrol caught you."
+msgstr "Die Patrouille hat dich erwischt."
