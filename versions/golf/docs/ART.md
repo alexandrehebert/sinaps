@@ -28,7 +28,7 @@ Follow the board workflow above. `tools/check` compares the atlas and runtime ta
 
 ## Pressure plates
 
-The [old chevron](../art/archive/chevron/maps/06.svg) suggested a direction even when the linked gate was elsewhere. The raised [plate in Hold On](../art/maps/06.svg) now shares the gate’s diamond. Keep the socket fixed and move the cap down nine design units on contact. The mint rim extends past the stone in [Heavy Lifting after two pushes](../art/plate-loaded.svg). Verify that the plate lifts after the tail leaves and stays depressed beneath a stone. Reduced motion shows the occupied state immediately.
+A solid lilac stone fits inside a hollow round plate. Both carry the gate’s diamond. The stone sinks into the ring during the last quarter of a push and rises during the first quarter when pushed off. The fixed rim turns mint when either a stone or the snake occupies the plate. Compare [Hold On](../art/maps/06.svg) with [Heavy Lifting after two pushes](../art/plate-loaded.svg). Keep the engraving centered at y=43 on the raised stone and y=47 in the socket. Reduced motion shows the final state immediately.
 
 ## Restyling the game
 

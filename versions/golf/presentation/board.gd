@@ -257,6 +257,17 @@ func plate_depth(cell: Vector2i) -> float:
 	return lerpf(start, down, smoothstep(0.12, 0.68, t))
 
 
+# A moving stone settles into its recess during the last part of a push.
+func seated_fraction(cell: Vector2i) -> float:
+	var on_plate: bool = world.plates.has(cell)
+	if reduced or previous.rocks.has(cell):
+		return 1.0 if on_plate else 0.0
+	var from_plate: bool = world.plates.has(cell - world.dir)
+	var leaving := 1.0 - smoothstep(0.0, 0.25, t) if from_plate else 0.0
+	var arriving := smoothstep(0.75, 1.0, t) if on_plate else 0.0
+	return maxf(leaving, arriving)
+
+
 func eye_state() -> Snake.Eyes:
 	if world.status == "lost" and t >= contact_fraction:
 		return Snake.Eyes.CROSSED
@@ -282,7 +293,6 @@ func _draw():
 		var pos := Snake.center(p)
 		_mark(SOCKET, pos)
 		var depth := plate_depth(p)
-		pos.y += depth * 9.0
 		if depth < 1.0:
 			_mark(PLATE, pos)
 		if depth > 0.0:
@@ -313,9 +323,13 @@ func _draw():
 			draw_circle(Snake.center(p) + offset, 5, color, true, -1, true)
 	for p in world.boulders:
 		var pos := Snake.center(p)
-		if not previous.rocks.has(p):
+		if not reduced and not previous.rocks.has(p):
 			pos -= Vector2(world.dir) * (1 - t) * 100
-		_mark(ROCK, pos)
+		var seated := seated_fraction(p)
+		if seated < 1.0:
+			_mark(ROCK, pos, 100.0, 0.0, Color(Color.WHITE, 1.0 - seated))
+		if seated > 0.0:
+			_mark(Biomes.SEATED, pos, 100.0, 0.0, Color(Color.WHITE, seated))
 	for p in world.food:
 		_mark(fruit_marks[p], Snake.center(p), 100 + 4*sin(3*time))
 	for p in world.keys:

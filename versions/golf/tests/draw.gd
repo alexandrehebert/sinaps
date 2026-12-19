@@ -118,6 +118,26 @@ func run() -> void:
 			printerr("FAIL reduced motion plate state")
 			quit(1)
 			return
+		if row.contains("b"):
+			if board.seated_fraction(plate) != 1.0:
+				printerr("FAIL reduced motion puck seating")
+				quit(1)
+				return
+			for part in [0.0, 0.75, 0.875, 1.0]:
+				board.sync(circuit, part, false)
+				if not is_equal_approx(board.seated_fraction(plate), smoothstep(.75, 1.0, part)):
+					printerr("FAIL puck arrival ", part)
+					quit(1)
+					return
+				await process_frame
+			circuit.step()
+			for part in [0.0, 0.125, 0.25, 1.0]:
+				board.sync(circuit, part, false)
+				if not is_equal_approx(board.seated_fraction(plate + Vector2i.RIGHT), 1.0 - smoothstep(0.0, .25, part)):
+					printerr("FAIL puck departure ", part)
+					quit(1)
+					return
+				await process_frame
 	# Check continuous rim rotation through a full revolution.
 	for index in board.PORTAL_PAIRS.length():
 		var prev := board.rim_angle(index, 0.0)

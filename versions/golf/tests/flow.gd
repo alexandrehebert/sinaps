@@ -324,7 +324,7 @@ func check_tutorial() -> void:
 	game.board.scale = Vector2.ONE * 28
 	var marker: Vector2 = game.hud.to_global(game.hud.marker_center(stone,"stone"))
 	var local: Vector2 = game.board.to_local(marker) - Vector2(stone)
-	check(local.distance_to(Vector2(.5,.47)) < .01,"ring centers on stone engraving above the shadow")
+	check(local.distance_to(Vector2(.5,.43)) < .01,"ring centers on stone engraving above the shadow")
 	press(KEY_SPACE)
 	check(game.briefing and game.tips.is_empty() and game.session.paused,"last lesson leads to Ready")
 	press(KEY_SPACE)

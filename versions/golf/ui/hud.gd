@@ -334,7 +334,7 @@ func lesson(id: String) -> Array:
 
 # Face centers in the 100-unit artwork (art/compose.py), excluding bases
 # and shadows. The spike marker surrounds the safe tile and countdown.
-const FACE_Y := {"plate":47, "stone":47, "switch":47, "spikes":47}
+const FACE_Y := {"plate":47, "stone":43, "switch":47, "spikes":47}
 
 func marker_center(cell: Vector2i, id: String) -> Vector2:
 	var anchor := Vector2(.5, FACE_Y.get(id,50.0) / 100.0)
@@ -372,7 +372,7 @@ func briefing_card() -> void:
 		var info := lesson(id)
 		if id in ["spikes","patrol"]:
 			tint = ROSE
-		elif id in ["plate","switch"]:
+		elif id in ["plate","stone","switch"]:
 			tint = b.LILAC
 		else:
 			tint = b.GOLDEN
