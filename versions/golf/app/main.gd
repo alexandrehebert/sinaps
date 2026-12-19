@@ -10,11 +10,9 @@ const CAMPAIGNS = Catalog.CAMPAIGNS
 const ZOOM_TIME := 0.32
 var campaigns := {}
 var campaign := "default"
-var biome_page_anchor := ""
 var preview := "":
 	set(id):
 		preview = id
-		biome_page_anchor = id
 		hud.apply_biome(id)
 var finished := false
 var levels: Array = []
@@ -294,7 +292,7 @@ func refresh() -> void:
 		else:
 			var weight := smoothstep(0.0, ZOOM_TIME, zoom_elapsed)
 			board.transform = zoom_from.interpolate_with(board.transform, weight)
-	horizon.sync(board,view,hud.studio() and not (classic and follow))
+	horizon.sync(board,view,window_area.get_global_rect(),not (classic and follow))
 	objective_hints.sync(window_area.size)
 	inspector.transform = board.transform
 	if developer:
@@ -383,11 +381,6 @@ func _notification(what: int) -> void:
 
 func action(id: String) -> void:
 	hud.queue_redraw()
-	if id.begins_with("biome_page/"):
-		var anchor := id.trim_prefix("biome_page/")
-		if menu == "home" and anchor in CAMPAIGNS:
-			biome_page_anchor = anchor
-		return
 	if id.begins_with("biome/"):
 		_preview(id.trim_prefix("biome/"))
 		return

@@ -1,11 +1,12 @@
 extends ColorRect
-## Wide overview only. Keep the original framed terrain for follow cameras
+## Keep the framed terrain for Classic follow mode
 ## and custom layouts without a matching extended wall texture.
 var shader := ShaderMaterial.new()
 var _world
 var _biome := ""
 var _origin := Vector2.INF
 var _unit := 0.0
+var _area := Rect2()
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -14,13 +15,15 @@ func _init() -> void:
 	hide()
 
 
-func sync(board, view: Vector2, enabled: bool) -> void:
+func sync(board, view: Vector2, area: Rect2, enabled: bool) -> void:
 	var world = board.world
 	var cells := Vector2(world.width, world.height)
 	var unit: float = board.scale.x
-	enabled = enabled and (cells * unit).y <= board.get_parent().size.y and (cells * unit).x < view.x - 2*unit
 	if enabled and (world.classic or board.wall_texture):
 		size = view
+		if area != _area:
+			_area = area
+			shader.set_shader_parameter("play_y",Vector2(area.position.y,area.end.y))
 		if _world != world or _biome != board.biome_id:
 			_world = world
 			_biome = board.biome_id

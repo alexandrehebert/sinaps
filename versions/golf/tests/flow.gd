@@ -348,6 +348,30 @@ func check_tutorial() -> void:
 	press(KEY_ENTER)
 	check("spikes" in game.profile.values.seen_tips and not game.session.started,"keyboard dismissal")
 
+func check_home_tabs() -> void:
+	var phone := SubViewport.new()
+	root.add_child(phone)
+	var scene = Game.instantiate()
+	scene.testing = true
+	scene.profile = Profile.new(true, ConfigFile.new())
+	phone.add_child(scene)
+	for campaign in scene.campaigns.values():
+		for level in campaign:
+			scene.profile.values.complete.append(level.title)
+	for size in [Vector2i(390,844), Vector2i(740,320), Vector2i(320,568)]:
+		phone.size = size
+		scene.refresh()
+		scene.action("biome/volcano")
+		await process_frame
+		var right := 0.0
+		for id in scene.CAMPAIGNS:
+			var tab: Rect2 = scene.hud.hits.get("biome/"+id,Rect2())
+			check(tab.size.x >= 44 and tab.size.y >= 44, "phone biome touch target "+id)
+			check(tab.position.x >= right and tab.end.x <= scene.hud.bounds.x, "phone biome spacing "+id)
+			right = tab.end.x
+			check(scene.hud.hit(tab.get_center()*scene.hud.scale) == "biome/"+id,"phone biome input "+id)
+	phone.free()
+
 func check_ready_zoom() -> void:
 	var phone := SubViewport.new()
 	phone.size = Vector2i(390, 844)
@@ -402,6 +426,7 @@ func check_ready_zoom() -> void:
 	phone.free()
 
 func run():
+	await check_home_tabs()
 	check_ready_zoom()
 	var cfg := ConfigFile.new()
 	check(Profile.new(true, cfg).values.classic_follow, "Mobile Classic defaults to Follow snake")
@@ -462,11 +487,6 @@ func run():
 	game.select_classic = false
 	await process_frame
 	check(game.preview.is_empty() and game.hud.sky.visible,"fresh Home has no biome")
-	var landing = game.hud.landing
-	check(landing.biome_page(350,108,3,-1) == Vector2i(0,3),"three tabs fit on phone")
-	check(landing.biome_page(350,108,9,8) == Vector2i(8,2),"last partial biome page")
-	check(landing.biome_page(420,108,4,2) == Vector2i(2,2),"four biomes page on desktop")
-	check(landing.biome_page(324,126,3,1) == Vector2i(1,1),"long translated biome names")
 	press(KEY_RIGHT)
 	check(game.preview == "default","first arrow previews Origins")
 	press(KEY_RIGHT)
@@ -474,13 +494,6 @@ func run():
 	press(KEY_LEFT)
 	check(game.preview == "default","left skips locked biomes")
 	await process_frame
-	# The next page starts at Forest or Circuit depending on the available width.
-	var next_id := "forest" if game.hud.hits.has("biome_page/forest") else "circuit"
-	var next_page: Rect2 = game.hud.hits.get("biome_page/"+next_id,Rect2())
-	finger(1,next_page.get_center()*game.hud.scale)
-	await process_frame
-	check(game.biome_page_anchor == next_id and game.preview == "default","browse without selecting")
-	check(game.hud.hits.has("biome_page/default") or game.hud.hits.has("biome_page/forest"),"return to first page")
 	for id in ["forest","circuit","reef","glacier","volcano"]:
 		check(not game.hud.hits.has("biome/"+id),"no locked tab for "+id)
 		game.action("biome/"+id)
@@ -666,10 +679,7 @@ func run():
 				game.load_level(3)
 				game.action("home")
 				await process_frame
-				if game.hud.hits.has("biome_page/default"):
-					finger(7,game.hud.hits["biome_page/default"].get_center()*game.hud.scale)
-					await process_frame
-					check(game.preview == "forest","paging back keeps Forest selected")
+				check(game.hud.hits.has("biome/default") and game.hud.hits.has("biome/forest"),"both unlocked biomes visible")
 				var tab: Rect2 = game.hud.hits.get("biome/default",Rect2())
 				finger(7,tab.get_center()*game.hud.scale)
 				game.action("campaign")

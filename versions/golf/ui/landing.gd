@@ -87,9 +87,9 @@ func paint(hud) -> void:
 	if studio:
 		title = Rect2(menu_x-width*.5-7,card_top-101,320,320*WORDMARK.get_height()/WORDMARK.get_width())
 	var sky: ShaderMaterial = hud.sky.material
-	sky.set_shader_parameter("studio",studio)
+	sky.set_shader_parameter("show_mascot",visible)
 	sky.set_shader_parameter("anchor",position / size)
-	sky.set_shader_parameter("extent",Vector2.ONE * art_height / size)
+	sky.set_shader_parameter("extent",Vector2.ONE * (art_height if visible else size.y*.5) / size)
 	hud.draw_texture_rect(WORDMARK,title,false,hud.WHITE)
 	if _loader:
 		# Send the actual Home layout in viewport fractions, independent of device DPI.
@@ -102,14 +102,13 @@ func paint(hud) -> void:
 				title.get_center().y/size.y,title.size.x/size.x,visible and hud.game.profile.values.motion, palette, title.get_center().x / size.x)
 		_loader = null
 	var left := menu_x-width*.5
+	studio_tabs(hud,Rect2(left,card_top,width,46))
 	if studio:
-		studio_tabs(hud,Rect2(left,card_top,width,46))
 		mode_card(hud,Rect2(left,card_top+70,width,94),false)
 		mode_card(hud,Rect2(left,card_top+177,width,86),true)
 		battle_card(hud,Rect2(left,card_top+275,width,76))
 		footer(hud,menu_x,card_top+371,width)
 		return
-	biome_tabs(hud, Rect2(left,card_top,width,46))
 	var gap := 8.0 if compact else 10.0
 	var card_height := 66.0 if compact else 80.0
 	var top := card_top + (54 if compact else 62)
@@ -195,18 +194,13 @@ func mode_card(hud, rect: Rect2, classic: bool) -> void:
 	hud.label(detail,Rect2(x+84,y+46,text_width,26),detail_size,detail_color,false,HORIZONTAL_ALIGNMENT_LEFT)
 	hud.chevron(Vector2(rect.end.x-24,y+43),Vector2.RIGHT,heading_color if selected else hud.soft)
 
-const TILE_SIZE := 22.0
-const TAB_GAP := 6.0
-const LOCK_SIZE := 14.0
-# Two outer insets and two gaps around the name.
-const TAB_CHROME := TILE_SIZE + LOCK_SIZE + 4 * TAB_GAP
-
 # The current biome has a name. The other five use the actual wall textures.
 func studio_tabs(hud, area: Rect2) -> void:
 	var game = hud.game
 	var current: String = game.home_target()
 	var ids: Array = game.CAMPAIGNS.keys()
-	var step := minf(54,(area.size.x-146)/(ids.size()-1))
+	var named := area.size.x >= 318
+	var step := clampf((area.size.x-146)/(ids.size()-1),44,54) if named else area.size.x/ids.size()
 	var active_width := area.size.x-step*(ids.size()-1)
 	var x := area.position.x
 	for id in ids:
@@ -219,9 +213,11 @@ func studio_tabs(hud, area: Rect2) -> void:
 			hud.hits["biome/"+id] = tab
 			if tab.has_point(hud.hover):
 				hud.box(tab.grow(-2),Color(hud.WHITE,.08),12)
-		if active:
+		if active and not named:
+			hud.box(tab.grow(-2),Color(hud.accent_color,.22),12)
+		if active and named:
 			center.x = tab.position.x+20
-			hud.label(tr(game.CAMPAIGNS[id]),Rect2(center.x+23,tab.position.y,active_width-57,area.size.y),
+			hud.label(tr(game.CAMPAIGNS[id]),Rect2(center.x+23,tab.position.y,active_width-49,area.size.y),
 					18,hud.WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
 		var tile := Rect2(center-Vector2(14,14),Vector2(28,28))
 		hud.draw_texture_rect_region(game.board.Marks,tile,game.board._region(Biomes.DATA[id].walls[0]),
@@ -231,78 +227,3 @@ func studio_tabs(hud, area: Rect2) -> void:
 			hud.box(Rect2(center-Vector2(5.5,2),Vector2(11,9)),hud.WHITE,2)
 		elif game.cleared(id) == game.campaigns[id].size():
 			Icons.draw(hud,Icons.CHECK,center,19,hud.WHITE)
-
-func biome_tabs(hud, area: Rect2) -> void:
-	var game = hud.game
-	var ids: Array = game.CAMPAIGNS.keys()
-	# Reserve room for the tile and status even before a campaign is cleared.
-	var minimum := 108.0
-	for name_key in game.CAMPAIGNS.values():
-		minimum = maxf(minimum, TAB_CHROME + hud.bold.get_string_size(tr(name_key),HORIZONTAL_ALIGNMENT_LEFT,-1,12).x)
-	var page := biome_page(area.size.x, minimum, ids.size(), ids.find(game.biome_page_anchor))
-	var first := page.x
-	var capacity := page.y
-	if capacity < ids.size():
-		if first > 0:
-			page_arrow(hud, Rect2(area.position,Vector2(44,46)), Icons.LEFT, ids[first-1])
-		if first + capacity < ids.size():
-			page_arrow(hud, Rect2(area.end-Vector2(44,46),Vector2(44,46)), Icons.RIGHT, ids[first+capacity])
-		area = area.grow_individual(-52,0,-52,0)
-	var step := (area.size.x + 8) / capacity
-	var count := mini(capacity, ids.size()-first)
-	area.position.x += (capacity-count)*step*.5
-	# Use the same type size across pages, including tabs without a status.
-	var font_size := 15
-	for name_key in game.CAMPAIGNS.values():
-		font_size = mini(font_size,hud.fit_label(tr(name_key),step-8-TAB_CHROME,15,true))
-	for i in range(first,first+count):
-		var id: String = ids[i]
-		var style: Dictionary = Biomes.DATA[id]
-		var active: bool = id == game.preview
-		var locked: bool = not game.unlocked(id)
-		var tab := Rect2(area.position+Vector2(step*(i-first),0),Vector2(step-8,area.size.y))
-		if not locked:
-			hud.hits["biome/"+id] = tab
-		var tint: Color = style.snake
-		if active:
-			hud.box(tab.grow(1.5),tint,12)
-		var bg: Color = style.floor if active else hud.panel
-		if locked:
-			bg = bg.lerp(hud.ink,.55)
-		elif tab.has_point(hud.hover):
-			bg = bg.lightened(.09)
-		hud.box(tab,bg,11)
-		var c := tab.get_center()
-		var complete: bool = not locked and game.cleared(id) == game.campaigns[id].size()
-		var title := tr(game.CAMPAIGNS[id])
-		var title_width: float = hud.bold.get_string_size(title,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x
-		var status_width := TAB_GAP + LOCK_SIZE if locked or complete else 0.0
-		title_width = minf(title_width,tab.size.x-TILE_SIZE-3*TAB_GAP-status_width)
-		var left := c.x - (TILE_SIZE + TAB_GAP + title_width + status_width)*.5
-		# Center the visible tile face above its shadow and lift the font baseline slightly.
-		var icon := Rect2(left,c.y-TILE_SIZE*.5+.5,TILE_SIZE,TILE_SIZE)
-		hud.draw_texture_rect_region(game.board.Marks,icon,game.board._region(style.walls[0]),Color(Color.WHITE,.42 if locked else 1.0))
-		var ink: Color = Color(hud.soft,.68) if locked else (tint if active else hud.soft)
-		var label_rect := Rect2(icon.end.x+TAB_GAP,c.y-17,title_width,32)
-		hud.label(title,label_rect,font_size,ink,true,HORIZONTAL_ALIGNMENT_LEFT)
-		var end := Vector2(label_rect.end.x+TAB_GAP+LOCK_SIZE*.5,c.y-.5)
-		if locked:
-			hud.draw_arc(end-Vector2(0,2),5,PI,TAU,16,ink,2,true)
-			hud.box(Rect2(end-Vector2(7,2),Vector2(14,11)),ink,3)
-			hud.draw_circle(end+Vector2(0,3),1.6,bg)
-		elif complete:
-			Icons.draw(hud,Icons.CHECK,end,18,tint)
-
-# Return the first visible index and number of slots. Anchor the page to a biome
-# so resizing keeps it visible without changing the selected campaign.
-static func biome_page(width: float, minimum: float, total: int, selected: int) -> Vector2i:
-	if total * (minimum+8) <= width+8:
-		return Vector2i(0,total)
-	var slots := maxi(1,floori((width-104+8)/(minimum+8)))
-	var index := maxi(0,selected)
-	return Vector2i(index-index%slots,slots)
-
-func page_arrow(hud, rect: Rect2, icon: int, target: String) -> void:
-	hud.hits["biome_page/"+target] = rect
-	hud.box(rect,hud.panel.lightened(.09) if rect.has_point(hud.hover) else hud.panel,11)
-	Icons.draw(hud,icon,rect.get_center(),22,hud.soft)

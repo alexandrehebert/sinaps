@@ -241,8 +241,8 @@ func _draw() -> void:
 		return
 	hits.clear()
 	sky.visible = game.at_home
-	if game.at_home:
-		sky.material.set_shader_parameter("show_mascot",game.menu == "home")
+	if game.at_home and game.menu != "home":
+		sky.material.set_shader_parameter("show_mascot",false)
 	sky.size = bounds
 	landing.visible = game.menu == "home"
 	var overlay: bool = not game.at_home and (game.menu != "" or (

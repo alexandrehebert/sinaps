@@ -617,18 +617,22 @@ def wall_layer(rows, biome):
 
 
 def horizon(rows, biome, variation):
-    """Continue edge walls into six decorative columns and three rows per side."""
+    """Continue edge walls into six decorative cells on each side."""
     strips = ("......", "####..", "...#..", "...#..", ".....#", ".#...#", ".#....",
               ".#..##", "....#.", "##....", ".#.##.", ".#....", "...##.", "...#..", "......")
-    extended = []
-    for y in range(-3, len(rows) + 3):
-        row = rows[max(0, min(y, len(rows)-1))]
-        left = strips[(y + variation) % len(strips)]
-        right = strips[(variation * 3 - y) % len(strips)][::-1]
-        if 0 <= y < len(rows):
-            left = "..####" if row.startswith("#") else left[:5] + "."
-            right = "###..." if row.endswith("#") else "." + right[1:]
-        extended.append(left + row + right)
+    def extend(lines, seed):
+        result = []
+        for i, line in enumerate(lines):
+            left = strips[(i + seed) % len(strips)]
+            right = strips[(seed * 3 - i) % len(strips)][::-1]
+            left = "..####" if line.startswith("#") else left[:5] + "."
+            right = "###..." if line.endswith("#") else "." + right[1:]
+            result.append(left + line + right)
+        return result
+
+    # Extend columns first so each vertical wall meets the edge of the board.
+    columns = extend(["".join(col) for col in zip(*rows)], variation + 4)
+    extended = extend(["".join(row) for row in zip(*columns)], variation - 6)
     w, h = len(extended[0]), len(extended)
     # Match the wall atlas resolution without exceeding a 2048px texture.
     return image(w*72, h*72, '<g transform="scale(.72)">' + wall_layer(extended, biome) + '</g>')

@@ -285,15 +285,18 @@
         for (const layer of [sky,tinted]) layer.animate({opacity:[0,1]},blend);
         move(tinted, destination.y, scale);
       }
-      if (!destination.palette && destination.titleX !== destination.x) {
-        // Match the wide Home key light as the mascot moves to the left.
+      if (!destination.palette) {
+        // Match the Home key light at the final mascot position.
         const light = document.createElement('div');
         const size = destination.height * view.height;
         const x = destination.x * view.width - .10 * size;
         const y = destination.y * view.height - .31 * size;
         light.style.cssText = 'position:absolute;inset:0';
-        light.style.background = `radial-gradient(ellipse ${size}px ${size*1.1}px at ${x}px ${y}px,
+        const floorY = destination.y * view.height + .182 * size;
+        light.style.background = `radial-gradient(ellipse ${size*.65}px ${size*.094}px at ${destination.x*100}% ${floorY}px,
+          #1b1f10, transparent), radial-gradient(ellipse ${size}px ${size*1.1}px at ${x}px ${y}px,
           #4b5437, #383f2b 30%, #272e21 48%, #171d16 72%, #0c100e)`;
+        light.style.backgroundBlendMode = 'screen';
         overlay.prepend(light);
         light.animate({opacity:[0,1]},travel);
       }

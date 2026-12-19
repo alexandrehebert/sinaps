@@ -50,6 +50,10 @@ func check_markers(hint, board, title: String) -> void:
 func run() -> void:
 	var board := Board.new()
 	root.add_child(board)
+	var horizon := preload("res://presentation/horizon.gd").new()
+	root.add_child(horizon)
+	var area := Rect2(Vector2(0,126),VIEW)
+	var screen := Vector2(390,844)
 	var hint := preload("res://ui/objective_hints.gd").new()
 	hint.board = board
 	root.add_child(hint)
@@ -67,11 +71,15 @@ func run() -> void:
 		var fit := Framing.cell_size(VIEW,cells,true,false)
 		board.scale = Vector2.ONE * fit
 		board.position = Framing.origin(VIEW,cells,fit,board)
+		horizon.sync(board,screen,area,true)
+		check(horizon.visible and board.extended, "portrait overview "+level.title)
 		hint.sync(VIEW)
 		check(not hint.visible, "full board "+level.title)
 		board.scale = Vector2.ONE * unit
 		var prev := Framing.origin(VIEW,cells,unit,board)
 		board.position = prev
+		horizon.sync(board,screen,area,true)
+		check(board.extended and is_equal_approx(horizon.shader.get_shader_parameter("unit"), unit), "portrait zoom scenery "+level.title)
 		check_markers(hint,board,level.title)
 		var initial := {
 			"Awakening":["fruit","fruit","fruit"],
@@ -138,6 +146,8 @@ func run() -> void:
 				if level.title == "Two Places" and w.tick >= 16 and w.status == "playing":
 					check(hint.goals.values() == ["exit"], "plate behind gate")
 				prev = pos
+			horizon.sync(board,screen,area,true)
+			check(board.position == prev and horizon.shader.get_shader_parameter("origin") == prev, "scenery tracks camera "+level.title)
 			var head := prev + (Vector2(w.body[0])+Vector2(.5,.5))*unit
 			check(Rect2(Vector2.ZERO,VIEW).grow(-unit*.4).has_point(head),"head visible "+level.title)
 	# Deliberately crowd three types onto the right edge, with optional food.
@@ -194,6 +204,9 @@ func run() -> void:
 		board.position = Framing.origin(VIEW,arena,unit,board)
 		check_markers(hint,board,"Classic follow")
 	check(is_equal_approx(board.position.x+12.5*unit,VIEW.x), "Classic wall margin")
+	horizon.sync(board,screen,area,false)
+	check(not board.extended and not horizon.visible, "Classic follow uses framed terrain")
+	horizon.free()
 	hint.free()
 	board.free()
 	print("Portrait camera — %d errors" % failures)
