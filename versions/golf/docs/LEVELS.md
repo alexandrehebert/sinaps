@@ -6,7 +6,7 @@ Preserve titles when moving puzzles so existing clears follow them. Keep the [pr
 
 Append a dictionary to `DATA` in [the catalog](../levels/catalog.gd). Use a unique title, a short hint and equal-width strings. Each shipped map uses 13 columns and 9 rows. The first character in the first row is cell (0, 0). Coordinates increase right and down. Keep the field order and double quotes used by the catalog so [the composition tool](../art/compose.py) can read it.
 
-Omit `biome` for the slate Origins board. Add `"biome": "forest",` or `"biome": "circuit",` after the title for the other campaigns. Circuit draws `f` as a charge. The biome determines campaign membership. Entries in `CAMPAIGNS` define unlock order. Keep titles unique across campaigns because saved clears and replays use them. All three styles use the same collision and growth rules. See [biome artwork](ART.md#biomes).
+Omit `biome` for the plum Origins board. Add `"biome": "forest",` or `"biome": "circuit",` after the title for the other campaigns. Circuit draws `f` as a charge. The biome determines campaign membership. Entries in `CAMPAIGNS` define unlock order. Keep titles unique across campaigns because saved clears and replays use them. All three styles use the same collision and growth rules. See [biome artwork](ART.md#biomes).
 
 ```gdscript
 {

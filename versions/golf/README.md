@@ -8,7 +8,7 @@ Open **Settings** beside the language on Home or press **P** to change sound, re
 
 Use the mode button at the top of the board or press **M** to switch games. The picker pauses the current attempt. Choosing the current mode resumes play. Switching starts a fresh attempt and remembers your choice on this device.
 
-- **Origins** has a pearl snake and eight slate puzzles. Clear all eight in any order to unlock Forest.
+- **Origins** has a peach snake and eight sunset puzzles with layered sandstone walls. Clear all eight in any order to unlock Forest.
 - **Forest** has a golden snake, berries and mossy stumps. Clear its eight puzzles to unlock Circuit.
 - **Circuit** has an electric mint snake, blue light, etched walls and eight puzzles. Collect the hexagonal charges to grow.
 - **Classic** challenges you to grow as long as possible. Start at 1.00× in Origins, 1.15× in Forest or 1.30× in Circuit. Each pickup adds one segment and 0.02× speed until length 33. Home shows the speed you’ll play at. Watch your length, best length and speed. Avoid the edges and your body. Filling all 120 cells wins. To change the speed, snake, fruit and colors mid-run, use **Pause → Home**, select an unlocked biome and resume Classic. Your length, position and best score carry over.

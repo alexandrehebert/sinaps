@@ -63,9 +63,12 @@ def wall_base(color):
     return box(3, 2, 94, 91, WALL_RADIUS, color)
 
 
-tile = wall_base("#41454e")
-tile += box(3, 2, 94, 81, WALL_RADIUS, "#93979e") + box(3, 6, 94, 81, WALL_RADIUS, "#696f79")
-tile += stroke("M20 14 H44", "#858b95", 4)
+# Curved sandstone layers follow the rounded edge of the Origins blocks.
+tile = wall_base("#75384b")
+tile += box(3, 2, 94, 81, WALL_RADIUS, "#ffb078") + box(3, 6, 94, 81, WALL_RADIUS, "#c96b51")
+tile += fill("M3 42 C33 56 59 23 97 35 V68 Q97 87 78 87 H22 Q3 87 3 68Z", "#b85a50")
+tile += fill("M3 64 C35 73 60 43 97 54 V68 Q97 87 78 87 H22 Q3 87 3 68Z", "#a34b4d")
+tile += stroke("M19 15 Q22 13 27 13 H43", "#ffbf89", 4)
 leaf = fill("M49 29 Q48 7 75 8 Q69 29 49 29", MINT)
 
 
@@ -150,7 +153,7 @@ def lens(color, diamond=False):
 
 def bezel():
     accents = stroke("M50 7 A43 43 0 0 1 80.4 19.6", "#ffffff", 5)
-    accents += stroke("M85.2 25.3 L87.3 28.5 M89 32 L90.4 35.3", "#30353e", 6)
+    accents += stroke("M85.2 25.3 L87.3 28.5 M89 32 L90.4 35.3", "#482744", 6)
     return "".join(f'<g transform="rotate({a} 50 50)">{accents}</g>'
                          for a in (0,120,240))
 
@@ -252,9 +255,9 @@ for name, face, edge in [("ion", "#56eeff", "#1580bc"), ("plasma", "#ff68d9", "#
     marks[name] += fill("M56 23 L32 51 H47 L42 71 L68 42 H53 Z", face)
 
 biomes = {
-    "default": dict(background="#191c22", panel="#2a2f37", soft="#bbc0c8",
-                    snake="#e5e1d8", shade="#aaa79f", rim="#575e69", inset="#22262d", floor="#30353e",
-                    grid="#565e69", walls=["wall"], fruits=["food", *varieties]),
+    "default": dict(background="#23152e", panel="#412443", soft="#e4bed0",
+                    snake="#ffb998", shade="#e66c62", rim="#b96569", inset="#341c39", floor="#482744",
+                    grid="#80506a", walls=["wall"], fruits=["food", *varieties]),
     "forest": dict(background="#081e19", panel="#16372f", soft="#b2cfc0",
                    snake="#ffda78", shade="#df9344", rim="#76a86b", inset="#10352d", floor="#194436",
                    grid="#48745a", walls=["stump", "mossy_stump"],

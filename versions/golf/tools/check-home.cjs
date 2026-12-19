@@ -16,16 +16,16 @@ async function checkPalette(page, biome) {
     const ctx = canvas.getContext("2d")
     ctx.drawImage(img,0,0)
     const pixels = ctx.getImageData(0,0,img.width,img.height).data
-    let cyan=0, gold=0, pearl=0, sage=0, pink=0
+    let cyan=0, gold=0, peach=0, sage=0, pink=0
     for(let i=0;i<pixels.length;i+=4) {
       const r=pixels[i], g=pixels[i+1], b=pixels[i+2]
       if(g>130 && b>130 && Math.min(g,b)-r>40) cyan++
       if(g>150 && g-r>7 && g-b>32) sage++
       if(r>175 && b>140 && r-g>35) pink++
       if(r>180 && g>110 && r-b>60) gold++
-      if(r>185 && Math.max(r,g,b)-Math.min(r,g,b)<20) pearl++
+      if(r>190 && r-g>45 && g-b>10 && g-b<45) peach++
     }
-    return {cyan,gold,pearl,sage,pink}
+    return {cyan,gold,peach,sage,pink}
   },image.toString("base64"))
   console.log(biome, counts)
   if(biome==="neutral") {
@@ -63,7 +63,7 @@ async function run() {
         await checkPalette(page,"neutral")
         await page.keyboard.press("ArrowRight")
         await delay(550)
-        for(const color of ["pearl","gold","cyan"]){
+        for(const color of ["peach","gold","cyan"]){
           await checkPalette(page,color)
           await page.keyboard.press("ArrowRight")
           await delay(550)
@@ -92,7 +92,7 @@ async function run() {
         await page.reload()
         await page.locator("#canvas:not([inert])").waitFor()
         await delay(700)
-        await checkPalette(page,"pearl")
+        await checkPalette(page,"peach")
       }
       await page.close()
     }
