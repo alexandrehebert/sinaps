@@ -11,6 +11,7 @@ WEB = ROOT / "build/web"
 
 # Only inject into local responses. The packaged site stays static.
 RELOAD = b"""<script>
+window.sinapsPreview = true;
 async function checkPreview() {
   try {
     const response = await fetch('index.release.json', {cache: 'no-store'});

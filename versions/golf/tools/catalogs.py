@@ -4,7 +4,8 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-LOADER = ("Game download", "Loading…", "Loading %d%%", "Starting…", "Try again",
+LOADER = ("Install", "Tap Share, then Add to Home Screen.", "Back",
+          "Game download", "Loading…", "Loading %d%%", "Starting…", "Try again",
           "Could not check the latest release.", "Invalid release information.",
           "The update is still publishing. Try again shortly.", "Could not download the game.",
           "Your browser needs %s", "Could not start SINAPS.")

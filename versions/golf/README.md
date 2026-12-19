@@ -15,6 +15,12 @@ Use the mode button at the top of the board or press **M** to switch games. The 
 
 Each campaign remembers its own last puzzle and cleared levels. Previewing a locked biome keeps the current attempt paused. Choose an unlocked biome to play either mode. Starting another campaign replaces the paused run.
 
+## Install and play offline
+
+Open [SINAPS](https://alexandrehebert.github.io/sinaps/) in a regular browser tab. On supported browsers, tap **Install** on Home when the browser offers it, or use its install menu. On iPhone or iPad, open the game in Safari, tap **Share → Add to Home Screen**, enable **Open as Web App** if shown, and tap **Add**. Launch from the new icon.
+
+Stay online for the first launch while the game finishes saving its files. Afterward, offline play works in the same browser or installed app while its site data is available. The browser checks for updates when you launch online. Once an update finishes downloading, close all SINAPS windows and reopen the game to use it. Closing a session ends the current attempt. Saved settings and completed puzzles remain in local storage.
+
 ## Languages
 
 Select the language below the cards on Home, open **Pause → Settings → Language** or press **L**. Automatic follows your device language and falls back to English. Choose English, French, Italian, German, Spanish, Brazilian Portuguese, Polish, Russian, Turkish, Japanese, Korean or Simplified Chinese. See [localization](docs/LOCALIZATION.md) to edit the PO files and check translations.

@@ -8,4 +8,5 @@ mkdir -p build/export
 touch build/.gdignore
 tools/golf --headless --import
 tools/golf --headless --export-release Web "$PWD/build/export/index.html"
+tools/golf --headless --script res://tools/web_icons.gd
 python3 -B tools/package_web.py

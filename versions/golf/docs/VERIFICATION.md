@@ -168,3 +168,9 @@ On Android Chrome and iOS Safari, enter from another page and try the system Bac
 The game owns the screen hierarchy in `app/main.gd`. Browser history connects through `input/web_history.gd`. Godot delegates Android Back to the scene because `application/config/quit_on_go_back` is disabled. The flow suite sends `NOTIFICATION_WM_GO_BACK_REQUEST` to the player scene and checks the paused attempt survives a trip through Home.
 
 The current export preset is Web only. When an Android package is available, check both button and gesture navigation on a device. Only Back at Home should exit. Check that switching apps during a run pauses it, and that switching apps in Settings keeps that screen open. Native iOS relies on the on-screen controls.
+
+## Installed web app
+
+Run `tools/web`, then `node tools/check-pwa.cjs` with Playwright and Chromium. The test uses a temporary regular profile under the Pages subpath, checks Chromium’s manifest and installability diagnostics, simulates a one-use install invitation, clears the HTTP cache, launches and plays offline, and tests both a broken and a complete update. Check the actual browser confirmation and installed launch on Android and desktop Chrome. On iOS Safari, check Share → Add to Home Screen, launch from the icon, and confirm the install control is hidden.
+
+The live-reload preview skips worker registration. For manual offline checks, serve the packaged directory on a separate localhost port with `python3 -m http.server 8149 --bind 127.0.0.1 --directory build/web`. The custom worker caches only the files in the fingerprinted release. The manifest uses the scoped start URL as its default identity. The worker verifies each response against the packaged bytes before installation. Updates wait for open game windows to close. Keep the worker URL stable.

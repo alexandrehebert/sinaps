@@ -59,6 +59,8 @@ jobs:
           site="versions/golf/build/web"
           test -s "$site/index.html"
           test -s "$site/index.release.json"
+          test -s "$site/index.sw.js"
+          test -s "$site"/index.*.webmanifest
           git rev-parse HEAD > "$site/source.txt"
 
       - name: Configure Pages
