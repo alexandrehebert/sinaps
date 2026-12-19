@@ -90,7 +90,7 @@ static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float
 			canvas.draw_circle(eye + Vector2(3,-3)*scale*(1.0-blink), 3.4*scale*(1.0-blink), Color.WHITE, true, -1, true)
 
 
-static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eyes: Eyes, style: Dictionary, blink: float):
+static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eyes: Eyes, style: Dictionary, blink: float, swallow := 0.0, dive := 0.0):
 	var body: Array = world.body
 	var head := center(body[0])
 	var old_head := center(previous.head)
@@ -117,6 +117,9 @@ static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eye
 				size = smoothstep(0.5, 0.82, t)
 		else:
 			face = old_head.lerp(head, t)
+	# A brief stretch and squint follow contact with food.
+	size *= (1.0 + .16*swallow) * (1.0-smoothstep(0.0,.38,dive))
+	blink = maxf(blink,.68*swallow)
 	# Preblend once so overlapping strokes and taper circles cannot deepen the shadow.
 	var shadow: Color = style.floor.blend(Biomes.SHADOW)
 	if size > 0.01 and eyes != Eyes.HIDDEN:
@@ -125,7 +128,9 @@ static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eye
 		_face(canvas, face, direction, size, eyes, style, blink)
 		return
 	var strip := PackedVector2Array([head if crossing else face])
-	for i in range(1, body.size()):
+	# Pull the tail along the occupied route, retaining each portal break.
+	var remaining := (body.size()-1)*(1.0-dive)
+	for i in range(1, ceili(remaining)+1):
 		if world.breaks.has(i-1):
 			_body(canvas, strip, false, style, shadow)
 			var mouth := center(world.breaks[i-1])
@@ -133,9 +138,11 @@ static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eye
 				mouth = face
 			strip = PackedVector2Array([mouth])
 		var pos := center(body[i])
+		if i > remaining:
+			pos = strip[-1].lerp(pos,remaining-i+1)
 		if strip[-1].distance_squared_to(pos) > 0.01:
 			strip.append(pos)
-	var tail_width := 1.0
+	var tail_width := smoothstep(0.0,.8,remaining)
 	if moving and previous.tail != body[-1]:
 		var last := center(previous.tail)
 		if previous.tail_mouth != null:

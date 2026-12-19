@@ -52,8 +52,8 @@
     #install-help p { font-size: 16px; line-height: 1.5 }
     #install-help button { width: 100%; font-weight: 600 }
     @media (prefers-reduced-motion: no-preference) {
-      progress::-webkit-progress-value { transition: width .15s linear }
-      .mascot { animation: breathe 2.4s ease-in-out infinite alternate }
+      progress::-webkit-progress-value { transition: width .12s ease-out }
+      .mascot { animation: breathe 2s ease-in-out infinite alternate }
       @keyframes breathe { to { transform: translateY(-5px) } }
     }
   </style>
@@ -246,7 +246,7 @@
       if (!overlay.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const mark = overlay.querySelector('.mark');
       if (!destination?.motion || !mark.width || mark.hidden) {
-        await overlay.animate({opacity:[1,0]}, {duration:150,fill:'forwards'}).finished;
+        await overlay.animate({opacity:[1,0]}, {duration:120,fill:'forwards'}).finished;
         return;
       }
 
@@ -303,7 +303,7 @@
       move(mark, destination.y, scale);
       move(title, destination.titleY, destination.titleWidth * view.width / title.getBoundingClientRect().width, destination.titleX);
       for (const element of [bar, notice]) {
-        element.animate({opacity:[1,0]}, {duration:150,fill:'forwards'});
+        element.animate({opacity:[1,0]}, {duration:120,fill:'forwards'});
       }
       // Crossfade only once the two silhouettes line up.
       const fade = overlay.animate({opacity:[1,0]}, {delay:490,duration:180,fill:'forwards'});

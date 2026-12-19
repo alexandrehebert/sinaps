@@ -1,5 +1,6 @@
 extends Node2D
 
+const Motion = preload("res://presentation/motion.gd")
 const Languages = preload("res://localization/languages.gd")
 const Classic = preload("res://levels/classic.gd")
 const Session = preload("res://app/session.gd")
@@ -7,7 +8,7 @@ const Framing = preload("res://presentation/framing.gd")
 const Steering = preload("res://input/steering.gd")
 const Catalog = preload("res://levels/catalog.gd")
 const CAMPAIGNS = Catalog.CAMPAIGNS
-const ZOOM_TIME := 0.32
+const ZOOM_TIME := Motion.ZOOM
 var campaigns := {}
 var campaign := "default"
 var preview := "":
@@ -128,15 +129,21 @@ func start_classic() -> void:
 	_start(Classic.arena(randi()))
 
 func restart() -> void:
+	var quick: bool = session.world.status == "lost"
 	if session.world.classic:
 		start_classic()
 	else:
 		load_level(index)
+	if quick and briefing and tips.is_empty():
+		set_briefing(false)
+		refresh()
 
 func _start(definition: Dictionary, custom := false) -> void:
 	cues.silence()
 	finished = false
 	meter.reset()
+	if hud.result.elapsed > 0:
+		hud.motion.finish(hud)
 	hud.result.elapsed = 0.0
 	at_home = false
 	window_area.show()
@@ -225,17 +232,18 @@ func advance_briefing() -> void:
 		hud.queue_redraw()
 		return
 	set_briefing(false)
-	if not session.started and profile.values.motion:
+	if not session.started and motion_enabled():
 		zoom_from = board.transform
 		zoom_elapsed = 0.0
 	refresh()
 
 func _process(delta: float) -> void:
+	hud.advance_toggles(delta)
 	if at_home:
 		refresh()
 		return
 	zoom_elapsed = minf(zoom_elapsed + delta, ZOOM_TIME)
-	if briefing and not tips.is_empty() and menu.is_empty() and profile.values.motion:
+	if briefing and not tips.is_empty() and menu.is_empty() and motion_enabled():
 		hud.queue_redraw()
 	if steering.advance_feedback(delta):
 		hud.queue_redraw()
@@ -243,7 +251,7 @@ func _process(delta: float) -> void:
 		meter.frame()
 	if session.advance(delta):
 		after_step()
-	refresh()
+	refresh(delta)
 	hud.result.advance(hud,delta)
 	hud.update_grip(delta)
 
@@ -268,7 +276,10 @@ func after_step() -> void:
 			if not testing:
 				profile.save()
 
-func refresh() -> void:
+func motion_enabled() -> bool:
+	return profile.values.motion and not hud.landing.prefers_reduced_motion()
+
+func refresh(delta := 0.0) -> void:
 	var view := get_viewport_rect().size
 	if view != last_view:
 		if last_view != Vector2.ZERO:
@@ -282,10 +293,11 @@ func refresh() -> void:
 	if at_home:
 		return
 	board.colorblind = profile.values.colorblind
-	board.sync(session.world,session.fraction(),not profile.values.motion,campaign)
+	var animate := motion_enabled()
+	board.sync(session.world,session.fraction(),not animate,campaign,delta if menu.is_empty() else 0.0)
 	var cells := Vector2(session.world.width,session.world.height)
 	var classic: bool = session.world.classic
-	var follow: bool = profile.values.classic_follow if classic else profile.values.motion
+	var follow: bool = profile.values.classic_follow if classic else animate
 	if briefing and not session.started:
 		follow = false
 	var unit := Framing.cell_size(window_area.size, cells, hud.portrait, follow, classic)
@@ -300,14 +312,14 @@ func refresh() -> void:
 		board.position.y += clampf(offset*.67,0.0,maxf(0.0,spare))
 	# Blend toward the live follow camera so steering works throughout the zoom.
 	if zoom_elapsed < ZOOM_TIME:
-		if not follow or not profile.values.motion or unit <= zoom_from.get_scale().x:
+		if not follow or not animate or unit <= zoom_from.get_scale().x:
 			zoom_elapsed = ZOOM_TIME
 		else:
 			var weight := smoothstep(0.0, ZOOM_TIME, zoom_elapsed)
 			board.transform = zoom_from.interpolate_with(board.transform, weight)
 	horizon.sync(board,view,window_area.get_global_rect(),not (classic and follow))
 	objective_hints.sync(window_area.size)
-	hud.minimap.sync(follow)
+	hud.minimap.sync(follow,delta)
 	inspector.transform = board.transform
 	if developer:
 		inspector.queue_redraw()

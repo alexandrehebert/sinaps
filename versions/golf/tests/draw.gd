@@ -11,6 +11,11 @@ func _initialize() -> void:
 func run() -> void:
 	var board = preload("res://presentation/board.gd").new()
 	root.add_child(board)
+	var motion = preload("res://presentation/motion.gd")
+	if motion.fade(1.0) != 0.0 or motion.settle(0.0) != 0.0 or motion.settle(1.0) != 1.0:
+		printerr("FAIL motion endpoints")
+		quit(1)
+		return
 	var channel = World.new({"rows":["Hbd..","..r.E"],"dir":Vector2i.RIGHT})
 	board.sync(channel,1,false)
 	channel.step()
@@ -24,6 +29,26 @@ func run() -> void:
 		printerr("FAIL stone settles at channel exit")
 		quit(1)
 		return
+	for glyph in ["f","k"]:
+		var item = World.new({"rows":["ooH"+glyph+".E"],"dir":Vector2i.RIGHT})
+		board.sync(item,1,false)
+		item.step()
+		board.sync(item,.18,false)
+		if board.pickup < 0 or board.collected:
+			printerr("FAIL pickup before contact ",glyph)
+			quit(1)
+			return
+		for fraction in [.50,.72,1.0]:
+			board.sync(item,fraction,false)
+		if board.effects.size() != 1 or board.effects[0].type != ("eat" if glyph == "f" else "key"):
+			printerr("FAIL single pickup burst ",glyph)
+			quit(1)
+			return
+		board.sync(item,1,true)
+		if board.pickup >= 0 or not board.effects.is_empty():
+			printerr("FAIL reduced pickup ",glyph)
+			quit(1)
+			return
 	# Check the same mask used by the pool shader, including edge cells and holes.
 	var pool = World.new({"rows":["LL.L","H.LE"],"dir":Vector2i.RIGHT})
 	board.sync(pool,1,false)
@@ -297,5 +322,9 @@ func run() -> void:
 			printerr("FAIL draw route ",level.rows)
 			quit(1)
 			return
+		for progress in [.1,.45,.95,1.0]:
+			board.dive = progress
+			board.queue_redraw()
+			await process_frame
 	print("Board interpolation — %d samples" % samples)
 	quit()

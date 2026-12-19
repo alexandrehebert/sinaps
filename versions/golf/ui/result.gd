@@ -1,7 +1,8 @@
 extends RefCounted
 ## Keep the last move visible before presenting either result.
+const Motion = preload("res://presentation/motion.gd")
 const Icons = preload("res://ui/icons/icons.gd")
-const DELAY := .45
+const DELAY := Motion.RESULT
 var elapsed := 0.0
 
 func advance(hud, delta: float) -> void:
@@ -13,7 +14,11 @@ func advance(hud, delta: float) -> void:
 	if game.board.t < stop:
 		return
 	elapsed = minf(DELAY,elapsed + delta)
+	if status == "won" and not game.session.world.classic and not game.board.reduced:
+		game.board.dive = smoothstep(0.0,DELAY*.92,elapsed)
 	if elapsed >= DELAY:
+		if game.menu.is_empty():
+			hud.motion.start(hud,"","result")
 		hud.queue_redraw()
 
 func explanation(hud, reason: String) -> String:

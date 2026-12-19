@@ -1,6 +1,7 @@
 extends Sprite2D
 ## The mascot is behind the HUD. Cards share its font, hit areas and colors.
 
+const Motion = preload("res://presentation/motion.gd")
 const Icons = preload("res://ui/icons/icons.gd")
 const Biomes = preload("res://presentation/biomes.gd")
 const WORDMARK := preload("res://ui/brand/wordmark.svg")
@@ -37,7 +38,7 @@ func prefers_reduced_motion() -> bool:
 	return _reduced_motion != null and _reduced_motion.matches
 
 func _process(delta: float) -> void:
-	if not visible or not get_parent().game.profile.values.motion or prefers_reduced_motion():
+	if not visible or not get_parent().game.motion_enabled():
 		if _idle_time > 0.0:
 			_idle_time = 0.0
 			material.set_shader_parameter("pose",Vector4.ZERO)
@@ -47,10 +48,10 @@ func _process(delta: float) -> void:
 	var t := _idle_time - .8
 	if t <= 0.0:
 		return
-	var phase := TAU * fmod(t, 8.0) / 8.0
+	var phase := TAU * fmod(t, Motion.BREATH*2) / (Motion.BREATH*2)
 	var breath := sin(phase * 2.0)
 	var sway := sin(phase)
-	var blink := 1.0 - smoothstep(.025,.135,abs(fmod(t,4.0)-1.9))
+	var blink := Motion.blink(t,Motion.BREATH,1.9)
 	var pose := Vector4(12.0*sway, -8.0*breath, .045*sway, blink)
 	material.set_shader_parameter("pose",pose*smoothstep(0.0,.6,t))
 
@@ -83,7 +84,7 @@ func _preview(hud) -> void:
 	var next := PALETTES.find(hud.game.preview)
 	if next == 0:
 		_neutral_tab = hud.game.home_target()
-	var animate: bool = hud.game.profile.values.motion and not prefers_reduced_motion() and not _weights.is_empty()
+	var animate: bool = hud.game.motion_enabled() and not _weights.is_empty()
 	if next == _target and (animate or _weights[next] == 1.0):
 		return
 	_target = next
@@ -95,7 +96,7 @@ func _preview(hud) -> void:
 		blend.call(1.0)
 		return
 	_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_fade.tween_method(blend, 0.0, 1.0, 0.24)
+	_fade.tween_method(blend, 0.0, 1.0, Motion.PAGE)
 
 func paint(hud) -> void:
 	var game = hud.game
@@ -145,8 +146,7 @@ func paint(hud) -> void:
 			palette = JSON.stringify({"id": game.preview, "background": style.background.to_html(false),
 					"shade": style.shade.to_html(false), "snake": style.snake.to_html(false)})
 		_loader.ready(position.x/size.x,position.y/size.y,art_height/size.y,
-				title.get_center().y/size.y,title.size.x/size.x,visible and hud.game.profile.values.motion, palette, title.get_center().x / size.x)
-		_reduced_motion = JavaScriptBridge.get_interface("window").matchMedia("(prefers-reduced-motion: reduce)")
+				title.get_center().y/size.y,title.size.x/size.x,visible and game.motion_enabled(), palette, title.get_center().x / size.x)
 		_loader = null
 	var left := menu_x-width*.5
 	studio_tabs(hud,Rect2(left,card_top,width,46))

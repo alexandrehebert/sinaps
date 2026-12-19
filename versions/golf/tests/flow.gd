@@ -178,6 +178,7 @@ func check_modes() -> void:
 	press(KEY_ENTER)
 	check(game.session.world.classic and game.session.world.body.size() == 3,"restart Classic")
 	check(game.profile.values.best_length >= 4,"keep best length")
+	check(not game.briefing and not game.session.paused and not game.session.started,"Classic quick retry waits for input")
 	var small = game.Classic.arena(17)
 	small.rows = ["ooHf."]
 	game.load_level(game.index,small)
@@ -500,6 +501,14 @@ func check_ready_zoom() -> void:
 		scene.action("pause")
 		scene.refresh()
 		check(not map.visible, mode+" hides minimap while paused")
+		var frozen: float = scene.board.clock
+		scene._process(.05)
+		scene.refresh()
+		check(scene.board.clock == frozen,mode+" pause holds animation time")
+		scene.action("close")
+		scene._process(.05)
+		scene.refresh()
+		check(is_equal_approx(scene.board.clock,frozen+.05),mode+" refresh cannot double advance")
 		scene.action("home")
 	scene._select_campaign("forest")
 	scene.load_level(5)
@@ -540,6 +549,23 @@ func check_ready_zoom() -> void:
 	scene.action("classic_follow")
 	scene.refresh()
 	check(not scene.hud.minimap.visible, "Full map hides minimap")
+	scene.profile.values.motion = true
+	scene.load_level(0)
+	scene.advance_briefing()
+	scene.session.steer(Vector2i.UP)
+	for frame in 20:
+		scene._process(.08)
+	await process_frame
+	check(scene.session.world.status == "lost" and scene.hud.hits.has("continue"),"touch retry available")
+	if scene.hud.hits.has("continue"):
+		scene.pointer(2,scene.hud.hits["continue"].get_center()*scene.hud.scale,true)
+		scene.pointer(2,Vector2.ZERO,false)
+		scene._process(.08)
+		check(not scene.briefing and not scene.session.paused and scene.session.world.tick == 0,"touch retry skips Ready")
+		check(scene.board.effects.is_empty() and scene.board.dive == 0,"retry clears terminal animation")
+		scene.key(KEY_RIGHT)
+		scene._process(.02)
+		check(scene.session.world.tick == 1,"first direction starts retry immediately")
 	phone.free()
 
 func run():
@@ -785,6 +811,7 @@ func run():
 			for delay in 5:
 				game._process(.1)
 			check(game.hud.result.elapsed == game.hud.result.DELAY,"win overlay ready")
+			check(game.board.dive == (1.0 if motion else 0.0),"exit dive respects motion "+level.title)
 			game.action("levels")
 			game.action("close")
 			check(game.menu.is_empty() and game.session.world.status=="won","back to win overlay")

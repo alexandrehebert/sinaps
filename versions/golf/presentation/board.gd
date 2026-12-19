@@ -2,6 +2,7 @@ extends Node2D
 ## The parent positions this board in cells. The drawing plane matches the
 ## populated vector designs, including the 100-unit square of each glyph.
 
+const Motion = preload("res://presentation/motion.gd")
 const Snake = preload("res://presentation/snake.gd")
 const Marks = preload("res://presentation/marks.svg")
 const Biomes = preload("res://presentation/biomes.gd")
@@ -27,6 +28,9 @@ var colorblind := false
 var clock := 0.0
 var effects: Array[Dictionary] = []
 var pending_win := false
+var dive := 0.0
+var pickup := -1
+var collected := false
 var pending_contact := false
 var contact_fraction := 1.0
 var contact_point := Vector2.ZERO
@@ -89,7 +93,7 @@ func _assign_fruit(state) -> void:
 	_next_fruit[rotation] = index % fruits.size()
 
 
-func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
+func sync(state, fraction: float, low_motion: bool, classic_biome := "default", delta := 0.0):
 	reduced = low_motion
 	var fresh: bool = state != world
 	var id: String = classic_biome if state.classic else state.level.get("biome", "default")
@@ -100,6 +104,7 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 		_assign_fruit(state)
 		terrain.queue_redraw()
 	if fresh:
+		dive = 0.0
 		world = state
 		_build_pools(state)
 		pending_contact = false
@@ -108,10 +113,21 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 		effects.clear()
 		clock = 0
 	if reduced:
+		dive = 0.0
+		pickup = -1
 		pending_contact = false
 		effects.clear()
 		pending_win = false
 	if fresh or state.tick != snapshot.tick:
+		collected = false
+		# Capture the consumed sprite before Classic assigns the next fruit.
+		pickup = -1
+		if not fresh and not reduced:
+			for event in state.events:
+				if event.type == "eat":
+					pickup = fruit_marks.get(event.cell,Biomes.SHRINK)
+				elif event.type == "key":
+					pickup = KEY
 		if state.classic and not fresh and state.events.any(func(e): return e.type == "eat"):
 			_assign_fruit(state)
 		var body: Array = state.body
@@ -122,6 +138,7 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 			"handles": state.handles.duplicate(), "body": body.duplicate(), "breaks": state.breaks,
 			"rocks": state.boulders.duplicate(), "open": state.door_open,
 			"pressed": state.plates.keys().filter(state.pressed),
+			"latched": state.switches.keys().filter(state.pressed),
 		}
 		if fresh or previous.tick + 1 != state.tick:
 			previous = snapshot
@@ -140,8 +157,13 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 				if e.type == "win":
 					pending_win = true
 					continue
+				if e.type in ["key","eat"]:
+					continue
 				effects.append({"type": e.type, "pos": Snake.center(e.cell), "start": clock})
 	t = clampf(fraction, 0, contact_fraction)
+	if pickup >= 0 and not collected and t >= .45:
+		collected = true
+		effects.append({"type":"key" if pickup == KEY else "eat","pos":Snake.center(snapshot.head),"start":clock})
 	# Keep the molten surface under the moving stone until it lands.
 	if state.basalt.size() != _cooled and (reduced or t >= .65 or state.cooling == state.ABSENT):
 		_build_pools(state)
@@ -152,10 +174,10 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 		effects.append({"type":"win", "pos":Snake.center(state.body.front()), "start":clock})
 		pending_win = false
 	if not reduced:
-		clock += get_process_delta_time()
+		clock += delta
 	if pools.visible:
 		molten.set_shader_parameter("seconds", 0.0 if reduced else clock)
-	while not effects.is_empty() and clock - effects.front().start > 0.65:
+	while not effects.is_empty() and clock - effects.front().start >= Motion.EFFECT:
 		effects.pop_front()
 	queue_redraw()
 
@@ -318,7 +340,7 @@ func seated_fraction(cell: Vector2i) -> float:
 func blink_amount(time: float) -> float:
 	if reduced:
 		return 0.0
-	return 1.0 - smoothstep(.025,.12,abs(fmod(time,4.8)-4.67))
+	return Motion.blink(time,4.8,4.67)
 
 
 func eye_state() -> Snake.Eyes:
@@ -397,7 +419,7 @@ func _current_stream(cell: Vector2i, time: float) -> void:
 	for side in [1, -1]:
 		var lead: bool = side == 1
 		var spacing := 103.0 if lead else 137.0
-		var speed := 52.0 if lead else 41.0
+		var speed := spacing/(2.0 if lead else 3.2)
 		var lane: Vector2 = start + axis.orthogonal() * (33.0 * side)
 		var distance := fposmod(time*speed + seed*side, spacing)
 		while distance < span:
@@ -422,7 +444,7 @@ func _devices(time: float) -> void:
 		for p in world.flows:
 			_current_stream(p,time)
 	for p in world.berries:
-		_mark(Biomes.SHRINK, Snake.center(p), 100 + 4*sin(3*time))
+		_mark(Biomes.SHRINK, Snake.center(p), 100 + 4*sin(TAU*time/Motion.FLOAT))
 	for p in world.timer_pads:
 		_mark(Biomes.TIMER, Snake.center(p))
 	for p in world.emitters:
@@ -465,7 +487,7 @@ func _devices(time: float) -> void:
 		var pos := Snake.center(pivot)
 		var arm := Vector2(world.handles[pivot] - pivot)
 		if not reduced:
-			arm = Vector2(previous.handles[pivot] - pivot).slerp(arm,t)
+			arm = Vector2(previous.handles[pivot] - pivot).slerp(arm,smoothstep(.04,.84,t))
 		var end := pos + arm * 100
 		draw_line(pos, end, INK, 29, true)
 		draw_line(pos, end, GOLDEN, 14, true)
@@ -516,6 +538,47 @@ func _rockfalls() -> void:
 			_mark(Biomes.ROLLER, Snake.center(source)+Vector2.DOWN*y*100, 100, y*1.8, Color(Color.WHITE,alpha))
 
 
+func _pickup() -> float:
+	if pickup < 0 or reduced:
+		return 0.0
+	var pull := smoothstep(.08,.58,t)
+	if pull < 1:
+		var pos := Snake.center(snapshot.head).lerp(Snake.center(previous.head),pull*.22)
+		var tilt := -.48*pull if pickup == KEY else .24*pull
+		var bob := 4*sin(TAU*clock/Motion.FLOAT)
+		if pickup == KEY:
+			pos.y += bob*(1-pull)
+		var extent := 100.0 if pickup == KEY else 100.0+bob
+		_mark(pickup,pos,extent*(1.0-pull)+12*sin(PI*pull),tilt)
+	if pickup == KEY or world.status == "lost":
+		return 0.0
+	return smoothstep(.32,.61,t)*(1.0-smoothstep(.61,1.0,t))
+
+
+func _gate(pos: Vector2, axis: Vector2, open: float, pending: bool) -> void:
+	var vertical := axis == Vector2.DOWN
+	var glyph := GATE_VERTICAL if vertical else GATE
+	if open <= 0:
+		_mark(glyph,pos)
+		return
+	for side in [-1,1]:
+		var rail: Vector2 = pos + axis.orthogonal() * (42 * side)
+		draw_line(rail-axis*36*open,rail+axis*36*open,GOLDEN if pending else MINT,Biomes.RIM,true)
+		if open >= 1:
+			continue
+		# Slide each half under the frame, clipping to its original tile.
+		var across := axis.orthogonal().abs()
+		var size := axis.abs()*100 + across*50*(1-open)
+		var src := _region(glyph)
+		var shift: Vector2 = across*(50*open*side)
+		var corner := pos-Vector2.ONE*50
+		if side > 0:
+			corner += across*(100-size.dot(across))
+		src.position += corner-pos+Vector2.ONE*50-shift
+		src.size = size
+		draw_texture_rect_region(Marks,Rect2(corner,size),src)
+
+
 func _draw():
 	if not world:
 		return
@@ -539,22 +602,23 @@ func _draw():
 		if depth > 0.0:
 			_mark(PRESSED, pos, 100.0, 0.0, Color(Color.WHITE, depth))
 	for p in world.switches:
-		_mark(LATCHED if world.pressed(p) else SWITCH, Snake.center(p))
-		if colorblind and world.pressed(p):
+		var latched: bool = world.pressed(p)
+		var press := 1.0 if latched else 0.0
+		if latched and not reduced and p not in previous.latched:
+			press = smoothstep(.12,.68,t)
+		if press < 1:
+			_mark(SWITCH,Snake.center(p),100-14*press)
+		if press > 0:
+			_mark(LATCHED,Snake.center(p),86+14*press,0,Color(Color.WHITE,press))
+		if colorblind and press >= .5:
 			_check_mark(Snake.center(p) + Vector2(0,-3), 31)
 	for p in world.doors:
 		var pos := Snake.center(p)
 		var pending: bool = not world.door_open and world.body.has(p)
 		var open: float = 1.0 if world.door_open or pending else 0.0
 		if not reduced and world.door_open != previous.open and not pending:
-			open = lerpf(1 - open, open, smoothstep(0, 0.65, t))
-		var axis := gate_axis(p)
-		if open > 0:
-			for side in [-1, 1]:
-				var rail: Vector2 = pos + axis.orthogonal() * (42 * side)
-				draw_line(rail - axis * 36, rail + axis * 36, GOLDEN if pending else MINT, Biomes.RIM, true)
-		if open < 1:
-			_mark(GATE_VERTICAL if axis == Vector2.DOWN else GATE, pos, 100 * (1-open))
+			open = lerpf(1 - open, open, smoothstep(.06, .82, t))
+		_gate(pos,gate_axis(p),open,pending)
 	for p in world.traps:
 		var phase: String = world.trap_phase()
 		var glyph: int = {"safe": SAFE, "warning": WARNING, "active": ACTIVE, "disabled": Biomes.DISABLED}[phase]
@@ -576,13 +640,24 @@ func _draw():
 		if seated > 0.0:
 			_mark(Biomes.SEATED, pos, 100.0, 0.0, Color(Color.WHITE, seated))
 	for p in world.food:
-		_mark(fruit_marks[p], Snake.center(p), 100 + 4*sin(3*time))
+		_mark(fruit_marks[p], Snake.center(p), 100 + 4*sin(TAU*time/Motion.FLOAT))
 	for p in world.keys:
-		_mark(KEY, Snake.center(p) + Vector2(0, 4*sin(3*time)))
+		_mark(KEY, Snake.center(p) + Vector2(0, 4*sin(TAU*time/Motion.FLOAT)))
 	if not world.classic:
 		var exit_mark: int = EXIT_MARKS[world.level.get("exit_dir", Vector2i.RIGHT)] if world.exit_open() else LOCK
-		_mark(exit_mark, Snake.center(world.exit_cell))
-	Snake.paint(self, world, previous, t, eye_state(), biome, blink_amount(clock))
+		var exit_pos := Snake.center(world.exit_cell)
+		if pickup == KEY and world.exit_open() and t < .94:
+			var unlock := smoothstep(.45,.94,t)
+			_mark(LOCK,exit_pos,100*(1-unlock),-.38*unlock)
+			if unlock > 0:
+				_mark(exit_mark,exit_pos,100*unlock)
+		else:
+			_mark(exit_mark,exit_pos)
+		if dive > 0 and dive < 1:
+			draw_circle(exit_pos,42*sin(PI*dive),Color(biome.snake,.36),true,-1,true)
+			draw_arc(exit_pos,44+10*sin(PI*dive),0,TAU,48,Color(biome.snake,sin(PI*dive)),5,true)
+	var swallow := _pickup()
+	Snake.paint(self, world, previous, t, eye_state(), biome, blink_amount(clock),swallow,dive)
 	# A tail or seated stone covers the plate, so mark its exposed corner last.
 	if colorblind:
 		for p in world.plates:
@@ -591,7 +666,8 @@ func _draw():
 	_rockfalls()
 	if world.remaining > 0:
 		for p in world.doors:
-			if not world.body.has(p) and world.door_open:
+			# The pad already shows the time. Reveal the second count as the panels part.
+			if not world.body.has(p) and world.door_open and (reduced or previous.open or t >= .44):
 				_countdown(p,world.remaining,DANGER if world.remaining <= 2 else MINT,true)
 		for p in world.timer_pads:
 			if not world.body.has(p):
@@ -605,45 +681,63 @@ func _draw():
 	for fx in effects:
 		if fx.type == "spikes" and snapshot.trap_phase != "active":
 			continue
-		_effect(fx.type, fx.pos, (clock - fx.start) / 0.65)
+		var lifetime := Motion.RESULT if fx.type in ["loss","win"] else Motion.EFFECT
+		var phase: float = (clock-fx.start)/lifetime
+		if phase < 1.0:
+			_effect(fx.type,fx.pos,phase)
 	if world.status == "lost" and t >= contact_fraction:
 		var hit := impact_position()
+		draw_circle(hit, 43, INK, false, 12, true)
 		draw_circle(hit, 43, DANGER, false, 7, true)
 		for sign_y in [-1, 1]:
 			var d := Vector2(14, sign_y*14)
+			draw_line(hit - d, hit + d, INK, 12, true)
 			draw_line(hit - d, hit + d, DANGER, 7, true)
 
 
 func _effect(kind: String, pos: Vector2, phase: float):
+	if kind == "loss":
+		# Brackets converge on the precise contact, including tail impacts.
+		var ease := Motion.settle(phase*2.0)
+		for i in 4:
+			var dir := Vector2.from_angle(PI*.25+i*PI*.5)
+			var tip := pos+dir*lerpf(93,52,ease)
+			var arm := dir.orthogonal()*11
+			var color := Color(DANGER,1.0-smoothstep(.48,1.0,phase))
+			draw_polyline(PackedVector2Array([tip+dir*13-arm,tip,tip+dir*13+arm]),color,5,true)
+		return
 	if kind == "cool":
 		# Float the steam above the crossing, leaving the next move visible.
-		var u := clampf((phase-.25)/.75,0,1)
+		var u := smoothstep(.25,1.0,phase)
 		if u > 0:
 			for i in 3:
 				var offset := Vector2((i-1)*(16+u*12),-u*68-12*(i%2))
 				draw_circle(pos+offset, 9+u*16, Color(Color("ffecdd"),.72*(1-u)),true,-1,true)
 			for i in 6:
 				var spark := Vector2.from_angle(TAU*i/6.0+.3)*(24+u*43)
-				draw_circle(pos+spark, 5*(1-u), GOLDEN,true,-1,true)
+				draw_circle(pos+spark,5*(1-u),Color(GOLDEN,Motion.fade(u)),true,-1,true)
 		return
 	var tint := MINT
 	match kind:
 		"eat": tint = GOLDEN
 		"key": tint = Biomes.KEY_COLOR
 		"switch", "plate", "door": tint = LILAC
-		"spikes", "loss", "collapse": tint = DANGER
+		"spikes", "collapse": tint = DANGER
 		"portal": tint = Color("73dbff")
-	var radius := 25 + 47 * phase
+	var opacity := Motion.fade(phase)
+	var travel := Motion.settle(phase)
+	var radius := 25 + 47 * travel
 	if kind == "spikes":
 		# Start outside the countdown dots so the red pulse cannot hide them.
-		radius = 46 + 26 * phase
+		radius = 46 + 26 * travel
 	elif kind == "win":
-		radius = phase * Vector2(world.width, world.height).length() * 100
-	draw_circle(pos, radius, Color(tint, 1.0-phase), false, 5, true)
-	if kind in ["eat", "push", "loss", "win"]:
+		tint = biome.snake
+		radius = 30+120*smoothstep(.12,.75,phase)
+	draw_circle(pos, radius, Color(tint,opacity), false, 5, true)
+	if kind in ["eat", "push", "key", "win"]:
 		for i in 8:
-			var dest := pos + Vector2.from_angle(TAU*i/8 + phase) * (24 + 64 * phase)
-			draw_circle(dest, 5 * (1-phase), tint)
+			var dest := pos + Vector2.from_angle(TAU*i/8 + phase) * (24 + 64 * travel)
+			draw_circle(dest,5*(1-phase),Color(tint,opacity),true,-1,true)
 	if kind == "shield":
 		for p in world.traps:
 			_pulse(pos, Snake.center(p), phase, tint)
@@ -655,5 +749,5 @@ func _effect(kind: String, pos: Vector2, phase: float):
 
 
 func _pulse(a: Vector2, b: Vector2, phase: float, tint: Color):
-	draw_dashed_line(a, b, Color(tint, 0.4*(1-phase)), 3, 12)
-	draw_circle(a.lerp(b, phase), 8, tint)
+	draw_dashed_line(a, b, Color(tint,.4*Motion.fade(phase)), 3, 12)
+	draw_circle(a.lerp(b,smoothstep(0,.88,phase)),8,Color(tint,1.0-smoothstep(.78,1.0,phase)),true,-1,true)

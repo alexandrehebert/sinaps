@@ -1,5 +1,6 @@
 extends Node2D
 ## Passive overlay pinned to the playfield, outside the steering UI.
+const Motion = preload("res://presentation/motion.gd")
 const PAD := 8.0
 var lens := StyleBoxFlat.new()
 var head := Vector2.ZERO
@@ -17,7 +18,7 @@ func _init() -> void:
 	lens.set_border_width_all(1)
 	hide()
 
-func sync(follow: bool) -> void:
+func sync(follow: bool, delta: float) -> void:
 	var hud = get_parent()
 	var game = hud.game
 	var board = game.board
@@ -25,6 +26,7 @@ func sync(follow: bool) -> void:
 	var cells := Vector2(w.width,w.height)
 	var view: Vector2 = game.window_area.size / board.scale
 	# Use the span, independent of edge padding as the camera moves.
+	var was_visible := visible
 	visible = follow and not game.briefing and game.menu.is_empty() and w.status == "playing" \
 			and (cells.x > view.x or cells.y > view.y)
 	if not visible:
@@ -54,15 +56,20 @@ func sync(follow: bool) -> void:
 	var panel := Rect2(position,cells*unit).grow(PAD)
 	var cell_size: float = board.scale.x/hud.scale.x
 	var player: Vector2 = area.position + (board.transform * head)/hud.scale
-	self_modulate.a = lerpf(.10,1.0,clearance(panel,player,cell_size))
+	var opacity := lerpf(.10,1.0,clearance(panel,player,cell_size))
 	for cell in game.objective_hints.goals:
 		var point: Vector2 = area.position + (board.transform * (Vector2(cell)+Vector2.ONE*.5))/hud.scale
 		if area.has_point(point):
-			self_modulate.a = minf(self_modulate.a,lerpf(.25,1.0,clearance(panel,point,cell_size*.6)))
+			opacity = minf(opacity,lerpf(.25,1.0,clearance(panel,point,cell_size*.6)))
 	for group in game.objective_hints.groups:
 		var point: Vector2 = area.position + group.point/hud.scale
 		var strength := 1.0-clearance(panel,point,cell_size*.6)
-		self_modulate.a = minf(self_modulate.a,1.0-.75*strength*group.fade)
+		opacity = minf(opacity,1.0-.75*strength*group.fade)
+	# Clear the player immediately. Ease back in when a goal disappears.
+	if board.reduced or not was_visible:
+		self_modulate.a = opacity
+	else:
+		self_modulate.a = minf(opacity,self_modulate.a+delta/Motion.RETURN)
 	queue_redraw()
 
 func clearance(panel: Rect2, point: Vector2, radius: float) -> float:

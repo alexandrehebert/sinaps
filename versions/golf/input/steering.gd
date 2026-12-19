@@ -1,5 +1,6 @@
 extends RefCounted
 
+const Motion = preload("res://presentation/motion.gd")
 const KEYS = {
 	KEY_LEFT:Vector2i.LEFT, KEY_A:Vector2i.LEFT, KEY_RIGHT:Vector2i.RIGHT, KEY_D:Vector2i.RIGHT,
 	KEY_UP:Vector2i.UP, KEY_W:Vector2i.UP, KEY_DOWN:Vector2i.DOWN, KEY_S:Vector2i.DOWN
@@ -24,7 +25,7 @@ func press_key(code: int) -> void:
 	_held.erase(code)
 	_held.append(code)
 	key_direction = KEYS[code]
-	_flash = .11
+	_flash = Motion.FEEDBACK
 
 func release_key(code: int) -> void:
 	_held.erase(code)

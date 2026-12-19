@@ -1,5 +1,6 @@
 extends Node2D
 
+const Motion = preload("res://presentation/motion.gd")
 const Icons = preload("res://ui/icons/icons.gd")
 const Biomes = preload("res://presentation/biomes.gd")
 var ink: Color
@@ -40,7 +41,7 @@ var compact := false
 var portrait := false
 const RADIUS = preload("res://input/steering.gd").RADIUS
 const STICK_BOTTOM_MARGIN := 20.0
-const GRIP_TIME := .095
+const GRIP_TIME := Motion.FEEDBACK
 var grip_offset := Vector2.ZERO
 var _grip_start := Vector2.ZERO
 var _grip_key := Vector2.ZERO
@@ -50,6 +51,7 @@ var hover: Vector2:
 	get: return pointer_position-motion.offset
 	set(value): pointer_position = value
 var cards := {}
+var _toggles := {}
 
 const NEUTRAL := {
 	"background": Color("#101612"),
@@ -156,14 +158,14 @@ func hit(point: Vector2) -> String:
 			return id
 	return ""
 
-func box(rect: Rect2, color: Color, radius: int = 14) -> void:
+func box(rect: Rect2, color: Color, radius: int = 14, transient := false) -> void:
 	var key := [color, radius]
 	if not cards.has(key):
 		var style := StyleBoxFlat.new()
 		style.bg_color = color
 		style.set_corner_radius_all(radius)
 		# Interpolated colors are transient and rarely reused.
-		if landing.blending():
+		if landing.blending() or transient:
 			draw_style_box(style,rect)
 			return
 		cards[key] = style
@@ -420,7 +422,7 @@ func point_to(cell: Vector2i, id: String, tint: Color) -> void:
 	var unit: float = game.board.scale.x / scale.x
 	var center := marker_center(cell,id)
 	# Keep the anchor and arrow side fixed throughout the pulse.
-	var pulse := 0.0 if game.board.reduced else .5-.5*cos(TAU*game.board.clock/1.6)
+	var pulse := 0.0 if game.board.reduced else .5-.5*cos(TAU*game.board.clock/Motion.POINTER)
 	var rest := unit*.64
 	var radius := rest + minf(unit*.06,2.0)*pulse
 	draw_arc(center,radius,0,TAU,64,ink,6,true)
@@ -579,10 +581,10 @@ func update_grip(delta: float) -> void:
 	if key == Vector2.ZERO:
 		target = stick.grip(RADIUS * scale.x) / scale
 	_grip_elapsed = minf(GRIP_TIME, _grip_elapsed + delta)
-	if not game.profile.values.motion or game.menu != "" or game.session.world.status != "playing":
+	if not game.motion_enabled() or game.menu != "" or game.session.world.status != "playing":
 		_grip_elapsed = GRIP_TIME
 	var t := _grip_elapsed / GRIP_TIME
-	var next := _grip_start.lerp(target, t * (2.0 - t)) if t < 1.0 else target
+	var next := _grip_start.lerp(target, Motion.settle(t)) if t < 1.0 else target
 	if grip_offset != next:
 		grip_offset = next
 		queue_redraw()
@@ -629,6 +631,19 @@ func pause_menu(mid: float) -> void:
 	button("retry",tr("Restart"),Rect2(mid+5,y,width*.5-5,height))
 	button("close",tr("Resume"),Rect2(left,y+step,width,height),true,Icons.PLAY)
 
+# Retarget from the current thumb position, even on a second tap mid-slide.
+func advance_toggles(delta: float) -> void:
+	if game.menu != "settings" or not game.motion_enabled():
+		if not _toggles.is_empty():
+			_toggles.clear()
+			queue_redraw()
+		return
+	for id in _toggles:
+		var target := 1.0 if game.profile.values[id] else 0.0
+		if _toggles[id] != target:
+			_toggles[id] = move_toward(_toggles[id],target,delta/Motion.FEEDBACK)
+			queue_redraw()
+
 func preference(id: String, title: String, rect: Rect2, value := "") -> void:
 	hits[id] = rect
 	if rect.has_point(hover):
@@ -642,8 +657,14 @@ func preference(id: String, title: String, rect: Rect2, value := "") -> void:
 			on = not on
 		var h := minf(24,rect.size.y-3)
 		var w := h*1.78
-		box(Rect2(right-w,y-h*.5,w,h),accent_color if on else Color(soft,.27),ceili(h*.5))
-		draw_circle(Vector2(right-(h*.5 if on else w-h*.5),y),h*.37,ink if on else WHITE,true,-1,true)
+		var amount := 1.0 if on else 0.0
+		if id != "motion" and game.motion_enabled():
+			amount = smoothstep(0,1,_toggles.get_or_add(id,amount))
+		var track := Rect2(right-w,y-h*.5,w,h)
+		box(track,Color(soft,.27),ceili(h*.5))
+		if amount > 0:
+			box(track,Color(accent_color,amount),ceili(h*.5),amount < 1.0)
+		draw_circle(Vector2(lerpf(right-w+h*.5,right-h*.5,amount),y),h*.37,WHITE.lerp(ink,amount),true,-1,true)
 	else:
 		var width := minf(rect.size.x*.43,font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,DETAIL).x+3)
 		end = right-width-34

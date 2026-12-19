@@ -1,7 +1,7 @@
 extends RefCounted
 ## Fade the last composed frame over the incoming controls. No delayed
 ## navigation or input lock, even when Back interrupts an existing tween.
-const DURATION := .24
+const Motion = preload("res://presentation/motion.gd")
 const DEPTH := {"home":0, "":0, "pause":1, "modes":2, "levels":2, "settings":2, "language":3}
 var offset := Vector2.ZERO
 var _tween: Tween
@@ -12,7 +12,7 @@ func start(hud, source: String, target: String) -> void:
 	if source == target or hud.bounds == Vector2.ZERO:
 		return
 	finish(hud)
-	if not hud.game.profile.values.motion or hud.landing.prefers_reduced_motion():
+	if not hud.game.motion_enabled():
 		return
 	var back: bool = DEPTH.get(target,0) < DEPTH.get(source,0)
 	var direction := Vector2.LEFT if back else Vector2.RIGHT
@@ -35,18 +35,18 @@ func start(hud, source: String, target: String) -> void:
 	_tween = hud.create_tween()
 	var shift := direction * (18.0 if direction.x == 0 else 28.0)
 	apply(0.0,hud,shift)
-	_tween.tween_method(apply.bind(hud,shift),0.0,1.0,.16 if target == "" else DURATION)
+	_tween.tween_method(apply.bind(hud,shift),0.0,1.0,Motion.RETURN if target == "" else Motion.PAGE)
 	_tween.tween_callback(finish.bind(hud))
 
 func apply(progress: float, hud, shift: Vector2) -> void:
-	if not hud.game.profile.values.motion or hud.bounds != _view or hud.landing.prefers_reduced_motion():
+	if not hud.game.motion_enabled() or hud.bounds != _view:
 		finish(hud)
 		return
 	var enter := clampf((progress-.2)/.8,0.0,1.0)
-	offset = (shift * pow(1.0-enter,3.0) * hud.scale).round()/hud.scale
+	offset = (shift * (1.0-Motion.settle(enter)) * hud.scale).round()/hud.scale
 	if _outgoing:
 		_outgoing.material.set_shader_parameter("progress",smoothstep(.0,.68,progress))
-		hud.self_modulate.a = smoothstep(.28,.78,progress)
+		hud.self_modulate.a = smoothstep(.16,.76,progress)
 	hud.queue_redraw()
 
 func finish(hud) -> void:

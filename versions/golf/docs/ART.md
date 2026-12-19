@@ -99,3 +99,9 @@ Check [Origins](../art/review/palette-origins.png), [Forest](../art/review/palet
 Circuit uses the same wall footprint and shadow rule as the other biomes. The [previous mirrored traces](../art/archive/before-single-trace/maps/circuit-01.svg) repeated bright contacts across the board, making walls compete with pickups. Run muted traces along the connected walls, following bends and terminating at junctions. Check that all three charges stand out on [Pulse](../art/maps/circuit-01.svg) and the gate stays distinct on [Synapse](../art/maps/circuit-08.svg) at phone size. [Classic](../art/classic-circuit.svg) rotates through the same pickups. The [previous boards](../art/archive/before-circuit/) preserve the original palette.
 
 In Pause, the house button returns to Home. Keep a shared middle dot separator for Sound, Reduced motion, Haptics and Language. The result overlay retains the localized Home label.
+
+## Motion
+
+Use [Motion](../presentation/motion.gd) for presentation timing and easing. Give controls immediate feedback over 120 ms, slide menus and biome selections over 240 ms, and allow 320 ms for camera zoom. Hold the board for 450 ms after a win or loss so the player can see where the run ended.
+
+Advance ambient animation once per frame. Keep movement, hazards and countdowns on simulation time. With reduced motion enabled, check that pickups, gate states and results remain clear without animation.
