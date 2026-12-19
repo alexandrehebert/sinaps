@@ -90,6 +90,14 @@ func check_modes() -> void:
 	check(w.body.size() == 4 and game.profile.values.best_length == 4,"new Classic best")
 	check(game.board.fruit_marks.keys() == w.food.keys(),"respawned fruit artwork")
 	game.action("pause")
+	await process_frame
+	check(game.hud.hits.has("close") and not game.hud.hits.has("sound"),"Pause shows game actions")
+	finger(1,game.hud.hits.settings.get_center()*game.hud.scale)
+	await process_frame
+	check(game.menu == "settings" and not game.hud.hits.has("retry"),"open paused settings")
+	press(KEY_L)
+	press(KEY_ESCAPE)
+	check(game.menu == "settings" and game.session.paused,"language returns to paused settings")
 	check(not game.profile.values.classic_follow,"Classic defaults to full map")
 	game.refresh()
 	var fit: float = game.board.scale.x
@@ -99,6 +107,9 @@ func check_modes() -> void:
 	game.action("classic_follow")
 	game.refresh()
 	check(game.board.scale.x == fit and game.session.world == w, "Classic overview preserves run")
+	await process_frame
+	finger(1,game.hud.hits.pause.get_center()*game.hud.scale)
+	check(game.menu == "pause" and game.session.paused,"Back keeps the run paused")
 	game.action("modes")
 	game._process(.1)
 	game.action("classic")
@@ -275,7 +286,7 @@ func run():
 	game.action("campaign")
 	check(game.session == original and not original.paused,"resume from home")
 	check_languages()
-	check_modes()
+	await check_modes()
 	patrol_contact([Vector2i(4,0),Vector2i(3,0)], .5, Vector2(350,50))
 	patrol_contact([Vector2i(3,1),Vector2i(3,0)], 1.0-sqrt(.5), Vector2(350,50)+Vector2(-50,50)*sqrt(.5))
 	patrol_contact([Vector2i(3,0),Vector2i(2,0)], 0.0, Vector2(300,50))

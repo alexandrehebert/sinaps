@@ -15,7 +15,7 @@ Each campaign remembers its own last puzzle and cleared levels. Previewing a loc
 
 ## Languages
 
-Select the language below the cards on Home, open **Pause → Language** or press **L**. Automatic follows your device language and falls back to English. Choose English, French, Italian, German, Spanish, Brazilian Portuguese, Polish, Russian, Turkish, Japanese, Korean or Simplified Chinese. See [localization](docs/LOCALIZATION.md) to edit the PO files and check translations.
+Select the language below the cards on Home, open **Pause → Settings → Language** or press **L**. Automatic follows your device language and falls back to English. Choose English, French, Italian, German, Spanish, Brazilian Portuguese, Polish, Russian, Turkish, Japanese, Korean or Simplified Chinese. See [localization](docs/LOCALIZATION.md) to edit the PO files and check translations.
 
 ## Play
 
@@ -38,13 +38,13 @@ Steering follows the same four physical keys across layouts. The game reads thei
 
 The joystick measures movement from the press. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
 
-In Classic, tap **Camera** in **Pause** or **Home → Settings** to switch between **Full map** (the default) and **Follow snake**. Your choice is saved on this device. Follow snake zooms in on the head in either orientation and points to offscreen pickups. This Classic camera choice is independent of Reduced Motion.
+In Classic, tap **Camera** in **Pause → Settings** or **Home → Settings** to switch between **Full map** (the default) and **Follow snake**. Your choice is saved on this device. Follow snake zooms in on the head in either orientation and points to offscreen pickups. This Classic camera choice is independent of Reduced Motion.
 
-In Campaign, tall portrait screens follow the snake at the same scale across puzzles. Edge markers point to required keys, fruit, switches and pressure plates outside the camera. A number counts similar targets offscreen on that side. Once the prerequisites are met, a mint arrow points toward the exit. Markers show locations, so you may need to go around a wall or use a portal. To see the full puzzle, rotate to landscape or enable Reduced Motion in Pause.
+In Campaign, tall portrait screens follow the snake at the same scale across puzzles. Edge markers point to required keys, fruit, switches and pressure plates outside the camera. A number counts similar targets offscreen on that side. Once the prerequisites are met, a mint arrow points toward the exit. Markers show locations, so you may need to go around a wall or use a portal. To see the full puzzle, rotate to landscape or enable Reduced Motion in **Pause → Settings**.
 
 After a win or loss, the last move stays visible briefly. The result shows the next action and lets you go Home or choose another level or mode.
 
-The board waits for your first valid direction. Then the snake moves continuously. You can buffer two turns. Losing focus pauses the game. In the pause menu you can turn off sound, reduce motion or enable vibration on supported devices. The level picker marks cleared puzzles with a green check and unfinished puzzles with an empty circle. An outline in the snake’s color identifies the current puzzle. All puzzles in an unlocked campaign are available immediately. Next level skips puzzles you have already cleared until the campaign is complete.
+The board waits for your first valid direction. Then the snake moves continuously. You can buffer two turns. Losing focus pauses the game. In **Pause → Settings** you can turn off sound, reduce motion or enable vibration on supported devices. The level picker marks cleared puzzles with a green check and unfinished puzzles with an empty circle. An outline in the snake’s color identifies the current puzzle. All puzzles in an unlocked campaign are available immediately. Next level skips puzzles you have already cleared until the campaign is complete.
 
 Eat fruit to grow. Collect keys to turn the lock into an exit arrow. The first exit requires all three fruits. Fruit varieties rotate between attempts and each adds one segment. Rings preserve your heading. A power switch stays on, while a pressure plate needs a segment or a stone on it. Push a stone straight onto floor or a plate. Gates check power just before entry. Amber rails let the body finish leaving. Avoid the patrol and solid spikes with every segment. Four dots count down to the spike strike. The red ring and sound mark activation, then two red dots count down to retraction.
 

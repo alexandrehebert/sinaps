@@ -86,7 +86,7 @@ async function run() {
         await snap("up")
         await page.keyboard.press("Escape")
         await delay(200)
-        await page.mouse.click(475,498)
+        await page.mouse.click(475,422)
         await snap("return")
         await delay(1500)
         await page.reload()

@@ -155,4 +155,4 @@ The toolbar drew hover highlights before the overlay cleared its hit targets. Re
 
 The collision cross had a separate white stroke. Both strokes of the cross and the ring share the board's danger color. From Awakening, steer up into the wall and inspect the marker before Game Over appears. Compare with the [wall collision composition](../art/wall-hit.svg). The eyes keep their dark crosses.
 
-The Classic camera used two separate buttons, so it lacked the label and current value shown together for other preferences. Check that **Camera** matches the Language row width on Home and in Classic Pause. Tap twice to verify both values and confirm the paused run stays intact. Campaign Pause should omit this row.
+The Classic camera used two separate buttons, so it lacked the label and current value shown together for other preferences. Check that **Camera** matches the Language row width on Home and in Classic Pause → Settings. Tap twice to verify both values and confirm the paused run stays intact. Campaign Pause → Settings should omit this row.

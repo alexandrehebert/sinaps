@@ -1,6 +1,6 @@
 # SINAPS localization
 
-Open Pause → Language or press **L**. Select a language by name or use the arrows and Enter. Automatic matches the browser or operating system by language, including French for fr-CA, Brazilian Portuguese for pt and Simplified Chinese for zh. Unsupported languages use English. Your choice applies immediately and is saved in the local profile. The packaged Web loader mirrors the choice in local storage so the first frame can use it before Godot starts.
+Open Pause → Settings → Language or press **L**. Select a language by name or use the arrows and Enter. Automatic matches the browser or operating system by language, including French for fr-CA, Brazilian Portuguese for pt and Simplified Chinese for zh. Unsupported languages use English. Your choice applies immediately and is saved in the local profile. The packaged Web loader mirrors the choice in local storage so the first frame can use it before Godot starts.
 
 ## Editing
 

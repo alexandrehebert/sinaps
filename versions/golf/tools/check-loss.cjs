@@ -38,8 +38,8 @@ async function run(){
     assert.ok(!idle.equals(await hover(969,37)),"Pause must highlight in play")
     await key("Escape")
     await covered("Pause")
-    const sound = {x:405,y:273,width:290,height:42}
-    assert.ok(!(await hover(8,8,sound)).equals(await hover(550,294,sound)),"Settings must still highlight")
+    const settings = {x:405,y:349,width:290,height:42}
+    assert.ok(!(await hover(8,8,settings)).equals(await hover(550,371,settings)),"Settings must still highlight")
     await key("Escape")
     await delay(220)
     await page.mouse.click(869,37)
@@ -89,8 +89,8 @@ async function run(){
     await page.touchscreen.tap(195,470)
     await snap("retry")
     await key("Escape")
-    await snap("settings")
-    await page.touchscreen.tap(76,262)
+    await snap("classic-pause")
+    await page.touchscreen.tap(76,343)
     await delay(300)
     await page.touchscreen.tap(191,511)
     await delay(350)

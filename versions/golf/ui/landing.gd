@@ -108,13 +108,7 @@ func footer(hud, menu_x: float, top: float, width: float) -> void:
 		var caption := language if id == "language" else tr("Settings")
 		var span := minf(half-42,hud.bold.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x)
 		var c := button.get_center() - Vector2(span*.5+4,0)
-		if id == "language":
-			Icons.draw(hud,Icons.LANGUAGE,c,20,hud.soft)
-		else:
-			for row in [-1,0,1]:
-				var line := c + Vector2(0,row*6)
-				hud.draw_line(line-Vector2(9,0),line+Vector2(9,0),hud.soft,2,true)
-				hud.draw_circle(line+Vector2(4 if row == 0 else -4,0),2.7,hud.soft,true,-1,true)
+		Icons.draw(hud,Icons.LANGUAGE if id == "language" else Icons.SETTINGS,c,20,hud.soft)
 		hud.label(caption,Rect2(c.x+18,c.y-20,span+1,40),15,hud.soft,true)
 
 func mode_card(hud, rect: Rect2, classic: bool, locked: bool) -> void:

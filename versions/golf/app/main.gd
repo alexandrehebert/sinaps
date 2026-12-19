@@ -213,7 +213,7 @@ func show_menu(page: String) -> void:
 	hud.queue_redraw()
 	hud.hits.clear()
 	if page == "language":
-		language_back = menu if at_home else "pause"
+		language_back = menu if at_home or menu == "settings" else "pause"
 	if page == "pause" and at_home:
 		page = "home"
 	if page == "pause" and session and session.world.status != "playing":
@@ -339,7 +339,7 @@ func key(code: int) -> void:
 		var step := -1 if code in [KEY_LEFT, KEY_A] else 1
 		_preview(ids[posmod((0 if preview.is_empty() and step < 0 else ids.find(preview)) + step, ids.size())])
 	elif menu == "settings" and code in [KEY_ESCAPE,KEY_P,KEY_ENTER,KEY_SPACE]:
-		show_menu("home")
+		show_menu("home" if at_home else "pause")
 	elif menu == "home" and code == KEY_P:
 		show_menu("settings")
 	elif menu == "home" and code == KEY_ESCAPE:

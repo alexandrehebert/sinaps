@@ -117,7 +117,7 @@ const ACTION_ICONS := {
 	"pause": Icons.PAUSE, "levels": Icons.LEVELS, "home": Icons.HOME,
 	"retry": Icons.RETRY, "language": Icons.LANGUAGE, "modes": Icons.MODES,
 	"sound": Icons.SOUND, "motion": Icons.MOTION, "haptics": Icons.HAPTICS,
-	"classic_follow": Icons.CAMERA,
+	"classic_follow": Icons.CAMERA, "settings": Icons.SETTINGS,
 }
 
 func button_face(id: String, rect: Rect2, fill: Color, interactive: bool) -> void:
@@ -193,8 +193,10 @@ func _draw() -> void:
 			modes(mid)
 		elif game.menu == "levels":
 			selector(mid)
-		else:
+		elif game.menu == "settings":
 			settings(mid)
+		else:
+			pause_menu(mid)
 		return
 	if w.status != "playing":
 		hits.clear()
@@ -344,18 +346,27 @@ func draw_stick() -> void:
 func chevron(tip: Vector2, dir: Vector2, tint: Color) -> void:
 	Icons.draw(self,Icons.DIRECTIONS[dir],tip - dir * 3,24,tint)
 
-func settings(mid: float) -> void:
-	var rows := 8 if game.at_home or game.session.world.classic else 7
-	var action_gap := 0.0 if game.at_home else .33
-	var step := minf(51,bounds.y/(rows+action_gap+.3))
-	var y := (bounds.y-step*(rows+action_gap))*.5
+func pause_menu(mid: float) -> void:
+	var step := minf(51,bounds.y/4.3)
+	var y := (bounds.y-step*4)*.5
 	var side := step-8
-	if game.at_home:
-		overlay_title(tr("Settings"),Rect2(mid-145,y,290,step))
-	else:
-		var picker := "modes" if game.session.world.classic else "levels"
-		button(picker,"",Rect2(mid-145,y+2,side,side))
-		overlay_title(tr("Paused"),Rect2(mid-92,y,184,step))
+	var picker := "modes" if game.session.world.classic else "levels"
+	button(picker,"",Rect2(mid-145,y+2,side,side))
+	overlay_title(tr("Paused"),Rect2(mid-92,y,184,step))
+	y += step
+	var height := step-7
+	button("settings",tr("Settings"),Rect2(mid-145,y,290,height))
+	Icons.draw(self,Icons.RIGHT,Vector2(mid+123,y+height*.5),18,soft)
+	y += step
+	button("home",tr("Home"),Rect2(mid-145,y,140,height))
+	button("retry",tr("Restart"),Rect2(mid+5,y,140,height))
+	button("close",tr("Resume"),Rect2(mid-145,y+step,290,height),true,Icons.PLAY)
+
+func settings(mid: float) -> void:
+	var rows := 8 if game.at_home else (7 if game.session.world.classic else 6)
+	var step := minf(51,bounds.y/(rows+.3))
+	var y := (bounds.y-step*rows)*.5
+	overlay_title(tr("Settings"),Rect2(mid-145,y,290,step))
 	y += step
 	var height := step-7
 	for key in ["sound","motion","haptics"]:
@@ -374,15 +385,7 @@ func settings(mid: float) -> void:
 		var view := tr("Follow snake") if game.profile.values.classic_follow else tr("Full map")
 		button("classic_follow",tr("Camera")+SETTING_SEPARATOR+view,Rect2(mid-145,y,290,height))
 		y += step
-		if game.at_home:
-			button("home",tr("Back"),Rect2(mid-145,y,290,height),true,Icons.BACK)
-			return
-	var divider_y := y + (step*action_gap-7)*.5
-	draw_line(Vector2(mid-132,divider_y),Vector2(mid+132,divider_y),Color(soft,.22),1,true)
-	y += step*action_gap
-	button("home",tr("Home"),Rect2(mid-145,y,140,height))
-	button("retry",tr("Restart"),Rect2(mid+5,y,140,height))
-	button("close",tr("Resume"),Rect2(mid-145,y+step,290,height),true,Icons.PLAY)
+	button("home" if game.at_home else "pause",tr("Back"),Rect2(mid-145,y,290,height),true,Icons.BACK)
 
 func language_columns() -> int:
 	return 3 if compact and bounds.x > 530 else 2
