@@ -38,7 +38,7 @@ def loader_messages():
     for locale, catalog in catalogs.items():
         if expected != catalog.keys() or f"localization/{locale}.po" not in project:
             raise ValueError(f"Check {locale} registration and keys: {expected ^ catalog.keys()}")
-    for file in ("ui/hud.gd", "ui/landing.gd", "ui/loss.gd", "levels/catalog.gd", "levels/classic.gd"):
+    for file in ("ui/hud.gd", "ui/landing.gd", "ui/result.gd", "levels/catalog.gd", "levels/classic.gd"):
         for key in re.findall(r'(?:tr\(|"(?:title|hint)": )"([^"]+)"', (ROOT / file).read_text()):
             if key not in expected:
                 raise ValueError(f"{file}: missing translation for {key}")

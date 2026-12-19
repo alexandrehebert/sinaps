@@ -41,3 +41,9 @@ Awakening has three pickups, including one at the first upward turn (9, 5). The 
 ## Eyes at impact
 
 The idle blink used to keep running after a loss because the face read only the animation clock. Use the same contact threshold as the impact ring. From that frame through Game Over, both single-cell and longer snakes show fixed crosses, including with reduced motion. See [Lock & Key at the wall](../art/wall-hit.svg). The collision suite samples several blink times after contact and checks that starting a fresh attempt restores live eyes.
+
+## Mascot and interface mint
+
+The studio render's main green was warmer than the playable snake. Keep the source art intact. The Home shader uses the [snake's mint](../presentation/snake.gd) for its target. The [Web loader](../tools/web-shell/index.html) applies the same shift in sRGB. For the studio midtone (125, 228, 177), the green-minus-blue difference is 51. Adding 18/51 of that difference to green and 28/51 to blue gives (125, 246, 205), or `#7df6cd`. Clamp negative differences to zero to preserve the navy background and blue rim light. Compare the loader and Home at phone size when changing the palette.
+
+In Pause, the house button returns to Home. Keep a shared middle dot separator for Sound, Reduced motion, Haptics and Language. The result overlay retains the localized Home label.
