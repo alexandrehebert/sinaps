@@ -440,8 +440,8 @@ func check_preview_back() -> void:
 		await process_frame
 		check(scene.briefing and scene.hud.hits.has("home") and not scene.hud.hits.has("pause"), mode+" Ready toolbar")
 		check(not scene.hud.hits.has("modes"),mode+" no toolbar mode picker")
-		scene.pointer(1,scene.hud.hits.brand.get_center()*scene.hud.scale,true)
-		check(scene.at_home and scene.session.paused, mode+" Ready logo returns Home")
+		scene.pointer(1,scene.hud.hits.run_info.get_center()*scene.hud.scale,true)
+		check(scene.at_home and scene.session.paused, mode+" Ready header returns Home")
 		scene.action(mode)
 		await process_frame
 		scene.pointer(1,scene.hud.hits.home.get_center()*scene.hud.scale,true)
@@ -453,9 +453,9 @@ func check_preview_back() -> void:
 		scene.advance_briefing()
 		await process_frame
 		check(scene.navigation_path() == "home/run/play" and scene.hud.hits.has("pause") and not scene.hud.hits.has("home"), mode+" Play restores Pause")
-		scene.pointer(1,scene.hud.hits.brand.get_center()*scene.hud.scale,true)
+		scene.pointer(1,scene.hud.hits.run_info.get_center()*scene.hud.scale,true)
 		await process_frame
-		check(scene.menu == "pause" and scene.session.paused, mode+" logo pauses play")
+		check(scene.menu == "pause" and scene.session.paused, mode+" header pauses play")
 		check(scene.hud.hits.has("modes") and scene.hud.hits.has("levels") == (mode == "campaign"),mode+" Pause pickers")
 		scene.action("close")
 		scene.go_back()
@@ -476,6 +476,7 @@ func check_ready_zoom() -> void:
 	scene.set_process(false)
 	for mode in ["classic", "campaign"]:
 		scene.action(mode)
+		check(not scene.hud.minimap.visible, mode+" hides minimap during Ready")
 		var overview: Transform2D = scene.board.transform
 		scene.advance_briefing()
 		check(scene.board.transform.is_equal_approx(overview), mode + " starts from overview")
@@ -483,13 +484,33 @@ func check_ready_zoom() -> void:
 		var midway: Transform2D = scene.board.transform
 		scene._process(scene.ZOOM_TIME * .5)
 		var target: Transform2D = scene.board.transform
+		var map = scene.hud.minimap
+		check(map.visible, mode+" shows minimap in follow view")
+		var cells := Vector2(scene.session.world.width,scene.session.world.height)
+		var panel := Rect2(map.position,cells*map.unit).grow(map.PAD)
+		var area: Rect2 = scene.hud.area
+		check(absf(area.end.x-panel.end.x-16.0) <= .51 and panel.position.y == 66,mode+" minimap below toolbar")
+		check(map.clearance(panel,panel.get_center(),50) == 0 and map.clearance(panel,area.get_center(),50) == 1,mode+" minimap proximity")
+		var head := Vector2(scene.session.world.body.front()) + Vector2.ONE*.5
+		check(map.camera.has_point(head), mode+" camera frame contains the head")
 		check(target.x.x > midway.x.x and midway.x.x > overview.x.x, mode + " zooms progressively")
 		check(midway.origin.is_equal_approx(overview.origin.lerp(target.origin, .5)), mode + " pans with zoom")
 		scene.refresh()
 		check(scene.board.transform.is_equal_approx(target) and not scene.session.started, mode + " settles before input")
+		scene.action("pause")
+		scene.refresh()
+		check(not map.visible, mode+" hides minimap while paused")
 		scene.action("home")
-	scene.action("campaign")
+	scene._select_campaign("forest")
+	scene.load_level(5)
 	scene.advance_briefing()
+	scene._process(scene.ZOOM_TIME)
+	var minimap = scene.hud.minimap
+	var room := Vector2(scene.session.world.width,scene.session.world.height)
+	var panel_bottom: float = minimap.position.y + room.y*minimap.unit + minimap.PAD
+	check(minimap.visible and panel_bottom < scene.board.global_position.y,"Treetops clears minimap")
+	check(scene.board.scale.x == 50 and scene.board.global_position.y+room.y*50 <= scene.hud.area.end.y,"Treetops preserves zoom and footer")
+	scene._select_campaign("default")
 	scene.load_level(1)
 	check(scene.briefing and scene.session.paused and scene.tips.is_empty(), "Ready with tutorial off")
 	var size := Vector2(scene.session.world.width, scene.session.world.height)
@@ -515,6 +536,10 @@ func check_ready_zoom() -> void:
 	var instant: Transform2D = scene.board.transform
 	scene._process(scene.ZOOM_TIME)
 	check(scene.board.transform.is_equal_approx(instant), "reduced motion skips zoom")
+	check(scene.hud.minimap.visible, "Classic follow still shows minimap with reduced motion")
+	scene.action("classic_follow")
+	scene.refresh()
+	check(not scene.hud.minimap.visible, "Full map hides minimap")
 	phone.free()
 
 func run():

@@ -4,7 +4,7 @@ const Framing = preload("res://presentation/framing.gd")
 const Board = preload("res://presentation/board.gd")
 const World = preload("res://simulation/world.gd")
 const Turns = preload("res://input/turns.gd")
-const VIEW := Vector2(390, 522)
+const VIEW := Vector2(390, 570)
 var failures := 0
 
 func check(ok: bool, label: String) -> void:
@@ -52,7 +52,7 @@ func run() -> void:
 	root.add_child(board)
 	var horizon := preload("res://presentation/horizon.gd").new()
 	root.add_child(horizon)
-	var area := Rect2(Vector2(0,126),VIEW)
+	var area := Rect2(Vector2(0,78),VIEW)
 	var screen := Vector2(390,844)
 	var hint := preload("res://ui/objective_hints.gd").new()
 	hint.board = board

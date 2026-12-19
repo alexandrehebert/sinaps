@@ -291,6 +291,13 @@ func refresh() -> void:
 	var unit := Framing.cell_size(window_area.size, cells, hud.portrait, follow, classic)
 	board.scale = Vector2.ONE * unit
 	board.position = Framing.origin(window_area.size, cells, unit, board)
+	# Use spare portrait space above the controls without changing the zoom
+	# or displacing a camera that already needs vertical travel.
+	if hud.portrait:
+		var margin := .5 if classic else Framing.MARGIN
+		var spare := window_area.size.y - board.position.y - (cells.y+margin)*unit
+		var offset := view.y*.5 - window_area.get_global_rect().get_center().y
+		board.position.y += clampf(offset*.67,0.0,maxf(0.0,spare))
 	# Blend toward the live follow camera so steering works throughout the zoom.
 	if zoom_elapsed < ZOOM_TIME:
 		if not follow or not profile.values.motion or unit <= zoom_from.get_scale().x:
@@ -300,6 +307,7 @@ func refresh() -> void:
 			board.transform = zoom_from.interpolate_with(board.transform, weight)
 	horizon.sync(board,view,window_area.get_global_rect(),not (classic and follow))
 	objective_hints.sync(window_area.size)
+	hud.minimap.sync(follow)
 	inspector.transform = board.transform
 	if developer:
 		inspector.queue_redraw()
@@ -317,6 +325,7 @@ func show_menu(page: String, language_parent := "") -> void:
 	if page == "pause" and session and session.world.status != "playing":
 		page = ""
 	if page == "home":
+		hud.minimap.hide()
 		if not at_home or menu.is_empty():
 			preview = active_campaign()
 			select_classic = session.world.classic if session else profile.values.classic
@@ -392,7 +401,7 @@ func action(id: String) -> void:
 		_preview(id.trim_prefix("biome/"))
 		return
 	match id:
-		"brand":
+		"run_info":
 			show_menu("home" if briefing else "pause")
 		"home","settings","pause","levels","modes","language":
 			show_menu(id)

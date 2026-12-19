@@ -2,7 +2,6 @@ extends Node2D
 
 const Icons = preload("res://ui/icons/icons.gd")
 const Biomes = preload("res://presentation/biomes.gd")
-var logo: Rect2
 var ink: Color
 var panel: Color
 var soft: Color
@@ -31,6 +30,7 @@ var result := preload("res://ui/result.gd").new()
 var sky := ColorRect.new()
 var backdrop := ColorRect.new()
 var landing := preload("res://ui/landing.gd").new()
+var minimap := preload("res://ui/minimap.gd").new()
 var hits := {}
 var bounds := Vector2.ZERO
 var area := Rect2()
@@ -52,13 +52,12 @@ var hover: Vector2:
 var cards := {}
 
 const NEUTRAL := {
-	"logo": Biomes.DATA.default.logo, "background": Color("#101612"),
+	"background": Color("#101612"),
 	"panel": Color("#242d27"), "soft": Color("#b7c1af"), "snake": Color("#c9e6a3")
 }
 
 func apply_biome(id: String) -> void:
 	var style: Dictionary = Biomes.DATA[id] if not id.is_empty() else NEUTRAL
-	logo = game.board._region(style.logo)
 	ink = style.background
 	panel = style.panel
 	soft = style.soft
@@ -74,6 +73,7 @@ func _ready() -> void:
 	sky.material.shader = preload("res://ui/brand/sky.gdshader")
 	add_child(sky)
 	add_child(landing)
+	add_child(minimap)
 	backdrop.hide()
 	backdrop.show_behind_parent = true
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -106,7 +106,7 @@ func layout(view: Vector2) -> Rect2:
 	scale = Vector2.ONE * zoom
 	bounds = view / zoom
 	compact = bounds.y < 540
-	var top := 58 if compact else 126
+	var top := 58 if compact else 78
 	var bottom := 56 if compact else (196 if portrait else 96)
 	if game.briefing:
 		bottom = 194 if bounds.x < 620 else (100 if compact else 132)
@@ -326,7 +326,7 @@ func _paint() -> void:
 			elif not w.doors.is_empty():
 				instruction += "    /    " + (tr("Gate open") if w.door_open else tr("Gate closed"))
 		var hint := tr("Collect charges to grow") if w.classic and game.campaign == "circuit" else tr(w.level.hint)
-		if compact and not run.started:
+		if compact and w.classic and not run.started:
 			instruction = hint + "   ·   " + instruction
 		label(instruction,line,16,accent_color,true)
 		if not compact:
@@ -442,7 +442,7 @@ func briefing_card() -> void:
 	var body := tr("Drag in the lower half to steer") if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
 	if game.touch and game.profile.values.arrows:
 		body = tr("Tap arrows to steer")
-	if compact or w.classic:
+	if w.classic:
 		body = tr("Collect charges to grow") if w.classic and game.campaign == "circuit" else tr(w.level.hint)
 	var tint := accent_color
 	var glyph := -1
@@ -496,14 +496,6 @@ func header(left: float, span: float, y: float, run) -> void:
 	var classic: bool = w.classic
 	# During the final move the toolbar is visible but no longer interactive.
 	var interactive: bool = game.menu.is_empty() and w.status == "playing"
-	var brand := Rect2(left-6,y,42,42)
-	if not compact and span >= 440:
-		brand.size.x = 144
-		label("S I N A P S",Rect2(left+34,y,104,42),17,WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
-	if interactive:
-		hits["brand"] = brand
-		action_surface(brand,false)
-	draw_texture_rect_region(game.board.Marks,Rect2(left,y+6,30,30),logo)
 	var right := left + span
 	for id in ["home" if game.briefing else "pause","retry","levels"]:
 		if classic and id == "levels":
@@ -512,24 +504,36 @@ func header(left: float, span: float, y: float, run) -> void:
 		button_face(id,rect,panel,interactive)
 		Icons.draw(self,ACTION_ICONS[id],rect.get_center(),24,WHITE)
 		right -= 50
-	var title := "%02d   /   %s" % [game.index+1,tr(w.level.title)]
-	if compact:
-		var caption := Rect2(left+44,y,right-left-44,42)
-		if classic:
-			label(tr("Best  %d") % game.profile.values.best_length,caption,16,accent_color,true)
-		else:
-			label(title,caption,17,accent_color,true)
+	var width := right-left-6
+	if width < 80:
 		return
+	var info := Rect2(left-5,y-3,minf(width+5,380),48)
+	if interactive:
+		hits["run_info"] = info
+		action_surface(info,false)
 	if classic:
-		var step := minf(140,span/3)
-		var x := left + span*.5 - step*1.5
+		var step := minf(116,width/3)
 		var scores := [str(w.body.size()),str(game.profile.values.best_length),pace_label(run)]
 		for i in 3:
-			label([tr("LENGTH"),tr("BEST"),tr("SPEED")][i],Rect2(x+i*step,63,step,19),12,soft,true)
-			label(scores[i],Rect2(x+i*step,82,step,34),23,accent_color if i==0 else WHITE,true)
+			var x := left+i*step
+			label([tr("LENGTH"),tr("BEST"),tr("SPEED")][i],Rect2(x,y-2,step-6,17),12,soft,true,HORIZONTAL_ALIGNMENT_LEFT)
+			label(scores[i],Rect2(x,y+15,step-6,28),21,accent_color if i==0 else WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
+		return
+
+	var top := y-3
+	var size := 18 if compact else 22
+	var prefix := "%02d  /" % [game.index+1]
+	var lead := ceilf(bold.get_string_size(prefix,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x)+10
+	label(prefix,Rect2(left,top,lead,25),size,accent_color,true,HORIZONTAL_ALIGNMENT_LEFT)
+	label(tr(w.level.title),Rect2(left+lead,top,width-lead,25),size,WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
+	var hint := tr(w.level.hint)
+	if compact:
+		label(hint,Rect2(left,top+24,width,20),13,soft,false,HORIZONTAL_ALIGNMENT_LEFT)
 	else:
-		label(title,Rect2(left,63,span,31),23,WHITE,true)
-		label(tr(w.level.hint),Rect2(left,95,span,22),16,soft)
+		var detail := 15
+		while detail > 10 and font.get_multiline_string_size(hint,HORIZONTAL_ALIGNMENT_LEFT,width,detail).y > 36:
+			detail -= 1
+		draw_multiline_string(font,Vector2(left,top+26+font.get_ascent(detail)).round(),hint,HORIZONTAL_ALIGNMENT_LEFT,width,detail,-1,soft)
 
 func modes(mid: float) -> void:
 	var top := (bounds.y - 310)*.5

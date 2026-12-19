@@ -90,7 +90,7 @@ Reef uses a pink snake against teal water and branching coral walls. Glacier pai
 
 The shared app mark, touch icon, splash and Web loader use the sage green and warm charcoal palette of neutral Home. The mascot uses olive shadows and ivory highlights. Keep this palette confined to the unselected state so biome previews retain their own lighting and colors. The previous [multicolor icon](../art/brand/snake-multicolor.svg) and [splash](../art/brand/splash-multicolor.png) are archived. The loader previously hardcoded Origins pearl, so a fresh launch changed colors during the handoff. Check the loading frame and Home together on desktop and phone. The release test samples both browser icons after startup. The earlier [pearl mark](../art/brand/snake-pearl.svg) and [splash](../art/brand/splash-pearl.png) remain archived.
 
-The fixed boot PNG previously left a navy square behind a mint icon in Forest. The atlas now derives a header mark for each biome from [the original vector](../ui/brand/snake.svg). When the vector changes, refresh both the splash and the atlas, then check the logo against the board surround at phone size.
+The in-game header pairs the level number in the biome accent color with the title and hint. Classic uses this space for the live stats. Check that long translated hints clear the controls and minimap at phone size.
 
 The previous shader shifted only pixels with more green than blue. Cyan studio highlights, reflected light on the belly and the floor glow survived on the golden Forest mascot. Keep the original photo intact. The [Home shader](../ui/brand/mascot.gdshader) now maps luminance through the backdrop, shade, snake color and white. Only Circuit retains the original studio rim and its green-to-mint adjustment.
 
