@@ -235,6 +235,8 @@ func _process(delta: float) -> void:
 		refresh()
 		return
 	zoom_elapsed = minf(zoom_elapsed + delta, ZOOM_TIME)
+	if briefing and not tips.is_empty() and menu.is_empty() and profile.values.motion:
+		hud.queue_redraw()
 	if steering.advance_feedback(delta):
 		hud.queue_redraw()
 	if developer and not session.paused and session.started and session.world.status == "playing":

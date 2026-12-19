@@ -419,11 +419,14 @@ func marker_center(cell: Vector2i, id: String) -> Vector2:
 func point_to(cell: Vector2i, id: String, tint: Color) -> void:
 	var unit: float = game.board.scale.x / scale.x
 	var center := marker_center(cell,id)
-	var radius := unit*.64
+	# Keep the anchor and arrow side fixed throughout the pulse.
+	var pulse := 0.0 if game.board.reduced else .5-.5*cos(TAU*game.board.clock/1.6)
+	var rest := unit*.64
+	var radius := rest + minf(unit*.06,2.0)*pulse
 	draw_arc(center,radius,0,TAU,64,ink,6,true)
 	draw_arc(center,radius,0,TAU,64,tint,3,true)
-	var dir := Vector2.UP if center.y-area.position.y > radius+26 else Vector2.DOWN
-	var tip := center + dir*(radius+5)
+	var dir := Vector2.UP if center.y-area.position.y > rest+26 else Vector2.DOWN
+	var tip := center + dir*(radius+5+5*pulse)
 	var base := tip + dir*13
 	draw_colored_polygon(PackedVector2Array([tip,base+Vector2.LEFT*9,base+Vector2.RIGHT*9]),tint)
 
