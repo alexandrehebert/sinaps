@@ -79,6 +79,10 @@ The default export reused filenames across builds. A cached page or game pack co
 
 From the Golf directory, keep a copy of an earlier packaged build in `build/previous`, run `tools/web` after a game change and run `node tools/check-release.cjs` with the browser environment above. The Chromium test served the previous pack through the new loader, then deliberately served stale HTML on reload. The browser requested only the new pack after the switch. It decoded the runtime favicon and displayed SINAPS as the title. Inspect the [opening HUD](../art/review/opening-branded.png) for the same branding. The old macOS user directory remains `Godot/app_userdata/SINAPS Golf` under Application Support to preserve profiles.
 
+The loader used to disappear two frames after engine startup, making the mascot jump to a different size and position. Home now sends its first layout to the Web shell in viewport fractions. The shell scales the artwork uniformly and moves it into place before revealing the cards. Keep the destination tied to [Home](../ui/landing.gd) when changing the layout.
+
+With `tools/web --serve` running, run `node tools/check-transition.cjs` from Golf. Compare the 540 ms, 630 ms and Home captures in `build/review` for phone, landscape and desktop. Check that the eyes stay aligned and the title stays centered as the cards appear. Reduced motion and layouts without a mascot should skip the move. Rotate during the transition to check that the canvas takes over with the new layout.
+
 ## Keyboard feedback on the joystick
 
 Keyboard commands previously went straight to the turn queue, leaving the visible grip idle. The grip now shows the latest held arrow or WASD key for at least 110 ms, even for a quick tap. In portrait, hold Right, press W, then release W and Right in order. Check for right, up, right and neutral. During a drag the grip should return to the pointer after keyboard feedback ends. Key releases only change the display and never queue a turn.

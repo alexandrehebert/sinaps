@@ -13,8 +13,8 @@
     #status { position: fixed; inset: 0; display: grid; place-items: center; background: inherit; isolation: isolate; text-align: center; overflow: hidden }
     .brand { position: relative; width: min(70vw, 264px) }
     .mascot { mix-blend-mode: lighten; display: flex; justify-content: center; align-items: center; height: min(42vh, 78vw, 390px) }
-    .mascot .mark { filter: url(#snake-mint); flex: none; width: auto; pointer-events: none; height: min(63vh, 117vw, 585px); transform: translateY(12%); mask-image: radial-gradient(ellipse 50% 49% at 50% 41%, black 65%, transparent 100%) }
-    h1 { font-size: clamp(26px,6vmin,40px); letter-spacing: .22em; padding-left: .22em; position: relative; margin: clamp(10px,3vh,32px) 0 clamp(15px,4vh,32px) }
+    .mascot .mark { filter: url(#snake-mint); flex: none; width: auto; pointer-events: none; height: min(63vh, 117vw, 585px); position: relative; top: 18%; mask-image: radial-gradient(ellipse 50% 49% at 50% 41%, black 65%, transparent 100%) }
+    h1 { width: max-content; font-size: clamp(26px,6vmin,40px); letter-spacing: .22em; padding-left: .22em; position: relative; margin: clamp(10px,3vh,32px) auto clamp(15px,4vh,32px) }
     progress, p, button { position: relative }
     progress { display: block; appearance: none; width: 100%; height: 7px; border: none; background: #233850; border-radius: 8px; overflow: hidden; color: #7df6cd }
     progress::-webkit-progress-bar { background: #233850 }
@@ -89,6 +89,60 @@
     notice.textContent = text('Loading…');
     overlay.querySelector('button').textContent = text('Try again');
 
+    // Godot owns the responsive Home layout. Keep the existing loader visible
+    // until its first frame is drawn, even when engine startup finishes early.
+    const landing = new Promise(resolve => {
+      window.sinapsLanding = {
+        ready(x, y, height, titleY, titleWidth, motion) {
+          resolve({x, y, height, titleY, titleWidth, motion});
+        }
+      };
+    });
+
+    async function revealHome() {
+      const destination = await Promise.race([landing, new Promise(resolve => setTimeout(resolve, 2500))]);
+      delete window.sinapsLanding;
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (!overlay.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const mark = overlay.querySelector('.mark');
+      if (!destination?.motion || !mark.naturalWidth) {
+        await overlay.animate({opacity:[1,0]}, {duration:150,fill:'forwards'}).finished;
+        return;
+      }
+
+      // Freeze the idle bob at its current offset and measure the painted image.
+      mark.parentElement.style.animationPlayState = 'paused';
+      const view = canvas.getBoundingClientRect();
+      const targetX = view.left + view.width * destination.x;
+      const travel = {duration:540, easing:'cubic-bezier(.32,0,.16,1)', fill:'forwards'};
+      function move(element, centerY, scale) {
+        const rect = element.getBoundingClientRect();
+        const dx = targetX - rect.left - rect.width / 2;
+        const dy = view.top + centerY * view.height - rect.top - rect.height / 2;
+        element.animate([
+          {transform:'translate(0,0) scale(1)'},
+          {transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + scale + ')'}
+        ], travel);
+      }
+      const title = overlay.querySelector('h1');
+      move(mark, destination.y, destination.height * view.height / mark.getBoundingClientRect().height);
+      // Exclude the trailing letter spacing and matching left padding.
+      const style = getComputedStyle(title);
+      const wordWidth = title.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.letterSpacing);
+      const wordScale = destination.titleWidth * view.width / wordWidth;
+      const baselineOffset = parseFloat(style.fontSize) * wordScale * .045;
+      move(title, destination.titleY + baselineOffset / view.height, wordScale);
+      for (const element of [bar, notice]) {
+        element.animate({opacity:[1,0]}, {duration:150,fill:'forwards'});
+      }
+      // Crossfade only once the two silhouettes line up.
+      const fade = overlay.animate({opacity:[1,0]}, {delay:490,duration:180,fill:'forwards'});
+      const finish = () => fade.finish();
+      window.addEventListener('resize', finish);
+      await fade.finished;
+      window.removeEventListener('resize', finish);
+    }
+
     class LaunchError extends Error {}
 
     async function boot() {
@@ -127,12 +181,10 @@
       });
       bar.value = 100;
       notice.textContent = text('Starting…');
-      // Keep the cover over the engine boot frame, then hand input to the game.
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        overlay.remove();
-        canvas.inert = false;
-        canvas.focus();
-      }));
+      await revealHome();
+      overlay.remove();
+      canvas.inert = false;
+      canvas.focus();
     }
 
     boot().catch(error => {
