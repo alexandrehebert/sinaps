@@ -224,7 +224,7 @@ func check_campaign_order() -> void:
 		check(game.cleared(id) == game.campaigns[id].size(),id+" cleared")
 	check(game.at_home and game.preview.is_empty(),"last campaign returns home")
 	press(KEY_LEFT)
-	check(game.preview == "glacier","wrap to last unlocked biome")
+	check(game.preview == "volcano","wrap to last unlocked biome")
 	press(KEY_RIGHT)
 	check(game.preview == "default","wrap to first biome")
 	game.action("biome/circuit")
@@ -313,7 +313,7 @@ func check_tutorial() -> void:
 	check(game.tips == ["current"],"skip familiar rings and introduce the current")
 	finish_briefing()
 	game.load_level(6)
-	check(game.tips == ["plate","stone"],"stone and plate introduction")
+	check(game.tips == ["plate","stone","timer"],"stone, plate and timer introduction")
 	press(KEY_RIGHT)
 	game._process(.03)
 	check(game.session.world.tick == 0 and game.session.paused,"steering cannot start during briefing")
@@ -325,6 +325,8 @@ func check_tutorial() -> void:
 	var marker: Vector2 = game.hud.to_global(game.hud.marker_center(stone,"stone"))
 	var local: Vector2 = game.board.to_local(marker) - Vector2(stone)
 	check(local.distance_to(Vector2(.5,.43)) < .01,"ring centers on stone engraving above the shadow")
+	press(KEY_SPACE)
+	check(game.tips == ["timer"] and game.hud.lesson("timer")[0] in game.session.world.timer_pads,"clock marker")
 	press(KEY_SPACE)
 	check(game.briefing and game.tips.is_empty() and game.session.paused,"last lesson leads to Ready")
 	press(KEY_SPACE)
@@ -472,7 +474,7 @@ func run():
 	await process_frame
 	check(game.biome_page_anchor == next_id and game.preview == "default","browse without selecting")
 	check(game.hud.hits.has("biome_page/default") or game.hud.hits.has("biome_page/forest"),"return to first page")
-	for id in ["forest","circuit","reef","glacier"]:
+	for id in ["forest","circuit","reef","glacier","volcano"]:
 		check(not game.hud.hits.has("biome/"+id),"no locked tab for "+id)
 		game.action("biome/"+id)
 		check(game.preview == "default","ignore locked selection "+id)

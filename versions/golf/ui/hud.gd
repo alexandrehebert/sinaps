@@ -314,7 +314,7 @@ func lesson(id: String) -> Array:
 		"shield":
 			return [w.shields.keys().front(),Biomes.SHIELD,tr("Shield fruit"),tr("Shield fruit disables all spikes.")]
 		"keys":
-			return [w.keys.keys().front(),b.KEY,tr("Key"),tr("Collect every key to unlock the exit.")]
+			return [w.keys.keys().front(),b.KEY,tr("Key"),tr("Find the key to unlock the exit.")]
 		"rings":
 			var ring: Vector2i = w.portals.keys().front()
 			var letter: String = w.level.rows[ring.y][ring.x]
@@ -325,16 +325,43 @@ func lesson(id: String) -> Array:
 		"plate":
 			return [w.plates.keys().front(),b.PLATE,tr("Pressure plate"),tr("Keep all plates pressed to open the gate.")]
 		"stone":
-			return [w.boulders.keys().front(),b.ROCK,tr("Stone"),tr("Push a stone straight onto a plate to hold it down.")]
+			var stone: Vector2i = w.stone_beside(w.plates)
+			if stone == w.ABSENT:
+				stone = w.boulders.keys().front()
+			return [stone,b.ROCK,tr("Stone"),tr("Push a stone straight onto a plate to hold it down.")]
 		"spikes":
 			return [w.traps.keys().front(),b.ACTIVE,tr("Spikes"),tr("Each dot lasts one move. Clear your whole body before the spikes rise!")]
+		"timer":
+			return [w.timer_pads.keys().front(),Biomes.TIMER,tr("Timed gate"),tr("Step on the clock. Reach the gate before the count ends.")]
+		"berry":
+			return [w.berries.keys().front(),Biomes.SHRINK,tr("Shrink berry"),tr("Eat this berry to lose two tail segments.")]
+		"beam":
+			return [w.emitters.keys().front(),Biomes.EMITTER,tr("Electric barrier"),tr("Cross the switch to turn off the beam.")]
+		"block_beam":
+			return [w.emitters.keys().front(),Biomes.EMITTER,tr("Electric barrier"),tr("Push a stone into the beam to block it.")]
+		"pulse":
+			return [w.emitters.keys().front(),Biomes.EMITTER,tr("Electric barrier"),tr("Cross when the beam is off. Each dot is one move before it switches.")]
+		"flow":
+			return [w.flows.keys().front(),Biomes.FLOW,tr("Jet stream"),tr("The water carries you and stones along the arrows.")]
+		"ice":
+			return [w.ice.keys().front(),Biomes.FROST,tr("Ice floor"),tr("You and stones slide straight. Queue a turn for the far side.")]
+		"crossing":
+			return [w.stone_beside(w.lava),b.ROCK,tr("Basalt crossing"),tr("Push a stone into lava. That tile stays safe until you retry.")]
+		"lava":
+			return [w.lava.keys().front(),Biomes.MAGMA,tr("Lava"),tr("Stay off the molten rock.")]
+		"rockfall":
+			return [game.board.rock_marker(),Biomes.ROLLER,tr("Rockfall"),tr("Cross behind the rolling boulder.")]
+		"lever":
+			return [w.handles.values().front(),Biomes.KNOB,tr("Rotary lever"),tr("Push the handle sideways into the green ring.")]
+		"vent":
+			return [w.vents.keys().front(),Biomes.VENT,tr("Eruption"),tr("Each dot is one move. Clear the vent with your whole body.")]
 		"patrol":
 			return [w.enemy,b.PATROL,tr("Patrol"),tr("The patrol can hit any part of your snake.")]
 	return []
 
 # Face centers in the 100-unit artwork (art/compose.py), excluding bases
 # and shadows. The spike marker surrounds the safe tile and countdown.
-const FACE_Y := {"plate":47, "stone":43, "switch":47, "spikes":47}
+const FACE_Y := {"plate":47, "stone":43, "crossing":43, "switch":47, "spikes":47}
 
 func marker_center(cell: Vector2i, id: String) -> Vector2:
 	var anchor := Vector2(.5, FACE_Y.get(id,50.0) / 100.0)
@@ -370,9 +397,9 @@ func briefing_card() -> void:
 	if not game.tips.is_empty():
 		var id: String = game.tips.front()
 		var info := lesson(id)
-		if id in ["spikes","patrol"]:
+		if id in ["spikes","patrol","lava","vent","rockfall","beam","block_beam","pulse"]:
 			tint = ROSE
-		elif id in ["plate","stone","switch"]:
+		elif id in ["plate","stone","switch","crossing"]:
 			tint = b.LILAC
 		else:
 			tint = b.GOLDEN
@@ -385,8 +412,9 @@ func briefing_card() -> void:
 	var icon := Rect2(origin+Vector2(14,14 if narrow else (height-56)*.5),Vector2(56,56))
 	box(icon,ink,16)
 	if glyph >= 0:
-		if glyph == Biomes.CURRENT:
-			draw_set_transform(icon.get_center(),Vector2(w.arrows.values().front()).angle())
+		if glyph in [Biomes.CURRENT,Biomes.FLOW,Biomes.EMITTER]:
+			var arrows: Dictionary = {Biomes.CURRENT:w.arrows,Biomes.FLOW:w.flows,Biomes.EMITTER:w.emitters}[glyph]
+			draw_set_transform(icon.get_center(),Vector2(arrows.values().front()).angle())
 			draw_texture_rect_region(b.Marks,Rect2(-25,-25,50,50),b._region(glyph))
 			draw_set_transform(Vector2.ZERO)
 		else:

@@ -165,6 +165,9 @@ biomes = {
                  shade="#db446d", rim="#38b7b5", inset="#083a50", floor="#0b465e", grid="#27768a",
                  walls=["coral"], fruits=["guava", "mango", "lime", "starfish", "pearl", "kelp",
                     "shell", "nautilus", "bubble", "anemone", "sea_grapes", "fin"]),
+    "volcano": dict(background="#21131e", panel="#482533", soft="#ffd2b8", snake="#ffda56",
+                    shade="#ff712c", rim="#e26543", inset="#321823", floor="#422331", grid="#844356",
+                    walls=["basalt"], fruits=[f"ember_{i}" for i in range(12)]),
     "glacier": dict(background="#191936", panel="#30335b", soft="#c5cef9", snake="#e0f9ff",
                     shade="#72bdf7", rim="#7898eb", inset="#222b56", floor="#303e75", grid="#5769a4",
                     walls=["ice"], fruits=["frostberry", "snowberry", "sunberry", "flake", "prism", "lantern",
@@ -234,6 +237,7 @@ materials = {
     "forest": ("#183127", "#d3ad73"),
     "circuit": ("#1a2144", "#8b9df5"),
     "reef": ("#0c3045", "#71cabc"),
+    "volcano": ("#341c2d", "#ff9e62"),
     "glacier": ("#22294c", "#a2cbf6"),
 }
 
@@ -291,6 +295,7 @@ def devices(name):
         "circuit": "",
         "reef": ring(29, 32, 5, "#c4fff4", 3) + dot(23, 44, 3, "#c4fff4")
                 + ring(71, 54, 5, "#c4fff4", 3) + dot(77, 42, 3, "#c4fff4"),
+        "volcano": stroke("M23 41 L36 21 L50 18 M77 45 L64 65 L50 68",cream,4),
         "glacier": fill("M19 37 L36 13 L50 11 L29 31Z M81 49 L64 73 L50 75 L71 55Z", "#dcf7ff"),
     }[name]
     ink = "#111833" if name == "circuit" else base
@@ -345,6 +350,7 @@ vanes = {
     "forest": "M37 20 Q59 13 59 35 Q39 44 37 20Z",
     "circuit": "M40 21 L50 17 L60 21 V30 L50 26 L40 30Z",
     "reef": "M38 24 Q39 15 50 21 Q61 15 62 24 Q50 47 38 24Z",
+    "volcano": "M34 32 L50 12 L62 29 L48 23Z",
     "glacier": "M38 24 L54 17 L60 30 L46 37Z",
 }
 
@@ -577,6 +583,41 @@ add(
     + fill("M71 14 L76 29 L90 34 L76 39 L71 54 L66 39 L52 34 L66 29Z", "#defeff"),
 )
 
+# Faceted fire fruit and the new interactive tiles.
+for i, tint in enumerate(["#ff7387", "#8bfff2", "#ffc44b", "#ce99ff"]):
+    for j, outline in enumerate(["M50 6 L85 42 L68 76 L32 76 L15 42Z",
+                                 "M50 6 L80 29 L76 62 L50 82 L24 62 L20 29Z",
+                                 "M50 5 L64 26 L86 30 L72 58 L50 80 L28 58 L14 30 L36 26Z"]):
+        add(f"ember_{3*i+j}", layered(outline, tint, "#ba3b4e")
+            + fill("M50 18 L50 65 L27 41Z",cream) + dot(60,36,5,cream))
+
+ink, hot, sun = "#331e34", "#ff5137", "#ffdf62"
+add("timer", dot(50,51,37,ink) + ring(50,51,35,sun,8) + stroke("M41 5 H59 M50 6 V15 M76 24 L83 17",sun,8)
+    + stroke("M50 31 V52 L63 59",cream,8))
+add("shrink", fill("M49 32 Q45 6 76 5 Q70 28 49 32",MINT) + dot(50,54,33,"#ce286c")
+    + dot(50,49,32,"#ff509a") + stroke("M30 35 L36 30","#ffb1db",6) + stroke("M34 50 H66",cream,11))
+add("emitter",box(8,9,80,78,16,ink)+box(76,23,19,50,6,hot)
+    +stroke("M27 25 H16 V70 H27","#ce8daf",6)+fill("M48 17 L26 53 H43 L38 78 L66 38 H50 L60 17Z",sun))
+marks["flow"] = box(0,6,100,88,15,"#126f8c")+stroke("M22 27 L43 50 L22 73 M53 27 L74 50 L53 73","#69fff6",10)
+marks["frost"] = box(2,2,96,96,14,"#63b7eb")+fill("M4 69 L62 3 H81 L4 87Z M21 96 L96 10 V42 L49 96Z","#94ddff")+stroke("M19 10 H39 M10 19 V40 M71 61 V83 M60 72 H82",cream,5)
+marks["magma"] = (box(2,2,96,96,20,"#d22122") + box(6,6,88,88,17,"#ff401d")
+    + fill("M7 56 Q24 77 43 43 T93 33 V65 Q74 46 55 74 T7 75Z","#ff8314")
+    + stroke("M14 66 Q33 79 49 51 T86 41",sun,10)
+    + dot(26,26,6,"#ffe86c") + dot(77,74,4,"#ffe86c"))
+# Flush basalt paving, with two cool edges parallel to the push.
+marks["crossing"] = (box(0,2,100,96,12,"#39384e") + box(0,5,100,90,10,"#605e78")
+    + fill("M0 37 L32 19 L69 28 L100 17 V49 L75 62 L42 47 L0 68Z","#716c84")
+    + stroke("M14 11 H86 M14 89 H86",MINT,7)
+    + stroke("M21 57 L40 45 M63 65 L78 54","#aaa0b2",4))
+marks["vent"] = dot(50,52,40,"#875061")+dot(50,48,34,ink)+ring(50,48,28,hot,6)+fill("M50 18 L71 61 L50 49 L29 61Z",hot)
+marks["roller"] = dot(50,50,46,hot)+dot(50,50,41,ink)+fill("M12 45 L29 20 L57 11 L85 34 L64 44 L40 35 L29 61Z","#885262")+stroke("M59 10 L45 34 L63 49 L39 65 L46 90 M40 65 L17 71",hot,7)+stroke("M44 34 L63 49 L39 65",sun,3)
+marks["wheel"] = ring(50,50,33,sun,9)+dot(50,50,19,ink)+dot(50,50,11,sun)
+marks["knob"] = dot(50,50,33,ink)+ring(50,50,26,sun,8)+dot(50,50,12,cream)
+marks["notch"] = ring(50,50,30,MINT,7)+dot(50,50,7,MINT)
+legend.update({"t":"timer","-":"shrink","X":"emitter","Y":"emitter","i":"frost","L":"magma",
+               "V":"vent","O":"roller","@":"wheel","h":"knob","+":"notch",**dict.fromkeys("ruld","flow")})
+directions.update({"r":0,"u":270,"l":180,"d":90,"Y":90})
+
 for biome, style in biomes.items():
     # Preserve the original atlas slots and fill out each set with three designs.
     walls = style["walls"]
@@ -590,7 +631,7 @@ def wall_layer(rows, biome):
     return terrain(biome, cells)
 
 
-def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wall_hit=False, biome="default", disarmed=False):
+def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wall_hit=False, biome="default", disarmed=False, vertical_gate=False):
     style = biomes[biome]
 
     def glyph_for(key):
@@ -631,7 +672,7 @@ def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wal
                 if c == "S" and loaded:
                     glyph = glyph_for("latched")
                 if c == "D":
-                    vertical = ("#" + line + "#")[x:x+3] == "#D#"
+                    vertical = vertical_gate or ("#" + line + "#")[x:x+3] == "#D#"
                     glyph = glyph_for("vertical_door" if vertical else "door")
                     if loaded:
                         glyph = stroke("M8 14 V86 M92 14 V86" if vertical else "M14 8 H86 M14 92 H86", MINT, RIM)
@@ -688,7 +729,7 @@ def biome_script(layers):
     lines = ["# Generated by art/compose.py --atlas alongside marks.svg.", "extends RefCounted", "",
              f"const COLUMNS := {COLUMNS}", f"const RIM := {RIM}",
              f'const KEY_COLOR := Color("{KEY}")', f'const POWER_COLOR := Color("{POWER}")',
-             *[f"const {k.upper()} := {names.index(k)}" for k in ("disabled","bridge","pit","current","shield","seated")], f'const SHADOW := Color(Color("{SHADOW_INK}"), {SHADOW_OPACITY})',
+             *[f"const {k.upper()} := {names.index(k)}" for k in ("disabled","bridge","pit","current","shield","seated","timer","shrink","emitter","flow","frost","magma","vent","roller","wheel","knob","notch","crossing")], f'const SHADOW := Color(Color("{SHADOW_INK}"), {SHADOW_OPACITY})',
              f'const DROP := Vector2(0, {SHADOW_DROP})', "", "const DATA := {"]
     for name, style in biomes.items():
         lines.append(f'\t"{name}": {{')
@@ -757,17 +798,18 @@ if __name__ == "__main__":
         if checking:
             continue
         fruits = biomes[biome]["fruits"]
-        svg = compose(rows, path, locked_exit, direction, fruit_start=start, biome=biome)
+        vertical_gate = '"vertical_gate": true' in data
+        svg = compose(rows, path, locked_exit, direction, vertical_gate=vertical_gate, fruit_start=start, biome=biome)
         count = "".join(rows).count("f")
         if count:
             (HERE/"fruit").mkdir(exist_ok=True)
             for attempt in range(1, math.ceil(len(fruits)/count)):
-                study = compose(rows, path, locked_exit, direction, fruit_start=start+attempt*count, biome=biome)
+                study = compose(rows, path, locked_exit, direction, vertical_gate=vertical_gate, fruit_start=start+attempt*count, biome=biome)
                 (HERE/"fruit"/f"{stem}-{attempt}.svg").write_text(study)
         if locked_exit:
             opened = [line.replace("k", ".").replace("f", ".").replace("!", ".") for line in rows]
             (HERE/"open-exits").mkdir(exist_ok=True)
-            (HERE/"open-exits"/f"{stem}.svg").write_text(compose(opened, path, False, direction, biome=biome,
+            (HERE/"open-exits"/f"{stem}.svg").write_text(compose(opened, path, False, direction, vertical_gate=vertical_gate, biome=biome,
                                                               disarmed=any("!" in row for row in rows)))
         (HERE/"maps"/f"{stem}.svg").write_text(svg)
         if i == 1:
@@ -777,9 +819,9 @@ if __name__ == "__main__":
         if "ooHb.P" in "".join(rows):
             # Heavy Lifting, after two rightward pushes.
             pushed = [row.replace("ooHb.P", "..ooHP") for row in rows]
-            (HERE/"plate-loaded.svg").write_text(compose(pushed, path, False, direction, loaded=True, biome=biome))
+            (HERE/"plate-loaded.svg").write_text(compose(pushed, path, False, direction, vertical_gate=vertical_gate, loaded=True, biome=biome))
         if any("D" in row for row in rows):
-            (HERE/f"gate-open-{stem}.svg").write_text(compose(rows, path, locked_exit, direction, loaded=True, biome=biome))
+            (HERE/f"gate-open-{stem}.svg").write_text(compose(rows, path, locked_exit, direction, vertical_gate=vertical_gate, loaded=True, biome=biome))
         if i == 2:
             # Show the second supported portal pair in the same crossing study.
             alternate = [line.translate(str.maketrans("AB", "CF")) for line in rows]

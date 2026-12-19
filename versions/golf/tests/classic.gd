@@ -13,7 +13,7 @@ func arena(rows: Array, value := 17) -> Dictionary:
 	return {"classic":true, "seed":value, "rows":rows, "dir":Vector2i.RIGHT}
 
 func check_speeds() -> void:
-	var initial := {"default":1.0, "forest":1.15, "circuit":1.30, "reef":1.45, "glacier":1.60}
+	var initial := {"default":1.0, "forest":1.15, "circuit":1.30, "reef":1.45, "glacier":1.60, "volcano": 1.75}
 	for biome in initial:
 		var base: float = initial[biome]
 		var trial := Session.new(arena(["ooHf...."]))

@@ -23,6 +23,7 @@ colors = {
     "forest": ("#603f32", "#ac724b", "#d5a06d", "#76442e", "#905633", "#d3935f"),
     "circuit": ("#222958", "#394482", "#6674bd", "#253066", "#4d59a0", "#7583cb"),
     "reef": ("#123447", "#206378", "#3891a1", "#144e65", "#257689", "#4eada9"),
+    "volcano": ("#281927", "#694354", "#af6971", "#493044", "#845465", "#ff9054"),
     "glacier": ("#394d8b", "#6084c5", "#99c8f3", "#4e70b1", "#739cda", "#acdaff"),
 }
 
@@ -150,6 +151,9 @@ def single(biome, a, ident):
             t += dot(72, 39, 6, hi) + dot(59, 18, 5, hi)
         if a == 2:
             t += ring(31, 45, 12, hi, 6) + ring(58, 30, 7, hi, 5) + dot(62, 61, 6, hi) + dot(79, 52, 3, hi)
+    elif biome == "volcano":
+        t += fill("M4 35 L53 10 L95 40 L63 68Z", mid)
+        t += stroke(["M15 27 L53 41 L48 58 L68 73", "M64 12 L50 35 L72 52", "M23 74 L31 47 L55 38"][a], hi, 4)
     else:
         if a == 0:
             t += fill("M5 29 L37 8 L75 11 L95 34 L54 43Z", "#8db9eb")
@@ -269,7 +273,19 @@ def terrain(biome, cells):
         rng = random.Random(x0 * 237 + y0 * 11 + len(part))
         lines, adj = routes(part)
         nodes = sorted(p for p in part if len(adj[p]) != 2)
-        if biome in ("default", "reef"):
+        if biome == "reef" and y1 - y0 > 100:
+            # Follow the coral around bends. Crosswise bands on tall walls
+            # otherwise look like gaps between individual blocks.
+            for j, line in enumerate(lines):
+                spine = list(line)
+                for end, neighbor in ((0, 1), (-1, -2)):
+                    x, y = line[end]
+                    if len(adj[(x // 100, y // 100)]) == 1:
+                        u, v = line[neighbor]
+                        spine[end] = (x + (x - u) * 0.5, y + (y - v) * 0.5)
+                g += stroke(strand(spine, 5, 14, j), deep, 24)
+                g += stroke(strand(spine, -13, 14, j), mid, 7)
+        elif biome in ("default", "reef"):
             # One field of flowing sediment across the entire connected region.
             stride = 62 if biome == "default" else 83
             for y in range(y0 + 32, y1 + 40, stride):
@@ -361,6 +377,13 @@ def terrain(biome, cells):
                     g += move(x, y, ring(6, -8, 9, hi, 5) + ring(-10, 12, 6, hi, 4) + dot(-9, -19, 4, hi))
                 else:
                     g += move(x - 50, y - 46, stroke(coral, hi, 8))
+        if biome == "volcano":
+            for x,y in part:
+                basalt = fill("M-16 15 L44 0 L94 26 L85 72 L21 88Z", mid if rng.random() < .5 else deep)
+                basalt += stroke("M-16 15 L44 0 L94 26", light, 4)
+                if rng.random() < .55:
+                    basalt += stroke("M44 0 L36 33 L58 48 L40 77 M58 48 L75 42", hi, 4)
+                g += move(x*100,y*100,basalt)
         if biome == "glacier":
             # Shared vertices make the ice facets cross old cell boundaries.
             field = [

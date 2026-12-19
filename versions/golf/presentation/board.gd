@@ -36,6 +36,9 @@ var wall_texture: Texture2D
 var fruit_marks := {}
 var _next_fruit := {}
 var terrain := Node2D.new()
+var pools := Sprite2D.new()
+var _cooled := 0
+var molten := ShaderMaterial.new()
 
 
 func _ready():
@@ -43,6 +46,27 @@ func _ready():
 	add_child(terrain)
 	terrain.show_behind_parent = true
 	terrain.draw.connect(_draw_terrain)
+	molten.shader = preload("res://presentation/molten.gdshader")
+	pools.material = molten
+	pools.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	pools.centered = false
+	pools.position = -Vector2.ONE
+	pools.show_behind_parent = true
+	add_child(pools)
+
+
+func _build_pools(state) -> void:
+	_cooled = state.basalt.size()
+	pools.visible = not state.lava.is_empty()
+	if not pools.visible:
+		pools.texture = null
+		return
+	# Pad the mask with one dry cell so border lookups never wrap or clamp to lava.
+	var mask := Image.create(state.width + 2, state.height + 2, false, Image.FORMAT_R8)
+	mask.fill(Color.BLACK)
+	for cell in state.lava:
+		mask.set_pixelv(cell + Vector2i.ONE, Color.WHITE)
+	pools.texture = ImageTexture.create_from_image(mask)
 
 
 func _assign_fruit(state) -> void:
@@ -75,6 +99,7 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 		terrain.queue_redraw()
 	if fresh:
 		world = state
+		_build_pools(state)
 		pending_contact = false
 		contact_fraction = 1.0
 		pending_win = false
@@ -92,15 +117,21 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 		snapshot = {
 			"tick": state.tick, "trap_phase": state.trap_phase(), "head": body.front(), "dir": state.dir, "tail": body.back(),
 			"tail_mouth": state.breaks.get(body.size() - 2), "enemy": state.enemy,
+			"handles": state.handles.duplicate(), "body": body.duplicate(), "breaks": state.breaks,
 			"rocks": state.boulders.duplicate(), "open": state.door_open,
 			"pressed": state.plates.keys().filter(state.pressed),
 		}
 		if fresh or previous.tick + 1 != state.tick:
 			previous = snapshot
+		if body.size() < previous.body.size():
+			previous.tail = previous.body[body.size()-1]
+			previous.tail_mouth = previous.breaks.get(body.size()-2)
 		if state.status == "lost":
 			_set_contact()
 		if not fresh and not reduced:
 			for e in state.events:
+				if e.type == "push" and state.cooling == e.cell:
+					continue
 				if e.type == "loss":
 					pending_contact = true
 					continue
@@ -109,6 +140,9 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 					continue
 				effects.append({"type": e.type, "pos": Snake.center(e.cell), "start": clock})
 	t = clampf(fraction, 0, contact_fraction)
+	# Keep the molten surface under the moving stone until it lands.
+	if state.basalt.size() != _cooled and (reduced or t >= .65 or state.cooling == state.ABSENT):
+		_build_pools(state)
 	if pending_contact and t >= contact_fraction:
 		effects.append({"type":"loss", "pos":contact_point, "start":clock})
 		pending_contact = false
@@ -117,6 +151,8 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 		pending_win = false
 	if not reduced:
 		clock += get_process_delta_time()
+	if pools.visible:
+		molten.set_shader_parameter("seconds", 0.0 if reduced else clock)
 	while not effects.is_empty() and clock - effects.front().start > 0.65:
 		effects.pop_front()
 	queue_redraw()
@@ -125,7 +161,7 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 func _set_contact() -> void:
 	# All losses stop at the start of the fatal step unless the actors
 	# still need to move towards each other. Never force a completed step.
-	contact_fraction = 0.0
+	contact_fraction = 1.0 if world.reason in ["Rockfall","Eruption","Electric barrier"] else 0.0
 	var target := Snake.center(world.impact)
 	contact_point = target
 	if world.boundary_hit:
@@ -145,6 +181,8 @@ func _set_contact() -> void:
 
 
 func gate_axis(cell: Vector2i) -> Vector2:
+	if world.level.get("vertical_gate", false):
+		return Vector2.DOWN
 	var left_blocked: bool = cell.x == 0 or world.walls.has(cell + Vector2i.LEFT)
 	var right_blocked: bool = cell.x == world.width - 1 or world.walls.has(cell + Vector2i.RIGHT)
 	if left_blocked and right_blocked:
@@ -262,7 +300,7 @@ func seated_fraction(cell: Vector2i) -> float:
 	var on_plate: bool = world.plates.has(cell)
 	if reduced or previous.rocks.has(cell):
 		return 1.0 if on_plate else 0.0
-	var from_plate: bool = world.plates.has(cell - world.dir)
+	var from_plate: bool = not world.slide.is_empty() and world.plates.has(world.slide.front())
 	var leaving := 1.0 - smoothstep(0.0, 0.25, t) if from_plate else 0.0
 	var arriving := smoothstep(0.75, 1.0, t) if on_plate else 0.0
 	return maxf(leaving, arriving)
@@ -276,11 +314,106 @@ func eye_state() -> Snake.Eyes:
 	return Snake.Eyes.OPEN
 
 
+func _countdown(cell: Vector2i, moves: int, color: Color) -> void:
+	var pos := Snake.center(cell)
+	draw_circle(pos, 32, INK, true, -1, true)
+	draw_arc(pos, 30, 0, TAU, 28, color, 5, true)
+	draw_string(ThemeDB.fallback_font, pos + Vector2(-40,15), str(moves), HORIZONTAL_ALIGNMENT_CENTER, 80, 41, color)
+
+
+func _stone_position() -> Vector2:
+	var path: Array = world.slide
+	var phase := t * (path.size()-1)
+	var i := mini(floori(phase),path.size()-2)
+	return Snake.center(path[i]).lerp(Snake.center(path[i+1]),phase-i)
+
+
+func _devices(time: float) -> void:
+	for cell in world.basalt:
+		var arriving: bool = not reduced and world.cooling == cell
+		var amount := smoothstep(.5,.8,t) if arriving else 1.0
+		_mark(Biomes.CROSSING, Snake.center(cell),100,Vector2(world.basalt[cell]).angle(),Color(Color.WHITE,amount))
+	if not reduced and world.cooling != world.ABSENT and t < 1:
+		_mark(ROCK, _stone_position(), 100 * (1.0 - smoothstep(.55,1.0,t)))
+	for p in world.ice:
+		_mark(Biomes.FROST, Snake.center(p))
+	for p in world.flows:
+		var flow := Vector2(world.flows[p])
+		_mark(Biomes.FLOW, Snake.center(p), 100, flow.angle())
+		draw_circle(Snake.center(p) + flow * (fmod(time*52,80)-40) + flow.orthogonal()*34, 4, MINT)
+	for p in world.berries:
+		_mark(Biomes.SHRINK, Snake.center(p), 100 + 4*sin(3*time))
+	for p in world.timer_pads:
+		_mark(Biomes.TIMER, Snake.center(p))
+	for p in world.emitters:
+		var pos := Snake.center(p)
+		_mark(Biomes.EMITTER, pos, 100, Vector2(world.emitters[p]).angle())
+		if world.level.get("pulse",false) and not world.switched:
+			for i in 4 - world.tick % 4:
+				draw_circle(pos + Vector2(i*16-24,-37), 6, DANGER if world.tick % 8 < 4 else MINT)
+	for p in world.beam:
+		var pos := Snake.center(p)
+		var half := Vector2(world.beam[p]) * 50
+		draw_line(pos-half,pos+half,Color(DANGER,.3),32)
+		draw_line(pos-half,pos+half,DANGER,14)
+		draw_line(pos-half,pos+half,Color.WHITE,5)
+	for p in world.vents:
+		var pos := Snake.center(p)
+		_mark(Biomes.VENT, pos)
+		if world.erupting():
+			_mark(Biomes.MAGMA, pos, 94)
+		else:
+			var moves: int = 6 - world.tick % 8
+			for i in moves:
+				draw_circle(pos + Vector2((i-(moves-1)*.5)*14,-37), 5, DANGER if moves <= 2 else GOLDEN)
+	for p in world.notches:
+		_mark(Biomes.NOTCH, Snake.center(p))
+	for pivot in world.handles:
+		var pos := Snake.center(pivot)
+		var arm := Vector2(world.handles[pivot] - pivot)
+		if not reduced:
+			arm = Vector2(previous.handles[pivot] - pivot).slerp(arm,t)
+		var end := pos + arm * 100
+		draw_line(pos, end, INK, 29, true)
+		draw_line(pos, end, GOLDEN, 14, true)
+		_mark(Biomes.WHEEL, pos)
+		_mark(Biomes.KNOB, end)
+		if world.notches.has(world.handles[pivot]):
+			draw_arc(end,36,0,TAU,32,MINT,7,true)
+	for source in world.lanes:
+		var center := Snake.center(source)
+		for y in world.height:
+			var pos: Vector2 = center + Vector2.DOWN * y * 100
+			draw_rect(Rect2(pos-Vector2(42,50),Vector2(84,100)),Color(DANGER,.13))
+			draw_polyline(PackedVector2Array([pos+Vector2(-23,-10),pos+Vector2(0,7),pos+Vector2(23,-10)]),Color(DANGER,.65),8,true)
+
+
+func rock_marker() -> Vector2i:
+	for source in world.lanes:
+		var row: int = world.rock_row(source,world.tick)
+		if row >= 0 and row < world.height:
+			return source + Vector2i.DOWN * row
+	return world.lanes.keys().front()
+
+
+func _rockfalls() -> void:
+	for source in world.lanes:
+		var row: int = world.rock_row(source,world.tick)
+		var y := float(row)
+		if not reduced and world.tick > 0:
+			y -= 1.0 - t
+		if y < 0:
+			_countdown(source, -row if row < 0 else 1, DANGER)
+		elif y < world.height:
+			_mark(Biomes.ROLLER, Snake.center(source)+Vector2.DOWN*y*100, 100, y*1.8)
+
+
 func _draw():
 	if not world:
 		return
 	draw_set_transform(Vector2.ZERO, 0, UNIT)
 	var time := 0.0 if reduced else clock
+	_devices(time)
 	for p in world.arrows:
 		_mark(Biomes.CURRENT, Snake.center(p), 100, Vector2(world.arrows[p]).angle())
 	for p in world.bridges:
@@ -323,8 +456,8 @@ func _draw():
 			draw_circle(Snake.center(p) + offset, 5, color, true, -1, true)
 	for p in world.boulders:
 		var pos := Snake.center(p)
-		if not reduced and not previous.rocks.has(p):
-			pos -= Vector2(world.dir) * (1 - t) * 100
+		if not reduced and not previous.rocks.has(p) and world.slide.size() >= 2:
+			pos = _stone_position()
 		var seated := seated_fraction(p)
 		if seated < 1.0:
 			_mark(ROCK, pos, 100.0, 0.0, Color(Color.WHITE, 1.0 - seated))
@@ -338,6 +471,14 @@ func _draw():
 		var exit_mark: int = EXIT_MARKS[world.level.get("exit_dir", Vector2i.RIGHT)] if world.exit_open() else LOCK
 		_mark(exit_mark, Snake.center(world.exit_cell))
 	Snake.paint(self, world, previous, t, eye_state(), biome)
+	_rockfalls()
+	if world.remaining > 0:
+		for p in world.doors:
+			if not world.body.has(p) and world.door_open:
+				_countdown(p,world.remaining,DANGER if world.remaining <= 2 else MINT)
+		for p in world.timer_pads:
+			if not world.body.has(p):
+				_countdown(p,world.remaining,GOLDEN)
 	if world.enemy.x >= 0:
 		var patrol: Array = world.level.patrol
 		var heading: Vector2i = patrol[(world.tick+1) % patrol.size()] - world.enemy
@@ -357,6 +498,17 @@ func _draw():
 
 
 func _effect(kind: String, pos: Vector2, phase: float):
+	if kind == "cool":
+		# Float the steam above the crossing, leaving the next move visible.
+		var u := clampf((phase-.25)/.75,0,1)
+		if u > 0:
+			for i in 3:
+				var offset := Vector2((i-1)*(16+u*12),-u*68-12*(i%2))
+				draw_circle(pos+offset, 9+u*16, Color(Color("ffecdd"),.72*(1-u)),true,-1,true)
+			for i in 6:
+				var spark := Vector2.from_angle(TAU*i/6.0+.3)*(24+u*43)
+				draw_circle(pos+spark, 5*(1-u), GOLDEN,true,-1,true)
+		return
 	var tint := MINT
 	match kind:
 		"eat": tint = GOLDEN

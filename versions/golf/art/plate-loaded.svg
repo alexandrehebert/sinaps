@@ -35,6 +35,7 @@
 <circle cx="300" cy="300" r="3" fill="#80506a"/>
 <circle cx="400" cy="300" r="3" fill="#80506a"/>
 <circle cx="500" cy="300" r="3" fill="#80506a"/>
+<g transform="translate(500 300)"><g opacity="0.42" transform="translate(0 6)"><circle cx="50" cy="51" r="37" fill="#020914"/><circle cx="50" cy="51" r="35" fill="none" stroke="#020914" stroke-width="8"/><path d="M41 5 H59 M50 6 V15 M76 24 L83 17" fill="none" stroke="#020914" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 31 V52 L63 59" fill="none" stroke="#020914" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></g><circle cx="50" cy="51" r="37" fill="#331e34"/><circle cx="50" cy="51" r="35" fill="none" stroke="#ffdf62" stroke-width="8"/><path d="M41 5 H59 M50 6 V15 M76 24 L83 17" fill="none" stroke="#ffdf62" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 31 V52 L63 59" fill="none" stroke="#fff4cf" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/></g>
 <circle cx="600" cy="300" r="3" fill="#80506a"/>
 <circle cx="700" cy="300" r="3" fill="#80506a"/>
 <circle cx="800" cy="300" r="3" fill="#80506a"/>

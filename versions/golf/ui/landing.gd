@@ -6,7 +6,7 @@ const Biomes = preload("res://presentation/biomes.gd")
 const WORDMARK := preload("res://ui/brand/wordmark.svg")
 const IVORY := Color("#fff3dd")
 # The sky and mascot share these weights, including during interrupted fades.
-const PALETTES := ["", "default", "forest", "circuit", "reef", "glacier"]
+const PALETTES := ["", "default", "forest", "circuit", "reef", "glacier", "volcano"]
 var _weights := PackedFloat32Array()
 var _target := -1
 var _fade: Tween

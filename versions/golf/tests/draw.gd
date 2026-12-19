@@ -11,6 +11,37 @@ func _initialize() -> void:
 func run() -> void:
 	var board = preload("res://presentation/board.gd").new()
 	root.add_child(board)
+	# Check the same mask used by the pool shader, including edge cells and holes.
+	var pool = World.new({"rows":["LL.L","H.LE"],"dir":Vector2i.RIGHT})
+	board.sync(pool,1,false)
+	var mask = board.pools.texture.get_image()
+	for y in mask.get_height():
+		for x in mask.get_width():
+			if (mask.get_pixel(x,y).r > .5) != pool.lava.has(Vector2i(x-1,y-1)):
+				printerr("FAIL molten pool mask")
+				quit(1)
+				return
+	board.clock = 2.0
+	board.sync(pool,1,true)
+	if not board.pools.visible or board.molten.get_shader_parameter("seconds") != 0.0:
+		printerr("FAIL static pools with reduced motion")
+		quit(1)
+		return
+	for reduced in [true,false]:
+		var crossing = World.new({"rows":["HbLLE"],"dir":Vector2i.RIGHT})
+		board.sync(crossing,1,reduced)
+		crossing.step()
+		board.sync(crossing,.2,reduced)
+		if (board.pools.texture.get_image().get_pixel(3,1).r < .5) != reduced:
+			printerr("FAIL lava should remain until the stone lands, unless motion is reduced")
+			quit(1)
+			return
+		board.sync(crossing,.9,reduced)
+		mask = board.pools.texture.get_image()
+		if mask.get_pixel(3,1).r > .5 or mask.get_pixel(4,1).r < .5:
+			printerr("FAIL cooled tile does not match pool mask")
+			quit(1)
+			return
 	var regions := {}
 	for id in Biomes.DATA:
 		var sample = World.new({"biome":id,"rows":["H!T>~E"],"dir":Vector2i.RIGHT})

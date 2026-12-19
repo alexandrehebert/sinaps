@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Routes start on tick one. A dot lets the snake continue forward.
-const CAMPAIGNS := {"default": "Origins", "forest": "Forest", "circuit": "Circuit", "reef": "Reef", "glacier": "Glacier"}
+const CAMPAIGNS := {"default": "Origins", "forest": "Forest", "circuit": "Circuit", "reef": "Reef", "glacier": "Glacier", "volcano": "Volcano"}
 const DATA = [
 	{
 		"title": "Awakening",
@@ -28,17 +28,17 @@ const DATA = [
 		"rows": [
 			".............",
 			"......#......",
-			"..k...#...E..",
+			"...k..#...E..",
 			"......#......",
-			"..#####......",
-			"..........#..",
-			".ooH......#..",
-			".............",
+			"..#...#......",
+			"..#..........",
+			".ooH..#......",
+			"......#..##..",
 			"............."
 		],
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.DOWN,
-		"solution": "UL.U..RU.R.......D."
+		"exit_dir": Vector2i.UP,
+		"solution": "U...R.D..R....U.."
 	},
 	{
 		"title": "Elsewhere",
@@ -78,11 +78,11 @@ const DATA = [
 	},
 	{
 		"title": "Connection",
-		"hint": "Hit the switch. The gate stays open.",
+		"hint": "Open the gate before time runs out.",
 		"rows": [
 			".......#.....",
 			".......#.....",
-			"..S.~..#..E..",
+			"..S.~t.#..E..",
 			".......#.....",
 			"...##..D.....",
 			".......#.....",
@@ -90,6 +90,7 @@ const DATA = [
 			".......#.....",
 			".......#....."
 		],
+		"timer_moves": 6,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
 		"solution": "ULU..R..D.R....U."
@@ -119,13 +120,14 @@ const DATA = [
 			".........#...",
 			".........#...",
 			".......>.D...",
-			"..##.....#...",
+			"..##.t...#...",
 			".ooHb.P#.#...",
 			"..##...#.#...",
 			".........#.E.",
 			".........#...",
 			".........#..."
 		],
+		"timer_moves": 7,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.DOWN,
 		"solution": "R.U.R.....D..."
@@ -177,7 +179,7 @@ const DATA = [
 			".....#.#.....",
 			".....#.#.....",
 			".....#.#.....",
-			".ooH.......E.",
+			".ooH.-.....E.",
 			".....#.#.....",
 			".....#.#.....",
 			".....#.#.....",
@@ -199,13 +201,13 @@ const DATA = [
 		"rows": [
 			"......#......",
 			"...#..#..##..",
-			"..k...#....E.",
+			"..k-..#....E.",
 			"...#..#.###..",
 			".#.#A.#...#..",
 			"...####.#.#..",
-			"ooH...#.B.~k.",
-			"..###.#..##..",
-			"......#......"
+			"ooH...#.B.~..",
+			"o.###.#..##..",
+			"o.....#......"
 		],
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
@@ -215,16 +217,15 @@ const DATA = [
 		"title": "Canopy",
 		"biome": "forest",
 		"hint": "Hit the switch. The gate stays open.",
-		"fruit_start": 3,
 		"rows": [
 			".......#.....",
-			".....S.#..##.",
+			"...-.S.#..##.",
 			".##.#..#.....",
 			"....#v.#.##..",
 			"ooH....D.~...",
-			"..###..#.#.#.",
-			"....#..#.#...",
-			"..#....#..fE.",
+			"o.###..#.#.#.",
+			"o...#..#.#...",
+			"..#....#...E.",
 			".......#....."
 		],
 		"dir": Vector2i.RIGHT,
@@ -235,17 +236,16 @@ const DATA = [
 		"title": "Roots",
 		"biome": "forest",
 		"hint": "Leave the stone on the plate.",
-		"fruit_start": 4,
 		"rows": [
 			"........#....",
 			"..###...#....",
-			"......f>D....",
+			".......>D....",
 			"...##.#.#.#..",
-			"..#...#.#.#..",
+			"..#..-#.#.#..",
 			"..#.#...#.#..",
 			"ooH.b.P.#..E.",
-			"..###...#....",
-			"........#...."
+			"o.###...#....",
+			"o.......#...."
 		],
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.DOWN,
@@ -261,7 +261,7 @@ const DATA = [
 			".#..#.#.#..E.",
 			"...A#B.!#.#..",
 			"##..###.#.#..",
-			"....#...#....",
+			"...-#...#....",
 			".##.#.#T###..",
 			"ooHf#..C#F.f.",
 			"....#...#....",
@@ -303,9 +303,9 @@ const DATA = [
 			"..~###.#k.#..",
 			".#...#.#..#v.",
 			".#.#.#....#..",
-			"ooH..#B.bP#E.",
-			"..##.#....#..",
-			".....#....#.."
+			"ooH..#B-bP#E.",
+			"o.##.#....#..",
+			"o....#....#.."
 		],
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.DOWN,
@@ -314,37 +314,30 @@ const DATA = [
 	{
 		"title": "Pulse",
 		"biome": "circuit",
-		"hint": "Shield fruit disables all spikes.",
-		"require_food": true,
+		"hint": "Cross the switch to turn off the beam.",
 		"rows": [
-			"........#....",
-			"....S.!.#....",
+			".......Y#....",
+			"....S...#....",
 			".###.#..#.##.",
 			".....#..#....",
-			"ooH.f#..D..#.",
+			"ooH..#..D..E.",
 			".....#..##.#.",
-			"..####..##T..",
-			"........##fE.",
+			"..####..##...",
+			"........##...",
 			"........#...."
-		],
-		"patrol": [
-			Vector2i(7, 3), Vector2i(7, 4), Vector2i(7, 5), Vector2i(7, 6),
-			Vector2i(7, 7), Vector2i(7, 8), Vector2i(7, 7), Vector2i(7, 6),
-			Vector2i(7, 5), Vector2i(7, 4), Vector2i(7, 3), Vector2i(7, 2),
-			Vector2i(7, 1), Vector2i(7, 0), Vector2i(7, 1), Vector2i(7, 2)
 		],
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
-		"solution": "R.U..R.D..R...D..R",
+		"solution": "R.U..R.D..R....",
 	},
 	{
 		"title": "Relay",
 		"biome": "circuit",
-		"hint": "Find both keys.",
+		"hint": "Find the key to unlock the exit.",
 		"rows": [
 			".....#...#...",
-			"..kTA#.E.#...",
-			"...#.#...####",
+			"...TA#.E.#...",
+			"X..#.#...####",
 			".#^#.#.F.#.C.",
 			".#.#.######T.",
 			".#...#.#..#..",
@@ -352,6 +345,7 @@ const DATA = [
 			".....#.#.....",
 			".....#......."
 		],
+		"pulse": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
 		"solution": "U....R.R..U..U.",
@@ -367,7 +361,7 @@ const DATA = [
 			"..#...#....#.",
 			"##########T#.",
 			"......#...~#.",
-			"ooH.A.#.C.k#.",
+			"ooH.A.#XC.k#.",
 			"...####.#....",
 			"......#.#...."
 		],
@@ -381,7 +375,7 @@ const DATA = [
 		"hint": "Leave a stone on each plate.",
 		"rows": [
 			".........#...",
-			".###...###.E.",
+			".###...#Y#.E.",
 			".......bP#...",
 			"..###T#..#...",
 			"..###.#..D>..",
@@ -404,7 +398,7 @@ const DATA = [
 			"..........#..",
 			".##...#...#..",
 			".##.S.#.#.#E.",
-			".##.f.#.#.#..",
+			".##.f.#Y#.#..",
 			".###.v#...#..",
 			"...#.P..~.D..",
 			"ooH.f.#.#####",
@@ -423,7 +417,7 @@ const DATA = [
 			"..........#..",
 			"......~...#..",
 			"...bP...S.#..",
-			".....##...#..",
+			".....##Y..#..",
 			"....<.....D..",
 			"...##.....#..",
 			".ooH.b.P..#E.",
@@ -440,7 +434,7 @@ const DATA = [
 		"hint": "Power the gate and collect the key.",
 		"rows": [
 			".......#..#..",
-			".###..##..###",
+			".###..##.Y###",
 			"...A.T##T.D..",
 			".####S##k##..",
 			".####~##.##..",
@@ -462,7 +456,7 @@ const DATA = [
 			".E....#......",
 			"......#......",
 			"###D###.B.>S.",
-			"###T###......",
+			"###T###X.....",
 			"......#..#...",
 			"ooH.A.#.k~...",
 			"......#......",
@@ -474,6 +468,7 @@ const DATA = [
 			Vector2i(10, 8), Vector2i(10, 7), Vector2i(10, 6), Vector2i(10, 5),
 			Vector2i(10, 4), Vector2i(10, 3), Vector2i(10, 2), Vector2i(10, 1)
 		],
+		"pulse": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.LEFT,
 		"solution": "R.....D..L...U..LU....L."
@@ -481,83 +476,78 @@ const DATA = [
 	{
 		"title": "Lagoon",
 		"biome": "reef",
-		"hint": "Shield fruit disables all spikes.",
+		"hint": "The water carries you and stones along the arrows.",
 		"rows": [
 			".....#.......",
-			".!...#..B..f.",
-			"...#.#.###...",
-			"##.#T#...#...",
-			"...#A###.#S##",
-			"...#.....#...",
-			"ooH###f.v##D#",
-			".....#..k#...",
-			".....#...#.E."
+			".....#..###..",
+			"...#.#.....E.",
+			".....#...##..",
+			"....rr.k.....",
+			"..#.u#...##..",
+			"ooH.u#.......",
+			".....#..#....",
+			".....#......."
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.DOWN,
-		"solution": "U...LUR..D..L.D.R.D...L.U.L.UR..D.LD.RD.."
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R......U.R..."
 	},
 	{
 		"title": "Current",
 		"biome": "reef",
-		"hint": "Mind your tail as the spikes rise.",
+		"hint": "Hit the switch. The gate stays open.",
 		"rows": [
 			".....#...#...",
-			".k~.^#B..D.E.",
-			".##..#...####",
-			"....S##.#####",
-			"##T###..#....",
-			".....#.##..#.",
-			"ooH..#...#..k",
-			"..##.###.#...",
-			".....A......."
+			".....#...#...",
+			"....Srrrd#...",
+			"...#.#..d#...",
+			".....##.d#...",
+			"...#.#...#...",
+			"ooH..#...D.E.",
+			".....#...#...",
+			".....#...#..."
 		],
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
-		"solution": "R.UL.U.R.U..L...DR..D.LD..R.D.R.DLUR......U.L.D.L....DR.UR.."
+		"solution": "U...R.....D...R.."
 	},
 	{
 		"title": "Coral",
 		"biome": "reef",
 		"hint": "Leave the stone on the plate.",
-		"fruit_start": 3,
 		"rows": [
 			".....#.....#.",
 			".ooH.#.B.S.DE",
-			".....#.....#.",
-			"##.##########",
-			"...b.P#......",
-			".^.#..#.###..",
-			"..~#..#...#..",
-			".k.#A.#.f....",
+			"..dl.#.....#.",
+			"##d##########",
+			"...brP#......",
+			".^..d.#.###..",
+			"..~.rd#...#..",
+			"...#Ad#......",
 			"...#........."
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
-		"solution": "DLD....LU..R..D.RD.R..ULDL..UR...."
+		"solution": "D......LU..R.DR....LUR...."
 	},
 	{
 		"title": "Atoll",
 		"biome": "reef",
-		"hint": "Find both keys.",
-		"fruit_start": 4,
+		"hint": "Find the key to unlock the exit.",
 		"rows": [
 			"...>.....#...",
-			".k.#..f....k.",
+			".k.#.........",
 			"...A.....B...",
 			"########.####",
 			"....#..#.~..S",
-			".E..D..#..#..",
-			"....#..#....C",
-			"#####..######",
+			".E..Dll#d.#..",
+			"....#.u#rrr.C",
+			"#####.u######",
 			"ooH..>F......"
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.LEFT,
-		"solution": "R...U.L...U..R..DL...U.R....D.R.D...R...U..L...."
+		"solution": "R...U.L...U..R.DL..U.R....D.R.D.......U......."
 	},
 	{
 		"title": "Undertow",
@@ -566,29 +556,29 @@ const DATA = [
 		"fruit_start": 5,
 		"rows": [
 			".......#.....",
-			".f###..#.k.E.",
+			".f###..#...E.",
 			"..#....###D##",
 			"^.#.##.#.....",
-			".~#..f.#..B..",
-			"..##.#.######",
-			"ooH..#...P.A.",
-			".##..#...#...",
-			".....#.S.#..."
+			".~#...d#..B..",
+			"..##.#d######",
+			"ooH..#d.rP.A.",
+			".##..#d.u#...",
+			".....#rSu#..."
 		],
-		"require_food": true,
+		"growth_food": true,
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.DOWN,
-		"solution": "R.DLUL..U....RD....R..U.R.D...R.U.R..U..LUR.D"
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R.DLUL..U....RD....R..U.R............U..R"
 	},
 	{
 		"title": "Tidepool",
 		"biome": "reef",
 		"hint": "Leave a stone on each plate.",
 		"rows": [
-			"......#.~....",
-			".k.#..#.A.>S.",
-			"...#..#..##..",
-			"##.#..##.####",
+			"......#d~lll.",
+			"...#..#dA.>S.",
+			"...#..#rd##..",
+			"##.#..##d####",
 			"...b.P#..###E",
 			"...#..#.####D",
 			"ooH#B.#.b.P..",
@@ -597,7 +587,7 @@ const DATA = [
 		],
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
-		"solution": "U....LDRD.R.D.R..UL...D.RD.LD.R..DR.ULDRU.."
+		"solution": "U....LDRD.R.D.R..U.........LD.R..DR.ULDRU.."
 	},
 	{
 		"title": "Breaker",
@@ -606,100 +596,93 @@ const DATA = [
 		"rows": [
 			".....#....~..",
 			".E...#...S.#k",
-			".....#.###...",
-			"###D##..B....",
-			".....#####.##",
-			".###.#.......",
-			"...#.#.T.>.C.",
+			".....#.###..u",
+			"###D##..B..ru",
+			"...ul#####.##",
+			".###u#.......",
+			"...#u#.T.>.C.",
 			"ooH#A#.##..#.",
 			".....#F....#."
 		],
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.LEFT,
-		"solution": "DR.UR...U..L..DRD....RU.R...U..L.U..LU..L."
+		"solution": "DR.UR......L..DRD....RU.R...U..L.U......L."
 	},
 	{
 		"title": "Maelstrom",
 		"biome": "reef",
 		"hint": "Use the switch and hold both plates.",
-		"fruit_start": 2,
 		"rows": [
 			"....#....#...",
-			".S..#B.k.#.E.",
+			".S..#B...#.E.",
 			".##.#....##D#",
-			"~.#A###v##...",
+			"~.#A###v##.u.",
 			"..#.#...#..F.",
 			"..#.#.b.P.###",
-			"ooH.#.#......",
-			".b..#.#.##.C.",
-			".P..#...#..f."
+			"ooHd#.#rrrd..",
+			".b.l#.#.##dC.",
+			".P..#...#...."
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
-		"solution": "RDLULDLU.....R..D.R.D..L.DR.DR..D.RU..."
+		"solution": "R..ULDLU.....R..D.R.D..L.DR.D.....RU..."
 	},
 	{
 		"title": "Snowfall",
 		"biome": "glacier",
-		"hint": "Shield fruit disables all spikes.",
+		"hint": "You and stones slide straight. Queue a turn for the far side.",
 		"rows": [
-			"....#...#....",
-			".f..A.S.#..E.",
-			".##~#...###D#",
-			"....#####...#",
-			"###T#B..#.#.#",
-			"....#..!..#..",
-			"ooH.#.#####T.",
-			"....#k..#..f.",
-			"....#...#...."
+			"......#......",
+			"....#.#......",
+			"......#....E.",
+			"....#.##.i.#.",
+			"....#.#..i...",
+			"......#..i.#.",
+			"ooH.iiiiik...",
+			"......#..##..",
+			"......#......"
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.UP,
-		"solution": "RDLU.RU....L.DR..D...RULU..R.DLULDR...U.R.D...RU.LU..."
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R......U...R."
 	},
 	{
 		"title": "Fissure",
 		"biome": "glacier",
-		"hint": "Find both keys.",
-		"fruit_start": 3,
+		"hint": "Hit the switch. The gate stays open.",
 		"rows": [
-			"....#.....#..",
-			".k..#..B..#.E",
-			"..#.#.###.#D#",
-			"..#.#...#..f.",
-			"..#A#^#.#.###",
-			"..#...#.##...",
-			"ooH.~.#.#.S.k",
-			".##...#C#..##",
-			"......#.#..F."
+			".....#...#...",
+			".....#...#...",
+			"..SiiA#..#...",
+			"...#.#Bi.#...",
+			".....#..i#...",
+			"...#.#..i#...",
+			"ooH..#...D.E.",
+			".....#...#...",
+			".....#...#..."
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
-		"solution": "R..U..R.D...LU..R.DL.D.RU...L.U.R.U...L.DR.D..R.D.R.U.R"
+		"solution": "U...R....D..R.."
 	},
 	{
 		"title": "Iceberg",
 		"biome": "glacier",
 		"hint": "Leave a stone on each plate.",
-		"fruit_start": 4,
 		"rows": [
-			".....#...#...",
-			"..S..#.B.#.k.",
-			"...~.#.~.#...",
-			"..b.P#...#..A",
-			"..#..#.f.##.#",
-			"ooH..>...#...",
-			".b#..###D#.##",
-			".P#...##.#...",
-			"..#..##.E#..."
+			"..........#..",
+			"........iiD..",
+			".....i....#..",
+			".#....i...#..",
+			"......i...#..",
+			"..#....biP#..",
+			"ooH.biiP..#E.",
+			"..........#..",
+			"..........#.."
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.DOWN,
-		"solution": "RU...L.D....LU..R..D.R...U.....LD.R.D......"
+		"solution": "R.U...R.D..RU...R...D...."
 	},
 	{
 		"title": "Drift",
@@ -708,16 +691,16 @@ const DATA = [
 		"fruit_start": 5,
 		"rows": [
 			"....#..#.....",
-			".S..#..#..k.E",
+			".S..#..#....E",
 			".##^#..###D##",
-			"..#.#..#.....",
-			"~.#.#.C#..F..",
+			"..#i#..#..i..",
+			"~.#i#.C#..F..",
 			"ooH.#..######",
 			".##.#..P.A...",
-			".f.>B..#....f",
+			".f.>B..#.iiif",
 			"....#..#....."
 		],
-		"require_food": true,
+		"growth_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
 		"solution": "RU...L..D.....R......DL...UL.U....R."
@@ -727,58 +710,54 @@ const DATA = [
 		"biome": "glacier",
 		"hint": "Power the gate and collect the key.",
 		"rows": [
-			".....#..#....",
-			".S<..#B.#C.k.",
-			".###.#..#..#.",
-			"....A##.##...",
-			"##T###...#...",
-			".....#.b.P.#.",
-			"ooH..#.#~..#.",
-			"###D##.#..F.!",
-			".E...#.....#."
+			".S.iiii..#...",
+			"..##..#.i#...",
+			".k~i..#.i#...",
+			".#..i.#.i#...",
+			"....i.#.i#...",
+			"..#.i.#.i#...",
+			"ooH.biiP.D.E.",
+			"......#..#...",
+			"......#..#..."
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.LEFT,
-		"solution": "R.UL.U.R..D..RD...R.UR.UL.DR.U..L.DL.UL.DR.ULU..LU.L...D.R.D..RD.L."
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R.U...L..U.R......D.....R.."
 	},
 	{
 		"title": "Crevasse",
 		"biome": "glacier",
-		"hint": "Mind your tail as the spikes rise.",
+		"hint": "Shield fruit disables all spikes.",
 		"rows": [
-			"....#.#...~..",
-			".E..D.#..S..k",
-			"....#.#.####.",
-			"#####F#..!.#.",
-			"...A###.##.#.",
-			".##.#B..#..#.",
-			"ooH.#.#.#.b.P",
-			"..#...#v#.#..",
-			"..T..C#...#.."
+			".....#.......",
+			".....#..#.E..",
+			"..!.~A#...##i",
+			"...#.#Bii.##i",
+			".....###.i#.i",
+			"...#.#...T#.i",
+			"ooH..#.i###.i",
+			".....#.i...#i",
+			".....#..iii.k"
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.LEFT,
-		"solution": "RU.R.D..R.U.R.D.RULULU..L..U..R....DL....D...L.D.L.D.R...U.L..."
+		"solution": "U...R.....D.L.D..R....U......L."
 	},
 	{
 		"title": "Summit",
 		"biome": "glacier",
 		"hint": "Use the switch and hold both plates.",
-		"fruit_start": 2,
 		"rows": [
 			".....#.......",
-			".S...#B....~k",
-			"....##..b.P#.",
-			"#T#.A#.##..#.",
-			"....##.#C<...",
+			".S...#B....~.",
+			"....##..b.P#i",
+			"#T#.A#.##..#i",
+			"....##.#C<ii.",
 			"ooH#.#.###.##",
 			".b#..#...#.#E",
-			".P...#.f.F.#D",
-			"..#..#....~.."
+			".P...#...F.#D",
+			"..#..#....~i."
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
 		"solution": "UL.DRDLUR.ULU..R.D.R.DR.UR..D..L.....DR....U."
@@ -788,20 +767,192 @@ const DATA = [
 		"biome": "glacier",
 		"hint": "Find the switch and bring the key back.",
 		"rows": [
-			".....#...#...",
+			".....#.i.#...",
 			".E...#B..#!.S",
-			"#D####.#.#.#.",
+			"#D####.#i#i#.",
 			"...#A#.#...#.",
-			".#~#T###.###C",
+			".#~#T###.####",
 			".#.#.#...#...",
 			"ooH..#.b.P.#.",
-			"..#..#.#...#k",
-			".....#.#...#F"
+			"..#..#.#.ik#.",
+			".....#.#...##"
 		],
-		"require_food": true,
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
-		"solution": "RDRU....R.D......R.U.R.D...L.DL.UL.DR.U..R.U..R.DL.D.L.U.L.D..L.U..LU."
+		"solution": "RDRU....R.D......R.UL.UL.DR.U..R.U..R.DL.D.L.U.L.D..L.U..LU."
+	},
+	{
+		"title": "Cinder Run",
+		"biome": "volcano",
+		"hint": "Cross behind the rolling boulder.",
+		"rows": [
+			"##...O..#L.##",
+			"#.......#L..#",
+			"..##....#L#..",
+			"..LL....bL...",
+			"#.LL..#.#L#..",
+			"##....#.#L#..",
+			"ooH....k#L#E.",
+			"........#L#..",
+			"###....##L###"
+		],
+		"rock_offset": 7,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R....U..R...D.."
+	},
+	{
+		"title": "Quarter Turn",
+		"biome": "volcano",
+		"hint": "Turn the handle toward the green notch.",
+		"rows": [
+			"...LL...#....",
+			"....L...#....",
+			"..#.....D....",
+			"......#.#.#..",
+			"ooH@+...#.#..",
+			"...h....#....",
+			".#...LL.#..E.",
+			".....LL.#....",
+			"..##....#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "DR....U..R...D..."
+	},
+	{
+		"title": "Blowhole",
+		"biome": "volcano",
+		"hint": "Clear the vent before it erupts.",
+		"rows": [
+			"..LL....#....",
+			"..LL....#....",
+			"....#.~.D....",
+			"..#.#..##.#..",
+			"..###...#.#..",
+			"...###..#.#..",
+			"ooH.Vb.P#..E.",
+			"....LL..#....",
+			"..##LL..#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R...U...R....D..."
+	},
+	{
+		"title": "Basalt",
+		"biome": "volcano",
+		"hint": "Cross the crumbling rock and turn the wheel.",
+		"rows": [
+			"..LL...L...#...",
+			".......L..S#...",
+			".##....L...#...",
+			"....#..L...#...",
+			"ooH@+..L...#...",
+			"...h.~bL...#...",
+			"..##...L...D..E",
+			".......L...#...",
+			"...LL..L...#..."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "DR......U...RD....R..."
+	},
+	{
+		"title": "Firebreak",
+		"vertical_gate": true,
+		"biome": "volcano",
+		"hint": "Push the stone onto the plate.",
+		"rows": [
+			"LL....O..~.OL.#",
+			"#L#.k...#.v.L##",
+			"#L#.~S..##V..##",
+			"##.............",
+			"LL..V..LL.t..#.",
+			"L.#............",
+			".....#.L#....#.",
+			"ooH.bP.L##..##.",
+			"###.#L.L.#..###",
+			"L.###L...#..#.#",
+			"L##.##..#ED.#.#"
+		],
+		"rock_offset": 2,
+		"timer_moves": 9,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.LEFT,
+		"solution": "R.ULU.....R.DLD...RU..RDRU..R..D..RDLD.....L"
+	},
+	{
+		"title": "Magma Flow",
+		"vertical_gate": true,
+		"biome": "volcano",
+		"hint": "Open the gate before time runs out.",
+		"rows": [
+			"^.V##OLL##O#DE#",
+			".#......#..#.##",
+			"..~.#.#.#..LLLL",
+			"###.#.#.##..b##",
+			"LL#.#....t.....",
+			".##............",
+			"ooH........S.#.",
+			"##.h...bP#.##L.",
+			"LL#@+...##.#.L.",
+			".L#.#.L.....##V",
+			"#.LLL.L......k~"
+		],
+		"rock_offset": 1,
+		"timer_moves": 10,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "DR....D..R......U.....LDLDL...ULDL...U...L..U.R.DR....D..R....U...R"
+	},
+	{
+		"title": "Caldera",
+		"vertical_gate": true,
+		"biome": "volcano",
+		"hint": "Turn both wheels to power the gate.",
+		"rows": [
+			".~bPO@+.#O#..#.",
+			".#...hV...#.##.",
+			"...........##LL",
+			"ooH.......L..t.",
+			"......h.S.L#..#",
+			".....+@LL.L#...",
+			"k##.....#.LL.#.",
+			".....#..#.L....",
+			".#.#.#....V..#.",
+			"##~...#...##.#D",
+			"##...>..#..#.#E"
+		],
+		"rock_offset": 0,
+		"timer_moves": 10,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R.....UL.......U.R.DR......D..L........D..R.D..R....U.R....U....RD.RD...."
+	},
+	{
+		"title": "Inferno",
+		"vertical_gate": true,
+		"biome": "volcano",
+		"hint": "Turn both wheels to power the gate.",
+		"rows": [
+			"##...O..#.O##.#",
+			"..VL..##.#.LL##",
+			"..#b...S...#.#.",
+			"###.........L.#",
+			"##.~#...~...L##",
+			"ooH.#....V.v...",
+			"+@..#.#......#.",
+			".h..#.L..#.....",
+			"....+.L......bL",
+			"...h@.#k......D",
+			"...bP.####.t##E"
+		],
+		"rock_offset": 1,
+		"timer_moves": 9,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "D.L.D..RU.RD.RU........LUR.D.R.....DL..D.....RU....R..DL.DR..UR.D.L...D..RU.R..D."
 	},
 ]
 

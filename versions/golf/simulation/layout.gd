@@ -2,7 +2,8 @@ extends RefCounted
 ## Parse a Golf board once. The world takes ownership of the parsed cell sets.
 
 const PAIRS := ["AB", "CF"]
-const SYMBOLS := "#.HoEfkABCFSPDbT<>^v~!"
+const SYMBOLS := "#.HoEfkABCFSPDbT<>^v~!t-XYruldiLVO@h+"
+const FLOW := {"r":Vector2i.RIGHT, "u":Vector2i.UP, "l":Vector2i.LEFT, "d":Vector2i.DOWN}
 const ARROWS := {"<": Vector2i.LEFT, ">": Vector2i.RIGHT, "^": Vector2i.UP, "v": Vector2i.DOWN}
 const CARDINAL := [Vector2i.LEFT, Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN]
 
@@ -61,8 +62,30 @@ func _init(level: Dictionary) -> void:
 			var b: Vector2i = target.keys()[0]
 			portals[a] = b
 			portals[b] = a
-	if cells.D.is_empty() != (cells.P.is_empty() and cells.S.is_empty()):
-		_error("the circuit needs doors D and controls S or P")
+	var beam_switch: bool = not cells.S.is_empty() and (not cells.X.is_empty() or not cells.Y.is_empty())
+	var gate_controls: bool = not cells.P.is_empty() or not cells.t.is_empty() or not cells["@"].is_empty()
+	if cells.D.is_empty():
+		if gate_controls or (not cells.S.is_empty() and not beam_switch):
+			_error("controls need a gate or emitter")
+	elif not gate_controls and cells.S.is_empty():
+		_error("gate needs controls")
+	if not level.get("pulse",false) is bool or not level.get("rock_offset",0) is int:
+		_error("expected boolean pulse and integer rock offset")
+	if not cells.t.is_empty() and (not level.get("timer_moves",8) is int or level.get("timer_moves",8) < 1):
+		_error("timer needs a positive move count")
+	var pivots: Dictionary = cells["@"]
+	if pivots.size() != cells.h.size() or pivots.size() != cells["+"].size():
+		_error("each wheel needs a handle and a target")
+	for pivot in pivots:
+		for symbol in ["h","+"]:
+			var count := 0
+			for offset in CARDINAL:
+				count += int(cells[symbol].has(pivot + offset))
+			if count != 1:
+				_error("wheel needs one adjacent " + symbol)
+	for source in cells.O:
+		if source.y != 0:
+			_error("rockfall starts at the top edge")
 	if not cells["!"].is_empty() and cells.T.is_empty():
 		_error("shield fruit needs spikes")
 	if not level.get("require_food", false) is bool:

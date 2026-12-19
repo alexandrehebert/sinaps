@@ -25,10 +25,12 @@ func explanation(hud, reason: String) -> String:
 		"Spikes": return hud.tr("The spikes caught you.")
 		"Collect the key": return hud.tr("Collect the key before exiting.")
 		"Collect the food":
-			if hud.game.campaign == "circuit":
-				return hud.tr("Collect three charges and power the gate.")
 			return hud.tr("Eat all the fruit before exiting.")
 		"Hit your body": return hud.tr("You ran into your own tail.")
+		"Rotary lever": return hud.tr("Push the handle sideways into the green ring.")
+		"Rockfall": return hud.tr("Cross behind the rolling boulder.")
+		"Eruption": return hud.tr("Clear the vent before it erupts.")
+		"Lava": return hud.tr("Stay off the molten rock.")
 		"Blocked boulder": return hud.tr("The stone had nowhere to move.")
 		"Patrol", "Patrol crossing": return hud.tr("The patrol caught you.")
 	return hud.tr(reason)

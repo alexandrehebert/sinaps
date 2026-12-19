@@ -59,6 +59,11 @@ func collision(rows: Array, route: String, cause: String, marker: Vector2, extra
 
 func run() -> void:
 	root.add_child(board)
+	collision(["ooHLE"],"R","Lava",Vector2(300,50))
+	collision(["ooHh@+DE"],"R","Rotary lever",Vector2(300,50))
+	collision(["...O...","ooH...E"],"R..","Rockfall",Vector2(350,150),{"rock_offset":1},1.0)
+	collision(["ooH...V..E"],"R.....","Eruption",Vector2(650,50),{},1.0)
+	collision(["...Y..","ooH..E"],"R","Electric barrier",Vector2(350,150),{},1.0)
 	collision(["EooH"],"R","Wall",Vector2(400,50))
 	collision(["ooH.E"],"U","Wall",Vector2(250,0))
 	collision(["ooH.E"],"D","Wall",Vector2(250,100))

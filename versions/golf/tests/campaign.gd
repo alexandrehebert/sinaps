@@ -11,31 +11,61 @@ func check_progression() -> void:
 	var profile = preload("res://app/profile.gd").new()
 	profile.values.complete = ["Awakening", "Patrol", "Synapse"]
 	profile.values.positions = {"default": 9, "forest": 1, "circuit": 2}
-	var expected := {"default":"Lock & Key", "forest":"Hollow", "circuit":"Capacitor", "reef":"Lagoon", "glacier":"Snowfall"}
-	var previous_complexity := 0
-	var previous_steps := 0
+	var expected := {"default":"Lock & Key", "forest":"Hollow", "circuit":"Capacitor", "reef":"Lagoon", "glacier":"Snowfall", "volcano":"Cinder Run"}
 	for id in Catalog.CAMPAIGNS:
 		var maps := Catalog.all(id)
 		check(maps.size() == 8, id+" campaign length")
 		check(maps[profile.level_index(id,maps)].title == expected[id], id+" legacy position")
 		profile.values.positions[id] = maps.back().title
 		check(profile.level_index(id,maps) == maps.size()-1,id+" saved title")
-		# Count distinct mechanics used, grouping the two ends of each ring pair.
-		var complexity := 0
-		var steps := 0
+		# Teach a new environment on a short route before combining mechanics.
+		for level in maps.slice(0, 2):
+			check(level.solution.length() <= 20, level.title + " introductory route")
+			check(level.solution.replace(".", "").length() <= 6, level.title + " introductory steering")
 		for level in maps:
-			steps += level.solution.length()
-			var cells := "".join(level.rows)
-			for symbol in "fkACSPbT":
-				complexity += int(symbol in cells)
-			complexity += int(level.has("patrol"))
-		check(complexity > previous_complexity,id+" should combine more mechanics")
-		previous_complexity = complexity
-		check(steps > previous_steps,id+" should have longer routes on average")
-		previous_steps = steps
+			check_objectives(World.new(level))
+
+
+func check_objectives(w: World) -> void:
+	var title: String = w.level.title
+	check(w.keys.size() <= 1, title + " multiple keys for one exit")
+	check(w.keys.is_empty() or not w.level.get("require_food", false), title + " stacked exit locks")
+	if not w.doors.is_empty():
+		check(distance(w, w.body[0], w.exit_cell, w.doors) == -1, title + " gate bypass")
+	if w.level.get("growth_food", false):
+		var plate: Vector2i = w.plates.keys()[0]
+		var door: Vector2i = w.doors.keys()[0]
+		check(distance(w, plate, door, {}) == w.body.size() + w.food.size(), title + " growth needed to hold plate")
+	if not w.timer_pads.is_empty():
+		var pad: Vector2i = w.timer_pads.keys()[0]
+		var door: Vector2i = w.doors.keys()[0]
+		check(w.level.timer_moves > distance(w, pad, door, {}), title + " timer margin")
+	var blocked := {}
+	match title:
+		"Lagoon", "Current": blocked = w.flows
+		"Snowfall", "Fissure": blocked = w.ice
+		"Blowhole": blocked = w.vents.merged(w.lava)
+		"Basalt": blocked = w.lava
+		_: return
+	check(distance(w, w.body[0], w.exit_cell, blocked) == -1, title + " mechanic bypass")
+
+
+func check_cinder_run() -> void:
+	var w := World.new(Catalog.all("volcano")[0])
+	check(w.keys.size() == 1 and w.lanes.size() == 1 and w.boulders.size() == 1, "Cinder Run introduction")
+	check(not w.level.get("require_food", false), "Cinder Run has no fruit objective")
+	check(distance(w, w.body.front(), w.exit_cell, w.lava) == -1, "Cinder Run requires cooling lava")
+	var blocked := w.lava.duplicate()
+	for source in w.lanes:
+		for y in w.height:
+			blocked[Vector2i(source.x, y)] = true
+	for key in w.keys:
+		check(distance(w, w.body.front(), key, blocked) == -1, "Cinder Run key beyond rockfall")
+
 
 func _initialize() -> void:
 	check_progression()
+	check_cinder_run()
 	var levels := Catalog.all()
 	var names := {}
 	for level in levels:
@@ -74,6 +104,12 @@ func replay(level: Dictionary, route: String, expected_loss := "") -> void:
 		check(letter == "." or Turns.decode(letter) == w.dir, "%s rejected %s on tick %d" % [level.title, letter, w.tick])
 		for event in w.events:
 			seen[event.type] = seen.get(event.type, 0) + 1
+		for kind in ["ice","flows","timer_pads","vents"]:
+			for cell in w.slide + [w.body.front()]:
+				if w[kind].has(cell):
+					seen.get_or_add(kind,{})[cell] = true
+		if w.basalt.has(w.body[0]):
+			seen.get_or_add("crossed",{})[w.body[0]] = true
 		if w.arrows.has(w.body[0]):
 			seen.arrow = seen.get("arrow", 0) + 1
 		if w.bridges.has(w.body[0]):
@@ -91,6 +127,13 @@ func replay(level: Dictionary, route: String, expected_loss := "") -> void:
 	print(note)
 	check(w.tick == route.length() and w.status == "won", note)
 	check(level.get("exit_dir") == w.dir, level.title + " exit arrow must match final heading " + str(w.dir))
+	var crossings := {"Cinder Run":1, "Basalt":1, "Magma Flow":1, "Inferno":2}
+	check(seen.get("crossed",{}).size() == crossings.get(level.title,0), note + " basalt crossings")
+	check(w.berries.is_empty(), note + " missed shrink berry")
+	for kind in ["ice","flows","timer_pads","vents"]:
+		check(seen.get(kind,{}).size() == w[kind].size(), note + " missed " + kind)
+	for handle in w.handles.values():
+		check(w.notches.has(handle), note + " missed lever")
 	var interactions = {"f":"eat", "k":"key", "S":"switch", "P":"plate", "A":"portal", "b":"push", "D":"gate", "T":"trap", "!":"shield", "~":"bridge"}
 	check(seen.get("arrow",0) >= w.arrows.size(), note + " missed one-way tile")
 	for symbol in interactions:

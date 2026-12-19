@@ -17,6 +17,21 @@ var boundary_hit := false
 var patrol_hit := false
 var events: Array[Dictionary] = []
 
+var timer_pads: Dictionary
+var remaining := 0
+var berries: Dictionary
+var ice: Dictionary
+var flows := {}
+var emitters := {}
+var beam := {}
+var lava: Dictionary
+var cooling := ABSENT
+var basalt := {} # cooled cell -> direction the stone entered
+var vents: Dictionary
+var lanes: Dictionary
+var handles := {} # pivot -> current handle cell
+var notches: Dictionary
+var slide: Array[Vector2i] = []
 var arrows := {}
 var bridges: Dictionary
 var collapsed := {}
@@ -67,6 +82,24 @@ func _init(definition: Dictionary) -> void:
 	for symbol in Layout.ARROWS:
 		for cell in cells[symbol]:
 			arrows[cell] = Layout.ARROWS[symbol]
+	timer_pads = cells.t
+	berries = cells["-"]
+	ice = cells.i
+	for symbol in Layout.FLOW:
+		for cell in cells[symbol]:
+			flows[cell] = Layout.FLOW[symbol]
+	for cell in cells.X:
+		emitters[cell] = Vector2i.RIGHT
+	for cell in cells.Y:
+		emitters[cell] = Vector2i.DOWN
+	lava = cells.L
+	vents = cells.V
+	lanes = cells.O
+	notches = cells["+"]
+	for pivot in cells["@"]:
+		for offset in Layout.CARDINAL:
+			if cells.h.has(pivot + offset):
+				handles[pivot] = pivot + offset
 	shields = cells["!"]
 	food = cells.f
 	food.merge(shields)
@@ -76,6 +109,7 @@ func _init(definition: Dictionary) -> void:
 	switches = cells.S
 	traps = cells.T
 	boulders = cells.b
+	_trace_beams()
 	classic = level.get("classic", false)
 	if classic:
 		_rng = RandomNumberGenerator.new()
@@ -109,22 +143,69 @@ func trap_countdown() -> int:
 	return 4 - beat if beat < 4 else 6 - beat
 
 
+func _trace_beams() -> void:
+	beam.clear()
+	if switched or (level.get("pulse",false) and tick % 8 >= 4):
+		return
+	for source in emitters:
+		var ray: Vector2i = emitters[source]
+		var p: Vector2i = source + ray
+		while not _solid(p) and not boulders.has(p):
+			beam[p] = ray
+			p += ray
+
+func erupting() -> bool:
+	return tick % 8 >= 6
+
+func rock_row(source: Vector2i, at_tick: int) -> int:
+	# Offset a second chute so adjacent lanes don't form a solid wall.
+	return (at_tick + int(level.get("rock_offset",0)) + lanes.keys().find(source)*4) % (height+5) - 3
+
+# Distinguish the tutorial targets when a board has both plates and lava.
+func stone_beside(targets: Dictionary) -> Vector2i:
+	for p in boulders:
+		for d in Layout.CARDINAL:
+			if targets.has(p + d):
+				return p
+	return ABSENT
+
+
+func forced_direction() -> Vector2i:
+	var head := body.front() as Vector2i
+	return flows.get(head, dir if ice.has(head) else Vector2i.ZERO)
+
+func _rotate(pivot: Vector2i, entry: Vector2i) -> bool:
+	var next := pivot + dir
+	if Vector2(entry - pivot).dot(Vector2(dir)) != 0 or not _can_push(next,false) or ice.has(next) or flows.has(next) or lava.has(next):
+		return false
+	handles[pivot] = next
+	_emit("switch",next)
+	return true
+
 func step(intent: Vector2i = Vector2i.ZERO) -> void:
 	if status != "playing":
 		return
 	events.clear()
+	slide.clear()
+	cooling = ABSENT
 	tick += 1
 	# Even blocked moves advance the spike clock. Notify before any early return.
 	if not disarmed and tick % 6 == 4:
 		for trap in traps:
 			_emit("spikes", trap)
-	if intent in Layout.CARDINAL and intent != -dir:
+	var forced := forced_direction()
+	if forced != Vector2i.ZERO:
+		dir = forced
+	elif intent in Layout.CARDINAL and intent != -dir:
 		dir = intent
 
 	var entry := body[0] + dir
 	var target: Vector2i = portals.get(entry, entry)
 	var growing := food.has(target)
 	# Only a released tail is safe. Check both endpoints even on reciprocal use.
+	if lava.has(entry):
+		_block("Lava",entry)
+		return
 	if _solid(entry):
 		_block("Wall", entry)
 		return
@@ -153,6 +234,9 @@ func step(intent: Vector2i = Vector2i.ZERO) -> void:
 			else:
 				_lose("Hit your body", cell)
 			return
+	if handles.values().has(entry) and not _rotate(handles.find_key(entry),entry):
+		_block("Rotary lever",entry)
+		return
 	if boulders.has(entry) and not _can_push(entry + dir, growing):
 		_block("Blocked boulder", entry)
 		return
@@ -161,13 +245,36 @@ func step(intent: Vector2i = Vector2i.ZERO) -> void:
 	var old_breaks := breaks
 	var old_rocks := boulders.duplicate()
 	if boulders.erase(entry):
-		boulders[entry + dir] = true
-		_emit("push", entry + dir)
+		# Follow a channel through bends. Stop on the last free tile if blocked.
+		slide.append(entry)
+		var dest := entry + dir
+		while ice.has(dest) or flows.has(dest):
+			slide.append(dest)
+			var next: Vector2i = dest + flows.get(dest,dir)
+			if slide.has(next) or not _can_push(next,growing):
+				break
+			dest = next
+		if slide.back() != dest:
+			slide.append(dest)
+		_emit("push",dest)
+		if lava.erase(dest):
+			cooling = dest
+			basalt[dest] = dest - slide[-2]
+			_emit("cool",dest)
+		else:
+			boulders[dest] = true
 	_advance(target, entry, growing)
-	var tail: Vector2i = old_body.back()
-	if not growing and bridges.erase(tail):
-		collapsed[tail] = true
-		_emit("collapse", tail)
+	if berries.erase(target):
+		body.resize(maxi(2,body.size()-2) if body.size() > 2 else body.size())
+		for i in breaks.keys():
+			if i+1 >= body.size():
+				breaks.erase(i)
+		_emit("eat",target)
+	for i in range(body.size()-1,old_body.size()):
+		var tail: Vector2i = old_body[i]
+		if bridges.erase(tail):
+			collapsed[tail] = true
+			_emit("collapse",tail)
 	if shields.erase(target):
 		disarmed = true
 		# The pickup cancels this tick's strike before it reaches the body.
@@ -207,7 +314,7 @@ func _respawn_fruit() -> void:
 
 
 func _solid(cell: Vector2i) -> bool:
-	return walls.has(cell) or not Rect2i(0, 0, width, height).has_point(cell)
+	return walls.has(cell) or emitters.has(cell) or handles.has(cell) or not Rect2i(0, 0, width, height).has_point(cell)
 
 
 func _retained(cell: Vector2i, growing: bool) -> bool:
@@ -220,7 +327,8 @@ func _can_push(cell: Vector2i, growing: bool) -> bool:
 			or boulders.has(cell) or portals.has(cell) or doors.has(cell) \
 			or switches.has(cell) or traps.has(cell) or keys.has(cell) \
 			or bridges.has(cell) or collapsed.has(cell) or arrows.has(cell) \
-			or food.has(cell) or _patrol.has(cell))
+			or food.has(cell) or _patrol.has(cell) or timer_pads.has(cell) \
+			or handles.values().has(cell) or berries.has(cell) or vents.has(cell))
 
 
 func _advance(target: Vector2i, entry: Vector2i, growing: bool) -> void:
@@ -239,13 +347,24 @@ func _advance(target: Vector2i, entry: Vector2i, growing: bool) -> void:
 
 
 func _update_circuit(head: Vector2i, old_body: Array, old_rocks: Dictionary) -> void:
-	if doors.is_empty():
-		return
 	if switches.has(head) and not _latched.has(head):
 		_latched[head] = true
 		switched = _latched.size() == switches.size()
 		_emit("switch", head)
+	_trace_beams()
+	if doors.is_empty():
+		return
 	var powered := switches.is_empty() or switched
+	if not timer_pads.is_empty():
+		# Entry was tested before decrementing, so the last displayed move counts.
+		remaining = maxi(0,remaining-1)
+		if timer_pads.has(head):
+			remaining = level.get("timer_moves",8)
+			_emit("switch",head)
+		powered = powered and remaining > 0
+	for cell in handles.values():
+		if not notches.has(cell):
+			powered = false
 	for cell in plates:
 		var before := old_body.has(cell) or old_rocks.has(cell)
 		if pressed(cell) != before:
@@ -268,7 +387,7 @@ func _check_hazards(old_body: Array, old_breaks: Dictionary, entry: Vector2i) ->
 			return
 		# A patrol can swap with the departing tail without sharing its final cell.
 		# At a path break the segment only traverses the local edge to the mouth.
-		for i in old_body.size():
+		for i in mini(old_body.size(),body.size()):
 			var local: Vector2i = entry if i == 0 else old_breaks.get(i - 1, body[i])
 			if local == enemy:
 				_patrol_hit("Patrol")
@@ -276,6 +395,22 @@ func _check_hazards(old_body: Array, old_breaks: Dictionary, entry: Vector2i) ->
 			if old_body[i] == enemy and local == previous:
 				_patrol_hit("Patrol crossing")
 				return
+	for source in lanes:
+		var rock := Vector2i(source.x,rock_row(source,tick))
+		if body.has(rock):
+			_lose("Rockfall",rock)
+			return
+		for i in mini(old_body.size(),body.size()):
+			if old_body[i] == rock and body[i] == rock + Vector2i.UP:
+				_lose("Rockfall",rock)
+				return
+	for cell in body:
+		if beam.has(cell):
+			_lose("Electric barrier",cell)
+			return
+		if vents.has(cell) and erupting():
+			_lose("Eruption",cell)
+			return
 	if trap_phase() == "active":
 		for cell in body:
 			if traps.has(cell):

@@ -21,6 +21,9 @@ func _init(level: Dictionary) -> void:
 func steer(direction: Vector2i) -> void:
 	if paused or world.status != "playing" or not playback.is_empty():
 		return
+	# Water owns the heading through each bend. Ice retains queued turns.
+	if world.flows.has(world.body.front()):
+		return
 	if turns.offer(direction, world.dir) or direction == world.dir:
 		if not started:
 			# Start interpolating the first step on the very next frame.
@@ -58,7 +61,11 @@ func step() -> void:
 	started = true
 	if not playback.is_empty():
 		turns.offer(Turns.decode(playback[world.tick]), world.dir)
-	var command := turns.take()
+	var command := Vector2i.ZERO
+	if world.flows.has(world.body.front()):
+		turns.pending.clear()
+	elif not world.ice.has(world.body.front()):
+		command = turns.take()
 	tape += "." if command == Vector2i.ZERO else Turns.LETTERS.find_key(command)
 	world.step(command)
 	if not playback.is_empty() and world.tick >= playback.length():

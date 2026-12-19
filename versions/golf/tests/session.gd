@@ -10,6 +10,13 @@ func check(value: bool, context: String):
 		errors += 1
 
 func _initialize() -> void:
+	var ice = Session.new({"rows":["Hi.E","...."],"dir":Vector2i.RIGHT})
+	ice.step()
+	ice.steer(Vector2i.DOWN)
+	ice.step()
+	check(ice.world.dir == Vector2i.RIGHT and ice.tape == "..","ice keeps a turn buffered")
+	ice.step()
+	check(ice.world.body.front() == Vector2i(2,1) and ice.tape == "..D","turn applies after ice")
 	var level = preload("res://levels/catalog.gd").all()[0]
 	var run = Session.new(level)
 	run.steer(Vector2i.LEFT)

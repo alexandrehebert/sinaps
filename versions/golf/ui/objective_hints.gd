@@ -9,6 +9,7 @@ var _world
 var _biome_id := ""
 var _tick := -1
 var _exit_side := {}
+var _cooled := 0
 var _occupied := {}
 var _view := Vector2.ZERO
 var _camera := Transform2D.IDENTITY
@@ -23,7 +24,7 @@ func _exit_region(w) -> Dictionary:
 	var pending := [w.exit_cell]
 	while not pending.is_empty():
 		var cell: Vector2i = pending.pop_back()
-		if region.has(cell) or not bounds.has_point(cell) or w.walls.has(cell):
+		if region.has(cell) or not bounds.has_point(cell) or w.walls.has(cell) or w.lava.has(cell) or w.handles.has(cell) or w.emitters.has(cell):
 			continue
 		region[cell] = true
 		if w.doors.has(cell):
@@ -46,6 +47,12 @@ func _select(w) -> void:
 		for cell in w.food:
 			goals[cell] = "fruit"
 	if not _exit_side.has(w.body.front()) and not w.door_open:
+		for cell in w.handles.values():
+			if not w.notches.has(cell):
+				goals[cell] = "lever"
+		if w.remaining == 0:
+			for cell in w.timer_pads:
+				goals[cell] = "timer"
 		for cell in w.switches:
 			if not w.pressed(cell):
 				goals[cell] = "switch"
@@ -56,8 +63,13 @@ func _select(w) -> void:
 	if not w.classic and goals.is_empty() and w.exit_open():
 		goals[w.exit_cell] = "exit"
 	# Reserve gameplay cells, including both ends of moving objects.
-	for items in [w.arrows,w.bridges,w.collapsed,w.keys,w.food,w.switches,w.plates,w.doors,w.boulders,w.traps,w.portals,board.previous.rocks]:
+	for items in [w.berries,w.ice,w.flows,w.timer_pads,w.beam,w.emitters,w.handles,w.notches,w.vents,
+			w.arrows,w.bridges,w.collapsed,w.keys,w.food,w.switches,w.plates,w.doors,w.boulders,w.traps,w.portals,board.previous.rocks]:
 		_occupied.merge(items)
+	for cell in w.handles.values():
+		_occupied[cell] = true
+	for source in w.lanes:
+		_occupied[source + Vector2i.DOWN*w.rock_row(source,w.tick)] = true
 	for cell in w.body:
 		_occupied[cell] = true
 	_occupied[w.exit_cell] = true
@@ -68,7 +80,8 @@ func _select(w) -> void:
 
 func sync(view: Vector2) -> void:
 	var w = board.world
-	if w != _world or _biome_id != board.biome_id:
+	if w != _world or _biome_id != board.biome_id or _cooled != w.basalt.size():
+		_cooled = w.basalt.size()
 		_biome_id = board.biome_id
 		_world = w
 		_tick = -1
@@ -121,19 +134,20 @@ func _place(group: Dictionary, unit: float) -> Vector2:
 	var anchor: Vector2 = group.target.clamp(inset,_view-inset)
 	var tangent: Vector2 = group.edge.orthogonal()
 	# Try the exact row/column first, then nearby clear slots on the same edge.
-	for i in 21:
-		var offset := ceilf(i*.5) * unit*.5 * (1 if i%2 else -1)
-		var point := anchor + tangent * offset
-		if point != point.clamp(inset,_view-inset):
-			continue
-		if groups.any(func(other): return point.distance_to(other.point) < unit):
-			continue
-		var center := (point-_camera.origin)/unit - Vector2(.5,.5)
-		var clear := true
-		for cell in _occupied:
-			if cell != group.cell and center.distance_squared_to(Vector2(cell)) < .9*.9:
-				clear = false
-				break
-		if clear:
-			return point
+	for depth in [0.0,unit*.5,unit,unit*1.5]:
+		for i in 41:
+			var offset := ceilf(i*.5) * unit*.5 * (1 if i%2 else -1)
+			var point: Vector2 = anchor + tangent * offset - Vector2(group.edge) * depth
+			if point != point.clamp(inset,_view-inset):
+				continue
+			if groups.any(func(other): return point.distance_to(other.point) < unit):
+				continue
+			var center := (point-_camera.origin)/unit - Vector2(.5,.5)
+			var clear := true
+			for cell in _occupied:
+				if cell != group.cell and center.distance_squared_to(Vector2(cell)) < .83*.83:
+					clear = false
+					break
+			if clear:
+				return point
 	return Vector2.INF
