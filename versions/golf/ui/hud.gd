@@ -28,6 +28,7 @@ var area := Rect2()
 var compact := false
 var portrait := false
 const RADIUS = preload("res://input/steering.gd").RADIUS
+const STICK_BOTTOM_MARGIN := 20.0
 const GRIP_TIME := .095
 var grip_offset := Vector2.ZERO
 var _grip_start := Vector2.ZERO
@@ -209,7 +210,7 @@ func _draw() -> void:
 	if game.developer:
 		game.inspector.details(self, line, run)
 	else:
-		var instruction := tr("Drag anywhere to steer") if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
+		var instruction := tr("Drag in the lower half to steer") if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
 		if w.classic:
 			if compact and run.started:
 				instruction = tr("Length %d") % w.body.size() + "    /    " + pace_label(run)
@@ -232,7 +233,7 @@ func _draw() -> void:
 			if w.classic and not run.started:
 				help = hint
 			elif game.touch or portrait:
-				help = tr("Keep moving until you reach the exit") if not run.started else tr("Drag anywhere to turn")
+				help = tr("Keep moving until you reach the exit") if not run.started else tr("Drag in the lower half to steer")
 			label(help,Rect2(left,foot+36,span,21),13,soft)
 	draw_stick()
 
@@ -302,7 +303,13 @@ func modes(mid: float) -> void:
 	button("close",tr("Back"),Rect2(mid-74,top+264,148,42),false,Icons.BACK)
 
 func stick_center() -> Vector2:
-	return Vector2(bounds.x * .5, bounds.y - 74) if portrait else Vector2.INF
+	return Vector2(bounds.x * .5, bounds.y - RADIUS - STICK_BOTTOM_MARGIN) if portrait else Vector2.INF
+
+# Only gate the initial touch. A captured thumb can still steer across the screen.
+func can_start_stick(point: Vector2) -> bool:
+	var pos := point / scale
+	return (pos.y >= bounds.y * .5 and pos.y <= bounds.y - STICK_BOTTOM_MARGIN
+			and pos.x >= RADIUS and pos.x <= bounds.x - RADIUS)
 
 # Retarget from the displayed position even if the last slide is unfinished.
 func update_grip(delta: float) -> void:

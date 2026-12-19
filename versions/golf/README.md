@@ -34,7 +34,7 @@ For a browser build, install matching Web export templates and run `versions/gol
 | Action | Keyboard | Touch or mouse |
 | --- | --- | --- |
 | Choose a mode | M, then ↑ or ↓ and Enter | Tap the mode name, then a card |
-| Start and turn | Arrows or the displayed keys (WASD, ZQSD, etc.) | Drag from the ring or anywhere outside the buttons |
+| Start and turn | Arrows or the displayed keys (WASD, ZQSD, etc.) | Drag from the ring or the lower half of the screen, away from the edges |
 | Pause and settings | Esc or P | Pause icon |
 | Retry | R | Circular arrow |
 | Choose a puzzle | Use the grid button | Four squares |
@@ -44,7 +44,7 @@ For a browser build, install matching Web export templates and run `versions/gol
 
 Steering follows the same four physical keys across layouts. The game reads their labels from your keyboard independently of the interface language. If the browser cannot report them, the hint starts with WASD and updates as you press steering keys. Arrows always work.
 
-The joystick measures movement from the press. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
+Start a touch away from the side and bottom edges to leave room for phone gestures. Once the joystick is active, you can drag anywhere. Mouse drags can still start anywhere outside the buttons. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
 
 In Classic, tap **Camera** in **Pause → Settings** or **Home → Settings** to switch between **Full map** (the default) and **Follow snake**. Your choice is saved on this device. Follow snake zooms in on the head in either orientation and points to offscreen pickups. This Classic camera choice is independent of Reduced Motion.
 

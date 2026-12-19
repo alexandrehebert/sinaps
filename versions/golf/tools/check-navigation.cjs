@@ -31,6 +31,26 @@ async function run() {
     await tap(280,700,"home/settings")
     await back("home")
     await tap(195,513,"home/run/play")
+    // An OS Back swipe sends a press and possibly a drag before cancellation.
+    // The idle ring must stay in place through both, even as the finger moves in.
+    const cdp = await page.context().newCDPSession(page)
+    const touch = (type,touchPoints) => cdp.send("Input.dispatchTouchEvent",{type,touchPoints})
+    const ring = async () => {
+      await page.waitForTimeout(200)
+      return page.screenshot({clip:{x:135,y:636,width:120,height:120}})
+    }
+    const idle = await ring()
+    for(const x of [4,386]) {
+      await touch("touchStart",[{x,y:600}])
+      assert.ok(idle.equals(await ring()),"edge press moved the joystick")
+      await touch("touchMove",[{x:140,y:600}])
+      assert.ok(idle.equals(await ring()),"edge swipe activated the joystick")
+      await touch("touchCancel",[])
+    }
+    await touch("touchStart",[{x:100,y:600}])
+    assert.ok(!idle.equals(await ring()),"lower touch should activate steering")
+    await touch("touchEnd",[])
+    assert.ok(idle.equals(await ring()),"release should restore the ring")
     const length = await page.evaluate(() => history.length)
     await back("home/run")
     await tap(195,356,"home/run/settings")

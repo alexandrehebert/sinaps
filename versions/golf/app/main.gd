@@ -460,6 +460,8 @@ func pointer(id: int, point: Vector2, pressed: bool) -> void:
 		if not target.is_empty():
 			action(target)
 		elif menu.is_empty() and session.world.status == "playing":
+			if id != Steering.MOUSE_POINTER and not hud.can_start_stick(point):
+				return
 			steering.begin(id, point, hud.stick_center() * hud.scale, hud.RADIUS * hud.scale.x)
 
 func drag(id: int, point: Vector2) -> void:
