@@ -370,6 +370,18 @@ func check_home_tabs() -> void:
 			check(tab.position.x >= right and tab.end.x <= scene.hud.bounds.x, "phone biome spacing "+id)
 			right = tab.end.x
 			check(scene.hud.hit(tab.get_center()*scene.hud.scale) == "biome/"+id,"phone biome input "+id)
+	# Interrupt the first transition before it settles, then reverse.
+	scene.action("settings")
+	check(scene.hud.motion.offset.x > 0, "settings enters from right")
+	await process_frame
+	var language: Rect2 = scene.hud.hits.language
+	check(scene.hud.hit(language.get_center()*scene.hud.scale) == "language", "moving menu receives taps")
+	scene.action("language")
+	scene.action("language_back")
+	check(scene.menu == "settings" and scene.hud.motion.offset.x < 0, "reverse interrupted submenu")
+	scene.action("motion")
+	scene.action("home")
+	check(scene.hud.motion.offset == Vector2.ZERO and scene.hud.self_modulate.a == 1, "instant reduced motion navigation")
 	phone.free()
 
 func check_ready_zoom() -> void:

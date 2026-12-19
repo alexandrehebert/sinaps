@@ -26,6 +26,7 @@ const CJK = {
 var font := FontVariation.new()
 var bold := FontVariation.new()
 var game
+var motion := preload("res://ui/menu_motion.gd").new()
 var result := preload("res://ui/result.gd").new()
 var sky := ColorRect.new()
 var backdrop := ColorRect.new()
@@ -44,7 +45,10 @@ var grip_offset := Vector2.ZERO
 var _grip_start := Vector2.ZERO
 var _grip_key := Vector2.ZERO
 var _grip_elapsed := GRIP_TIME
-var hover := Vector2(-1,-1)
+var pointer_position := Vector2(-1,-1)
+var hover: Vector2:
+	get: return pointer_position-motion.offset
+	set(value): pointer_position = value
 var cards := {}
 
 func apply_biome(id: String) -> void:
@@ -240,6 +244,13 @@ func _draw() -> void:
 	if not game:
 		return
 	hits.clear()
+	draw_set_transform(motion.offset)
+	_paint()
+	if motion.offset != Vector2.ZERO:
+		for id in hits:
+			hits[id].position += motion.offset
+
+func _paint() -> void:
 	sky.visible = game.at_home
 	if game.at_home and game.menu != "home":
 		sky.material.set_shader_parameter("show_mascot",false)

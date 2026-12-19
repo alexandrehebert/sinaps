@@ -35,7 +35,10 @@ var briefing := false
 var zoom_elapsed := ZOOM_TIME
 var zoom_from := Transform2D.IDENTITY
 var index := 0
-var menu := ""
+var menu := "":
+	set(page):
+		hud.motion.start(hud,menu,page)
+		menu = page
 var select_classic := false
 var language := "en"
 var language_index := 0

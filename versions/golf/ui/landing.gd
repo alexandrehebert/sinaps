@@ -28,8 +28,11 @@ func _init() -> void:
 	show_behind_parent = true
 	visible = false
 
+func prefers_reduced_motion() -> bool:
+	return _reduced_motion != null and _reduced_motion.matches
+
 func _process(delta: float) -> void:
-	if not visible or not get_parent().game.profile.values.motion or (_reduced_motion and _reduced_motion.matches):
+	if not visible or not get_parent().game.profile.values.motion or prefers_reduced_motion():
 		if _idle_time > 0.0:
 			_idle_time = 0.0
 			material.set_shader_parameter("pose",Vector4.ZERO)
@@ -101,7 +104,7 @@ func paint(hud) -> void:
 	var art_height := height / .59
 	visible = height > 24
 	scale = Vector2.ONE * maxf(art_height,1) / texture.get_height()
-	position = Vector2(hero_x, hero_top + art_height * .422)
+	position = Vector2(hero_x, hero_top + art_height * .422) + hud.motion.offset
 	var title_size := WORDMARK.get_size() * .5
 	var title_y := hero_top+height+40 if visible else card_top*.5
 	var title := Rect2(Vector2(hero_x,title_y) - title_size * .5, title_size)
