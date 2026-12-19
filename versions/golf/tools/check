@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+log=$(mktemp)
+trap 'rm -f "$log"' EXIT
+check() {
+  echo "tools/golf --headless $*"
+  if ! tools/golf --headless "$@" >"$log" 2>&1 || grep -Eq '(SCRIPT ERROR|ERROR:|FAIL )' "$log"; then
+    cat "$log"
+    exit 1
+  fi
+  grep -vE '(^\[|^\x1B)' "$log" || :
+}
+python3 tools/catalogs.py
+check --import
+for name in rules session keyboard classic campaign flow collisions framing draw; do
+  check --script "res://tests/$name.gd"
+done
+check --quit-after 5

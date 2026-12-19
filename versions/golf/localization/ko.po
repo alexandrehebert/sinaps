@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Language: ko\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Campaign"
+msgstr "캠페인"
+
+msgid "Classic"
+msgstr "클래식"
+
+msgid "Game mode"
+msgstr "게임 모드"
+
+msgid "Campaign complete"
+msgstr "캠페인 완료"
+
+msgid "Level clear"
+msgstr "스테이지 클리어"
+
+msgid "Board full"
+msgstr "보드 완성"
+
+msgid "Length %d"
+msgstr "길이 %d"
+
+msgid "Play again"
+msgstr "다시 플레이"
+
+msgid "Next level"
+msgstr "다음 스테이지"
+
+msgid "Try again"
+msgstr "다시 도전"
+
+msgid "Drag anywhere to steer"
+msgstr "아무 곳이나 드래그해 이동"
+
+msgid "Arrow keys or %s to steer"
+msgstr "방향키 또는 %s로 이동"
+
+msgid "Eat fruit and keep growing"
+msgstr "과일을 먹고 계속 길어지세요"
+
+msgid "Exit open"
+msgstr "출구 열림"
+
+msgid "Exit locked"
+msgstr "출구 잠김"
+
+msgid "Keys left  %d"
+msgstr "남은 열쇠  %d"
+
+msgid "Fruit left  %d"
+msgstr "남은 과일  %d"
+
+msgid "Gate open"
+msgstr "문 열림"
+
+msgid "Gate closed"
+msgstr "문 닫힘"
+
+msgid "R   Retry      ·      Esc   Pause"
+msgstr "R   다시 도전      ·      Esc   일시 정지"
+
+msgid "Keep moving until you reach the exit"
+msgstr "출구까지 계속 이동하세요"
+
+msgid "Drag anywhere to turn"
+msgstr "아무 곳이나 드래그해 방향 전환"
+
+msgid "Best  %d"
+msgstr "최고 기록  %d"
+
+msgid "LENGTH"
+msgstr "길이"
+
+msgid "BEST"
+msgstr "최고 기록"
+
+msgid "SPEED"
+msgstr "속도"
+
+msgid "Grow as long as you can. Speed builds with length."
+msgstr "최대한 길게 자라세요. 길어질수록 빨라져요."
+
+msgid "Solve the puzzles and reach each exit."
+msgstr "퍼즐을 풀고 각 스테이지의 출구를 찾으세요."
+
+msgid "%d / %d cleared"
+msgstr "%d / %d 클리어"
+
+msgid "Back"
+msgstr "뒤로"
+
+msgid "Paused"
+msgstr "일시 정지"
+
+msgid "Sound"
+msgstr "소리"
+
+msgid "Reduced motion"
+msgstr "동작 줄이기"
+
+msgid "Haptics"
+msgstr "진동"
+
+msgid "On"
+msgstr "켜짐"
+
+msgid "Off"
+msgstr "꺼짐"
+
+msgid "Levels"
+msgstr "스테이지 목록"
+
+msgid "Restart"
+msgstr "다시 시작"
+
+msgid "Resume"
+msgstr "계속하기"
+
+msgid "Choose a level"
+msgstr "스테이지 선택"
+
+msgid "Language"
+msgstr "언어"
+
+msgid "Automatic"
+msgstr "자동"
+
+msgid "Wall"
+msgstr "벽에 충돌"
+
+msgid "Closed gate"
+msgstr "닫힌 문에 충돌"
+
+msgid "Spikes"
+msgstr "가시에 닿음"
+
+msgid "Collect the key"
+msgstr "열쇠를 모으세요"
+
+msgid "Collect the food"
+msgstr "과일을 모두 먹으세요"
+
+msgid "Hit your body"
+msgstr "몸통에 충돌"
+
+msgid "Blocked boulder"
+msgstr "바위를 밀 수 없음"
+
+msgid "Patrol crossing"
+msgstr "순찰병과 충돌"
+
+msgid "Awakening"
+msgstr "깨어남"
+
+msgid "Eat all three fruits, then reach the exit."
+msgstr "과일 세 개를 모두 먹고 출구로 가세요."
+
+msgid "Lock & Key"
+msgstr "자물쇠와 열쇠"
+
+msgid "Find the key to unlock the exit."
+msgstr "열쇠를 찾아 출구를 여세요."
+
+msgid "Elsewhere"
+msgstr "다른 곳으로"
+
+msgid "Enter a ring. Keep your heading."
+msgstr "고리를 통과해도 이동 방향은 그대로예요."
+
+msgid "Crossroads"
+msgstr "교차로"
+
+msgid "Take a wide loop before coming back."
+msgstr "크게 한 바퀴 돌아오세요."
+
+msgid "Connection"
+msgstr "연결"
+
+msgid "Hit the switch. The gate stays open."
+msgstr "스위치를 누르면 문이 계속 열려 있어요."
+
+msgid "Hold On"
+msgstr "버티기"
+
+msgid "Hold the plate with your tail."
+msgstr "꼬리로 발판을 계속 누르세요."
+
+msgid "Heavy Lifting"
+msgstr "힘쓰기"
+
+msgid "Leave the stone on the plate."
+msgstr "바위를 발판 위에 놓아두세요."
+
+msgid "Borrowed Time"
+msgstr "시간과의 싸움"
+
+msgid "Mind your tail as the spikes rise."
+msgstr "가시가 솟을 때 꼬리를 조심하세요."
+
+msgid "Patrol"
+msgstr "순찰병"
+
+msgid "Let the patrol pass before crossing."
+msgstr "순찰병이 지나간 뒤에 건너세요."
+
+msgid "Two Places"
+msgstr "두 곳"
+
+msgid "Grow to hold the plate across the gap."
+msgstr "건너편에서도 발판을 누를 만큼 길어지세요."
+
+msgid "Counterweight"
+msgstr "균형추"
+
+msgid "Use the switch and hold both plates."
+msgstr "스위치를 누르고 발판 두 개를 모두 누른 채로 유지하세요."
+
+msgid "Synapse"
+msgstr "시냅스"
+
+msgid "Find the switch and bring the key back."
+msgstr "스위치를 찾고 열쇠를 가지고 돌아오세요."
+
+msgid "Eat fruit. Avoid the edges and your tail."
+msgstr "과일을 먹고 벽과 꼬리를 피하세요."
+
+msgid "Game download"
+msgstr "게임 다운로드"
+
+msgid "Loading…"
+msgstr "불러오는 중…"
+
+msgid "Loading %d%%"
+msgstr "불러오는 중 %d%%"
+
+msgid "Starting…"
+msgstr "시작 중…"
+
+msgid "Could not check the latest release."
+msgstr "최신 버전을 확인할 수 없습니다."
+
+msgid "Invalid release information."
+msgstr "버전 정보가 올바르지 않습니다."
+
+msgid "The update is still publishing. Try again shortly."
+msgstr "업데이트 중입니다. 잠시 후 다시 시도하세요."
+
+msgid "Could not download the game."
+msgstr "게임을 다운로드할 수 없습니다."
+
+msgid "Your browser needs %s"
+msgstr "브라우저에서 %s 지원이 필요합니다"
+
+msgid "Could not start SINAPS."
+msgstr "SINAPS를 시작할 수 없습니다."
+
+msgid "Home"
+msgstr "홈"
+
+msgid "Enter to play"
+msgstr "Enter 키로 시작"
+
+msgid "Game over"
+msgstr "게임 오버"
+
+msgid "You hit a wall."
+msgstr "벽에 부딪혔어요."
+
+msgid "You hit a closed gate."
+msgstr "닫힌 문에 부딪혔어요."
+
+msgid "The spikes caught you."
+msgstr "가시에 찔렸어요."
+
+msgid "Collect the key before exiting."
+msgstr "먼저 열쇠를 얻으세요."
+
+msgid "Eat all the fruit before exiting."
+msgstr "먼저 과일을 모두 드세요."
+
+msgid "You ran into your own tail."
+msgstr "자기 꼬리에 부딪혔어요."
+
+msgid "The stone had nowhere to move."
+msgstr "돌을 밀 공간이 없었어요."
+
+msgid "The patrol caught you."
+msgstr "순찰대에 잡혔어요."

@@ -1,0 +1,164 @@
+extends SceneTree
+## Small boards isolate ordering decisions. Campaign proofs live separately.
+
+const World = preload("res://simulation/world.gd")
+const Turns = preload("res://input/turns.gd")
+var failures := 0
+var checks := 0
+
+
+func _initialize() -> void:
+	_validation()
+	_movement()
+	_portals()
+	_mechanisms()
+	_hazards()
+	print("Rules: %d checks, %d failed" % [checks, failures])
+	quit(int(failures > 0))
+
+
+func _check(ok: bool, detail: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		printerr("FAIL ", detail)
+
+
+func _run(rows: Array, commands := "", extras := {}):
+	var level := {"rows": rows, "dir": Vector2i.RIGHT}
+	level.merge(extras, true)
+	var world := World.new(level)
+	for letter in commands:
+		world.step(Turns.decode(letter))
+	return world
+
+
+func _validation() -> void:
+	for rows in [[], ["HE", "H"], ["H?"], ["H.EE"], ["H.."], ["HoE"], ["o.H.E"],
+			["ooH..", ".o..E"], ["H.AE"], ["HAABE"], ["HCE"], ["HDE"], ["HPE"]]:
+		var errors := World.validate({"title": "Bad", "rows": rows, "dir": Vector2i.RIGHT})
+		_check(not errors.is_empty() and "Bad" in errors[0], "invalid rows %s" % [rows])
+	for patrol in [[Vector2i.ZERO], [Vector2i.RIGHT, Vector2i.ZERO, Vector2i(2, 0)],
+			[Vector2i.ZERO, Vector2i.RIGHT], [Vector2i(4, 0), Vector2i(5, 0)],
+			[Vector2i.RIGHT, Vector2i.RIGHT], [Vector2i.RIGHT, "bad"]]:
+		var errors := World.validate({"rows": ["H..E"], "dir": Vector2i.RIGHT, "patrol": patrol})
+		_check(not errors.is_empty(), "invalid patrol %s" % [patrol])
+	_check(not World.validate({"rows": ["H.E"], "dir": Vector2i.ONE}).is_empty(), "diagonal spawn")
+	_check(not World.validate({"rows": ["H.E"], "dir": Vector2i.RIGHT, "require_food": true}).is_empty(),
+			"missing food objective")
+
+
+func _movement() -> void:
+	var w = _run(["ooHf.E"], "L")
+	_check(w.body.size() == 4 and w.body.back() == Vector2i.ZERO, "growth holds tail, reverse ignored")
+	_check(w.events == [{"type": "eat", "cell": Vector2i(3, 0)}], "eat event")
+	w.step(Vector2i.ONE)
+	_check(w.events.is_empty() and w.body.back() == Vector2i.RIGHT, "release tail, reject diagonal")
+	w.step()
+	w.step()
+	_check(w.status == "won" and w.tick == 3, "win once")
+	w = _run(["oo.", "oHE"])
+	_check(w._retained(Vector2i(1, 0), true), "tail blocks a growth tick")
+	w.step(Vector2i.UP)
+	_check(w.status == "playing" and w.body[0] == Vector2i(1, 0), "vacated tail is safe")
+	w = _run(["ooo", "oHE"], "U")
+	_check(w.reason == "Hit your body" and w.body[0] == Vector2i(1, 1), "body collision freezes pose")
+	_check(_run(["H#E"], ".").reason == "Wall", "wall")
+	_check(_run(["H.E"], "U").impact == Vector2i.UP, "outside edge")
+	_check(_run(["HEk"], ".").reason == "Collect the key", "locked exit")
+	w = _run(["HkkE"], ".")
+	_check(not w.exit_open() and w.events[0].type == "key", "one key left")
+	w.step()
+	_check(w.exit_open(), "final key opens exit")
+	_check(_run(["HEf"], ".", {"require_food": true}).status == "lost", "required food")
+
+
+func _portals() -> void:
+	var w = _run(["oooooHA#BfC#F......E"], ".")
+	_check(w.body[0] == Vector2i(8, 0) and w.breaks == {0: Vector2i(6, 0)}, "teleport on entry")
+	w.step()
+	_check(w.body.size() == 7 and w.breaks == {1: Vector2i(6, 0)}, "growth during transit")
+	w.step()
+	_check(w.breaks == {2: Vector2i(6, 0), 0: Vector2i(10, 0)}, "two simultaneous breaks")
+	for i in 4:
+		w.step()
+	_check(w.breaks == {4: Vector2i(10, 0)}, "tail clears first mouth")
+	w.step()
+	w.step()
+	_check(w.breaks.is_empty() and w.status == "playing", "tail clears both mouths")
+	w = _run(["......E.", "ooHA#B.."], ".U")
+	_check(w.body[0] == Vector2i(5, 0) and w.dir == Vector2i.UP, "first turn after emerging")
+	w = _run(["ooHA#B.E", "........"], "..DLU")
+	_check(w.body[0] == Vector2i(3, 0) and w.breaks == {0: Vector2i(5, 0)}, "reciprocal return")
+	w = _run(["oooooHA#B.E", "..........."], "..DLU")
+	_check(w.status == "lost" and w.impact == Vector2i(8, 0), "occupied entry")
+	w = _run(["ooooooHA.BE", "..........."], ".DL.U")
+	_check(w.status == "lost" and w.impact == Vector2i(9, 0), "occupied destination")
+	w = _run(["oHA.BE", "......"], ".", {"patrol": [Vector2i(2, 1), Vector2i(2, 0)]})
+	_check(w.reason == "Patrol" and w.impact == Vector2i(2, 0), "patrol hits portal approach")
+	var crossing := [Vector2i(3, 2), Vector2i(3, 1), Vector2i(3, 0), Vector2i(3, 1)]
+	w = _run(["ooHA#B.E", "........", "........"], "..", {"patrol": crossing})
+	_check(w.reason == "Patrol" and w.tick == 2 and w.impact == Vector2i(3, 0),
+			"patrol hits following segment in the source mouth")
+
+
+func _mechanisms() -> void:
+	var w = _run(["oHS..DE"], "....")
+	_check(w.switched and w.door_open and w.pressed(Vector2i(2, 0)), "permanent latch")
+	w = World.new(w.level)
+	_check(not w.switched and not w.door_open and w.tick == 0, "clean restart")
+	w = _run(["ooHP..D...E"], "...")
+	_check(w.door_open and w.pressed(Vector2i(3, 0)), "tail holds plate")
+	w.step()
+	_check(w.status == "playing" and not w.door_open and w.doors.has(w.body[0]),
+			"entry on release tick, then pending closure")
+	for i in 3:
+		w.step()
+	_check(w.status == "playing" and not w.body.has(Vector2i(6, 0)), "occupied gate clears safely")
+	_check(_run(["oHP..D.E"], "....").reason == "Closed gate", "short snake loses plate early")
+	w = _run(["oooHP...D.E", "..........."], "......DLU")
+	_check(w.reason == "Closed gate" and w.body.back() == w.impact,
+			"no fresh entry into an unpowered gate while tail leaves")
+	w = _run(["ooHSPPDE"], "..")
+	_check(w.switched and not w.door_open, "all controls required")
+	w.step()
+	_check(w.door_open, "all controls active")
+	w = _run(["ooHbP.DE", "........"], ".D")
+	_check(w.door_open and w.boulders.has(Vector2i(4, 0)), "rock holds plate")
+	w = _run(["HbP..DE"], "..")
+	_check(w.door_open and w.events.size() == 1, "no false edge on rock-to-head handoff")
+	w.step()
+	_check(not w.door_open and w.reason == "", "rock and head both leave plate")
+	for row in ["Hb#E", "HbbE", "HbAE.B", "HbE", "HbkE", "HbfE", "HbTE", "HbSDE"]:
+		w = _run([row], ".")
+		_check(w.reason == "Blocked boulder" and w.boulders.has(Vector2i.RIGHT), "blocked " + row)
+
+
+func _hazards() -> void:
+	var w = _run(["H......TE"])
+	for phase in ["safe", "safe", "warning", "warning", "active", "active", "safe"]:
+		_check(w.trap_phase() == phase, "trap tick %d" % w.tick)
+		_check(w.trap_countdown() == [4,3,2,1,2,1,4][w.tick], "spike countdown")
+		var expected := [{"type":"spikes", "cell":Vector2i(7,0)}] if w.tick == 4 else []
+		_check(w.events == expected, "activation cue at tick %d" % w.tick)
+		w.step()
+	w = _run(["ooH.T.E"], "....")
+	_check(w.reason == "Spikes" and w.impact == w.body.back() and w.body[0] == w.exit_cell,
+			"tail death overrides exit")
+	w = _run(["oH.T.E"], "....")
+	_check(w.status == "won", "tail released as trap activated")
+	for row in ["ooH...TE","ooH....TE"]:
+		w = _run([row], ".".repeat(row.find("T") - 3))
+		var before = w.body.duplicate()
+		w.step()
+		_check((w.events.front().type == "spikes") == (w.tick == 4), "cue on first blocked spike tick only")
+		_check(w.reason == "Spikes" and w.boundary_hit and w.body == before and w.impact == before[0] + Vector2i.RIGHT,
+				"both active ticks block the head without moving the tail")
+	w = _run(["H.E"], ".", {"patrol": [Vector2i.RIGHT, Vector2i.ZERO]})
+	_check(w.reason == "Patrol crossing", "swap without shared final cell")
+	w = _run(["H.E"], ".", {"patrol": [Vector2i(2, 0), Vector2i.RIGHT]})
+	_check(w.reason == "Patrol", "same destination")
+	w = _run(["ooH.E", "....."], ".", {"patrol": [Vector2i(1, 1), Vector2i.RIGHT]})
+	_check(w.reason == "Patrol" and w.impact == w.body.back(), "new tail hit")
+	w = _run(["ooH.E", "....."], ".", {"patrol": [Vector2i.DOWN, Vector2i.ZERO]})
+	_check(w.status == "playing", "patrol may enter released tail")

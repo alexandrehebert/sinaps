@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+engine=${GODOT_BIN:-godot}
+if [ -z "${GODOT_BIN:-}" ] && ! command -v godot >/dev/null && [ -x ../epsilon/.tools/Godot.app/Contents/MacOS/Godot ]; then
+  engine=../epsilon/.tools/Godot.app/Contents/MacOS/Godot
+fi
+exec "$engine" --path "$PWD" "$@"

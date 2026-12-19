@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Language: zh_CN\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Campaign"
+msgstr "战役"
+
+msgid "Classic"
+msgstr "经典"
+
+msgid "Game mode"
+msgstr "游戏模式"
+
+msgid "Campaign complete"
+msgstr "战役通关"
+
+msgid "Level clear"
+msgstr "过关"
+
+msgid "Board full"
+msgstr "已占满棋盘"
+
+msgid "Length %d"
+msgstr "长度 %d"
+
+msgid "Play again"
+msgstr "再玩一次"
+
+msgid "Next level"
+msgstr "下一关"
+
+msgid "Try again"
+msgstr "重试"
+
+msgid "Drag anywhere to steer"
+msgstr "在任意位置拖动控制方向"
+
+msgid "Arrow keys or %s to steer"
+msgstr "用方向键或 %s 控制方向"
+
+msgid "Eat fruit and keep growing"
+msgstr "吃水果，让蛇越长越长"
+
+msgid "Exit open"
+msgstr "出口已开启"
+
+msgid "Exit locked"
+msgstr "出口已锁定"
+
+msgid "Keys left  %d"
+msgstr "剩余钥匙  %d"
+
+msgid "Fruit left  %d"
+msgstr "剩余水果  %d"
+
+msgid "Gate open"
+msgstr "闸门已开启"
+
+msgid "Gate closed"
+msgstr "闸门已关闭"
+
+msgid "R   Retry      ·      Esc   Pause"
+msgstr "R   重试      ·      Esc   暂停"
+
+msgid "Keep moving until you reach the exit"
+msgstr "一直前进，直到抵达出口"
+
+msgid "Drag anywhere to turn"
+msgstr "在任意位置拖动转向"
+
+msgid "Best  %d"
+msgstr "最高纪录  %d"
+
+msgid "LENGTH"
+msgstr "长度"
+
+msgid "BEST"
+msgstr "最高纪录"
+
+msgid "SPEED"
+msgstr "速度"
+
+msgid "Grow as long as you can. Speed builds with length."
+msgstr "尽量让蛇变长。蛇越长，速度越快。"
+
+msgid "Solve the puzzles and reach each exit."
+msgstr "解开谜题，抵达每一关的出口。"
+
+msgid "%d / %d cleared"
+msgstr "已通过 %d / %d 关"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Paused"
+msgstr "已暂停"
+
+msgid "Sound"
+msgstr "音效"
+
+msgid "Reduced motion"
+msgstr "减少动态效果"
+
+msgid "Haptics"
+msgstr "振动反馈"
+
+msgid "On"
+msgstr "开"
+
+msgid "Off"
+msgstr "关"
+
+msgid "Levels"
+msgstr "关卡列表"
+
+msgid "Restart"
+msgstr "重新开始"
+
+msgid "Resume"
+msgstr "继续"
+
+msgid "Choose a level"
+msgstr "选择关卡"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Automatic"
+msgstr "自动"
+
+msgid "Wall"
+msgstr "撞墙了"
+
+msgid "Closed gate"
+msgstr "闸门未开启"
+
+msgid "Spikes"
+msgstr "碰到了尖刺"
+
+msgid "Collect the key"
+msgstr "先收集钥匙"
+
+msgid "Collect the food"
+msgstr "先吃完水果"
+
+msgid "Hit your body"
+msgstr "撞到了自己"
+
+msgid "Blocked boulder"
+msgstr "石块推不动"
+
+msgid "Patrol crossing"
+msgstr "撞上了巡逻兵"
+
+msgid "Awakening"
+msgstr "苏醒"
+
+msgid "Eat all three fruits, then reach the exit."
+msgstr "吃完三个水果，再前往出口。"
+
+msgid "Lock & Key"
+msgstr "锁与钥匙"
+
+msgid "Find the key to unlock the exit."
+msgstr "找到钥匙，解锁出口。"
+
+msgid "Elsewhere"
+msgstr "别处"
+
+msgid "Enter a ring. Keep your heading."
+msgstr "穿过圆环后，前进方向不变。"
+
+msgid "Crossroads"
+msgstr "十字路口"
+
+msgid "Take a wide loop before coming back."
+msgstr "绕个大圈再回来。"
+
+msgid "Connection"
+msgstr "连接"
+
+msgid "Hit the switch. The gate stays open."
+msgstr "按下开关，闸门就会一直开着。"
+
+msgid "Hold On"
+msgstr "稳住"
+
+msgid "Hold the plate with your tail."
+msgstr "用尾巴压住踏板。"
+
+msgid "Heavy Lifting"
+msgstr "搬运重物"
+
+msgid "Leave the stone on the plate."
+msgstr "把石块留在踏板上。"
+
+msgid "Borrowed Time"
+msgstr "争分夺秒"
+
+msgid "Mind your tail as the spikes rise."
+msgstr "尖刺升起时，小心尾巴。"
+
+msgid "Patrol"
+msgstr "巡逻兵"
+
+msgid "Let the patrol pass before crossing."
+msgstr "等巡逻兵走过去再穿行。"
+
+msgid "Two Places"
+msgstr "分身两地"
+
+msgid "Grow to hold the plate across the gap."
+msgstr "让身体长到穿越间隙后仍能压住踏板。"
+
+msgid "Counterweight"
+msgstr "配重"
+
+msgid "Use the switch and hold both plates."
+msgstr "按下开关，同时压住两块踏板。"
+
+msgid "Synapse"
+msgstr "突触"
+
+msgid "Find the switch and bring the key back."
+msgstr "找到开关，把钥匙带回来。"
+
+msgid "Eat fruit. Avoid the edges and your tail."
+msgstr "吃水果，避开边界和自己的尾巴。"
+
+msgid "Game download"
+msgstr "游戏下载"
+
+msgid "Loading…"
+msgstr "正在加载…"
+
+msgid "Loading %d%%"
+msgstr "正在加载 %d%%"
+
+msgid "Starting…"
+msgstr "正在启动…"
+
+msgid "Could not check the latest release."
+msgstr "无法检查最新版本。"
+
+msgid "Invalid release information."
+msgstr "版本信息无效。"
+
+msgid "The update is still publishing. Try again shortly."
+msgstr "更新仍在发布中，请稍后重试。"
+
+msgid "Could not download the game."
+msgstr "无法下载游戏。"
+
+msgid "Your browser needs %s"
+msgstr "浏览器需要支持 %s"
+
+msgid "Could not start SINAPS."
+msgstr "无法启动 SINAPS。"
+
+msgid "Home"
+msgstr "主页"
+
+msgid "Enter to play"
+msgstr "按回车键开始"
+
+msgid "Game over"
+msgstr "游戏结束"
+
+msgid "You hit a wall."
+msgstr "你撞到了墙。"
+
+msgid "You hit a closed gate."
+msgstr "你撞上了关闭的门。"
+
+msgid "The spikes caught you."
+msgstr "你碰到了尖刺。"
+
+msgid "Collect the key before exiting."
+msgstr "先拿到钥匙才能离开。"
+
+msgid "Eat all the fruit before exiting."
+msgstr "先吃完所有水果才能离开。"
+
+msgid "You ran into your own tail."
+msgstr "你撞到了自己的尾巴。"
+
+msgid "The stone had nowhere to move."
+msgstr "石头推不动了。"
+
+msgid "The patrol caught you."
+msgstr "你被巡逻兵抓住了。"

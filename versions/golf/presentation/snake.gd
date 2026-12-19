@@ -1,0 +1,141 @@
+extends RefCounted
+## Coordinates in the drawing plane are 100 units per cell, with Y down.
+## Only the head and tail move along the occupied route. Retaining the
+## intervening corners avoids diagonal shortcuts while turning.
+
+const MINT := Color("7df6cd")
+const SHADE := Color("41bbab")
+const INK := Color("0b1424")
+const OFFSET := Vector2(50, 50)
+
+enum Eyes { OPEN, BLINK, CROSSED }
+
+
+static func center(cell: Vector2i) -> Vector2:
+	return Vector2(cell) * 100 + OFFSET
+
+
+static func curves(points: PackedVector2Array) -> PackedVector2Array:
+	if points.size() <= 2:
+		return points
+	var result := PackedVector2Array([points[0]])
+	for i in range(1, points.size() - 1):
+		var b := points[i]
+		var incoming := points[i-1] - b
+		var outgoing := points[i+1] - b
+		if is_zero_approx(incoming.cross(outgoing)):
+			continue
+		# Even the tightest inside bend stays within the three occupied cells.
+		var r := minf(42, minf(incoming.length(), outgoing.length()))
+		var a := b + incoming.normalized() * r
+		var c := b + outgoing.normalized() * r
+		for j in 9:
+			var t := j / 8.0
+			result.append(a.lerp(b, t).lerp(b.lerp(c, t), t))
+	result.append(points[-1])
+	return result
+
+
+static func _stroke(canvas: CanvasItem, path: PackedVector2Array, r: float, color: Color, tail: bool, width: float):
+	r *= width
+	if path.size() > 1:
+		canvas.draw_polyline(path, color, r * 2.0, true)
+	canvas.draw_circle(path[0], r, color, true, -1, true)
+	var end := path[-1]
+	if not tail:
+		canvas.draw_circle(end, r, color, true, -1, true)
+	elif path.size() > 1:
+		# A short, rounded taper parallel to the last span.
+		var tangent := path[-2].direction_to(end)
+		for i in 6:
+			canvas.draw_circle(end + tangent * i * 4.0 * width, r * (1 - i * 0.095), color, true, -1, true)
+
+
+static func _body(canvas: CanvasItem, points: PackedVector2Array, tail: bool, width := 1.0):
+	if points.size() < 2 or width < 0.01:
+		return
+	var path := curves(points)
+	_stroke(canvas, path, 34, Color("103140"), tail, width)
+	_stroke(canvas, path, 32, SHADE, tail, width)
+	for i in path.size():
+		path[i] -= Vector2(0, 5 * width)
+	_stroke(canvas, path, 28, MINT, tail, width)
+
+
+static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float, eyes: Eyes):
+	if scale <= 0.01:
+		return
+	canvas.draw_circle(p, 39 * scale, SHADE, true, -1, true)
+	p.y -= 4 * scale
+	canvas.draw_circle(p, 37 * scale, MINT, true, -1, true)
+	for side in [-1, 1]:
+		if eyes == Eyes.CROSSED:
+			# Keep the crosses clear of the impact ring at the nose.
+			var mark: Vector2 = p + heading.orthogonal() * side * 15.5 * scale
+			for slope in [-1, 1]:
+				var arm := Vector2(6, 6 * slope) * scale
+				canvas.draw_line(mark - arm, mark + arm, INK, 5 * scale, true)
+			continue
+		var eye := p + heading.rotated(side * 0.87) * 20.0 * scale
+		if eyes == Eyes.BLINK:
+			var delta := heading.orthogonal() * 8 * scale
+			canvas.draw_line(eye - delta, eye + delta, INK, 5 * scale, true)
+		else:
+			canvas.draw_circle(eye, 10 * scale, INK, true, -1, true)
+			canvas.draw_circle(eye + Vector2(3, -3) * scale, 3.4 * scale, Color.WHITE, true, -1, true)
+
+
+static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eyes: Eyes):
+	var body: Array = world.body
+	var head := center(body[0])
+	var old_head := center(previous.head)
+	var moving := old_head != head and t < 1
+	# A lone head has no edge to store a break on. Recover its entry
+	# from the matched mouth so it never sweeps across disjoint spaces.
+	var entry = world.breaks.get(0)
+	if moving and body.size() == 1 and world.portals.has(body[0]):
+		entry = world.portals[body[0]]
+	var crossing: bool = moving and entry != null
+	var face := head
+	var size := 1.0
+	var direction := Vector2(previous.dir if t == 0.0 else world.dir)
+	if moving:
+		direction = Vector2(previous.dir).slerp(direction, smoothstep(0, 0.58, t))
+		if crossing:
+			if world.patrol_hit and world.impact == entry:
+				# Contact at the source prevents the fast dive into the mouth.
+				face = old_head.lerp(center(entry), t)
+			elif t < 0.5:
+				face = old_head.lerp(center(entry), t * 2)
+				size = 1 - smoothstep(0.20, 0.5, t)
+			else:
+				size = smoothstep(0.5, 0.82, t)
+		else:
+			face = old_head.lerp(head, t)
+	if body.size() == 1:
+		_face(canvas, face, direction, size, eyes)
+		return
+	var strip := PackedVector2Array([head if crossing else face])
+	for i in range(1, body.size()):
+		if world.breaks.has(i-1):
+			_body(canvas, strip, false)
+			var mouth := center(world.breaks[i-1])
+			if i == 1 and crossing and (t < 0.5 or (world.patrol_hit and world.impact == entry)):
+				mouth = face
+			strip = PackedVector2Array([mouth])
+		var pos := center(body[i])
+		if strip[-1].distance_squared_to(pos) > 0.01:
+			strip.append(pos)
+	var tail_width := 1.0
+	if moving and previous.tail != body[-1]:
+		var last := center(previous.tail)
+		if previous.tail_mouth != null:
+			_body(canvas, strip, false)
+			# Contract the entire last piece, including its rounded cap, into the mouth.
+			tail_width = 1.0 - smoothstep(0.35, 1.0, t)
+			strip = PackedVector2Array([center(previous.tail_mouth)])
+		var trail := last.lerp(strip[-1], t)
+		if trail.distance_squared_to(strip[-1]) > 0.01:
+			strip.append(trail)
+	_body(canvas, strip, true, tail_width)
+	_face(canvas, face, direction, size, eyes)

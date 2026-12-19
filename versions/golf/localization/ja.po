@@ -1,0 +1,292 @@
+msgid ""
+msgstr ""
+"Language: ja\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "Campaign"
+msgstr "キャンペーン"
+
+msgid "Classic"
+msgstr "クラシック"
+
+msgid "Game mode"
+msgstr "ゲームモード"
+
+msgid "Campaign complete"
+msgstr "キャンペーン制覇"
+
+msgid "Level clear"
+msgstr "ステージクリア"
+
+msgid "Board full"
+msgstr "全マス制覇"
+
+msgid "Length %d"
+msgstr "長さ %d"
+
+msgid "Play again"
+msgstr "もう一度遊ぶ"
+
+msgid "Next level"
+msgstr "次のステージ"
+
+msgid "Try again"
+msgstr "再挑戦"
+
+msgid "Drag anywhere to steer"
+msgstr "好きな場所でドラッグして操作"
+
+msgid "Arrow keys or %s to steer"
+msgstr "矢印キーか%sで操作"
+
+msgid "Eat fruit and keep growing"
+msgstr "フルーツを食べてどんどん伸びよう"
+
+msgid "Exit open"
+msgstr "出口が開いた"
+
+msgid "Exit locked"
+msgstr "出口は施錠中"
+
+msgid "Keys left  %d"
+msgstr "残りのカギ  %d"
+
+msgid "Fruit left  %d"
+msgstr "残りのフルーツ  %d"
+
+msgid "Gate open"
+msgstr "ゲートが開いた"
+
+msgid "Gate closed"
+msgstr "ゲートは閉鎖中"
+
+msgid "R   Retry      ·      Esc   Pause"
+msgstr "R   再挑戦      ·      Esc   一時停止"
+
+msgid "Keep moving until you reach the exit"
+msgstr "出口まで進み続けよう"
+
+msgid "Drag anywhere to turn"
+msgstr "好きな場所でドラッグして曲がる"
+
+msgid "Best  %d"
+msgstr "最高記録  %d"
+
+msgid "LENGTH"
+msgstr "長さ"
+
+msgid "BEST"
+msgstr "最高記録"
+
+msgid "SPEED"
+msgstr "スピード"
+
+msgid "Grow as long as you can. Speed builds with length."
+msgstr "どこまで伸びるかな？長くなるほど速くなるよ。"
+
+msgid "Solve the puzzles and reach each exit."
+msgstr "パズルを解いて各ステージの出口を目指そう。"
+
+msgid "%d / %d cleared"
+msgstr "%d / %d クリア"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Paused"
+msgstr "一時停止"
+
+msgid "Sound"
+msgstr "サウンド"
+
+msgid "Reduced motion"
+msgstr "動きを減らす"
+
+msgid "Haptics"
+msgstr "振動"
+
+msgid "On"
+msgstr "オン"
+
+msgid "Off"
+msgstr "オフ"
+
+msgid "Levels"
+msgstr "ステージ一覧"
+
+msgid "Restart"
+msgstr "最初から"
+
+msgid "Resume"
+msgstr "再開"
+
+msgid "Choose a level"
+msgstr "ステージ選択"
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Automatic"
+msgstr "自動"
+
+msgid "Wall"
+msgstr "壁に衝突"
+
+msgid "Closed gate"
+msgstr "ゲートが閉じている"
+
+msgid "Spikes"
+msgstr "トゲに接触"
+
+msgid "Collect the key"
+msgstr "カギを取ろう"
+
+msgid "Collect the food"
+msgstr "フルーツを集めよう"
+
+msgid "Hit your body"
+msgstr "自分の体に衝突"
+
+msgid "Blocked boulder"
+msgstr "岩を押せない"
+
+msgid "Patrol crossing"
+msgstr "巡回兵と衝突"
+
+msgid "Awakening"
+msgstr "目覚め"
+
+msgid "Eat all three fruits, then reach the exit."
+msgstr "フルーツを3つ食べて出口へ進もう。"
+
+msgid "Lock & Key"
+msgstr "カギと錠前"
+
+msgid "Find the key to unlock the exit."
+msgstr "カギを見つけて出口を開けよう。"
+
+msgid "Elsewhere"
+msgstr "別の場所へ"
+
+msgid "Enter a ring. Keep your heading."
+msgstr "リングに入っても進む向きは変わらないよ。"
+
+msgid "Crossroads"
+msgstr "交差点"
+
+msgid "Take a wide loop before coming back."
+msgstr "大きく回ってから戻ろう。"
+
+msgid "Connection"
+msgstr "つながり"
+
+msgid "Hit the switch. The gate stays open."
+msgstr "スイッチを押すとゲートは開いたままになるよ。"
+
+msgid "Hold On"
+msgstr "踏ん張りどころ"
+
+msgid "Hold the plate with your tail."
+msgstr "しっぽで床のボタンを押さえよう。"
+
+msgid "Heavy Lifting"
+msgstr "力仕事"
+
+msgid "Leave the stone on the plate."
+msgstr "岩を床のボタンに乗せておこう。"
+
+msgid "Borrowed Time"
+msgstr "一刻を争う"
+
+msgid "Mind your tail as the spikes rise."
+msgstr "トゲが飛び出すときはしっぽに注意。"
+
+msgid "Patrol"
+msgstr "巡回兵"
+
+msgid "Let the patrol pass before crossing."
+msgstr "巡回兵が通り過ぎてから渡ろう。"
+
+msgid "Two Places"
+msgstr "ふたつの場所"
+
+msgid "Grow to hold the plate across the gap."
+msgstr "向こう側でも床のボタンを押さえられる長さに伸びよう。"
+
+msgid "Counterweight"
+msgstr "つり合い"
+
+msgid "Use the switch and hold both plates."
+msgstr "スイッチを押し、床のボタンを両方押さえよう。"
+
+msgid "Synapse"
+msgstr "シナプス"
+
+msgid "Find the switch and bring the key back."
+msgstr "スイッチを見つけてカギを持ち帰ろう。"
+
+msgid "Eat fruit. Avoid the edges and your tail."
+msgstr "フルーツを食べよう。壁としっぽには注意。"
+
+msgid "Game download"
+msgstr "ゲームのダウンロード"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "Loading %d%%"
+msgstr "読み込み中 %d%%"
+
+msgid "Starting…"
+msgstr "起動中…"
+
+msgid "Could not check the latest release."
+msgstr "最新版を確認できませんでした。"
+
+msgid "Invalid release information."
+msgstr "バージョン情報が正しくありません。"
+
+msgid "The update is still publishing. Try again shortly."
+msgstr "更新中です。少し待ってからもう一度お試しください。"
+
+msgid "Could not download the game."
+msgstr "ゲームをダウンロードできませんでした。"
+
+msgid "Your browser needs %s"
+msgstr "ブラウザで %s が必要です"
+
+msgid "Could not start SINAPS."
+msgstr "SINAPSを起動できませんでした。"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "Enter to play"
+msgstr "Enterでプレイ"
+
+msgid "Game over"
+msgstr "ゲームオーバー"
+
+msgid "You hit a wall."
+msgstr "壁にぶつかりました。"
+
+msgid "You hit a closed gate."
+msgstr "閉じたゲートにぶつかりました。"
+
+msgid "The spikes caught you."
+msgstr "トゲに当たりました。"
+
+msgid "Collect the key before exiting."
+msgstr "先にカギを取ろう。"
+
+msgid "Eat all the fruit before exiting."
+msgstr "先に果物を全部食べよう。"
+
+msgid "You ran into your own tail."
+msgstr "自分のしっぽにぶつかりました。"
+
+msgid "The stone had nowhere to move."
+msgstr "石を押す先がふさがっていました。"
+
+msgid "The patrol caught you."
+msgstr "見回りの敵に捕まりました。"

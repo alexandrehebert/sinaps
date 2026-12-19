@@ -2,7 +2,7 @@
 
 ## Project version
 
-- Foxtrot is the current version. Use it by default for version-specific requests and follow any version the user explicitly names.
+- Golf is the current version. Use it by default for version-specific requests and follow any version the user explicitly names.
 - Use the selected version’s README, plan and nearest `AGENTS.md` under [`versions/`](versions/README.md).
 - Version-specific code, art, plans, tools and delivery workflows belong inside their version folder. Epsilon’s factory workflow applies only to Epsilon and its delivery tooling.
 - Design every new or revised in-map asset in a full-map artwork first. For generated maps and scenery revisions, generate one populated composition with the playable terrain, surroundings, exit, and all relevant portals, pickups, and props in their gameplay positions. Derive runtime layers afterward. Keep the current composition with the version’s art sources, update it when affected assets change, and preserve the original artwork, references, and prompts.
