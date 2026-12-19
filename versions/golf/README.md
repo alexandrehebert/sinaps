@@ -42,7 +42,7 @@ Eat fruit to grow. Collect keys to turn the lock into an exit arrow. The first e
 
 ## Web releases
 
-[Play SINAPS on GitHub Pages](https://alexandrehebert.github.io/sinaps/). The Pages workflow on `master` runs the Golf checks and exports from `versions/golf` on that branch. It serves the game at the site root, with `/golf/` pointing to the same URL so progress stays in one place. The earlier [Foxtrot playtest](https://alexandrehebert.github.io/sinaps/foxtrot/) remains under its own path.
+[Play SINAPS on GitHub Pages](https://alexandrehebert.github.io/sinaps/). The Pages workflow on `master` runs the Golf checks and exports from `versions/golf` on that branch. It publishes only `versions/golf/build/web` at the site root. Earlier releases stay in Git and are excluded from the Pages build.
 
 The Web loader previously used a separate navy to hide the edges of the mascot image, causing a color change at startup. Set the background once in Godot under **Application → Boot Splash → BG Color** (currently `#0b1424`). The Web shell uses `$GODOT_SPLASH_COLOR` and the game reads the same setting. Rebuild with `tools/web` and compare the corners before and after loading.
 
