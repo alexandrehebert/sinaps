@@ -50,8 +50,21 @@ var touch := false
 var testing := false
 var last_view := Vector2.ZERO
 var history := preload("res://input/web_history.gd").new()
+var safe_area := Rect2(0,0,1,1)
+var _safe_area_callback: JavaScriptObject
+
+func _on_safe_area(args: Array) -> void:
+	var rect := Rect2(args[0],args[1],args[2],args[3])
+	if rect != safe_area:
+		safe_area = rect
+		last_view = Vector2.ZERO
 
 func _ready() -> void:
+	if OS.has_feature("web"):
+		var bridge := JavaScriptBridge.get_interface("sinapsSafeArea")
+		if bridge:
+			_safe_area_callback = JavaScriptBridge.create_callback(_on_safe_area)
+			bridge.connectGame(_safe_area_callback)
 	language = Languages.apply(profile.values.language, not testing)
 	hud.game = self
 	inspector.game = self
@@ -315,7 +328,7 @@ func refresh(delta := 0.0) -> void:
 		steering.reset()
 		last_view = view
 		hud.queue_redraw()
-		var rect := hud.layout(view)
+		var rect := hud.layout(view,safe_area)
 		window_area.position = rect.position
 		window_area.size = rect.size
 	if at_home:
@@ -336,7 +349,7 @@ func refresh(delta := 0.0) -> void:
 	if hud.portrait:
 		var margin := .5 if classic else Framing.MARGIN
 		var spare := window_area.size.y - board.position.y - (cells.y+margin)*unit
-		var offset := view.y*.5 - window_area.get_global_rect().get_center().y
+		var offset := view.y*safe_area.get_center().y - window_area.get_global_rect().get_center().y
 		board.position.y += clampf(offset*.67,0.0,maxf(0.0,spare))
 	# Blend toward the live follow camera so steering works throughout the zoom.
 	if zoom_elapsed < ZOOM_TIME:
@@ -615,6 +628,9 @@ func key(code: int) -> void:
 		session.steer(Steering.KEYS[code])
 
 func _input(event: InputEvent) -> void:
+	# Pointer and steering code work in pixels relative to the safe rectangle.
+	if hud.position != Vector2.ZERO and not event is InputEventKey:
+		event = event.xformed_by(Transform2D(0.0,-hud.position))
 	if event is InputEventKey and not event.echo:
 		var code := keyboard.code(event)
 		if event.pressed:

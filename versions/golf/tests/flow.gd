@@ -526,6 +526,23 @@ func check_home_tabs() -> void:
 			check(tab.position.x >= right and tab.end.x <= scene.hud.bounds.x, "phone biome spacing "+id)
 			right = tab.end.x
 			check(scene.hud.hit(tab.get_center()*scene.hud.scale) == "biome/"+id,"phone biome input "+id)
+	# The canvas fills the phone, but the system bars consume 80 and 32 pixels.
+	phone.size = Vector2i(570,1280)
+	scene._on_safe_area([0.0,80.0/1280,1.0,1168.0/1280])
+	scene.refresh()
+	await process_frame
+	check(scene.hud.position == Vector2(0,80), "status bar inset")
+	check((scene.hud.bounds*scene.hud.scale).is_equal_approx(Vector2(570,1168)), "safe menu size")
+	check(scene.hud.sky.get_global_rect().is_equal_approx(Rect2(0,0,570,1280)), "edge-to-edge sky")
+	var tap := InputEventScreenTouch.new()
+	tap.position = scene.hud.to_global(scene.hud.hits["biome/reef"].get_center())
+	tap.pressed = true
+	scene._input(tap)
+	check(scene.preview == "reef", "touch uses inset coordinates")
+	scene._on_safe_area([0.0,0.0,1.0,1.0])
+	phone.size = Vector2i(320,568)
+	scene.refresh()
+	check(scene.hud.position == Vector2.ZERO, "insets cleared after resize")
 	# Switch again mid-slide. Colors and touch targets follow the same weights.
 	var landing = scene.hud.landing
 	scene.profile.values.motion = false

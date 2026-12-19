@@ -1,7 +1,7 @@
 // Only offer a browser-provided install action, or Apple's manual Share steps.
 const install = document.getElementById('install');
 const help = document.getElementById('install-help');
-const standalone = matchMedia('(display-mode: standalone)');
+const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)');
 const apple = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let invitation;

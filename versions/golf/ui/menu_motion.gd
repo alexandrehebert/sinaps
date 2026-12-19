@@ -27,7 +27,8 @@ func start(hud, source: String, target: String) -> void:
 			_outgoing = Sprite2D.new()
 			_outgoing.texture = ImageTexture.create_from_image(frame)
 			_outgoing.centered = false
-			_outgoing.scale = hud.bounds / Vector2(frame.get_size())
+			_outgoing.position = hud.sky.position
+			_outgoing.scale = hud.sky.size / Vector2(frame.get_size())
 			_outgoing.material = ShaderMaterial.new()
 			_outgoing.material.shader = preload("res://ui/menu_exit.gdshader")
 			_outgoing.material.set_shader_parameter("travel",direction*.018)

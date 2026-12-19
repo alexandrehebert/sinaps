@@ -50,6 +50,7 @@ def package(source, destination):
     html = html.replace("<!-- packaged manifest -->", f'''<link rel="manifest" href="{manifest_name}">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SINAPS">''')
     html = html.replace("/* install controls */", (SHELL / "install.js").read_text())
     html = html.replace("/* register offline worker */", """if ('serviceWorker' in navigator && !window.sinapsPreview) {

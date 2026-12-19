@@ -116,8 +116,10 @@ func portrait_footer() -> int:
 func briefing_height(picker: bool) -> float:
 	return (168 if picker else 142) + 2*MODAL_PADDING
 
-func layout(view: Vector2) -> Rect2:
+func layout(screen: Vector2, safe := Rect2(0,0,1,1)) -> Rect2:
 	cancel_scroll()
+	position = (screen*safe.position).round()
+	var view := (screen*safe.end).round()-position
 	var zoom := clampf(minf(view.x / 390, view.y / 360), .35, maxf(1, minf(view.y/840, view.x/840)))
 	portrait = view.y > view.x * 1.32
 	if portrait:
@@ -127,6 +129,10 @@ func layout(view: Vector2) -> Rect2:
 	# Whole-number buckets avoid rebuilding the font cache on every resize.
 	get_viewport().oversampling_override = clampf(ceilf(zoom),1.0,4.0)
 	bounds = view / zoom
+	# Backgrounds extend under the system bars while controls stay inset.
+	for layer in [sky,backdrop]:
+		layer.position = -position / zoom
+		layer.size = screen / zoom
 	compact = bounds.y < 540
 	var top := 58 if compact else 78
 	var bottom := 56 if compact else (portrait_footer() if portrait else 96)
@@ -141,7 +147,7 @@ func layout(view: Vector2) -> Rect2:
 	arrow_footer = 0
 	if game.profile.values.controls == "arrows" and not game.briefing:
 		layout_arrows()
-	return Rect2(area.position*zoom, area.size*zoom)
+	return Rect2(position + area.position*zoom, area.size*zoom)
 
 func layout_arrows() -> void:
 	# Keep the pad outside the board, even on short landscape screens.
@@ -292,12 +298,10 @@ func _paint() -> void:
 	sky.visible = game.at_home
 	if game.at_home and game.menu != "home":
 		sky.material.set_shader_parameter("show_mascot",false)
-	sky.size = bounds
 	landing.visible = game.menu == "home"
 	var overlay: bool = not game.at_home and (game.menu != "" or (
 		game.session.world.status != "playing" and result.elapsed >= result.DELAY))
 	backdrop.visible = overlay
-	backdrop.size = bounds
 	backdrop.color = ink
 	if game.at_home:
 		if game.menu == "language":

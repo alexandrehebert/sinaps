@@ -177,8 +177,10 @@ func paint(hud) -> void:
 	sky.set_shader_parameter("side_by_side",wide or studio)
 	sky.set_shader_parameter("portrait",size.y > size.x)
 	sky.set_shader_parameter("home_world",PALETTES.find(_neutral_tab)-1)
-	sky.set_shader_parameter("anchor",position / size)
-	sky.set_shader_parameter("extent",Vector2.ONE * (art_height if visible else size.y*.5) / size)
+	var screen: Vector2 = hud.sky.size
+	var anchor: Vector2 = (position-hud.sky.position)/screen
+	sky.set_shader_parameter("anchor",anchor)
+	sky.set_shader_parameter("extent",Vector2.ONE * (art_height if visible else size.y*.5) / screen)
 	hud.draw_texture_rect(WORDMARK,title,false,hud.WHITE)
 	if _loader:
 		# Send the actual Home layout in viewport fractions, independent of device DPI.
@@ -187,8 +189,9 @@ func paint(hud) -> void:
 			var style: Dictionary = Biomes.DATA[game.preview]
 			palette = JSON.stringify({"id": game.preview, "background": style.background.to_html(false),
 					"shade": style.shade.to_html(false), "snake": style.snake.to_html(false)})
-		_loader.ready(position.x/size.x,position.y/size.y,art_height/size.y,
-				title.get_center().y/size.y,title.size.x/size.x,visible and game.motion_enabled(), palette, title.get_center().x / size.x)
+		var mark: Vector2 = (title.get_center()-hud.sky.position)/screen
+		_loader.ready(anchor.x,anchor.y,art_height/screen.y,
+				mark.y,title.size.x/screen.x,visible and game.motion_enabled(), palette, mark.x)
 		_loader = null
 	var left := menu_x-width*.5
 	studio_tabs(hud,Rect2(left,card_top,width,tab_height))
