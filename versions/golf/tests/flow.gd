@@ -1,5 +1,6 @@
 extends SceneTree
 
+const Profile = preload("res://app/profile.gd")
 const Game = preload("res://app/main.tscn")
 const MOVES := {"U":KEY_UP, "D":KEY_DOWN, "L":KEY_LEFT, "R":KEY_RIGHT}
 var game
@@ -267,7 +268,14 @@ func check_native_back() -> void:
 	check(game.menu == "home" and not game.session,"Back from Home settings")
 
 func run():
+	var cfg := ConfigFile.new()
+	check(Profile.new(true, cfg).values.classic_follow, "Mobile Classic defaults to Follow snake")
+	cfg.set_value("player", "classic_follow", false)
+	check(not Profile.new(true, cfg).values.classic_follow, "Mobile respects saved Full map")
+	cfg.set_value("player", "classic_follow", true)
+	check(Profile.new(false, cfg).values.classic_follow, "Desktop respects saved Follow snake")
 	game = Game.instantiate()
+	game.profile = Profile.new(false, ConfigFile.new())
 	game.testing = true
 	game.profile.values.active_campaign = ""
 	game.profile.values.complete = []

@@ -51,7 +51,7 @@ Choose **Controls** in Home or Pause → Settings to switch between **Joystick**
 
 Start a touch away from the side and bottom edges to leave room for phone gestures. Once the joystick is active, you can drag anywhere. Mouse drags can still start anywhere outside the buttons. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
 
-In Classic, tap **Camera** in **Pause → Settings** or **Home → Settings** to switch between **Full map** (the default) and **Follow snake**. Your choice is saved on this device. Follow snake zooms in on the head in either orientation and points to offscreen pickups. This Classic camera choice is independent of Reduced Motion.
+In Classic, tap **Camera** in **Pause → Settings** or **Home → Settings** to switch between **Full map** and **Follow snake**. Mobile defaults to **Follow snake** and desktop defaults to **Full map**. Your choice is saved on this device. Follow snake zooms in on the head in either orientation and points to offscreen pickups. This Classic camera choice is independent of Reduced Motion.
 
 In Campaign, tall portrait screens follow the snake at the same scale across puzzles. Edge markers point to required keys, fruit, switches and pressure plates outside the camera. A number counts similar targets offscreen on that side. Once the prerequisites are met, a mint arrow points toward the exit. Markers show locations, so you may need to go around a wall or use a portal. To see the full puzzle, rotate to landscape or enable Reduced Motion in **Pause → Settings**.
 

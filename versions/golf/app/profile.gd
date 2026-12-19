@@ -4,13 +4,16 @@ const PATH = "user://golf.cfg"
 var values := {"sound":true, "motion":true, "haptics":false, "arrows":false, "complete":[], "last":0,
 	"active_campaign":"", "positions":{}, "classic":false, "classic_follow":false, "best_length":0, "language":""}
 
-func _init() -> void:
-	var cfg := ConfigFile.new()
-	if cfg.load(PATH) == OK:
-		for key in values:
-			var saved = cfg.get_value("player", key, values[key])
-			if typeof(saved) == typeof(values[key]):
-				values[key] = saved
+func _init(mobile := OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"),
+		cfg: ConfigFile = null) -> void:
+	values.classic_follow = mobile
+	if cfg == null:
+		cfg = ConfigFile.new()
+		cfg.load(PATH)
+	for key in values:
+		var saved = cfg.get_value("player", key, values[key])
+		if typeof(saved) == typeof(values[key]):
+			values[key] = saved
 
 	# Earlier profiles stored a single puzzle index for the original campaign.
 	if not values.positions.has("default"):
