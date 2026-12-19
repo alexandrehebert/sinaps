@@ -325,7 +325,7 @@ func refresh(delta := 0.0) -> void:
 	board.sync(session.world,session.fraction(),not animate,campaign,delta if menu.is_empty() else 0.0)
 	var cells := Vector2(session.world.width,session.world.height)
 	var classic: bool = session.world.classic
-	var follow: bool = profile.values.classic_follow if classic else animate
+	var follow: bool = profile.values.classic_follow if classic else profile.values.campaign_follow
 	if briefing and not session.started:
 		follow = false
 	var unit := Framing.cell_size(window_area.size, cells, hud.portrait, follow, classic)
@@ -354,6 +354,9 @@ func refresh(delta := 0.0) -> void:
 		hud.queue_redraw()
 
 func show_menu(page: String, language_parent := "") -> void:
+	hud.cancel_scroll()
+	if page == "settings" and menu != "language":
+		hud.settings_offset = 0.0
 	hud.queue_redraw()
 	hud.hits.clear()
 	if page == "language":
@@ -511,7 +514,7 @@ func action(id: String) -> void:
 				restart()
 		"advance_briefing":
 			advance_briefing()
-		"sound","tutorial","colorblind","motion","haptics","classic_follow","controls":
+		"sound","tutorial","colorblind","motion","haptics","classic_follow","campaign_follow","controls":
 			if id == "controls":
 				var options = profile.CONTROLS
 				profile.values.controls = options[(options.find(profile.values.controls)+1)%options.size()]
@@ -563,6 +566,9 @@ func key(code: int) -> void:
 		var ids := CAMPAIGNS.keys().filter(unlocked)
 		var step := -1 if code in [KEY_LEFT, KEY_A] else 1
 		_preview(ids[posmod((0 if preview.is_empty() and step < 0 else ids.find(preview)) + step, ids.size())])
+	elif menu == "settings" and code in [KEY_UP,KEY_DOWN,KEY_PAGEUP,KEY_PAGEDOWN]:
+		var step := hud.settings_area.size.y*.8 if code in [KEY_PAGEUP,KEY_PAGEDOWN] else 52.0
+		hud.scroll_by(-step if code in [KEY_UP,KEY_PAGEUP] else step)
 	elif menu == "settings" and code in [KEY_ESCAPE,KEY_P,KEY_ENTER,KEY_SPACE]:
 		show_menu("home" if at_home else "pause")
 	elif menu == "home" and code == KEY_P:
@@ -619,7 +625,10 @@ func _input(event: InputEvent) -> void:
 			hud.queue_redraw()
 	elif event is InputEventScreenTouch:
 		touch = true
-		if not event.pressed and not event.canceled and profile.values.controls == "swipe":
+		if event.canceled and event.index == hud.scroll_owner:
+			hud.cancel_scroll()
+			return
+		if not event.pressed and not event.canceled and profile.values.controls == "swipe" and menu.is_empty():
 			drag(event.index,event.position)
 		pointer(event.index, event.position, event.pressed and not event.canceled)
 	elif event is InputEventScreenDrag:
@@ -629,11 +638,16 @@ func _input(event: InputEvent) -> void:
 			hud.hover = event.position/hud.scale
 			hud.queue_redraw()
 			drag(Steering.MOUSE_POINTER, event.position)
+		elif event is InputEventMouseButton and menu == "settings" and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
+			if event.pressed:
+				hud.scroll_by(event.factor * (-52 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 52))
 		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 			pointer(Steering.MOUSE_POINTER, event.position, event.pressed and not event.canceled)
 
 func pointer(id: int, point: Vector2, pressed: bool) -> void:
 	hud.queue_redraw()
+	if menu == "settings" and hud.scroll_pointer(id,point,pressed):
+		return
 	if not pressed:
 		steering.release(id)
 	elif steering.owner == -1:
@@ -654,6 +668,9 @@ func pointer(id: int, point: Vector2, pressed: bool) -> void:
 				steering.begin(id, point, hud.stick_center() * hud.scale, hud.RADIUS * hud.scale.x)
 
 func drag(id: int, point: Vector2) -> void:
+	if menu == "settings" and hud.scroll_owner == id:
+		hud.scroll_drag(point)
+		return
 	if steering.owner != id:
 		return
 	hud.queue_redraw()

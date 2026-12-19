@@ -3,7 +3,7 @@ extends RefCounted
 const PATH = "user://golf.cfg"
 var values := {"sound":true, "motion":true, "haptics":false, "relaxed":false,
 	"pace_confirmed":false, "pace_suggestions":[], "controls":"joystick", "legacy_access":"default", "colorblind":false, "tutorial":true, "seen_tips":[], "complete":[], "last":0,
-	"active_campaign":"", "positions":{}, "classic":false, "classic_follow":false, "best_length":0, "language":""}
+	"active_campaign":"", "positions":{}, "classic":false, "campaign_follow":false, "classic_follow":false, "best_length":0, "language":""}
 
 func _init(mobile := OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios"),
 		cfg: ConfigFile = null) -> void:
@@ -17,6 +17,10 @@ func _init(mobile := OS.has_feature("mobile") or OS.has_feature("web_android") o
 		var saved = cfg.get_value("player", key, values[key])
 		if typeof(saved) == typeof(values[key]):
 			values[key] = saved
+
+	# Keep the previous full-board view for players using reduced motion.
+	if not cfg.has_section_key("player","campaign_follow"):
+		values.campaign_follow = (mobile or DisplayServer.is_touchscreen_available()) and values.motion
 
 	# Older profiles may already have a pace or an ongoing campaign.
 	if not cfg.has_section_key("player","pace_confirmed"):

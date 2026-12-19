@@ -4,7 +4,7 @@ Every launch opens Home. Home shows a sage green snake with no biome selected un
 
 During tutorials and **Ready?**, use Back, Esc, the level title, Classic stats or the Home icon to return directly to Home. After you select **Play** or **Resume**, the Home icon changes to Pause and tapping the level title or Classic stats also pauses play. Browser Back or Android’s system Back now pauses the game. Go back again to reach Home. Back closes one submenu at a time and takes you from a result to Home. At Home, Back leaves the page normally in a browser and exits the native Android app. During play, desktop Esc toggles pause. On iOS, use the on-screen buttons in the native app. You can resume the same attempt by selecting its mode before leaving the page.
 
-Open **Settings** beside the language on Home or press **P** to change sound, reduced motion, haptics, language or the Classic camera. Back or Esc returns to Home with your selection intact.
+Open **Settings** from Home or Pause. On Home you can also press **P**. Gameplay groups pace, controls, cameras and tutorial tips. Accessibility includes reduced motion and colorblind mode. General contains sound, haptics and language. On smaller screens, swipe the list, use the mouse wheel or press the arrow keys to scroll.
 
 New maps and manual restarts open with a full-board preview. After a loss, retry skips the preview and waits for your first direction. After any new tips, **Ready?** appears. Tap **Play** or press Enter or Space, then steer to begin. An attempt already in motion stays paused until you choose **Resume**.
 
@@ -66,9 +66,9 @@ In Joystick mode, start a touch away from the side and bottom edges to leave roo
 
 When the camera follows the snake and part of the board is offscreen, a minimap appears in the upper-right corner of the playfield. It fades as your head approaches. The white frame tracks the visible area. The white dot marks your head. Colored dots show current goals.
 
-In Classic, tap **Camera** in **Pause → Settings** or **Home → Settings** to switch between **Full map** and **Follow snake**. Mobile defaults to **Follow snake** and desktop defaults to **Full map**. Your choice is saved on this device. Follow snake zooms in on the head in either orientation and points to offscreen pickups. This Classic camera choice is independent of Reduced Motion.
+Choose **Campaign camera** and **Classic camera** independently in **Settings → Gameplay**. Each remembers **Full map** or **Follow snake** on this device in either orientation. Mobile defaults to Follow snake and desktop to Full map. Players who already had Reduced motion enabled start with Full map in Campaign. Changing Reduced motion later leaves both cameras alone. The Ready preview always shows the full board.
 
-In Campaign, tall portrait screens follow the snake at the same scale across puzzles. Edge markers point to required keys, fruit, switches, pressure plates, clocks and levers outside the camera. A number counts similar targets offscreen on that side. Once the prerequisites are met, a mint arrow points toward the exit. Markers show locations, so you may need to go around a wall or use a portal. To see the full puzzle, rotate to landscape or enable Reduced Motion in **Pause → Settings**.
+Follow snake points to offscreen pickups in Classic. In Campaign, edge markers point to required keys, fruit, switches, pressure plates, clocks and levers outside the camera. A number counts similar targets offscreen on that side. Once the prerequisites are met, a mint arrow points toward the exit. Markers show locations, so you may need to go around a wall or use a portal.
 
 After a win or loss, the last move stays visible briefly. The result shows the next action and lets you go Home or choose another level or mode.
 

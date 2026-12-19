@@ -545,6 +545,16 @@ func check_home_tabs() -> void:
 	scene.action("settings")
 	check(scene.hud.motion.offset.x > 0, "settings enters from right")
 	await process_frame
+	var hud = scene.hud
+	var back: Rect2 = hud.hits.home
+	var point: Vector2 = hud.hits.controls.get_center()*hud.scale
+	check(hud.scroll_limit > 0 and not hud.hits.has("language"),"short phone clips settings")
+	scene.pointer(1,point,true)
+	scene.drag(1,point-Vector2(0,240))
+	scene.pointer(1,point-Vector2(0,240),false)
+	await process_frame
+	check(scene.profile.values.controls == "swipe" and hud.settings_offset == hud.scroll_limit,"drag scrolls without changing controls")
+	check(hud.hits.home.position.y == back.position.y,"Back stays pinned")
 	var language: Rect2 = scene.hud.hits.language
 	check(scene.hud.hit(language.get_center()*scene.hud.scale) == "language", "moving menu receives taps")
 	scene.action("language")
@@ -683,6 +693,22 @@ func check_ready_zoom() -> void:
 	var follow: Transform2D = scene.board.transform
 	scene.refresh()
 	check(scene.board.transform.is_equal_approx(follow), "moving camera settles without a jump")
+	var active = scene.session
+	scene.action("pause")
+	scene.action("settings")
+	scene.action("campaign_follow")
+	scene.refresh()
+	check(active.paused and scene.session == active and scene.profile.values.classic_follow,"campaign camera independent of Classic")
+	scene.action("close")
+	scene.refresh()
+	check(not scene.hud.minimap.visible and scene.board.scale.x < follow.x.x,"campaign full map hides minimap")
+	phone.size = Vector2i(844,390)
+	scene.refresh()
+	var fit: float = scene.board.scale.x
+	scene.action("campaign_follow")
+	scene.refresh()
+	check(scene.board.scale.x > fit and scene.hud.minimap.visible,"landscape campaign follow")
+	phone.size = Vector2i(390,844)
 	scene.action("home")
 	scene.profile.values.motion = false
 	scene.action("classic")
@@ -721,6 +747,9 @@ func run():
 	await check_preview_back()
 	check_ready_zoom()
 	var cfg := ConfigFile.new()
+	check(Profile.new(true,cfg).values.campaign_follow and not Profile.new(false,cfg).values.campaign_follow,"campaign camera defaults")
+	cfg.set_value("player","campaign_follow",false)
+	check(not Profile.new(true,cfg).values.campaign_follow,"saved Campaign full map")
 	check(Profile.new(true, cfg).values.classic_follow, "Mobile Classic defaults to Follow snake")
 	cfg.set_value("player", "classic_follow", false)
 	check(not Profile.new(true, cfg).values.classic_follow, "Mobile respects saved Full map")
@@ -734,7 +763,10 @@ func run():
 	game.profile.values.active_campaign = ""
 	game.profile.values.complete = []
 	game.profile.values.positions = {"default": 0}
-	root.add_child(game)
+	var screen := SubViewport.new()
+	screen.size = Vector2i(390,844)
+	root.add_child(screen)
+	screen.add_child(game)
 	game.set_process(false)
 	game.profile.values.motion = true
 	check(game.at_home and not game.session and not game.window_area.visible,"launch at home")
@@ -1006,6 +1038,6 @@ func run():
 	check(game.cues.clips.has("spikes") and not game.cues.clips.has("warning"), "only spike activation sounds")
 	for cue in game.cues.NOTES:
 		check(game.cues.clips[cue].get_length()>0, "audio "+cue)
-	game.queue_free()
+	screen.queue_free()
 	await process_frame
 	quit(int(failures>0))

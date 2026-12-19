@@ -33,6 +33,13 @@ var backdrop := ColorRect.new()
 var landing := preload("res://ui/landing.gd").new()
 var minimap := preload("res://ui/minimap.gd").new()
 var hits := {}
+var settings_area := Rect2()
+var settings_offset := 0.0
+var scroll_limit := 0.0
+var scroll_owner := -1
+var _scroll_origin := Vector2.ZERO
+var _scroll_start := 0.0
+var _scroll_tap := ""
 var bounds := Vector2.ZERO
 var area := Rect2()
 var arrows := {}
@@ -104,6 +111,7 @@ func portrait_footer() -> int:
 	return 142 if game.profile.values.controls == "swipe" else 196
 
 func layout(view: Vector2) -> Rect2:
+	cancel_scroll()
 	var zoom := clampf(minf(view.x / 390, view.y / 360), .35, maxf(1, minf(view.y/840, view.x/840)))
 	portrait = view.y > view.x * 1.32
 	if portrait:
@@ -718,40 +726,95 @@ func preference(id: String, title: String, rect: Rect2, value := "") -> void:
 	label(title,Rect2(rect.position.x+12,rect.position.y,end-rect.position.x-12,rect.size.y),BODY,WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
 	divider(Vector2(rect.position.x+12,rect.end.y+2),rect.size.x-24)
 
+func cancel_scroll() -> void:
+	scroll_owner = -1
+	_scroll_tap = ""
+
+func scroll_by(amount: float) -> void:
+	settings_offset = clampf(settings_offset+amount,0.0,scroll_limit)
+	queue_redraw()
+
+func scroll_drag(point: Vector2) -> void:
+	var delta := (_scroll_origin-point)/scale
+	if delta.length() > 7:
+		_scroll_tap = ""
+	if _scroll_tap.is_empty():
+		scroll_by(_scroll_start+delta.y-settings_offset)
+
+# Defer a tap until release when a drag could scroll the list.
+func scroll_pointer(id: int, point: Vector2, pressed: bool) -> bool:
+	if scroll_owner != -1:
+		if id == scroll_owner and not pressed:
+			scroll_drag(point)
+			var target := _scroll_tap
+			cancel_scroll()
+			if not target.is_empty() and hit(point) == target:
+				game.action(target)
+		return true
+	if not pressed or scroll_limit <= 0 or not settings_area.has_point(point/scale-motion.offset):
+		return false
+	scroll_owner = id
+	_scroll_origin = point
+	_scroll_start = settings_offset
+	_scroll_tap = hit(point)
+	return true
+
 func settings(mid: float) -> void:
-	var toggles := {"sound":tr("Sound"), "motion":tr("Reduced motion"), "haptics":tr("Haptics"),
-		"tutorial":tr("Tutorial"), "colorblind":tr("Colorblind mode")}
-	var rows := toggles.size() + (6 if game.at_home else (5 if game.session.world.classic else 4))
-	var show_pace: bool = game.at_home or not game.session.world.classic
-	if show_pace:
-		rows += 1
-	var step := minf(51,bounds.y/(rows+.3))
-	var y := (bounds.y-step*rows)*.5
+	var prefs: Dictionary = game.profile.values
+	var controls: String = {"arrows":tr("Arrows"),"joystick":tr("Joystick"),"swipe":tr("Swipe")}[prefs.controls]
+	var follow := tr("Follow snake")
+	var full := tr("Full map")
+	var groups := [
+		[tr("Gameplay"), [
+			["pace",tr("Campaign pace"),tr("Relaxed") if prefs.relaxed else tr("Normal")],
+			["controls",tr("Controls"),controls],
+			["campaign_follow",tr("Campaign camera"),follow if prefs.campaign_follow else full],
+			["classic_follow",tr("Classic camera"),follow if prefs.classic_follow else full],
+			["tutorial",tr("Tutorial"),""]]],
+		[tr("Accessibility"), [
+			["motion",tr("Reduced motion"),""],
+			["colorblind",tr("Colorblind mode"),""]]],
+		[tr("General"), [
+			["sound",tr("Sound"),""],
+			["haptics",tr("Haptics"),""],
+			["language",tr("Language"),Languages.NAMES[game.language]]]]
+	]
+	var step := clampf(ceilf(46.0/scale.x)+4,50,64)
+	var heading := 38.0
+	var content := groups.size()*heading
+	for group in groups:
+		content += group[1].size()*step
 	var width := minf(bounds.x-48,MENU_WIDTH)
-	var x := mid-width*.5
-	menu_surface(Rect2(x,y,width,step*rows))
-	overlay_title(tr("Settings"),Rect2(x,y,width,step))
-	y += step
-	var height := step-7
-	for key in toggles:
-		preference(key,toggles[key],Rect2(x,y,width,height))
-		y += step
-	if show_pace:
-		preference("pace",tr("Campaign pace"),Rect2(x,y,width,height),tr("Relaxed") if game.profile.values.relaxed else tr("Normal"))
-		y += step
-	var controls: String = {"arrows":tr("Arrows"),"joystick":tr("Joystick"),"swipe":tr("Swipe")}[game.profile.values.controls]
-	preference("controls",tr("Controls"),Rect2(x,y,width,height),controls)
-	y += step
-	preference("language",tr("Language"),Rect2(x,y,width,height),Languages.NAMES[game.language])
-	y += step
-	if game.at_home:
-		label(tr("Classic"),Rect2(x+12,y,width-24,height),DETAIL,accent_color,true,HORIZONTAL_ALIGNMENT_LEFT)
-		y += step
-	if game.at_home or game.session.world.classic:
-		var view := tr("Follow snake") if game.profile.values.classic_follow else tr("Full map")
-		preference("classic_follow",tr("Camera"),Rect2(x,y,width,height),view)
-		y += step
-	button("home" if game.at_home else "pause",tr("Back"),Rect2(x,y+3,width,height),true,Icons.BACK)
+	var height := minf(content+116,bounds.y-38)
+	var frame := Rect2(mid-width*.5,(bounds.y-height)*.5,width,height)
+	var x := frame.position.x
+	menu_surface(frame)
+	settings_area = Rect2(x,frame.position.y+54,width,height-116)
+	scroll_limit = maxf(0,content-settings_area.size.y)
+	settings_offset = clampf(settings_offset,0,scroll_limit)
+	var y := settings_area.position.y-settings_offset
+	for group in groups:
+		var section := Rect2(x+12,y+4,width-24,heading-4)
+		if section.intersects(settings_area):
+			label(group[0],section,DETAIL,accent_color,true,HORIZONTAL_ALIGNMENT_LEFT)
+		y += heading
+		for row in group[1]:
+			var rect := Rect2(x,y,width,step-4)
+			if rect.intersects(settings_area):
+				preference(row[0],row[1],rect,row[2])
+				hits[row[0]] = rect.intersection(settings_area)
+			y += step
+	# Mask partial rows at the pinned title and Back button.
+	var fill := ink.lerp(panel,.38)
+	draw_rect(Rect2(x,frame.position.y,width,54),fill)
+	draw_rect(Rect2(x,settings_area.end.y,width,62),fill)
+	if scroll_limit > 0:
+		var track := settings_area.size.y
+		var thumb := track*track/content
+		var top := settings_area.position.y + (track-thumb)*settings_offset/scroll_limit
+		box(Rect2(frame.end.x-3,top,3,thumb),Color(soft,.55),2)
+	overlay_title(tr("Settings"),Rect2(x,frame.position.y,width,50))
+	button("home" if game.at_home else "pause",tr("Back"),Rect2(x,frame.end.y-48,width,48),true,Icons.BACK)
 
 func language_columns() -> int:
 	return 3 if compact and bounds.x > 530 else 2

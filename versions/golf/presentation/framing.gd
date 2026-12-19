@@ -6,15 +6,13 @@ const MARGIN := .325
 const PORTRAIT_SPAN := Vector2(7.8, 9.65)
 
 static func cell_size(view: Vector2, cells: Vector2, portrait: bool, follow: bool, classic := false) -> float:
+	if follow:
+		var span := PORTRAIT_SPAN if portrait or view.y >= view.x else Vector2(PORTRAIT_SPAN.y, PORTRAIT_SPAN.x)
+		return minf(view.x / span.x, view.y / span.y)
 	if classic:
-		if follow:
-			var span := PORTRAIT_SPAN if view.y >= view.x else Vector2(PORTRAIT_SPAN.y, PORTRAIT_SPAN.x)
-			return minf(view.x / span.x, view.y / span.y)
 		# Reserve half a cell outside each edge for the wall impact ring.
 		return minf(view.x / (cells.x + 1), view.y / (cells.y + 1))
 	var span := cells + Vector2.ONE * (2 * MARGIN)
-	if portrait and follow:
-		span = PORTRAIT_SPAN
 	return minf(view.x / span.x, view.y / span.y)
 
 static func origin(view: Vector2, cells: Vector2, unit: float, board) -> Vector2:
