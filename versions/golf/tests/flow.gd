@@ -76,6 +76,7 @@ func check_languages() -> void:
 
 func check_arrows() -> void:
 	game.load_level(0)
+	finish_briefing()
 	var attempt = game.session
 	game.action("settings")
 	await process_frame
@@ -109,6 +110,17 @@ func check_arrows() -> void:
 	game.refresh()
 	check(game.hud.arrows.is_empty(),"restore joystick")
 
+func finish_briefing() -> void:
+	for i in maxi(1,game.tips.size()):
+		if not game.briefing:
+			break
+		if not game.tips.is_empty():
+			var info: Array = game.hud.lesson(game.tips.front())
+			var w = game.session.world
+			check(Rect2i(0,0,w.width,w.height).has_point(info[0]) and info[1] >= 0,"lesson has a valid target and icon")
+		press(KEY_ENTER)
+	check(not game.briefing,"Play closes preview")
+
 func check_modes() -> void:
 	game.load_level(6)
 	var cleared: Array = game.profile.values.complete.duplicate()
@@ -117,7 +129,8 @@ func check_modes() -> void:
 	check(game.menu == "modes" and game.session.paused,"mode picker pauses play")
 	press(KEY_DOWN)
 	press(KEY_ENTER)
-	check(game.session.world.classic and not game.session.started,"classic ready")
+	check(game.session.world.classic and game.briefing and not game.session.started,"classic ready")
+	finish_briefing()
 	press(KEY_RIGHT)
 	for frame in 11:
 		game._process(.09)
@@ -173,6 +186,7 @@ func check_modes() -> void:
 	check(game.profile.values.complete == cleared,"separate campaign progression")
 
 func solve_current() -> void:
+	finish_briefing()
 	game.session.playback = game.levels[game.index].solution
 	for tick in game.session.playback.length():
 		game.session.step()
@@ -216,6 +230,7 @@ func check_classic_biome() -> void:
 	game.action("classic")
 	check(is_equal_approx(game.session.pace(),1.15),"Forest Classic speed")
 	check(game.board.biome_id == "forest" and game.hud.ink == game.board.biome.background,"Forest Classic palette")
+	finish_briefing()
 	press(KEY_RIGHT)
 	for frame in 11:
 		game._process(.09)
@@ -234,6 +249,9 @@ func check_classic_biome() -> void:
 	check(game.select_classic and game.preview == "default","biome selection keeps Classic focused")
 	press(KEY_ENTER)
 	check(is_equal_approx(run.pace(),1.02) and is_equal_approx(run.fraction(),fraction),"retime without jumping")
+	game._process(.1)
+	check(game.briefing and run.paused and run.world.tick == tick,"Home keeps moving run frozen until Resume")
+	press(KEY_ENTER)
 	check(game.session == run and not run.paused and run.world.tick == tick,"resume the same Classic run")
 	check(body == run.world.body and food == run.world.food and best == game.profile.values.best_length,"retain Classic state")
 	check(game.board.biome_id == "default" and game.board.fruit_marks.values()[0] in game.board.biome.fruits,"restore Classic fruit")
@@ -249,9 +267,63 @@ func check_classic_biome() -> void:
 	game.action("campaign")
 	check(game.campaign == "forest" and game.index == game.levels.size()-1,"Classic preserves campaign position")
 
+func check_tutorial() -> void:
+	game.load_level(3)
+	check(game.tips == ["keys","rings"],"skipping ahead introduces both mechanics")
+	press(KEY_P)
+	game.action("settings")
+	await process_frame
+	finger(1,game.hud.hits.tutorial.get_center()*game.hud.scale)
+	check(game.tips.is_empty() and game.session.paused,"disable tutorial while paused")
+	press(KEY_ESCAPE)
+	press(KEY_ESCAPE)
+	await process_frame
+	check(game.briefing and game.tips.is_empty(),"disabled tutorial keeps Play without lessons")
+	press(KEY_ENTER)
+	press(KEY_RIGHT)
+	game._process(.03)
+	check(game.profile.values.seen_tips.is_empty(),"hidden tips remain unseen")
+	game.action("tutorial")
+	game.restart()
+	await process_frame
+	finger(1,game.hud.hits.advance_briefing.get_center()*game.hud.scale)
+	check(game.tips == ["rings"] and game.profile.values.seen_tips == ["keys"],"Next acknowledges only one lesson")
+	await process_frame
+	finger(1,game.hud.hits.advance_briefing.get_center()*game.hud.scale)
+	check(not game.session.started and game.tips.is_empty(),"dismiss without starting")
+	game.load_level(2)
+	check(game.tips.is_empty(),"skip familiar rings in another level")
+	game.load_level(6)
+	check(game.tips == ["plate","stone"],"stone and plate introduction")
+	press(KEY_RIGHT)
+	game._process(.03)
+	check(game.session.world.tick == 0 and game.session.paused,"steering cannot start during briefing")
+	press(KEY_ENTER)
+	var stone: Vector2i = game.hud.lesson("stone")[0]
+	check(stone in game.session.world.boulders,"stone marker targets real cell")
+	# The headless viewport is only 64 px wide. Use a phone-sized cell.
+	game.board.scale = Vector2.ONE * 28
+	var marker: Vector2 = game.hud.to_global(game.hud.marker_center(stone,"stone"))
+	var local: Vector2 = game.board.to_local(marker) - Vector2(stone)
+	check(local.distance_to(Vector2(.5,.44)) < .01,"ring centers on stone engraving above the shadow")
+	press(KEY_SPACE)
+	check(not game.session.started and not game.session.paused,"Play waits for steering")
+	press(KEY_RIGHT)
+	game._process(.03)
+	check(game.session.world.tick == 1 and game.tips.is_empty(),"steering starts after Play")
+	game.restart()
+	check(game.tips.is_empty(),"retry skips seen tips")
+	game.load_level(7)
+	var spike: Array = game.hud.lesson("spikes")
+	check(spike[0] in game.session.world.traps and spike[1] == game.board.ACTIVE,"show raised spikes at a real trap")
+	press(KEY_ENTER)
+	check("spikes" in game.profile.values.seen_tips and not game.session.started,"keyboard dismissal")
+
 func run():
 	game = Game.instantiate()
 	game.testing = true
+	game.profile.values.tutorial = true
+	game.profile.values.seen_tips = []
 	game.profile.values.active_campaign = ""
 	game.profile.values.complete = []
 	game.profile.values.positions = {"default": 0}
@@ -270,6 +342,10 @@ func run():
 	check(game.menu == "settings" and not game.session,"settings before play")
 	check(not game.hud.hits.has("retry") and game.hud.hits.has("classic_follow"),"preferences only")
 	check(game.hud.hits.has("arrows") and not game.profile.values.arrows,"Home defaults to joystick")
+
+	finger(1,game.hud.hits.tutorial.get_center()*game.hud.scale)
+	check(not game.profile.values.tutorial,"disable tutorial from Home")
+	game.action("tutorial")
 	var camera: Rect2 = game.hud.hits.classic_follow
 	check(camera.size == game.hud.hits.language.size,"camera uses a full settings row")
 	finger(1,camera.get_center()*game.hud.scale)
@@ -320,8 +396,15 @@ func run():
 	press(KEY_ESCAPE)
 	check(game.menu == "home" and original.paused,"leave settings without resuming")
 	game.action("campaign")
-	check(game.session == original and not original.paused,"resume from home")
+	check(game.session == original and original.paused and game.briefing,"Home opens preview")
+	finger(2,Vector2(300,300))
+	move(2,Vector2(380,300))
+	check(not original.started and game.steering.owner == -1,"preview rejects drags")
+	finger(2,Vector2.ZERO,true)
+	finish_briefing()
+	game.profile.values.seen_tips = []
 	check_languages()
+	await check_tutorial()
 	await check_modes()
 	await check_arrows()
 	patrol_contact([Vector2i(4,0),Vector2i(3,0)], .5, Vector2(350,50))
@@ -329,6 +412,7 @@ func run():
 	patrol_contact([Vector2i(3,0),Vector2i(2,0)], 0.0, Vector2(300,50))
 	patrol_contact([Vector2i(1,1),Vector2i(1,0)], 0.0, Vector2(150,100))
 	game.load_level(0)
+	finish_briefing()
 	await process_frame
 	press(KEY_RIGHT)
 	game._process(.03)
@@ -405,6 +489,7 @@ func run():
 		var trace := []
 		for i in game.levels.size():
 			check(game.index == i,"campaign order")
+			finish_briefing()
 			var level = game.levels[i]
 			for letter in level.solution:
 				if letter != ".":

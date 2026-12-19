@@ -27,6 +27,9 @@ var inspector := preload("res://debug/inspector.gd").new()
 var cues := preload("res://audio/cues.gd").new()
 var meter := preload("res://debug/meter.gd").new()
 var session
+var tips: Array[String] = []
+var tip_count := 0
+var briefing := false
 var index := 0
 var menu := ""
 var select_classic := false
@@ -125,6 +128,7 @@ func _start(definition: Dictionary, custom := false) -> void:
 	finished = false
 	meter.reset()
 	hud.result.elapsed = 0.0
+	var entering := at_home or menu == "modes"
 	at_home = false
 	window_area.show()
 	menu = ""
@@ -134,9 +138,10 @@ func _start(definition: Dictionary, custom := false) -> void:
 	session.classic_biome = campaign
 	hud.update_grip(hud.GRIP_TIME)
 	session.modified = custom or developer
+	prepare_tips()
+	set_briefing((entering and not session.modified) or not tips.is_empty())
 	inspector.note = ""
 	inspector.rate = 2
-	last_view = Vector2.ZERO
 	if not developer and not custom:
 		var values: Dictionary = profile.values
 		var changed: bool = values.classic != session.world.classic
@@ -149,6 +154,47 @@ func _start(definition: Dictionary, custom := false) -> void:
 			values.positions[campaign] = definition.title
 		if changed and not testing:
 			profile.save()
+	refresh()
+
+# Inspect the actual puzzle because players can choose levels in any order.
+func prepare_tips() -> void:
+	tips.clear()
+	tip_count = 0
+	if not profile.values.tutorial or session.modified or session.started:
+		return
+	var w = session.world
+	var present := {
+		"classic": w.classic,
+		"fruit": not w.classic and not w.food.is_empty() and campaign != "circuit",
+		"charges": not w.food.is_empty() and campaign == "circuit",
+		"keys": not w.keys.is_empty(),
+		"rings": not w.portals.is_empty(),
+		"switch": not w.switches.is_empty(),
+		"plate": not w.plates.is_empty(),
+		"stone": not w.boulders.is_empty(),
+		"spikes": not w.traps.is_empty(),
+		"patrol": w.enemy != w.ABSENT,
+	}
+	for id in present:
+		if present[id] and id not in profile.values.seen_tips:
+			tips.append(id)
+	tip_count = tips.size()
+
+func set_briefing(active: bool) -> void:
+	briefing = active
+	session.pause(active or not menu.is_empty())
+	last_view = Vector2.ZERO
+	hud.hits.clear()
+	hud.queue_redraw()
+
+func advance_briefing() -> void:
+	if not briefing or not menu.is_empty():
+		return
+	if not tips.is_empty():
+		profile.values.seen_tips.append(tips.pop_front())
+		if not testing:
+			profile.save()
+	set_briefing(not tips.is_empty())
 	refresh()
 
 func _process(delta: float) -> void:
@@ -200,6 +246,8 @@ func refresh() -> void:
 	var cells := Vector2(session.world.width,session.world.height)
 	var classic: bool = session.world.classic
 	var follow: bool = profile.values.classic_follow if classic else profile.values.motion
+	if briefing and not session.started:
+		follow = false
 	var unit := Framing.cell_size(window_area.size, cells, hud.portrait, follow, classic)
 	board.scale = Vector2.ONE * unit
 	board.position = Framing.origin(window_area.size, cells, unit, board)
@@ -234,7 +282,7 @@ func show_menu(page: String) -> void:
 		select_classic = session.world.classic
 	steering.reset()
 	if session:
-		session.pause(not page.is_empty())
+		session.pause(briefing or not page.is_empty())
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_node_ready():
@@ -255,6 +303,7 @@ func action(id: String) -> void:
 		"close":
 			show_menu("")
 		"classic","campaign":
+			var from_home := at_home
 			var classic := id == "classic"
 			var target := campaign
 			if at_home:
@@ -268,9 +317,12 @@ func action(id: String) -> void:
 				_select_campaign(target)
 			else:
 				preview = target
-			var resume: bool = session and session.world.classic == classic and session.world.status == "playing"
-			if resume and (classic or not changed):
+			var resume: bool = session and session.world.classic == classic and session.world.status == "playing" and (classic or not changed)
+			if resume:
 				session.classic_biome = campaign
+				if from_home:
+					prepare_tips()
+					set_briefing(true)
 				show_menu("")
 				refresh()
 			elif id == "classic":
@@ -296,10 +348,16 @@ func action(id: String) -> void:
 					load_level(target)
 			else:
 				restart()
-		"sound","motion","haptics","classic_follow","arrows":
+		"advance_briefing":
+			advance_briefing()
+		"sound","tutorial","motion","haptics","classic_follow","arrows":
 			if id == "arrows":
 				last_view = Vector2.ZERO
 			profile.values[id] = not profile.values[id]
+			if id == "tutorial" and session:
+				prepare_tips()
+				if not tips.is_empty():
+					set_briefing(true)
 			if id == "sound" and not profile.values.sound:
 				cues.silence()
 			if not testing:
@@ -365,6 +423,8 @@ func key(code: int) -> void:
 		if code in [KEY_SPACE,KEY_ENTER]:
 			show_menu("")
 	elif code == KEY_F2 and not session.world.classic:
+		set_briefing(false)
+		tips.clear()
 		developer = not developer
 		inspector.queue_redraw()
 		session.modified = true
@@ -374,6 +434,9 @@ func key(code: int) -> void:
 		return
 	elif code in [KEY_ENTER,KEY_KP_ENTER,KEY_SPACE] and session.world.status != "playing":
 		action("continue")
+	elif briefing:
+		if code in [KEY_ENTER,KEY_KP_ENTER,KEY_SPACE]:
+			advance_briefing()
 	elif code == KEY_SPACE:
 		show_menu("pause")
 	elif Steering.KEYS.has(code) and session.world.status == "playing":
@@ -410,7 +473,7 @@ func pointer(id: int, point: Vector2, pressed: bool) -> void:
 		var target := hud.hit(point)
 		if not target.is_empty():
 			action(target)
-		elif menu.is_empty() and session.world.status == "playing":
+		elif not briefing and menu.is_empty() and session.world.status == "playing":
 			if profile.values.arrows:
 				if hud.arrow_at(point) != Vector2i.ZERO:
 					steering.begin(id, point)
