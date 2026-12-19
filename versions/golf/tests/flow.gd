@@ -74,6 +74,41 @@ func check_languages() -> void:
 	game.action("locale/")
 	press(KEY_ESCAPE)
 
+func check_arrows() -> void:
+	game.load_level(0)
+	var attempt = game.session
+	game.action("settings")
+	await process_frame
+	finger(1,game.hud.hits.arrows.get_center()*game.hud.scale)
+	check(game.profile.values.arrows and attempt.paused,"select arrows while paused")
+	for view in [Vector2(390,844),Vector2(844,390),Vector2(480,360),Vector2(1280,720)]:
+		game.hud.layout(view)
+		check(game.hud.arrows.size() == 4,"four arrows")
+		for dir in game.hud.arrows:
+			var rect: Rect2 = game.hud.arrows[dir]
+			check(Rect2(Vector2.ZERO,game.hud.bounds).encloses(rect),"arrow on screen")
+			check(not rect.intersects(game.hud.area),"arrow outside board")
+			check(game.hud.arrow_at(rect.get_center()*game.hud.scale) == Vector2i(dir),"arrow hit")
+	game.refresh()
+	game.action("close")
+	await process_frame
+	var right: Vector2 = game.hud.arrows[Vector2.RIGHT].get_center()*game.hud.scale
+	var up: Vector2 = game.hud.arrows[Vector2.UP].get_center()*game.hud.scale
+	finger(2,game.hud.area.get_center()*game.hud.scale)
+	move(2,right)
+	check(not attempt.started,"board drag disabled in arrow mode")
+	finger(2,Vector2.ZERO,true)
+	finger(3,right)
+	check(attempt.started and game.session == attempt,"tap arrow starts same run")
+	move(3,up)
+	finger(3,up,true)
+	move(3,right)
+	check(attempt.turns.pending == [Vector2i.UP],"slide to turn and cancel")
+	game.action("settings")
+	game.action("arrows")
+	game.refresh()
+	check(game.hud.arrows.is_empty(),"restore joystick")
+
 func check_modes() -> void:
 	game.load_level(6)
 	var cleared: Array = game.profile.values.complete.duplicate()
@@ -234,6 +269,7 @@ func run():
 	await process_frame
 	check(game.menu == "settings" and not game.session,"settings before play")
 	check(not game.hud.hits.has("retry") and game.hud.hits.has("classic_follow"),"preferences only")
+	check(game.hud.hits.has("arrows") and not game.profile.values.arrows,"Home defaults to joystick")
 	var camera: Rect2 = game.hud.hits.classic_follow
 	check(camera.size == game.hud.hits.language.size,"camera uses a full settings row")
 	finger(1,camera.get_center()*game.hud.scale)
@@ -287,6 +323,7 @@ func run():
 	check(game.session == original and not original.paused,"resume from home")
 	check_languages()
 	await check_modes()
+	await check_arrows()
 	patrol_contact([Vector2i(4,0),Vector2i(3,0)], .5, Vector2(350,50))
 	patrol_contact([Vector2i(3,1),Vector2i(3,0)], 1.0-sqrt(.5), Vector2(350,50)+Vector2(-50,50)*sqrt(.5))
 	patrol_contact([Vector2i(3,0),Vector2i(2,0)], 0.0, Vector2(300,50))

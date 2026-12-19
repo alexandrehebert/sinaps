@@ -26,7 +26,7 @@ For a browser build, install matching Web export templates and run `versions/gol
 | Action | Keyboard | Touch or mouse |
 | --- | --- | --- |
 | Choose a mode | M, then ↑ or ↓ and Enter | Tap the mode name, then a card |
-| Start and turn | Arrows or the displayed keys (WASD, ZQSD, etc.) | Drag from the ring or anywhere outside the buttons |
+| Start and turn | Arrows or the displayed keys (WASD, ZQSD, etc.) | Drag the joystick or tap an on-screen arrow |
 | Pause and settings | Esc or P | Pause icon |
 | Retry | R | Circular arrow |
 | Choose a puzzle | Use the grid button | Four squares |
@@ -35,6 +35,8 @@ For a browser build, install matching Web export templates and run `versions/gol
 | Continue after a win | Enter or Space | Next level or Play again |
 
 Steering follows the same four physical keys across layouts. The game reads their labels from your keyboard independently of the interface language. If the browser cannot report them, the hint starts with WASD and updates as you press steering keys. Arrows always work.
+
+Choose **Controls** in Home or Pause → Settings to switch between **Joystick** (default) and **Arrows**. The choice is saved on this device for both modes. Tap or click an arrow to steer, or slide between arrows without lifting.
 
 The joystick measures movement from the press. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
 

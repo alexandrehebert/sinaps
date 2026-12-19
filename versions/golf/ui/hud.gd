@@ -25,6 +25,8 @@ var landing := preload("res://ui/landing.gd").new()
 var hits := {}
 var bounds := Vector2.ZERO
 var area := Rect2()
+var arrows := {}
+var arrow_footer := 0
 var compact := false
 var portrait := false
 const RADIUS = preload("res://input/steering.gd").RADIUS
@@ -84,7 +86,43 @@ func layout(view: Vector2) -> Rect2:
 	var bottom := 56 if compact else (196 if portrait else 96)
 	var inset := 0 if portrait else 16
 	area = Rect2(inset,top,bounds.x-2*inset,bounds.y-top-bottom)
+	arrows.clear()
+	arrow_footer = 0
+	if game.profile.values.arrows:
+		layout_arrows()
 	return Rect2(area.position*zoom, area.size*zoom)
+
+func layout_arrows() -> void:
+	# Keep the pad outside the board, even on short landscape screens.
+	var center := Vector2(bounds.x*.5, bounds.y-74)
+	if not portrait:
+		if bounds.x >= 640:
+			area.size.x -= 192
+			center = Vector2(area.end.x+104,area.end.y-64)
+		else:
+			arrow_footer = 64
+			area.size.y -= arrow_footer
+			for dir in [Vector2.LEFT, Vector2.DOWN, Vector2.UP, Vector2.RIGHT]:
+				arrows[dir] = Rect2(bounds.x*.5-121+62*arrows.size(),bounds.y-62,56,54)
+			return
+	for dir in Icons.DIRECTIONS:
+		var offset := Vector2(dir.x*62, -31 if dir == Vector2.UP else 31)
+		arrows[dir] = Rect2(center+offset-Vector2.ONE*28,Vector2.ONE*56)
+
+func arrow_at(point: Vector2) -> Vector2i:
+	for dir in arrows:
+		if arrows[dir].has_point(point/scale):
+			return Vector2i(dir)
+	return Vector2i.ZERO
+
+func draw_arrows() -> void:
+	var stick = game.steering
+	var active := Vector2(stick.direction if stick.owner != -1 else stick.key_direction)
+	for dir in arrows:
+		var rect: Rect2 = arrows[dir]
+		var fill := panel.lightened(.12) if rect.has_point(hover) else panel
+		box(rect,accent_color if active == dir else fill,13)
+		Icons.draw(self,Icons.DIRECTIONS[dir],rect.get_center(),30,ink if active == dir else accent_color)
 
 func hit(point: Vector2) -> String:
 	for id in hits:
@@ -205,11 +243,14 @@ func _draw() -> void:
 			result.paint(self)
 		return
 	var foot := bounds.y - (196 if portrait else (50 if compact else 78))
+	foot -= arrow_footer
 	var line := Rect2(left,foot,span,42)
 	if game.developer:
 		game.inspector.details(self, line, run)
 	else:
 		var instruction := tr("Drag anywhere to steer") if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
+		if game.profile.values.arrows and game.touch:
+			instruction = tr("Tap arrows to steer")
 		if w.classic:
 			if compact and run.started:
 				instruction = tr("Length %d") % w.body.size() + "    /    " + pace_label(run)
@@ -232,9 +273,14 @@ func _draw() -> void:
 			if w.classic and not run.started:
 				help = hint
 			elif game.touch or portrait:
-				help = tr("Keep moving until you reach the exit") if not run.started else tr("Drag anywhere to turn")
+				help = tr("Keep moving until you reach the exit")
+				if run.started:
+					help = tr("Tap arrows to steer") if game.profile.values.arrows else tr("Drag anywhere to turn")
 			label(help,Rect2(left,foot+36,span,21),13,soft)
-	draw_stick()
+	if game.profile.values.arrows:
+		draw_arrows()
+	else:
+		draw_stick()
 
 func header(left: float, span: float, y: float, run) -> void:
 	var w = run.world
@@ -363,7 +409,7 @@ func pause_menu(mid: float) -> void:
 	button("close",tr("Resume"),Rect2(mid-145,y+step,290,height),true,Icons.PLAY)
 
 func settings(mid: float) -> void:
-	var rows := 8 if game.at_home else (7 if game.session.world.classic else 6)
+	var rows := 9 if game.at_home else (8 if game.session.world.classic else 7)
 	var step := minf(51,bounds.y/(rows+.3))
 	var y := (bounds.y-step*rows)*.5
 	overlay_title(tr("Settings"),Rect2(mid-145,y,290,step))
@@ -376,6 +422,9 @@ func settings(mid: float) -> void:
 			enabled = not enabled
 		button(key,title+SETTING_SEPARATOR+(tr("On") if enabled else tr("Off")),Rect2(mid-145,y,290,height))
 		y += step
+	var controls := tr("Arrows") if game.profile.values.arrows else tr("Joystick")
+	button("arrows",tr("Controls")+SETTING_SEPARATOR+controls,Rect2(mid-145,y,290,height))
+	y += step
 	button("language",tr("Language")+SETTING_SEPARATOR+Languages.NAMES[game.language],Rect2(mid-145,y,290,height))
 	y += step
 	if game.at_home:
