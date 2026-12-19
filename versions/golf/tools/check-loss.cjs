@@ -20,6 +20,7 @@ async function run(){
     await page.locator("#canvas:not([inert])").waitFor()
     await delay(750)
     await key("Enter")
+    await key("Enter")
     // At 1100x800 the four Campaign controls occupy the top-right 268x42.
     const header = {x:722,y:16,width:268,height:42}
     const hover = async (x,y,clip=header)=>{
@@ -68,7 +69,10 @@ async function run(){
     await snap("back")
     await page.touchscreen.tap(275,530)
     await delay(220)
-    await page.touchscreen.tap(278,452)
+    await page.touchscreen.tap(278,517)
+    await delay(300)
+    await key("Enter")
+    await key("Enter")
     await delay(240)
     await key("ArrowRight")
     await delay(1450)
@@ -76,6 +80,8 @@ async function run(){
     await key("m")
     await snap("modes")
     await key("ArrowDown")
+    await key("Enter")
+    await delay(250)
     await key("Enter")
     await delay(250)
     await page.touchscreen.tap(244,770)

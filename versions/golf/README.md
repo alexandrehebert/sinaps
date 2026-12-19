@@ -6,6 +6,10 @@ Use browser Back or Android’s system Back to pause. Go back again to reach Hom
 
 Open **Settings** beside the language on Home or press **P** to change sound, reduced motion, haptics, language or the Classic camera. Back or Esc returns to Home with your selection intact.
 
+Choosing a mode from Home opens a board preview. Tap **Play** or press Enter or Space, then steer to begin. An attempt already in motion stays paused until you choose **Resume**.
+
+**Tutorial** is on by default. Each unfamiliar mechanic gets its own card and a pointer on the full map. Select **Next** to see the next mechanic and **Play** to return to the gameplay camera. The game remembers each tip you acknowledge on this device. Disable tips in **Home → Settings** or **Pause → Settings** to keep just the start preview. Retrying a familiar puzzle goes straight to steering.
+
 Use the mode button at the top of the board or press **M** to switch games. The picker pauses the current attempt. Choosing the current mode resumes play. Switching starts a fresh attempt and remembers your choice on this device.
 
 - **Origins** has a peach snake and eight sunset puzzles with layered sandstone walls. Clear all eight in any order to unlock Forest.

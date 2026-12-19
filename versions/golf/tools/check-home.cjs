@@ -102,6 +102,7 @@ async function run() {
       await page.keyboard.press("Enter")
       await snap(layout)
       if(layout==="azerty"){
+        await page.keyboard.press("Enter")
         await z()
         await snap("up")
         await page.keyboard.press("Escape")

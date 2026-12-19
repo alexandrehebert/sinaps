@@ -36,6 +36,7 @@ async function run() {
     await tap(280,700,"home/settings")
     await back("home")
     await tap(195,465,"home/run/play")
+    await tap(195,722,"home/run/play") // Confirm the board preview.
     // An OS Back swipe sends a press and possibly a drag before cancellation.
     // The idle ring must stay in place through both, even as the finger moves in.
     const cdp = await page.context().newCDPSession(page)
@@ -59,7 +60,7 @@ async function run() {
     const length = await page.evaluate(() => history.length)
     await back("home/run")
     await tap(195,356,"home/run/settings")
-    await tap(195,458,"home/run/settings/language")
+    await tap(195,509,"home/run/settings/language")
     await back("home/run/settings")
     await back("home/run")
     await back("home")

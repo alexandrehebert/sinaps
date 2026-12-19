@@ -92,11 +92,13 @@ func layout(view: Vector2) -> Rect2:
 	compact = bounds.y < 540
 	var top := 58 if compact else 126
 	var bottom := 56 if compact else (196 if portrait else 96)
+	if game.briefing:
+		bottom = 194 if bounds.x < 620 else (100 if compact else 132)
 	var inset := 0 if portrait else 16
 	area = Rect2(inset,top,bounds.x-2*inset,bounds.y-top-bottom)
 	arrows.clear()
 	arrow_footer = 0
-	if game.profile.values.arrows:
+	if game.profile.values.arrows and not game.briefing:
 		layout_arrows()
 	return Rect2(area.position*zoom, area.size*zoom)
 
@@ -249,6 +251,9 @@ func _draw() -> void:
 		if result.elapsed >= result.DELAY:
 			result.paint(self)
 		return
+	if game.briefing:
+		briefing_card()
+		return
 	var foot := bounds.y - (196 if portrait else (50 if compact else 78))
 	foot -= arrow_footer
 	var line := Rect2(left,foot,span,42)
@@ -288,6 +293,122 @@ func _draw() -> void:
 		draw_arrows()
 	else:
 		draw_stick()
+
+# Resolve the icon and the highlighted cell together so random fruit and
+# biome-specific rings match the artwork currently on the board.
+func lesson(id: String) -> Array:
+	var b = game.board
+	var w = b.world
+	match id:
+		"fruit","classic","charges":
+			var fruit: Vector2i = w.food.keys().filter(func(cell): return not w.shields.has(cell)).front()
+			if id == "classic":
+				return [fruit,b.fruit_marks[fruit],tr("Classic"),tr("Grow as long as you can. Speed builds with length.")]
+			if id == "charges":
+				return [fruit,b.fruit_marks[fruit],tr("Charge"),tr("Collect charges to grow")]
+			return [fruit,b.fruit_marks[fruit],tr("Fruit"),tr("Each fruit adds one segment. Avoid your tail.")]
+		"current":
+			return [w.arrows.keys().front(),Biomes.CURRENT,tr("Current"),tr("Enter in the arrow’s direction.")]
+		"bridge":
+			return [w.bridges.keys().front(),Biomes.BRIDGE,tr("Bridge"),tr("The bridge only holds once.")]
+		"shield":
+			return [w.shields.keys().front(),Biomes.SHIELD,tr("Shield fruit"),tr("Shield fruit disables all spikes.")]
+		"keys":
+			return [w.keys.keys().front(),b.KEY,tr("Key"),tr("Collect every key to unlock the exit.")]
+		"rings":
+			var ring: Vector2i = w.portals.keys().front()
+			var letter: String = w.level.rows[ring.y][ring.x]
+			var glyph: int = b.biome.portals[b.PORTAL_PAIRS.find(letter)]
+			return [ring,glyph,tr("Portal"),tr("You leave the other ring facing the same way.")]
+		"switch":
+			return [w.switches.keys().front(),b.SWITCH,tr("Switch"),tr("Cross a switch once. It stays on.")]
+		"plate":
+			return [w.plates.keys().front(),b.PLATE,tr("Pressure plate"),tr("Keep all plates pressed to open the gate.")]
+		"stone":
+			return [w.boulders.keys().front(),b.ROCK,tr("Stone"),tr("Push a stone straight onto a plate to hold it down.")]
+		"spikes":
+			return [w.traps.keys().front(),b.ACTIVE,tr("Spikes"),tr("Each dot lasts one move. Clear your whole body before the spikes rise!")]
+		"patrol":
+			return [w.enemy,b.PATROL,tr("Patrol"),tr("The patrol can hit any part of your snake.")]
+	return []
+
+# Face centers in the 100-unit artwork (art/compose.py), excluding bases
+# and shadows. The spike marker surrounds the safe tile and countdown.
+const FACE_Y := {"plate":47, "stone":47, "switch":47, "spikes":47}
+
+func marker_center(cell: Vector2i, id: String) -> Vector2:
+	var anchor := Vector2(.5, FACE_Y.get(id,50.0) / 100.0)
+	return to_local(game.board.to_global(Vector2(cell) + anchor))
+
+func point_to(cell: Vector2i, id: String, tint: Color) -> void:
+	var unit: float = game.board.scale.x / scale.x
+	var center := marker_center(cell,id)
+	var radius := unit*.64
+	draw_arc(center,radius,0,TAU,64,ink,6,true)
+	draw_arc(center,radius,0,TAU,64,tint,3,true)
+	var dir := Vector2.UP if center.y-area.position.y > radius+26 else Vector2.DOWN
+	var tip := center + dir*(radius+5)
+	var base := tip + dir*13
+	draw_colored_polygon(PackedVector2Array([tip,base+Vector2.LEFT*9,base+Vector2.RIGHT*9]),tint)
+
+func briefing_card() -> void:
+	var run = game.session
+	var b = game.board
+	var w = run.world
+	var narrow := bounds.x < 620
+	var width := minf(bounds.x-28,680)
+	var height := 170 if narrow else (88 if compact else 106)
+	var card := Rect2((bounds.x-width)*.5,area.end.y+(bounds.y-area.end.y-height)*.5,width,height)
+	var title := tr("Paused") if run.started else tr("Ready?")
+	var body := tr("Drag in the lower half to steer") if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
+	if game.touch and game.profile.values.arrows:
+		body = tr("Tap arrows to steer")
+	if compact or w.classic:
+		body = tr("Collect charges to grow") if w.classic and game.campaign == "circuit" else tr(w.level.hint)
+	var tint := accent_color
+	var glyph := -1
+	if not game.tips.is_empty():
+		var id: String = game.tips.front()
+		var info := lesson(id)
+		if id in ["spikes","patrol"]:
+			tint = ROSE
+		elif id in ["plate","switch"]:
+			tint = b.LILAC
+		else:
+			tint = b.GOLDEN
+		point_to(info[0],id,tint)
+		glyph = info[1]
+		title = info[2]
+		body = info[3]
+	box(card,panel,20)
+	var origin := card.position
+	var icon := Rect2(origin+Vector2(14,14 if narrow else (height-56)*.5),Vector2(56,56))
+	box(icon,ink,16)
+	if glyph >= 0:
+		if glyph == Biomes.CURRENT:
+			draw_set_transform(icon.get_center(),Vector2(w.arrows.values().front()).angle())
+			draw_texture_rect_region(b.Marks,Rect2(-25,-25,50,50),b._region(glyph))
+			draw_set_transform(Vector2.ZERO)
+		else:
+			draw_texture_rect_region(b.Marks,icon.grow(-3),b._region(glyph))
+	else:
+		Icons.draw(self,Icons.PLAY,icon.get_center(),30,tint)
+	var x := origin.x+84
+	var text_width := width-(100 if narrow else 246)
+	var top: float = origin.y + (12 if narrow else (height-72)*.5)
+	var count: int = game.tip_count
+	var pages: bool = count > 1 and not game.tips.is_empty()
+	label(title,Rect2(x,top,text_width-(48 if pages else 0),26),19,tint,true,HORIZONTAL_ALIGNMENT_LEFT)
+	if pages:
+		label("%d / %d" % [count-game.tips.size()+1,count],Rect2(x+text_width-48,top,48,26),13,soft,true)
+	var size := 15
+	while size > 10 and font.get_multiline_string_size(body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size).y > (66 if narrow else 44):
+		size -= 1
+	draw_multiline_string(font,Vector2(x,top+30+font.get_ascent(size)),body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size,-1,WHITE)
+	var more: bool = game.tips.size() > 1
+	var caption := tr("Next") if more else (tr("Resume") if run.started else tr("Play"))
+	var action := Rect2(origin.x+14,card.end.y-58,width-28,44) if narrow else Rect2(card.end.x-142,card.get_center().y-23,126,46)
+	button("advance_briefing",caption,action,true,Icons.RIGHT if more else Icons.PLAY)
 
 func header(left: float, span: float, y: float, run) -> void:
 	var w = run.world
@@ -422,14 +543,14 @@ func pause_menu(mid: float) -> void:
 	button("close",tr("Resume"),Rect2(mid-145,y+step,290,height),true,Icons.PLAY)
 
 func settings(mid: float) -> void:
-	var rows := 9 if game.at_home else (8 if game.session.world.classic else 7)
+	var rows := 10 if game.at_home else (9 if game.session.world.classic else 8)
 	var step := minf(51,bounds.y/(rows+.3))
 	var y := (bounds.y-step*rows)*.5
 	overlay_title(tr("Settings"),Rect2(mid-145,y,290,step))
 	y += step
 	var height := step-7
-	for key in ["sound","motion","haptics"]:
-		var title: String = {"sound":tr("Sound"),"motion":tr("Reduced motion"),"haptics":tr("Haptics")}[key]
+	for key in ["sound","motion","haptics","tutorial"]:
+		var title: String = {"sound":tr("Sound"),"motion":tr("Reduced motion"),"haptics":tr("Haptics"),"tutorial":tr("Tutorial")}[key]
 		var enabled: bool = game.profile.values[key]
 		if key == "motion":
 			enabled = not enabled
