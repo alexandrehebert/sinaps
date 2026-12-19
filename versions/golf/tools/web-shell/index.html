@@ -233,8 +233,8 @@
     // until its first frame is drawn, even when engine startup finishes early.
     const landing = new Promise(resolve => {
       window.sinapsLanding = {
-        ready(x, y, height, titleY, titleWidth, motion, palette) {
-          resolve({x, y, height, titleY, titleWidth, motion, palette});
+        ready(x, y, height, titleY, titleWidth, motion, palette, titleX) {
+          resolve({x, y, height, titleY, titleWidth, motion, palette, titleX});
         }
       };
     });
@@ -253,9 +253,10 @@
       // Freeze the idle bob at its current offset and measure the painted image.
       mark.parentElement.style.animationPlayState = 'paused';
       const view = canvas.getBoundingClientRect();
-      const targetX = view.left + view.width * destination.x;
+
       const travel = {duration:540, easing:'cubic-bezier(.32,0,.16,1)', fill:'forwards'};
-      function move(element, centerY, scale) {
+      function move(element, centerY, scale, centerX = destination.x) {
+        const targetX = view.left + view.width * centerX;
         const rect = element.getBoundingClientRect();
         const dx = targetX - rect.left - rect.width / 2;
         const dy = view.top + centerY * view.height - rect.top - rect.height / 2;
@@ -284,8 +285,20 @@
         for (const layer of [sky,tinted]) layer.animate({opacity:[0,1]},blend);
         move(tinted, destination.y, scale);
       }
+      if (!destination.palette && destination.titleX !== destination.x) {
+        // Match the wide Home key light as the mascot moves to the left.
+        const light = document.createElement('div');
+        const size = destination.height * view.height;
+        const x = destination.x * view.width - .10 * size;
+        const y = destination.y * view.height - .31 * size;
+        light.style.cssText = 'position:absolute;inset:0';
+        light.style.background = `radial-gradient(ellipse ${size}px ${size*1.1}px at ${x}px ${y}px,
+          #4b5437, #383f2b 30%, #272e21 48%, #171d16 72%, #0c100e)`;
+        overlay.prepend(light);
+        light.animate({opacity:[0,1]},travel);
+      }
       move(mark, destination.y, scale);
-      move(title, destination.titleY, destination.titleWidth * view.width / title.getBoundingClientRect().width);
+      move(title, destination.titleY, destination.titleWidth * view.width / title.getBoundingClientRect().width, destination.titleX);
       for (const element of [bar, notice]) {
         element.animate({opacity:[1,0]}, {duration:150,fill:'forwards'});
       }

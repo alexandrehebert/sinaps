@@ -42,7 +42,7 @@ void fragment() {
 	float green = max(source.g - source.b, 0.0) / (studio.g - studio.b);
 	vec3 electric = max(circuit_background.rgb, source + (circuit_snake.rgb - studio) * green);
 
-	float alpha = weights[0] * smoothstep(0.08, 0.23, light);
+	float alpha = weights[0] * smoothstep(0.115, 0.27, light);
 	vec3 art = alpha * neutral
 		+ weights[1] * recolor(light, default_background.rgb, default_shade.rgb, default_snake.rgb)
 		+ weights[2] * recolor(light, forest_background.rgb, forest_shade.rgb, forest_snake.rgb)

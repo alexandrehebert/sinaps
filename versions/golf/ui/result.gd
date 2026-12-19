@@ -70,6 +70,7 @@ func paint(hud) -> void:
 	var width: float = minf(hud.bounds.x-40,340)
 	var x := mid-width*.5
 	var top: float = hud.bounds.y*.5-140
+	hud.menu_surface(Rect2(x,top,width,280))
 	badge(hud,Vector2(mid,top+24),won)
 	hud.overlay_title(title,Rect2(x,top+60,width,38))
 	hud.label(detail,Rect2(x,top+100,width,26),16,hud.soft)

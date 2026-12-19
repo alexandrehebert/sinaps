@@ -616,6 +616,24 @@ def wall_layer(rows, biome):
     return terrain(biome, cells)
 
 
+def horizon(rows, biome, variation):
+    """Continue edge walls into six decorative columns and three rows per side."""
+    strips = ("......", "####..", "...#..", "...#..", ".....#", ".#...#", ".#....",
+              ".#..##", "....#.", "##....", ".#.##.", ".#....", "...##.", "...#..", "......")
+    extended = []
+    for y in range(-3, len(rows) + 3):
+        row = rows[max(0, min(y, len(rows)-1))]
+        left = strips[(y + variation) % len(strips)]
+        right = strips[(variation * 3 - y) % len(strips)][::-1]
+        if 0 <= y < len(rows):
+            left = "..####" if row.startswith("#") else left[:5] + "."
+            right = "###..." if row.endswith("#") else "." + right[1:]
+        extended.append(left + row + right)
+    w, h = len(extended[0]), len(extended)
+    # Match the wall atlas resolution without exceeding a 2048px texture.
+    return image(w*72, h*72, '<g transform="scale(.72)">' + wall_layer(extended, biome) + '</g>')
+
+
 def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wall_hit=False, biome="default", disarmed=False, vertical_gate=False):
     style = biomes[biome]
 
@@ -778,6 +796,7 @@ if __name__ == "__main__":
             key = f"{biome}/{width}/{len(rows)}/" + ",".join(cells)
             layers[key] = stem
             publish(f"terrain/{stem}.svg", image(width*100, len(rows)*100, wall_layer(rows, biome)))
+            publish(f"horizon/{stem}.svg", horizon(rows, biome, counts[biome]))
         if checking:
             continue
         fruits = biomes[biome]["fruits"]

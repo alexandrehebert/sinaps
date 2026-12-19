@@ -212,8 +212,15 @@ func run() -> void:
 				quit(1)
 				return
 			var pixels: Image = board.wall_texture.get_image()
+			var extended: Image = load(board.wall_texture.resource_path.replace("/terrain/", "/horizon/")).get_image()
+			var unit := Vector2(extended.get_size()) / Vector2(w.width+12,w.height+6)
 			for y in w.height:
 				for x in w.width:
+					var wide_center := Vector2i(Vector2(x+6.5,y+3.5)*unit)
+					if (extended.get_pixelv(wide_center).a > .5) != w.walls.has(Vector2i(x,y)):
+						printerr("FAIL extended terrain footprint ", level.title, " ", x, ",", y)
+						quit(1)
+						return
 					var center := Vector2(x + 0.5, y + 0.5) * Vector2(pixels.get_size()) / Vector2(w.width, w.height)
 					if (pixels.get_pixelv(Vector2i(center)).a > 0.5) != w.walls.has(Vector2i(x,y)):
 						printerr("FAIL terrain footprint ", level.title, " ", x, ",", y)

@@ -36,6 +36,7 @@ var biome: Dictionary = Biomes.DATA.default
 var wall_texture: Texture2D
 var fruit_marks := {}
 var _next_fruit := {}
+var extended := false
 var terrain := Node2D.new()
 var pools := Sprite2D.new()
 var _cooled := 0
@@ -222,20 +223,21 @@ func _draw_terrain():
 		return
 	terrain.draw_set_transform(Vector2.ZERO, 0, UNIT)
 	var rect := Rect2(Vector2.ZERO, Vector2(world.width, world.height) * 100)
-	_panel(Rect2(rect.position + Biomes.DROP, rect.size).grow(17), Biomes.SHADOW, 38)
-	_panel(rect.grow(14), biome.rim, 35)
-	_panel(rect.grow(10), biome.inset, 31)
-	_panel(rect, biome.floor, 24)
-	for x in range(1, world.width):
-		for y in range(1, world.height):
-			terrain.draw_circle(Vector2(x, y) * 100, 3, biome.grid, true, -1, true)
-	if wall_texture:
-		terrain.draw_texture_rect(wall_texture, rect, false)
-	else:
-		var walls: Array = biome.walls
-		for p in world.walls:
-			var wall: int = walls[(p.x * 7 + p.y * 11) % walls.size()]
-			terrain.draw_texture_rect_region(Marks, Rect2(Vector2(p)*100, Vector2(100,100)), _region(wall))
+	if not extended:
+		_panel(Rect2(rect.position + Biomes.DROP, rect.size).grow(17), Biomes.SHADOW, 38)
+		_panel(rect.grow(14), biome.rim, 35)
+		_panel(rect.grow(10), biome.inset, 31)
+		_panel(rect, biome.floor, 24)
+		for x in range(1, world.width):
+			for y in range(1, world.height):
+				terrain.draw_circle(Vector2(x, y) * 100, 3, biome.grid, true, -1, true)
+		if wall_texture:
+			terrain.draw_texture_rect(wall_texture, rect, false)
+		else:
+			var walls: Array = biome.walls
+			for p in world.walls:
+				var wall: int = walls[(p.x * 7 + p.y * 11) % walls.size()]
+				terrain.draw_texture_rect_region(Marks, Rect2(Vector2(p)*100, Vector2(100,100)), _region(wall))
 	var patrol: Array = world.level.get("patrol", [])
 	for i in patrol.size():
 		var a := Snake.center(patrol[i])

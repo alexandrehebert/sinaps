@@ -4,7 +4,6 @@ extends Sprite2D
 const Icons = preload("res://ui/icons/icons.gd")
 const Biomes = preload("res://presentation/biomes.gd")
 const WORDMARK := preload("res://ui/brand/wordmark.svg")
-const IVORY := Color("#fff3dd")
 # The sky and mascot share these weights, including during interrupted fades.
 const PALETTES := ["", "default", "forest", "circuit", "reef", "glacier", "volcano"]
 var _weights := PackedFloat32Array()
@@ -67,6 +66,16 @@ func paint(hud) -> void:
 	var card_top := (size.y-324)*.5 if wide else minf(hero_top+height+94, size.y-368)
 	if compact and not wide:
 		card_top = size.y - 334
+	# The desktop composition keeps the mascot and controls in a centered pair.
+	var studio: bool = hud.studio()
+	if studio:
+		var spread := minf(300,size.x*.207)
+		hero_x = center - spread
+		menu_x = center + spread
+		width = minf(440,size.x*.41)
+		height = minf(size.y*.57,spread*1.72)
+		hero_top = size.y*.565 - height*.422/.59
+		card_top = size.y*.5 - 152
 	# The snake fills the upper 59% of its source image.
 	var art_height := height / .59
 	visible = height > 24
@@ -75,7 +84,13 @@ func paint(hud) -> void:
 	var title_size := WORDMARK.get_size() * .5
 	var title_y := hero_top+height+40 if visible else card_top*.5
 	var title := Rect2(Vector2(hero_x,title_y) - title_size * .5, title_size)
-	hud.draw_texture_rect(WORDMARK,title,false,IVORY if game.preview.is_empty() else hud.WHITE)
+	if studio:
+		title = Rect2(menu_x-width*.5-7,card_top-101,320,320*WORDMARK.get_height()/WORDMARK.get_width())
+	var sky: ShaderMaterial = hud.sky.material
+	sky.set_shader_parameter("studio",studio)
+	sky.set_shader_parameter("anchor",position / size)
+	sky.set_shader_parameter("extent",Vector2.ONE * art_height / size)
+	hud.draw_texture_rect(WORDMARK,title,false,hud.WHITE)
 	if _loader:
 		# Send the actual Home layout in viewport fractions, independent of device DPI.
 		var palette := ""
@@ -84,9 +99,16 @@ func paint(hud) -> void:
 			palette = JSON.stringify({"id": game.preview, "background": style.background.to_html(false),
 					"shade": style.shade.to_html(false), "snake": style.snake.to_html(false)})
 		_loader.ready(position.x/size.x,position.y/size.y,art_height/size.y,
-				title.get_center().y/size.y,title.size.x/size.x,visible and hud.game.profile.values.motion, palette)
+				title.get_center().y/size.y,title.size.x/size.x,visible and hud.game.profile.values.motion, palette, title.get_center().x / size.x)
 		_loader = null
 	var left := menu_x-width*.5
+	if studio:
+		studio_tabs(hud,Rect2(left,card_top,width,46))
+		mode_card(hud,Rect2(left,card_top+70,width,94),false)
+		mode_card(hud,Rect2(left,card_top+177,width,86),true)
+		battle_card(hud,Rect2(left,card_top+275,width,76))
+		footer(hud,menu_x,card_top+371,width)
+		return
 	biome_tabs(hud, Rect2(left,card_top,width,46))
 	var gap := 8.0 if compact else 10.0
 	var card_height := 66.0 if compact else 80.0
@@ -103,11 +125,10 @@ func paint(hud) -> void:
 
 # Preview only. No hit target, selection outline or launch action.
 func battle_card(hud, rect: Rect2) -> void:
-	var tint := Color(hud.soft, .82)
-	hud.box(rect,hud.panel.lerp(hud.ink,.30),16)
+	var tint := Color(hud.soft, .64)
+	hud.divider(rect.position+Vector2(12,-5), rect.size.x-24)
 	var center := rect.get_center()
 	var icon := Vector2(rect.position.x+43,center.y)
-	hud.box(Rect2(icon-Vector2(23,23),Vector2(46,46)),hud.ink,13)
 	for side in [-1,1]:
 		var point := icon + Vector2(side*10,-2)
 		hud.draw_circle(point+Vector2(0,-3),3.5,tint,true,-1,true)
@@ -118,7 +139,7 @@ func battle_card(hud, rect: Rect2) -> void:
 	var soon := tr("Coming soon")
 	var badge_width := minf(116,hud.bold.get_string_size(soon,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+20)
 	var badge := Rect2(rect.end.x-badge_width-14,center.y-13,badge_width,26)
-	hud.box(badge,hud.panel.lightened(.07),13)
+	hud.box(badge,Color(hud.WHITE,.075),13)
 	hud.label(soon,badge.grow(-4),12,hud.soft,true)
 	var width := badge.position.x-rect.position.x-90
 	hud.label(tr("Battle"),Rect2(rect.position.x+84,center.y-25,width,28),20,tint,true,HORIZONTAL_ALIGNMENT_LEFT)
@@ -126,7 +147,9 @@ func battle_card(hud, rect: Rect2) -> void:
 
 func footer(hud, menu_x: float, top: float, width: float) -> void:
 	var language: String = hud.Languages.NAMES[hud.game.language]
-	var half := minf(width*.5,174)
+	var half := minf(width*.5,168)
+	if hud.studio():
+		menu_x = menu_x - width*.5 + half - 29
 	for id in ["language","settings"]:
 		var button := Rect2(menu_x-half if id == "language" else menu_x,top,half,42)
 		hud.hits[id] = button
@@ -143,18 +166,14 @@ func mode_card(hud, rect: Rect2, classic: bool) -> void:
 	var selected: bool = game.select_classic == classic
 	var id := "classic" if classic else "campaign"
 	var accent: Color = hud.accent_color
-	var apple := Color("#ffa977") if game.preview.is_empty() else Color("#ff8065")
-	var heading_color: Color = IVORY if game.preview.is_empty() else hud.WHITE
+	var heading_color: Color = hud.ink if selected else hud.WHITE
 	hud.hits[id] = rect
-	if selected:
-		hud.box(rect.grow(2),accent,18)
-	var fill: Color = hud.panel.lerp(accent,.09) if selected else hud.panel
-	hud.box(rect,fill.lightened(.06) if rect.has_point(hud.hover) else fill,16)
+	hud.action_surface(rect,selected)
 	var x := rect.position.x
 	var y := rect.get_center().y - 43
 	var icon := Vector2(x+43,y+43)
-	hud.box(Rect2(icon-Vector2(25,25),Vector2(50,50)),hud.ink,14)
-	Icons.draw(hud,Icons.APPLE if classic else Icons.LEVELS,icon,30,apple if classic else accent)
+	var detail_color: Color = hud.ink.lerp(accent,.19) if selected else hud.soft
+	Icons.draw(hud,Icons.APPLE if classic else Icons.LEVELS,icon,30,hud.ink if selected else accent)
 	var heading := tr("Classic") if classic else tr("Campaign")
 	var detail: String = tr("Best  %d") % game.profile.values.best_length if classic else hud.campaign_progress(game.home_target())
 	var same: bool = classic or game.home_target() == game.campaign
@@ -167,20 +186,51 @@ func mode_card(hud, rect: Rect2, classic: bool) -> void:
 		var target: String = game.campaign if game.preview.is_empty() else game.preview
 		var pace: String = hud.format_pace(game.Classic.pace(target, length))
 		var speed_x := rect.end.x-116
-		hud.label(pace,Rect2(speed_x,y+12,72,36),22,accent,true)
+		hud.label(pace,Rect2(speed_x,y+12,72,36),19,heading_color,true)
 		text_width -= 72
 		var caption := tr("Speed")
 		detail_size = mini(hud.fit_label(detail,text_width,detail_size),hud.fit_label(caption,72,detail_size))
-		hud.label(caption,Rect2(speed_x,y+46,72,26),detail_size,hud.soft)
-	hud.label(heading,Rect2(x+84,y+12,text_width,36),22,heading_color,true,HORIZONTAL_ALIGNMENT_LEFT)
-	hud.label(detail,Rect2(x+84,y+46,text_width,26),detail_size,hud.soft,false,HORIZONTAL_ALIGNMENT_LEFT)
-	hud.chevron(Vector2(rect.end.x-24,y+43),Vector2.RIGHT,accent if selected else hud.soft)
+		hud.label(caption,Rect2(speed_x,y+46,72,26),detail_size,detail_color)
+	hud.label(heading,Rect2(x+84,y+12,text_width,36),24 if hud.studio() else 22,heading_color,true,HORIZONTAL_ALIGNMENT_LEFT)
+	hud.label(detail,Rect2(x+84,y+46,text_width,26),detail_size,detail_color,false,HORIZONTAL_ALIGNMENT_LEFT)
+	hud.chevron(Vector2(rect.end.x-24,y+43),Vector2.RIGHT,heading_color if selected else hud.soft)
 
 const TILE_SIZE := 22.0
 const TAB_GAP := 6.0
 const LOCK_SIZE := 14.0
 # Two outer insets and two gaps around the name.
 const TAB_CHROME := TILE_SIZE + LOCK_SIZE + 4 * TAB_GAP
+
+# The current biome has a name. The other five use the actual wall textures.
+func studio_tabs(hud, area: Rect2) -> void:
+	var game = hud.game
+	var current: String = game.home_target()
+	var ids: Array = game.CAMPAIGNS.keys()
+	var step := minf(54,(area.size.x-146)/(ids.size()-1))
+	var active_width := area.size.x-step*(ids.size()-1)
+	var x := area.position.x
+	for id in ids:
+		var active: bool = id == current
+		var locked: bool = not game.unlocked(id)
+		var tab := Rect2(x,area.position.y,active_width if active else step,area.size.y)
+		x = tab.end.x
+		var center := tab.get_center()
+		if not locked:
+			hud.hits["biome/"+id] = tab
+			if tab.has_point(hud.hover):
+				hud.box(tab.grow(-2),Color(hud.WHITE,.08),12)
+		if active:
+			center.x = tab.position.x+20
+			hud.label(tr(game.CAMPAIGNS[id]),Rect2(center.x+23,tab.position.y,active_width-57,area.size.y),
+					18,hud.WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
+		var tile := Rect2(center-Vector2(14,14),Vector2(28,28))
+		hud.draw_texture_rect_region(game.board.Marks,tile,game.board._region(Biomes.DATA[id].walls[0]),
+				Color(Color.WHITE,.43 if locked else 1.0))
+		if locked:
+			hud.draw_arc(center+Vector2(0,-2),4,PI,TAU,16,hud.WHITE,1.8,true)
+			hud.box(Rect2(center-Vector2(5.5,2),Vector2(11,9)),hud.WHITE,2)
+		elif game.cleared(id) == game.campaigns[id].size():
+			Icons.draw(hud,Icons.CHECK,center,19,hud.WHITE)
 
 func biome_tabs(hud, area: Rect2) -> void:
 	var game = hud.game

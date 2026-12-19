@@ -3,6 +3,16 @@ shader_type canvas_item;
 uniform float weights[7];
 uniform vec4 base : source_color;
 
+uniform bool studio;
+uniform bool show_mascot;
+uniform vec2 anchor;
+uniform vec2 extent;
+
+float pool(vec2 uv, vec2 center, vec2 radius) {
+	vec2 d = (uv-center)/radius;
+	return exp(-dot(d,d));
+}
+
 float glow(vec2 p) {
 	return exp(-5.0 * dot(p, p));
 }
@@ -27,5 +37,18 @@ void fragment() {
 	vec3 sky = base.rgb + weights[0] * vec3(0.13333, 0.13725, 0.12549);
 	sky += left * glow(p) + right * glow(p - vec2(1.0, 0.14));
 	sky += weights[0] * vec3(0.106, 0.086, 0.060) * glow(p - vec2(0.52, 0.38));
+	if (studio) {
+		// Shape the key light and grounding shadow around the scaled mascot.
+		vec2 local = (UV-anchor)/extent;
+		float key = pool(local,vec2(-.10,-.31),vec2(.48,.53));
+		float ambient = pool(local,vec2(-.06,-.07),vec2(.73,.68));
+		float floor_light = float(show_mascot) * pool(local,vec2(0.,.182),vec2(.46,.052));
+		float shadow = float(show_mascot) * pool(local,vec2(0.,.18),vec2(.30,.021));
+		vec3 neutral = vec3(.047,.063,.056) + vec3(.075,.088,.060)*ambient
+			+ vec3(.16,.18,.10)*key + vec3(.08,.091,.045)*floor_light;
+		vec3 tinted = base.rgb*(.78+.22*ambient)+left*(.72*key+.32*ambient)+right*(.26*ambient+.24*floor_light);
+		sky = (weights[0]*neutral+tinted)*(1.-.49*shadow);
+		sky += .021*(fract(52.982*fract(dot(FRAGCOORD.xy,vec2(.06711056,.00583715))))-.5);
+	}
 	COLOR = vec4(sky, 1.0);
 }

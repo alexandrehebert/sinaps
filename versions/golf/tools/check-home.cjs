@@ -5,7 +5,7 @@ const assert = require("node:assert/strict")
 // Sample the rendered mascot, including its rim and reflected light. Testing
 // only the shader uniforms missed the original cyan fringe on Forest.
 async function checkPalette(page, biome) {
-  const image = await page.screenshot({clip:{x:300,y:10,width:500,height:330}})
+  const image = await page.screenshot({clip:{x:130,y:160,width:380,height:420}})
   const counts = await page.evaluate(async png=>{
     const img = new Image()
     img.src = "data:image/png;base64,"+png

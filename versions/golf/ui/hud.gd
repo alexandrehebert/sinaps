@@ -7,9 +7,16 @@ var ink: Color
 var panel: Color
 var soft: Color
 var accent_color: Color
-const SETTING_SEPARATOR := "   ·   "
+# Shared menu type scale, shape and surface hierarchy.
+const TITLE := 28
+const HEADING := 21
+const BODY := 16
+const DETAIL := 14
+const CONTROL_RADIUS := 14
+const SURFACE_RADIUS := 24
+const MENU_WIDTH := 400.0
 const ROSE := Color("#ff8c91")
-const WHITE := Color("#f1f6ff")
+const WHITE := Color("#f6f7ed")
 const Languages = preload("res://localization/languages.gd")
 const CJK = {
 	"ja": preload("res://localization/fonts/ja.otf"),
@@ -42,8 +49,8 @@ var cards := {}
 
 func apply_biome(id: String) -> void:
 	var style: Dictionary = Biomes.DATA[id] if not id.is_empty() else {
-		"logo": Biomes.DATA.default.logo, "background": Color("#222320"),
-		"panel": Color("#34332f"), "soft": Color("#e7dfce"), "snake": Color("#c6dbaa")
+		"logo": Biomes.DATA.default.logo, "background": Color("#101612"),
+		"panel": Color("#242d27"), "soft": Color("#b7c1af"), "snake": Color("#c9e6a3")
 	}
 	logo = game.board._region(style.logo)
 	ink = style.background
@@ -81,6 +88,9 @@ func update_fonts() -> void:
 	bold.base_font = ThemeDB.fallback_font
 	bold.fallbacks = extra
 	bold.variation_embolden = .55
+
+func studio() -> bool:
+	return bounds.x >= 970 and bounds.y >= 560 and bounds.x >= bounds.y * 1.25
 
 func layout(view: Vector2) -> Rect2:
 	var zoom := clampf(minf(view.x / 390, view.y / 360), .35, maxf(1, minf(view.y/840, view.x/840)))
@@ -168,15 +178,35 @@ const ACTION_ICONS := {
 	"classic_follow": Icons.CAMERA, "settings": Icons.SETTINGS,
 }
 
+func divider(from: Vector2, width: float) -> void:
+	draw_line(from, from + Vector2(width,0), Color(soft,.18), 1.0)
+
+func menu_surface(rect: Rect2) -> void:
+	var pad := clampf(minf(rect.position.x,rect.position.y)-5,0,26)
+	var surface := rect.grow(pad)
+	box(surface.grow(1),Color(soft,.16),SURFACE_RADIUS+1)
+	box(surface,ink.lerp(panel,.38),SURFACE_RADIUS)
+
+func action_surface(rect: Rect2, selected: bool) -> void:
+	if selected or rect.has_point(hover):
+		var fill := accent_color if selected else Color(WHITE,.07)
+		if selected and rect.has_point(hover):
+			fill = fill.lightened(.12)
+		box(rect,fill,mini(22,roundi(rect.size.y*.24)))
+
 func button_face(id: String, rect: Rect2, fill: Color, interactive: bool) -> void:
 	if interactive:
 		hits[id] = rect
 		if rect.has_point(hover):
-			fill = fill.lightened(.12)
-	box(rect,fill,13)
+			fill = fill.lerp(WHITE,.12)
+	box(rect,fill,CONTROL_RADIUS)
 
 func button(id: String, title: String, rect: Rect2, accent := false, symbol := -1) -> void:
-	button_face(id,rect,accent_color if accent else panel,true)
+	if accent:
+		hits[id] = rect
+		action_surface(rect,true)
+	else:
+		button_face(id,rect,Color(WHITE,.07),true)
 	var tint := ink if accent else WHITE
 	if symbol < 0:
 		symbol = ACTION_ICONS.get(id,-1)
@@ -192,7 +222,7 @@ func button(id: String, title: String, rect: Rect2, accent := false, symbol := -
 		var inset := clampf(text_rect.size.x-32-text_width,0,32)
 		text_rect.position.x += 32
 		text_rect.size.x -= 32 + inset
-	label(title,text_rect,15,tint,true)
+	label(title,text_rect,BODY,tint,true)
 
 func pace_label(run) -> String:
 	return format_pace(run.pace())
@@ -204,13 +234,15 @@ func format_pace(value: float) -> String:
 	return speed
 
 func overlay_title(title: String, rect: Rect2) -> void:
-	label(title,rect,26,WHITE,true)
+	label(title,rect,TITLE,WHITE,true)
 
 func _draw() -> void:
 	if not game:
 		return
 	hits.clear()
-	sky.visible = game.menu == "home"
+	sky.visible = game.at_home
+	if game.at_home:
+		sky.material.set_shader_parameter("show_mascot",game.menu == "home")
 	sky.size = bounds
 	landing.visible = game.menu == "home"
 	var overlay: bool = not game.at_home and (game.menu != "" or (
@@ -407,7 +439,8 @@ func briefing_card() -> void:
 		glyph = info[1]
 		title = info[2]
 		body = info[3]
-	box(card,panel,20)
+	box(card.grow(1),Color(soft,.16),SURFACE_RADIUS+1)
+	box(card,ink.lerp(panel,.65),SURFACE_RADIUS)
 	var origin := card.position
 	var icon := Rect2(origin+Vector2(14,14 if narrow else (height-56)*.5),Vector2(56,56))
 	box(icon,ink,16)
@@ -483,8 +516,9 @@ func header(left: float, span: float, y: float, run) -> void:
 
 func modes(mid: float) -> void:
 	var top := (bounds.y - 310)*.5
-	var width := minf(bounds.x-36,400)
+	var width := minf(bounds.x-44,MENU_WIDTH)
 	var x := mid-width*.5
+	menu_surface(Rect2(x,top,width,310))
 	overlay_title(tr("Game mode"),Rect2(x,top,width,40))
 	for i in 2:
 		var classic := i == 1
@@ -492,15 +526,15 @@ func modes(mid: float) -> void:
 		var card := Rect2(x,top+54+i*98,width,86)
 		hits[id] = card
 		var selected: bool = classic == game.select_classic
-		if selected:
-			box(card.grow(2),accent_color,18)
-		box(card,panel.lightened(.08) if card.has_point(hover) else panel,16)
+		action_surface(card,selected)
+		var primary := ink if selected else WHITE
+		var secondary := ink.lerp(accent_color,.18) if selected else soft
 		var heading := tr("Classic") if classic else tr("Campaign")
 		var detail := tr("Grow as long as you can. Speed builds with length.") if classic else tr(game.CAMPAIGNS[game.campaign])
 		var score := tr("Best  %d") % game.profile.values.best_length if classic else campaign_progress()
-		label(heading,Rect2(x+18,card.position.y+10,width-175,32),20,WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
-		label(score,Rect2(card.end.x-150,card.position.y+10,132,32),14,accent_color,true,HORIZONTAL_ALIGNMENT_RIGHT)
-		label(detail,Rect2(x+18,card.position.y+42,width-36,30),15,soft,false,HORIZONTAL_ALIGNMENT_LEFT)
+		label(heading,Rect2(x+18,card.position.y+10,width-175,32),HEADING,primary,true,HORIZONTAL_ALIGNMENT_LEFT)
+		label(score,Rect2(card.end.x-150,card.position.y+10,132,32),DETAIL,secondary,true,HORIZONTAL_ALIGNMENT_RIGHT)
+		label(detail,Rect2(x+18,card.position.y+42,width-36,30),DETAIL,secondary,false,HORIZONTAL_ALIGNMENT_LEFT)
 	button("close",tr("Back"),Rect2(mid-74,top+264,148,42),false,Icons.BACK)
 
 func stick_center() -> Vector2:
@@ -555,20 +589,46 @@ func chevron(tip: Vector2, dir: Vector2, tint: Color) -> void:
 	Icons.draw(self,Icons.DIRECTIONS[dir],tip - dir * 3,24,tint)
 
 func pause_menu(mid: float) -> void:
+	var width := minf(bounds.x-48,MENU_WIDTH)
+	var left := mid-width*.5
 	var step := minf(51,bounds.y/4.3)
 	var y := (bounds.y-step*4)*.5
 	var side := step-8
+	menu_surface(Rect2(left,y,width,step*4))
 	var picker := "modes" if game.session.world.classic else "levels"
-	button(picker,"",Rect2(mid-145,y+2,side,side))
+	button(picker,"",Rect2(left,y+2,side,side))
 	overlay_title(tr("Paused"),Rect2(mid-92,y,184,step))
 	y += step
 	var height := step-7
-	button("settings",tr("Settings"),Rect2(mid-145,y,290,height))
-	Icons.draw(self,Icons.RIGHT,Vector2(mid+123,y+height*.5),18,soft)
+	button("settings",tr("Settings"),Rect2(left,y,width,height))
+	Icons.draw(self,Icons.RIGHT,Vector2(left+width-22,y+height*.5),18,soft)
 	y += step
-	button("home",tr("Home"),Rect2(mid-145,y,140,height))
-	button("retry",tr("Restart"),Rect2(mid+5,y,140,height))
-	button("close",tr("Resume"),Rect2(mid-145,y+step,290,height),true,Icons.PLAY)
+	button("home",tr("Home"),Rect2(left,y,width*.5-5,height))
+	button("retry",tr("Restart"),Rect2(mid+5,y,width*.5-5,height))
+	button("close",tr("Resume"),Rect2(left,y+step,width,height),true,Icons.PLAY)
+
+func preference(id: String, title: String, rect: Rect2, value := "") -> void:
+	hits[id] = rect
+	if rect.has_point(hover):
+		box(rect,Color(WHITE,.065),CONTROL_RADIUS)
+	var y := rect.get_center().y
+	var right := rect.end.x-12
+	var end := right-60
+	if value.is_empty():
+		var on: bool = game.profile.values[id]
+		if id == "motion":
+			on = not on
+		var h := minf(24,rect.size.y-3)
+		var w := h*1.78
+		box(Rect2(right-w,y-h*.5,w,h),accent_color if on else Color(soft,.27),ceili(h*.5))
+		draw_circle(Vector2(right-(h*.5 if on else w-h*.5),y),h*.37,ink if on else WHITE,true,-1,true)
+	else:
+		var width := minf(rect.size.x*.43,font.get_string_size(value,HORIZONTAL_ALIGNMENT_LEFT,-1,DETAIL).x+3)
+		end = right-width-34
+		label(value,Rect2(end+12,rect.position.y,width,rect.size.y),DETAIL,soft,false,HORIZONTAL_ALIGNMENT_RIGHT)
+		Icons.draw(self,Icons.RIGHT,Vector2(right-5,y),16,soft)
+	label(title,Rect2(rect.position.x+12,rect.position.y,end-rect.position.x-12,rect.size.y),BODY,WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
+	divider(Vector2(rect.position.x+12,rect.end.y+2),rect.size.x-24)
 
 func settings(mid: float) -> void:
 	var toggles := {"sound":tr("Sound"), "motion":tr("Reduced motion"), "haptics":tr("Haptics"),
@@ -576,29 +636,28 @@ func settings(mid: float) -> void:
 	var rows := toggles.size() + (6 if game.at_home else (5 if game.session.world.classic else 4))
 	var step := minf(51,bounds.y/(rows+.3))
 	var y := (bounds.y-step*rows)*.5
-	overlay_title(tr("Settings"),Rect2(mid-145,y,290,step))
+	var width := minf(bounds.x-48,MENU_WIDTH)
+	var x := mid-width*.5
+	menu_surface(Rect2(x,y,width,step*rows))
+	overlay_title(tr("Settings"),Rect2(x,y,width,step))
 	y += step
 	var height := step-7
 	for key in toggles:
-		var title: String = toggles[key]
-		var enabled: bool = game.profile.values[key]
-		if key == "motion":
-			enabled = not enabled
-		button(key,title+SETTING_SEPARATOR+(tr("On") if enabled else tr("Off")),Rect2(mid-145,y,290,height))
+		preference(key,toggles[key],Rect2(x,y,width,height))
 		y += step
 	var controls := tr("Arrows") if game.profile.values.arrows else tr("Joystick")
-	button("arrows",tr("Controls")+SETTING_SEPARATOR+controls,Rect2(mid-145,y,290,height))
+	preference("arrows",tr("Controls"),Rect2(x,y,width,height),controls)
 	y += step
-	button("language",tr("Language")+SETTING_SEPARATOR+Languages.NAMES[game.language],Rect2(mid-145,y,290,height))
+	preference("language",tr("Language"),Rect2(x,y,width,height),Languages.NAMES[game.language])
 	y += step
 	if game.at_home:
-		label(tr("Classic"),Rect2(mid-145,y,290,height),16,soft,true)
+		label(tr("Classic"),Rect2(x+12,y,width-24,height),DETAIL,accent_color,true,HORIZONTAL_ALIGNMENT_LEFT)
 		y += step
 	if game.at_home or game.session.world.classic:
 		var view := tr("Follow snake") if game.profile.values.classic_follow else tr("Full map")
-		button("classic_follow",tr("Camera")+SETTING_SEPARATOR+view,Rect2(mid-145,y,290,height))
+		preference("classic_follow",tr("Camera"),Rect2(x,y,width,height),view)
 		y += step
-	button("home" if game.at_home else "pause",tr("Back"),Rect2(mid-145,y,290,height),true,Icons.BACK)
+	button("home" if game.at_home else "pause",tr("Back"),Rect2(x,y+3,width,height),true,Icons.BACK)
 
 func language_columns() -> int:
 	return 3 if compact and bounds.x > 530 else 2
@@ -610,6 +669,7 @@ func language_picker(mid: float) -> void:
 	var step := minf(54,(bounds.y - 54)/(rows+2))
 	var width := minf(186,(bounds.x-24)/cols)
 	var y := (bounds.y - step*(rows+2) - 44)*.5
+	menu_surface(Rect2(mid-width*cols*.5,y,width*cols,step*(rows+2)+44))
 	overlay_title(tr("Language"),Rect2(mid-150,y,300,40))
 	y += 44
 	button("locale/",tr("Automatic"),Rect2(mid-width*cols*.5+4,y,width*cols-8,step-6),game.language_index==0)
@@ -628,21 +688,14 @@ func campaign_progress(id := "") -> String:
 func level_card(index: int, rect: Rect2) -> void:
 	var level = game.levels[index]
 	var cleared: bool = level.title in game.profile.values.complete
-	hits[str(index)] = rect
-	var fill := Color("#163337") if cleared else panel
-	if game.index == index:
-		box(rect.grow(2),accent_color,15)
-	box(rect,fill.lightened(.09) if rect.has_point(hover) else fill,13)
+	var active: bool = game.index == index
+	button_face(str(index),rect,accent_color if active else Color(WHITE,.065),true)
 	var center := Vector2(rect.end.x-19,rect.get_center().y)
-	var green := Color("#68ed9e")
-	if cleared:
-		draw_circle(center,10,Color("#114d3b"),true,-1,true)
-		Icons.draw(self,Icons.CHECK,center,18,green)
-	else:
-		Icons.draw(self,Icons.CIRCLE,center,19,Color("#8fa7c1"))
+	var state := ink if active else (accent_color if cleared else soft)
+	Icons.draw(self,Icons.CHECK if cleared else Icons.CIRCLE,center,19,state)
 	var pos := rect.position
-	label("%02d" % (index+1),Rect2(pos.x+5,pos.y,27,rect.size.y),13,soft,true)
-	label(tr(level.title),Rect2(pos.x+36,pos.y,rect.size.x-70,rect.size.y),15,soft if cleared else WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
+	label("%02d" % (index+1),Rect2(pos.x+5,pos.y,27,rect.size.y),13,state,true)
+	label(tr(level.title),Rect2(pos.x+36,pos.y,rect.size.x-70,rect.size.y),BODY,ink if active else WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
 
 func selector(mid: float) -> void:
 	var cols := 4 if compact and bounds.x > 570 else 2
@@ -650,6 +703,7 @@ func selector(mid: float) -> void:
 	var h := minf(61,(bounds.y-126)/rows)
 	var width := minf(230,(bounds.x-24)/cols)
 	var start := (bounds.y-rows*h-116)*.5
+	menu_surface(Rect2(mid-width*cols*.5,start,width*cols,rows*h+116))
 	overlay_title(tr("Choose a level"),Rect2(mid-170,start,340,34))
 	label(tr(game.CAMPAIGNS[game.campaign]) + "   ·   " + campaign_progress(),Rect2(mid-150,start+34,300,22),14,accent_color,true)
 	for i in game.levels.size():

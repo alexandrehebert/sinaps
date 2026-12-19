@@ -1,6 +1,6 @@
 # SINAPS Golf
 
-Every launch opens Home. Home shows a sage green snake with no biome selected unless you have started an unfinished campaign. Tap an unlocked biome above the mode cards or use ← and → to preview it. When the row fills up, use the side arrows to browse more biomes. Dimmed biomes with a padlock are disabled. Esc cancels the preview. With no selection, Campaign opens the first unfinished campaign, or Origins after all campaigns are complete. Choose Campaign or Classic by tapping a card or using ↑ and ↓, then Enter. Home highlights your last mode and shows campaign progress and your Classic best. Use **Pause → Home** to leave an attempt and select the same mode to resume it during this session.
+Every launch opens Home. Home shows a sage green snake with no biome selected unless you have started an unfinished campaign. Tap an unlocked biome above the mode cards or use ← and → to preview it. Wide screens show all six biomes together. On smaller screens, use the side arrows to browse more biomes. Dimmed biomes with a padlock are disabled. Esc cancels the preview. With no selection, Campaign opens the first unfinished campaign, or Origins after all campaigns are complete. Choose Campaign or Classic by tapping a card or using ↑ and ↓, then Enter. Home highlights your last mode and shows campaign progress and your Classic best. Use **Pause → Home** to leave an attempt and select the same mode to resume it during this session.
 
 Use browser Back or Android’s system Back to pause. Go back again to reach Home. Back closes one submenu at a time and takes you from a result to Home. At Home, Back leaves the page normally in a browser and exits the native Android app. Desktop Esc still toggles pause. On iOS, use the on-screen buttons in the native app. You can resume the same attempt by selecting its mode before leaving the page.
 
@@ -69,6 +69,14 @@ The board waits for your first valid direction. Then the snake moves continuousl
 Enter outlined blue chevrons in the direction they point. You can turn as soon as you land. Cracked bridges drop behind your tail and leave a red X. A green shield fruit grows your snake and switches off all spikes in that puzzle. A mint check replaces each countdown.
 
 Eat fruit to grow. A key unlocks the exit arrow. Gates use separate controls. Each campaign map has at most one key. The first exit requires all three fruits. Fruit varieties rotate between attempts and each adds one segment. Rings preserve your heading. A power switch stays on, while a pressure plate needs a segment or a stone on it. Push a stone straight onto floor or a plate. Gates check power just before entry. Amber rails let the body finish leaving. Avoid the patrol and solid spikes with every segment. Four dots count down to the spike strike. The red ring and sound mark activation, then two red dots count down to retraction.
+
+## Menu design and map edges
+
+[HUD](ui/hud.gd) owns the type scale, control radii, menu width and palette. Home starts with sage on charcoal. Choosing a biome carries its snake color through the selected mode, active switches, primary buttons and current level. Use `menu_surface` for dialogs, `action_surface` for the selected mode, `button` for commands and `preference` for settings. A switch shows a binary state. A value and chevron indicate another choice.
+
+[Home](ui/landing.gd) positions the mascot and wordmark independently on wide screens. The web loader receives both positions from the game. Keep the compact layout usable with touch and check long translations when changing button sizes.
+
+In wide overview mode, [the horizon shader](presentation/horizon.gdshader) draws the map and its dim outer walls in board coordinates. The thin line and corner marks show the collision boundary. The outer walls are scenery. Regenerate both terrain sets with `python3 art/compose.py --atlas` after map edits. The draw test compares both sets to the playable cells.
 
 ## Web releases
 

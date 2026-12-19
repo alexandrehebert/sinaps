@@ -23,6 +23,7 @@ var steering := Steering.new()
 var keyboard := preload("res://input/keyboard.gd").new()
 var at_home := true
 var hud := preload("res://ui/hud.gd").new()
+var horizon := preload("res://presentation/horizon.gd").new()
 var window_area := Control.new()
 var board := preload("res://presentation/board.gd").new()
 var objective_hints := preload("res://ui/objective_hints.gd").new()
@@ -57,7 +58,7 @@ func _ready() -> void:
 	objective_hints.board = board
 	window_area.add_child(objective_hints)
 	window_area.add_child(inspector)
-	for child in [window_area, hud, cues]:
+	for child in [horizon,window_area, hud, cues]:
 		add_child(child)
 	keyboard.changed.connect(hud.queue_redraw)
 	keyboard.refresh()
@@ -293,6 +294,7 @@ func refresh() -> void:
 		else:
 			var weight := smoothstep(0.0, ZOOM_TIME, zoom_elapsed)
 			board.transform = zoom_from.interpolate_with(board.transform, weight)
+	horizon.sync(board,view,hud.studio() and not (classic and follow))
 	objective_hints.sync(window_area.size)
 	inspector.transform = board.transform
 	if developer:
@@ -316,6 +318,7 @@ func show_menu(page: String, language_parent := "") -> void:
 			select_classic = session.world.classic if session else profile.values.classic
 		at_home = true
 		window_area.hide()
+		horizon.hide()
 	elif page.is_empty():
 		at_home = false
 		window_area.show()
