@@ -2,6 +2,32 @@
 const {chromium} = require("playwright")
 const path = require("node:path")
 const assert = require("node:assert/strict")
+// Compare the settled loader with the first unobscured game frame. Allow
+// antialiasing differences along glyph edges, but catch shifted letters.
+async function compareTitle(page, before, after) {
+  const difference = await page.evaluate(async images => {
+    const pixels = await Promise.all(images.map(async src => {
+      const img = new Image()
+      img.src = "data:image/png;base64," + src
+      await img.decode()
+      const canvas = document.createElement("canvas")
+      canvas.width = img.width
+      canvas.height = img.height
+      const ctx = canvas.getContext("2d")
+      ctx.drawImage(img,0,0)
+      return ctx.getImageData(0,0,img.width,img.height).data
+    }))
+    let ink=0, delta=0
+    for(let i=0;i<pixels[0].length;i+=4){
+      ink += Math.max(0,pixels[1][i]-20)
+      delta += Math.abs(pixels[1][i]-pixels[0][i])
+    }
+    return delta/ink
+  },[before,after].map(buffer=>buffer.toString("base64")))
+  console.log("Title difference",difference)
+  assert.ok(difference < .15,"Loader and Home lettering must align")
+}
+
 async function run() {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:process.platform==="darwin"?["--use-angle=metal"]:[]})
   try {
@@ -27,6 +53,7 @@ async function run() {
       await page.waitForFunction(()=>animations.some(a=>a.effect.target.id==="status")||!document.querySelector("#status"))
       const moves = await page.evaluate(()=>animations.some(a=>a.effect.target.matches(".mark")))
       assert.equal(moves,!reduced && width!==height)
+      let clip, title
       if(moves){
         const frames=[]
         for(const ms of [0,130,270,400,540,630]){
@@ -36,6 +63,10 @@ async function run() {
             const r=document.querySelector(".mark").getBoundingClientRect()
             return [r.x+r.width/2,r.y+r.height/2,r.height]
           },ms))
+          if(ms===540){
+            clip=await page.locator("h1").boundingBox()
+            title=await page.screenshot({clip})
+          }
           await snap(ms)
         }
         for(let j=0;j<3;j++){
@@ -47,7 +78,10 @@ async function run() {
       await page.evaluate(()=>animations.forEach(a=>a.finish()))
       await page.locator("#canvas:not([inert])").waitFor()
       await page.waitForTimeout(150)
-      if(moves)await snap("home")
+      if(moves){
+        await snap("home")
+        await compareTitle(page,title,await page.screenshot({clip}))
+      }
       if(moves && width===390){
         await page.reload()
         await page.waitForFunction(()=>animations.some(a=>a.effect.target.id==="status"))

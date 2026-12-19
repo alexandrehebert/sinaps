@@ -1,4 +1,5 @@
 """Publish a self-contained static Web directory with cache-safe asset URLs."""
+import base64
 import hashlib
 import json
 from pathlib import Path
@@ -20,6 +21,10 @@ def package(source, destination):
     html = (source / "index.html").read_text()
     labels = json.dumps(loader_messages(), ensure_ascii=False).replace("<", r"\u003c")
     html = html.replace("const catalogs = {};", f"const catalogs = {labels};")
+    # Embed the same letter outlines as Home without another network request.
+    wordmark = Path(__file__).resolve().parents[1] / "ui/brand/wordmark.svg"
+    image = base64.b64encode(wordmark.read_bytes()).decode("ascii")
+    html = html.replace("/* wordmark */", f"color: transparent; background: url(data:image/svg+xml;base64,{image}) center/100% auto no-repeat;")
     match = re.search(r"const config = (\{.*\});", html)
     if not match or "const release = '';" not in html:
         raise ValueError("Unexpected Godot shell. Check the Web export preset.")
