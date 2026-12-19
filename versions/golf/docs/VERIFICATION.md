@@ -107,10 +107,8 @@ Run `node tools/check-hints.cjs` from Golf with Playwright available and the Web
 
 The framing suite checks each campaign route at 20 samples per step, including visibility, direction, marker spacing and grouping. It also exercises the full board, four edges, corners, partial visibility, optional fruit, crowded edges, loss and Classic.
 
-## Game Over
+## Result and menu overlays
 
-The old footer separated a short label such as “Wall” from a small retry button. The [result panel](../ui/loss.gd) explains the collision and groups retry and navigation together. It waits for first contact and sits away from the red ring. Classic shows length and best. Returning from the level picker should restore the result. Losing focus should leave it visible. Esc goes home and R, Space or Enter retry.
+The old win footer and separate Game Over card used different positions, padding and opacity. The [HUD](../ui/hud.gd) now draws one 85% navy backdrop for results and menus. The [result view](../ui/result.gd) waits 450 ms after impact or arrival before covering the board. Wins and losses share a centered badge, heading, detail, primary action and navigation row. A menu replaces the result until Back is pressed. Check that the background never darkens twice.
 
-Run `node tools/check-loss.cjs http://127.0.0.1:8147/ fr-FR` with the local Web server and Playwright. Review the desktop, phone, landscape and square captures in `build/review`. Verify the button to open Levels after a wall collision, the spike message in Borrowed Time and the touch retry in Classic. The player scene tests exercise result timing, focus changes, navigation and impact clearance.
-
-The circular arrow duplicated the replay label and Enter hint. Check that the mint button has a centered label, with only the Enter symbol on the right for keyboard users when space permits.
+Run `node tools/check-loss.cjs http://127.0.0.1:8147/ fr-FR` with the local Web server and Playwright. Compare the desktop, phone, landscape and square captures in `build/review`. Check wall and spike messages, Classic scores, touch retry, level selection, campaign victory, advancement and the final replay button. Only the Enter symbol should accompany the keyboard action label. Check that the settings title clears the Home button in long translations.

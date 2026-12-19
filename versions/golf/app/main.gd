@@ -67,7 +67,7 @@ func restart() -> void:
 func _start(definition: Dictionary, custom := false) -> void:
 	cues.silence()
 	meter.reset()
-	hud.loss.elapsed = 0.0
+	hud.result.elapsed = 0.0
 	at_home = false
 	window_area.show()
 	menu = ""
@@ -97,7 +97,7 @@ func _process(delta: float) -> void:
 	if session.advance(delta):
 		after_step()
 	refresh()
-	hud.loss.advance(hud,delta)
+	hud.result.advance(hud,delta)
 	hud.update_grip(delta)
 
 func after_step() -> void:
@@ -145,7 +145,7 @@ func show_menu(page: String) -> void:
 	hud.hits.clear()
 	if page == "pause" and at_home:
 		page = "home"
-	if page == "pause" and session and session.world.status == "lost":
+	if page == "pause" and session and session.world.status != "playing":
 		page = ""
 	if page == "home":
 		select_classic = session.world.classic if session else profile.values.classic
@@ -235,7 +235,7 @@ func key(code: int) -> void:
 			select_classic = not select_classic
 	elif at_home:
 		return
-	elif menu.is_empty() and session.world.status == "lost" and code == KEY_ESCAPE:
+	elif menu.is_empty() and session.world.status != "playing" and code == KEY_ESCAPE:
 		show_menu("home")
 	elif code in [KEY_ESCAPE,KEY_P]:
 		show_menu("pause" if menu.is_empty() else "")

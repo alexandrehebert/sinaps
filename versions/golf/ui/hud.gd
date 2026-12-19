@@ -3,7 +3,8 @@ extends Node2D
 const INK := Color("#0b1424")
 const PANEL := Color("#1b2a40")
 const SOFT := Color("#acbed5")
-const MINT := Color("#67f2ca")
+const MINT := preload("res://presentation/snake.gd").MINT
+const SETTING_SEPARATOR := "   ·   "
 const ROSE := Color("#ff8c91")
 const WHITE := Color("#f1f6ff")
 const Languages = preload("res://localization/languages.gd")
@@ -15,7 +16,7 @@ const CJK = {
 var font := FontVariation.new()
 var bold := FontVariation.new()
 var game
-var loss := preload("res://ui/loss.gd").new()
+var result := preload("res://ui/result.gd").new()
 var landing := preload("res://ui/landing.gd").new()
 var hits := {}
 var bounds := Vector2.ZERO
@@ -92,6 +93,14 @@ func button(id: String, title: String, rect: Rect2, accent := false) -> void:
 	if id == "pause" and title == "":
 		for x in [-6,2]:
 			box(Rect2(c.x+x,c.y-8,4,16),WHITE,2)
+	elif id == "home" and title == "":
+		var house := PackedVector2Array([Vector2(-10,-1),Vector2(0,-10),Vector2(10,-1),
+			Vector2(8,-1),Vector2(8,9),Vector2(3,9),Vector2(3,2),Vector2(-3,2),
+			Vector2(-3,9),Vector2(-8,9),Vector2(-8,-1)])
+		for i in house.size():
+			house[i] += c
+		draw_colored_polygon(house,WHITE)
+		draw_polyline(PackedVector2Array([house[0],house[1],house[2]]),WHITE,1.5,true)
 	elif id == "retry" and title == "":
 		draw_arc(c,8,-PI*.55,PI,30,WHITE,2.2,true)
 		draw_polyline(PackedVector2Array([c+Vector2(-12,0),c+Vector2(-8,-5),c+Vector2(-4,0)]),WHITE,2.2,true)
@@ -108,6 +117,13 @@ func pace_label(run) -> String:
 		return speed.replace(".",",")
 	return speed
 
+func overlay_title(title: String, rect: Rect2) -> void:
+	label(title,rect,26,WHITE,true)
+
+func overlay_backdrop() -> void:
+	hits.clear()
+	draw_rect(Rect2(Vector2.ZERO,bounds),Color(INK,.85))
+
 func _draw() -> void:
 	if not game:
 		return
@@ -115,6 +131,7 @@ func _draw() -> void:
 	landing.visible = game.menu == "home"
 	if game.at_home:
 		if game.menu == "language":
+			overlay_backdrop()
 			language_picker(bounds.x*.5)
 		else:
 			landing.paint(self)
@@ -126,20 +143,26 @@ func _draw() -> void:
 	var mid := bounds.x/2
 	var y := 8 if compact else 16
 	header(left,span,y,run)
-	var foot := bounds.y - (50 if compact else 78)
-	if portrait:
-		foot = bounds.y - (196 if w.status == "playing" else 140)
+	if game.menu != "":
+		overlay_backdrop()
+		if game.menu == "language":
+			language_picker(mid)
+		elif game.menu == "modes":
+			modes(mid)
+		elif game.menu == "levels":
+			selector(mid)
+		else:
+			settings(mid)
+		return
+	if w.status != "playing":
+		hits.clear()
+		if result.elapsed >= result.DELAY:
+			overlay_backdrop()
+			result.paint(self)
+		return
+	var foot := bounds.y - (196 if portrait else (50 if compact else 78))
 	var line := Rect2(left,foot,span,42)
-	if w.status == "lost":
-		loss.paint(self)
-	elif w.status == "won":
-		var final: bool = not w.classic and game.index == game.levels.size()-1
-		var summary := tr("Campaign complete") if final else tr("Level clear")
-		if w.classic:
-			summary = tr("Board full") + "   ·   " + tr("Length %d") % w.body.size()
-		label(summary,Rect2(left,foot,span-142,42),19,MINT,true)
-		button("continue",tr("Play again") if final or w.classic else tr("Next level"),Rect2(left+span-132,foot,132,42),true)
-	elif game.developer:
+	if game.developer:
 		game.inspector.details(self, line, run)
 	else:
 		var instruction := tr("Drag anywhere to steer") if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
@@ -166,19 +189,7 @@ func _draw() -> void:
 			elif game.touch or portrait:
 				help = tr("Keep moving until you reach the exit") if not run.started else tr("Drag anywhere to turn")
 			label(help,Rect2(left,foot+36,span,21),13,SOFT)
-	if game.menu.is_empty() and w.status == "playing":
-		draw_stick()
-	if game.menu != "":
-		hits.clear()
-		draw_rect(Rect2(Vector2.ZERO,bounds),Color(INK,.9))
-		if game.menu == "language":
-			language_picker(mid)
-		elif game.menu == "modes":
-			modes(mid)
-		elif game.menu == "levels":
-			selector(mid)
-		else:
-			settings(mid)
+	draw_stick()
 
 func header(left: float, span: float, y: float, run) -> void:
 	var w = run.world
@@ -222,7 +233,7 @@ func modes(mid: float) -> void:
 	var top := (bounds.y - 310)*.5
 	var width := minf(bounds.x-36,400)
 	var x := mid-width*.5
-	label(tr("Game mode"),Rect2(x,top,width,40),26,WHITE,true)
+	overlay_title(tr("Game mode"),Rect2(x,top,width,40))
 	for i in 2:
 		var classic := i == 1
 		var id := "classic" if classic else "campaign"
@@ -290,8 +301,9 @@ func chevron(tip: Vector2, dir: Vector2, tint: Color) -> void:
 func settings(mid: float) -> void:
 	var step := minf(51,bounds.y/7.3)
 	var y := (bounds.y-step*7)*.5
-	button("home",tr("Home"),Rect2(mid-145,y+2,92,step-8))
-	label(tr("Paused"),Rect2(mid-45,y,190,step),24,WHITE,true,HORIZONTAL_ALIGNMENT_RIGHT)
+	var side := step-8
+	button("home","",Rect2(mid-145,y+2,side,side))
+	overlay_title(tr("Paused"),Rect2(mid-92,y,184,step))
 	y += step
 	var height := step-7
 	for key in ["sound","motion","haptics"]:
@@ -299,9 +311,9 @@ func settings(mid: float) -> void:
 		var enabled: bool = game.profile.values[key]
 		if key == "motion":
 			enabled = not enabled
-		button(key,title+"    "+(tr("On") if enabled else tr("Off")),Rect2(mid-145,y,290,height))
+		button(key,title+SETTING_SEPARATOR+(tr("On") if enabled else tr("Off")),Rect2(mid-145,y,290,height))
 		y += step
-	button("language",tr("Language")+"   ·   "+Languages.NAMES[game.language],Rect2(mid-145,y,290,height))
+	button("language",tr("Language")+SETTING_SEPARATOR+Languages.NAMES[game.language],Rect2(mid-145,y,290,height))
 	y += step
 	if game.session.world.classic:
 		button("modes",tr("Game mode"),Rect2(mid-145,y,140,height))
@@ -320,7 +332,7 @@ func language_picker(mid: float) -> void:
 	var step := minf(54,(bounds.y - 54)/(rows+2))
 	var width := minf(186,(bounds.x-24)/cols)
 	var y := (bounds.y - step*(rows+2) - 44)*.5
-	label(tr("Language"),Rect2(mid-150,y,300,40),25,WHITE,true)
+	overlay_title(tr("Language"),Rect2(mid-150,y,300,40))
 	y += 44
 	button("locale/",tr("Automatic"),Rect2(mid-width*cols*.5+4,y,width*cols-8,step-6),game.language_index==0)
 	y += step
@@ -363,7 +375,7 @@ func selector(mid: float) -> void:
 	var h := minf(61,(bounds.y-126)/rows)
 	var width := minf(230,(bounds.x-24)/cols)
 	var start := (bounds.y-rows*h-116)*.5
-	label(tr("Choose a level"),Rect2(mid-150,start,300,34),22,WHITE,true)
+	overlay_title(tr("Choose a level"),Rect2(mid-170,start,340,34))
 	label(campaign_progress(),Rect2(mid-150,start+34,300,22),14,MINT,true)
 	for i in game.levels.size():
 		var x: float = mid-cols*width*.5+(i%cols)*width

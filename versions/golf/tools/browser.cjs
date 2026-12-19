@@ -76,7 +76,7 @@ async function run(){
     await key("ArrowRight")
     await delay(570)
     await key("ArrowUp")
-    await snap("keyboard-win",600)
+    await snap("keyboard-win",1100)
     await key("Enter")
     await snap("next")
     await key("F2")
@@ -91,7 +91,7 @@ async function run(){
       const msg=await finished
       if(i===1&&!msg.text().includes("Awakening")) throw Error("Unexpected starting level after keyboard run")
     }
-    await snap("ending")
+    await snap("ending",900)
     await key("F2")
     await key("r")
     await page.setViewportSize({width:390,height:844})

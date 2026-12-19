@@ -25,7 +25,7 @@ For a browser build, install matching Web export templates and run `versions/gol
 | Retry | R | Circular arrow |
 | Choose a puzzle | Use the grid button | Four squares |
 | Retry after a loss | Enter, Space or R | Try again or Play again |
-| Go home after a loss | Esc | Home |
+| Go home after a win or loss | Esc | Home |
 | Continue after a win | Enter or Space | Next level or Play again |
 
 Steering follows the same four physical keys across layouts. The game reads their labels from your keyboard independently of the interface language. If the browser cannot report them, the hint starts with WASD and updates as you press steering keys. Arrows always work.
@@ -33,6 +33,8 @@ Steering follows the same four physical keys across layouts. The game reads thei
 The joystick measures movement from the press. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
 
 Classic keeps the full arena visible. In Campaign, tall portrait screens follow the snake at the same scale across puzzles. Edge markers point to required keys, fruit, switches and pressure plates outside the camera. A number counts similar targets offscreen on that side. Once the prerequisites are met, a mint arrow points toward the exit. Markers show locations, so you may need to go around a wall or use a portal. To see the full puzzle, rotate to landscape or enable Reduced Motion in Pause.
+
+After a win or loss, the last move stays visible briefly. The result shows the next action and lets you go Home or choose another level or mode.
 
 The board waits for your first valid direction. Then the snake moves continuously. You can buffer two turns. Losing focus pauses the game. In the pause menu you can turn off sound, reduce motion or enable vibration on supported devices. The level picker marks cleared puzzles with a green check and unfinished puzzles with an empty circle. A mint outline identifies the current puzzle. All puzzles are available from the start.
 

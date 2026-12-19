@@ -6,6 +6,7 @@ func _init() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	var fade := ShaderMaterial.new()
 	fade.shader = preload("res://ui/brand/mascot.gdshader")
+	fade.set_shader_parameter("mint",preload("res://presentation/snake.gd").MINT)
 	fade.set_shader_parameter("backdrop",ProjectSettings.get_setting("application/boot_splash/bg_color"))
 	material = fade
 	show_behind_parent = true
