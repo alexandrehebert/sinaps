@@ -9,9 +9,11 @@ const Catalog = preload("res://levels/catalog.gd")
 const CAMPAIGNS = Catalog.CAMPAIGNS
 var campaigns := {}
 var campaign := "default"
+var biome_page_anchor := ""
 var preview := "":
 	set(id):
 		preview = id
+		biome_page_anchor = id
 		hud.apply_biome(id)
 var finished := false
 var levels: Array = []
@@ -105,7 +107,7 @@ func home_target() -> String:
 	return "default"
 
 func _preview(id: String) -> void:
-	if menu == "home" and id in CAMPAIGNS:
+	if menu == "home" and unlocked(id):
 		preview = id
 
 func load_level(number: int, custom := {}) -> void:
@@ -295,6 +297,11 @@ func _notification(what: int) -> void:
 
 func action(id: String) -> void:
 	hud.queue_redraw()
+	if id.begins_with("biome_page/"):
+		var anchor := id.trim_prefix("biome_page/")
+		if menu == "home" and anchor in CAMPAIGNS:
+			biome_page_anchor = anchor
+		return
 	if id.begins_with("biome/"):
 		_preview(id.trim_prefix("biome/"))
 		return
@@ -386,7 +393,7 @@ func key(code: int) -> void:
 			else:
 				language_index = posmod(language_index + (-1 if code == KEY_LEFT else 1), options.size())
 	elif menu == "home" and code in [KEY_LEFT, KEY_RIGHT, KEY_A, KEY_D]:
-		var ids := CAMPAIGNS.keys()
+		var ids := CAMPAIGNS.keys().filter(unlocked)
 		var step := -1 if code in [KEY_LEFT, KEY_A] else 1
 		_preview(ids[posmod((0 if preview.is_empty() and step < 0 else ids.find(preview)) + step, ids.size())])
 	elif menu == "settings" and code in [KEY_ESCAPE,KEY_P,KEY_ENTER,KEY_SPACE]:

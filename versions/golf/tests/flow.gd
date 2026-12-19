@@ -173,6 +173,10 @@ func check_campaign_order() -> void:
 			game.action("continue")
 		check(game.cleared(id) == game.campaigns[id].size(),id+" cleared")
 	check(game.at_home and game.preview.is_empty(),"last campaign returns home")
+	press(KEY_LEFT)
+	check(game.preview == "glacier","wrap to last unlocked biome")
+	press(KEY_RIGHT)
+	check(game.preview == "default","wrap to first biome")
 	game.action("biome/circuit")
 	game.action("classic")
 	check(is_equal_approx(game.session.pace(),1.30),"Circuit Classic speed")
@@ -278,11 +282,22 @@ func run():
 	press(KEY_RIGHT)
 	check(game.preview == "default","first arrow previews Origins")
 	press(KEY_RIGHT)
-	check(game.preview == "forest" and not game.unlocked("forest"),"locked preview")
-	press(KEY_ENTER)
-	check(game.at_home and not game.session,"locked Enter blocked")
-	game.action("classic")
-	check(game.at_home and not game.session and game.profile.values.active_campaign.is_empty(),"locked Classic preview is temporary")
+	check(game.preview == "default","right skips locked biomes")
+	press(KEY_LEFT)
+	check(game.preview == "default","left skips locked biomes")
+	await process_frame
+	# The next page starts at Forest or Circuit depending on the available width.
+	var next_id := "forest" if game.hud.hits.has("biome_page/forest") else "circuit"
+	var next_page: Rect2 = game.hud.hits.get("biome_page/"+next_id,Rect2())
+	finger(1,next_page.get_center()*game.hud.scale)
+	await process_frame
+	check(game.biome_page_anchor == next_id and game.preview == "default","browse without selecting")
+	check(game.hud.hits.has("biome_page/default") or game.hud.hits.has("biome_page/forest"),"return to first page")
+	for id in ["forest","circuit","reef","glacier"]:
+		check(not game.hud.hits.has("biome/"+id),"no locked tab for "+id)
+		game.action("biome/"+id)
+		check(game.preview == "default","ignore locked selection "+id)
+	check(game.hud.hits.has("campaign") and game.hud.hits.has("classic"),"playable modes stay enabled")
 	press(KEY_ESCAPE)
 	check(game.preview.is_empty(),"cancel restores neutral Home")
 	press(KEY_ENTER)
@@ -449,7 +464,11 @@ func run():
 				game.load_level(3)
 				game.action("home")
 				await process_frame
-				var tab: Rect2 = game.hud.hits["biome/default"]
+				if game.hud.hits.has("biome_page/default"):
+					finger(7,game.hud.hits["biome_page/default"].get_center()*game.hud.scale)
+					await process_frame
+					check(game.preview == "forest","paging back keeps Forest selected")
+				var tab: Rect2 = game.hud.hits.get("biome/default",Rect2())
 				finger(7,tab.get_center()*game.hud.scale)
 				game.action("campaign")
 				check(game.index == game.levels.size()-1 and game.campaign == "default","restore Origins position")

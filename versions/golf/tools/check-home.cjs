@@ -37,6 +37,27 @@ async function checkPalette(page, biome) {
   if(biome!=="cyan" && biome!=="ice") assert.equal(counts.cyan,0,"Unexpected cyan lighting on "+biome)
 }
 
+// Use an isolated browser save to exercise the palettes behind progression.
+async function unlockCampaigns(page) {
+  const catalog = require("node:fs").readFileSync(path.join(__dirname,"../levels/catalog.gd"),"utf8")
+  const titles = Array.from(catalog.matchAll(/"title": "([^"]+)"/g),m=>m[1])
+  await page.evaluate(titles=>new Promise((resolve,reject)=>{
+    const request = indexedDB.open("/userfs")
+    request.onerror = ()=>reject(request.error)
+    request.onsuccess = ()=>{
+      const db = request.result
+      const tx = db.transaction("FILE_DATA","readwrite")
+      const contents = new TextEncoder().encode("[player]\ncomplete="+JSON.stringify(titles)+"\n")
+      tx.objectStore("FILE_DATA").put({timestamp:new Date(),mode:0o100644,contents},"/userfs/Godot/app_userdata/SINAPS Golf/golf.cfg")
+      tx.oncomplete = ()=>{db.close();resolve()}
+      tx.onabort = ()=>reject(tx.error)
+    }
+  }),titles)
+  await page.reload()
+  await page.locator("#canvas:not([inert])").waitFor({timeout:60000})
+  await page.waitForTimeout(650)
+}
+
 async function run() {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:process.platform==="darwin"?["--use-angle=metal"]:[]})
   try {
@@ -64,11 +85,9 @@ async function run() {
         await checkPalette(page,"neutral")
         await page.keyboard.press("ArrowRight")
         await delay(550)
-        for(const color of ["peach","gold","cyan","pink","ice"]){
-          await checkPalette(page,color)
-          await page.keyboard.press("ArrowRight")
-          await delay(550)
-        }
+        await page.keyboard.press("ArrowRight")
+        await delay(550)
+        await checkPalette(page,"peach") // Forest is locked.
         await page.keyboard.press("Escape")
         for(const [width,height] of [[390,844],[740,320],[390,390],[1100,800]]){
           await page.setViewportSize({width,height})
@@ -94,6 +113,14 @@ async function run() {
         await page.locator("#canvas:not([inert])").waitFor()
         await delay(700)
         await checkPalette(page,"peach")
+        await unlockCampaigns(page)
+        await page.keyboard.press("ArrowRight")
+        await delay(550)
+        for(const color of ["peach","gold","cyan","pink","ice"]){
+          await checkPalette(page,color)
+          await page.keyboard.press("ArrowRight")
+          await delay(550)
+        }
       }
       await page.close()
     }

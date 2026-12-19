@@ -28,6 +28,10 @@ async function run() {
     await page.goto(game)
     await page.locator("#canvas:not([inert])").waitFor({timeout:60000})
     await expect("home")
+    await tap(255,386,"home") // Locked Forest leaves Campaign playable.
+    await tap(348,386,"home") // Browse Circuit and Reef without selecting.
+    await tap(348,386,"home") // Glacier
+    await tap(195,386,"home") // Still locked.
     await tap(195,650,"home") // Battle is a preview only.
     await tap(280,700,"home/settings")
     await back("home")

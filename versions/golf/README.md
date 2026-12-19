@@ -1,6 +1,6 @@
 # SINAPS Golf
 
-Every launch opens Home. Home shows a sage green snake with no biome selected unless you have started an unfinished campaign. Tap a biome above the mode cards or use ← and → to preview it. When the row fills up, use the side arrows to browse more biomes. Dimmed biomes with a padlock show their unlock requirement when tapped. Esc cancels the preview. With no selection, Campaign opens the first unfinished campaign, or Origins after all campaigns are complete. Choose Campaign or Classic by tapping a card or using ↑ and ↓, then Enter. Home highlights your last mode and shows campaign progress and your Classic best. Use **Pause → Home** to leave an attempt and select the same mode to resume it during this session.
+Every launch opens Home. Home shows a sage green snake with no biome selected unless you have started an unfinished campaign. Tap an unlocked biome above the mode cards or use ← and → to preview it. When the row fills up, use the side arrows to browse more biomes. Dimmed biomes with a padlock are disabled. Esc cancels the preview. With no selection, Campaign opens the first unfinished campaign, or Origins after all campaigns are complete. Choose Campaign or Classic by tapping a card or using ↑ and ↓, then Enter. Home highlights your last mode and shows campaign progress and your Classic best. Use **Pause → Home** to leave an attempt and select the same mode to resume it during this session.
 
 Use browser Back or Android’s system Back to pause. Go back again to reach Home. Back closes one submenu at a time and takes you from a result to Home. At Home, Back leaves the page normally in a browser and exits the native Android app. Desktop Esc still toggles pause. On iOS, use the on-screen buttons in the native app. You can resume the same attempt by selecting its mode before leaving the page.
 
@@ -16,7 +16,7 @@ Use the mode button at the top of the board or press **M** to switch games. The 
 - **Battle** is coming soon. The disabled Home card previews online and offline multiplayer.
 - **Classic** challenges you to grow as long as possible. Start at 1.00× in Origins, 1.15× in Forest, 1.30× in Circuit, 1.45× in Reef or 1.60× in Glacier. Each pickup adds one segment and 0.02× speed until length 33. Home shows the speed you’ll play at. Watch your length, best length and speed. Avoid the edges and your body. Filling all 120 cells wins. To change the speed, snake, fruit and colors mid-run, use **Pause → Home**, select an unlocked biome and resume Classic. Your length, position and best score carry over.
 
-Each campaign remembers its own last puzzle and cleared levels. Previewing a locked biome keeps the current attempt paused. Choose an unlocked biome to play either mode. Starting another campaign replaces the paused run.
+Each campaign remembers its own last puzzle and cleared levels. Choose an unlocked biome to play either mode. Starting another campaign replaces the paused run.
 
 ## Install and play offline
 
