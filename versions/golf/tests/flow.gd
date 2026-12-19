@@ -112,7 +112,7 @@ func check_arrows() -> void:
 	check(game.hud.arrows.is_empty(),"restore joystick")
 
 func finish_briefing() -> void:
-	for i in maxi(1,game.tips.size()):
+	for i in game.tips.size() + 1:
 		if not game.briefing:
 			break
 		if not game.tips.is_empty():
@@ -326,12 +326,14 @@ func check_tutorial() -> void:
 	var local: Vector2 = game.board.to_local(marker) - Vector2(stone)
 	check(local.distance_to(Vector2(.5,.47)) < .01,"ring centers on stone engraving above the shadow")
 	press(KEY_SPACE)
+	check(game.briefing and game.tips.is_empty() and game.session.paused,"last lesson leads to Ready")
+	press(KEY_SPACE)
 	check(not game.session.started and not game.session.paused,"Play waits for steering")
 	press(KEY_RIGHT)
 	game._process(.03)
 	check(game.session.world.tick == 1 and game.tips.is_empty(),"steering starts after Play")
 	game.restart()
-	check(game.tips.is_empty(),"retry skips seen tips")
+	check(game.briefing and game.tips.is_empty() and game.session.paused,"retry shows Ready without seen tips")
 	game.load_level(7)
 	check(game.tips == ["bridge","spikes"],"preview both hazards")
 	press(KEY_ENTER)
@@ -340,7 +342,61 @@ func check_tutorial() -> void:
 	press(KEY_ENTER)
 	check("spikes" in game.profile.values.seen_tips and not game.session.started,"keyboard dismissal")
 
+func check_ready_zoom() -> void:
+	var phone := SubViewport.new()
+	phone.size = Vector2i(390, 844)
+	root.add_child(phone)
+	var scene = Game.instantiate()
+	scene.testing = true
+	scene.profile = Profile.new(true, ConfigFile.new())
+	scene.profile.values.tutorial = false
+	phone.add_child(scene)
+	scene.set_process(false)
+	for mode in ["classic", "campaign"]:
+		scene.action(mode)
+		var overview: Transform2D = scene.board.transform
+		scene.advance_briefing()
+		check(scene.board.transform.is_equal_approx(overview), mode + " starts from overview")
+		scene._process(scene.ZOOM_TIME * .5)
+		var midway: Transform2D = scene.board.transform
+		scene._process(scene.ZOOM_TIME * .5)
+		var target: Transform2D = scene.board.transform
+		check(target.x.x > midway.x.x and midway.x.x > overview.x.x, mode + " zooms progressively")
+		check(midway.origin.is_equal_approx(overview.origin.lerp(target.origin, .5)), mode + " pans with zoom")
+		scene.refresh()
+		check(scene.board.transform.is_equal_approx(target) and not scene.session.started, mode + " settles before input")
+		scene.action("home")
+	scene.action("campaign")
+	scene.advance_briefing()
+	scene.load_level(1)
+	check(scene.briefing and scene.session.paused and scene.tips.is_empty(), "Ready with tutorial off")
+	var size := Vector2(scene.session.world.width, scene.session.world.height)
+	var bounds := Rect2(scene.board.position, size * scene.board.scale)
+	check(Rect2(Vector2.ZERO, scene.window_area.size).encloses(bounds), "entire new map visible")
+	scene.advance_briefing()
+	scene.session.steer(Vector2i.RIGHT)
+	scene._process(.04)
+	check(scene.session.world.tick == 1, "steering during zoom starts immediately")
+	for frame in 8:
+		scene._process(.04)
+		for group in scene.objective_hints.groups:
+			if group.count == 1:
+				var target: Vector2 = scene.board.transform * (Vector2(group.cell) + Vector2(.5,.5))
+				check(group.target.is_equal_approx(target), "marker follows zoom")
+	var follow: Transform2D = scene.board.transform
+	scene.refresh()
+	check(scene.board.transform.is_equal_approx(follow), "moving camera settles without a jump")
+	scene.action("home")
+	scene.profile.values.motion = false
+	scene.action("classic")
+	scene.advance_briefing()
+	var instant: Transform2D = scene.board.transform
+	scene._process(scene.ZOOM_TIME)
+	check(scene.board.transform.is_equal_approx(instant), "reduced motion skips zoom")
+	phone.free()
+
 func run():
+	check_ready_zoom()
 	var cfg := ConfigFile.new()
 	check(Profile.new(true, cfg).values.classic_follow, "Mobile Classic defaults to Follow snake")
 	cfg.set_value("player", "classic_follow", false)
@@ -482,6 +538,7 @@ func run():
 	check(game.hud.grip_offset.is_equal_approx(Vector2.LEFT*game.hud.RADIUS*.52),"reduced motion skips slide")
 	game.profile.values.motion = true
 	game.load_level(0)
+	finish_briefing()
 	press(KEY_UP,true)
 	check(not game.session.started,"keyboard repeat")
 	var view: Vector2 = game.hud.bounds * game.hud.scale
@@ -563,6 +620,7 @@ func run():
 		var trace := []
 		for i in game.levels.size():
 			check(game.index == i,"campaign order")
+			check(game.briefing and game.session.paused,"campaign level opens with preview")
 			finish_briefing()
 			var level = game.levels[i]
 			for letter in level.solution:

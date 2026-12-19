@@ -5,8 +5,8 @@ import re
 import sys
 from pathlib import Path
 
-from shapes import (SHADOW_INK, SHADOW_OPACITY, SHADOW_DROP, WALL_RADIUS, MINT, DARK,
-                    box, dot, ring, stroke, fill, move, image, oval, moss, coral)
+from shapes import (SHADOW_INK, SHADOW_OPACITY, SHADOW_DROP, MINT, DARK,
+                    box, dot, ring, stroke, fill, move, image, oval)
 from terrain import terrain, single
 
 HERE = Path(__file__).resolve().parent
@@ -26,17 +26,6 @@ def shadow_of(glyph):
     return f'<g opacity="{SHADOW_OPACITY}" transform="translate(0 {SHADOW_DROP})">{silhouette}</g>'
 
 
-def wall(base, face, light):
-    # Walls share one raised lip and stay quieter than the interactive rims.
-    return (box(3, 2, 94, 91, WALL_RADIUS, base)
-            + box(3, 2, 94, 81, WALL_RADIUS, light)
-            + box(3, 6, 94, 81, WALL_RADIUS, face))
-
-
-tile = wall("#75384b", "#c96b51", "#ffb078")
-tile += fill("M3 42 C33 56 59 23 97 35 V68 Q97 87 78 87 H22 Q3 87 3 68Z", "#b85a50")
-tile += fill("M3 64 C35 73 60 43 97 54 V68 Q97 87 78 87 H22 Q3 87 3 68Z", "#a34b4d")
-tile += stroke("M19 15 Q22 13 27 13 H43", "#ffbf89", 4)
 leaf = fill("M49 29 Q48 7 75 8 Q69 29 49 29", MINT)
 
 
@@ -123,16 +112,12 @@ slots = ("wall food key lock exit plate pressed switch latched door rock safe "
          "warning active enemy socket exit_UP exit_DOWN exit_LEFT "
          "vertical_door patrol_arrow")
 marks = dict.fromkeys(slots.split(), "")
-marks.update(wall=tile, food=fruit, patrol_arrow=patrol_arrow)
+marks.update(food=fruit, patrol_arrow=patrol_arrow)
 
 varieties = dict(banana=banana, grapes=grapes, melon=melon, berry=berry, cherries=cherries,
                  pear=pear, pineapple=pineapple, orange=orange, kiwi=kiwi)
 marks.update(varieties)
-# A cut log fills the same rounded footprint as a stone wall.
-log = wall("#603f32", "#ad744b", "#d5a06d")
-log += stroke("M29 64 Q7 30 44 21 C82 13 93 62 58 67 C29 70 26 37 49 37 Q67 37 57 52", "#875338", 6)
-marks["stump"] = log + moss
-marks["mossy_stump"] = log + '<g transform="translate(100 90) rotate(180)">' + moss + '</g>'
+marks["stump"] = marks["mossy_stump"] = ""
 
 def bramble(light, dark):
     cluster = ""
@@ -148,24 +133,14 @@ for x,y in [(33,43), (66,44), (48,64)]:
     marks["blueberries"] += dot(x-9,y-9,4,cream)
 marks["cloudberry"] = bramble("#ffb435", "#d96025")
 
-# Keep static walls quieter than charges and powered mechanisms.
-chip = wall("#24295a", "#394482", "#626cc0")
-chip += stroke("M23 35 H41 L60 54 H77", "#6876b7", 6)
-marks["chip"] = chip + dot(23, 35, 7, "#6876b7") + dot(77, 54, 7, "#6876b7")
+marks["chip"] = ""
 for name, face, edge in [("ion", "#56eeff", "#1580bc"), ("plasma", "#ff68d9", "#a32397"),
                          ("spark", "#ffe574", "#f17c35")]:
     cell = "M50 10 L83 29 V65 L50 84 L17 65 V29 Z"
     marks[name] = layered(cell, face, edge) + fill("M52 19 L75 33 V61 L50 75 L25 61 V33 Z", "#272058")
     marks[name] += fill("M56 23 L32 51 H47 L42 71 L68 42 H53 Z", face)
 
-# Branching coral on a submerged rock and a faceted sheet of ice.
-reef = wall("#14435a", "#206378", "#3891a1")
-marks["coral"] = reef + stroke(coral, "#4eada9", 9)
-iceberg = wall("#394d8b", "#6084c5", "#99c8f3")
-iceberg += fill("M5 29 L37 8 L75 11 L95 34 L54 43Z", "#8db9eb")
-iceberg += fill("M5 29 L54 43 L22 82 L5 63Z", "#739cda")
-iceberg += stroke("M20 34 L54 43 L79 37 M54 43 L39 61", "#add9fa", 5)
-marks["ice"] = iceberg
+marks["coral"] = marks["ice"] = ""
 for name, tint, base in [("guava", "#ff7884", "#be365e"), ("mango", "#ffbe52", "#d55e26"),
                          ("lime", "#b0ed61", "#5d982d")]:
     marks[name] = round_fruit(50, 54, 28, tint, base) + leaf + glint(34, 51)
@@ -179,7 +154,7 @@ biomes = {
                     grid="#80506a", walls=["wall"], fruits=["food", *varieties, "fig", "cactus"]),
     "forest": dict(background="#081e19", panel="#16372f", soft="#b2cfc0",
                    snake="#ffda78", shade="#df9344", rim="#76a86b", inset="#10352d", floor="#194436",
-                   grid="#48745a", walls=["stump"],
+                   grid="#48745a", walls=["stump", "mossy_stump"],
                    fruits=["raspberry", "blueberries", "cloudberry", "acorn", "mushroom", "plum",
                     "hazel", "apple", "fern", "honey", "blossom", "mulberry"]),
     "circuit": dict(background=DARK, panel="#1b2447", soft="#b1c3ef",
@@ -590,15 +565,16 @@ add(
 )
 
 for biome, style in biomes.items():
-    for variant in (1, 2):
-        name = f"{biome}_wall_{variant}"
+    # Preserve the original atlas slots and fill out each set with three designs.
+    walls = style["walls"]
+    walls.extend(f"{biome}_wall_{v}" for v in range(len(walls), 3))
+    for variant, name in enumerate(walls):
         marks[name] = single(biome, variant, name)
-        style["walls"].append(name)
 
 
 def wall_layer(rows, biome):
     cells = [(x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "#"]
-    return terrain(biome, cells, marks[biomes[biome]["walls"][0]])
+    return terrain(biome, cells)
 
 
 def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wall_hit=False, biome="default", disarmed=False):

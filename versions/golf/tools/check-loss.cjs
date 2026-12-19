@@ -21,6 +21,8 @@ async function run(){
     await delay(750)
     await key("Enter")
     await key("Enter")
+    await delay(180)
+    await key("Enter") // Ready
     // At 1100x800 the four Campaign controls occupy the top-right 268x42.
     const header = {x:722,y:16,width:268,height:42}
     const hover = async (x,y,clip=header)=>{
@@ -73,6 +75,8 @@ async function run(){
     await delay(300)
     await key("Enter")
     await key("Enter")
+    await delay(180)
+    await key("Enter") // Ready
     await delay(240)
     await key("ArrowRight")
     await delay(1450)
@@ -83,6 +87,8 @@ async function run(){
     await key("Enter")
     await delay(250)
     await key("Enter")
+    await delay(180)
+    await key("Enter") // Ready
     await delay(250)
     await page.touchscreen.tap(244,770)
     await key("ArrowRight")

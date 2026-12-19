@@ -168,6 +168,18 @@ func run() -> void:
 						printerr("FAIL terrain footprint ", level.title, " ", x, ",", y)
 						quit(1)
 						return
+			# Exposed edges leave room for neighboring devices. Shared edges
+			# stay solid. Ignore the translucent shadow beneath the bottom lip.
+			var cell_size := Vector2(pixels.get_size()) / Vector2(w.width, w.height)
+			for cell in w.walls:
+				for direction in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+					var offset := Vector2(direction) * Vector2(.45, .47)
+					var sample := (Vector2(cell) + Vector2(.5, .47) + offset) * cell_size
+					var solid := pixels.get_pixelv(Vector2i(sample)).a > .7
+					if solid != w.walls.has(cell + direction):
+						printerr("FAIL wall spacing ", level.title, " ", cell, " ", direction)
+						quit(1)
+						return
 		await process_frame
 		for c in level.solution:
 			w.step(Turns.decode(c))

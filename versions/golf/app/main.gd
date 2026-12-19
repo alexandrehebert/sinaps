@@ -7,6 +7,7 @@ const Framing = preload("res://presentation/framing.gd")
 const Steering = preload("res://input/steering.gd")
 const Catalog = preload("res://levels/catalog.gd")
 const CAMPAIGNS = Catalog.CAMPAIGNS
+const ZOOM_TIME := 0.32
 var campaigns := {}
 var campaign := "default"
 var biome_page_anchor := ""
@@ -32,6 +33,8 @@ var session
 var tips: Array[String] = []
 var tip_count := 0
 var briefing := false
+var zoom_elapsed := ZOOM_TIME
+var zoom_from := Transform2D.IDENTITY
 var index := 0
 var menu := ""
 var select_classic := false
@@ -133,7 +136,6 @@ func _start(definition: Dictionary, custom := false) -> void:
 	finished = false
 	meter.reset()
 	hud.result.elapsed = 0.0
-	var entering := at_home or menu == "modes"
 	at_home = false
 	window_area.show()
 	menu = ""
@@ -145,7 +147,7 @@ func _start(definition: Dictionary, custom := false) -> void:
 	hud.update_grip(hud.GRIP_TIME)
 	session.modified = custom or developer
 	prepare_tips()
-	set_briefing((entering and not session.modified) or not tips.is_empty())
+	set_briefing(not session.modified)
 	inspector.note = ""
 	inspector.rate = 2
 	if not developer and not custom:
@@ -190,6 +192,7 @@ func prepare_tips() -> void:
 	tip_count = tips.size()
 
 func set_briefing(active: bool) -> void:
+	zoom_elapsed = ZOOM_TIME
 	briefing = active
 	session.pause(active or not menu.is_empty())
 	last_view = Vector2.ZERO
@@ -203,13 +206,20 @@ func advance_briefing() -> void:
 		profile.values.seen_tips.append(tips.pop_front())
 		if not testing:
 			profile.save()
-	set_briefing(not tips.is_empty())
+		hud.hits.clear()
+		hud.queue_redraw()
+		return
+	set_briefing(false)
+	if not session.started and profile.values.motion:
+		zoom_from = board.transform
+		zoom_elapsed = 0.0
 	refresh()
 
 func _process(delta: float) -> void:
 	if at_home:
 		refresh()
 		return
+	zoom_elapsed = minf(zoom_elapsed + delta, ZOOM_TIME)
 	if steering.advance_feedback(delta):
 		hud.queue_redraw()
 	if developer and not session.paused and session.started and session.world.status == "playing":
@@ -244,6 +254,8 @@ func after_step() -> void:
 func refresh() -> void:
 	var view := get_viewport_rect().size
 	if view != last_view:
+		if last_view != Vector2.ZERO:
+			zoom_elapsed = ZOOM_TIME
 		steering.reset()
 		last_view = view
 		hud.queue_redraw()
@@ -261,6 +273,13 @@ func refresh() -> void:
 	var unit := Framing.cell_size(window_area.size, cells, hud.portrait, follow, classic)
 	board.scale = Vector2.ONE * unit
 	board.position = Framing.origin(window_area.size, cells, unit, board)
+	# Blend toward the live follow camera so steering works throughout the zoom.
+	if zoom_elapsed < ZOOM_TIME:
+		if not follow or not profile.values.motion or unit <= zoom_from.get_scale().x:
+			zoom_elapsed = ZOOM_TIME
+		else:
+			var weight := smoothstep(0.0, ZOOM_TIME, zoom_elapsed)
+			board.transform = zoom_from.interpolate_with(board.transform, weight)
 	objective_hints.sync(window_area.size)
 	inspector.transform = board.transform
 	if developer:

@@ -36,6 +36,7 @@ async function run() {
     await tap(280,700,"home/settings")
     await back("home")
     await tap(195,465,"home/run/play")
+    await tap(195,722,"home/run/play") // Acknowledge the fruit lesson.
     await tap(195,722,"home/run/play") // Confirm the board preview.
     // An OS Back swipe sends a press and possibly a drag before cancellation.
     // The idle ring must stay in place through both, even as the finger moves in.

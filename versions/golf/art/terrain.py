@@ -44,6 +44,13 @@ def groups(cells):
         yield current
 
 
+# The opaque wall spans x=9..91 and y=4..90, centered on the devices at
+# (50, 47). Allow for the three-unit highlight and eight-unit bottom lip.
+SIDE_INSET = 9
+FACE_TOP = 7
+FACE_BOTTOM = 82
+
+
 def contour(cells):
     # Shared edges run in opposite directions and cancel. Trace the remaining
     # loops with the material on the right, including any holes in the wall.
@@ -72,8 +79,8 @@ def contour(cells):
             k, vertical = c[0] - b[0], c[1] - b[1]
             if (i, j) == (k, vertical):
                 continue
-            x = b[0] * 100 - 3 * (j + vertical)
-            y = b[1] * 100 + 9 * (i + k) - 4
+            x = b[0] * 100 - SIDE_INSET * (j + vertical)
+            y = b[1] * 100 + (FACE_TOP if i + k > 0 else FACE_BOTTOM - 100)
             r = WALL_RADIUS if i * vertical - j * k > 0 else 12
             corners.append((x - i * r, y - j * r, x, y, x + k * r, y + vertical * r))
         paths += "M" + " L".join(f"{x} {y} Q{xx} {yy} {a} {b}" for x, y, xx, yy, a, b in corners[:-1]) + "Z"
@@ -96,7 +103,10 @@ def single(biome, a, ident):
     base, face, light, deep, mid, hi = colors[biome]
     g = surface(contour([(0, 0)]), ident, base, face, light)
     t = ""
-    if biome == "default":
+    if a == 0 and biome == "forest":
+        t += stroke("M29 64 Q7 30 44 21 C82 13 93 62 58 67 C29 70 26 37 49 37 Q67 37 57 52", "#875338", 6)
+        t += move(5, 4, moss)
+    elif biome == "default":
         t += fill("M0 43 C33 60 65 22 100 43 V110 H0Z", mid)
         t += fill("M0 65 C36 85 65 46 100 65 V110 H0Z", deep)
         if a == 1:
@@ -120,6 +130,9 @@ def single(biome, a, ident):
         if a == 2:
             t += fill("M69 27 Q49 26 49 10 Q67 8 69 27 M69 27 Q71 8 89 10 Q88 25 69 27", "#91bd5e")
     elif biome == "circuit":
+        if a == 0:
+            t += stroke("M23 35 H41 L60 54 H77", "#6876b7", 6)
+            t += dot(23, 35, 7, "#6876b7") + dot(77, 54, 7, "#6876b7")
         if a == 1:
             t += stroke("M21 63 V42 L37 26 H76 M44 62 L60 46 H76", hi, 6) + dot(21, 63, 7, hi) + dot(76, 26, 7, hi)
         if a == 2:
@@ -130,12 +143,18 @@ def single(biome, a, ident):
             )
     elif biome == "reef":
         t += fill("M0 67 Q24 54 50 69 T100 67 V110 H0Z", deep)
+        if a == 0:
+            t += stroke(coral, hi, 9)
         if a == 1:
             t += stroke("M27 68 Q34 34 70 39 M44 57 Q62 37 59 18 M40 48 Q26 39 32 21", hi, 7)
             t += dot(72, 39, 6, hi) + dot(59, 18, 5, hi)
         if a == 2:
             t += ring(31, 45, 12, hi, 6) + ring(58, 30, 7, hi, 5) + dot(62, 61, 6, hi) + dot(79, 52, 3, hi)
     else:
+        if a == 0:
+            t += fill("M5 29 L37 8 L75 11 L95 34 L54 43Z", "#8db9eb")
+            t += fill("M5 29 L54 43 L22 82 L5 63Z", mid)
+            t += stroke("M20 34 L54 43 L79 37 M54 43 L39 61", hi, 5)
         if a == 1:
             t += (
                 fill("M0 28 L44 15 L100 28 L63 66Z", mid)
@@ -230,7 +249,7 @@ def strand(steps, off, wave, phase):
     return curve(pts)
 
 
-def terrain(biome, cells, original_wall):
+def terrain(biome, cells):
     base, face, light, deep, mid, hi = colors[biome]
     g = ""
     for index, part in enumerate(groups(cells)):
@@ -238,7 +257,7 @@ def terrain(biome, cells, original_wall):
         if len(part) == 1:
             x, y = part[0]
             variant = (x * 7 + y * 11) % 3
-            glyph = original_wall if variant == 0 else single(biome, variant, ident)
+            glyph = single(biome, variant, ident)
             g += move(100 * x, 100 * y, glyph)
             continue
         path = contour(part)

@@ -20,7 +20,7 @@ The SVG files are design sources. The game uses the derived [marks.svg](../prese
 
 Hand-drawn shadows used different colors and shapes, and some berry clusters cast a separate shadow for each bead. [compose.py](../art/compose.py) now applies one translucent copy of the finished silhouette behind each raised glyph. New glyphs inherit this automatically. Only recessed portal lenses and the parts listed in `overlays` skip it.
 
-The [old mechanism artwork](../art/archive/before-mechanism-shadows/) omitted traps and patrols from the raised list. Pressure plates cast from the moving cap over an opaque navy socket, so their edge changed with depth and ignored the Forest floor. Keep one shadow on the stationary housing. Use the wall footprint for plates, gates and all spike phases. Rotate only the patrol arrow. Check [Borrowed Time](../art/maps/08.svg) through a full cycle, [Counterweight](../art/maps/circuit-06.svg) beside its walls and [Roots](../art/maps/forest-04.svg) beside its stumps. The lower strip should match the nearby wall on each floor and stay still as the button sinks.
+The [old mechanism artwork](../art/archive/before-mechanism-shadows/) omitted traps and patrols from the raised list. Pressure plates cast from the moving cap over an opaque navy socket, so their edge changed with depth and ignored the Forest floor. Keep one shadow on the stationary housing. Keep the device rim consistent across plates, gates and all spike phases. Rotate only the patrol arrow. Check [Borrowed Time](../art/maps/08.svg) through a full cycle, [Counterweight](../art/maps/circuit-06.svg) beside its walls and [Roots](../art/maps/forest-04.svg) beside its stumps. The lower strip should match the nearby wall on each floor and stay still as the button sinks.
 
 Edit `SHADOW_INK`, `SHADOW_OPACITY` and `SHADOW_DROP` in [shapes.py](../art/shapes.py). The drop is measured in hundredths of a cell, with seven units available below the wall. All five materials share `WALL_RADIUS`. The generated table passes the same light settings to the frame and animated snake. The snake blends the ink with the floor once to keep overlapping tail circles from darkening.
 
@@ -64,7 +64,7 @@ The closed icon previously used a single pair of vertical bars even after the ra
 
 ## Connected walls
 
-[terrain.py](../art/terrain.py) groups walls that share an edge, removes internal edges and rounds the remaining outline. A single clipping path keeps the material continuous through bends and branches. Diagonal neighbors stay separate. Each biome has three designs for isolated blocks.
+[terrain.py](../art/terrain.py) groups walls that share an edge, removes internal edges and rounds the remaining outline. A single clipping path keeps the material continuous through bends and branches. Diagonal neighbors stay separate. Each biome has three designs for isolated blocks. Use the same inset for isolated and connected walls. In a 100-unit cell the solid wall spans x=9–91 and y=4–90, leaving 12–13 units between the wall and a neighboring Circuit trap rim. The cast shadow extends another six units down.
 
 Run `python3 art/compose.py --atlas` after changing walls. It generates both the populated maps and transparent [terrain layers](../presentation/terrain/) from the same rows. Import new layers at SVG scale 0.64 with mipmaps enabled. The board loads one layer on entry using the biome, dimensions and wall locations. Uncatalogued layouts fall back to individual atlas blocks. The draw test checks the alpha at every cell center against the collision map.
 

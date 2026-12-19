@@ -11,7 +11,7 @@ var _tick := -1
 var _exit_side := {}
 var _occupied := {}
 var _view := Vector2.ZERO
-var _origin := Vector2.INF
+var _camera := Transform2D.IDENTITY
 
 # Once the head crosses a gate, releasing a plate behind it must not
 # send the player back. Cache the area connected to the exit with gates shut.
@@ -76,15 +76,15 @@ func sync(view: Vector2) -> void:
 	if _tick != w.tick:
 		_tick = w.tick
 		_select(w)
-	elif _origin == board.position and _view == view:
+	elif _camera == board.transform and _view == view:
 		return
-	_origin = board.position
+	_camera = board.transform
 	_view = view
 	var unit: float = board.scale.x
 	groups.clear()
 	var edges := {}
 	for cell in goals:
-		var target: Vector2 = _origin + (Vector2(cell) + Vector2(.5,.5))*unit
+		var target: Vector2 = _camera * (Vector2(cell) + Vector2(.5,.5))
 		var delta := target - target.clamp(Vector2.ZERO,view)
 		if delta == Vector2.ZERO:
 			continue
@@ -128,7 +128,7 @@ func _place(group: Dictionary, unit: float) -> Vector2:
 			continue
 		if groups.any(func(other): return point.distance_to(other.point) < unit):
 			continue
-		var center := (point-_origin)/unit - Vector2(.5,.5)
+		var center := (point-_camera.origin)/unit - Vector2(.5,.5)
 		var clear := true
 		for cell in _occupied:
 			if cell != group.cell and center.distance_squared_to(Vector2(cell)) < .9*.9:

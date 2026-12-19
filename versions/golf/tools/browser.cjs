@@ -38,6 +38,8 @@ async function run(){
     await key("Enter")
     await snap("opening",450)
     await key("Enter")
+    await delay(180)
+    await key("Enter") // Ready
     console.log(await page.evaluate(()=>{
       const gl=document.querySelector("canvas").getContext("webgl2")
       const info=gl.getExtension("WEBGL_debug_renderer_info")
@@ -58,6 +60,7 @@ async function run(){
     await snap("stick-release",100)
     await page.setViewportSize({width:1100,height:800})
     await key("r")
+    await key("Enter") // Ready after retry
     await key("ArrowRight")
     await delay(500)
     await key("Escape")
@@ -68,6 +71,7 @@ async function run(){
     await page.mouse.click(870,37)
     await snap("levels")
     await page.mouse.click(455,312)
+    await key("Enter") // Ready after level selection
     await delay(250)
     await key("ArrowRight")
     // Pre-buffer each turn on the preceding step, like a quick player.
@@ -123,6 +127,8 @@ async function run(){
     await page.setViewportSize({width:390,height:844})
     await snap("classic-ready-phone")
     await key("Enter")
+    await delay(180)
+    await key("Enter") // Ready
     await delay(300)
     await touch("touchStart",[{x:195,y:770}])
     await touch("touchMove",[{x:245,y:770}])

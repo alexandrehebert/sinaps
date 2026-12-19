@@ -405,7 +405,7 @@ func briefing_card() -> void:
 	while size > 10 and font.get_multiline_string_size(body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size).y > (66 if narrow else 44):
 		size -= 1
 	draw_multiline_string(font,Vector2(x,top+30+font.get_ascent(size)),body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size,-1,WHITE)
-	var more: bool = game.tips.size() > 1
+	var more: bool = not game.tips.is_empty()
 	var caption := tr("Next") if more else (tr("Resume") if run.started else tr("Play"))
 	var action := Rect2(origin.x+14,card.end.y-58,width-28,44) if narrow else Rect2(card.end.x-142,card.get_center().y-23,126,46)
 	button("advance_briefing",caption,action,true,Icons.RIGHT if more else Icons.PLAY)
