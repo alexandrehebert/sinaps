@@ -504,11 +504,13 @@ func check_home_tabs() -> void:
 	for campaign in scene.campaigns.values():
 		for level in campaign:
 			scene.profile.values.complete.append(level.title)
-	for size in [Vector2i(390,844), Vector2i(570,1168), Vector2i(740,320), Vector2i(320,568)]:
+	for size in [Vector2i(390,844), Vector2i(570,1168), Vector2i(740,320), Vector2i(970,560),
+			Vector2i(540,560), Vector2i(390,360), Vector2i(320,568)]:
 		phone.size = size
 		scene.refresh()
 		scene.action("biome/volcano")
 		await process_frame
+		check(scene.hud.hits.settings.end.y <= scene.hud.bounds.y-30, "home credit clearance")
 		if scene.hud.portrait:
 			var mascot = scene.hud.landing
 			var height: float = mascot.texture.get_height()*mascot.scale.y*.59
@@ -518,7 +520,6 @@ func check_home_tabs() -> void:
 			var classic_card: Rect2 = scene.hud.hits.classic
 			check(tabs.size.y >= 54 and tabs.end.y < campaign_card.position.y, "portrait biome selector")
 			check(classic_card.position.y-campaign_card.end.y >= 14, "portrait card spacing")
-			check(scene.hud.hits.settings.end.y <= scene.hud.bounds.y-20, "portrait footer clearance")
 		var right := 0.0
 		for id in scene.CAMPAIGNS:
 			var tab: Rect2 = scene.hud.hits.get("biome/"+id,Rect2())

@@ -51,6 +51,11 @@ jobs:
         run: |
           set -euo pipefail
           versions/golf/tools/check
+          build="$GITHUB_RUN_NUMBER"
+          if (( GITHUB_RUN_ATTEMPT > 1 )); then
+            build+=".$GITHUB_RUN_ATTEMPT"
+          fi
+          sed -i "/^\[application\]$/a config/version=\"$build\"" versions/golf/project.godot
           versions/golf/tools/web 2>&1 | tee "$RUNNER_TEMP/golf-export.log"
           if grep -E '^(SCRIPT ERROR:|ERROR:)' "$RUNNER_TEMP/golf-export.log"; then
             exit 1

@@ -90,6 +90,8 @@ On phones and desktop, [the horizon shader](presentation/horizon.gdshader) draws
 
 [Play SINAPS on GitHub Pages](https://alexandrehebert.github.io/sinaps/). The Pages workflow on `master` runs the Golf checks and exports from `versions/golf` on that branch. It publishes only `versions/golf/build/web` at the site root. Earlier releases stay in Git and are excluded from the Pages build.
 
+The Home footer shows **Golf · Build 42** for Pages workflow run 42. A rebuild of the same run adds the attempt number (for example, **42.2**). The workflow sets Godot’s application version before export. Local builds show **Golf · Dev**.
+
 The Web loader uses neutral Home colors before the player profile loads. The splash base and browser theme color come from **Application → Boot Splash → BG Color** (`#222320`). Keep the loader’s mascot and background in [the Web shell](tools/web-shell/index.html) aligned with the neutral colors in [the mascot shader](ui/brand/mascot.gdshader) and [sky shader](ui/brand/sky.gdshader). Rebuild with `tools/web` and check the handoff with `node tools/check-transition.cjs` against the local server.
 
 Golf is the development name. Players see SINAPS. The [portrait](tools/web-shell/portrait.png) supplies the installed app and Apple touch icons. The [snake mark](ui/brand/snake.svg) supplies the favicon and splash. After editing it, run `tools/golf --headless --script res://tools/icon.gd` from this folder to regenerate the splash. Run `python3 art/compose.py --atlas` for the matching biome artwork, then rebuild.

@@ -17,6 +17,7 @@ var _panel: Color
 var _fade: Tween
 var _loader
 var _reduced_motion
+var _version := str(ProjectSettings.get_setting("application/config/version", ""))
 var _idle_time := 0.0
 var _motes := Node2D.new()
 
@@ -141,12 +142,12 @@ func paint(hud) -> void:
 	var battle_height := 56.0 if compact else 68.0
 	var first_card := 74.0 if portrait else (54.0 if compact else 62.0)
 	var footer_gap := 12.0 if portrait else 4.0
+	var controls_height := first_card + 2*(card_height+gap) + battle_height + footer_gap + 42
 	var height := clampf(size.y * .53 if wide else size.y - 528, 0, 280)
 	var hero_top := (size.y-height-74)*.5 if wide else (size.y-height-474)*.5
-	var card_top := (size.y-324)*.5 if wide else minf(hero_top+height+94, size.y-368)
+	var card_top := (size.y-324)*.5 if wide else hero_top+height+94
 	if portrait:
 		# Center the complete stack. The loader receives this same final pose below.
-		var controls_height := first_card + 2*(card_height+gap) + battle_height + footer_gap + 42
 		height = minf(228,size.y*.28)
 		hero_top = (size.y-height-94-controls_height)*.5
 		card_top = hero_top+height+94
@@ -162,6 +163,12 @@ func paint(hud) -> void:
 		height = minf(size.y*.57,spread*1.72)
 		hero_top = size.y*.61 - height*.422/.59
 		card_top = size.y*.5 - 152
+		controls_height = 371 + 42
+	card_top = minf(card_top, size.y-controls_height-30)
+	var controls_end := card_top + controls_height
+	var hint: bool = not studio and not wide and not game.touch and controls_end+54 <= size.y
+	var credit_top := maxf(controls_end + (24 if hint else 0), size.y-44)
+	_credit(hud, Rect2(0,credit_top,size.x,size.y-credit_top-6))
 	# The snake fills the upper 59% of its source image.
 	var art_height := height / .59
 	visible = height > 24
@@ -208,8 +215,27 @@ func paint(hud) -> void:
 	battle_card(hud, Rect2(left,top,width,battle_height))
 	var bottom := top + battle_height + footer_gap
 	footer(hud,menu_x,bottom,width)
-	if not wide and not game.touch and bottom+66 < size.y:
+	if hint:
 		hud.label(tr("Enter to play"),Rect2(20,bottom+42,size.x-40,24),14,_soft)
+
+func _credit(hud, area: Rect2) -> void:
+	var prefix := "Developed with "
+	var build := "Dev" if _version.is_empty() else "Build " + _version
+	var suffix := " by Axoune  ·  Golf  ·  " + build
+	var font: Font = hud.font
+	var size := 13
+	var left := font.get_string_size(prefix,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
+	var right := font.get_string_size(suffix,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
+	var center := area.get_center() + Vector2((left-right)*.5,0)
+	var tint := Color(_soft,.78)
+	hud.label(prefix,Rect2(center.x-6-left,area.position.y,left,area.size.y),size,tint)
+	hud.label(suffix,Rect2(center.x+6,area.position.y,right,area.size.y),size,tint)
+	# Draw the heart independently of platform emoji fonts.
+	var red := Color("#ff6868")
+	for side in [-1,1]:
+		hud.draw_circle(center+Vector2(side*2.25,-1.5),2.85,red,true,-1,true)
+	hud.draw_colored_polygon(PackedVector2Array([center+Vector2(-4.6,0),center+Vector2(4.6,0),
+			center+Vector2(0,4.7)]),red)
 
 # Preview only. No hit target, selection outline or launch action.
 func battle_card(hud, rect: Rect2) -> void:
