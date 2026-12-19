@@ -11,10 +11,15 @@ func check_progression() -> void:
 	var profile = preload("res://app/profile.gd").new()
 	profile.values.complete = ["Awakening", "Patrol", "Synapse"]
 	profile.values.positions = {"default": 9, "forest": 1, "circuit": 2}
-	var expected := {"default":"Lock & Key", "forest":"Hollow", "circuit":"Capacitor", "reef":"Lagoon", "glacier":"Snowfall", "volcano":"Cinder Run"}
+	var expected := {"default":"Appetite", "forest":"Hollow", "circuit":"Capacitor", "reef":"Lagoon", "glacier":"Snowfall", "volcano":"Embers"}
 	for id in Catalog.CAMPAIGNS:
 		var maps := Catalog.all(id)
-		check(maps.size() == 8, id+" campaign length")
+		check(maps.size() == 12, id+" campaign length")
+		if id == "default":
+			for i in maps.size():
+				var symbols := "".join(maps[i].rows)
+				for symbol in symbols:
+					check(symbol in ".#oHEf" or (i >= 3 and symbol == "k") or (i >= 6 and symbol in "AB") or (i >= 9 and symbol in "SD"),maps[i].title+" unexpected mechanic "+symbol)
 		check(maps[profile.level_index(id,maps)].title == expected[id], id+" legacy position")
 		profile.values.positions[id] = maps.back().title
 		check(profile.level_index(id,maps) == maps.size()-1,id+" saved title")
@@ -51,7 +56,7 @@ func check_objectives(w: World) -> void:
 
 
 func check_cinder_run() -> void:
-	var w := World.new(Catalog.all("volcano")[0])
+	var w := World.new(Catalog.all("volcano")[3])
 	check(w.keys.size() == 1 and w.lanes.size() == 1 and w.boulders.size() == 1, "Cinder Run introduction")
 	check(not w.level.get("require_food", false), "Cinder Run has no fruit objective")
 	check(distance(w, w.body.front(), w.exit_cell, w.lava) == -1, "Cinder Run requires cooling lava")
@@ -75,6 +80,7 @@ func _initialize() -> void:
 		names[level.title] = level
 		if issues.is_empty():
 			replay(level, level.solution)
+			replay(level, level.solution, "", true)
 	if errors == 0:
 		replay(names.Crossroads, "R...DL.U", "Hit your body")
 		replay(names["Borrowed Time"], "R...", "Spikes")
@@ -90,9 +96,10 @@ func check(ok: bool, message: String) -> void:
 		printerr("FAIL ", message)
 
 
-func replay(level: Dictionary, route: String, expected_loss := "") -> void:
+func replay(level: Dictionary, route: String, expected_loss := "", relaxed := false) -> void:
 	check(not route.is_empty() and route[0] in Turns.LETTERS, level.title + " missing start")
 	var session := Session.new(level)
+	session.relaxed = relaxed
 	var w: World = session.world
 	var seen := {}
 	session.playback = route
@@ -124,10 +131,11 @@ func replay(level: Dictionary, route: String, expected_loss := "") -> void:
 	if not expected_loss.is_empty():
 		check(w.status == "lost" and w.reason == expected_loss and w.tick == route.length(), note)
 		return
-	print(note)
+	if not relaxed:
+		print(note)
 	check(w.tick == route.length() and w.status == "won", note)
 	check(level.get("exit_dir") == w.dir, level.title + " exit arrow must match final heading " + str(w.dir))
-	var crossings := {"Cinder Run":1, "Basalt":1, "Magma Flow":1, "Inferno":2}
+	var crossings := {"Embers":1,"Afterglow":1,"Cinder Run":1, "Basalt":1, "Magma Flow":1, "Inferno":2}
 	check(seen.get("crossed",{}).size() == crossings.get(level.title,0), note + " basalt crossings")
 	check(w.berries.is_empty(), note + " missed shrink berry")
 	for kind in ["ice","flows","timer_pads","vents"]:

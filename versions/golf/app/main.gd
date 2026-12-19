@@ -16,6 +16,7 @@ var preview := "":
 		preview = id
 		hud.apply_biome(id)
 var finished := false
+var losses := 0
 var levels: Array = []
 var profile := preload("res://app/profile.gd").new()
 var steering := Steering.new()
@@ -81,12 +82,15 @@ func cleared(id: String) -> int:
 	return count
 
 func unlocked(id: String) -> bool:
-	for key in CAMPAIGNS:
-		if key == id:
-			return true
-		if cleared(key) != campaigns[key].size():
-			break
-	return false
+	var ids := CAMPAIGNS.keys()
+	var target := ids.find(id)
+	if target < 0:
+		return false
+	var access := maxi(0,ids.find(profile.values.legacy_access))
+	for i in range(access,target):
+		if cleared(ids[i]) < campaigns[ids[i]].size():
+			return false
+	return true
 
 func next_campaign() -> String:
 	var ids := CAMPAIGNS.keys()
@@ -100,16 +104,22 @@ func _select_campaign(id: String) -> void:
 	index = profile.level_index(id, levels)
 
 func active_campaign() -> String:
-	# Old profiles saved tab previews. Only partial clears prove progress there.
+	var current: String = profile.values.active_campaign
+	if current in CAMPAIGNS and unlocked(current) and cleared(current) < campaigns[current].size():
+		return current
+	# Cleared puzzles may have moved to a still locked biome.
 	for id in CAMPAIGNS:
 		var count := cleared(id)
-		if count < campaigns[id].size():
-			return id if count > 0 or profile.values.active_campaign == id else ""
+		if unlocked(id) and count > 0 and count < campaigns[id].size():
+			return id
 	return ""
 
 func home_target() -> String:
 	if not preview.is_empty():
 		return preview
+	var active := active_campaign()
+	if not active.is_empty():
+		return active
 	for id in CAMPAIGNS:
 		if cleared(id) < campaigns[id].size():
 			return id
@@ -145,13 +155,19 @@ func _start(definition: Dictionary, custom := false) -> void:
 	if hud.result.elapsed > 0:
 		hud.motion.finish(hud)
 	hud.result.elapsed = 0.0
+	hud.result.suggest = false
 	at_home = false
 	window_area.show()
 	menu = ""
 	hud.hits.clear()
 	steering.reset()
+	if not session or session.world.level.get("title") != definition.get("title") or custom or developer:
+		losses = 0
 	session = Session.new(definition)
+	session.relaxed = profile.values.relaxed and not session.world.classic
 	session.classic_biome = campaign
+	if campaign == "default" and not session.world.classic and not custom:
+		session.campaign_rate = lerpf(.75,1.0,float(index)/(levels.size()-1))
 	hud.update_grip(hud.GRIP_TIME)
 	session.modified = custom or developer
 	prepare_tips()
@@ -221,6 +237,9 @@ func set_briefing(active: bool) -> void:
 	hud.hits.clear()
 	hud.queue_redraw()
 
+func offer_pace() -> bool:
+	return briefing and not profile.values.pace_confirmed and not session.world.classic and not session.started and not session.modified
+
 func advance_briefing() -> void:
 	if not briefing or not menu.is_empty():
 		return
@@ -231,6 +250,10 @@ func advance_briefing() -> void:
 		hud.hits.clear()
 		hud.queue_redraw()
 		return
+	if offer_pace():
+		profile.values.pace_confirmed = true
+		if not testing:
+			profile.save()
 	set_briefing(false)
 	if not session.started and motion_enabled():
 		zoom_from = board.transform
@@ -243,7 +266,8 @@ func _process(delta: float) -> void:
 		refresh()
 		return
 	zoom_elapsed = minf(zoom_elapsed + delta, ZOOM_TIME)
-	if briefing and not tips.is_empty() and menu.is_empty() and motion_enabled():
+	var swipe_demo: bool = not briefing and not session.started and profile.values.controls == "swipe" and hud.portrait
+	if (swipe_demo or (briefing and not tips.is_empty())) and menu.is_empty() and motion_enabled():
 		hud.queue_redraw()
 	if steering.advance_feedback(delta):
 		hud.queue_redraw()
@@ -259,6 +283,10 @@ func after_step() -> void:
 	hud.queue_redraw()
 	var w = session.world
 	if w.status != "playing":
+		if w.status == "lost" and not w.classic and not session.modified and not session.relaxed:
+			losses += 1
+		else:
+			losses = 0
 		steering.reset()
 		history.sync(navigation_path())
 	if developer and not testing and w.status != "playing":
@@ -467,12 +495,30 @@ func action(id: String) -> void:
 					load_level(target)
 			else:
 				restart()
+		"pace","pace_normal","pace_relaxed","relaxed_retry":
+			var relaxed: bool = not profile.values.relaxed if id == "pace" else id != "pace_normal"
+			profile.values.relaxed = relaxed
+			if id == "pace" or id == "relaxed_retry":
+				profile.values.pace_confirmed = true
+				last_view = Vector2.ZERO
+			if session and not session.world.classic:
+				session.relaxed = relaxed
+			if relaxed:
+				losses = 0
+			if not testing:
+				profile.save()
+			if id == "relaxed_retry":
+				restart()
 		"advance_briefing":
 			advance_briefing()
-		"sound","tutorial","colorblind","motion","haptics","classic_follow","arrows":
-			if id == "arrows":
+		"sound","tutorial","colorblind","motion","haptics","classic_follow","controls":
+			if id == "controls":
+				var options = profile.CONTROLS
+				profile.values.controls = options[(options.find(profile.values.controls)+1)%options.size()]
+				steering.reset()
 				last_view = Vector2.ZERO
-			profile.values[id] = not profile.values[id]
+			else:
+				profile.values[id] = not profile.values[id]
 			if id == "tutorial" and session:
 				prepare_tips()
 				if not tips.is_empty():
@@ -573,6 +619,8 @@ func _input(event: InputEvent) -> void:
 			hud.queue_redraw()
 	elif event is InputEventScreenTouch:
 		touch = true
+		if not event.pressed and not event.canceled and profile.values.controls == "swipe":
+			drag(event.index,event.position)
 		pointer(event.index, event.position, event.pressed and not event.canceled)
 	elif event is InputEventScreenDrag:
 		drag(event.index, event.position)
@@ -593,10 +641,15 @@ func pointer(id: int, point: Vector2, pressed: bool) -> void:
 		if not target.is_empty():
 			action(target)
 		elif not briefing and menu.is_empty() and session.world.status == "playing":
-			if profile.values.arrows:
+			if profile.values.controls == "arrows":
 				if hud.arrow_at(point) != Vector2i.ZERO:
 					steering.begin(id, point)
 					drag(id, point)
+			elif profile.values.controls == "swipe":
+				# Leave a narrow strip for system Back and Home gestures.
+				var pos := point / hud.scale
+				if id == Steering.MOUSE_POINTER or (pos.x >= 12 and pos.x <= hud.bounds.x-12 and pos.y <= hud.bounds.y-16):
+					steering.begin(id,point,Vector2.INF,hud.RADIUS*hud.scale.x)
 			elif id == Steering.MOUSE_POINTER or hud.can_start_stick(point):
 				steering.begin(id, point, hud.stick_center() * hud.scale, hud.RADIUS * hud.scale.x)
 
@@ -604,6 +657,10 @@ func drag(id: int, point: Vector2) -> void:
 	if steering.owner != id:
 		return
 	hud.queue_redraw()
-	var turn := steering.select_direction(hud.arrow_at(point)) if profile.values.arrows else steering.drag(id, point)
+	var turn := Vector2i.ZERO
+	match profile.values.controls:
+		"arrows": turn = steering.select_direction(hud.arrow_at(point))
+		"swipe": turn = steering.swipe(id,point)
+		_: turn = steering.drag(id,point)
 	if turn != Vector2i.ZERO:
 		session.steer(turn)

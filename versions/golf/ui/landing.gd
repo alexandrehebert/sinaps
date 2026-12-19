@@ -218,7 +218,7 @@ func mode_card(hud, rect: Rect2, classic: bool) -> void:
 	var x := rect.position.x
 	var y := rect.get_center().y - 43
 	var icon := Vector2(x+43,y+43)
-	var detail_color: Color = _ink.lerp(accent,.19) if selected else _soft
+	var detail_color: Color = _ink.lerp(accent,.12) if selected else _soft
 	Icons.draw(hud,Icons.APPLE if classic else Icons.LEVELS,icon,30,_ink if selected else accent)
 	var heading := tr("Classic") if classic else tr("Campaign")
 	var detail: String = tr("Best  %d") % game.profile.values.best_length if classic else hud.campaign_progress(game.home_target())
@@ -226,7 +226,7 @@ func mode_card(hud, rect: Rect2, classic: bool) -> void:
 	if same and game.session and game.session.world.classic == classic and game.session.started and game.session.world.status == "playing":
 		detail = tr("Resume") + "   ·   " + detail
 	var text_width := rect.size.x-135
-	var detail_size := 15
+	var detail_size := 16
 	if classic:
 		var length: int = game.session.world.body.size() if game.session and game.session.world.classic and game.session.world.status == "playing" else 3
 		var target: String = game.campaign if game.preview.is_empty() else game.preview

@@ -81,8 +81,8 @@ func check_arrows() -> void:
 	var attempt = game.session
 	game.action("settings")
 	await process_frame
-	finger(1,game.hud.hits.arrows.get_center()*game.hud.scale)
-	check(game.profile.values.arrows and attempt.paused,"select arrows while paused")
+	finger(1,game.hud.hits.controls.get_center()*game.hud.scale)
+	check(game.profile.values.controls == "arrows" and attempt.paused,"select arrows while paused")
 	for view in [Vector2(390,844),Vector2(844,390),Vector2(480,360),Vector2(1280,720)]:
 		game.hud.layout(view)
 		check(game.hud.arrows.size() == 4,"four arrows")
@@ -107,7 +107,9 @@ func check_arrows() -> void:
 	move(3,right)
 	check(attempt.turns.pending == [Vector2i.UP],"slide to turn and cancel")
 	game.action("settings")
-	game.action("arrows")
+	game.action("controls")
+	check(game.profile.values.controls == "swipe","cycle to swipe")
+	game.action("controls")
 	game.refresh()
 	check(game.hud.arrows.is_empty(),"restore joystick")
 
@@ -287,7 +289,8 @@ func check_native_back() -> void:
 	check(game.menu == "home" and not game.session,"Back from Home settings")
 
 func check_tutorial() -> void:
-	game.load_level(3)
+	var positions: Dictionary = game.profile.values.positions.duplicate()
+	game.load_level(8)
 	check(game.board.colorblind,"portal markers applied to campaign")
 	check(game.tips == ["keys","rings"],"skipping ahead introduces both mechanics")
 	press(KEY_P)
@@ -314,11 +317,12 @@ func check_tutorial() -> void:
 	await process_frame
 	finger(1,game.hud.hits.advance_briefing.get_center()*game.hud.scale)
 	check(not game.session.started and game.tips.is_empty(),"dismiss without starting")
-	game.load_level(2)
-	check(game.tips == ["current"],"skip familiar rings and introduce the current")
+	game._select_campaign("forest")
+	game.load_level(0)
+	check(game.tips == ["fruit","current"],"skip familiar rings and introduce the current")
 	finish_briefing()
-	game.load_level(6)
-	check(game.tips == ["plate","stone","timer"],"stone, plate and timer introduction")
+	game.load_level(3)
+	check(game.tips == ["plate","stone"],"stone, plate and timer introduction")
 	press(KEY_RIGHT)
 	game._process(.03)
 	check(game.session.world.tick == 0 and game.session.paused,"steering cannot start during briefing")
@@ -331,6 +335,9 @@ func check_tutorial() -> void:
 	var local: Vector2 = game.board.to_local(marker) - Vector2(stone)
 	check(local.distance_to(Vector2(.5,.43)) < .01,"ring centers on stone engraving above the shadow")
 	press(KEY_SPACE)
+	finish_briefing()
+	game._select_campaign("circuit")
+	game.load_level(3)
 	check(game.tips == ["timer"] and game.hud.lesson("timer")[0] in game.session.world.timer_pads,"clock marker")
 	press(KEY_SPACE)
 	check(game.briefing and game.tips.is_empty() and game.session.paused,"last lesson leads to Ready")
@@ -341,13 +348,151 @@ func check_tutorial() -> void:
 	check(game.session.world.tick == 1 and game.tips.is_empty(),"steering starts after Play")
 	game.restart()
 	check(game.briefing and game.tips.is_empty() and game.session.paused,"retry shows Ready without seen tips")
-	game.load_level(7)
+	game.load_level(4)
 	check(game.tips == ["bridge","spikes"],"preview both hazards")
 	press(KEY_ENTER)
 	var spike: Array = game.hud.lesson("spikes")
 	check(spike[0] in game.session.world.traps and spike[1] == game.board.ACTIVE,"show raised spikes at a real trap")
 	press(KEY_ENTER)
 	check("spikes" in game.profile.values.seen_tips and not game.session.started,"keyboard dismissal")
+	game.profile.values.positions = positions
+	game._select_campaign("default")
+
+func check_upgrade() -> void:
+	var cfg := ConfigFile.new()
+	var old: Array = []
+	for id in Profile.PREVIOUS:
+		cfg.set_value("player","complete",old.duplicate())
+		var migrated = Profile.new(true,cfg)
+		check(migrated.values.legacy_access == id,"keep access through "+id)
+		old.append_array(Profile.PREVIOUS[id])
+	cfg.set_value("player","complete",old)
+	cfg.set_value("player","best_length",42)
+	cfg.set_value("player","seen_tips",["rings","stone"])
+	var veteran = Profile.new(true,cfg)
+	check(veteran.values.complete.size() == 48 and veteran.values.legacy_access == "volcano","full legacy campaign")
+	check(veteran.values.best_length == 42 and veteran.values.seen_tips == ["rings","stone"],"Classic and tutorials preserved")
+	cfg.set_value("player","legacy_access","default")
+	check(Profile.new(true,cfg).values.legacy_access == "default","never re-infer legacy access after migration")
+	cfg = ConfigFile.new()
+	old = Profile.PREVIOUS.default + Profile.PREVIOUS.forest
+	cfg.set_value("player","complete",old)
+	cfg.set_value("player","active_campaign","circuit")
+	cfg.set_value("player","positions",{"circuit":"Relay"})
+	cfg.set_value("player","arrows",true)
+	var scene = Game.instantiate()
+	scene.testing = true
+	scene.profile = Profile.new(true,cfg)
+	root.add_child(scene)
+	check(scene.unlocked("forest") and scene.unlocked("circuit") and not scene.unlocked("reef"),"old biome access")
+	check(scene.campaign == "circuit" and scene.levels[scene.index].title == "Relay","resume migrated title")
+	check(scene.profile.values.controls == "arrows","preserve arrow controls")
+	check(scene.cleared("default")+scene.cleared("forest")+scene.cleared("circuit")==16,"credit moved puzzles once")
+	for level in scene.levels:
+		if level.title not in scene.profile.values.complete:
+			scene.profile.values.complete.append(level.title)
+	check(scene.unlocked("reef"),"advance without backtracking")
+	scene.free()
+
+func check_pace() -> void:
+	var cfg := ConfigFile.new()
+	cfg.set_value("player","relaxed",true)
+	var phone := SubViewport.new()
+	phone.size = Vector2i(1170,2532)
+	root.add_child(phone)
+	var scene = Game.instantiate()
+	scene.testing = true
+	scene.profile = Profile.new(true,cfg)
+	scene.profile.values.tutorial = false
+	phone.add_child(scene)
+	scene.set_process(false)
+	scene.action("campaign")
+	await process_frame
+	check(phone.oversampling_override == 3.0,"high density text")
+	check(is_equal_approx(scene.session.pace(),.75*.7),"saved pace scales Origins")
+	var hits: Dictionary = scene.hud.hits
+	check(not hits.has("pace_relaxed"),"saved preference skips picker")
+	scene.free()
+	scene = Game.instantiate()
+	scene.testing = true
+	scene.profile = Profile.new(true,ConfigFile.new())
+	scene.profile.values.tutorial = false
+	phone.add_child(scene)
+	scene.set_process(false)
+	scene.action("campaign")
+	await process_frame
+	hits = scene.hud.hits
+	check(hits.has("pace_relaxed") and hits.has("pace_normal"),"pick pace on first Ready")
+	scene.action("pace_relaxed")
+	check(is_equal_approx(scene.session.pace(),.75*.7),"choose Relaxed before Play")
+	if hits.has("pace_normal"):
+		scene.pointer(2,hits.pace_normal.get_center()*scene.hud.scale,true)
+	check(scene.briefing and scene.session.pace() == .75,"pace selection waits for Play")
+	scene.advance_briefing()
+	check(scene.profile.values.pace_confirmed,"Play confirms the pace")
+	scene.load_level(1)
+	await process_frame
+	check(scene.briefing and not hits.has("pace_normal") and hits.has("advance_briefing"),"next Ready skips pace")
+	scene.load_level(0)
+	scene.advance_briefing()
+	for attempt in 3:
+		scene.session.steer(Vector2i.UP)
+		for frame in 26:
+			scene._process(.08)
+		await process_frame
+		check(scene.losses == attempt+1 and hits.has("relaxed_retry") == (attempt == 2),"offer Relaxed on third loss")
+		if attempt < 2:
+			scene.action("continue")
+	scene.action("relaxed_retry")
+	check(scene.session.relaxed and scene.losses == 0 and not scene.session.started,"relaxed retry awaits steering")
+	scene.action("settings")
+	var run = scene.session
+	scene.action("pace")
+	check(scene.session == run and not run.relaxed,"settings changes active pace in place")
+	scene.action("close")
+	for attempt in 3:
+		scene.session.steer(Vector2i.UP)
+		for frame in 26:
+			scene._process(.08)
+		await process_frame
+		check(not hits.has("relaxed_retry"),"same level cannot offer twice")
+		if attempt < 2:
+			scene.action("continue")
+	for key in scene.profile.values:
+		cfg.set_value("player",key,scene.profile.values[key])
+	var saved = Profile.new(true,cfg)
+	check(saved.values.pace_confirmed and saved.values.pace_suggestions == ["Awakening"],"remember pace and suggestion across launches")
+	scene.action("pace")
+	scene.start_classic()
+	check(not scene.session.relaxed and scene.session.pace() == 1.0,"Classic keeps its own speed")
+	phone.free()
+
+func check_swipes() -> void:
+	var phone := SubViewport.new()
+	phone.size = Vector2i(390,844)
+	root.add_child(phone)
+	var scene = Game.instantiate()
+	scene.testing = true
+	scene.profile = Profile.new(true,ConfigFile.new())
+	scene.profile.values.tutorial = false
+	phone.add_child(scene)
+	scene.action("campaign")
+	scene.advance_briefing()
+	check(scene.profile.values.controls == "swipe" and scene.session.pace() == .75,"easy mobile start")
+	scene.pointer(1,Vector2(4,280),true)
+	scene.drag(1,Vector2(140,280))
+	check(scene.steering.owner == -1 and not scene.session.started,"ignore system Back swipe")
+	scene.pointer(1,Vector2(143,280),true)
+	scene.drag(2,Vector2(180,280))
+	scene.drag(1,Vector2(148,274))
+	check(not scene.session.started,"ignore other fingers and jitter")
+	scene.drag(1,Vector2(145,260))
+	scene.drag(1,Vector2(125,261))
+	check(scene.session.turns.pending == [Vector2i.UP,Vector2i.LEFT],"two short continuous swipes above midpoint")
+	scene.pointer(1,Vector2(125,261),false)
+	scene.action("pause")
+	check(scene.steering.owner == -1 and scene.session.turns.pending.is_empty(),"pause clears swipe")
+	phone.free()
 
 func check_home_tabs() -> void:
 	var phone := SubViewport.new()
@@ -511,7 +656,7 @@ func check_ready_zoom() -> void:
 		check(is_equal_approx(scene.board.clock,frozen+.05),mode+" refresh cannot double advance")
 		scene.action("home")
 	scene._select_campaign("forest")
-	scene.load_level(5)
+	scene.load_level(10)
 	scene.advance_briefing()
 	scene._process(scene.ZOOM_TIME)
 	var minimap = scene.hud.minimap
@@ -520,7 +665,7 @@ func check_ready_zoom() -> void:
 	check(minimap.visible and panel_bottom < scene.board.global_position.y,"Treetops clears minimap")
 	check(scene.board.scale.x == 50 and scene.board.global_position.y+room.y*50 <= scene.hud.area.end.y,"Treetops preserves zoom and footer")
 	scene._select_campaign("default")
-	scene.load_level(1)
+	scene.load_level(3)
 	check(scene.briefing and scene.session.paused and scene.tips.is_empty(), "Ready with tutorial off")
 	var size := Vector2(scene.session.world.width, scene.session.world.height)
 	var bounds := Rect2(scene.board.position, size * scene.board.scale)
@@ -553,7 +698,7 @@ func check_ready_zoom() -> void:
 	scene.load_level(0)
 	scene.advance_briefing()
 	scene.session.steer(Vector2i.UP)
-	for frame in 20:
+	for frame in 26:
 		scene._process(.08)
 	await process_frame
 	check(scene.session.world.status == "lost" and scene.hud.hits.has("continue"),"touch retry available")
@@ -569,6 +714,9 @@ func check_ready_zoom() -> void:
 	phone.free()
 
 func run():
+	check_upgrade()
+	check_swipes()
+	await check_pace()
 	await check_home_tabs()
 	await check_preview_back()
 	check_ready_zoom()
@@ -608,7 +756,7 @@ func run():
 	finger(1,game.hud.hits.colorblind.get_center()*game.hud.scale)
 	check(game.profile.values.colorblind,"enable portal markers from Home")
 	check(not game.hud.hits.has("retry") and game.hud.hits.has("classic_follow"),"preferences only")
-	check(game.hud.hits.has("arrows") and not game.profile.values.arrows,"Home defaults to joystick")
+	check(game.hud.hits.has("controls") and game.profile.values.controls == "joystick","Home defaults to joystick")
 
 	finger(1,game.hud.hits.tutorial.get_center()*game.hud.scale)
 	check(not game.profile.values.tutorial,"disable tutorial from Home")
@@ -742,7 +890,7 @@ func run():
 	check(game.briefing and attempt.paused,"Back keeps the attempt paused until Resume")
 	press(KEY_ENTER)
 	check(game.session == attempt and not attempt.paused,"Back preserves the same attempt")
-	for i in 34:
+	for i in 44:
 		game._process(.095)
 	check(game.session.world.status=="lost","wall loss")
 	game._process(.1)
@@ -802,7 +950,9 @@ func run():
 			check(game.session.world.status=="won","win "+level.title)
 			check(game.board.t < .26 and game.board.pending_win == motion,"begin exit step "+level.title)
 			var arrival_tick: int = game.session.world.tick
-			for f in 4:
+			for f in 6:
+				if game.board.t == 1.0:
+					break
 				var before: float = game.board.t
 				game._process(.071251)
 				check(game.board.t > before and game.board.t-before < .251,"continuous exit "+level.title)
@@ -846,7 +996,7 @@ func run():
 			check(baseline == trace,"presentation independence")
 	press(KEY_F2)
 	press(KEY_F8)
-	for i in 40:
+	for i in 48:
 		game._process(.095)
 	check(game.session.world.status=="won" and game.session.modified,"developer replay")
 	check(game.board.t == 1.0,"replay finishes the exit glide")

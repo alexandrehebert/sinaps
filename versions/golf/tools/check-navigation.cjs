@@ -46,29 +46,30 @@ async function run() {
     await tap(195,465,"home/run")
     await tap(195,722,"home/run/play") // Confirm the board preview.
     // An OS Back swipe sends a press and possibly a drag before cancellation.
-    // The idle ring must stay in place through both, even as the finger moves in.
+    // The steering instruction stays visible until a valid swipe starts play.
     const cdp = await page.context().newCDPSession(page)
     const touch = (type,touchPoints) => cdp.send("Input.dispatchTouchEvent",{type,touchPoints})
-    const ring = async () => {
+    const instruction = async () => {
       await page.waitForTimeout(200)
-      return page.screenshot({clip:{x:135,y:636,width:120,height:120}})
+      return page.screenshot({clip:{x:90,y:632,width:210,height:30}})
     }
-    const idle = await ring()
+    const idle = await instruction()
     for(const x of [4,386]) {
       await touch("touchStart",[{x,y:600}])
-      assert.ok(idle.equals(await ring()),"edge press moved the joystick")
+      assert.ok(idle.equals(await instruction()),"edge press started play")
       await touch("touchMove",[{x:140,y:600}])
-      assert.ok(idle.equals(await ring()),"edge swipe activated the joystick")
+      assert.ok(idle.equals(await instruction()),"edge swipe started play")
       await touch("touchCancel",[])
     }
-    await touch("touchStart",[{x:100,y:600}])
-    assert.ok(!idle.equals(await ring()),"lower touch should activate steering")
+    await touch("touchStart",[{x:100,y:260}])
+    await touch("touchMove",[{x:127,y:262}])
+    assert.ok(!idle.equals(await instruction()),"short swipe above the midpoint should start play")
     await touch("touchEnd",[])
-    assert.ok(idle.equals(await ring()),"release should restore the ring")
+    assert.ok(!idle.equals(await instruction()),"release should keep the snake moving")
     const length = await page.evaluate(() => history.length)
     await back("home/run")
     await tap(195,356,"home/run/settings")
-    await tap(195,535,"home/run/settings/language")
+    await tap(195,560,"home/run/settings/language")
     await back("home/run/settings")
     await back("home/run")
     await back("home")
@@ -79,7 +80,7 @@ async function run() {
     await tap(195,458,"home/run/play")
     assert.equal(await page.evaluate(() => history.length),length)
     await back("home/run")
-    await tap(28,306,"home/run/levels")
+    await tap(344,306,"home/run/levels")
     await back("home/run")
     await tap(120,407,"home")
     await page.goBack()

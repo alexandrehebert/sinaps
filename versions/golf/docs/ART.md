@@ -1,6 +1,6 @@
 # Golf artwork
 
-The original design brief lives in [BRIEF.md](BRIEF.md). Golf uses original geometric artwork. The populated vector boards in [art/maps](../art/maps/) show the playable footprint, outer frame, starting snake and every object at its initial location. Open [Awakening](../art/maps/01.svg), [Two Places](../art/maps/forest-07.svg) or [Synapse](../art/maps/circuit-08.svg) in a browser. The [alternate crossing study](../art/portal-pair-study.svg) shows the optional C/F glyphs at Elsewhere’s two mouths.
+The original design brief lives in [BRIEF.md](BRIEF.md). Golf uses original geometric artwork. The populated vector boards in [art/maps](../art/maps/) show the playable footprint, outer frame, starting snake and every object at its initial location. Open [Awakening](../art/maps/01.svg), [Two Places](../art/maps/forest-10.svg) or [Synapse](../art/maps/circuit-12.svg) in a browser. The [alternate crossing study](../art/portal-pair-study.svg) shows the optional C/F glyphs at Elsewhere’s two mouths.
 
 ## Interface icons
 
@@ -20,7 +20,7 @@ The SVG files are design sources. The game uses the derived [marks.svg](../prese
 
 Hand-drawn shadows used different colors and shapes, and some berry clusters cast a separate shadow for each bead. [compose.py](../art/compose.py) now applies one translucent copy of the finished silhouette behind each raised glyph. New glyphs inherit this automatically. Only recessed portal lenses and the parts listed in `overlays` skip it.
 
-The [old mechanism artwork](../art/archive/before-mechanism-shadows/) omitted traps and patrols from the raised list. Pressure plates cast from the moving cap over an opaque navy socket, so their edge changed with depth and ignored the Forest floor. Keep one shadow on the stationary housing. Keep the device rim consistent across plates, gates and all spike phases. Rotate only the patrol arrow. Check [Borrowed Time](../art/maps/08.svg) through a full cycle, [Counterweight](../art/maps/circuit-06.svg) beside its walls and [Roots](../art/maps/forest-04.svg) beside its stumps. The lower strip should match the nearby wall on each floor and stay still as the button sinks.
+The [old mechanism artwork](../art/archive/before-mechanism-shadows/) omitted traps and patrols from the raised list. Pressure plates cast from the moving cap over an opaque navy socket, so their edge changed with depth and ignored the Forest floor. Keep one shadow on the stationary housing. Keep the device rim consistent across plates, gates and all spike phases. Rotate only the patrol arrow. Check [Borrowed Time](../art/maps/circuit-05.svg) through a full cycle, [Counterweight](../art/maps/circuit-10.svg) beside its walls and [Roots](../art/maps/forest-05.svg) beside its stumps. The lower strip should match the nearby wall on each floor and stay still as the button sinks.
 
 Edit `SHADOW_INK`, `SHADOW_OPACITY` and `SHADOW_DROP` in [shapes.py](../art/shapes.py). The drop is measured in hundredths of a cell, with seven units available below the wall. All five materials share `WALL_RADIUS`. The generated table passes the same light settings to the frame and animated snake. The snake blends the ink with the floor once to keep overlapping tail circles from darkening.
 
@@ -28,11 +28,11 @@ Follow the board workflow above. `tools/check` compares the atlas and runtime ta
 
 ## Pressure plates
 
-A solid lilac stone fits inside a hollow round plate. Both carry the gate’s diamond. The stone sinks into the ring during the last quarter of a push and rises during the first quarter when pushed off. The fixed rim turns mint when either a stone or the snake occupies the plate. Compare [Hold On](../art/maps/06.svg) with [Heavy Lifting after two pushes](../art/plate-loaded.svg). Keep the engraving centered at y=43 on the raised stone and y=47 in the socket. Reduced motion shows the final state immediately.
+A solid lilac stone fits inside a hollow round plate. Both carry the gate’s diamond. The stone sinks into the ring during the last quarter of a push and rises during the first quarter when pushed off. The fixed rim turns mint when either a stone or the snake occupies the plate. Compare [Hold On](../art/maps/forest-02.svg) with [Heavy Lifting after two pushes](../art/plate-loaded.svg). Keep the engraving centered at y=43 on the raised stone and y=47 in the socket. Reduced motion shows the final state immediately.
 
 ## Restyling the game
 
-Both portal pairs use a single circular frame and six vanes. A/B are cyan and C/F are orange. Each pair shares its artwork across both ends. Only the vane shapes and the dark interior material change by biome. Keep A/B and C/F in that order in the atlas table. Check both pairs together on [Treetops](../art/maps/forest-06.svg) and [Relay](../art/maps/circuit-02.svg).
+Both portal pairs use a single circular frame and six vanes. A/B are cyan and C/F are orange. Each pair shares its artwork across both ends. Only the vane shapes and the dark interior material change by biome. Keep A/B and C/F in that order in the atlas table. Check both pairs together on [Treetops](../art/maps/forest-11.svg) and [Relay](../art/maps/circuit-06.svg).
 
 Both ends begin opening 2.6 cells from the head and are fully open one cell away. Keep them open while either mouth is occupied, then ease them shut as the tail leaves. Rotate the vanes continuously in opposite directions on the paired ends, keeping them still in reduced motion. Check both directions through a full rotation and verify paired opening and release in the draw test. Watch Elsewhere through the last tail segment as well. A full-width cap used to vanish when the segment reached zero length. The cap, shading and taper should shrink together as the tail clears the entrance.
 
@@ -58,9 +58,9 @@ The atlas has four open exits. Only the inner arrow rotates so the frame shadow 
 
 ## Gate rails
 
-The renderer used horizontal rails for every gate, placing them across the vertical path in [Synapse](../art/gate-open-circuit-08.svg). A gate between left and right walls now draws vertical rails along those walls. Horizontal passages keep their top and bottom rails, as in [Heavy Lifting](../art/plate-loaded.svg). Mint and amber states share the same geometry. The draw suite replays every solution and checks that rails run parallel to travel through the gate.
+The renderer used horizontal rails for every gate, placing them across the vertical path in [Synapse](../art/gate-open-circuit-12.svg). A gate between left and right walls now draws vertical rails along those walls. Horizontal passages keep their top and bottom rails, as in [Heavy Lifting](../art/plate-loaded.svg). Mint and amber states share the same geometry. The draw suite replays every solution and checks that rails run parallel to travel through the gate.
 
-The closed icon previously used a single pair of vertical bars even after the rails followed the passage. Select the horizontal or vertical glyph using the same axis as the rails. Keep the diamond centered and the shadow beneath both tiles. Compare [Connection](../art/maps/05.svg) and [Synapse](../art/maps/circuit-08.svg) before and during opening. Their bars should line up with the emerging rails. Rails drawn behind a fully closed gate leaked mint through the translucent lower shadow. Draw them only after opening begins and check the closed edge against the neighboring wall.
+The closed icon previously used a single pair of vertical bars even after the rails followed the passage. Select the horizontal or vertical glyph using the same axis as the rails. Keep the diamond centered and the shadow beneath both tiles. Compare [Connection](../art/maps/circuit-03.svg) and [Synapse](../art/maps/circuit-12.svg) before and during opening. Their bars should line up with the emerging rails. Rails drawn behind a fully closed gate leaked mint through the translucent lower shadow. Draw them only after opening begins and check the closed edge against the neighboring wall.
 
 ## Connected walls
 
@@ -96,7 +96,7 @@ The previous shader shifted only pixels with more green than blue. Cyan studio h
 
 Check [Origins](../art/review/palette-origins.png), [Forest](../art/review/palette-forest.png) and [Circuit](../art/review/palette-circuit.png) side by side. The [Web loader](../tools/web-shell/index.html) uses the same luminance stops as the sage mascot shader before the profile is available. Compare the loading screen to the first frame on a fresh profile. Run `tools/check-home.cjs` against the Web build to check the rendered colors, including cyan leakage.
 
-Circuit uses the same wall footprint and shadow rule as the other biomes. The [previous mirrored traces](../art/archive/before-single-trace/maps/circuit-01.svg) repeated bright contacts across the board, making walls compete with pickups. Run muted traces along the connected walls, following bends and terminating at junctions. Check that all three charges stand out on [Pulse](../art/maps/circuit-01.svg) and the gate stays distinct on [Synapse](../art/maps/circuit-08.svg) at phone size. [Classic](../art/classic-circuit.svg) rotates through the same pickups. The [previous boards](../art/archive/before-circuit/) preserve the original palette.
+Circuit uses the same wall footprint and shadow rule as the other biomes. The [previous mirrored traces](../art/archive/before-single-trace/maps/circuit-01.svg) repeated bright contacts across the board, making walls compete with pickups. Run muted traces along the connected walls, following bends and terminating at junctions. Check that all three charges stand out on [Pulse](../art/maps/circuit-01.svg) and the gate stays distinct on [Synapse](../art/maps/circuit-12.svg) at phone size. [Classic](../art/classic-circuit.svg) rotates through the same pickups. The [previous boards](../art/archive/before-circuit/) preserve the original palette.
 
 In Pause, the house button returns to Home. Keep a shared middle dot separator for Sound, Reduced motion, Haptics and Language. The result overlay retains the localized Home label.
 

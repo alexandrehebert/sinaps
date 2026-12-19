@@ -10,6 +10,8 @@ var started := false
 var paused := false
 var elapsed := 0.0
 var speed := 1.0
+var campaign_rate := 1.0
+var relaxed := false
 var classic_biome := "default"
 var tape := ""
 var playback := ""
@@ -36,7 +38,8 @@ func pause(value: bool) -> void:
 
 func pace() -> float:
 	if not world.classic:
-		return World.FLOW_SPEED if world.flows.has(world.body.front()) else 1.0
+		var current := World.FLOW_SPEED if world.flows.has(world.body.front()) else 1.0
+		return campaign_rate * current * (.7 if relaxed else 1.0)
 	return Classic.pace(classic_biome, world.body.size())
 
 func advance(delta: float) -> bool:

@@ -52,6 +52,20 @@ func begin(id: int, position: Vector2, hint_center := Vector2.INF, radius := RAD
 	_threshold = DEAD_ZONE * radius / RADIUS
 	anchor = hint_center if position.distance_to(hint_center) <= radius else position
 
+# Measure each leg from the last accepted stroke, so a corner needs no lift.
+func swipe(id: int, position: Vector2) -> Vector2i:
+	if owner == -1 or owner != id:
+		return Vector2i.ZERO
+	var delta := position - _press
+	var longest := maxf(absf(delta.x),absf(delta.y))
+	if longest < _threshold * 1.4:
+		return Vector2i.ZERO
+	if absf(absf(delta.x)-absf(delta.y)) < longest*.18:
+		return Vector2i.ZERO
+	_press = position
+	var next := Vector2i(int(signf(delta.x)),0) if absf(delta.x) > absf(delta.y) else Vector2i(0,int(signf(delta.y)))
+	return select_direction(next)
+
 func drag(id: int, position: Vector2) -> Vector2i:
 	if owner == -1 or owner != id:
 		return Vector2i.ZERO

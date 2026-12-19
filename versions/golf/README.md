@@ -8,20 +8,24 @@ Open **Settings** beside the language on Home or press **P** to change sound, re
 
 New maps and manual restarts open with a full-board preview. After a loss, retry skips the preview and waits for your first direction. After any new tips, **Ready?** appears. Tap **Play** or press Enter or Space, then steer to begin. An attempt already in motion stays paused until you choose **Resume**.
 
+**Campaign pace** appears on the first Campaign Ready screen. Play confirms Normal or Relaxed. Change it anytime in Settings from Home or Pause. Relaxed runs at 70% of the current level’s speed, including moving hazards and countdowns. A third consecutive loss on the same level offers a Relaxed retry once per puzzle. The setting is saved locally. Both paces earn the same clears and unlocks. Classic retains its own speed.
+
 **Colorblind mode** in Settings adds visual cues and is off by default. On maps with two portal pairs, one dot marks the cyan pair and two dots mark the orange pair. Checkmarks show active switches, pressed plates and aligned levers. A dashed ring marks a lever target. Warning triangles appear two moves before spikes rise or vents erupt. Stripes outline rockfall lanes. Filled dots on pulsing emitters mean the beam is on, hollow dots mean it is off. Timed gates and their clocks show the final two moves in bold.
 
 **Tutorial** is on by default. Each unfamiliar mechanic gets its own card and a pointer on the full map. Select **Next** to continue through the tips to **Ready?**. The game remembers each tip you acknowledge on this device. Disable tips in **Home → Settings** or **Pause → Settings** to keep just the start preview.
 
 Use the gamepad button in Pause or press **M** to switch games. The picker pauses the current attempt. Choosing the current mode resumes play. Switching starts a fresh attempt and remembers your choice on this device.
 
-- **Origins** has a peach snake and eight sunset puzzles with layered sandstone walls. Step on the stopwatch to open a timed gate. The number on the open gate counts moves, including the last move into the gate. Revisit the stopwatch to restart it. Clear all eight in any order to unlock Forest.
-- **Forest** has a golden snake, berries and mossy stumps. Pink minus berries remove up to two tail segments, leaving at least two. Clear its eight puzzles to unlock Circuit.
-- **Circuit** has an electric mint snake, blue light, etched walls and eight puzzles. Collect the hexagonal charges to grow. Switches cut power to electric barriers. Stones block the beam. Pulsing beams alternate four moves on and four off. Keep your tail clear. Clear Circuit to unlock Reef.
-- **Reef** pairs a pink snake with branching coral walls. Turquoise currents carry snakes and stones along the arrows at 1.5× speed. Normal speed returns on leaving the current. Solve all eight puzzles to unlock Glacier.
-- **Glacier** has eight ice mazes with a frost-blue snake, berries and faceted walls. On ice, keep sliding straight and queue a turn for the first dry tile. Pushed stones slide to the first free tile beyond the ice or stop against an obstacle. Clear Glacier to unlock Volcano.
-- **Volcano** adds eight puzzles from Cinder Run to Inferno. Push a purple stone into lava to turn one tile into a permanent basalt crossing for that attempt. You can cross it in any direction. Leave enough stones for pressure plates. Avoid the remaining lava, cross the red lanes behind rolling boulders, and move your whole body off the vents before the dots run out. Vents erupt for two moves every eight moves. Push the gold lever from the side to swing it a quarter turn into the target ring. All wheels and other controls must be active together to enter the gate.
+- **Origins** has a peach snake and twelve sunset puzzles. Start at 75% speed and reach full speed on the finale. Practice turns and growth, then learn keys, portals and switches in groups of three puzzles. Clear all twelve in any order to unlock Forest.
+- **Forest** has a golden snake, berries and mossy stumps. Pink minus berries remove up to two tail segments, leaving at least two. Clear its twelve puzzles to unlock Circuit.
+- **Circuit** has an electric mint snake, blue light, etched walls and twelve puzzles. Collect the hexagonal charges to grow. Step on a stopwatch to start a timed gate. Switches cut power to electric barriers. Stones block the beam. Pulsing beams alternate four moves on and four off. Keep your tail clear. Clear Circuit to unlock Reef.
+- **Reef** pairs a pink snake with branching coral walls. Turquoise currents carry snakes and stones along the arrows at 1.5× speed. Normal speed returns on leaving the current. Solve all twelve puzzles to unlock Glacier.
+- **Glacier** has twelve ice mazes with a frost-blue snake, berries and faceted walls. On ice, keep sliding straight and queue a turn for the first dry tile. Pushed stones slide to the first free tile beyond the ice or stop against an obstacle. Clear Glacier to unlock Volcano.
+- **Volcano** adds twelve puzzles from Embers to Inferno. Push a purple stone into lava to turn one tile into a permanent basalt crossing for that attempt. You can cross it in any direction. Leave enough stones for pressure plates. Avoid the remaining lava, cross the red lanes behind rolling boulders, and move your whole body off the vents before the dots run out. Vents erupt for two moves every eight moves. Push the gold lever from the side to swing it a quarter turn into the target ring. All wheels and other controls must be active together to enter the gate.
 - **Battle** is coming soon. The disabled Home card previews online and offline multiplayer.
 - **Classic** challenges you to grow as long as possible. Start at 1.00× in Origins, 1.15× in Forest, 1.30× in Circuit, 1.45× in Reef 1.60× in Glacier or 1.75× in Volcano. Each pickup adds one segment and 0.02× speed until length 33. Home shows the speed you’ll play at. Watch your length, best length and speed. Avoid the edges and your body. Filling all 120 cells wins. To change the speed, snake, fruit and colors mid-run, use **Pause → Home**, select an unlocked biome and resume Classic. Your length, position and best score carry over.
+
+Existing saves keep their unlocked biomes and all clears by puzzle name. Hold On and Heavy Lifting now count toward Forest. Connection and Borrowed Time count toward Circuit. If the last puzzle moved, the original biome opens its first unfinished puzzle.
 
 Each campaign remembers its own last puzzle and cleared levels. Choose an unlocked biome to play either mode. Starting another campaign replaces the paused run.
 
@@ -54,9 +58,11 @@ For a browser build, install matching Web export templates and run `versions/gol
 
 Steering follows the same four physical keys across layouts. The game reads their labels from your keyboard independently of the interface language. If the browser cannot report them, the hint starts with WASD and updates as you press steering keys. Arrows always work.
 
-Choose **Controls** in Home or Pause → Settings to switch between **Joystick** (default) and **Arrows**. The choice is saved on this device for both modes. Tap or click an arrow to steer, or slide between arrows without lifting.
+Choose **Controls** in Home or Pause → Settings to cycle through **Swipe** (touch default), **Joystick** and **Arrows**. The choice is saved on this device for both modes. Tap or click an arrow to steer, or slide between arrows without lifting.
 
-Start a touch away from the side and bottom edges to leave room for phone gestures. Once the joystick is active, you can drag anywhere. Mouse drags can still start anywhere outside the buttons. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
+In Swipe mode, use short strokes anywhere on the playfield, including the top half. Two turns can be queued without lifting. Start just inside the edges to avoid system gestures.
+
+In Joystick mode, start a touch away from the side and bottom edges to leave room for phone gestures. Once the joystick is active, you can drag anywhere. Mouse drags can still start anywhere outside the buttons. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
 
 When the camera follows the snake and part of the board is offscreen, a minimap appears in the upper-right corner of the playfield. It fades as your head approaches. The white frame tracks the visible area. The white dot marks your head. Colored dots show current goals.
 

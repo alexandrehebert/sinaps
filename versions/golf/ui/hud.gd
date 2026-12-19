@@ -100,23 +100,31 @@ func update_fonts() -> void:
 func studio() -> bool:
 	return bounds.x >= 970 and bounds.y >= 560 and bounds.x >= bounds.y * 1.25
 
+func portrait_footer() -> int:
+	return 142 if game.profile.values.controls == "swipe" else 196
+
 func layout(view: Vector2) -> Rect2:
 	var zoom := clampf(minf(view.x / 390, view.y / 360), .35, maxf(1, minf(view.y/840, view.x/840)))
 	portrait = view.y > view.x * 1.32
 	if portrait:
 		zoom = minf(view.x / 390, view.y / 760)
 	scale = Vector2.ONE * zoom
+	# Rasterize glyphs at display resolution before the HUD transform scales them.
+	# Whole-number buckets avoid rebuilding the font cache on every resize.
+	get_viewport().oversampling_override = clampf(ceilf(zoom),1.0,4.0)
 	bounds = view / zoom
 	compact = bounds.y < 540
 	var top := 58 if compact else 78
-	var bottom := 56 if compact else (196 if portrait else 96)
+	var bottom := 56 if compact else (portrait_footer() if portrait else 96)
 	if game.briefing:
 		bottom = 194 if bounds.x < 620 else (100 if compact else 132)
+		if game.offer_pace() and bounds.x < 620:
+			bottom = 220
 	var inset := 0 if portrait else 16
 	area = Rect2(inset,top,bounds.x-2*inset,bounds.y-top-bottom)
 	arrows.clear()
 	arrow_footer = 0
-	if game.profile.values.arrows and not game.briefing:
+	if game.profile.values.controls == "arrows" and not game.briefing:
 		layout_arrows()
 	return Rect2(area.position*zoom, area.size*zoom)
 
@@ -177,11 +185,14 @@ func fit_label(value: String, width: float, size: int, heavy := false) -> int:
 		size -= 1
 	return size
 
+func snap_text(point: Vector2) -> Vector2:
+	return (point * scale).round() / scale
+
 func label(value: String, rect: Rect2, size: int, color := WHITE, heavy := false, align := HORIZONTAL_ALIGNMENT_CENTER) -> void:
 	var f: Font = bold if heavy else font
 	size = fit_label(value,rect.size.x,size,heavy)
 	var y := rect.get_center().y + (f.get_ascent(size)-f.get_descent(size))*.5
-	draw_string(f,Vector2(rect.position.x,y).round(),value,align,rect.size.x,size,color)
+	draw_string(f,snap_text(Vector2(rect.position.x,y)),value,align,rect.size.x,size,color)
 
 const ACTION_ICONS := {
 	"pause": Icons.PAUSE, "levels": Icons.LEVELS, "home": Icons.HOME,
@@ -305,15 +316,13 @@ func _paint() -> void:
 	if game.briefing:
 		briefing_card()
 		return
-	var foot := bounds.y - (196 if portrait else (50 if compact else 78))
+	var foot := bounds.y - (portrait_footer() if portrait else (50 if compact else 78))
 	foot -= arrow_footer
 	var line := Rect2(left,foot,span,42)
 	if game.developer:
 		game.inspector.details(self, line, run)
 	else:
-		var instruction := tr("Drag in the lower half to steer") if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
-		if game.profile.values.arrows and game.touch:
-			instruction = tr("Tap arrows to steer")
+		var instruction := steering_hint()
 		if w.classic:
 			if compact and run.started:
 				instruction = tr("Length %d") % w.body.size() + "    /    " + pace_label(run)
@@ -338,12 +347,28 @@ func _paint() -> void:
 			elif game.touch or portrait:
 				help = tr("Keep moving until you reach the exit")
 				if run.started:
-					help = tr("Tap arrows to steer") if game.profile.values.arrows else tr("Drag in the lower half to steer")
-			label(help,Rect2(left,foot+36,span,21),13,soft)
-	if game.profile.values.arrows:
+					help = touch_hint()
+			label(help,Rect2(left,foot+36,span,21),14,soft)
+	if game.profile.values.controls == "arrows":
 		draw_arrows()
-	else:
+	elif game.profile.values.controls == "joystick":
 		draw_stick()
+	elif not run.started and portrait:
+		var phase := fmod(float(game.board.clock),Motion.POINTER)/Motion.POINTER if game.motion_enabled() else .4
+		var center := Vector2(bounds.x*.5,foot+98)
+		var opacity := smoothstep(.0,.1,phase)*(1.0-smoothstep(.78,.97,phase))
+		draw_line(center-Vector2(36,0),center+Vector2(36,0),Color(soft,.45),4,true)
+		draw_circle(center+Vector2(lerpf(-36,28,smoothstep(.1,.75,phase)),0),10,Color(accent_color,opacity),true,-1,true)
+		chevron(center+Vector2(45,0),Vector2.RIGHT,accent_color)
+
+func touch_hint() -> String:
+	match game.profile.values.controls:
+		"swipe": return tr("Swipe anywhere to steer")
+		"arrows": return tr("Tap arrows to steer")
+		_: return tr("Drag in the lower half to steer")
+
+func steering_hint() -> String:
+	return touch_hint() if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
 
 # Resolve the icon and the highlighted cell together so random fruit and
 # biome-specific rings match the artwork currently on the board.
@@ -432,18 +457,31 @@ func point_to(cell: Vector2i, id: String, tint: Color) -> void:
 	var base := tip + dir*13
 	draw_colored_polygon(PackedVector2Array([tip,base+Vector2.LEFT*9,base+Vector2.RIGHT*9]),tint)
 
+func pace_picker(rect: Rect2) -> void:
+	var caption := tr("Pace")
+	var space := minf(rect.size.x*.32,bold.get_string_size(caption,HORIZONTAL_ALIGNMENT_LEFT,-1,15).x+18)
+	label(caption,Rect2(rect.position,Vector2(space-8,rect.size.y)),15,soft,true,HORIZONTAL_ALIGNMENT_LEFT)
+	var track := Rect2(rect.position+Vector2(space,0),Vector2(rect.size.x-space,rect.size.y))
+	box(track,ink,14)
+	for i in 2:
+		var active: bool = game.profile.values.relaxed == (i == 0)
+		var segment := Rect2(track.position+Vector2(i*track.size.x*.5,0),Vector2(track.size.x*.5,track.size.y))
+		hits["pace_relaxed" if i == 0 else "pace_normal"] = segment
+		if active or segment.has_point(hover):
+			box(segment.grow(-3),Color(accent_color,.22) if active else Color(WHITE,.07),11)
+		label(tr("Relaxed") if i == 0 else tr("Normal"),segment.grow(-5),15,accent_color if active else soft,active)
+
 func briefing_card() -> void:
 	var run = game.session
 	var b = game.board
 	var w = run.world
 	var narrow := bounds.x < 620
 	var width := minf(bounds.x-28,680)
-	var height := 170 if narrow else (88 if compact else 106)
+	var picker: bool = game.offer_pace() and game.tips.is_empty()
+	var height := (196 if picker else 170) if narrow else (88 if compact else 106)
 	var card := Rect2((bounds.x-width)*.5,area.end.y+(bounds.y-area.end.y-height)*.5,width,height)
 	var title := tr("Paused") if run.started else tr("Ready?")
-	var body := tr("Drag in the lower half to steer") if game.touch else tr("Arrow keys or %s to steer") % game.keyboard.label()
-	if game.touch and game.profile.values.arrows:
-		body = tr("Tap arrows to steer")
+	var body := tr("Relaxed runs at 70% speed.") if picker else steering_hint()
 	if w.classic:
 		body = tr("Collect charges to grow") if w.classic and game.campaign == "circuit" else tr(w.level.hint)
 	var tint := accent_color
@@ -478,6 +516,8 @@ func briefing_card() -> void:
 		Icons.draw(self,Icons.PLAY,icon.get_center(),30,tint)
 	var x := origin.x+84
 	var text_width := width-(100 if narrow else 246)
+	if picker and not narrow:
+		text_width -= 226
 	var top: float = origin.y + (12 if narrow else (height-72)*.5)
 	var count: int = game.tip_count
 	var pages: bool = count > 1 and not game.tips.is_empty()
@@ -485,9 +525,14 @@ func briefing_card() -> void:
 	if pages:
 		label("%d / %d" % [count-game.tips.size()+1,count],Rect2(x+text_width-48,top,48,26),13,soft,true)
 	var size := 15
-	while size > 10 and font.get_multiline_string_size(body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size).y > (66 if narrow else 44):
+	while size > 10 and font.get_multiline_string_size(body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size).y > ((42 if picker else 66) if narrow else 44):
 		size -= 1
-	draw_multiline_string(font,Vector2(x,top+30+font.get_ascent(size)),body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size,-1,WHITE)
+	draw_multiline_string(font,snap_text(Vector2(x,top+30+font.get_ascent(size))),body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size,-1,WHITE)
+	if picker:
+		if narrow:
+			pace_picker(Rect2(origin.x+14,origin.y+84,width-28,44))
+		else:
+			pace_picker(Rect2(card.end.x-370,card.get_center().y-22,214,44))
 	var more: bool = not game.tips.is_empty()
 	var caption := tr("Next") if more else (tr("Resume") if run.started else tr("Play"))
 	var action := Rect2(origin.x+14,card.end.y-58,width-28,44) if narrow else Rect2(card.end.x-142,card.get_center().y-23,126,46)
@@ -535,7 +580,7 @@ func header(left: float, span: float, y: float, run) -> void:
 		var detail := 15
 		while detail > 10 and font.get_multiline_string_size(hint,HORIZONTAL_ALIGNMENT_LEFT,width,detail).y > 36:
 			detail -= 1
-		draw_multiline_string(font,Vector2(left,top+26+font.get_ascent(detail)).round(),hint,HORIZONTAL_ALIGNMENT_LEFT,width,detail,-1,soft)
+		draw_multiline_string(font,snap_text(Vector2(left,top+26+font.get_ascent(detail))),hint,HORIZONTAL_ALIGNMENT_LEFT,width,detail,-1,soft)
 
 func modes(mid: float) -> void:
 	var top := (bounds.y - 310)*.5
@@ -677,6 +722,9 @@ func settings(mid: float) -> void:
 	var toggles := {"sound":tr("Sound"), "motion":tr("Reduced motion"), "haptics":tr("Haptics"),
 		"tutorial":tr("Tutorial"), "colorblind":tr("Colorblind mode")}
 	var rows := toggles.size() + (6 if game.at_home else (5 if game.session.world.classic else 4))
+	var show_pace: bool = game.at_home or not game.session.world.classic
+	if show_pace:
+		rows += 1
 	var step := minf(51,bounds.y/(rows+.3))
 	var y := (bounds.y-step*rows)*.5
 	var width := minf(bounds.x-48,MENU_WIDTH)
@@ -688,8 +736,11 @@ func settings(mid: float) -> void:
 	for key in toggles:
 		preference(key,toggles[key],Rect2(x,y,width,height))
 		y += step
-	var controls := tr("Arrows") if game.profile.values.arrows else tr("Joystick")
-	preference("arrows",tr("Controls"),Rect2(x,y,width,height),controls)
+	if show_pace:
+		preference("pace",tr("Campaign pace"),Rect2(x,y,width,height),tr("Relaxed") if game.profile.values.relaxed else tr("Normal"))
+		y += step
+	var controls: String = {"arrows":tr("Arrows"),"joystick":tr("Joystick"),"swipe":tr("Swipe")}[game.profile.values.controls]
+	preference("controls",tr("Controls"),Rect2(x,y,width,height),controls)
 	y += step
 	preference("language",tr("Language"),Rect2(x,y,width,height),Languages.NAMES[game.language])
 	y += step

@@ -23,6 +23,44 @@ const DATA = [
 		"solution": "R....U.R.U"
 	},
 	{
+		"title": "Appetite",
+		"hint": "Eat all three fruits, then reach the exit.",
+		"rows": [
+			".............",
+			".............",
+			".ooH.f.f.....",
+			".............",
+			".........##..",
+			"....###......",
+			"...E...f.....",
+			".............",
+			"............."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.LEFT,
+		"solution": "R...D...L..."
+	},
+	{
+		"title": "Orchard",
+		"hint": "Eat all three fruits, then reach the exit.",
+		"rows": [
+			".............",
+			".............",
+			"...f..f...#..",
+			"..........#..",
+			"....####.....",
+			".............",
+			".ooH....f..E.",
+			"#............",
+			"............."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "U...R....D...R.."
+	},
+	{
 		"title": "Lock & Key",
 		"hint": "Find the key to unlock the exit.",
 		"rows": [
@@ -41,12 +79,48 @@ const DATA = [
 		"solution": "U...R.D..R....U.."
 	},
 	{
+		"title": "Detour",
+		"hint": "Find the key to unlock the exit.",
+		"rows": [
+			".......#.....",
+			".............",
+			"..k......#...",
+			"....#...#....",
+			"....#...#....",
+			"....##..#....",
+			".ooH......E..",
+			".............",
+			"............."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R...U...L....UR.......D...."
+	},
+	{
+		"title": "Cache",
+		"hint": "Find the key to unlock the exit.",
+		"rows": [
+			".............",
+			".....#...#...",
+			".......k.#.E.",
+			".....#...#...",
+			".....#...#...",
+			".....#...#...",
+			".ooH.#.......",
+			".............",
+			"............."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "U...R...D....R...U...."
+	},
+	{
 		"title": "Elsewhere",
 		"hint": "Enter a ring. Keep your heading.",
 		"rows": [
 			"......#......",
 			"......#......",
-			"..##..#.B.>..",
+			"..##..#.B....",
 			"......#......",
 			"......####...",
 			"......#......",
@@ -57,6 +131,24 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.DOWN,
 		"solution": "R....D..."
+	},
+	{
+		"title": "Shortcut",
+		"hint": "Enter a ring. Keep your heading.",
+		"rows": [
+			"......#......",
+			"......#B....#",
+			"...A..#......",
+			"......#.##...",
+			"......#.....#",
+			"......#....E#",
+			".ooH..#......",
+			"......#......",
+			"......#......"
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "U...R..D...R"
 	},
 	{
 		"title": "Crossroads",
@@ -77,78 +169,58 @@ const DATA = [
 		"solution": "R...D.L.U....."
 	},
 	{
-		"title": "Connection",
-		"hint": "Open the gate before time runs out.",
-		"rows": [
-			".......#.....",
-			".......#.....",
-			"..S.~t.#..E..",
-			".......#.....",
-			"...##..D.....",
-			".......#.....",
-			".ooH...#..#..",
-			".......#.....",
-			".......#....."
-		],
-		"timer_moves": 6,
-		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.UP,
-		"solution": "ULU..R..D.R....U."
-	},
-	{
-		"title": "Hold On",
-		"hint": "Hold the plate with your tail.",
+		"title": "Contact",
+		"hint": "Hit the switch. The gate stays open.",
 		"rows": [
 			"........#....",
-			"..#.....#....",
-			"..#.....#..E.",
-			".....##.#....",
-			"....P...D....",
-			".....##.#....",
-			"oooH....#....",
+			"........#....",
+			"........#....",
+			"....#...D..E.",
+			"....#...#....",
+			"....#...###..",
+			".ooH..S.#....",
 			"........#....",
 			"........#...."
 		],
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.UP,
-		"solution": "U.R.......U."
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R..U..R...."
 	},
 	{
-		"title": "Heavy Lifting",
-		"hint": "Leave the stone on the plate.",
+		"title": "Latch",
+		"hint": "Power the gate and collect the key.",
 		"rows": [
 			".........#...",
 			".........#...",
-			".......>.D...",
-			"..##.t...#...",
-			".ooHb.P#.#...",
-			"..##...#.#...",
-			".........#.E.",
+			"...S.....#.E.",
+			".........#...",
+			".....##..#...",
+			".......k.D...",
+			".ooH.....#.#.",
 			".........#...",
 			".........#..."
 		],
-		"timer_moves": 7,
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.DOWN,
-		"solution": "R.U.R.....D..."
+		"exit_dir": Vector2i.UP,
+		"solution": "U...R...D..R...U.."
 	},
 	{
-		"title": "Borrowed Time",
-		"hint": "Mind your tail as the spikes rise.",
+		"title": "Departure",
+		"hint": "Power the gate and collect the key.",
 		"rows": [
-			".......#.....",
-			".......#.....",
-			"..##...#.....",
-			".......#.....",
-			".ooH...T.~.E.",
-			".......#.....",
-			"..##...#.....",
-			".......#.....",
-			".......#....."
+			"......#....#.",
+			"......#.B..#.",
+			"....#A#....#E",
+			"....#.#..#.#.",
+			"......#....#.",
+			"......#...kD.",
+			"ooH..S#....#.",
+			"......#....#.",
+			"......#....#."
 		],
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.RIGHT,
-		"solution": "UR..DR...."
+		"exit_dir": Vector2i.UP,
+		"solution": "R..U...R.D...R.U.."
 	},
 	{
 		"title": "Clearing",
@@ -169,6 +241,83 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
 		"solution": "R.U...R...D...R..U.",
+	},
+	{
+		"title": "Hold On",
+		"biome": "forest",
+		"hint": "Hold the plate with your tail.",
+		"rows": [
+			"........#....",
+			"..#.....#....",
+			"..#.....#..E.",
+			".....##.#....",
+			"....P...D....",
+			".....##.#....",
+			"oooH....#....",
+			"........#....",
+			"........#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "U.R.......U."
+	},
+	{
+		"title": "Anchor",
+		"biome": "forest",
+		"hint": "Hold the plate with your tail.",
+		"rows": [
+			".............",
+			"..........E..",
+			"#######D#####",
+			"....##...##..",
+			".............",
+			".......P.....",
+			".ooH.........",
+			".............",
+			"............."
+		],
+		"vertical_gate": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R...U....R.."
+	},
+	{
+		"title": "Heavy Lifting",
+		"biome": "forest",
+		"hint": "Leave the stone on the plate.",
+		"rows": [
+			".........#...",
+			".........#...",
+			".......>.D...",
+			"..##.....#...",
+			".ooHb.P#.#...",
+			"..##...#.#...",
+			".........#.E.",
+			".........#...",
+			".........#..."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R.U.R.....D..."
+	},
+	{
+		"title": "Roots",
+		"biome": "forest",
+		"hint": "Leave the stone on the plate.",
+		"rows": [
+			"........#....",
+			"..###...#....",
+			".......>D....",
+			"...##.#.#.#..",
+			"..#..-#.#.#..",
+			"..#.#...#.#..",
+			"ooH.b.P.#..E.",
+			"o.###...#....",
+			"o.......#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R..U...R.....D...",
 	},
 	{
 		"title": "Patrol",
@@ -193,6 +342,25 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
 		"solution": "URDR......"
+	},
+	{
+		"title": "Footbridge",
+		"biome": "forest",
+		"hint": "The bridge only holds once.",
+		"rows": [
+			".......#.....",
+			".......#.....",
+			".......#.....",
+			"...k...~.....",
+			".....###.....",
+			".......#.#...",
+			".ooH...#...E.",
+			".......#.....",
+			".......#....."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "U..R......D..R"
 	},
 	{
 		"title": "Hollow",
@@ -233,23 +401,25 @@ const DATA = [
 		"solution": "RU..R.D..R....D..R",
 	},
 	{
-		"title": "Roots",
+		"title": "Two Places",
+		"growth_food": true,
 		"biome": "forest",
-		"hint": "Leave the stone on the plate.",
+		"hint": "Grow to hold the plate across the gap.",
+		"fruit_start": 5,
 		"rows": [
-			"........#....",
-			"..###...#....",
-			".......>D....",
-			"...##.#.#.#..",
-			"..#..-#.#.#..",
-			"..#.#...#.#..",
-			"ooH.b.P.#..E.",
-			"o.###...#....",
-			"o.......#...."
+			"......#...#..",
+			"......#...#..",
+			"..f...#...#..",
+			"......#...#..",
+			"...P.A#B..D..",
+			"......#...#..",
+			"ooH.f.#...#E.",
+			"......#...#..",
+			"......#...#.."
 		],
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.DOWN,
-		"solution": "R..U...R.....D...",
+		"solution": "R.U...L.D.R......D."
 	},
 	{
 		"title": "Treetops",
@@ -270,27 +440,6 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.UP,
 		"solution": "RU...R.D...R.U....",
-	},
-	{
-		"title": "Two Places",
-		"growth_food": true,
-		"biome": "forest",
-		"hint": "Grow to hold the plate across the gap.",
-		"fruit_start": 5,
-		"rows": [
-			"......#...#..",
-			"......#...#..",
-			"..f...#...#..",
-			"......#...#..",
-			"...P.A#B..D..",
-			"......#...#..",
-			"ooH.f.#...#E.",
-			"......#...#..",
-			"......#...#.."
-		],
-		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.DOWN,
-		"solution": "R.U...L.D.R......D."
 	},
 	{
 		"title": "Heartwood",
@@ -329,6 +478,84 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
 		"solution": "R.U..R.D..R....",
+	},
+	{
+		"title": "Voltage",
+		"biome": "circuit",
+		"hint": "Cross the switch to turn off the beam.",
+		"rows": [
+			"........#Y...",
+			"........#....",
+			"....#.S.D....",
+			"....#...#....",
+			"....#...#....",
+			".......#...E.",
+			".ooH....#....",
+			"........#....",
+			"........#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R..U...R....D.."
+	},
+	{
+		"title": "Connection",
+		"biome": "circuit",
+		"hint": "Open the gate before time runs out.",
+		"rows": [
+			".......#.....",
+			".......#.....",
+			"..S.~t.#..E..",
+			".......#.....",
+			"...##..D.....",
+			".......#.....",
+			".ooH...#..#..",
+			".......#.....",
+			".......#....."
+		],
+		"timer_moves": 6,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "ULU..R..D.R....U."
+	},
+	{
+		"title": "Deadline",
+		"biome": "circuit",
+		"hint": "Open the gate before time runs out.",
+		"rows": [
+			".........#...",
+			".........#...",
+			".........#...",
+			".........D...",
+			"...##.t..#...",
+			".......###...",
+			".ooH.....#.E.",
+			".........#...",
+			".........#..."
+		],
+		"timer_moves": 7,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R..U..R....D.."
+	},
+	{
+		"title": "Borrowed Time",
+		"biome": "circuit",
+		"hint": "Mind your tail as the spikes rise.",
+		"rows": [
+			".......#.....",
+			".......#.....",
+			"..##...#.....",
+			".......#.....",
+			".ooH...T.~.E.",
+			".......#.....",
+			"..##...#.....",
+			".......#.....",
+			".......#....."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "UR..DR...."
 	},
 	{
 		"title": "Relay",
@@ -493,6 +720,25 @@ const DATA = [
 		"solution": "R......U.R..."
 	},
 	{
+		"title": "Riptide",
+		"biome": "reef",
+		"hint": "Currents carry you and stones at 1.5× speed along the arrows.",
+		"rows": [
+			".......#.....",
+			".......#.....",
+			".......#..kE.",
+			"....#..#.....",
+			"....#..#.....",
+			".......#.....",
+			".ooH.rrrr....",
+			".......#.....",
+			".......#....."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R......U...R"
+	},
+	{
 		"title": "Current",
 		"biome": "reef",
 		"hint": "Hit the switch. The gate stays open.",
@@ -510,6 +756,44 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
 		"solution": "U...R.....D...R.."
+	},
+	{
+		"title": "Estuary",
+		"biome": "reef",
+		"hint": "Hit the switch. The gate stays open.",
+		"rows": [
+			"........#....",
+			"........#....",
+			"...rrr.SD....",
+			"...u....#....",
+			"...u.####....",
+			"........#....",
+			".ooH....#.rE.",
+			"........#....",
+			"........#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "U...R......D...R"
+	},
+	{
+		"title": "Drifter",
+		"biome": "reef",
+		"hint": "Leave the stone on the plate.",
+		"rows": [
+			".........#...",
+			".........#...",
+			".......###...",
+			".........D...",
+			"..#......#...",
+			".........#...",
+			".ooHbrrP.#.E.",
+			".........#...",
+			".........#..."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "RU..R......D.."
 	},
 	{
 		"title": "Coral",
@@ -531,23 +815,23 @@ const DATA = [
 		"solution": "D......LU..R.DR....LUR...."
 	},
 	{
-		"title": "Atoll",
+		"title": "Whirlpool",
 		"biome": "reef",
 		"hint": "Find the key to unlock the exit.",
 		"rows": [
-			"...>.....#...",
-			".k.#.........",
-			"...A.....B...",
-			"########.####",
-			"....#..#.~..S",
-			".E..Dll#d.#..",
-			"....#.u#rrr.C",
-			"#####.u######",
-			"ooH..>F......"
+			"......#......",
+			"......#B....E",
+			"ooH..A#d..u..",
+			"......#d.#...",
+			"......#......",
+			"......#krr...",
+			"......#......",
+			"......#......",
+			"......#......"
 		],
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.LEFT,
-		"solution": "R...U.L...U..R.DL..U.R....D.R.D.......U......."
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R..D...R..U...R."
 	},
 	{
 		"title": "Undertow",
@@ -569,6 +853,25 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
 		"solution": "R.DLUL..U....RD....R..U.R............U..R"
+	},
+	{
+		"title": "Atoll",
+		"biome": "reef",
+		"hint": "Find the key to unlock the exit.",
+		"rows": [
+			"...>.....#...",
+			".k.#.........",
+			"...A.....B...",
+			"########.####",
+			"....#..#.~..S",
+			".E..Dll#d.#..",
+			"....#.u#rrr.C",
+			"#####.u######",
+			"ooH..>F......"
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.LEFT,
+		"solution": "R...U.L...U..R.DL..U.R....D.R.D.......U......."
 	},
 	{
 		"title": "Tidepool",
@@ -647,6 +950,25 @@ const DATA = [
 		"solution": "R......U...R."
 	},
 	{
+		"title": "Frost",
+		"biome": "glacier",
+		"hint": "You and stones slide straight. Queue a turn for the far side.",
+		"rows": [
+			".......#.....",
+			".......#.....",
+			"....iii.k....",
+			".......#..i..",
+			"...i.###..i..",
+			"...i...#.....",
+			".ooH...#...E.",
+			".......#.....",
+			".......#....."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "U...R......D...R"
+	},
+	{
 		"title": "Fissure",
 		"biome": "glacier",
 		"hint": "Hit the switch. The gate stays open.",
@@ -664,6 +986,25 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.RIGHT,
 		"solution": "U...R....D..R.."
+	},
+	{
+		"title": "Skater",
+		"biome": "glacier",
+		"hint": "Leave the stone on the plate.",
+		"rows": [
+			".........#...",
+			".........#...",
+			".ooHbiiP.#E..",
+			".........#...",
+			"..#......#...",
+			"......##.#...",
+			".........D...",
+			".........#...",
+			".........#..."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "RD...R.....U..."
 	},
 	{
 		"title": "Iceberg",
@@ -685,25 +1026,23 @@ const DATA = [
 		"solution": "R.U...R.D..RU...R...D...."
 	},
 	{
-		"title": "Drift",
+		"title": "Cold Snap",
 		"biome": "glacier",
-		"hint": "Grow to hold the plate across the gap.",
-		"fruit_start": 5,
+		"hint": "Power the gate and collect the key.",
 		"rows": [
-			"....#..#.....",
-			".S..#..#....E",
-			".##^#..###D##",
-			"..#i#..#..i..",
-			"~.#i#.C#..F..",
-			"ooH.#..######",
-			".##.#..P.A...",
-			".f.>B..#.iiif",
-			"....#..#....."
+			".........#...",
+			".........#...",
+			"....ii.S.#...",
+			"...i...i.#.E.",
+			".....#.i.#...",
+			".........#...",
+			".ooH...k.D...",
+			".........#...",
+			".........#..."
 		],
-		"growth_food": true,
 		"dir": Vector2i.RIGHT,
-		"exit_dir": Vector2i.RIGHT,
-		"solution": "RU...L..D.....R......DL...UL.U....R."
+		"exit_dir": Vector2i.UP,
+		"solution": "U...R...D...R...U.."
 	},
 	{
 		"title": "Aurora",
@@ -725,6 +1064,25 @@ const DATA = [
 		"solution": "R.U...L..U.R......D.....R.."
 	},
 	{
+		"title": "Snowbridge",
+		"biome": "glacier",
+		"hint": "The bridge only holds once.",
+		"rows": [
+			".........#...",
+			".........#...",
+			".......k.~...",
+			".........#...",
+			".......i..#..",
+			".......i.#...",
+			".ooHii...#.E.",
+			".........#...",
+			".........#..."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R...U...R...D..."
+	},
+	{
 		"title": "Crevasse",
 		"biome": "glacier",
 		"hint": "Shield fruit disables all spikes.",
@@ -742,6 +1100,27 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.LEFT,
 		"solution": "U...R.....D.L.D..R....U......L."
+	},
+	{
+		"title": "Drift",
+		"biome": "glacier",
+		"hint": "Grow to hold the plate across the gap.",
+		"fruit_start": 5,
+		"rows": [
+			"....#..#.....",
+			".S..#..#....E",
+			".##^#..###D##",
+			"..#i#..#..i..",
+			"~.#i#.C#..F..",
+			"ooH.#..######",
+			".##.#..P.A...",
+			".f.>B..#.iiif",
+			"....#..#....."
+		],
+		"growth_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "RU...L..D.....R......DL...UL.U....R."
 	},
 	{
 		"title": "Summit",
@@ -782,6 +1161,64 @@ const DATA = [
 		"solution": "RDRU....R.D......R.UL.UL.DR.U..R.U..R.DL.D.L.U.L.D..L.U..LU."
 	},
 	{
+		"title": "Embers",
+		"biome": "volcano",
+		"hint": "Push a stone into lava. That tile stays safe until you retry.",
+		"rows": [
+			".......L.....",
+			".......L.....",
+			".......L.....",
+			".......L.#.E.",
+			"...##..L.....",
+			".......L.....",
+			".ooH..bL.....",
+			".......L.....",
+			".......L....."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "R.......U.."
+	},
+	{
+		"title": "Afterglow",
+		"biome": "volcano",
+		"hint": "Find the key to unlock the exit.",
+		"rows": [
+			".......L.....",
+			".......L.....",
+			"...k..bL.....",
+			".......L.....",
+			"....##.L.....",
+			".......L.#...",
+			".ooH...L...E.",
+			".......L.....",
+			".......L....."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "U...R......D...R"
+	},
+	{
+		"title": "Rockfall",
+		"biome": "volcano",
+		"hint": "Cross behind the rolling boulder.",
+		"rows": [
+			"......O......",
+			".............",
+			"..........kE.",
+			"....##.LL....",
+			".........#...",
+			".............",
+			".ooH.........",
+			".............",
+			"............."
+		],
+		"rock_offset": 7,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R......U...R"
+	},
+	{
 		"title": "Cinder Run",
 		"biome": "volcano",
 		"hint": "Cross behind the rolling boulder.",
@@ -819,6 +1256,25 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.DOWN,
 		"solution": "DR....U..R...D..."
+	},
+	{
+		"title": "Flywheel",
+		"biome": "volcano",
+		"hint": "Turn the handle toward the target ring.",
+		"rows": [
+			"........#....",
+			"........#....",
+			"...+....D....",
+			"...@h...#....",
+			"......###....",
+			"........#....",
+			".ooH....#..E.",
+			"........#....",
+			"........#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "RU...R......D..."
 	},
 	{
 		"title": "Blowhole",

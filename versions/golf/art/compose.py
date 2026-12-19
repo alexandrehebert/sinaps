@@ -818,7 +818,7 @@ if __name__ == "__main__":
             (HERE/"open-exits"/f"{stem}.svg").write_text(compose(opened, path, False, direction, vertical_gate=vertical_gate, biome=biome,
                                                               disarmed=any("!" in row for row in rows)))
         (HERE/"maps"/f"{stem}.svg").write_text(svg)
-        if i == 1:
+        if data.lstrip().startswith('"Lock & Key"'):
             # Lock & Key, straight into the central wall on tick three.
             hit = [row.replace(".ooH..#", "...ooH#") for row in rows]
             (HERE/"wall-hit.svg").write_text(compose(hit, path, locked_exit, direction, wall_hit=True, biome=biome))
@@ -828,7 +828,7 @@ if __name__ == "__main__":
             (HERE/"plate-loaded.svg").write_text(compose(pushed, path, False, direction, vertical_gate=vertical_gate, loaded=True, biome=biome))
         if any("D" in row for row in rows):
             (HERE/f"gate-open-{stem}.svg").write_text(compose(rows, path, locked_exit, direction, vertical_gate=vertical_gate, loaded=True, biome=biome))
-        if i == 2:
+        if data.lstrip().startswith('"Elsewhere"'):
             # Show the second supported portal pair in the same crossing study.
             alternate = [line.translate(str.maketrans("AB", "CF")) for line in rows]
             (HERE/"portal-pair-study.svg").write_text(compose(alternate, path, False, direction, biome=biome))

@@ -4,6 +4,7 @@ const Motion = preload("res://presentation/motion.gd")
 const Icons = preload("res://ui/icons/icons.gd")
 const DELAY := Motion.RESULT
 var elapsed := 0.0
+var suggest := false
 
 func advance(hud, delta: float) -> void:
 	var game = hud.game
@@ -17,6 +18,14 @@ func advance(hud, delta: float) -> void:
 	if status == "won" and not game.session.world.classic and not game.board.reduced:
 		game.board.dive = smoothstep(0.0,DELAY*.92,elapsed)
 	if elapsed >= DELAY:
+		var w = game.session.world
+		if status == "lost" and not w.classic and not game.session.modified and not game.session.relaxed and game.losses == 3:
+			var seen: Array = game.profile.values.pace_suggestions
+			if w.level.title not in seen:
+				suggest = true
+				seen.append(w.level.title)
+				if not game.testing:
+					game.profile.save()
 		if game.menu.is_empty():
 			hud.motion.start(hud,"","result")
 		hud.queue_redraw()
@@ -74,13 +83,19 @@ func paint(hud) -> void:
 	var mid: float = hud.bounds.x*.5
 	var width: float = minf(hud.bounds.x-40,340)
 	var x := mid-width*.5
-	var top: float = hud.bounds.y*.5-140
-	hud.menu_surface(Rect2(x,top,width,280))
+	var extra := 28 if suggest else 0
+	var top: float = hud.bounds.y*.5-140-extra*.5
+	hud.menu_surface(Rect2(x,top,width,280+extra))
 	badge(hud,Vector2(mid,top+24),won)
 	hud.overlay_title(title,Rect2(x,top+60,width,38))
 	hud.label(detail,Rect2(x,top+100,width,26),16,hud.soft)
 	if w.classic and not won:
 		hud.label(score,Rect2(x,top+127,width,22),15,hud.WHITE,true)
+	if suggest:
+		var prompt := Rect2(x,top+132,width,46)
+		hud.hits["relaxed_retry"] = prompt
+		hud.label(hud.tr("Want to slow down? Try Relaxed"),prompt,15,hud.accent_color,true)
+		top += extra
 	var primary := Rect2(x,top+164,width,52)
 	hud.button("continue",action,primary,true)
 	if not game.touch:
