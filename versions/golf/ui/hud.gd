@@ -15,8 +15,8 @@ const DETAIL := 14
 const CONTROL_RADIUS := 14
 const SURFACE_RADIUS := 24
 const MENU_WIDTH := 400.0
-const MODAL_MARGIN := 18.0
-const MODAL_PADDING := 14.0
+const MODAL_MARGIN := 30.0
+const MODAL_PADDING := 18.0
 const ROSE := Color("#ff8c91")
 const WHITE := Color("#f6f7ed")
 const Languages = preload("res://localization/languages.gd")
@@ -516,7 +516,8 @@ func briefing_card() -> void:
 	box(card.grow(1),Color(soft,.16),SURFACE_RADIUS+1)
 	box(card,ink.lerp(panel,.65),SURFACE_RADIUS)
 	var origin := card.position
-	var icon := Rect2(origin+Vector2(14,14 if narrow else (height-56)*.5),Vector2(56,56))
+	var inset := MODAL_PADDING if narrow else 14.0
+	var icon := Rect2(origin+Vector2(inset,14 if narrow else (height-56)*.5),Vector2(56,56))
 	box(icon,ink,16)
 	if glyph >= 0:
 		if glyph in [Biomes.CURRENT,Biomes.FLOW,Biomes.EMITTER]:
@@ -528,8 +529,8 @@ func briefing_card() -> void:
 			draw_texture_rect_region(b.Marks,icon.grow(-3),b._region(glyph))
 	else:
 		Icons.draw(self,Icons.PLAY,icon.get_center(),30,tint)
-	var x := origin.x+84
-	var text_width := width-(100 if narrow else 246)
+	var x := origin.x+inset+70
+	var text_width: float = width-(70+2*inset if narrow else 246)
 	if picker and not narrow:
 		text_width -= 226
 	var top: float = origin.y + (12 if narrow else (height-72)*.5)
@@ -544,12 +545,12 @@ func briefing_card() -> void:
 	draw_multiline_string(font,snap_text(Vector2(x,top+30+font.get_ascent(size))),body,HORIZONTAL_ALIGNMENT_LEFT,text_width,size,-1,WHITE)
 	if picker:
 		if narrow:
-			pace_picker(Rect2(origin.x+14,origin.y+84,width-28,44))
+			pace_picker(Rect2(origin.x+inset,origin.y+84,width-2*inset,44))
 		else:
 			pace_picker(Rect2(card.end.x-370,card.get_center().y-22,214,44))
 	var more: bool = not game.tips.is_empty()
 	var caption := tr("Next") if more else (tr("Resume") if run.started else tr("Play"))
-	var action := Rect2(origin.x+14,card.end.y-58,width-28,44) if narrow else Rect2(card.end.x-142,card.get_center().y-23,126,46)
+	var action := Rect2(origin.x+inset,card.end.y-58,width-2*inset,44) if narrow else Rect2(card.end.x-142,card.get_center().y-23,126,46)
 	button("advance_briefing",caption,action,true,Icons.RIGHT if more else Icons.PLAY)
 
 func header(left: float, span: float, y: float, run) -> void:
@@ -853,12 +854,12 @@ func level_card(index: int, rect: Rect2) -> void:
 	var cleared: bool = level.title in game.profile.values.complete
 	var active: bool = game.index == index
 	button_face(str(index),rect,accent_color if active else Color(WHITE,.065),true)
-	var center := Vector2(rect.end.x-19,rect.get_center().y)
+	var center := Vector2(rect.end.x-16,rect.get_center().y)
 	var state := ink if active else (accent_color if cleared else soft)
 	Icons.draw(self,Icons.CHECK if cleared else Icons.CIRCLE,center,19,state)
 	var pos := rect.position
-	label("%02d" % (index+1),Rect2(pos.x+5,pos.y,27,rect.size.y),13,state,true)
-	label(tr(level.title),Rect2(pos.x+36,pos.y,rect.size.x-70,rect.size.y),BODY,ink if active else WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
+	label("%02d" % (index+1),Rect2(pos.x+3,pos.y,23,rect.size.y),13,state,true)
+	label(tr(level.title),Rect2(pos.x+29,pos.y,rect.size.x-58,rect.size.y),BODY,ink if active else WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
 
 func selector(mid: float) -> void:
 	var cols := 4 if compact and bounds.x > 570 else 2
@@ -867,7 +868,7 @@ func selector(mid: float) -> void:
 	var width := menu_width(230.0*cols,5)/cols
 	var start := (bounds.y-rows*h-116)*.5
 	menu_surface(Rect2(mid-width*cols*.5,start,width*cols,rows*h+116))
-	overlay_title(tr("Choose a level"),Rect2(mid-170,start,340,34))
+	overlay_title(tr("Choose a level"),Rect2(mid-width*cols*.5,start,width*cols,34))
 	label(tr(game.CAMPAIGNS[game.campaign]) + "   ·   " + campaign_progress(),Rect2(mid-150,start+34,300,22),14,accent_color,true)
 	for i in game.levels.size():
 		var x: float = mid-cols*width*.5+(i%cols)*width
