@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/red.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/copper.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/copper-fan.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/red-fan.tscn" id="4"]
+
+[node name="MapleBanks" type="Node2D"]
+texture_filter = 1
+
+[node name="red-0" parent="." instance=ExtResource("1")]
+position = Vector2(11, 295)
+z_index = 2
+modulate = Color(0.66,0.66,0.66,1)
+scale = Vector2(-1,1)
+
+[node name="copper-1" parent="." instance=ExtResource("2")]
+position = Vector2(14, 361)
+z_index = 2
+modulate = Color(0.92,0.92,0.92,1)
+
+[node name="copper-fan-2" parent="." instance=ExtResource("3")]
+position = Vector2(36, 427)
+z_index = 3
+modulate = Color(1.03,1.03,1.03,1)
+scale = Vector2(-1,1)
+
+[node name="copper-3" parent="." instance=ExtResource("2")]
+position = Vector2(111, 474)
+z_index = 2
+modulate = Color(0.87,0.87,0.87,1)
+
+[node name="red-4" parent="." instance=ExtResource("1")]
+position = Vector2(-15, 549)
+z_index = 2
+modulate = Color(0.77,0.77,0.77,1)
+
+[node name="red-fan-5" parent="." instance=ExtResource("4")]
+position = Vector2(-1, 669)
+z_index = 3
+scale = Vector2(-1,1)
+
+[node name="red-6" parent="." instance=ExtResource("1")]
+position = Vector2(86, 725)
+z_index = 2
+modulate = Color(0.92,0.92,0.92,1)
+scale = Vector2(-1,1)
+
+[node name="red-7" parent="." instance=ExtResource("1")]
+position = Vector2(-8, 795)
+z_index = 2
+modulate = Color(0.73,0.73,0.73,1)
+
+[node name="red-fan-8" parent="." instance=ExtResource("4")]
+position = Vector2(1117, 42)
+z_index = 3
+modulate = Color(0.94,0.94,0.94,1)
+scale = Vector2(-1,1)
+
+[node name="copper-9" parent="." instance=ExtResource("2")]
+position = Vector2(1252, 68)
+z_index = 2
+modulate = Color(0.8,0.8,0.8,1)
+scale = Vector2(-1,1)
+
+[node name="copper-fan-10" parent="." instance=ExtResource("3")]
+position = Vector2(1327, 56)
+z_index = 3
+
+[node name="red-11" parent="." instance=ExtResource("1")]
+position = Vector2(1433, 96)
+z_index = 2
+modulate = Color(0.88,0.88,0.88,1)
+scale = Vector2(-1,1)
+
+[node name="copper-fan-12" parent="." instance=ExtResource("3")]
+position = Vector2(1280, 181)
+z_index = 3
+modulate = Color(1.04,1.04,1.04,1)
+scale = Vector2(-1,1)
+
+[node name="red-fan-13" parent="." instance=ExtResource("4")]
+position = Vector2(1420, 225)
+z_index = 3
+
+[node name="red-14" parent="." instance=ExtResource("1")]
+position = Vector2(1441, 323)
+z_index = 2
+modulate = Color(0.78,0.78,0.78,1)
+scale = Vector2(-1,1)
+
+[node name="red-fan-15" parent="." instance=ExtResource("4")]
+position = Vector2(1384, 437)
+z_index = 3
+modulate = Color(0.98,0.98,0.98,1)
+
+[node name="copper-16" parent="." instance=ExtResource("2")]
+position = Vector2(1397, 516)
+z_index = 2
+modulate = Color(0.9,0.9,0.9,1)
+scale = Vector2(-1,1)
+
+[node name="copper-fan-17" parent="." instance=ExtResource("3")]
+position = Vector2(1294, 598)
+z_index = 3
+
+[node name="red-18" parent="." instance=ExtResource("1")]
+position = Vector2(1328, 667)
+z_index = 2
+modulate = Color(0.83,0.83,0.83,1)
+scale = Vector2(-1,1)
+
+[node name="red-fan-19" parent="." instance=ExtResource("4")]
+position = Vector2(1234, 694)
+z_index = 3
+modulate = Color(0.75,0.75,0.75,1)
+
+[node name="copper-fan-20" parent="." instance=ExtResource("3")]
+position = Vector2(1427, 736)
+z_index = 3
+scale = Vector2(-1,1)
+
+[node name="copper-21" parent="." instance=ExtResource("2")]
+position = Vector2(1373, 806)
+z_index = 2
+modulate = Color(0.84,0.84,0.84,1)
+
+[node name="red-fan-22" parent="." instance=ExtResource("4")]
+position = Vector2(1336, 861)
+z_index = 3
+

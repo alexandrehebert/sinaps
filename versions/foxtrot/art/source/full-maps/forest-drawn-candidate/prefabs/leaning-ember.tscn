@@ -1,0 +1,116 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/surface-root.png" id="1"]
+[ext_resource type="Texture2D" path="res://sprites/leaning-bole.png" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/claw-root.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/forked-limb.png" id="4"]
+[ext_resource type="Texture2D" path="res://sprites/ember-fork.png" id="5"]
+[ext_resource type="Texture2D" path="res://sprites/leaning-crimson.png" id="6"]
+[ext_resource type="Script" path="res://wind.gd" id="7"]
+
+[node name="leaning-ember" type="Node2D"]
+texture_filter = 1
+script = ExtResource("7")
+
+[node name="contact_0" parent="." type="Polygon2D"]
+position = Vector2(8, -56)
+z_index = -71
+polygon = PackedVector2Array(150, 0, 145, 27, 130, 53, 106, 75, 75, 92, 39, 102, 0, 106, -39, 102, -75, 92, -106, 75, -130, 53, -145, 27, -150, 0, -145, -27, -130, -53, -106, -75, -75, -92, -39, -102, 0, -106, 39, -102, 75, -92, 106, -75, 130, -53, 145, -27)
+color = Color(0.153, 0.071, 0.067, 0.03137)
+
+[node name="contact_1" parent="." type="Polygon2D"]
+position = Vector2(10, -54)
+z_index = -71
+polygon = PackedVector2Array(138, 0, 133, 26, 120, 50, 98, 71, 69, 87, 36, 97, 0, 100, -36, 97, -69, 87, -98, 71, -120, 50, -133, 26, -138, 0, -133, -26, -120, -50, -98, -71, -69, -87, -36, -97, 0, -100, 36, -97, 69, -87, 98, -71, 120, -50, 133, -26)
+color = Color(0.153, 0.071, 0.067, 0.03529)
+
+[node name="contact_2" parent="." type="Polygon2D"]
+position = Vector2(12, -52)
+z_index = -71
+polygon = PackedVector2Array(126, 0, 122, 24, 109, 47, 89, 66, 63, 81, 33, 91, 0, 94, -33, 91, -63, 81, -89, 66, -109, 47, -122, 24, -126, 0, -122, -24, -109, -47, -89, -66, -63, -81, -33, -91, 0, -94, 33, -91, 63, -81, 89, -66, 109, -47, 122, -24)
+color = Color(0.153, 0.071, 0.067, 0.03922)
+
+[node name="contact_3" parent="." type="Polygon2D"]
+position = Vector2(14, -50)
+z_index = -71
+polygon = PackedVector2Array(114, 0, 110, 23, 99, 44, 81, 62, 57, 76, 30, 85, 0, 88, -30, 85, -57, 76, -81, 62, -99, 44, -110, 23, -114, 0, -110, -23, -99, -44, -81, -62, -57, -76, -30, -85, 0, -88, 30, -85, 57, -76, 81, -62, 99, -44, 110, -23)
+color = Color(0.153, 0.071, 0.067, 0.04314)
+
+[node name="contact_4" parent="." type="Polygon2D"]
+position = Vector2(16, -48)
+z_index = -71
+polygon = PackedVector2Array(102, 0, 99, 21, 88, 41, 72, 58, 51, 71, 26, 79, 0, 82, -26, 79, -51, 71, -72, 58, -88, 41, -99, 21, -102, 0, -99, -21, -88, -41, -72, -58, -51, -71, -26, -79, 0, -82, 26, -79, 51, -71, 72, -58, 88, -41, 99, -21)
+color = Color(0.153, 0.071, 0.067, 0.04706)
+
+[node name="contact_5" parent="." type="Polygon2D"]
+position = Vector2(18, -46)
+z_index = -71
+polygon = PackedVector2Array(90, 0, 87, 20, 78, 38, 64, 54, 45, 66, 23, 73, 0, 76, -23, 73, -45, 66, -64, 54, -78, 38, -87, 20, -90, 0, -87, -20, -78, -38, -64, -54, -45, -66, -23, -73, 0, -76, 23, -73, 45, -66, 64, -54, 78, -38, 87, -20)
+color = Color(0.153, 0.071, 0.067, 0.05098)
+
+[node name="contact_6" parent="." type="Polygon2D"]
+position = Vector2(0, 0)
+z_index = -2
+polygon = PackedVector2Array(70, 0, 68, 4, 61, 8, 49, 11, 35, 14, 18, 15, 0, 16, -18, 15, -35, 14, -49, 11, -61, 8, -68, 4, -70, 0, -68, -4, -61, -8, -49, -11, -35, -14, -18, -15, 0, -16, 18, -15, 35, -14, 49, -11, 61, -8, 68, -4)
+color = Color(0.153, 0.071, 0.067, 0.33333)
+
+[node name="surface-root_7" parent="." type="Sprite2D"]
+position = Vector2(-2, -64)
+z_index = -1
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-164, -18)
+metadata/motion_owner = "fixed"
+
+[node name="leaning-bole_8" parent="." type="Sprite2D"]
+position = Vector2(0, -16)
+z_index = 2
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-62, -262)
+metadata/motion_owner = "fixed"
+
+[node name="claw-root_9" parent="." type="Sprite2D"]
+position = Vector2(0, -110)
+z_index = 0
+scale = Vector2(-1, 1)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-64, -4)
+metadata/motion_owner = "fixed"
+
+[node name="forked-limb_10" parent="." type="Sprite2D"]
+position = Vector2(82, -152)
+z_index = 1
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-16, -176)
+metadata/motion_owner = "fixed"
+
+[node name="CrownSeat_11" parent="." type="Marker2D"]
+position = Vector2(92, -248)
+z_index = 0
+
+[node name="ember-fork_0" parent="CrownSeat_11" type="Sprite2D"]
+position = Vector2(0, 0)
+z_index = 5
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-108, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="SideBough_12" parent="." type="Marker2D"]
+position = Vector2(134, -162)
+z_index = 0
+
+[node name="leaning-crimson_0" parent="SideBough_12" type="Sprite2D"]
+position = Vector2(0, 0)
+z_index = 4
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-114, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="Soil_13" parent="." type="Marker2D"]
+position = Vector2(0, 0)
+z_index = 0

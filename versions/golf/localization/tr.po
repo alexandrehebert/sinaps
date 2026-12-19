@@ -78,6 +78,9 @@ msgstr "UZUNLUK"
 msgid "BEST"
 msgstr "REKOR"
 
+msgid "Speed"
+msgstr "Hız"
+
 msgid "SPEED"
 msgstr "HIZ"
 
@@ -92,6 +95,9 @@ msgstr "%d / %d tamamlandı"
 
 msgid "Back"
 msgstr "Geri"
+
+msgid "Settings"
+msgstr "Ayarlar"
 
 msgid "Paused"
 msgstr "Duraklatıldı"
@@ -290,3 +296,81 @@ msgstr "Taşın önü kapalıydı."
 
 msgid "The patrol caught you."
 msgstr "Devriye seni yakaladı."
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Full map"
+msgstr "Tüm harita"
+
+msgid "Follow snake"
+msgstr "Yılanı izle"
+
+msgid "Origins"
+msgstr "Başlangıç"
+
+msgid "Forest"
+msgstr "Orman"
+
+msgid "Finish %s to unlock"
+msgstr "Açmak için %s bölümünü bitir"
+
+msgid "%s unlocked"
+msgstr "%s açıldı"
+
+msgid "Clearing"
+msgstr "Açıklık"
+
+msgid "Hollow"
+msgstr "Kovuk"
+
+msgid "Canopy"
+msgstr "Yaprak örtüsü"
+
+msgid "Roots"
+msgstr "Kökler"
+
+msgid "Treetops"
+msgstr "Ağaç tepeleri"
+
+msgid "Heartwood"
+msgstr "Öz odun"
+
+msgid "Find both keys."
+msgstr "İki anahtarı da bul."
+
+msgid "Power the gate and collect the key."
+msgstr "Kapıya güç ver ve anahtarı al."
+
+msgid "Circuit"
+msgstr "Devre"
+
+msgid "Pulse"
+msgstr "Darbe"
+
+msgid "Relay"
+msgstr "Röle"
+
+msgid "Capacitor"
+msgstr "Kondansatör"
+
+msgid "Parallel"
+msgstr "Paralel"
+
+msgid "Loopback"
+msgstr "Döngü"
+
+msgid "Overdrive"
+msgstr "Aşırı yük"
+
+msgid "Collect three charges and power the gate."
+msgstr "Üç yük topla ve kapıya güç ver."
+
+msgid "Leave a stone on each plate."
+msgstr "Her plakada bir taş bırak."
+
+msgid "Collect charges to grow"
+msgstr "Büyümek için yük topla"
+
+msgid "Charges left  %d"
+msgstr "Kalan yük  %d"

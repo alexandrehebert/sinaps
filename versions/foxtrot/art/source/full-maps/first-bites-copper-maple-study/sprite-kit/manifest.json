@@ -1,0 +1,1689 @@
+[
+  {
+    "file": "charlie/head-right.png",
+    "size": [
+      78,
+      63
+    ],
+    "pivot": [
+      39,
+      31
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      69,
+      125,
+      316,
+      324
+    ]
+  },
+  {
+    "file": "charlie/head-front.png",
+    "size": [
+      78,
+      69
+    ],
+    "pivot": [
+      39,
+      34
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      429,
+      122,
+      663,
+      330
+    ]
+  },
+  {
+    "file": "charlie/head-back.png",
+    "size": [
+      78,
+      71
+    ],
+    "pivot": [
+      39,
+      35
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      787,
+      122,
+      1017,
+      330
+    ]
+  },
+  {
+    "file": "charlie/head-blink.png",
+    "size": [
+      78,
+      63
+    ],
+    "pivot": [
+      39,
+      31
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      1136,
+      125,
+      1382,
+      325
+    ]
+  },
+  {
+    "file": "charlie/body-marking.png",
+    "size": [
+      58,
+      33
+    ],
+    "pivot": [
+      29,
+      16
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      81,
+      494,
+      298,
+      616
+    ]
+  },
+  {
+    "file": "charlie/tail.png",
+    "size": [
+      60,
+      39
+    ],
+    "pivot": [
+      30,
+      19
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      422,
+      480,
+      652,
+      629
+    ]
+  },
+  {
+    "file": "charlie/bandana.png",
+    "size": [
+      50,
+      36
+    ],
+    "pivot": [
+      25,
+      18
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      787,
+      485,
+      1017,
+      650
+    ]
+  },
+  {
+    "file": "charlie/iris.png",
+    "size": [
+      15,
+      12
+    ],
+    "pivot": [
+      7,
+      6
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      1195,
+      500,
+      1322,
+      599
+    ]
+  },
+  {
+    "file": "charlie/lid.png",
+    "size": [
+      15,
+      7
+    ],
+    "pivot": [
+      7,
+      3
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      131,
+      868,
+      252,
+      921
+    ]
+  },
+  {
+    "file": "charlie/tongue.png",
+    "size": [
+      26,
+      13
+    ],
+    "pivot": [
+      13,
+      6
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      444,
+      845,
+      631,
+      937
+    ]
+  },
+  {
+    "file": "charlie/head-bite.png",
+    "size": [
+      78,
+      70
+    ],
+    "pivot": [
+      39,
+      35
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      787,
+      786,
+      1024,
+      998
+    ]
+  },
+  {
+    "file": "charlie/head-rest.png",
+    "size": [
+      78,
+      63
+    ],
+    "pivot": [
+      39,
+      31
+    ],
+    "source": "masters/charlie.png",
+    "source_bounds": [
+      1136,
+      786,
+      1382,
+      985
+    ]
+  },
+  {
+    "file": "forest/crown-crimson.png",
+    "size": [
+      314,
+      199
+    ],
+    "pivot": [
+      157,
+      198
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      20,
+      98,
+      343,
+      303
+    ]
+  },
+  {
+    "file": "forest/crown-copper.png",
+    "size": [
+      314,
+      203
+    ],
+    "pivot": [
+      157,
+      202
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      381,
+      98,
+      704,
+      307
+    ]
+  },
+  {
+    "file": "forest/trunk.png",
+    "size": [
+      250,
+      161
+    ],
+    "pivot": [
+      125,
+      160
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      736,
+      90,
+      1066,
+      303
+    ]
+  },
+  {
+    "file": "forest/root.png",
+    "size": [
+      108,
+      28
+    ],
+    "pivot": [
+      54,
+      27
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      1106,
+      169,
+      1420,
+      249
+    ]
+  },
+  {
+    "file": "forest/fern.png",
+    "size": [
+      90,
+      71
+    ],
+    "pivot": [
+      45,
+      70
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      48,
+      427,
+      320,
+      643
+    ]
+  },
+  {
+    "file": "forest/bush.png",
+    "size": [
+      98,
+      65
+    ],
+    "pivot": [
+      49,
+      64
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      419,
+      461,
+      671,
+      628
+    ]
+  },
+  {
+    "file": "forest/grass.png",
+    "size": [
+      55,
+      33
+    ],
+    "pivot": [
+      27,
+      32
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      813,
+      497,
+      994,
+      605
+    ]
+  },
+  {
+    "file": "forest/flowers.png",
+    "size": [
+      54,
+      81
+    ],
+    "pivot": [
+      27,
+      80
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      1195,
+      429,
+      1335,
+      639
+    ]
+  },
+  {
+    "file": "forest/boulder.png",
+    "size": [
+      81,
+      65
+    ],
+    "pivot": [
+      40,
+      64
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      75,
+      807,
+      290,
+      980
+    ]
+  },
+  {
+    "file": "forest/moss-block.png",
+    "size": [
+      60,
+      51
+    ],
+    "pivot": [
+      30,
+      50
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      462,
+      828,
+      627,
+      969
+    ]
+  },
+  {
+    "file": "forest/leaf-scarlet.png",
+    "size": [
+      31,
+      26
+    ],
+    "pivot": [
+      15,
+      25
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      825,
+      830,
+      983,
+      965
+    ]
+  },
+  {
+    "file": "forest/leaf-amber.png",
+    "size": [
+      30,
+      26
+    ],
+    "pivot": [
+      15,
+      25
+    ],
+    "source": "masters/forest.png",
+    "source_bounds": [
+      1188,
+      828,
+      1337,
+      959
+    ]
+  },
+  {
+    "file": "woodland/wine-crown.png",
+    "size": [
+      314,
+      230
+    ],
+    "pivot": [
+      157,
+      229
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      26,
+      82,
+      355,
+      323
+    ]
+  },
+  {
+    "file": "woodland/honey-crown.png",
+    "size": [
+      314,
+      219
+    ],
+    "pivot": [
+      157,
+      218
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      379,
+      88,
+      714,
+      322
+    ]
+  },
+  {
+    "file": "woodland/rust-bough.png",
+    "size": [
+      240,
+      172
+    ],
+    "pivot": [
+      120,
+      171
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      734,
+      82,
+      1063,
+      318
+    ]
+  },
+  {
+    "file": "woodland/sapling.png",
+    "size": [
+      81,
+      97
+    ],
+    "pivot": [
+      40,
+      96
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      1159,
+      82,
+      1367,
+      331
+    ]
+  },
+  {
+    "file": "woodland/fork-trunk.png",
+    "size": [
+      250,
+      282
+    ],
+    "pivot": [
+      125,
+      281
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      72,
+      399,
+      308,
+      665
+    ]
+  },
+  {
+    "file": "woodland/lean-trunk.png",
+    "size": [
+      220,
+      222
+    ],
+    "pivot": [
+      110,
+      221
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      389,
+      390,
+      676,
+      680
+    ]
+  },
+  {
+    "file": "woodland/root-runner.png",
+    "size": [
+      108,
+      49
+    ],
+    "pivot": [
+      54,
+      48
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      734,
+      487,
+      1049,
+      630
+    ]
+  },
+  {
+    "file": "woodland/moss-log.png",
+    "size": [
+      126,
+      64
+    ],
+    "pivot": [
+      63,
+      63
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      1107,
+      454,
+      1415,
+      611
+    ]
+  },
+  {
+    "file": "woodland/broken-column.png",
+    "size": [
+      45,
+      75
+    ],
+    "pivot": [
+      22,
+      74
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      111,
+      747,
+      268,
+      1009
+    ]
+  },
+  {
+    "file": "woodland/stone-tablet.png",
+    "size": [
+      79,
+      43
+    ],
+    "pivot": [
+      39,
+      42
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      402,
+      817,
+      681,
+      970
+    ]
+  },
+  {
+    "file": "woodland/bracken.png",
+    "size": [
+      121,
+      88
+    ],
+    "pivot": [
+      60,
+      87
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      736,
+      766,
+      1049,
+      994
+    ]
+  },
+  {
+    "file": "woodland/sedge.png",
+    "size": [
+      55,
+      47
+    ],
+    "pivot": [
+      27,
+      46
+    ],
+    "source": "masters/woodland.png",
+    "source_bounds": [
+      1135,
+      776,
+      1388,
+      990
+    ]
+  },
+  {
+    "file": "gate/arch.png",
+    "size": [
+      186,
+      187
+    ],
+    "pivot": [
+      93,
+      186
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      51,
+      60,
+      313,
+      324
+    ]
+  },
+  {
+    "file": "gate/beam.png",
+    "size": [
+      320,
+      53
+    ],
+    "pivot": [
+      160,
+      52
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      380,
+      162,
+      704,
+      216
+    ]
+  },
+  {
+    "file": "gate/crest.png",
+    "size": [
+      28,
+      25
+    ],
+    "pivot": [
+      14,
+      24
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      841,
+      134,
+      968,
+      246
+    ]
+  },
+  {
+    "file": "gate/panel-left.png",
+    "size": [
+      62,
+      131
+    ],
+    "pivot": [
+      31,
+      130
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      1205,
+      64,
+      1326,
+      320
+    ]
+  },
+  {
+    "file": "gate/panel-right.png",
+    "size": [
+      62,
+      136
+    ],
+    "pivot": [
+      31,
+      135
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      132,
+      415,
+      250,
+      674
+    ]
+  },
+  {
+    "file": "gate/ring.png",
+    "size": [
+      20,
+      22
+    ],
+    "pivot": [
+      10,
+      21
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      489,
+      489,
+      597,
+      607
+    ]
+  },
+  {
+    "file": "gate/buttress-west.png",
+    "size": [
+      190,
+      143
+    ],
+    "pivot": [
+      95,
+      142
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      737,
+      421,
+      1060,
+      664
+    ]
+  },
+  {
+    "file": "gate/buttress-east.png",
+    "size": [
+      190,
+      145
+    ],
+    "pivot": [
+      95,
+      144
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      1112,
+      421,
+      1426,
+      661
+    ]
+  },
+  {
+    "file": "gate/offering-stone.png",
+    "size": [
+      114,
+      52
+    ],
+    "pivot": [
+      57,
+      51
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      55,
+      843,
+      307,
+      958
+    ]
+  },
+  {
+    "file": "gate/fern-accent.png",
+    "size": [
+      54,
+      41
+    ],
+    "pivot": [
+      27,
+      40
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      800,
+      814,
+      1002,
+      969
+    ]
+  },
+  {
+    "file": "gate/moss.png",
+    "size": [
+      62,
+      24
+    ],
+    "pivot": [
+      31,
+      23
+    ],
+    "source": "masters/gate.png",
+    "source_bounds": [
+      1113,
+      843,
+      1417,
+      963
+    ]
+  },
+  {
+    "file": "canopy/crimson.png",
+    "size": [
+      300,
+      165
+    ],
+    "pivot": [
+      150,
+      82
+    ],
+    "source": "masters/canopies.png",
+    "source_bounds": [
+      0,
+      0,
+      768,
+      512
+    ]
+  },
+  {
+    "file": "canopy/amber.png",
+    "size": [
+      300,
+      198
+    ],
+    "pivot": [
+      150,
+      99
+    ],
+    "source": "masters/canopies.png",
+    "source_bounds": [
+      768,
+      0,
+      1536,
+      512
+    ]
+  },
+  {
+    "file": "canopy/wine.png",
+    "size": [
+      300,
+      156
+    ],
+    "pivot": [
+      150,
+      78
+    ],
+    "source": "masters/canopies.png",
+    "source_bounds": [
+      0,
+      512,
+      768,
+      1024
+    ]
+  },
+  {
+    "file": "canopy/copper.png",
+    "size": [
+      300,
+      165
+    ],
+    "pivot": [
+      150,
+      82
+    ],
+    "source": "masters/canopies.png",
+    "source_bounds": [
+      768,
+      512,
+      1536,
+      1024
+    ]
+  },
+  {
+    "file": "forage/crabapple.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "../concept.png",
+    "source_bounds": [
+      767,
+      566,
+      857,
+      652
+    ]
+  },
+  {
+    "file": "forage/berries.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "../concept.png",
+    "source_bounds": [
+      557,
+      289,
+      647,
+      375
+    ]
+  },
+  {
+    "file": "forage/pear.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "../concept.png",
+    "source_bounds": [
+      968,
+      290,
+      1058,
+      376
+    ]
+  },
+  {
+    "file": "forage/fig.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      0,
+      0,
+      362,
+      362
+    ]
+  },
+  {
+    "file": "forage/mushroom.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      362,
+      0,
+      724,
+      362
+    ]
+  },
+  {
+    "file": "forage/cherries.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      724,
+      0,
+      1086,
+      362
+    ]
+  },
+  {
+    "file": "forage/prickly-pear.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      1086,
+      0,
+      1448,
+      362
+    ]
+  },
+  {
+    "file": "forage/mangosteen.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      0,
+      362,
+      362,
+      724
+    ]
+  },
+  {
+    "file": "forage/chestnut.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      362,
+      362,
+      724,
+      724
+    ]
+  },
+  {
+    "file": "forage/turnip.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      724,
+      362,
+      1086,
+      724
+    ]
+  },
+  {
+    "file": "forage/pastry.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      1086,
+      362,
+      1448,
+      724
+    ]
+  },
+  {
+    "file": "forage/rice-wrap.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      0,
+      724,
+      362,
+      1086
+    ]
+  },
+  {
+    "file": "forage/scarab.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      362,
+      724,
+      724,
+      1086
+    ]
+  },
+  {
+    "file": "forage/moth.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      724,
+      724,
+      1086,
+      1086
+    ]
+  },
+  {
+    "file": "forage/cricket.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-0.png",
+    "source_bounds": [
+      1086,
+      724,
+      1448,
+      1086
+    ]
+  },
+  {
+    "file": "forage/green-apple.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      0,
+      0,
+      362,
+      362
+    ]
+  },
+  {
+    "file": "forage/lingonberries.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      362,
+      0,
+      724,
+      362
+    ]
+  },
+  {
+    "file": "forage/cloudberries.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      724,
+      0,
+      1086,
+      362
+    ]
+  },
+  {
+    "file": "forage/chanterelle.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      1086,
+      0,
+      1448,
+      362
+    ]
+  },
+  {
+    "file": "forage/oyster-mushroom.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      0,
+      362,
+      362,
+      724
+    ]
+  },
+  {
+    "file": "forage/red-prickly-pear.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      362,
+      362,
+      724,
+      724
+    ]
+  },
+  {
+    "file": "forage/dates.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      724,
+      362,
+      1086,
+      724
+    ]
+  },
+  {
+    "file": "forage/golden-dates.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      1086,
+      362,
+      1448,
+      724
+    ]
+  },
+  {
+    "file": "forage/agave-pod.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      0,
+      724,
+      362,
+      1086
+    ]
+  },
+  {
+    "file": "forage/pine-nuts.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      362,
+      724,
+      724,
+      1086
+    ]
+  },
+  {
+    "file": "forage/morel.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      724,
+      724,
+      1086,
+      1086
+    ]
+  },
+  {
+    "file": "forage/purple-sweet-potato.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-1.png",
+    "source_bounds": [
+      1086,
+      724,
+      1448,
+      1086
+    ]
+  },
+  {
+    "file": "forage/golden-sweet-potato.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      0,
+      0,
+      362,
+      362
+    ]
+  },
+  {
+    "file": "forage/pretzel.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      362,
+      0,
+      724,
+      362
+    ]
+  },
+  {
+    "file": "forage/dumpling.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      724,
+      0,
+      1086,
+      362
+    ]
+  },
+  {
+    "file": "forage/sesame-bun.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      1086,
+      0,
+      1448,
+      362
+    ]
+  },
+  {
+    "file": "forage/mussel.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      0,
+      362,
+      362,
+      724
+    ]
+  },
+  {
+    "file": "forage/scallop.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      362,
+      362,
+      724,
+      724
+    ]
+  },
+  {
+    "file": "forage/sea-grapes.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      724,
+      362,
+      1086,
+      724
+    ]
+  },
+  {
+    "file": "forage/shrimp.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      1086,
+      362,
+      1448,
+      724
+    ]
+  },
+  {
+    "file": "forage/mango.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      0,
+      724,
+      362,
+      1086
+    ]
+  },
+  {
+    "file": "forage/rambutan.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      362,
+      724,
+      724,
+      1086
+    ]
+  },
+  {
+    "file": "forage/bananas.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      724,
+      724,
+      1086,
+      1086
+    ]
+  },
+  {
+    "file": "forage/pomegranate.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-2.png",
+    "source_bounds": [
+      1086,
+      724,
+      1448,
+      1086
+    ]
+  },
+  {
+    "file": "forage/green-mussel.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-3.png",
+    "source_bounds": [
+      0,
+      0,
+      724,
+      724
+    ]
+  },
+  {
+    "file": "forage/salmon-roe.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-3.png",
+    "source_bounds": [
+      724,
+      0,
+      1448,
+      724
+    ]
+  },
+  {
+    "file": "forage/sea-lettuce.png",
+    "size": [
+      96,
+      96
+    ],
+    "pivot": [
+      48,
+      48
+    ],
+    "source": "masters/forage-3.png",
+    "source_bounds": [
+      1448,
+      0,
+      2172,
+      724
+    ]
+  },
+  {
+    "file": "terrain/umber-soil.png",
+    "size": [
+      496,
+      496
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "source": "masters/soil.png",
+    "source_bounds": null
+  }
+]

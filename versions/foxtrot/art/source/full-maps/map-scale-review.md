@@ -219,3 +219,7 @@ In the [waterfall motion study](autumn-sanctuary-v1/portal-crossing-study/waterf
 The [Vortex Riff ravine proposal](autumn-sanctuary-v1/vortex-riff-study/README.md) compares the complete painting at one uniform scale against a 62-pixel cell and 248-pixel blocked gap. Its registration overlay identifies cliff edges and the southern canopy that still need painting corrections before any runtime bake.
 
 Portal Crossing’s [painted-bank comparison](autumn-sanctuary-v1/portal-crossing-study/river-geology/painted-shores/comparison.png) uses one 0.935 scale on both axes for the source formations. The registered Debug capture retains the 62-pixel cell pitch, the key at (11, 3), and the portal cells at (4, 3) and (9, 3).
+
+## First Bites Copper Maple debug map
+
+The painted guide spans 888 source pixels across the 13-cell board. At 62 game units per cell, a single source pixel occupies 806 / 888 game units on both axes. The berry and pear altars register at (217, 155) and (589, 155). The gate center registers at x = 403. Check every scenery crop against its source rectangle with the [painting registration test](first-bites-copper-maple-study/sprite-kit/check_painting.gd).

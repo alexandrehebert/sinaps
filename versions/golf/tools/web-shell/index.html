@@ -8,20 +8,29 @@
   $GODOT_HEAD_INCLUDE
   <style>
     * { box-sizing: border-box }
-    body { margin: 0; overflow: hidden; background: $GODOT_SPLASH_COLOR; color: #f1f6ff; font: 16px system-ui, sans-serif }
+    :root { --scales: #c6dbaa }
+    body { margin: 0; overflow: hidden; background: $GODOT_SPLASH_COLOR; color: #fff3dd; font: 16px system-ui, sans-serif }
     canvas { display: block; outline: none; touch-action: none }
-    #status { position: fixed; inset: 0; display: grid; place-items: center; background: inherit; isolation: isolate; text-align: center; overflow: hidden }
+    #status { position: fixed; inset: 0; display: grid; place-items: center; background:
+      radial-gradient(ellipse 100% 83% at 0 0, #100e09, transparent 95%),
+      radial-gradient(ellipse 100% 83% at 100% 12%, #040302, transparent 95%),
+      radial-gradient(ellipse 100% 83% at 52% 32%, #1f1912, transparent 85%),
+      $GODOT_SPLASH_COLOR; background-blend-mode: screen; isolation: isolate; text-align: center; overflow: hidden }
+    .biome-sky { position: absolute; inset: 0; background:
+      radial-gradient(ellipse 100% 83% at 0 0, var(--left), transparent 95%),
+      radial-gradient(ellipse 100% 83% at 100% 12%, var(--right), transparent 95%);
+      background-blend-mode: screen }
     .brand { position: relative; width: min(70vw, 264px) }
-    .mascot { mix-blend-mode: lighten; display: flex; justify-content: center; align-items: center; height: min(42vh, 78vw, 390px) }
-    .mascot .mark { filter: url(#snake-mint); flex: none; width: auto; pointer-events: none; height: min(63vh, 117vw, 585px); position: relative; top: 18%; mask-image: radial-gradient(ellipse 50% 49% at 50% 41%, black 65%, transparent 100%) }
+    .mascot { display: grid; place-items: center; grid-template: 100% / 100%; height: min(42vh, 78vw, 390px) }
+    .mascot .mark { grid-area: 1 / 1; width: auto; pointer-events: none; height: min(63vh, 117vw, 585px); position: relative; top: 18%; mask-image: radial-gradient(ellipse 50% 49% at 50% 41%, black 65%, transparent 100%) }
     h1 { width: clamp(132px,30vmin,200px); font-size: clamp(26px,6vmin,40px); position: relative; margin: clamp(10px,3vh,32px) auto clamp(15px,4vh,32px); /* wordmark */ }
     progress, p, button { position: relative }
-    progress { display: block; appearance: none; width: 100%; height: 7px; border: none; background: #233850; border-radius: 8px; overflow: hidden; color: #7df6cd }
-    progress::-webkit-progress-bar { background: #233850 }
-    progress::-webkit-progress-value { background: #7df6cd; border-radius: 8px }
-    progress::-moz-progress-bar { background: #7df6cd; border-radius: 8px }
-    p { color: #acbed5; font-size: 14px; margin: 14px 0 0; font-variant-numeric: tabular-nums }
-    button { margin-top: 16px; padding: 12px 24px; border: 0; border-radius: 12px; font: inherit; background: #7df6cd; color: #0b1424; cursor: pointer }
+    progress { display: block; appearance: none; width: 100%; height: 7px; border: none; background: #34332f; border-radius: 8px; overflow: hidden; color: #c6dbaa }
+    progress::-webkit-progress-bar { background: #34332f }
+    progress::-webkit-progress-value { background: var(--scales); border-radius: 8px }
+    progress::-moz-progress-bar { background: var(--scales); border-radius: 8px }
+    p { color: #e7dfce; font-size: 14px; margin: 14px 0 0; font-variant-numeric: tabular-nums }
+    button { margin-top: 16px; padding: 12px 24px; border: 0; border-radius: 12px; font: inherit; background: var(--scales); color: $GODOT_SPLASH_COLOR; cursor: pointer }
     [hidden] { display: none }
     @media (prefers-reduced-motion: no-preference) {
       progress::-webkit-progress-value { transition: width .15s linear }
@@ -31,16 +40,10 @@
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="snake-mint" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values="0 0 0 0 0  0 .35294 -.35294 0 0  0 .54902 -.54902 0 0  0 0 0 0 1" result="mintShift"/>
-      <feComposite in="SourceGraphic" in2="mintShift" operator="arithmetic" k2="1" k3="1"/>
-    </filter>
-  </svg>
   <canvas id="canvas" tabindex="0" aria-label="SINAPS" inert></canvas>
   <div id="status">
     <main class="brand">
-      <div class="mascot"><img class="mark" src="$GODOT_SPLASH" alt=""></div>
+      <div class="mascot"><img class="mark" src="$GODOT_SPLASH" alt="" hidden></div>
       <h1>SINAPS</h1>
       <progress value="0" max="100" aria-label="Game download"></progress>
       <p role="status">Loading…</p>
@@ -56,6 +59,71 @@
     const bar = overlay.querySelector('progress');
     const notice = overlay.querySelector('p');
     const canvas = document.querySelector('#canvas');
+
+    // Mirror the neutral branch of mascot.gdshader once, before WebGL is ready.
+    // Raw exports already have the sage PNG mark.
+    const source = overlay.querySelector('.mark');
+    function paintMascot(palette) {
+      if (!release) {
+        source.hidden = false;
+        return;
+      }
+      const mark = document.createElement('canvas');
+      mark.className = 'mark';
+      const w = mark.width = Math.min(source.naturalWidth, 1024);
+      const h = mark.height = Math.round(w * source.naturalHeight / source.naturalWidth);
+      const ctx = mark.getContext('2d');
+      ctx.drawImage(source, 0, 0, w, h);
+      const frame = ctx.getImageData(0, 0, w, h);
+      const data = frame.data;
+      function smooth(a,b,x) {
+        const t = Math.min(1, Math.max(0, (x-a)/(b-a)));
+        return t*t*(3-2*t);
+      }
+      const mix = (a,b,t) => a + (b-a)*t;
+      const rgb = hex => hex.match(/../g).map(channel => parseInt(channel,16));
+      const base = palette && rgb(palette.background);
+      const mid = palette && rgb(palette.shade);
+      const scales = palette && rgb(palette.snake);
+      const studio = [125,228,177];
+      const ramp = t => Math.max(0,Math.min(t,1));
+      const dark = [34,35,32], shade = [90,105,60], sage = [181,203,144], ivory = [255,245,217];
+      for (let y=0, i=0; y<h; y++) {
+        const top = smooth(0,.075,y/h);
+        for (let x=0; x<w; x++, i+=4) {
+          const light = (.2126*data[i]+.7152*data[i+1]+.0722*data[i+2])/255;
+          // Match the Home shader once. The compositor blends the two canvases during travel.
+          if (palette) {
+            data[i+3] = 255*top;
+            const green = Math.max(data[i+1]-data[i+2],0)/51;
+            for (let k=0; k<3; k++) {
+              let color;
+              if (palette.id === 'circuit') {
+                color = data[i+k]+(scales[k]-studio[k])*green;
+              } else {
+                color = mix(base[k],mid[k],.06*smooth(.08,.125,light));
+                color = mix(color,mid[k],ramp((light-.125)/.375));
+                color = mix(color,scales[k],ramp((light-.5)*4));
+                color = mix(color,255,ramp((light-.75)*4));
+              }
+              data[i+k] = Math.max(base[k],color);
+            }
+            continue;
+          }
+          data[i+3] = 255*top*smooth(.08,.23,light);
+          if (!data[i+3]) continue;
+          const shadow = smooth(.11,.43,light), body = smooth(.33,.80,light), shine = smooth(.78,1.02,light);
+          for (let k=0; k<3; k++) {
+            const tint = mix(dark[k],shade[k],shadow);
+            data[i+k] = mix(mix(tint,sage[k],body),ivory[k],shine);
+          }
+        }
+      }
+      ctx.putImageData(frame,0,0);
+      if (!palette) source.replaceWith(mark);
+      return mark;
+    }
+    source.decode().then(() => paintMascot()).catch(() => { source.hidden = false; });
 
     // Read only the four steering labels. Physical controls work even when
     // the browser does not expose a layout or rejects the request.
@@ -93,8 +161,8 @@
     // until its first frame is drawn, even when engine startup finishes early.
     const landing = new Promise(resolve => {
       window.sinapsLanding = {
-        ready(x, y, height, titleY, titleWidth, motion) {
-          resolve({x, y, height, titleY, titleWidth, motion});
+        ready(x, y, height, titleY, titleWidth, motion, palette) {
+          resolve({x, y, height, titleY, titleWidth, motion, palette});
         }
       };
     });
@@ -105,7 +173,7 @@
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       if (!overlay.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const mark = overlay.querySelector('.mark');
-      if (!destination?.motion || !mark.naturalWidth) {
+      if (!destination?.motion || !mark.width || mark.hidden) {
         await overlay.animate({opacity:[1,0]}, {duration:150,fill:'forwards'}).finished;
         return;
       }
@@ -125,7 +193,25 @@
         ], travel);
       }
       const title = overlay.querySelector('h1');
-      move(mark, destination.y, destination.height * view.height / mark.getBoundingClientRect().height);
+      const scale = destination.height * view.height / mark.getBoundingClientRect().height;
+      if (destination.palette && mark instanceof HTMLCanvasElement) {
+        const palette = JSON.parse(destination.palette);
+        const tinted = paintMascot(palette);
+        mark.after(tinted);
+        const sky = document.createElement('div');
+        sky.className = 'biome-sky';
+        const [left,right] = {
+          default: ['#11161d','#17120b'], forest: ['#062117','#1f1704'], circuit: ['#001829','#160b2b']
+        }[palette.id];
+        sky.style.setProperty('--left',left);
+        sky.style.setProperty('--right',right);
+        sky.style.backgroundColor = '#' + palette.background;
+        overlay.prepend(sky);
+        const blend = {duration:460, easing:'ease-in-out', fill:'forwards'};
+        for (const layer of [sky,tinted]) layer.animate({opacity:[0,1]},blend);
+        move(tinted, destination.y, scale);
+      }
+      move(mark, destination.y, scale);
       move(title, destination.titleY, destination.titleWidth * view.width / title.getBoundingClientRect().width);
       for (const element of [bar, notice]) {
         element.animate({opacity:[1,0]}, {duration:150,fill:'forwards'});

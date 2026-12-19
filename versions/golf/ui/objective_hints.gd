@@ -1,11 +1,12 @@
 extends Node2D
-## Choose campaign goals independently of the camera and the recorded solution.
+## Choose goals independently of the camera and the recorded solution.
 const Marker = preload("res://ui/exit_hint.gd")
 const Layout = preload("res://simulation/layout.gd")
 var board
 var goals := {}
 var groups := []
 var _world
+var _biome_id := ""
 var _tick := -1
 var _exit_side := {}
 var _occupied := {}
@@ -36,12 +37,12 @@ func _exit_region(w) -> Dictionary:
 func _select(w) -> void:
 	goals.clear()
 	_occupied.clear()
-	if w.classic or w.status != "playing":
+	if w.status != "playing":
 		return
 	for cell in w.keys:
 		goals[cell] = "key"
 	var growth: bool = w.level.get("growth_food",false) and not _exit_side.has(w.body.front())
-	if growth or w.level.get("require_food",false):
+	if w.classic or growth or w.level.get("require_food",false):
 		for cell in w.food:
 			goals[cell] = "fruit"
 	if not _exit_side.has(w.body.front()) and not w.door_open:
@@ -52,7 +53,7 @@ func _select(w) -> void:
 			for cell in w.plates:
 				if not w.pressed(cell):
 					goals[cell] = "plate"
-	if goals.is_empty() and w.exit_open():
+	if not w.classic and goals.is_empty() and w.exit_open():
 		goals[w.exit_cell] = "exit"
 	# Reserve gameplay cells, including both ends of moving objects.
 	for items in [w.keys,w.food,w.switches,w.plates,w.doors,w.boulders,w.traps,w.portals,board.previous.rocks]:
@@ -67,7 +68,8 @@ func _select(w) -> void:
 
 func sync(view: Vector2) -> void:
 	var w = board.world
-	if w != _world:
+	if w != _world or _biome_id != board.biome_id:
+		_biome_id = board.biome_id
 		_world = w
 		_tick = -1
 		_exit_side = _exit_region(w)

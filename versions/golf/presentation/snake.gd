@@ -3,8 +3,8 @@ extends RefCounted
 ## Only the head and tail move along the occupied route. Retaining the
 ## intervening corners avoids diagonal shortcuts while turning.
 
-const MINT := Color("7df6cd")
-const SHADE := Color("41bbab")
+const Biomes = preload("res://presentation/biomes.gd")
+const MINT := Biomes.DATA.circuit.snake
 const INK := Color("0b1424")
 const OFFSET := Vector2(50, 50)
 
@@ -51,23 +51,26 @@ static func _stroke(canvas: CanvasItem, path: PackedVector2Array, r: float, colo
 			canvas.draw_circle(end + tangent * i * 4.0 * width, r * (1 - i * 0.095), color, true, -1, true)
 
 
-static func _body(canvas: CanvasItem, points: PackedVector2Array, tail: bool, width := 1.0):
+static func _body(canvas: CanvasItem, points: PackedVector2Array, tail: bool, style: Dictionary, shadow: Color, width := 1.0):
 	if points.size() < 2 or width < 0.01:
 		return
 	var path := curves(points)
-	_stroke(canvas, path, 34, Color("103140"), tail, width)
-	_stroke(canvas, path, 32, SHADE, tail, width)
+	var cast := path.duplicate()
+	for i in cast.size():
+		cast[i] += Biomes.DROP * width
+	_stroke(canvas, cast, 32, shadow, tail, width)
+	_stroke(canvas, path, 32, style.shade, tail, width)
 	for i in path.size():
 		path[i] -= Vector2(0, 5 * width)
-	_stroke(canvas, path, 28, MINT, tail, width)
+	_stroke(canvas, path, 28, style.snake, tail, width)
 
 
-static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float, eyes: Eyes):
+static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float, eyes: Eyes, style: Dictionary):
 	if scale <= 0.01:
 		return
-	canvas.draw_circle(p, 39 * scale, SHADE, true, -1, true)
+	canvas.draw_circle(p, 39 * scale, style.shade, true, -1, true)
 	p.y -= 4 * scale
-	canvas.draw_circle(p, 37 * scale, MINT, true, -1, true)
+	canvas.draw_circle(p, 37 * scale, style.snake, true, -1, true)
 	for side in [-1, 1]:
 		if eyes == Eyes.CROSSED:
 			# Keep the crosses clear of the impact ring at the nose.
@@ -85,7 +88,7 @@ static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float
 			canvas.draw_circle(eye + Vector2(3, -3) * scale, 3.4 * scale, Color.WHITE, true, -1, true)
 
 
-static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eyes: Eyes):
+static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eyes: Eyes, style: Dictionary):
 	var body: Array = world.body
 	var head := center(body[0])
 	var old_head := center(previous.head)
@@ -112,13 +115,17 @@ static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eye
 				size = smoothstep(0.5, 0.82, t)
 		else:
 			face = old_head.lerp(head, t)
+	# Preblend once so overlapping strokes and taper circles cannot deepen the shadow.
+	var shadow: Color = style.floor.blend(Biomes.SHADOW)
+	if size > 0.01:
+		canvas.draw_circle(face + Biomes.DROP * size, 39 * size, shadow, true, -1, true)
 	if body.size() == 1:
-		_face(canvas, face, direction, size, eyes)
+		_face(canvas, face, direction, size, eyes, style)
 		return
 	var strip := PackedVector2Array([head if crossing else face])
 	for i in range(1, body.size()):
 		if world.breaks.has(i-1):
-			_body(canvas, strip, false)
+			_body(canvas, strip, false, style, shadow)
 			var mouth := center(world.breaks[i-1])
 			if i == 1 and crossing and (t < 0.5 or (world.patrol_hit and world.impact == entry)):
 				mouth = face
@@ -130,12 +137,12 @@ static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eye
 	if moving and previous.tail != body[-1]:
 		var last := center(previous.tail)
 		if previous.tail_mouth != null:
-			_body(canvas, strip, false)
+			_body(canvas, strip, false, style, shadow)
 			# Contract the entire last piece, including its rounded cap, into the mouth.
 			tail_width = 1.0 - smoothstep(0.35, 1.0, t)
 			strip = PackedVector2Array([center(previous.tail_mouth)])
 		var trail := last.lerp(strip[-1], t)
 		if trail.distance_squared_to(strip[-1]) > 0.01:
 			strip.append(trail)
-	_body(canvas, strip, true, tail_width)
-	_face(canvas, face, direction, size, eyes)
+	_body(canvas, strip, true, style, shadow, tail_width)
+	_face(canvas, face, direction, size, eyes, style)

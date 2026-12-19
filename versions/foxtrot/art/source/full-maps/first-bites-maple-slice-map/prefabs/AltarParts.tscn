@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/young-fern.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/offering.tscn" id="2"]
+
+[node name="AltarParts" type="Node2D"]
+texture_filter = 1
+
+[node name="young-fern-0" parent="." instance=ExtResource("1")]
+position = Vector2(-58, 13)
+z_index = -2
+modulate = Color(0.95,0.95,0.95,1)
+
+[node name="young-fern-1" parent="." instance=ExtResource("1")]
+position = Vector2(55, 13)
+z_index = -2
+modulate = Color(0.95,0.95,0.95,1)
+scale = Vector2(-1,1)
+
+[node name="offering-2" parent="." instance=ExtResource("2")]
+position = Vector2(0, 0)
+z_index = 0
+

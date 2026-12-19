@@ -1,0 +1,873 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/woodland-floor.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://sprites/sun-break.png" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/slant-glade.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/clay-drift.png" id="4"]
+[ext_resource type="Texture2D" path="res://sprites/copper-flakes.png" id="5"]
+[ext_resource type="PackedScene" path="res://prefabs/first-bites-gate.tscn" id="6"]
+[ext_resource type="Texture2D" path="res://sprites/warm-clay-wash.png" id="7"]
+[ext_resource type="Texture2D" path="res://sprites/wine-shelf.png" id="8"]
+[ext_resource type="Texture2D" path="res://sprites/leaning-crimson.png" id="9"]
+[ext_resource type="PackedScene" path="res://prefabs/red-fork-maple.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://prefabs/copper-column.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://prefabs/leaning-ember.tscn" id="12"]
+[ext_resource type="Texture2D" path="res://sprites/spreading-ruby.png" id="13"]
+[ext_resource type="Texture2D" path="res://sprites/hanging-copper.png" id="14"]
+[ext_resource type="Texture2D" path="res://sprites/ember-fork.png" id="15"]
+[ext_resource type="Texture2D" path="res://sprites/copper-cascade.png" id="16"]
+[ext_resource type="Texture2D" path="res://sprites/carmine-umbrella.png" id="17"]
+[ext_resource type="Texture2D" path="res://sprites/scarlet-spray.png" id="18"]
+[ext_resource type="Texture2D" path="res://sprites/ochre-boulder.png" id="19"]
+[ext_resource type="Texture2D" path="res://sprites/split-stone.png" id="20"]
+[ext_resource type="Texture2D" path="res://sprites/bracken-fan.png" id="21"]
+[ext_resource type="Texture2D" path="res://sprites/sickle-fern.png" id="22"]
+[ext_resource type="Texture2D" path="res://sprites/sumac-shrub.png" id="23"]
+[ext_resource type="Texture2D" path="res://sprites/flat-skerry.png" id="24"]
+[ext_resource type="PackedScene" path="res://prefabs/broad-offering.tscn" id="25"]
+[ext_resource type="Texture2D" path="res://sprites/wild-berries.png" id="26"]
+[ext_resource type="PackedScene" path="res://prefabs/low-offering.tscn" id="27"]
+[ext_resource type="Texture2D" path="res://sprites/golden-pear.png" id="28"]
+[ext_resource type="Texture2D" path="res://sprites/crabapple.png" id="29"]
+[ext_resource type="Texture2D" path="res://sprites/charlie-scale-study.png" id="30"]
+[ext_resource type="Script" path="res://display.gd" id="31"]
+
+[node name="first-bites" type="Node2D"]
+texture_filter = 1
+script = ExtResource("31")
+
+[node name="woodland-floor_0" parent="." instance=ExtResource("1")]
+position = Vector2(0, 0)
+z_index = 0
+
+[node name="sun-break_1" parent="." type="Sprite2D"]
+position = Vector2(228, 188)
+z_index = -75
+texture = ExtResource("2")
+centered = false
+offset = Vector2(2, 2)
+metadata/motion_owner = "fixed"
+
+[node name="slant-glade_2" parent="." type="Sprite2D"]
+position = Vector2(192, 258)
+z_index = -76
+texture = ExtResource("3")
+centered = false
+offset = Vector2(2, 2)
+metadata/motion_owner = "fixed"
+
+[node name="slant-glade_3" parent="." type="Sprite2D"]
+position = Vector2(-82, 358)
+z_index = -76
+texture = ExtResource("3")
+centered = false
+offset = Vector2(2, 2)
+metadata/motion_owner = "fixed"
+
+[node name="clay-drift_4" parent="." type="Sprite2D"]
+position = Vector2(740, 438)
+z_index = -74
+texture = ExtResource("4")
+centered = false
+offset = Vector2(2, 4)
+metadata/motion_owner = "fixed"
+
+[node name="clay-drift_5" parent="." type="Sprite2D"]
+position = Vector2(866, 606)
+z_index = -74
+texture = ExtResource("4")
+centered = false
+offset = Vector2(2, 4)
+metadata/motion_owner = "fixed"
+
+[node name="clay-drift_6" parent="." type="Sprite2D"]
+position = Vector2(520, 546)
+z_index = -74
+texture = ExtResource("4")
+centered = false
+offset = Vector2(2, 4)
+metadata/motion_owner = "fixed"
+
+[node name="copper-flakes_7" parent="." type="Sprite2D"]
+position = Vector2(732, 276)
+z_index = -70
+texture = ExtResource("5")
+centered = false
+offset = Vector2(4, 4)
+metadata/motion_owner = "fixed"
+
+[node name="copper-flakes_8" parent="." type="Sprite2D"]
+position = Vector2(1112, 418)
+z_index = -70
+texture = ExtResource("5")
+centered = false
+offset = Vector2(4, 4)
+metadata/motion_owner = "fixed"
+
+[node name="first-bites-gate_9" parent="." instance=ExtResource("6")]
+position = Vector2(730, 172)
+z_index = 25
+
+[node name="sun-break_10" parent="." type="Sprite2D"]
+position = Vector2(238, 216)
+z_index = -74
+texture = ExtResource("2")
+centered = false
+offset = Vector2(2, 2)
+metadata/motion_owner = "fixed"
+
+[node name="warm-clay-wash_11" parent="." type="Sprite2D"]
+position = Vector2(362, 274)
+z_index = -83
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-190, -96)
+metadata/motion_owner = "fixed"
+
+[node name="warm-clay-wash_12" parent="." type="Sprite2D"]
+position = Vector2(560, 366)
+z_index = -83
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-190, -96)
+metadata/motion_owner = "fixed"
+
+[node name="warm-clay-wash_13" parent="." type="Sprite2D"]
+position = Vector2(768, 448)
+z_index = -83
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-190, -96)
+metadata/motion_owner = "fixed"
+
+[node name="warm-clay-wash_14" parent="." type="Sprite2D"]
+position = Vector2(948, 558)
+z_index = -83
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-190, -96)
+metadata/motion_owner = "fixed"
+
+[node name="warm-clay-wash_15" parent="." type="Sprite2D"]
+position = Vector2(606, 618)
+z_index = -83
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-190, -96)
+metadata/motion_owner = "fixed"
+
+[node name="warm-clay-wash_16" parent="." type="Sprite2D"]
+position = Vector2(338, 494)
+z_index = -83
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-190, -96)
+metadata/motion_owner = "fixed"
+
+[node name="wine-shelf_17" parent="." type="Sprite2D"]
+position = Vector2(136, 84)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="leaning-crimson_18" parent="." type="Sprite2D"]
+position = Vector2(266, 40)
+z_index = 2
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-114, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_19" parent="." type="Sprite2D"]
+position = Vector2(412, 52)
+z_index = 2
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_20" parent="." type="Sprite2D"]
+position = Vector2(518, -4)
+z_index = 2
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_21" parent="." type="Sprite2D"]
+position = Vector2(924, -16)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_22" parent="." type="Sprite2D"]
+position = Vector2(1054, 48)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="leaning-crimson_23" parent="." type="Sprite2D"]
+position = Vector2(1108, 12)
+z_index = 2
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-114, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_24" parent="." type="Sprite2D"]
+position = Vector2(1240, 62)
+z_index = 2
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_25" parent="." type="Sprite2D"]
+position = Vector2(70, 304)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_26" parent="." type="Sprite2D"]
+position = Vector2(1432, 304)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_27" parent="." type="Sprite2D"]
+position = Vector2(60, 488)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_28" parent="." type="Sprite2D"]
+position = Vector2(1400, 494)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_29" parent="." type="Sprite2D"]
+position = Vector2(26, 644)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_30" parent="." type="Sprite2D"]
+position = Vector2(1396, 678)
+z_index = 1
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="red-fork-maple_31" parent="." instance=ExtResource("10")]
+position = Vector2(6, 328)
+z_index = 4
+
+[node name="copper-column_32" parent="." instance=ExtResource("11")]
+position = Vector2(160, 230)
+z_index = 5
+scale = Vector2(-1, 1)
+
+[node name="leaning-ember_33" parent="." instance=ExtResource("12")]
+position = Vector2(-40, 492)
+z_index = 6
+scale = Vector2(-1, 1)
+
+[node name="red-fork-maple_34" parent="." instance=ExtResource("10")]
+position = Vector2(50, 648)
+z_index = 7
+scale = Vector2(-1, 1)
+
+[node name="copper-column_35" parent="." instance=ExtResource("11")]
+position = Vector2(-38, 714)
+z_index = 8
+
+[node name="red-fork-maple_36" parent="." instance=ExtResource("10")]
+position = Vector2(10, 856)
+z_index = 9
+
+[node name="copper-column_37" parent="." instance=ExtResource("11")]
+position = Vector2(1410, 226)
+z_index = 10
+
+[node name="red-fork-maple_38" parent="." instance=ExtResource("10")]
+position = Vector2(1494, 424)
+z_index = 11
+scale = Vector2(-1, 1)
+
+[node name="leaning-ember_39" parent="." instance=ExtResource("12")]
+position = Vector2(1456, 558)
+z_index = 12
+
+[node name="red-fork-maple_40" parent="." instance=ExtResource("10")]
+position = Vector2(1478, 736)
+z_index = 13
+scale = Vector2(-1, 1)
+
+[node name="copper-column_41" parent="." instance=ExtResource("11")]
+position = Vector2(1434, 856)
+z_index = 14
+scale = Vector2(-1, 1)
+
+[node name="spreading-ruby_42" parent="." type="Sprite2D"]
+position = Vector2(30, 132)
+z_index = 22
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="leaning-crimson_43" parent="." type="Sprite2D"]
+position = Vector2(108, 204)
+z_index = 22
+scale = Vector2(-1, 1)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-114, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="hanging-copper_44" parent="." type="Sprite2D"]
+position = Vector2(16, 424)
+z_index = 22
+scale = Vector2(-1, 1)
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-116, -118)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_45" parent="." type="Sprite2D"]
+position = Vector2(24, 526)
+z_index = 22
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="spreading-ruby_46" parent="." type="Sprite2D"]
+position = Vector2(8, 708)
+z_index = 22
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_47" parent="." type="Sprite2D"]
+position = Vector2(28, 798)
+z_index = 22
+scale = Vector2(-1, 1)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="spreading-ruby_48" parent="." type="Sprite2D"]
+position = Vector2(430, -14)
+z_index = 22
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="hanging-copper_49" parent="." type="Sprite2D"]
+position = Vector2(180, -2)
+z_index = 22
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-116, -118)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_50" parent="." type="Sprite2D"]
+position = Vector2(28, 36)
+z_index = 22
+scale = Vector2(-1, 1)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="spreading-ruby_51" parent="." type="Sprite2D"]
+position = Vector2(1116, -6)
+z_index = 22
+scale = Vector2(-1, 1)
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="hanging-copper_52" parent="." type="Sprite2D"]
+position = Vector2(1318, 10)
+z_index = 22
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-116, -118)
+metadata/motion_owner = "canopy breeze"
+
+[node name="ember-fork_53" parent="." type="Sprite2D"]
+position = Vector2(1334, 166)
+z_index = 22
+scale = Vector2(-1, 1)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-108, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="leaning-crimson_54" parent="." type="Sprite2D"]
+position = Vector2(1430, 240)
+z_index = 22
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-114, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="spreading-ruby_55" parent="." type="Sprite2D"]
+position = Vector2(1428, 438)
+z_index = 22
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="hanging-copper_56" parent="." type="Sprite2D"]
+position = Vector2(1398, 556)
+z_index = 22
+scale = Vector2(-1, 1)
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-116, -118)
+metadata/motion_owner = "canopy breeze"
+
+[node name="ember-fork_57" parent="." type="Sprite2D"]
+position = Vector2(1310, 626)
+z_index = 22
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-108, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_58" parent="." type="Sprite2D"]
+position = Vector2(1316, 704)
+z_index = 22
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="hanging-copper_59" parent="." type="Sprite2D"]
+position = Vector2(1446, 736)
+z_index = 22
+scale = Vector2(-1, 1)
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-116, -118)
+metadata/motion_owner = "canopy breeze"
+
+[node name="spreading-ruby_60" parent="." type="Sprite2D"]
+position = Vector2(1396, 836)
+z_index = 22
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="copper-cascade_61" parent="." type="Sprite2D"]
+position = Vector2(170, 8)
+z_index = 24
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-72, -44)
+metadata/motion_owner = "canopy breeze"
+
+[node name="carmine-umbrella_62" parent="." type="Sprite2D"]
+position = Vector2(422, -8)
+z_index = 24
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-94, -48)
+metadata/motion_owner = "canopy breeze"
+
+[node name="scarlet-spray_63" parent="." type="Sprite2D"]
+position = Vector2(16, 136)
+z_index = 24
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-74, -40)
+metadata/motion_owner = "canopy breeze"
+
+[node name="carmine-umbrella_64" parent="." type="Sprite2D"]
+position = Vector2(142, 200)
+z_index = 24
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-94, -48)
+metadata/motion_owner = "canopy breeze"
+
+[node name="copper-cascade_65" parent="." type="Sprite2D"]
+position = Vector2(52, 408)
+z_index = 24
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-72, -44)
+metadata/motion_owner = "canopy breeze"
+
+[node name="scarlet-spray_66" parent="." type="Sprite2D"]
+position = Vector2(80, 706)
+z_index = 24
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-74, -40)
+metadata/motion_owner = "canopy breeze"
+
+[node name="carmine-umbrella_67" parent="." type="Sprite2D"]
+position = Vector2(1120, 4)
+z_index = 24
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-94, -48)
+metadata/motion_owner = "canopy breeze"
+
+[node name="copper-cascade_68" parent="." type="Sprite2D"]
+position = Vector2(1344, 14)
+z_index = 24
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-72, -44)
+metadata/motion_owner = "canopy breeze"
+
+[node name="copper-cascade_69" parent="." type="Sprite2D"]
+position = Vector2(1278, 152)
+z_index = 24
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-72, -44)
+metadata/motion_owner = "canopy breeze"
+
+[node name="carmine-umbrella_70" parent="." type="Sprite2D"]
+position = Vector2(1394, 234)
+z_index = 24
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-94, -48)
+metadata/motion_owner = "canopy breeze"
+
+[node name="carmine-umbrella_71" parent="." type="Sprite2D"]
+position = Vector2(1384, 436)
+z_index = 24
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-94, -48)
+metadata/motion_owner = "canopy breeze"
+
+[node name="copper-cascade_72" parent="." type="Sprite2D"]
+position = Vector2(1322, 588)
+z_index = 24
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-72, -44)
+metadata/motion_owner = "canopy breeze"
+
+[node name="scarlet-spray_73" parent="." type="Sprite2D"]
+position = Vector2(1422, 794)
+z_index = 24
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-74, -40)
+metadata/motion_owner = "canopy breeze"
+
+[node name="copper-cascade_74" parent="." type="Sprite2D"]
+position = Vector2(640, 884)
+z_index = 52
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-72, -44)
+metadata/motion_owner = "canopy breeze"
+
+[node name="scarlet-spray_75" parent="." type="Sprite2D"]
+position = Vector2(390, 882)
+z_index = 52
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-74, -40)
+metadata/motion_owner = "canopy breeze"
+
+[node name="ochre-boulder_76" parent="." type="Sprite2D"]
+position = Vector2(284, 178)
+z_index = 32
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-48, -76)
+metadata/motion_owner = "fixed"
+
+[node name="split-stone_77" parent="." type="Sprite2D"]
+position = Vector2(1004, 180)
+z_index = 32
+texture = ExtResource("20")
+centered = false
+offset = Vector2(-58, -68)
+metadata/motion_owner = "fixed"
+
+[node name="bracken-fan_78" parent="." type="Sprite2D"]
+position = Vector2(334, 162)
+z_index = 32
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-48, -70)
+metadata/motion_owner = "tip breeze"
+
+[node name="sickle-fern_79" parent="." type="Sprite2D"]
+position = Vector2(1090, 180)
+z_index = 32
+texture = ExtResource("22")
+centered = false
+offset = Vector2(-30, -68)
+metadata/motion_owner = "tip breeze"
+
+[node name="sumac-shrub_80" parent="." type="Sprite2D"]
+position = Vector2(448, 172)
+z_index = 32
+texture = ExtResource("23")
+centered = false
+offset = Vector2(-60, -74)
+metadata/motion_owner = "tip breeze"
+
+[node name="flat-skerry_81" parent="." type="Sprite2D"]
+position = Vector2(182, 392)
+z_index = 32
+texture = ExtResource("24")
+centered = false
+offset = Vector2(-50, -32)
+metadata/motion_owner = "fixed"
+
+[node name="sickle-fern_82" parent="." type="Sprite2D"]
+position = Vector2(242, 438)
+z_index = 32
+texture = ExtResource("22")
+centered = false
+offset = Vector2(-30, -68)
+metadata/motion_owner = "tip breeze"
+
+[node name="ochre-boulder_83" parent="." type="Sprite2D"]
+position = Vector2(202, 698)
+z_index = 32
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-48, -76)
+metadata/motion_owner = "fixed"
+
+[node name="bracken-fan_84" parent="." type="Sprite2D"]
+position = Vector2(208, 830)
+z_index = 32
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-48, -70)
+metadata/motion_owner = "tip breeze"
+
+[node name="flat-skerry_85" parent="." type="Sprite2D"]
+position = Vector2(1252, 382)
+z_index = 32
+texture = ExtResource("24")
+centered = false
+offset = Vector2(-50, -32)
+metadata/motion_owner = "fixed"
+
+[node name="sickle-fern_86" parent="." type="Sprite2D"]
+position = Vector2(1304, 372)
+z_index = 32
+texture = ExtResource("22")
+centered = false
+offset = Vector2(-30, -68)
+metadata/motion_owner = "tip breeze"
+
+[node name="ochre-boulder_87" parent="." type="Sprite2D"]
+position = Vector2(1258, 796)
+z_index = 32
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-48, -76)
+metadata/motion_owner = "fixed"
+
+[node name="bracken-fan_88" parent="." type="Sprite2D"]
+position = Vector2(1152, 864)
+z_index = 32
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-48, -70)
+metadata/motion_owner = "tip breeze"
+
+[node name="ember-fork_89" parent="." type="Sprite2D"]
+position = Vector2(26, 926)
+z_index = 40
+scale = Vector2(-1, 1)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-108, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_90" parent="." type="Sprite2D"]
+position = Vector2(166, 952)
+z_index = 41
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="spreading-ruby_91" parent="." type="Sprite2D"]
+position = Vector2(244, 918)
+z_index = 42
+scale = Vector2(-1, 1)
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="leaning-crimson_92" parent="." type="Sprite2D"]
+position = Vector2(410, 904)
+z_index = 40
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-114, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="ember-fork_93" parent="." type="Sprite2D"]
+position = Vector2(562, 936)
+z_index = 41
+scale = Vector2(-1, 1)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-108, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="hanging-copper_94" parent="." type="Sprite2D"]
+position = Vector2(640, 894)
+z_index = 42
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-116, -118)
+metadata/motion_owner = "canopy breeze"
+
+[node name="spreading-ruby_95" parent="." type="Sprite2D"]
+position = Vector2(770, 932)
+z_index = 40
+scale = Vector2(-1, 1)
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="leaning-crimson_96" parent="." type="Sprite2D"]
+position = Vector2(922, 908)
+z_index = 41
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-114, -92)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_97" parent="." type="Sprite2D"]
+position = Vector2(1036, 940)
+z_index = 42
+scale = Vector2(-1, 1)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="spreading-ruby_98" parent="." type="Sprite2D"]
+position = Vector2(1236, 904)
+z_index = 40
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-134, -104)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wine-shelf_99" parent="." type="Sprite2D"]
+position = Vector2(1362, 922)
+z_index = 41
+scale = Vector2(-1, 1)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-126, -84)
+metadata/motion_owner = "canopy breeze"
+
+[node name="wild-berriesStand_100" parent="." type="Marker2D"]
+position = Vector2(544, 320)
+z_index = 0
+
+[node name="broad-offering_0" parent="wild-berriesStand_100" instance=ExtResource("25")]
+position = Vector2(0, 28)
+z_index = 36
+
+[node name="wild-berries_1" parent="wild-berriesStand_100" type="Sprite2D"]
+position = Vector2(0, 10)
+z_index = 42
+texture = ExtResource("26")
+centered = false
+offset = Vector2(-32, -70)
+metadata/motion_owner = "fixed"
+
+[node name="CellCenter_2" parent="wild-berriesStand_100" type="Marker2D"]
+position = Vector2(0, 0)
+z_index = 0
+
+[node name="golden-pearStand_101" parent="." type="Marker2D"]
+position = Vector2(916, 320)
+z_index = 0
+
+[node name="low-offering_0" parent="golden-pearStand_101" instance=ExtResource("27")]
+position = Vector2(0, 28)
+z_index = 36
+
+[node name="golden-pear_1" parent="golden-pearStand_101" type="Sprite2D"]
+position = Vector2(0, 10)
+z_index = 42
+texture = ExtResource("28")
+centered = false
+offset = Vector2(-32, -58)
+metadata/motion_owner = "fixed"
+
+[node name="CellCenter_2" parent="golden-pearStand_101" type="Marker2D"]
+position = Vector2(0, 0)
+z_index = 0
+
+[node name="crabappleStand_102" parent="." type="Marker2D"]
+position = Vector2(730, 568)
+z_index = 0
+
+[node name="broad-offering_0" parent="crabappleStand_102" instance=ExtResource("25")]
+position = Vector2(0, 28)
+z_index = 36
+
+[node name="crabapple_1" parent="crabappleStand_102" type="Sprite2D"]
+position = Vector2(0, 10)
+z_index = 42
+texture = ExtResource("29")
+centered = false
+offset = Vector2(-28, -62)
+metadata/motion_owner = "fixed"
+
+[node name="CellCenter_2" parent="crabappleStand_102" type="Marker2D"]
+position = Vector2(0, 0)
+z_index = 0
+
+[node name="charlie-scale-study_103" parent="." type="Sprite2D"]
+position = Vector2(482, 692)
+z_index = 50
+texture = ExtResource("30")
+centered = false
+offset = Vector2(-114, -66)
+metadata/motion_owner = "fixed"

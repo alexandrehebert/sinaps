@@ -14,7 +14,7 @@ const requests = []
 const server = http.createServer((req,res)=>{
   const url = new URL(req.url,"http://localhost")
   const file = url.pathname.slice(1) || "index.html"
-  if (!/^index[\w.]+$/.test(file)) return res.writeHead(404).end()
+  if (!/^index[\w.-]+$/.test(file)) return res.writeHead(404).end()
   requests.push(file)
   const stale = file==="index.html" && !url.searchParams.has("release")
   const source = path.join(published && !stale ? current : old,file)
@@ -34,7 +34,7 @@ async function run(){
     const page = await browser.newPage({viewport:{width:1100,height:800}})
     page.on("pageerror",console.error)
     await page.goto("http://127.0.0.1:"+server.address().port+"/")
-    await page.locator(".mark").evaluate(img=>img.decode())
+    await page.locator(".mark:visible").waitFor()
     assert.equal(await page.locator("h1").innerText(),"SINAPS")
     await page.screenshot({path:path.join(current,"../review/loading.png")})
     const ready = ()=>page.locator("#canvas:not([inert])").waitFor()
@@ -48,14 +48,25 @@ async function run(){
     assert.equal(await page.title(),"SINAPS")
     assert.deepEqual(requests.filter(f=>f.endsWith(".pck")),[pack(current)])
     assert.ok(requests.filter(f=>f==="index.release.json").length>=2)
-    const icon = await page.locator('link[rel="icon"]').getAttribute("href")
-    console.log("Runtime icon",icon.slice(0,70))
-    assert.ok(await page.evaluate(async href=>{
-      const img = new Image()
-      img.src = href
-      await img.decode()
-      return img.naturalWidth >= 16
-    },icon))
+    for(const rel of ["icon","apple-touch-icon"]){
+      const href = await page.locator('link[rel="'+rel+'"]').getAttribute("href")
+      const colors = await page.evaluate(async href=>{
+        const img = new Image()
+        img.src = href
+        await img.decode()
+        const ctx = document.createElement("canvas").getContext("2d")
+        ctx.drawImage(img,0,0,32,32)
+        const pixels = ctx.getImageData(0,0,32,32).data
+        let sage=0, charcoal=0
+        for(let i=0;i<pixels.length;i+=4){
+          const [r,g,b] = pixels.subarray(i,i+3)
+          if(g>160 && g-r>7 && g-b>32) sage++
+          if(r===34 && g===35 && b===32) charcoal++
+        }
+        return {sage,charcoal}
+      },href)
+      assert.ok(colors.sage>100 && colors.charcoal>100,rel+" should use the sage mark")
+    }
     console.log("Updated after stale HTML. Network requests:",requests)
   } finally {
     await browser.close()

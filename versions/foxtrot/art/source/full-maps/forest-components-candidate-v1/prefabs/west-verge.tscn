@@ -1,0 +1,326 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://textures/west-lower-bank-shade.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/amber-underleaf-shade.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/bank-upright-shade.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/bank-sloping-limb-shade.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/bank-moss-root-shade.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/red-west-low-shade.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/west-plum-tip-shade.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/amber-west-upper-shade.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/amber-west-mid-shade.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/amber-west-tail-shade.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/plum-west-bottom-shade.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/red-west-bottom-shade.png" id="12"]
+[ext_resource type="Texture2D" path="res://textures/west-split-shade.png" id="13"]
+[ext_resource type="Texture2D" path="res://textures/southwest-wedge-shade.png" id="14"]
+[ext_resource type="Texture2D" path="res://textures/west-fan-shade.png" id="15"]
+[ext_resource type="Texture2D" path="res://textures/bank-upright-contact.png" id="16"]
+[ext_resource type="Texture2D" path="res://textures/bank-moss-root-contact.png" id="17"]
+[ext_resource type="Texture2D" path="res://textures/west-split-contact.png" id="18"]
+[ext_resource type="Texture2D" path="res://textures/southwest-wedge-contact.png" id="19"]
+[ext_resource type="Texture2D" path="res://textures/west-fan-contact.png" id="20"]
+[ext_resource type="Texture2D" path="res://textures/amber-underleaf.png" id="21"]
+[ext_resource type="PackedScene" path="res://prefabs/rooted-red-maple.tscn" id="22"]
+[ext_resource type="Texture2D" path="res://textures/bank-sloping-limb.png" id="23"]
+[ext_resource type="Texture2D" path="res://textures/bank-moss-root.png" id="24"]
+[ext_resource type="Texture2D" path="res://textures/amber-west-tail.png" id="25"]
+[ext_resource type="Texture2D" path="res://textures/west-plum-tip.png" id="26"]
+[ext_resource type="Texture2D" path="res://textures/amber-west-upper.png" id="27"]
+[ext_resource type="Texture2D" path="res://textures/amber-west-mid.png" id="28"]
+[ext_resource type="Texture2D" path="res://textures/plum-west-bottom.png" id="29"]
+[ext_resource type="Texture2D" path="res://textures/west-split.png" id="30"]
+[ext_resource type="Texture2D" path="res://textures/southwest-wedge.png" id="31"]
+[ext_resource type="Texture2D" path="res://textures/west-fan.png" id="32"]
+
+[node name="west-verge" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="west-lower-bank-shade" type="Sprite2D" parent="."]
+position = Vector2(-10, 520)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(10, 3)
+z_as_relative = false
+z_index = -398
+metadata/motion_owner = "static"
+
+[node name="amber-underleaf-shade" type="Sprite2D" parent="."]
+position = Vector2(80, 481)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-76, -76)
+z_as_relative = false
+z_index = -389
+metadata/motion_owner = "static"
+
+[node name="bank-upright-shade" type="Sprite2D" parent="."]
+position = Vector2(151, 354)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-65, -190)
+z_as_relative = false
+z_index = -377
+metadata/motion_owner = "static"
+
+[node name="bank-sloping-limb-shade" type="Sprite2D" parent="."]
+position = Vector2(110, 585)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-106, -109)
+z_as_relative = false
+z_index = -376
+metadata/motion_owner = "static"
+
+[node name="bank-moss-root-shade" type="Sprite2D" parent="."]
+position = Vector2(53, 554)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-49, -30)
+z_as_relative = false
+z_index = -375
+metadata/motion_owner = "static"
+
+[node name="red-west-low-shade" type="Sprite2D" parent="."]
+position = Vector2(154, 211)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-114, -127)
+z_as_relative = false
+z_index = -367
+metadata/motion_owner = "static"
+
+[node name="west-plum-tip-shade" type="Sprite2D" parent="."]
+position = Vector2(25, 270)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-21, -94)
+z_as_relative = false
+z_index = -366
+metadata/motion_owner = "static"
+
+[node name="amber-west-upper-shade" type="Sprite2D" parent="."]
+position = Vector2(47, 366)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-43, -114)
+z_as_relative = false
+z_index = -365
+metadata/motion_owner = "static"
+
+[node name="amber-west-mid-shade" type="Sprite2D" parent="."]
+position = Vector2(64, 426)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-60, -98)
+z_as_relative = false
+z_index = -364
+metadata/motion_owner = "static"
+
+[node name="amber-west-tail-shade" type="Sprite2D" parent="."]
+position = Vector2(122, 476)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-118, -126)
+z_as_relative = false
+z_index = -363
+metadata/motion_owner = "static"
+
+[node name="plum-west-bottom-shade" type="Sprite2D" parent="."]
+position = Vector2(60, 696)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-56, -138)
+z_as_relative = false
+z_index = -362
+metadata/motion_owner = "static"
+
+[node name="red-west-bottom-shade" type="Sprite2D" parent="."]
+position = Vector2(114, 756)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-110, -126)
+z_as_relative = false
+z_index = -361
+metadata/motion_owner = "static"
+
+[node name="west-split-shade" type="Sprite2D" parent="."]
+position = Vector2(199, 405)
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-41, -51)
+z_as_relative = false
+z_index = -339
+metadata/motion_owner = "static"
+
+[node name="southwest-wedge-shade" type="Sprite2D" parent="."]
+position = Vector2(200, 701)
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-46, -57)
+z_as_relative = false
+z_index = -337
+metadata/motion_owner = "static"
+
+[node name="west-fan-shade" type="Sprite2D" parent="."]
+position = Vector2(243, 440)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-35, -60)
+z_as_relative = false
+z_index = -333
+metadata/motion_owner = "static"
+
+[node name="bank-upright-contact" type="Sprite2D" parent="."]
+position = Vector2(151, 354)
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-34, -9)
+z_as_relative = false
+z_index = -316
+metadata/motion_owner = "static"
+
+[node name="bank-moss-root-contact" type="Sprite2D" parent="."]
+position = Vector2(53, 554)
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-31, -9)
+z_as_relative = false
+z_index = -315
+metadata/motion_owner = "static"
+
+[node name="west-split-contact" type="Sprite2D" parent="."]
+position = Vector2(199, 405)
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-42, -9)
+z_as_relative = false
+z_index = -311
+metadata/motion_owner = "static"
+
+[node name="southwest-wedge-contact" type="Sprite2D" parent="."]
+position = Vector2(200, 701)
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-42, -9)
+z_as_relative = false
+z_index = -309
+metadata/motion_owner = "static"
+
+[node name="west-fan-contact" type="Sprite2D" parent="."]
+position = Vector2(243, 440)
+texture = ExtResource("20")
+centered = false
+offset = Vector2(-25, -9)
+z_as_relative = false
+z_index = -305
+metadata/motion_owner = "static"
+
+[node name="amber-underleaf" type="Sprite2D" parent="."]
+position = Vector2(80, 481)
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-80, -76)
+z_as_relative = false
+z_index = -294
+metadata/motion_owner = "wind optional"
+
+[node name="rooted-red-maple" instance=ExtResource("22") parent="."]
+position = Vector2(151, 354)
+
+[node name="bank-sloping-limb" type="Sprite2D" parent="."]
+position = Vector2(110, 585)
+texture = ExtResource("23")
+centered = false
+offset = Vector2(-110, -110)
+z_as_relative = false
+z_index = -269
+metadata/motion_owner = "static"
+
+[node name="bank-moss-root-seat" type="Marker2D" parent="bank-sloping-limb"]
+position = Vector2(-57, -31)
+
+[node name="bank-moss-root" type="Sprite2D" parent="bank-sloping-limb/bank-moss-root-seat"]
+position = Vector2(0, 0)
+texture = ExtResource("24")
+centered = false
+offset = Vector2(-53, -32)
+z_as_relative = false
+z_index = -268
+metadata/motion_owner = "static"
+
+[node name="amber-west-tail-seat" type="Marker2D" parent="bank-sloping-limb"]
+position = Vector2(12, -109)
+
+[node name="amber-west-tail" type="Sprite2D" parent="bank-sloping-limb/amber-west-tail-seat"]
+position = Vector2(0, 0)
+texture = ExtResource("25")
+centered = false
+offset = Vector2(-122, -120)
+z_as_relative = false
+z_index = -255
+metadata/motion_owner = "wind optional"
+
+[node name="west-plum-tip" type="Sprite2D" parent="."]
+position = Vector2(25, 270)
+texture = ExtResource("26")
+centered = false
+offset = Vector2(-25, -88)
+z_as_relative = false
+z_index = -258
+metadata/motion_owner = "wind optional"
+
+[node name="amber-west-upper" type="Sprite2D" parent="."]
+position = Vector2(47, 366)
+texture = ExtResource("27")
+centered = false
+offset = Vector2(-47, -107)
+z_as_relative = false
+z_index = -257
+metadata/motion_owner = "wind optional"
+
+[node name="amber-west-mid" type="Sprite2D" parent="."]
+position = Vector2(64, 426)
+texture = ExtResource("28")
+centered = false
+offset = Vector2(-64, -92)
+z_as_relative = false
+z_index = -256
+metadata/motion_owner = "wind optional"
+
+[node name="plum-west-bottom" type="Sprite2D" parent="."]
+position = Vector2(60, 696)
+texture = ExtResource("29")
+centered = false
+offset = Vector2(-60, -132)
+z_as_relative = false
+z_index = -254
+metadata/motion_owner = "wind optional"
+
+[node name="west-split" type="Sprite2D" parent="."]
+position = Vector2(199, 405)
+texture = ExtResource("30")
+centered = false
+offset = Vector2(-41, -65)
+z_as_relative = false
+z_index = -230
+metadata/motion_owner = "static"
+
+[node name="southwest-wedge" type="Sprite2D" parent="."]
+position = Vector2(200, 701)
+texture = ExtResource("31")
+centered = false
+offset = Vector2(-46, -67)
+z_as_relative = false
+z_index = -228
+metadata/motion_owner = "static"
+
+[node name="west-fan" type="Sprite2D" parent="."]
+position = Vector2(243, 440)
+texture = ExtResource("32")
+centered = false
+offset = Vector2(-39, -65)
+z_as_relative = false
+z_index = -224
+metadata/motion_owner = "wind optional"

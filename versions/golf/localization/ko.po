@@ -78,6 +78,9 @@ msgstr "길이"
 msgid "BEST"
 msgstr "최고 기록"
 
+msgid "Speed"
+msgstr "속도"
+
 msgid "SPEED"
 msgstr "속도"
 
@@ -92,6 +95,9 @@ msgstr "%d / %d 클리어"
 
 msgid "Back"
 msgstr "뒤로"
+
+msgid "Settings"
+msgstr "설정"
 
 msgid "Paused"
 msgstr "일시 정지"
@@ -290,3 +296,81 @@ msgstr "돌을 밀 공간이 없었어요."
 
 msgid "The patrol caught you."
 msgstr "순찰대에 잡혔어요."
+
+msgid "Camera"
+msgstr "카메라"
+
+msgid "Full map"
+msgstr "전체 지도"
+
+msgid "Follow snake"
+msgstr "뱀 따라가기"
+
+msgid "Origins"
+msgstr "기원"
+
+msgid "Forest"
+msgstr "숲"
+
+msgid "Finish %s to unlock"
+msgstr "%s 완료 시 잠금 해제"
+
+msgid "%s unlocked"
+msgstr "%s 잠금 해제"
+
+msgid "Clearing"
+msgstr "빈터"
+
+msgid "Hollow"
+msgstr "나무 구멍"
+
+msgid "Canopy"
+msgstr "잎의 지붕"
+
+msgid "Roots"
+msgstr "뿌리"
+
+msgid "Treetops"
+msgstr "나무 꼭대기"
+
+msgid "Heartwood"
+msgstr "심재"
+
+msgid "Find both keys."
+msgstr "열쇠 두 개를 모두 찾으세요."
+
+msgid "Power the gate and collect the key."
+msgstr "문에 전원을 공급하고 열쇠를 얻으세요."
+
+msgid "Circuit"
+msgstr "회로"
+
+msgid "Pulse"
+msgstr "펄스"
+
+msgid "Relay"
+msgstr "릴레이"
+
+msgid "Capacitor"
+msgstr "축전기"
+
+msgid "Parallel"
+msgstr "병렬"
+
+msgid "Loopback"
+msgstr "루프백"
+
+msgid "Overdrive"
+msgstr "과부하"
+
+msgid "Collect three charges and power the gate."
+msgstr "전하 세 개를 모아 문에 전원을 공급하세요."
+
+msgid "Leave a stone on each plate."
+msgstr "각 발판에 돌을 하나씩 놓으세요."
+
+msgid "Collect charges to grow"
+msgstr "전하를 모아 성장하세요"
+
+msgid "Charges left  %d"
+msgstr "남은 전하  %d"

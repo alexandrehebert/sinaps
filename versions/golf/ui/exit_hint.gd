@@ -39,9 +39,9 @@ func display(source, group: Dictionary, unit: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_circle(Vector2.ZERO, 57, board.INK, true, -1, true)
+	draw_circle(Vector2.ZERO, 57, board.biome.background, true, -1, true)
 	draw_set_transform(Vector2.ZERO, direction.angle())
-	draw_colored_polygon(PackedVector2Array([Vector2(48,-28),Vector2(88,0),Vector2(48,28)]),board.INK)
+	draw_colored_polygon(PackedVector2Array([Vector2(48,-28),Vector2(88,0),Vector2(48,28)]),board.biome.background)
 	draw_colored_polygon(PackedVector2Array([Vector2(55,-17),Vector2(79,0),Vector2(55,17)]),tint)
 	if not unlocked:
 		draw_set_transform(Vector2.ZERO)
@@ -50,6 +50,6 @@ func _draw() -> void:
 	draw_texture_rect_region(board.Marks, face, board._region(glyph))
 	if count > 1:
 		var dot := Vector2(-40 if direction.x >= 0 else 40, -40 if direction.y >= 0 else 40)
-		draw_circle(dot,26,board.INK,true,-1,true)
+		draw_circle(dot,26,board.biome.background,true,-1,true)
 		draw_circle(dot,21,tint,true,-1,true)
-		draw_string(ThemeDB.fallback_font,dot+Vector2(-21,12),str(count),HORIZONTAL_ALIGNMENT_CENTER,42,34,board.INK)
+		draw_string(ThemeDB.fallback_font,dot+Vector2(-21,12),str(count),HORIZONTAL_ALIGNMENT_CENTER,42,34,board.biome.background)

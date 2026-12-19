@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/young-fern.png" id="1"]
+
+[node name="young-fern" type="Node2D"]
+texture_filter = 1
+
+[node name="Art" type="Sprite2D" parent="."]
+centered = false
+texture = ExtResource("1")
+offset = Vector2(-16, -27)

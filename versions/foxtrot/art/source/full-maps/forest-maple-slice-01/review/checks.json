@@ -1,0 +1,23 @@
+{
+  "source_box": [
+    54,
+    0,
+    836,
+    266
+  ],
+  "native_size": [
+    782,
+    266
+  ],
+  "excluded_pixels": 0,
+  "mean_abs_rgb_delta": 19.85,
+  "exact_pixels": 648,
+  "repeat_tile_max_channel_step": 2,
+  "fern_delta_native": [
+    164,
+    70
+  ],
+  "vacated_pixels_exact": 5160,
+  "second_fern_rendered": true,
+  "restored_frame_exact": true
+}

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/red.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/copper.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/red-fan.tscn" id="3"]
+
+[node name="RearCanopy" type="Node2D"]
+texture_filter = 1
+
+[node name="red-1" parent="." instance=ExtResource("1")]
+position = Vector2(110, 69)
+z_index = -55
+modulate = Color(0.51,0.51,0.51,1)
+
+[node name="copper-2" parent="." instance=ExtResource("2")]
+position = Vector2(202, 32)
+z_index = -51
+modulate = Color(0.61,0.61,0.61,1)
+
+[node name="red-3" parent="." instance=ExtResource("1")]
+position = Vector2(292, 30)
+z_index = -53
+modulate = Color(0.46,0.46,0.46,1)
+
+[node name="red-4" parent="." instance=ExtResource("1")]
+position = Vector2(412, 49)
+z_index = -53
+modulate = Color(0.48,0.48,0.48,1)
+
+[node name="red-5" parent="." instance=ExtResource("1")]
+position = Vector2(504, 22)
+z_index = -52
+modulate = Color(0.55,0.55,0.55,1)
+
+[node name="red-fan-20" parent="." instance=ExtResource("3")]
+position = Vector2(161, 134)
+z_index = -43
+modulate = Color(0.59,0.59,0.59,1)
+
+[node name="red-fan-21" parent="." instance=ExtResource("3")]
+position = Vector2(8, 212)
+z_index = -44
+modulate = Color(0.67,0.67,0.67,1)
+

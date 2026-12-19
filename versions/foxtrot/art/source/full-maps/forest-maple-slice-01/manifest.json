@@ -1,0 +1,539 @@
+{
+  "aperture": [
+    54,
+    0,
+    836,
+    266
+  ],
+  "parts": {
+    "fork": {
+      "size": [
+        138,
+        182
+      ],
+      "pivot": [
+        109,
+        178
+      ],
+      "role": "wood junction \u00b7 front root"
+    },
+    "red-fan": {
+      "size": [
+        184,
+        90
+      ],
+      "pivot": [
+        92,
+        66
+      ],
+      "role": "branch seat \u00b7 canopy"
+    },
+    "copper-fan": {
+      "size": [
+        212,
+        126
+      ],
+      "pivot": [
+        104,
+        94
+      ],
+      "role": "branch seat \u00b7 canopy"
+    },
+    "red": {
+      "size": [
+        218,
+        102
+      ],
+      "pivot": [
+        118,
+        79
+      ],
+      "role": "branch seat \u00b7 canopy"
+    },
+    "copper": {
+      "size": [
+        238,
+        144
+      ],
+      "pivot": [
+        124,
+        108
+      ],
+      "role": "branch seat \u00b7 canopy"
+    },
+    "red-sprig": {
+      "size": [
+        86,
+        40
+      ],
+      "pivot": [
+        46,
+        36
+      ],
+      "role": "branch seat \u00b7 small growth"
+    },
+    "buttress": {
+      "size": [
+        344,
+        206
+      ],
+      "pivot": [
+        272,
+        198
+      ],
+      "role": "planted toe \u00b7 static wood"
+    },
+    "rear-bough": {
+      "size": [
+        350,
+        172
+      ],
+      "pivot": [
+        312,
+        158
+      ],
+      "role": "wood junction \u00b7 behind buttress"
+    },
+    "crossbar": {
+      "size": [
+        274,
+        22
+      ],
+      "pivot": [
+        137,
+        11
+      ],
+      "role": "beam seat \u00b7 behind arch"
+    },
+    "stone": {
+      "size": [
+        98,
+        58
+      ],
+      "pivot": [
+        54,
+        55
+      ],
+      "role": "soil contact \u00b7 fixed"
+    },
+    "fern": {
+      "size": [
+        120,
+        108
+      ],
+      "pivot": [
+        59,
+        106
+      ],
+      "role": "soil contact \u00b7 rooted foliage"
+    },
+    "soil": {
+      "size": [
+        128,
+        128
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "role": "repeat in both axes \u00b7 unlit terrain"
+    },
+    "arch": {
+      "size": [
+        190,
+        204
+      ],
+      "pivot": [
+        95,
+        202
+      ],
+      "role": "threshold socket \u00b7 arch masonry"
+    },
+    "west-door": {
+      "size": [
+        62,
+        150
+      ],
+      "pivot": [
+        61,
+        152
+      ],
+      "role": "threshold socket \u00b7 door panel with ring"
+    },
+    "east-door": {
+      "size": [
+        58,
+        150
+      ],
+      "pivot": [
+        -1,
+        152
+      ],
+      "role": "threshold socket \u00b7 door panel with ring"
+    },
+    "diagonal-light": {
+      "size": [
+        610,
+        222
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "role": "material decal \u00b7 fixed sunlight"
+    }
+  },
+  "placements": [
+    {
+      "group": "Floor",
+      "key": "diagonal-light",
+      "at": [
+        190,
+        154
+      ],
+      "z": -80,
+      "tint": 1,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "RearCanopy",
+      "key": "red",
+      "at": [
+        110,
+        69
+      ],
+      "z": -55,
+      "tint": 0.51,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "RearCanopy",
+      "key": "copper",
+      "at": [
+        202,
+        32
+      ],
+      "z": -51,
+      "tint": 0.61,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "RearCanopy",
+      "key": "red",
+      "at": [
+        292,
+        30
+      ],
+      "z": -53,
+      "tint": 0.46,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "RearCanopy",
+      "key": "red",
+      "at": [
+        412,
+        49
+      ],
+      "z": -53,
+      "tint": 0.48,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "RearCanopy",
+      "key": "red",
+      "at": [
+        504,
+        22
+      ],
+      "z": -52,
+      "tint": 0.55,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Maple",
+      "key": "rear-bough",
+      "at": [
+        574,
+        134
+      ],
+      "z": -34,
+      "tint": 0.91,
+      "flip": false,
+      "contact": [
+        125,
+        19
+      ]
+    },
+    {
+      "group": "Maple",
+      "key": "buttress",
+      "at": [
+        589,
+        173
+      ],
+      "z": -22,
+      "tint": 0.88,
+      "flip": false,
+      "contact": [
+        115,
+        13
+      ]
+    },
+    {
+      "group": "Maple",
+      "key": "rear-bough",
+      "at": [
+        871,
+        151
+      ],
+      "z": -35,
+      "tint": 0.82,
+      "flip": true,
+      "contact": [
+        102,
+        14
+      ]
+    },
+    {
+      "group": "Maple",
+      "key": "buttress",
+      "at": [
+        868,
+        180
+      ],
+      "z": -23,
+      "tint": 0.96,
+      "flip": true,
+      "contact": [
+        100,
+        13
+      ]
+    },
+    {
+      "group": "Maple",
+      "key": "fork",
+      "at": [
+        622,
+        185
+      ],
+      "z": -17,
+      "tint": 1,
+      "flip": false,
+      "contact": [
+        54,
+        7
+      ]
+    },
+    {
+      "group": "Gate",
+      "key": "crossbar",
+      "at": [
+        670,
+        22
+      ],
+      "z": -16,
+      "tint": 1,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Gate",
+      "key": "crossbar",
+      "at": [
+        784,
+        22
+      ],
+      "z": -16,
+      "tint": 1,
+      "flip": true,
+      "contact": null
+    },
+    {
+      "group": "Gate",
+      "key": "west-door",
+      "at": [
+        730,
+        179
+      ],
+      "z": -14,
+      "tint": 1,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Gate",
+      "key": "east-door",
+      "at": [
+        730,
+        179
+      ],
+      "z": -14,
+      "tint": 1,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Gate",
+      "key": "arch",
+      "at": [
+        730,
+        179
+      ],
+      "z": -12,
+      "tint": 1,
+      "flip": false,
+      "contact": [
+        83,
+        9
+      ]
+    },
+    {
+      "group": "Understory",
+      "key": "red-sprig",
+      "at": [
+        437,
+        165
+      ],
+      "z": -13,
+      "tint": 0.94,
+      "flip": false,
+      "contact": [
+        30,
+        5
+      ]
+    },
+    {
+      "group": "Understory",
+      "key": "stone",
+      "at": [
+        285,
+        176
+      ],
+      "z": -11,
+      "tint": 1,
+      "flip": false,
+      "contact": [
+        42,
+        6
+      ]
+    },
+    {
+      "group": "Understory",
+      "key": "fern",
+      "at": [
+        339,
+        169
+      ],
+      "z": -9,
+      "tint": 1,
+      "flip": false,
+      "contact": [
+        17,
+        4
+      ]
+    },
+    {
+      "group": "Canopy",
+      "key": "red",
+      "at": [
+        79,
+        147
+      ],
+      "z": 3,
+      "tint": 0.82,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "RearCanopy",
+      "key": "red-fan",
+      "at": [
+        161,
+        134
+      ],
+      "z": -43,
+      "tint": 0.59,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "RearCanopy",
+      "key": "red-fan",
+      "at": [
+        8,
+        212
+      ],
+      "z": -44,
+      "tint": 0.67,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Canopy",
+      "key": "red",
+      "at": [
+        134,
+        234
+      ],
+      "z": 4,
+      "tint": 0.67,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Canopy",
+      "key": "red-fan",
+      "at": [
+        155,
+        215
+      ],
+      "z": 5,
+      "tint": 1,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Canopy",
+      "key": "red",
+      "at": [
+        399,
+        34
+      ],
+      "z": 2,
+      "tint": 0.92,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Canopy",
+      "key": "copper",
+      "at": [
+        190,
+        65
+      ],
+      "z": 3,
+      "tint": 0.78,
+      "flip": false,
+      "contact": null
+    },
+    {
+      "group": "Canopy",
+      "key": "copper-fan",
+      "at": [
+        196,
+        48
+      ],
+      "z": 4,
+      "tint": 1,
+      "flip": false,
+      "contact": null
+    }
+  ]
+}

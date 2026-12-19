@@ -5,7 +5,16 @@ const Classic = preload("res://levels/classic.gd")
 const Session = preload("res://app/session.gd")
 const Framing = preload("res://presentation/framing.gd")
 const Steering = preload("res://input/steering.gd")
-var levels := preload("res://levels/catalog.gd").all()
+const Catalog = preload("res://levels/catalog.gd")
+const CAMPAIGNS = Catalog.CAMPAIGNS
+var campaigns := {}
+var campaign := "default"
+var preview := "":
+	set(id):
+		preview = id
+		hud.apply_biome(id)
+var finished := false
+var levels: Array = []
 var profile := preload("res://app/profile.gd").new()
 var steering := Steering.new()
 var keyboard := preload("res://input/keyboard.gd").new()
@@ -23,14 +32,13 @@ var menu := ""
 var select_classic := false
 var language := "en"
 var language_index := 0
+var language_back := "pause"
 var developer := false
 var touch := false
 var testing := false
 var last_view := Vector2.ZERO
 
 func _ready() -> void:
-	# The Web shell and native splash also read this color.
-	RenderingServer.set_default_clear_color(ProjectSettings.get_setting("application/boot_splash/bg_color"))
 	language = Languages.apply(profile.values.language, not testing)
 	hud.game = self
 	inspector.game = self
@@ -45,9 +53,57 @@ func _ready() -> void:
 	keyboard.changed.connect(hud.queue_redraw)
 	keyboard.refresh()
 	touch = DisplayServer.is_touchscreen_available()
-	index = clampi(profile.values.last,0,levels.size()-1)
+	for id in CAMPAIGNS:
+		campaigns[id] = Catalog.all(id)
+	_select_campaign(home_target())
 	show_menu("home")
 	refresh()
+
+func cleared(id: String) -> int:
+	var count := 0
+	for level in campaigns[id]:
+		if level.title in profile.values.complete:
+			count += 1
+	return count
+
+func unlocked(id: String) -> bool:
+	for key in CAMPAIGNS:
+		if key == id:
+			return true
+		if cleared(key) != campaigns[key].size():
+			break
+	return false
+
+func next_campaign() -> String:
+	var ids := CAMPAIGNS.keys()
+	var following := ids.find(campaign) + 1
+	return ids[following] if following < ids.size() else ""
+
+func _select_campaign(id: String) -> void:
+	campaign = id
+	preview = id
+	levels = campaigns[id]
+	index = profile.level_index(id, levels)
+
+func active_campaign() -> String:
+	# Old profiles saved tab previews. Only partial clears prove progress there.
+	for id in CAMPAIGNS:
+		var count := cleared(id)
+		if count < campaigns[id].size():
+			return id if count > 0 or profile.values.active_campaign == id else ""
+	return ""
+
+func home_target() -> String:
+	if not preview.is_empty():
+		return preview
+	for id in CAMPAIGNS:
+		if cleared(id) < campaigns[id].size():
+			return id
+	return "default"
+
+func _preview(id: String) -> void:
+	if menu == "home" and id in CAMPAIGNS:
+		preview = id
 
 func load_level(number: int, custom := {}) -> void:
 	index = number
@@ -66,6 +122,7 @@ func restart() -> void:
 
 func _start(definition: Dictionary, custom := false) -> void:
 	cues.silence()
+	finished = false
 	meter.reset()
 	hud.result.elapsed = 0.0
 	at_home = false
@@ -74,15 +131,23 @@ func _start(definition: Dictionary, custom := false) -> void:
 	hud.hits.clear()
 	steering.reset()
 	session = Session.new(definition)
+	session.classic_biome = campaign
 	hud.update_grip(hud.GRIP_TIME)
 	session.modified = custom or developer
 	inspector.note = ""
 	inspector.rate = 2
 	last_view = Vector2.ZERO
-	if not testing and not developer:
-		if profile.values.classic != session.world.classic or profile.values.last != index:
-			profile.values.classic = session.world.classic
-			profile.values.last = index
+	if not developer and not custom:
+		var values: Dictionary = profile.values
+		var changed: bool = values.classic != session.world.classic
+		values.classic = session.world.classic
+		if not values.classic:
+			changed = changed or str(values.positions.get(campaign, "")) != definition.title
+			if cleared(campaign) < levels.size() and values.active_campaign != campaign:
+				values.active_campaign = campaign
+				changed = true
+			values.positions[campaign] = definition.title
+		if changed and not testing:
 			profile.save()
 	refresh()
 
@@ -113,10 +178,12 @@ func after_step() -> void:
 			profile.values.best_length = w.body.size()
 			if not testing:
 				profile.save()
-	elif w.status == "won" and not session.modified and not testing:
+	elif w.status == "won" and not session.modified:
 		if not w.level.title in profile.values.complete:
 			profile.values.complete.append(w.level.title)
-			profile.save()
+			finished = cleared(campaign) == levels.size()
+			if not testing:
+				profile.save()
 
 func refresh() -> void:
 	var view := get_viewport_rect().size
@@ -129,9 +196,11 @@ func refresh() -> void:
 		window_area.size = rect.size
 	if at_home:
 		return
-	board.sync(session.world,session.fraction(),not profile.values.motion)
+	board.sync(session.world,session.fraction(),not profile.values.motion,campaign)
 	var cells := Vector2(session.world.width,session.world.height)
-	var unit := Framing.cell_size(window_area.size, cells, hud.portrait, profile.values.motion, session.world.classic)
+	var classic: bool = session.world.classic
+	var follow: bool = profile.values.classic_follow if classic else profile.values.motion
+	var unit := Framing.cell_size(window_area.size, cells, hud.portrait, follow, classic)
 	board.scale = Vector2.ONE * unit
 	board.position = Framing.origin(window_area.size, cells, unit, board)
 	objective_hints.sync(window_area.size)
@@ -143,12 +212,16 @@ func refresh() -> void:
 func show_menu(page: String) -> void:
 	hud.queue_redraw()
 	hud.hits.clear()
+	if page == "language":
+		language_back = menu if at_home else "pause"
 	if page == "pause" and at_home:
 		page = "home"
 	if page == "pause" and session and session.world.status != "playing":
 		page = ""
 	if page == "home":
-		select_classic = session.world.classic if session else profile.values.classic
+		if not at_home or menu.is_empty():
+			preview = active_campaign()
+			select_classic = session.world.classic if session else profile.values.classic
 		at_home = true
 		window_area.hide()
 	elif page.is_empty():
@@ -171,14 +244,35 @@ func _notification(what: int) -> void:
 
 func action(id: String) -> void:
 	hud.queue_redraw()
+	if id.begins_with("biome/"):
+		_preview(id.trim_prefix("biome/"))
+		return
 	match id:
-		"home","pause","levels","modes","language":
+		"home","settings","pause","levels","modes","language":
 			show_menu(id)
+		"language_back":
+			show_menu(language_back)
 		"close":
 			show_menu("")
 		"classic","campaign":
-			if session and session.world.classic == (id == "classic") and session.world.status == "playing":
+			var classic := id == "classic"
+			var target := campaign
+			if at_home:
+				if not preview.is_empty() or not classic:
+					target = home_target()
+				if not unlocked(target):
+					return
+			var changed := target != campaign
+			if changed:
+				developer = false
+				_select_campaign(target)
+			else:
+				preview = target
+			var resume: bool = session and session.world.classic == classic and session.world.status == "playing"
+			if resume and (classic or not changed):
+				session.classic_biome = campaign
 				show_menu("")
+				refresh()
 			elif id == "classic":
 				start_classic()
 			else:
@@ -187,10 +281,22 @@ func action(id: String) -> void:
 			restart()
 		"continue":
 			if not session.world.classic and session.world.status == "won":
-				load_level((index+1)%levels.size())
+				if finished:
+					var following := next_campaign()
+					if following.is_empty():
+						show_menu("home")
+					else:
+						_select_campaign(following)
+						load_level(index)
+				else:
+					var target := (index+1)%levels.size()
+					if not session.modified and cleared(campaign) < levels.size():
+						while levels[target].title in profile.values.complete:
+							target = (target+1)%levels.size()
+					load_level(target)
 			else:
 				restart()
-		"sound","motion","haptics":
+		"sound","motion","haptics","classic_follow":
 			profile.values[id] = not profile.values[id]
 			if id == "sound" and not profile.values.sound:
 				cues.silence()
@@ -204,18 +310,18 @@ func action(id: String) -> void:
 				hud.update_fonts()
 				if not testing:
 					profile.save()
-				show_menu("pause")
+				show_menu(language_back)
 			elif id.is_valid_int() and int(id) < levels.size():
 				load_level(int(id))
 
 func key(code: int) -> void:
 	hud.queue_redraw()
 	if code == KEY_L:
-		show_menu("pause" if menu == "language" else "language")
+		show_menu(language_back if menu == "language" else "language")
 	elif menu == "language":
 		var options := [""] + Languages.NAMES.keys()
 		if code == KEY_ESCAPE:
-			show_menu("pause")
+			show_menu(language_back)
 		elif code in [KEY_ENTER,KEY_SPACE]:
 			action("locale/" + options[language_index])
 		elif code in [KEY_LEFT,KEY_RIGHT,KEY_UP,KEY_DOWN,KEY_TAB]:
@@ -228,6 +334,16 @@ func key(code: int) -> void:
 				language_index = options.size()-1 if language_index == 0 else maxi(0,language_index-cols)
 			else:
 				language_index = posmod(language_index + (-1 if code == KEY_LEFT else 1), options.size())
+	elif menu == "home" and code in [KEY_LEFT, KEY_RIGHT, KEY_A, KEY_D]:
+		var ids := CAMPAIGNS.keys()
+		var step := -1 if code in [KEY_LEFT, KEY_A] else 1
+		_preview(ids[posmod((0 if preview.is_empty() and step < 0 else ids.find(preview)) + step, ids.size())])
+	elif menu == "settings" and code in [KEY_ESCAPE,KEY_P,KEY_ENTER,KEY_SPACE]:
+		show_menu("home")
+	elif menu == "home" and code == KEY_P:
+		show_menu("settings")
+	elif menu == "home" and code == KEY_ESCAPE:
+		preview = active_campaign()
 	elif menu in ["home","modes"] and code in [KEY_UP,KEY_DOWN,KEY_LEFT,KEY_RIGHT,KEY_W,KEY_A,KEY_S,KEY_D,KEY_TAB,KEY_SPACE,KEY_ENTER,KEY_KP_ENTER]:
 		if code in [KEY_SPACE,KEY_ENTER,KEY_KP_ENTER]:
 			action("classic" if select_classic else "campaign")

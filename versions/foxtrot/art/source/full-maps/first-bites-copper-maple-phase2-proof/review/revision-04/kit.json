@@ -1,0 +1,8406 @@
+{
+  "cell_pitch": 62,
+  "origin": [
+    327,
+    165
+  ],
+  "parts": {
+    "south-bough-shade": {
+      "family": "shade",
+      "size": [
+        772,
+        98
+      ],
+      "pivot": [
+        0,
+        47
+      ],
+      "source_bounds": [
+        274,
+        790,
+        1046,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          0,
+          47
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 294,
+      "completed_underlap_texels": 11692
+    },
+    "east-middle-bank-shade": {
+      "family": "shade",
+      "size": [
+        255,
+        278
+      ],
+      "pivot": [
+        110,
+        16
+      ],
+      "source_bounds": [
+        1205,
+        373,
+        1460,
+        651
+      ],
+      "sockets": {
+        "mount": [
+          110,
+          16
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 574,
+      "completed_underlap_texels": 14375
+    },
+    "west-lower-bank-shade": {
+      "family": "shade",
+      "size": [
+        204,
+        365
+      ],
+      "pivot": [
+        -10,
+        -3
+      ],
+      "source_bounds": [
+        0,
+        523,
+        204,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          -10,
+          -3
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 83,
+      "completed_underlap_texels": 35872
+    },
+    "north-threshold-shadow": {
+      "family": "shade",
+      "size": [
+        214,
+        46
+      ],
+      "pivot": [
+        6,
+        0
+      ],
+      "source_bounds": [
+        618,
+        144,
+        832,
+        190
+      ],
+      "sockets": {
+        "mount": [
+          6,
+          0
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 766,
+      "completed_underlap_texels": 3092
+    },
+    "maple-east-hollow": {
+      "family": "shade",
+      "size": [
+        211,
+        194
+      ],
+      "pivot": [
+        -2,
+        0
+      ],
+      "source_bounds": [
+        986,
+        0,
+        1197,
+        194
+      ],
+      "sockets": {
+        "mount": [
+          -2,
+          0
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2242,
+      "completed_underlap_texels": 19518
+    },
+    "maple-east-root-bed": {
+      "family": "shade",
+      "size": [
+        262,
+        192
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "source_bounds": [
+        781,
+        0,
+        1043,
+        192
+      ],
+      "sockets": {
+        "mount": [
+          0,
+          0
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2404,
+      "completed_underlap_texels": 19532
+    },
+    "maple-west-root-bed": {
+      "family": "shade",
+      "size": [
+        253,
+        195
+      ],
+      "pivot": [
+        0,
+        47
+      ],
+      "source_bounds": [
+        414,
+        0,
+        667,
+        195
+      ],
+      "sockets": {
+        "mount": [
+          0,
+          47
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1302,
+      "completed_underlap_texels": 18799
+    },
+    "maple-west-hollow": {
+      "family": "shade",
+      "size": [
+        323,
+        188
+      ],
+      "pivot": [
+        -7,
+        0
+      ],
+      "source_bounds": [
+        221,
+        0,
+        544,
+        188
+      ],
+      "sockets": {
+        "mount": [
+          -7,
+          0
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2005,
+      "completed_underlap_texels": 24543
+    },
+    "north-bole-spur-shade": {
+      "family": "shade",
+      "size": [
+        74,
+        74
+      ],
+      "pivot": [
+        34,
+        40
+      ],
+      "source_bounds": [
+        322,
+        114,
+        396,
+        188
+      ],
+      "sockets": {
+        "mount": [
+          34,
+          40
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 290,
+      "completed_underlap_texels": 2796
+    },
+    "near-maple-copper-rib-shade": {
+      "family": "shade",
+      "size": [
+        120,
+        86
+      ],
+      "pivot": [
+        73,
+        53
+      ],
+      "source_bounds": [
+        66,
+        784,
+        186,
+        870
+      ],
+      "sockets": {
+        "mount": [
+          73,
+          53
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 5464
+    },
+    "near-plum-west-shade": {
+      "family": "shade",
+      "size": [
+        172,
+        120
+      ],
+      "pivot": [
+        67,
+        113
+      ],
+      "source_bounds": [
+        4,
+        768,
+        176,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          67,
+          113
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 14494
+    },
+    "amber-underleaf-shade": {
+      "family": "shade",
+      "size": [
+        172,
+        137
+      ],
+      "pivot": [
+        76,
+        76
+      ],
+      "source_bounds": [
+        4,
+        405,
+        176,
+        542
+      ],
+      "sockets": {
+        "mount": [
+          76,
+          76
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 16053
+    },
+    "east-underleaf-shade": {
+      "family": "shade",
+      "size": [
+        138,
+        126
+      ],
+      "pivot": [
+        74,
+        60
+      ],
+      "source_bounds": [
+        1322,
+        486,
+        1460,
+        612
+      ],
+      "sockets": {
+        "mount": [
+          74,
+          60
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 11360
+    },
+    "maple-buried-rib-shade": {
+      "family": "shade",
+      "size": [
+        220,
+        178
+      ],
+      "pivot": [
+        95,
+        107
+      ],
+      "source_bounds": [
+        328,
+        6,
+        548,
+        184
+      ],
+      "sockets": {
+        "mount": [
+          95,
+          107
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 89,
+      "completed_underlap_texels": 8850
+    },
+    "north-fan-extended-frond-shade": {
+      "family": "shade",
+      "size": [
+        62,
+        76
+      ],
+      "pivot": [
+        6,
+        78
+      ],
+      "source_bounds": [
+        332,
+        74,
+        394,
+        150
+      ],
+      "sockets": {
+        "mount": [
+          6,
+          78
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 189,
+      "completed_underlap_texels": 1659
+    },
+    "west-maple-bole-shade": {
+      "family": "shade",
+      "size": [
+        242,
+        166
+      ],
+      "pivot": [
+        164,
+        140
+      ],
+      "source_bounds": [
+        426,
+        6,
+        668,
+        172
+      ],
+      "sockets": {
+        "mount": [
+          164,
+          140
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 249,
+      "completed_underlap_texels": 26557
+    },
+    "east-maple-bole-shade": {
+      "family": "shade",
+      "size": [
+        246,
+        182
+      ],
+      "pivot": [
+        59,
+        144
+      ],
+      "source_bounds": [
+        796,
+        6,
+        1042,
+        188
+      ],
+      "sockets": {
+        "mount": [
+          59,
+          144
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 60,
+      "completed_underlap_texels": 27983
+    },
+    "west-reaching-bough-shade": {
+      "family": "shade",
+      "size": [
+        250,
+        170
+      ],
+      "pivot": [
+        171,
+        56
+      ],
+      "source_bounds": [
+        338,
+        6,
+        588,
+        176
+      ],
+      "sockets": {
+        "mount": [
+          171,
+          56
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 544,
+      "completed_underlap_texels": 11377
+    },
+    "east-reaching-bough-shade": {
+      "family": "shade",
+      "size": [
+        156,
+        132
+      ],
+      "pivot": [
+        29,
+        45
+      ],
+      "source_bounds": [
+        920,
+        6,
+        1076,
+        138
+      ],
+      "sockets": {
+        "mount": [
+          29,
+          45
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 243,
+      "completed_underlap_texels": 10803
+    },
+    "west-moss-root-shade": {
+      "family": "shade",
+      "size": [
+        136,
+        128
+      ],
+      "pivot": [
+        90,
+        35
+      ],
+      "source_bounds": [
+        464,
+        58,
+        600,
+        186
+      ],
+      "sockets": {
+        "mount": [
+          90,
+          35
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 901,
+      "completed_underlap_texels": 6887
+    },
+    "west-fork-root-shade": {
+      "family": "shade",
+      "size": [
+        142,
+        138
+      ],
+      "pivot": [
+        82,
+        33
+      ],
+      "source_bounds": [
+        516,
+        58,
+        658,
+        196
+      ],
+      "sockets": {
+        "mount": [
+          82,
+          33
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1311,
+      "completed_underlap_texels": 8676
+    },
+    "east-fork-root-shade": {
+      "family": "shade",
+      "size": [
+        152,
+        124
+      ],
+      "pivot": [
+        62,
+        27
+      ],
+      "source_bounds": [
+        800,
+        72,
+        952,
+        196
+      ],
+      "sockets": {
+        "mount": [
+          62,
+          27
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2053,
+      "completed_underlap_texels": 7592
+    },
+    "east-moss-root-shade": {
+      "family": "shade",
+      "size": [
+        158,
+        110
+      ],
+      "pivot": [
+        43,
+        40
+      ],
+      "source_bounds": [
+        870,
+        46,
+        1028,
+        156
+      ],
+      "sockets": {
+        "mount": [
+          43,
+          40
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 783,
+      "completed_underlap_texels": 7744
+    },
+    "bank-upright-shade": {
+      "family": "shade",
+      "size": [
+        114,
+        220
+      ],
+      "pivot": [
+        65,
+        190
+      ],
+      "source_bounds": [
+        86,
+        164,
+        200,
+        384
+      ],
+      "sockets": {
+        "mount": [
+          65,
+          190
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 473,
+      "completed_underlap_texels": 15617
+    },
+    "bank-sloping-limb-shade": {
+      "family": "shade",
+      "size": [
+        198,
+        196
+      ],
+      "pivot": [
+        106,
+        109
+      ],
+      "source_bounds": [
+        4,
+        476,
+        202,
+        672
+      ],
+      "sockets": {
+        "mount": [
+          106,
+          109
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 480,
+      "completed_underlap_texels": 14355
+    },
+    "bank-moss-root-shade": {
+      "family": "shade",
+      "size": [
+        92,
+        76
+      ],
+      "pivot": [
+        49,
+        30
+      ],
+      "source_bounds": [
+        4,
+        524,
+        96,
+        600
+      ],
+      "sockets": {
+        "mount": [
+          49,
+          30
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 4596
+    },
+    "low-maple-foot-shade": {
+      "family": "shade",
+      "size": [
+        158,
+        138
+      ],
+      "pivot": [
+        79,
+        80
+      ],
+      "source_bounds": [
+        28,
+        732,
+        186,
+        870
+      ],
+      "sockets": {
+        "mount": [
+          79,
+          80
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 9092
+    },
+    "upper-west-plum-shade": {
+      "family": "shade",
+      "size": [
+        174,
+        116
+      ],
+      "pivot": [
+        47,
+        94
+      ],
+      "source_bounds": [
+        4,
+        6,
+        178,
+        122
+      ],
+      "sockets": {
+        "mount": [
+          47,
+          94
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 16487
+    },
+    "upper-west-copper-shade": {
+      "family": "shade",
+      "size": [
+        308,
+        114
+      ],
+      "pivot": [
+        163,
+        59
+      ],
+      "source_bounds": [
+        10,
+        6,
+        318,
+        120
+      ],
+      "sockets": {
+        "mount": [
+          163,
+          59
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1231,
+      "completed_underlap_texels": 23970
+    },
+    "maple-west-fan-shade": {
+      "family": "shade",
+      "size": [
+        256,
+        84
+      ],
+      "pivot": [
+        138,
+        26
+      ],
+      "source_bounds": [
+        274,
+        6,
+        530,
+        90
+      ],
+      "sockets": {
+        "mount": [
+          138,
+          26
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2736,
+      "completed_underlap_texels": 12674
+    },
+    "maple-east-fan-shade": {
+      "family": "shade",
+      "size": [
+        258,
+        120
+      ],
+      "pivot": [
+        150,
+        47
+      ],
+      "source_bounds": [
+        980,
+        6,
+        1238,
+        126
+      ],
+      "sockets": {
+        "mount": [
+          150,
+          47
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1663,
+      "completed_underlap_texels": 20144
+    },
+    "upper-east-copper-shade": {
+      "family": "shade",
+      "size": [
+        256,
+        102
+      ],
+      "pivot": [
+        123,
+        58
+      ],
+      "source_bounds": [
+        1204,
+        6,
+        1460,
+        108
+      ],
+      "sockets": {
+        "mount": [
+          123,
+          58
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 18691
+    },
+    "red-west-high-shade": {
+      "family": "shade",
+      "size": [
+        182,
+        128
+      ],
+      "pivot": [
+        48,
+        87
+      ],
+      "source_bounds": [
+        4,
+        86,
+        186,
+        214
+      ],
+      "sockets": {
+        "mount": [
+          48,
+          87
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 14673
+    },
+    "red-west-low-shade": {
+      "family": "shade",
+      "size": [
+        222,
+        224
+      ],
+      "pivot": [
+        114,
+        127
+      ],
+      "source_bounds": [
+        40,
+        84,
+        262,
+        308
+      ],
+      "sockets": {
+        "mount": [
+          114,
+          127
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 3514,
+      "completed_underlap_texels": 26391
+    },
+    "west-plum-tip-shade": {
+      "family": "shade",
+      "size": [
+        112,
+        136
+      ],
+      "pivot": [
+        21,
+        94
+      ],
+      "source_bounds": [
+        4,
+        176,
+        116,
+        312
+      ],
+      "sockets": {
+        "mount": [
+          21,
+          94
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 11166
+    },
+    "amber-west-upper-shade": {
+      "family": "shade",
+      "size": [
+        132,
+        138
+      ],
+      "pivot": [
+        43,
+        114
+      ],
+      "source_bounds": [
+        4,
+        252,
+        136,
+        390
+      ],
+      "sockets": {
+        "mount": [
+          43,
+          114
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 106,
+      "completed_underlap_texels": 12892
+    },
+    "amber-west-mid-shade": {
+      "family": "shade",
+      "size": [
+        160,
+        154
+      ],
+      "pivot": [
+        60,
+        98
+      ],
+      "source_bounds": [
+        4,
+        328,
+        164,
+        482
+      ],
+      "sockets": {
+        "mount": [
+          60,
+          98
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 66,
+      "completed_underlap_texels": 16402
+    },
+    "amber-west-tail-shade": {
+      "family": "shade",
+      "size": [
+        240,
+        222
+      ],
+      "pivot": [
+        118,
+        126
+      ],
+      "source_bounds": [
+        4,
+        350,
+        244,
+        572
+      ],
+      "sockets": {
+        "mount": [
+          118,
+          126
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 4032,
+      "completed_underlap_texels": 23525
+    },
+    "plum-west-bottom-shade": {
+      "family": "shade",
+      "size": [
+        150,
+        180
+      ],
+      "pivot": [
+        56,
+        138
+      ],
+      "source_bounds": [
+        4,
+        558,
+        154,
+        738
+      ],
+      "sockets": {
+        "mount": [
+          56,
+          138
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1133,
+      "completed_underlap_texels": 17752
+    },
+    "red-west-bottom-shade": {
+      "family": "shade",
+      "size": [
+        246,
+        220
+      ],
+      "pivot": [
+        110,
+        126
+      ],
+      "source_bounds": [
+        4,
+        630,
+        250,
+        850
+      ],
+      "sockets": {
+        "mount": [
+          110,
+          126
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2311,
+      "completed_underlap_texels": 28676
+    },
+    "east-rim-red-shade": {
+      "family": "shade",
+      "size": [
+        120,
+        144
+      ],
+      "pivot": [
+        93,
+        80
+      ],
+      "source_bounds": [
+        1340,
+        22,
+        1460,
+        166
+      ],
+      "sockets": {
+        "mount": [
+          93,
+          80
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 12162
+    },
+    "east-honey-bough-shade": {
+      "family": "shade",
+      "size": [
+        266,
+        230
+      ],
+      "pivot": [
+        112,
+        133
+      ],
+      "source_bounds": [
+        1150,
+        28,
+        1416,
+        258
+      ],
+      "sockets": {
+        "mount": [
+          112,
+          133
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 3128,
+      "completed_underlap_texels": 33700
+    },
+    "east-rim-scarlet-shade": {
+      "family": "shade",
+      "size": [
+        228,
+        175
+      ],
+      "pivot": [
+        148,
+        96
+      ],
+      "source_bounds": [
+        1232,
+        134,
+        1460,
+        309
+      ],
+      "sockets": {
+        "mount": [
+          148,
+          96
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1644,
+      "completed_underlap_texels": 29981
+    },
+    "east-rim-tip-shade": {
+      "family": "shade",
+      "size": [
+        158,
+        144
+      ],
+      "pivot": [
+        130,
+        92
+      ],
+      "source_bounds": [
+        1302,
+        260,
+        1460,
+        404
+      ],
+      "sockets": {
+        "mount": [
+          130,
+          92
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 378,
+      "completed_underlap_texels": 14312
+    },
+    "east-flame-fan-shade": {
+      "family": "shade",
+      "size": [
+        188,
+        190
+      ],
+      "pivot": [
+        114,
+        129
+      ],
+      "source_bounds": [
+        1272,
+        302,
+        1460,
+        492
+      ],
+      "sockets": {
+        "mount": [
+          114,
+          129
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 732,
+      "completed_underlap_texels": 22599
+    },
+    "east-gold-high-shade": {
+      "family": "shade",
+      "size": [
+        170,
+        134
+      ],
+      "pivot": [
+        82,
+        90
+      ],
+      "source_bounds": [
+        1246,
+        432,
+        1416,
+        566
+      ],
+      "sockets": {
+        "mount": [
+          82,
+          90
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1140,
+      "completed_underlap_texels": 10780
+    },
+    "east-gold-low-shade": {
+      "family": "shade",
+      "size": [
+        230,
+        162
+      ],
+      "pivot": [
+        104,
+        105
+      ],
+      "source_bounds": [
+        1174,
+        508,
+        1404,
+        670
+      ],
+      "sockets": {
+        "mount": [
+          104,
+          105
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1700,
+      "completed_underlap_texels": 20826
+    },
+    "east-copper-tip-shade": {
+      "family": "shade",
+      "size": [
+        116,
+        168
+      ],
+      "pivot": [
+        82,
+        124
+      ],
+      "source_bounds": [
+        1344,
+        450,
+        1460,
+        618
+      ],
+      "sockets": {
+        "mount": [
+          82,
+          124
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2,
+      "completed_underlap_texels": 12892
+    },
+    "east-crimson-low-shade": {
+      "family": "shade",
+      "size": [
+        168,
+        150
+      ],
+      "pivot": [
+        68,
+        78
+      ],
+      "source_bounds": [
+        1162,
+        616,
+        1330,
+        766
+      ],
+      "sockets": {
+        "mount": [
+          68,
+          78
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2738,
+      "completed_underlap_texels": 15129
+    },
+    "east-honey-tip-shade": {
+      "family": "shade",
+      "size": [
+        160,
+        198
+      ],
+      "pivot": [
+        93,
+        128
+      ],
+      "source_bounds": [
+        1300,
+        590,
+        1460,
+        788
+      ],
+      "sockets": {
+        "mount": [
+          93,
+          128
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 52,
+      "completed_underlap_texels": 23218
+    },
+    "east-red-foot-shade": {
+      "family": "shade",
+      "size": [
+        210,
+        204
+      ],
+      "pivot": [
+        92,
+        132
+      ],
+      "source_bounds": [
+        1250,
+        684,
+        1460,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          92,
+          132
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1421,
+      "completed_underlap_texels": 26065
+    },
+    "south-red-west-shade": {
+      "family": "shade",
+      "size": [
+        244,
+        96
+      ],
+      "pivot": [
+        132,
+        104
+      ],
+      "source_bounds": [
+        102,
+        792,
+        346,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          132,
+          104
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1526,
+      "completed_underlap_texels": 14491
+    },
+    "south-red-fork-shade": {
+      "family": "shade",
+      "size": [
+        186,
+        80
+      ],
+      "pivot": [
+        96,
+        58
+      ],
+      "source_bounds": [
+        314,
+        808,
+        500,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          96,
+          58
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1884,
+      "completed_underlap_texels": 10229
+    },
+    "south-amber-west-shade": {
+      "family": "shade",
+      "size": [
+        196,
+        84
+      ],
+      "pivot": [
+        93,
+        83
+      ],
+      "source_bounds": [
+        464,
+        804,
+        660,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          93,
+          83
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 958,
+      "completed_underlap_texels": 8335
+    },
+    "south-copper-high-shade": {
+      "family": "shade",
+      "size": [
+        170,
+        102
+      ],
+      "pivot": [
+        79,
+        58
+      ],
+      "source_bounds": [
+        568,
+        786,
+        738,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          79,
+          58
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1728,
+      "completed_underlap_texels": 11188
+    },
+    "south-copper-fork-shade": {
+      "family": "shade",
+      "size": [
+        184,
+        70
+      ],
+      "pivot": [
+        80,
+        74
+      ],
+      "source_bounds": [
+        674,
+        818,
+        858,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          80,
+          74
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1549,
+      "completed_underlap_texels": 6493
+    },
+    "south-red-east-shade": {
+      "family": "shade",
+      "size": [
+        186,
+        70
+      ],
+      "pivot": [
+        93,
+        60
+      ],
+      "source_bounds": [
+        834,
+        818,
+        1020,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          93,
+          60
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1687,
+      "completed_underlap_texels": 9059
+    },
+    "south-plum-tip-shade": {
+      "family": "shade",
+      "size": [
+        194,
+        68
+      ],
+      "pivot": [
+        82,
+        80
+      ],
+      "source_bounds": [
+        988,
+        820,
+        1182,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          82,
+          80
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1511,
+      "completed_underlap_texels": 8417
+    },
+    "south-red-terminal-shade": {
+      "family": "shade",
+      "size": [
+        230,
+        90
+      ],
+      "pivot": [
+        104,
+        89
+      ],
+      "source_bounds": [
+        1156,
+        798,
+        1386,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          104,
+          89
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 512,
+      "completed_underlap_texels": 14028
+    },
+    "moss-round-shade": {
+      "family": "shade",
+      "size": [
+        106,
+        74
+      ],
+      "pivot": [
+        47,
+        55
+      ],
+      "source_bounds": [
+        232,
+        118,
+        338,
+        192
+      ],
+      "sockets": {
+        "mount": [
+          47,
+          55
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 523,
+      "completed_underlap_texels": 5473
+    },
+    "ochre-tall-shade": {
+      "family": "shade",
+      "size": [
+        88,
+        80
+      ],
+      "pivot": [
+        39,
+        59
+      ],
+      "source_bounds": [
+        972,
+        114,
+        1060,
+        194
+      ],
+      "sockets": {
+        "mount": [
+          39,
+          59
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 954,
+      "completed_underlap_texels": 4478
+    },
+    "west-split-shade": {
+      "family": "shade",
+      "size": [
+        88,
+        78
+      ],
+      "pivot": [
+        41,
+        51
+      ],
+      "source_bounds": [
+        158,
+        354,
+        246,
+        432
+      ],
+      "sockets": {
+        "mount": [
+          41,
+          51
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 255,
+      "completed_underlap_texels": 4511
+    },
+    "east-low-shade": {
+      "family": "shade",
+      "size": [
+        114,
+        76
+      ],
+      "pivot": [
+        52,
+        54
+      ],
+      "source_bounds": [
+        1196,
+        334,
+        1310,
+        410
+      ],
+      "sockets": {
+        "mount": [
+          52,
+          54
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1122,
+      "completed_underlap_texels": 5666
+    },
+    "southwest-wedge-shade": {
+      "family": "shade",
+      "size": [
+        92,
+        74
+      ],
+      "pivot": [
+        46,
+        57
+      ],
+      "source_bounds": [
+        154,
+        644,
+        246,
+        718
+      ],
+      "sockets": {
+        "mount": [
+          46,
+          57
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 397,
+      "completed_underlap_texels": 4584
+    },
+    "southeast-block-shade": {
+      "family": "shade",
+      "size": [
+        110,
+        88
+      ],
+      "pivot": [
+        53,
+        66
+      ],
+      "source_bounds": [
+        1202,
+        742,
+        1312,
+        830
+      ],
+      "sockets": {
+        "mount": [
+          53,
+          66
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 235,
+      "completed_underlap_texels": 7189
+    },
+    "north-fan-shade": {
+      "family": "shade",
+      "size": [
+        96,
+        94
+      ],
+      "pivot": [
+        43,
+        93
+      ],
+      "source_bounds": [
+        290,
+        68,
+        386,
+        162
+      ],
+      "sockets": {
+        "mount": [
+          43,
+          93
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 469,
+      "completed_underlap_texels": 4348
+    },
+    "east-fan-shade": {
+      "family": "shade",
+      "size": [
+        98,
+        78
+      ],
+      "pivot": [
+        36,
+        69
+      ],
+      "source_bounds": [
+        1062,
+        108,
+        1160,
+        186
+      ],
+      "sockets": {
+        "mount": [
+          36,
+          69
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 977,
+      "completed_underlap_texels": 3159
+    },
+    "west-fan-shade": {
+      "family": "shade",
+      "size": [
+        86,
+        72
+      ],
+      "pivot": [
+        35,
+        60
+      ],
+      "source_bounds": [
+        208,
+        380,
+        294,
+        452
+      ],
+      "sockets": {
+        "mount": [
+          35,
+          60
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 633,
+      "completed_underlap_texels": 3054
+    },
+    "cliff-fan-shade": {
+      "family": "shade",
+      "size": [
+        98,
+        78
+      ],
+      "pivot": [
+        41,
+        74
+      ],
+      "source_bounds": [
+        1270,
+        306,
+        1368,
+        384
+      ],
+      "sockets": {
+        "mount": [
+          41,
+          74
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 216,
+      "completed_underlap_texels": 3644
+    },
+    "southwest-fan-shade": {
+      "family": "shade",
+      "size": [
+        118,
+        88
+      ],
+      "pivot": [
+        55,
+        81
+      ],
+      "source_bounds": [
+        154,
+        758,
+        272,
+        846
+      ],
+      "sockets": {
+        "mount": [
+          55,
+          81
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 753,
+      "completed_underlap_texels": 4960
+    },
+    "southeast-fan-shade": {
+      "family": "shade",
+      "size": [
+        107,
+        98
+      ],
+      "pivot": [
+        55,
+        84
+      ],
+      "source_bounds": [
+        1094,
+        770,
+        1201,
+        868
+      ],
+      "sockets": {
+        "mount": [
+          55,
+          84
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 879,
+      "completed_underlap_texels": 4831
+    },
+    "corner-grass-shade": {
+      "family": "shade",
+      "size": [
+        74,
+        34
+      ],
+      "pivot": [
+        27,
+        32
+      ],
+      "source_bounds": [
+        10,
+        854,
+        84,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          27,
+          32
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 1672
+    },
+    "berry-altar-bedding": {
+      "family": "shade",
+      "size": [
+        161,
+        72
+      ],
+      "pivot": [
+        82,
+        56
+      ],
+      "source_bounds": [
+        462,
+        297,
+        623,
+        369
+      ],
+      "sockets": {
+        "mount": [
+          82,
+          56
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 3805,
+      "completed_underlap_texels": 2762
+    },
+    "pear-altar-bedding": {
+      "family": "shade",
+      "size": [
+        161,
+        72
+      ],
+      "pivot": [
+        82,
+        56
+      ],
+      "source_bounds": [
+        834,
+        297,
+        995,
+        369
+      ],
+      "sockets": {
+        "mount": [
+          82,
+          56
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 4044,
+      "completed_underlap_texels": 2364
+    },
+    "apple-altar-bedding": {
+      "family": "shade",
+      "size": [
+        161,
+        72
+      ],
+      "pivot": [
+        82,
+        56
+      ],
+      "source_bounds": [
+        648,
+        545,
+        809,
+        617
+      ],
+      "sockets": {
+        "mount": [
+          82,
+          56
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 3739,
+      "completed_underlap_texels": 2678
+    },
+    "north-bole-spur-contact": {
+      "family": "contact",
+      "size": [
+        67,
+        21
+      ],
+      "pivot": [
+        31,
+        9
+      ],
+      "source_bounds": [
+        325,
+        145,
+        392,
+        166
+      ],
+      "sockets": {
+        "mount": [
+          31,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 333,
+      "completed_underlap_texels": 675
+    },
+    "near-maple-copper-rib-contact": {
+      "family": "contact",
+      "size": [
+        67,
+        21
+      ],
+      "pivot": [
+        31,
+        9
+      ],
+      "source_bounds": [
+        108,
+        828,
+        175,
+        849
+      ],
+      "sockets": {
+        "mount": [
+          31,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 7,
+      "completed_underlap_texels": 1001
+    },
+    "north-fan-extended-frond-contact": {
+      "family": "contact",
+      "size": [
+        55,
+        21
+      ],
+      "pivot": [
+        25,
+        9
+      ],
+      "source_bounds": [
+        313,
+        143,
+        368,
+        164
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 42,
+      "completed_underlap_texels": 758
+    },
+    "west-maple-bole-contact": {
+      "family": "contact",
+      "size": [
+        73,
+        21
+      ],
+      "pivot": [
+        34,
+        9
+      ],
+      "source_bounds": [
+        556,
+        137,
+        629,
+        158
+      ],
+      "sockets": {
+        "mount": [
+          34,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 1111
+    },
+    "east-maple-bole-contact": {
+      "family": "contact",
+      "size": [
+        73,
+        21
+      ],
+      "pivot": [
+        34,
+        9
+      ],
+      "source_bounds": [
+        821,
+        141,
+        894,
+        162
+      ],
+      "sockets": {
+        "mount": [
+          34,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 80,
+      "completed_underlap_texels": 1031
+    },
+    "west-moss-root-contact": {
+      "family": "contact",
+      "size": [
+        67,
+        21
+      ],
+      "pivot": [
+        31,
+        9
+      ],
+      "source_bounds": [
+        523,
+        84,
+        590,
+        105
+      ],
+      "sockets": {
+        "mount": [
+          31,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 1008
+    },
+    "west-fork-root-contact": {
+      "family": "contact",
+      "size": [
+        67,
+        21
+      ],
+      "pivot": [
+        31,
+        9
+      ],
+      "source_bounds": [
+        567,
+        82,
+        634,
+        103
+      ],
+      "sockets": {
+        "mount": [
+          31,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 1008
+    },
+    "east-fork-root-contact": {
+      "family": "contact",
+      "size": [
+        67,
+        21
+      ],
+      "pivot": [
+        31,
+        9
+      ],
+      "source_bounds": [
+        831,
+        90,
+        898,
+        111
+      ],
+      "sockets": {
+        "mount": [
+          31,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 1008
+    },
+    "east-moss-root-contact": {
+      "family": "contact",
+      "size": [
+        67,
+        21
+      ],
+      "pivot": [
+        31,
+        9
+      ],
+      "source_bounds": [
+        882,
+        77,
+        949,
+        98
+      ],
+      "sockets": {
+        "mount": [
+          31,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 1008
+    },
+    "bank-upright-contact": {
+      "family": "contact",
+      "size": [
+        73,
+        21
+      ],
+      "pivot": [
+        34,
+        9
+      ],
+      "source_bounds": [
+        117,
+        345,
+        190,
+        366
+      ],
+      "sockets": {
+        "mount": [
+          34,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 1111
+    },
+    "bank-moss-root-contact": {
+      "family": "contact",
+      "size": [
+        67,
+        21
+      ],
+      "pivot": [
+        31,
+        9
+      ],
+      "source_bounds": [
+        22,
+        545,
+        89,
+        566
+      ],
+      "sockets": {
+        "mount": [
+          31,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 1008
+    },
+    "low-maple-foot-contact": {
+      "family": "contact",
+      "size": [
+        67,
+        21
+      ],
+      "pivot": [
+        31,
+        9
+      ],
+      "source_bounds": [
+        76,
+        803,
+        143,
+        824
+      ],
+      "sockets": {
+        "mount": [
+          31,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 19,
+      "completed_underlap_texels": 989
+    },
+    "moss-round-contact": {
+      "family": "contact",
+      "size": [
+        89,
+        21
+      ],
+      "pivot": [
+        42,
+        9
+      ],
+      "source_bounds": [
+        237,
+        164,
+        326,
+        185
+      ],
+      "sockets": {
+        "mount": [
+          42,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 382,
+      "completed_underlap_texels": 1005
+    },
+    "ochre-tall-contact": {
+      "family": "contact",
+      "size": [
+        89,
+        21
+      ],
+      "pivot": [
+        42,
+        9
+      ],
+      "source_bounds": [
+        969,
+        164,
+        1058,
+        185
+      ],
+      "sockets": {
+        "mount": [
+          42,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 399,
+      "completed_underlap_texels": 988
+    },
+    "west-split-contact": {
+      "family": "contact",
+      "size": [
+        89,
+        21
+      ],
+      "pivot": [
+        42,
+        9
+      ],
+      "source_bounds": [
+        157,
+        396,
+        246,
+        417
+      ],
+      "sockets": {
+        "mount": [
+          42,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 48,
+      "completed_underlap_texels": 1339
+    },
+    "east-low-contact": {
+      "family": "contact",
+      "size": [
+        89,
+        21
+      ],
+      "pivot": [
+        42,
+        9
+      ],
+      "source_bounds": [
+        1206,
+        379,
+        1295,
+        400
+      ],
+      "sockets": {
+        "mount": [
+          42,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 34,
+      "completed_underlap_texels": 1353
+    },
+    "southwest-wedge-contact": {
+      "family": "contact",
+      "size": [
+        89,
+        21
+      ],
+      "pivot": [
+        42,
+        9
+      ],
+      "source_bounds": [
+        158,
+        692,
+        247,
+        713
+      ],
+      "sockets": {
+        "mount": [
+          42,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 283,
+      "completed_underlap_texels": 1104
+    },
+    "southeast-block-contact": {
+      "family": "contact",
+      "size": [
+        89,
+        21
+      ],
+      "pivot": [
+        42,
+        9
+      ],
+      "source_bounds": [
+        1213,
+        799,
+        1302,
+        820
+      ],
+      "sockets": {
+        "mount": [
+          42,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 92,
+      "completed_underlap_texels": 1295
+    },
+    "north-fan-contact": {
+      "family": "contact",
+      "size": [
+        55,
+        21
+      ],
+      "pivot": [
+        25,
+        9
+      ],
+      "source_bounds": [
+        308,
+        152,
+        363,
+        173
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 36,
+      "completed_underlap_texels": 764
+    },
+    "east-fan-contact": {
+      "family": "contact",
+      "size": [
+        55,
+        21
+      ],
+      "pivot": [
+        25,
+        9
+      ],
+      "source_bounds": [
+        1073,
+        168,
+        1128,
+        189
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 638,
+      "completed_underlap_texels": 162
+    },
+    "west-fan-contact": {
+      "family": "contact",
+      "size": [
+        58,
+        21
+      ],
+      "pivot": [
+        25,
+        9
+      ],
+      "source_bounds": [
+        218,
+        431,
+        276,
+        452
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 519,
+      "completed_underlap_texels": 291
+    },
+    "cliff-fan-contact": {
+      "family": "contact",
+      "size": [
+        55,
+        21
+      ],
+      "pivot": [
+        25,
+        9
+      ],
+      "source_bounds": [
+        1286,
+        371,
+        1341,
+        392
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 54,
+      "completed_underlap_texels": 746
+    },
+    "southwest-fan-contact": {
+      "family": "contact",
+      "size": [
+        55,
+        21
+      ],
+      "pivot": [
+        25,
+        9
+      ],
+      "source_bounds": [
+        184,
+        830,
+        239,
+        851
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 145,
+      "completed_underlap_texels": 655
+    },
+    "southeast-fan-contact": {
+      "family": "contact",
+      "size": [
+        55,
+        21
+      ],
+      "pivot": [
+        25,
+        9
+      ],
+      "source_bounds": [
+        1124,
+        845,
+        1179,
+        866
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 142,
+      "completed_underlap_texels": 658
+    },
+    "corner-grass-contact": {
+      "family": "contact",
+      "size": [
+        55,
+        11
+      ],
+      "pivot": [
+        25,
+        9
+      ],
+      "source_bounds": [
+        12,
+        877,
+        67,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 465
+    },
+    "berry-slab-contact": {
+      "family": "contact",
+      "size": [
+        125,
+        21
+      ],
+      "pivot": [
+        60,
+        9
+      ],
+      "source_bounds": [
+        482,
+        344,
+        607,
+        365
+      ],
+      "sockets": {
+        "mount": [
+          60,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 780,
+      "completed_underlap_texels": 1228
+    },
+    "pear-slab-contact": {
+      "family": "contact",
+      "size": [
+        125,
+        21
+      ],
+      "pivot": [
+        60,
+        9
+      ],
+      "source_bounds": [
+        857,
+        344,
+        982,
+        365
+      ],
+      "sockets": {
+        "mount": [
+          60,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 598,
+      "completed_underlap_texels": 1410
+    },
+    "apple-slab-contact": {
+      "family": "contact",
+      "size": [
+        125,
+        21
+      ],
+      "pivot": [
+        60,
+        9
+      ],
+      "source_bounds": [
+        670,
+        590,
+        795,
+        611
+      ],
+      "sockets": {
+        "mount": [
+          60,
+          9
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 859,
+      "completed_underlap_texels": 1149
+    },
+    "north-bole-spur": {
+      "family": "root",
+      "size": [
+        67,
+        68
+      ],
+      "pivot": [
+        34,
+        42
+      ],
+      "source_bounds": [
+        322,
+        112,
+        389,
+        180
+      ],
+      "sockets": {
+        "mount": [
+          34,
+          42
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 379,
+      "completed_underlap_texels": 1624
+    },
+    "near-maple-copper-rib": {
+      "family": "root",
+      "size": [
+        111,
+        81
+      ],
+      "pivot": [
+        72,
+        56
+      ],
+      "source_bounds": [
+        67,
+        781,
+        178,
+        862
+      ],
+      "sockets": {
+        "mount": [
+          72,
+          56
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 112,
+      "completed_underlap_texels": 3762
+    },
+    "near-plum-west": {
+      "family": "crown",
+      "size": [
+        160,
+        114
+      ],
+      "pivot": [
+        71,
+        107
+      ],
+      "source_bounds": [
+        0,
+        774,
+        160,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          71,
+          107
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 6575,
+      "completed_underlap_texels": 6570
+    },
+    "amber-underleaf": {
+      "family": "crown",
+      "size": [
+        162,
+        119
+      ],
+      "pivot": [
+        80,
+        76
+      ],
+      "source_bounds": [
+        0,
+        405,
+        162,
+        524
+      ],
+      "sockets": {
+        "mount": [
+          80,
+          76
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 12892
+    },
+    "east-underleaf": {
+      "family": "crown",
+      "size": [
+        180,
+        114
+      ],
+      "pivot": [
+        116,
+        54
+      ],
+      "source_bounds": [
+        1280,
+        492,
+        1460,
+        606
+      ],
+      "sockets": {
+        "mount": [
+          116,
+          54
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 1339,
+      "completed_underlap_texels": 8946
+    },
+    "maple-buried-rib": {
+      "family": "branch",
+      "size": [
+        214,
+        174
+      ],
+      "pivot": [
+        95,
+        113
+      ],
+      "source_bounds": [
+        328,
+        0,
+        542,
+        174
+      ],
+      "sockets": {
+        "mount": [
+          95,
+          113
+        ],
+        "canopy": [
+          107,
+          43
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 732,
+      "completed_underlap_texels": 6519
+    },
+    "north-fan-extended-frond": {
+      "family": "fern",
+      "size": [
+        58,
+        72
+      ],
+      "pivot": [
+        8,
+        82
+      ],
+      "source_bounds": [
+        330,
+        70,
+        388,
+        142
+      ],
+      "sockets": {
+        "mount": [
+          8,
+          82
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 340,
+      "completed_underlap_texels": 1016
+    },
+    "door-sill": {
+      "family": "gate-stone",
+      "size": [
+        141,
+        16
+      ],
+      "pivot": [
+        76,
+        8
+      ],
+      "source_bounds": [
+        652,
+        166,
+        793,
+        182
+      ],
+      "sockets": {
+        "mount": [
+          76,
+          8
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1426,
+      "completed_underlap_texels": 98
+    },
+    "inner-east-header": {
+      "family": "gate-beam",
+      "size": [
+        72,
+        40
+      ],
+      "pivot": [
+        38,
+        18
+      ],
+      "source_bounds": [
+        756,
+        0,
+        828,
+        40
+      ],
+      "sockets": {
+        "mount": [
+          38,
+          18
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 414,
+      "completed_underlap_texels": 1278
+    },
+    "inner-west-header": {
+      "family": "gate-beam",
+      "size": [
+        76,
+        44
+      ],
+      "pivot": [
+        35,
+        18
+      ],
+      "source_bounds": [
+        626,
+        0,
+        702,
+        44
+      ],
+      "sockets": {
+        "mount": [
+          35,
+          18
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 470,
+      "completed_underlap_texels": 1608
+    },
+    "slant-light": {
+      "family": "ground-motif",
+      "size": [
+        355,
+        121
+      ],
+      "pivot": [
+        -2,
+        -1
+      ],
+      "source_bounds": [
+        375,
+        175,
+        730,
+        296
+      ],
+      "sockets": {
+        "mount": [
+          -2,
+          -1
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 20156,
+      "completed_underlap_texels": 343
+    },
+    "clay-glint": {
+      "family": "ground-motif",
+      "size": [
+        152,
+        50
+      ],
+      "pivot": [
+        -2,
+        3
+      ],
+      "source_bounds": [
+        286,
+        184,
+        438,
+        234
+      ],
+      "sockets": {
+        "mount": [
+          -2,
+          3
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 4021,
+      "completed_underlap_texels": 0
+    },
+    "low-light": {
+      "family": "ground-motif",
+      "size": [
+        128,
+        48
+      ],
+      "pivot": [
+        0,
+        6
+      ],
+      "source_bounds": [
+        223,
+        212,
+        351,
+        260
+      ],
+      "sockets": {
+        "mount": [
+          0,
+          6
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 3668,
+      "completed_underlap_texels": 0
+    },
+    "clay-shelf-west": {
+      "family": "ground-motif",
+      "size": [
+        237,
+        87
+      ],
+      "pivot": [
+        9,
+        -1
+      ],
+      "source_bounds": [
+        198,
+        275,
+        435,
+        362
+      ],
+      "sockets": {
+        "mount": [
+          9,
+          -1
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 10549,
+      "completed_underlap_texels": 0
+    },
+    "clay-shelf-mid": {
+      "family": "ground-motif",
+      "size": [
+        290,
+        49
+      ],
+      "pivot": [
+        -9,
+        6
+      ],
+      "source_bounds": [
+        508,
+        402,
+        798,
+        451
+      ],
+      "sockets": {
+        "mount": [
+          -9,
+          6
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 7543,
+      "completed_underlap_texels": 0
+    },
+    "clay-shelf-east": {
+      "family": "ground-motif",
+      "size": [
+        302,
+        113
+      ],
+      "pivot": [
+        75,
+        72
+      ],
+      "source_bounds": [
+        748,
+        641,
+        1050,
+        754
+      ],
+      "sockets": {
+        "mount": [
+          75,
+          72
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 13111,
+      "completed_underlap_texels": 0
+    },
+    "clay-fleck-pair": {
+      "family": "ground-motif",
+      "size": [
+        31,
+        20
+      ],
+      "pivot": [
+        0,
+        1
+      ],
+      "source_bounds": [
+        738,
+        272,
+        769,
+        292
+      ],
+      "sockets": {
+        "mount": [
+          0,
+          1
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 554,
+      "completed_underlap_texels": 0
+    },
+    "clay-fleck-west": {
+      "family": "ground-motif",
+      "size": [
+        38,
+        20
+      ],
+      "pivot": [
+        0,
+        -1
+      ],
+      "source_bounds": [
+        291,
+        500,
+        329,
+        520
+      ],
+      "sockets": {
+        "mount": [
+          0,
+          -1
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 741,
+      "completed_underlap_texels": 0
+    },
+    "clay-fleck-east": {
+      "family": "ground-motif",
+      "size": [
+        41,
+        25
+      ],
+      "pivot": [
+        0,
+        0
+      ],
+      "source_bounds": [
+        1108,
+        402,
+        1149,
+        427
+      ],
+      "sockets": {
+        "mount": [
+          0,
+          0
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 1021,
+      "completed_underlap_texels": 0
+    },
+    "west-maple-bole": {
+      "family": "trunk",
+      "size": [
+        231,
+        162
+      ],
+      "pivot": [
+        163,
+        146
+      ],
+      "source_bounds": [
+        427,
+        0,
+        658,
+        162
+      ],
+      "sockets": {
+        "maple-buried-rib-seat": [
+          -4,
+          113
+        ],
+        "west-reaching-bough-seat": [
+          82,
+          62
+        ],
+        "west-moss-root-seat": [
+          127,
+          93
+        ],
+        "west-fork-root-seat": [
+          171,
+          91
+        ],
+        "mount": [
+          163,
+          146
+        ],
+        "canopy": [
+          115,
+          40
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 6776,
+      "completed_underlap_texels": 18827
+    },
+    "east-maple-bole": {
+      "family": "trunk",
+      "size": [
+        236,
+        176
+      ],
+      "pivot": [
+        57,
+        150
+      ],
+      "source_bounds": [
+        798,
+        0,
+        1034,
+        176
+      ],
+      "sockets": {
+        "east-reaching-bough-seat": [
+          151,
+          51
+        ],
+        "east-fork-root-seat": [
+          64,
+          99
+        ],
+        "east-moss-root-seat": [
+          115,
+          86
+        ],
+        "mount": [
+          57,
+          150
+        ],
+        "canopy": [
+          118,
+          44
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 6524,
+      "completed_underlap_texels": 19759
+    },
+    "west-reaching-bough": {
+      "family": "branch",
+      "size": [
+        243,
+        167
+      ],
+      "pivot": [
+        172,
+        62
+      ],
+      "source_bounds": [
+        337,
+        0,
+        580,
+        167
+      ],
+      "sockets": {
+        "north-bole-spur-seat": [
+          19,
+          154
+        ],
+        "maple-west-fan-seat": [
+          75,
+          32
+        ],
+        "root-scarlet-sprig-seat": [
+          100,
+          165
+        ],
+        "mount": [
+          172,
+          62
+        ],
+        "canopy": [
+          121,
+          41
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 8867,
+      "completed_underlap_texels": 844
+    },
+    "east-reaching-bough": {
+      "family": "branch",
+      "size": [
+        149,
+        129
+      ],
+      "pivot": [
+        29,
+        51
+      ],
+      "source_bounds": [
+        920,
+        0,
+        1069,
+        129
+      ],
+      "sockets": {
+        "maple-east-fan-seat": [
+          210,
+          53
+        ],
+        "mount": [
+          29,
+          51
+        ],
+        "canopy": [
+          74,
+          32
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 9153,
+      "completed_underlap_texels": 274
+    },
+    "west-moss-root": {
+      "family": "root",
+      "size": [
+        128,
+        120
+      ],
+      "pivot": [
+        90,
+        37
+      ],
+      "source_bounds": [
+        464,
+        56,
+        592,
+        176
+      ],
+      "sockets": {
+        "mount": [
+          90,
+          37
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 5897,
+      "completed_underlap_texels": 388
+    },
+    "west-fork-root": {
+      "family": "root",
+      "size": [
+        134,
+        129
+      ],
+      "pivot": [
+        82,
+        34
+      ],
+      "source_bounds": [
+        516,
+        57,
+        650,
+        186
+      ],
+      "sockets": {
+        "mount": [
+          82,
+          34
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 7454,
+      "completed_underlap_texels": 135
+    },
+    "east-fork-root": {
+      "family": "root",
+      "size": [
+        143,
+        116
+      ],
+      "pivot": [
+        61,
+        29
+      ],
+      "source_bounds": [
+        801,
+        70,
+        944,
+        186
+      ],
+      "sockets": {
+        "mount": [
+          61,
+          29
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 6758,
+      "completed_underlap_texels": 331
+    },
+    "east-moss-root": {
+      "family": "root",
+      "size": [
+        150,
+        108
+      ],
+      "pivot": [
+        42,
+        42
+      ],
+      "source_bounds": [
+        871,
+        44,
+        1021,
+        152
+      ],
+      "sockets": {
+        "mount": [
+          42,
+          42
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 6381,
+      "completed_underlap_texels": 708
+    },
+    "bank-upright": {
+      "family": "trunk",
+      "size": [
+        104,
+        208
+      ],
+      "pivot": [
+        63,
+        190
+      ],
+      "source_bounds": [
+        88,
+        164,
+        192,
+        372
+      ],
+      "sockets": {
+        "red-west-low-rear-bough-seat": [
+          66,
+          47
+        ],
+        "red-west-low-seat": [
+          66,
+          47
+        ],
+        "mount": [
+          63,
+          190
+        ],
+        "canopy": [
+          52,
+          52
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 8069,
+      "completed_underlap_texels": 5089
+    },
+    "bank-sloping-limb": {
+      "family": "branch",
+      "size": [
+        198,
+        189
+      ],
+      "pivot": [
+        110,
+        110
+      ],
+      "source_bounds": [
+        0,
+        475,
+        198,
+        664
+      ],
+      "sockets": {
+        "bank-moss-root-seat": [
+          53,
+          79
+        ],
+        "amber-west-tail-seat": [
+          122,
+          1
+        ],
+        "mount": [
+          110,
+          110
+        ],
+        "canopy": [
+          99,
+          47
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 8766,
+      "completed_underlap_texels": 4254
+    },
+    "bank-moss-root": {
+      "family": "root",
+      "size": [
+        88,
+        69
+      ],
+      "pivot": [
+        53,
+        32
+      ],
+      "source_bounds": [
+        0,
+        522,
+        88,
+        591
+      ],
+      "sockets": {
+        "mount": [
+          53,
+          32
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 3414,
+      "completed_underlap_texels": 0
+    },
+    "low-maple-foot": {
+      "family": "root",
+      "size": [
+        150,
+        133
+      ],
+      "pivot": [
+        79,
+        83
+      ],
+      "source_bounds": [
+        28,
+        729,
+        178,
+        862
+      ],
+      "sockets": {
+        "near-maple-copper-rib-seat": [
+          111,
+          108
+        ],
+        "red-west-bottom-seat": [
+          86,
+          27
+        ],
+        "mount": [
+          79,
+          83
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 4300,
+      "completed_underlap_texels": 2775
+    },
+    "upper-west-plum": {
+      "family": "crown",
+      "size": [
+        171,
+        122
+      ],
+      "pivot": [
+        51,
+        100
+      ],
+      "source_bounds": [
+        0,
+        0,
+        171,
+        122
+      ],
+      "sockets": {
+        "mount": [
+          51,
+          100
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 7789,
+      "completed_underlap_texels": 9230
+    },
+    "upper-west-copper": {
+      "family": "crown",
+      "size": [
+        284,
+        103
+      ],
+      "pivot": [
+        155,
+        65
+      ],
+      "source_bounds": [
+        18,
+        0,
+        302,
+        103
+      ],
+      "sockets": {
+        "mount": [
+          155,
+          65
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 20835,
+      "completed_underlap_texels": 178
+    },
+    "maple-west-fan": {
+      "family": "crown",
+      "size": [
+        233,
+        73
+      ],
+      "pivot": [
+        130,
+        32
+      ],
+      "source_bounds": [
+        282,
+        0,
+        515,
+        73
+      ],
+      "sockets": {
+        "mount": [
+          130,
+          32
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 11684,
+      "completed_underlap_texels": 0
+    },
+    "maple-east-fan": {
+      "family": "crown",
+      "size": [
+        235,
+        109
+      ],
+      "pivot": [
+        142,
+        53
+      ],
+      "source_bounds": [
+        988,
+        0,
+        1223,
+        109
+      ],
+      "sockets": {
+        "mount": [
+          142,
+          53
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 17287,
+      "completed_underlap_texels": 192
+    },
+    "upper-east-copper": {
+      "family": "crown",
+      "size": [
+        254,
+        100
+      ],
+      "pivot": [
+        121,
+        64
+      ],
+      "source_bounds": [
+        1206,
+        0,
+        1460,
+        100
+      ],
+      "sockets": {
+        "mount": [
+          121,
+          64
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 14722,
+      "completed_underlap_texels": 2609
+    },
+    "red-west-high": {
+      "family": "crown",
+      "size": [
+        170,
+        104
+      ],
+      "pivot": [
+        52,
+        81
+      ],
+      "source_bounds": [
+        0,
+        92,
+        170,
+        196
+      ],
+      "sockets": {
+        "mount": [
+          52,
+          81
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 8629,
+      "completed_underlap_texels": 3459
+    },
+    "red-west-low-rear-bough": {
+      "family": "rear-bough",
+      "size": [
+        199,
+        201
+      ],
+      "pivot": [
+        107,
+        121
+      ],
+      "source_bounds": [
+        47,
+        90,
+        246,
+        291
+      ],
+      "sockets": {
+        "mount": [
+          107,
+          121
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 9307,
+      "completed_underlap_texels": 10802
+    },
+    "red-west-low": {
+      "family": "crown",
+      "size": [
+        180,
+        106
+      ],
+      "pivot": [
+        88,
+        73
+      ],
+      "source_bounds": [
+        66,
+        138,
+        246,
+        244
+      ],
+      "sockets": {
+        "mount": [
+          88,
+          73
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 10771,
+      "completed_underlap_texels": 27
+    },
+    "west-plum-tip": {
+      "family": "crown",
+      "size": [
+        101,
+        114
+      ],
+      "pivot": [
+        25,
+        88
+      ],
+      "source_bounds": [
+        0,
+        182,
+        101,
+        296
+      ],
+      "sockets": {
+        "mount": [
+          25,
+          88
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 8304,
+      "completed_underlap_texels": 0
+    },
+    "amber-west-upper": {
+      "family": "crown",
+      "size": [
+        120,
+        131
+      ],
+      "pivot": [
+        47,
+        107
+      ],
+      "source_bounds": [
+        0,
+        259,
+        120,
+        390
+      ],
+      "sockets": {
+        "mount": [
+          47,
+          107
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 8378,
+      "completed_underlap_texels": 1553
+    },
+    "amber-west-mid": {
+      "family": "crown",
+      "size": [
+        148,
+        130
+      ],
+      "pivot": [
+        64,
+        92
+      ],
+      "source_bounds": [
+        0,
+        334,
+        148,
+        464
+      ],
+      "sockets": {
+        "mount": [
+          64,
+          92
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 10949,
+      "completed_underlap_texels": 1592
+    },
+    "amber-west-tail": {
+      "family": "crown",
+      "size": [
+        228,
+        199
+      ],
+      "pivot": [
+        122,
+        120
+      ],
+      "source_bounds": [
+        0,
+        356,
+        228,
+        555
+      ],
+      "sockets": {
+        "mount": [
+          122,
+          120
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 19377,
+      "completed_underlap_texels": 0
+    },
+    "plum-west-bottom": {
+      "family": "crown",
+      "size": [
+        138,
+        156
+      ],
+      "pivot": [
+        60,
+        132
+      ],
+      "source_bounds": [
+        0,
+        564,
+        138,
+        720
+      ],
+      "sockets": {
+        "mount": [
+          60,
+          132
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 11582,
+      "completed_underlap_texels": 1578
+    },
+    "red-west-bottom": {
+      "family": "crown",
+      "size": [
+        235,
+        197
+      ],
+      "pivot": [
+        114,
+        120
+      ],
+      "source_bounds": [
+        0,
+        636,
+        235,
+        833
+      ],
+      "sockets": {
+        "mount": [
+          114,
+          120
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 22013,
+      "completed_underlap_texels": 11
+    },
+    "east-rim-red": {
+      "family": "crown",
+      "size": [
+        112,
+        130
+      ],
+      "pivot": [
+        85,
+        78
+      ],
+      "source_bounds": [
+        1348,
+        24,
+        1460,
+        154
+      ],
+      "sockets": {
+        "mount": [
+          85,
+          78
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 9768,
+      "completed_underlap_texels": 592
+    },
+    "east-honey-bough": {
+      "family": "crown",
+      "size": [
+        242,
+        207
+      ],
+      "pivot": [
+        104,
+        127
+      ],
+      "source_bounds": [
+        1158,
+        34,
+        1400,
+        241
+      ],
+      "sockets": {
+        "mount": [
+          104,
+          127
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 24045,
+      "completed_underlap_texels": 2252
+    },
+    "east-rim-scarlet": {
+      "family": "crown",
+      "size": [
+        220,
+        150
+      ],
+      "pivot": [
+        140,
+        91
+      ],
+      "source_bounds": [
+        1240,
+        139,
+        1460,
+        289
+      ],
+      "sockets": {
+        "mount": [
+          140,
+          91
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 24640,
+      "completed_underlap_texels": 0
+    },
+    "east-rim-tip": {
+      "family": "crown",
+      "size": [
+        151,
+        126
+      ],
+      "pivot": [
+        123,
+        86
+      ],
+      "source_bounds": [
+        1309,
+        266,
+        1460,
+        392
+      ],
+      "sockets": {
+        "mount": [
+          123,
+          86
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 10065,
+      "completed_underlap_texels": 931
+    },
+    "east-flame-fan": {
+      "family": "crown",
+      "size": [
+        180,
+        166
+      ],
+      "pivot": [
+        106,
+        123
+      ],
+      "source_bounds": [
+        1280,
+        308,
+        1460,
+        474
+      ],
+      "sockets": {
+        "mount": [
+          106,
+          123
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 16427,
+      "completed_underlap_texels": 0
+    },
+    "east-gold-high": {
+      "family": "crown",
+      "size": [
+        146,
+        111
+      ],
+      "pivot": [
+        74,
+        84
+      ],
+      "source_bounds": [
+        1254,
+        438,
+        1400,
+        549
+      ],
+      "sockets": {
+        "mount": [
+          74,
+          84
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 8044,
+      "completed_underlap_texels": 0
+    },
+    "east-gold-low-rear-bough": {
+      "family": "rear-bough",
+      "size": [
+        205,
+        144
+      ],
+      "pivot": [
+        95,
+        105
+      ],
+      "source_bounds": [
+        1183,
+        508,
+        1388,
+        652
+      ],
+      "sockets": {
+        "mount": [
+          95,
+          105
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 4301,
+      "completed_underlap_texels": 11040
+    },
+    "east-gold-low": {
+      "family": "crown",
+      "size": [
+        200,
+        98
+      ],
+      "pivot": [
+        90,
+        69
+      ],
+      "source_bounds": [
+        1188,
+        544,
+        1388,
+        642
+      ],
+      "sockets": {
+        "mount": [
+          90,
+          69
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 11023,
+      "completed_underlap_texels": 17
+    },
+    "east-copper-tip": {
+      "family": "crown",
+      "size": [
+        107,
+        173
+      ],
+      "pivot": [
+        73,
+        117
+      ],
+      "source_bounds": [
+        1353,
+        457,
+        1460,
+        630
+      ],
+      "sockets": {
+        "mount": [
+          73,
+          117
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 11479,
+      "completed_underlap_texels": 0
+    },
+    "east-crimson-low": {
+      "family": "crown",
+      "size": [
+        144,
+        128
+      ],
+      "pivot": [
+        60,
+        72
+      ],
+      "source_bounds": [
+        1170,
+        622,
+        1314,
+        750
+      ],
+      "sockets": {
+        "mount": [
+          60,
+          72
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 11261,
+      "completed_underlap_texels": 0
+    },
+    "east-honey-tip": {
+      "family": "crown",
+      "size": [
+        152,
+        173
+      ],
+      "pivot": [
+        85,
+        121
+      ],
+      "source_bounds": [
+        1308,
+        597,
+        1460,
+        770
+      ],
+      "sockets": {
+        "mount": [
+          85,
+          121
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 19264,
+      "completed_underlap_texels": 0
+    },
+    "east-red-foot": {
+      "family": "crown",
+      "size": [
+        202,
+        197
+      ],
+      "pivot": [
+        84,
+        125
+      ],
+      "source_bounds": [
+        1258,
+        691,
+        1460,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          84,
+          125
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 21043,
+      "completed_underlap_texels": 344
+    },
+    "south-red-west": {
+      "family": "crown",
+      "size": [
+        221,
+        92
+      ],
+      "pivot": [
+        124,
+        100
+      ],
+      "source_bounds": [
+        110,
+        796,
+        331,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          124,
+          100
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 10908,
+      "completed_underlap_texels": 0
+    },
+    "south-red-fork": {
+      "family": "crown",
+      "size": [
+        161,
+        74
+      ],
+      "pivot": [
+        87,
+        52
+      ],
+      "source_bounds": [
+        323,
+        814,
+        484,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          87,
+          52
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 9408,
+      "completed_underlap_texels": 16
+    },
+    "south-amber-west": {
+      "family": "crown",
+      "size": [
+        172,
+        78
+      ],
+      "pivot": [
+        85,
+        77
+      ],
+      "source_bounds": [
+        472,
+        810,
+        644,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          85,
+          77
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 4962,
+      "completed_underlap_texels": 2141
+    },
+    "south-copper-high": {
+      "family": "crown",
+      "size": [
+        154,
+        96
+      ],
+      "pivot": [
+        71,
+        52
+      ],
+      "source_bounds": [
+        576,
+        792,
+        730,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          71,
+          52
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 10474,
+      "completed_underlap_texels": 277
+    },
+    "south-copper-fork": {
+      "family": "crown",
+      "size": [
+        162,
+        64
+      ],
+      "pivot": [
+        71,
+        68
+      ],
+      "source_bounds": [
+        683,
+        824,
+        845,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          71,
+          68
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 6096,
+      "completed_underlap_texels": 0
+    },
+    "south-red-east": {
+      "family": "crown",
+      "size": [
+        180,
+        64
+      ],
+      "pivot": [
+        103,
+        54
+      ],
+      "source_bounds": [
+        824,
+        824,
+        1004,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          103,
+          54
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 8259,
+      "completed_underlap_texels": 0
+    },
+    "south-plum-tip": {
+      "family": "crown",
+      "size": [
+        172,
+        62
+      ],
+      "pivot": [
+        74,
+        74
+      ],
+      "source_bounds": [
+        996,
+        826,
+        1168,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          74,
+          74
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 6807,
+      "completed_underlap_texels": 0
+    },
+    "south-red-terminal": {
+      "family": "crown",
+      "size": [
+        206,
+        84
+      ],
+      "pivot": [
+        95,
+        83
+      ],
+      "source_bounds": [
+        1165,
+        804,
+        1371,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          95,
+          83
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 10802,
+      "completed_underlap_texels": 0
+    },
+    "moss-round": {
+      "family": "rock",
+      "size": [
+        99,
+        66
+      ],
+      "pivot": [
+        48,
+        57
+      ],
+      "source_bounds": [
+        231,
+        116,
+        330,
+        182
+      ],
+      "sockets": {
+        "mount": [
+          48,
+          57
+        ],
+        "plant-west": [
+          2,
+          63
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 4409,
+      "completed_underlap_texels": 306
+    },
+    "ochre-tall": {
+      "family": "rock",
+      "size": [
+        80,
+        72
+      ],
+      "pivot": [
+        39,
+        61
+      ],
+      "source_bounds": [
+        972,
+        112,
+        1052,
+        184
+      ],
+      "sockets": {
+        "mount": [
+          39,
+          61
+        ],
+        "plant-west": [
+          2,
+          69
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 4107,
+      "completed_underlap_texels": 0
+    },
+    "west-split": {
+      "family": "rock",
+      "size": [
+        92,
+        82
+      ],
+      "pivot": [
+        41,
+        65
+      ],
+      "source_bounds": [
+        158,
+        340,
+        250,
+        422
+      ],
+      "sockets": {
+        "mount": [
+          41,
+          65
+        ],
+        "plant-west": [
+          2,
+          79
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 3682,
+      "completed_underlap_texels": 391
+    },
+    "east-low": {
+      "family": "rock",
+      "size": [
+        115,
+        82
+      ],
+      "pivot": [
+        60,
+        70
+      ],
+      "source_bounds": [
+        1188,
+        318,
+        1303,
+        400
+      ],
+      "sockets": {
+        "mount": [
+          60,
+          70
+        ],
+        "plant-west": [
+          2,
+          79
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 5459,
+      "completed_underlap_texels": 40
+    },
+    "southwest-wedge": {
+      "family": "rock",
+      "size": [
+        84,
+        74
+      ],
+      "pivot": [
+        46,
+        67
+      ],
+      "source_bounds": [
+        154,
+        634,
+        238,
+        708
+      ],
+      "sockets": {
+        "mount": [
+          46,
+          67
+        ],
+        "plant-west": [
+          2,
+          71
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 3994,
+      "completed_underlap_texels": 0
+    },
+    "southeast-block": {
+      "family": "rock",
+      "size": [
+        107,
+        80
+      ],
+      "pivot": [
+        55,
+        68
+      ],
+      "source_bounds": [
+        1200,
+        740,
+        1307,
+        820
+      ],
+      "sockets": {
+        "mount": [
+          55,
+          68
+        ],
+        "plant-west": [
+          2,
+          77
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 6388,
+      "completed_underlap_texels": 0
+    },
+    "north-fan": {
+      "family": "fern",
+      "size": [
+        95,
+        96
+      ],
+      "pivot": [
+        47,
+        103
+      ],
+      "source_bounds": [
+        286,
+        58,
+        381,
+        154
+      ],
+      "sockets": {
+        "mount": [
+          47,
+          103
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 4084,
+      "completed_underlap_texels": 0
+    },
+    "east-fan": {
+      "family": "fern",
+      "size": [
+        95,
+        74
+      ],
+      "pivot": [
+        38,
+        73
+      ],
+      "source_bounds": [
+        1060,
+        104,
+        1155,
+        178
+      ],
+      "sockets": {
+        "mount": [
+          38,
+          73
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 3157,
+      "completed_underlap_texels": 0
+    },
+    "west-fan": {
+      "family": "fern",
+      "size": [
+        84,
+        69
+      ],
+      "pivot": [
+        39,
+        65
+      ],
+      "source_bounds": [
+        204,
+        375,
+        288,
+        444
+      ],
+      "sockets": {
+        "mount": [
+          39,
+          65
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 2963,
+      "completed_underlap_texels": 0
+    },
+    "cliff-fan": {
+      "family": "fern",
+      "size": [
+        96,
+        78
+      ],
+      "pivot": [
+        45,
+        82
+      ],
+      "source_bounds": [
+        1266,
+        298,
+        1362,
+        376
+      ],
+      "sockets": {
+        "mount": [
+          45,
+          82
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 3456,
+      "completed_underlap_texels": 0
+    },
+    "southwest-fan": {
+      "family": "fern",
+      "size": [
+        118,
+        86
+      ],
+      "pivot": [
+        61,
+        85
+      ],
+      "source_bounds": [
+        148,
+        754,
+        266,
+        840
+      ],
+      "sockets": {
+        "mount": [
+          61,
+          85
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 4953,
+      "completed_underlap_texels": 0
+    },
+    "southeast-fan": {
+      "family": "fern",
+      "size": [
+        110,
+        94
+      ],
+      "pivot": [
+        63,
+        88
+      ],
+      "source_bounds": [
+        1086,
+        766,
+        1196,
+        860
+      ],
+      "sockets": {
+        "mount": [
+          63,
+          88
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 4772,
+      "completed_underlap_texels": 0
+    },
+    "corner-grass": {
+      "family": "fern",
+      "size": [
+        69,
+        38
+      ],
+      "pivot": [
+        28,
+        36
+      ],
+      "source_bounds": [
+        9,
+        850,
+        78,
+        888
+      ],
+      "sockets": {
+        "mount": [
+          28,
+          36
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "wind optional",
+      "native_visible_texels": 1393,
+      "completed_underlap_texels": 0
+    },
+    "root-scarlet-sprig": {
+      "family": "leaves",
+      "size": [
+        79,
+        58
+      ],
+      "pivot": [
+        38,
+        49
+      ],
+      "source_bounds": [
+        399,
+        116,
+        478,
+        174
+      ],
+      "sockets": {
+        "mount": [
+          38,
+          49
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 2772,
+      "completed_underlap_texels": 0
+    },
+    "copper-lintel": {
+      "family": "gate-beam",
+      "size": [
+        392,
+        36
+      ],
+      "pivot": [
+        197,
+        18
+      ],
+      "source_bounds": [
+        532,
+        8,
+        924,
+        44
+      ],
+      "sockets": {
+        "inner-east-header-seat": [
+          262,
+          10
+        ],
+        "inner-west-header-seat": [
+          129,
+          10
+        ],
+        "west-boss-seat": [
+          79,
+          20
+        ],
+        "east-boss-seat": [
+          312,
+          20
+        ],
+        "maple-keystone-seat": [
+          195,
+          22
+        ],
+        "mount": [
+          197,
+          18
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 5762,
+      "completed_underlap_texels": 4512
+    },
+    "west-boss": {
+      "family": "gate-hardware",
+      "size": [
+        30,
+        32
+      ],
+      "pivot": [
+        13,
+        16
+      ],
+      "source_bounds": [
+        598,
+        12,
+        628,
+        44
+      ],
+      "sockets": {
+        "mount": [
+          13,
+          16
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 762,
+      "completed_underlap_texels": 0
+    },
+    "east-boss": {
+      "family": "gate-hardware",
+      "size": [
+        34,
+        32
+      ],
+      "pivot": [
+        16,
+        16
+      ],
+      "source_bounds": [
+        828,
+        12,
+        862,
+        44
+      ],
+      "sockets": {
+        "mount": [
+          16,
+          16
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 820,
+      "completed_underlap_texels": 0
+    },
+    "west-jamb": {
+      "family": "gate-stone",
+      "size": [
+        36,
+        114
+      ],
+      "pivot": [
+        18,
+        110
+      ],
+      "source_bounds": [
+        632,
+        64,
+        668,
+        178
+      ],
+      "sockets": {
+        "arch-west-seat": [
+          19,
+          10
+        ],
+        "mount": [
+          18,
+          110
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2617,
+      "completed_underlap_texels": 823
+    },
+    "east-jamb": {
+      "family": "gate-stone",
+      "size": [
+        38,
+        114
+      ],
+      "pivot": [
+        21,
+        110
+      ],
+      "source_bounds": [
+        786,
+        64,
+        824,
+        178
+      ],
+      "sockets": {
+        "arch-east-seat": [
+          20,
+          10
+        ],
+        "mount": [
+          21,
+          110
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2835,
+      "completed_underlap_texels": 856
+    },
+    "arch-west": {
+      "family": "gate-stone",
+      "size": [
+        90,
+        89
+      ],
+      "pivot": [
+        17,
+        69
+      ],
+      "source_bounds": [
+        634,
+        5,
+        724,
+        94
+      ],
+      "sockets": {
+        "mount": [
+          17,
+          69
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 3303,
+      "completed_underlap_texels": 268
+    },
+    "arch-east": {
+      "family": "gate-stone",
+      "size": [
+        81,
+        89
+      ],
+      "pivot": [
+        65,
+        69
+      ],
+      "source_bounds": [
+        741,
+        5,
+        822,
+        94
+      ],
+      "sockets": {
+        "mount": [
+          65,
+          69
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 3541,
+      "completed_underlap_texels": 277
+    },
+    "maple-keystone": {
+      "family": "gate-stone",
+      "size": [
+        58,
+        40
+      ],
+      "pivot": [
+        27,
+        30
+      ],
+      "source_bounds": [
+        700,
+        0,
+        758,
+        40
+      ],
+      "sockets": {
+        "mount": [
+          27,
+          30
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 2067,
+      "completed_underlap_texels": 0
+    },
+    "berry-slab": {
+      "family": "altar-face",
+      "size": [
+        120,
+        47
+      ],
+      "pivot": [
+        58,
+        42
+      ],
+      "source_bounds": [
+        484,
+        311,
+        604,
+        358
+      ],
+      "sockets": {
+        "berry-cap-seat": [
+          58,
+          26
+        ],
+        "berry-tuft-left-seat": [
+          -5,
+          45
+        ],
+        "berry-tuft-right-seat": [
+          122,
+          45
+        ],
+        "mount": [
+          58,
+          42
+        ],
+        "plant-west": [
+          2,
+          44
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 1697,
+      "completed_underlap_texels": 3104
+    },
+    "berry-cap": {
+      "family": "altar-cap",
+      "size": [
+        114,
+        31
+      ],
+      "pivot": [
+        58,
+        26
+      ],
+      "source_bounds": [
+        484,
+        311,
+        598,
+        342
+      ],
+      "sockets": {
+        "mount": [
+          58,
+          26
+        ],
+        "forage": [
+          57,
+          15
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 3011,
+      "completed_underlap_texels": 0
+    },
+    "berry-tuft-left": {
+      "family": "grass",
+      "size": [
+        38,
+        28
+      ],
+      "pivot": [
+        13,
+        22
+      ],
+      "source_bounds": [
+        466,
+        334,
+        504,
+        362
+      ],
+      "sockets": {
+        "mount": [
+          13,
+          22
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 496,
+      "completed_underlap_texels": 0
+    },
+    "berry-tuft-right": {
+      "family": "grass",
+      "size": [
+        20,
+        22
+      ],
+      "pivot": [
+        10,
+        22
+      ],
+      "source_bounds": [
+        596,
+        334,
+        616,
+        356
+      ],
+      "sockets": {
+        "mount": [
+          10,
+          22
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 282,
+      "completed_underlap_texels": 0
+    },
+    "pear-slab": {
+      "family": "altar-face",
+      "size": [
+        120,
+        47
+      ],
+      "pivot": [
+        61,
+        42
+      ],
+      "source_bounds": [
+        856,
+        311,
+        976,
+        358
+      ],
+      "sockets": {
+        "pear-cap-seat": [
+          61,
+          26
+        ],
+        "pear-tuft-left-seat": [
+          -2,
+          45
+        ],
+        "fallen-maple-seat": [
+          100,
+          45
+        ],
+        "mount": [
+          61,
+          42
+        ],
+        "plant-west": [
+          2,
+          44
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 1161,
+      "completed_underlap_texels": 3554
+    },
+    "pear-cap": {
+      "family": "altar-cap",
+      "size": [
+        110,
+        33
+      ],
+      "pivot": [
+        57,
+        26
+      ],
+      "source_bounds": [
+        860,
+        311,
+        970,
+        344
+      ],
+      "sockets": {
+        "mount": [
+          57,
+          26
+        ],
+        "forage": [
+          55,
+          16
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 2948,
+      "completed_underlap_texels": 42
+    },
+    "pear-tuft-left": {
+      "family": "grass",
+      "size": [
+        30,
+        22
+      ],
+      "pivot": [
+        14,
+        22
+      ],
+      "source_bounds": [
+        840,
+        334,
+        870,
+        356
+      ],
+      "sockets": {
+        "mount": [
+          14,
+          22
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 405,
+      "completed_underlap_texels": 0
+    },
+    "apple-slab": {
+      "family": "altar-face",
+      "size": [
+        120,
+        49
+      ],
+      "pivot": [
+        60,
+        44
+      ],
+      "source_bounds": [
+        670,
+        555,
+        790,
+        604
+      ],
+      "sockets": {
+        "apple-cap-seat": [
+          60,
+          28
+        ],
+        "apple-tuft-left-seat": [
+          -3,
+          47
+        ],
+        "apple-tuft-right-seat": [
+          124,
+          47
+        ],
+        "mount": [
+          60,
+          44
+        ],
+        "plant-west": [
+          2,
+          46
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 1593,
+      "completed_underlap_texels": 3230
+    },
+    "apple-cap": {
+      "family": "altar-cap",
+      "size": [
+        112,
+        35
+      ],
+      "pivot": [
+        56,
+        28
+      ],
+      "source_bounds": [
+        674,
+        555,
+        786,
+        590
+      ],
+      "sockets": {
+        "mount": [
+          56,
+          28
+        ],
+        "forage": [
+          56,
+          17
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 3164,
+      "completed_underlap_texels": 0
+    },
+    "apple-tuft-left": {
+      "family": "grass",
+      "size": [
+        46,
+        28
+      ],
+      "pivot": [
+        15,
+        22
+      ],
+      "source_bounds": [
+        652,
+        580,
+        698,
+        608
+      ],
+      "sockets": {
+        "mount": [
+          15,
+          22
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 451,
+      "completed_underlap_texels": 0
+    },
+    "apple-tuft-right": {
+      "family": "grass",
+      "size": [
+        19,
+        20
+      ],
+      "pivot": [
+        9,
+        20
+      ],
+      "source_bounds": [
+        785,
+        582,
+        804,
+        602
+      ],
+      "sockets": {
+        "mount": [
+          9,
+          20
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "wind optional",
+      "native_visible_texels": 250,
+      "completed_underlap_texels": 0
+    },
+    "fallen-maple": {
+      "family": "leaves",
+      "size": [
+        50,
+        34
+      ],
+      "pivot": [
+        26,
+        20
+      ],
+      "source_bounds": [
+        930,
+        336,
+        980,
+        370
+      ],
+      "sockets": {
+        "mount": [
+          26,
+          20
+        ]
+      },
+      "scope": "placeable part",
+      "motion": "static",
+      "native_visible_texels": 951,
+      "completed_underlap_texels": 0
+    },
+    "passage": {
+      "family": "gate-recess",
+      "size": [
+        121,
+        131
+      ],
+      "pivot": [
+        61,
+        129
+      ],
+      "source_bounds": [
+        667,
+        39,
+        788,
+        170
+      ],
+      "sockets": {
+        "mount": [
+          61,
+          129
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "static",
+      "native_visible_texels": 0,
+      "completed_underlap_texels": 14320
+    },
+    "left-door": {
+      "family": "door",
+      "size": [
+        62,
+        131
+      ],
+      "pivot": [
+        61,
+        129
+      ],
+      "source_bounds": [
+        667,
+        39,
+        729,
+        170
+      ],
+      "sockets": {
+        "west-ring-seat": [
+          46,
+          62
+        ],
+        "mount": [
+          61,
+          129
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "gate slide",
+      "native_visible_texels": 6695,
+      "completed_underlap_texels": 668
+    },
+    "right-door": {
+      "family": "door",
+      "size": [
+        59,
+        131
+      ],
+      "pivot": [
+        -1,
+        129
+      ],
+      "source_bounds": [
+        729,
+        39,
+        788,
+        170
+      ],
+      "sockets": {
+        "east-ring-seat": [
+          13,
+          62
+        ],
+        "mount": [
+          -1,
+          129
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "gate slide",
+      "native_visible_texels": 6301,
+      "completed_underlap_texels": 656
+    },
+    "west-ring": {
+      "family": "gate-hardware",
+      "size": [
+        28,
+        32
+      ],
+      "pivot": [
+        13,
+        5
+      ],
+      "source_bounds": [
+        700,
+        96,
+        728,
+        128
+      ],
+      "sockets": {
+        "mount": [
+          13,
+          5
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "inherits panel",
+      "native_visible_texels": 649,
+      "completed_underlap_texels": 0
+    },
+    "east-ring": {
+      "family": "gate-hardware",
+      "size": [
+        30,
+        32
+      ],
+      "pivot": [
+        16,
+        5
+      ],
+      "source_bounds": [
+        726,
+        96,
+        756,
+        128
+      ],
+      "sockets": {
+        "mount": [
+          16,
+          5
+        ]
+      },
+      "scope": "fitted component",
+      "motion": "inherits panel",
+      "native_visible_texels": 675,
+      "completed_underlap_texels": 0
+    }
+  },
+  "placements": [
+    {
+      "id": "south-bough-shade",
+      "part": "south-bough-shade",
+      "parent": "world",
+      "anchor": [
+        274,
+        837
+      ],
+      "order": 0
+    },
+    {
+      "id": "east-middle-bank-shade",
+      "part": "east-middle-bank-shade",
+      "parent": "world",
+      "anchor": [
+        1315,
+        389
+      ],
+      "order": 1
+    },
+    {
+      "id": "west-lower-bank-shade",
+      "part": "west-lower-bank-shade",
+      "parent": "world",
+      "anchor": [
+        -10,
+        520
+      ],
+      "order": 2
+    },
+    {
+      "id": "north-threshold-shadow",
+      "part": "north-threshold-shadow",
+      "parent": "world",
+      "anchor": [
+        624,
+        144
+      ],
+      "order": 3
+    },
+    {
+      "id": "maple-east-hollow",
+      "part": "maple-east-hollow",
+      "parent": "world",
+      "anchor": [
+        984,
+        0
+      ],
+      "order": 4
+    },
+    {
+      "id": "maple-east-root-bed",
+      "part": "maple-east-root-bed",
+      "parent": "world",
+      "anchor": [
+        781,
+        0
+      ],
+      "order": 5
+    },
+    {
+      "id": "maple-west-root-bed",
+      "part": "maple-west-root-bed",
+      "parent": "world",
+      "anchor": [
+        414,
+        47
+      ],
+      "order": 6
+    },
+    {
+      "id": "maple-west-hollow",
+      "part": "maple-west-hollow",
+      "parent": "world",
+      "anchor": [
+        214,
+        0
+      ],
+      "order": 7
+    },
+    {
+      "id": "north-bole-spur-shade",
+      "part": "north-bole-spur-shade",
+      "parent": "world",
+      "anchor": [
+        356,
+        154
+      ],
+      "order": 8
+    },
+    {
+      "id": "near-maple-copper-rib-shade",
+      "part": "near-maple-copper-rib-shade",
+      "parent": "world",
+      "anchor": [
+        139,
+        837
+      ],
+      "order": 9
+    },
+    {
+      "id": "near-plum-west-shade",
+      "part": "near-plum-west-shade",
+      "parent": "world",
+      "anchor": [
+        71,
+        881
+      ],
+      "order": 10
+    },
+    {
+      "id": "amber-underleaf-shade",
+      "part": "amber-underleaf-shade",
+      "parent": "world",
+      "anchor": [
+        80,
+        481
+      ],
+      "order": 11
+    },
+    {
+      "id": "east-underleaf-shade",
+      "part": "east-underleaf-shade",
+      "parent": "world",
+      "anchor": [
+        1396,
+        546
+      ],
+      "order": 12
+    },
+    {
+      "id": "maple-buried-rib-shade",
+      "part": "maple-buried-rib-shade",
+      "parent": "world",
+      "anchor": [
+        423,
+        113
+      ],
+      "order": 13
+    },
+    {
+      "id": "north-fan-extended-frond-shade",
+      "part": "north-fan-extended-frond-shade",
+      "parent": "world",
+      "anchor": [
+        338,
+        152
+      ],
+      "order": 14
+    },
+    {
+      "id": "west-maple-bole-shade",
+      "part": "west-maple-bole-shade",
+      "parent": "world",
+      "anchor": [
+        590,
+        146
+      ],
+      "order": 15
+    },
+    {
+      "id": "east-maple-bole-shade",
+      "part": "east-maple-bole-shade",
+      "parent": "world",
+      "anchor": [
+        855,
+        150
+      ],
+      "order": 16
+    },
+    {
+      "id": "west-reaching-bough-shade",
+      "part": "west-reaching-bough-shade",
+      "parent": "world",
+      "anchor": [
+        509,
+        62
+      ],
+      "order": 17
+    },
+    {
+      "id": "east-reaching-bough-shade",
+      "part": "east-reaching-bough-shade",
+      "parent": "world",
+      "anchor": [
+        949,
+        51
+      ],
+      "order": 18
+    },
+    {
+      "id": "west-moss-root-shade",
+      "part": "west-moss-root-shade",
+      "parent": "world",
+      "anchor": [
+        554,
+        93
+      ],
+      "order": 19
+    },
+    {
+      "id": "west-fork-root-shade",
+      "part": "west-fork-root-shade",
+      "parent": "world",
+      "anchor": [
+        598,
+        91
+      ],
+      "order": 20
+    },
+    {
+      "id": "east-fork-root-shade",
+      "part": "east-fork-root-shade",
+      "parent": "world",
+      "anchor": [
+        862,
+        99
+      ],
+      "order": 21
+    },
+    {
+      "id": "east-moss-root-shade",
+      "part": "east-moss-root-shade",
+      "parent": "world",
+      "anchor": [
+        913,
+        86
+      ],
+      "order": 22
+    },
+    {
+      "id": "bank-upright-shade",
+      "part": "bank-upright-shade",
+      "parent": "world",
+      "anchor": [
+        151,
+        354
+      ],
+      "order": 23
+    },
+    {
+      "id": "bank-sloping-limb-shade",
+      "part": "bank-sloping-limb-shade",
+      "parent": "world",
+      "anchor": [
+        110,
+        585
+      ],
+      "order": 24
+    },
+    {
+      "id": "bank-moss-root-shade",
+      "part": "bank-moss-root-shade",
+      "parent": "world",
+      "anchor": [
+        53,
+        554
+      ],
+      "order": 25
+    },
+    {
+      "id": "low-maple-foot-shade",
+      "part": "low-maple-foot-shade",
+      "parent": "world",
+      "anchor": [
+        107,
+        812
+      ],
+      "order": 26
+    },
+    {
+      "id": "upper-west-plum-shade",
+      "part": "upper-west-plum-shade",
+      "parent": "world",
+      "anchor": [
+        51,
+        100
+      ],
+      "order": 27
+    },
+    {
+      "id": "upper-west-copper-shade",
+      "part": "upper-west-copper-shade",
+      "parent": "world",
+      "anchor": [
+        173,
+        65
+      ],
+      "order": 28
+    },
+    {
+      "id": "maple-west-fan-shade",
+      "part": "maple-west-fan-shade",
+      "parent": "world",
+      "anchor": [
+        412,
+        32
+      ],
+      "order": 29
+    },
+    {
+      "id": "maple-east-fan-shade",
+      "part": "maple-east-fan-shade",
+      "parent": "world",
+      "anchor": [
+        1130,
+        53
+      ],
+      "order": 30
+    },
+    {
+      "id": "upper-east-copper-shade",
+      "part": "upper-east-copper-shade",
+      "parent": "world",
+      "anchor": [
+        1327,
+        64
+      ],
+      "order": 31
+    },
+    {
+      "id": "red-west-high-shade",
+      "part": "red-west-high-shade",
+      "parent": "world",
+      "anchor": [
+        52,
+        173
+      ],
+      "order": 32
+    },
+    {
+      "id": "red-west-low-shade",
+      "part": "red-west-low-shade",
+      "parent": "world",
+      "anchor": [
+        154,
+        211
+      ],
+      "order": 33
+    },
+    {
+      "id": "west-plum-tip-shade",
+      "part": "west-plum-tip-shade",
+      "parent": "world",
+      "anchor": [
+        25,
+        270
+      ],
+      "order": 34
+    },
+    {
+      "id": "amber-west-upper-shade",
+      "part": "amber-west-upper-shade",
+      "parent": "world",
+      "anchor": [
+        47,
+        366
+      ],
+      "order": 35
+    },
+    {
+      "id": "amber-west-mid-shade",
+      "part": "amber-west-mid-shade",
+      "parent": "world",
+      "anchor": [
+        64,
+        426
+      ],
+      "order": 36
+    },
+    {
+      "id": "amber-west-tail-shade",
+      "part": "amber-west-tail-shade",
+      "parent": "world",
+      "anchor": [
+        122,
+        476
+      ],
+      "order": 37
+    },
+    {
+      "id": "plum-west-bottom-shade",
+      "part": "plum-west-bottom-shade",
+      "parent": "world",
+      "anchor": [
+        60,
+        696
+      ],
+      "order": 38
+    },
+    {
+      "id": "red-west-bottom-shade",
+      "part": "red-west-bottom-shade",
+      "parent": "world",
+      "anchor": [
+        114,
+        756
+      ],
+      "order": 39
+    },
+    {
+      "id": "east-rim-red-shade",
+      "part": "east-rim-red-shade",
+      "parent": "world",
+      "anchor": [
+        1433,
+        102
+      ],
+      "order": 40
+    },
+    {
+      "id": "east-honey-bough-shade",
+      "part": "east-honey-bough-shade",
+      "parent": "world",
+      "anchor": [
+        1262,
+        161
+      ],
+      "order": 41
+    },
+    {
+      "id": "east-rim-scarlet-shade",
+      "part": "east-rim-scarlet-shade",
+      "parent": "world",
+      "anchor": [
+        1380,
+        230
+      ],
+      "order": 42
+    },
+    {
+      "id": "east-rim-tip-shade",
+      "part": "east-rim-tip-shade",
+      "parent": "world",
+      "anchor": [
+        1432,
+        352
+      ],
+      "order": 43
+    },
+    {
+      "id": "east-flame-fan-shade",
+      "part": "east-flame-fan-shade",
+      "parent": "world",
+      "anchor": [
+        1386,
+        431
+      ],
+      "order": 44
+    },
+    {
+      "id": "east-gold-high-shade",
+      "part": "east-gold-high-shade",
+      "parent": "world",
+      "anchor": [
+        1328,
+        522
+      ],
+      "order": 45
+    },
+    {
+      "id": "east-gold-low-shade",
+      "part": "east-gold-low-shade",
+      "parent": "world",
+      "anchor": [
+        1278,
+        613
+      ],
+      "order": 46
+    },
+    {
+      "id": "east-copper-tip-shade",
+      "part": "east-copper-tip-shade",
+      "parent": "world",
+      "anchor": [
+        1426,
+        574
+      ],
+      "order": 47
+    },
+    {
+      "id": "east-crimson-low-shade",
+      "part": "east-crimson-low-shade",
+      "parent": "world",
+      "anchor": [
+        1230,
+        694
+      ],
+      "order": 48
+    },
+    {
+      "id": "east-honey-tip-shade",
+      "part": "east-honey-tip-shade",
+      "parent": "world",
+      "anchor": [
+        1393,
+        718
+      ],
+      "order": 49
+    },
+    {
+      "id": "east-red-foot-shade",
+      "part": "east-red-foot-shade",
+      "parent": "world",
+      "anchor": [
+        1342,
+        816
+      ],
+      "order": 50
+    },
+    {
+      "id": "south-red-west-shade",
+      "part": "south-red-west-shade",
+      "parent": "world",
+      "anchor": [
+        234,
+        896
+      ],
+      "order": 51
+    },
+    {
+      "id": "south-red-fork-shade",
+      "part": "south-red-fork-shade",
+      "parent": "world",
+      "anchor": [
+        410,
+        866
+      ],
+      "order": 52
+    },
+    {
+      "id": "south-amber-west-shade",
+      "part": "south-amber-west-shade",
+      "parent": "world",
+      "anchor": [
+        557,
+        887
+      ],
+      "order": 53
+    },
+    {
+      "id": "south-copper-high-shade",
+      "part": "south-copper-high-shade",
+      "parent": "world",
+      "anchor": [
+        647,
+        844
+      ],
+      "order": 54
+    },
+    {
+      "id": "south-copper-fork-shade",
+      "part": "south-copper-fork-shade",
+      "parent": "world",
+      "anchor": [
+        754,
+        892
+      ],
+      "order": 55
+    },
+    {
+      "id": "south-red-east-shade",
+      "part": "south-red-east-shade",
+      "parent": "world",
+      "anchor": [
+        927,
+        878
+      ],
+      "order": 56
+    },
+    {
+      "id": "south-plum-tip-shade",
+      "part": "south-plum-tip-shade",
+      "parent": "world",
+      "anchor": [
+        1070,
+        900
+      ],
+      "order": 57
+    },
+    {
+      "id": "south-red-terminal-shade",
+      "part": "south-red-terminal-shade",
+      "parent": "world",
+      "anchor": [
+        1260,
+        887
+      ],
+      "order": 58
+    },
+    {
+      "id": "moss-round-shade",
+      "part": "moss-round-shade",
+      "parent": "world",
+      "anchor": [
+        279,
+        173
+      ],
+      "order": 59
+    },
+    {
+      "id": "ochre-tall-shade",
+      "part": "ochre-tall-shade",
+      "parent": "world",
+      "anchor": [
+        1011,
+        173
+      ],
+      "order": 60
+    },
+    {
+      "id": "west-split-shade",
+      "part": "west-split-shade",
+      "parent": "world",
+      "anchor": [
+        199,
+        405
+      ],
+      "order": 61
+    },
+    {
+      "id": "east-low-shade",
+      "part": "east-low-shade",
+      "parent": "world",
+      "anchor": [
+        1248,
+        388
+      ],
+      "order": 62
+    },
+    {
+      "id": "southwest-wedge-shade",
+      "part": "southwest-wedge-shade",
+      "parent": "world",
+      "anchor": [
+        200,
+        701
+      ],
+      "order": 63
+    },
+    {
+      "id": "southeast-block-shade",
+      "part": "southeast-block-shade",
+      "parent": "world",
+      "anchor": [
+        1255,
+        808
+      ],
+      "order": 64
+    },
+    {
+      "id": "north-fan-shade",
+      "part": "north-fan-shade",
+      "parent": "world",
+      "anchor": [
+        333,
+        161
+      ],
+      "order": 65
+    },
+    {
+      "id": "east-fan-shade",
+      "part": "east-fan-shade",
+      "parent": "world",
+      "anchor": [
+        1098,
+        177
+      ],
+      "order": 66
+    },
+    {
+      "id": "west-fan-shade",
+      "part": "west-fan-shade",
+      "parent": "world",
+      "anchor": [
+        243,
+        440
+      ],
+      "order": 67
+    },
+    {
+      "id": "cliff-fan-shade",
+      "part": "cliff-fan-shade",
+      "parent": "world",
+      "anchor": [
+        1311,
+        380
+      ],
+      "order": 68
+    },
+    {
+      "id": "southwest-fan-shade",
+      "part": "southwest-fan-shade",
+      "parent": "world",
+      "anchor": [
+        209,
+        839
+      ],
+      "order": 69
+    },
+    {
+      "id": "southeast-fan-shade",
+      "part": "southeast-fan-shade",
+      "parent": "world",
+      "anchor": [
+        1149,
+        854
+      ],
+      "order": 70
+    },
+    {
+      "id": "corner-grass-shade",
+      "part": "corner-grass-shade",
+      "parent": "world",
+      "anchor": [
+        37,
+        886
+      ],
+      "order": 71
+    },
+    {
+      "id": "berry-altar-bedding",
+      "part": "berry-altar-bedding",
+      "parent": "world",
+      "anchor": [
+        544,
+        353
+      ],
+      "order": 72
+    },
+    {
+      "id": "pear-altar-bedding",
+      "part": "pear-altar-bedding",
+      "parent": "world",
+      "anchor": [
+        916,
+        353
+      ],
+      "order": 73
+    },
+    {
+      "id": "apple-altar-bedding",
+      "part": "apple-altar-bedding",
+      "parent": "world",
+      "anchor": [
+        730,
+        601
+      ],
+      "order": 74
+    },
+    {
+      "id": "north-bole-spur-contact",
+      "part": "north-bole-spur-contact",
+      "parent": "world",
+      "anchor": [
+        356,
+        154
+      ],
+      "order": 75
+    },
+    {
+      "id": "near-maple-copper-rib-contact",
+      "part": "near-maple-copper-rib-contact",
+      "parent": "world",
+      "anchor": [
+        139,
+        837
+      ],
+      "order": 76
+    },
+    {
+      "id": "north-fan-extended-frond-contact",
+      "part": "north-fan-extended-frond-contact",
+      "parent": "world",
+      "anchor": [
+        338,
+        152
+      ],
+      "order": 77
+    },
+    {
+      "id": "west-maple-bole-contact",
+      "part": "west-maple-bole-contact",
+      "parent": "world",
+      "anchor": [
+        590,
+        146
+      ],
+      "order": 78
+    },
+    {
+      "id": "east-maple-bole-contact",
+      "part": "east-maple-bole-contact",
+      "parent": "world",
+      "anchor": [
+        855,
+        150
+      ],
+      "order": 79
+    },
+    {
+      "id": "west-moss-root-contact",
+      "part": "west-moss-root-contact",
+      "parent": "world",
+      "anchor": [
+        554,
+        93
+      ],
+      "order": 80
+    },
+    {
+      "id": "west-fork-root-contact",
+      "part": "west-fork-root-contact",
+      "parent": "world",
+      "anchor": [
+        598,
+        91
+      ],
+      "order": 81
+    },
+    {
+      "id": "east-fork-root-contact",
+      "part": "east-fork-root-contact",
+      "parent": "world",
+      "anchor": [
+        862,
+        99
+      ],
+      "order": 82
+    },
+    {
+      "id": "east-moss-root-contact",
+      "part": "east-moss-root-contact",
+      "parent": "world",
+      "anchor": [
+        913,
+        86
+      ],
+      "order": 83
+    },
+    {
+      "id": "bank-upright-contact",
+      "part": "bank-upright-contact",
+      "parent": "world",
+      "anchor": [
+        151,
+        354
+      ],
+      "order": 84
+    },
+    {
+      "id": "bank-moss-root-contact",
+      "part": "bank-moss-root-contact",
+      "parent": "world",
+      "anchor": [
+        53,
+        554
+      ],
+      "order": 85
+    },
+    {
+      "id": "low-maple-foot-contact",
+      "part": "low-maple-foot-contact",
+      "parent": "world",
+      "anchor": [
+        107,
+        812
+      ],
+      "order": 86
+    },
+    {
+      "id": "moss-round-contact",
+      "part": "moss-round-contact",
+      "parent": "world",
+      "anchor": [
+        279,
+        173
+      ],
+      "order": 87
+    },
+    {
+      "id": "ochre-tall-contact",
+      "part": "ochre-tall-contact",
+      "parent": "world",
+      "anchor": [
+        1011,
+        173
+      ],
+      "order": 88
+    },
+    {
+      "id": "west-split-contact",
+      "part": "west-split-contact",
+      "parent": "world",
+      "anchor": [
+        199,
+        405
+      ],
+      "order": 89
+    },
+    {
+      "id": "east-low-contact",
+      "part": "east-low-contact",
+      "parent": "world",
+      "anchor": [
+        1248,
+        388
+      ],
+      "order": 90
+    },
+    {
+      "id": "southwest-wedge-contact",
+      "part": "southwest-wedge-contact",
+      "parent": "world",
+      "anchor": [
+        200,
+        701
+      ],
+      "order": 91
+    },
+    {
+      "id": "southeast-block-contact",
+      "part": "southeast-block-contact",
+      "parent": "world",
+      "anchor": [
+        1255,
+        808
+      ],
+      "order": 92
+    },
+    {
+      "id": "north-fan-contact",
+      "part": "north-fan-contact",
+      "parent": "world",
+      "anchor": [
+        333,
+        161
+      ],
+      "order": 93
+    },
+    {
+      "id": "east-fan-contact",
+      "part": "east-fan-contact",
+      "parent": "world",
+      "anchor": [
+        1098,
+        177
+      ],
+      "order": 94
+    },
+    {
+      "id": "west-fan-contact",
+      "part": "west-fan-contact",
+      "parent": "world",
+      "anchor": [
+        243,
+        440
+      ],
+      "order": 95
+    },
+    {
+      "id": "cliff-fan-contact",
+      "part": "cliff-fan-contact",
+      "parent": "world",
+      "anchor": [
+        1311,
+        380
+      ],
+      "order": 96
+    },
+    {
+      "id": "southwest-fan-contact",
+      "part": "southwest-fan-contact",
+      "parent": "world",
+      "anchor": [
+        209,
+        839
+      ],
+      "order": 97
+    },
+    {
+      "id": "southeast-fan-contact",
+      "part": "southeast-fan-contact",
+      "parent": "world",
+      "anchor": [
+        1149,
+        854
+      ],
+      "order": 98
+    },
+    {
+      "id": "corner-grass-contact",
+      "part": "corner-grass-contact",
+      "parent": "world",
+      "anchor": [
+        37,
+        886
+      ],
+      "order": 99
+    },
+    {
+      "id": "berry-slab-contact",
+      "part": "berry-slab-contact",
+      "parent": "world",
+      "anchor": [
+        542,
+        353
+      ],
+      "order": 100
+    },
+    {
+      "id": "pear-slab-contact",
+      "part": "pear-slab-contact",
+      "parent": "world",
+      "anchor": [
+        917,
+        353
+      ],
+      "order": 101
+    },
+    {
+      "id": "apple-slab-contact",
+      "part": "apple-slab-contact",
+      "parent": "world",
+      "anchor": [
+        730,
+        599
+      ],
+      "order": 102
+    },
+    {
+      "id": "north-bole-spur",
+      "part": "north-bole-spur",
+      "parent": "west-reaching-bough",
+      "anchor": [
+        356,
+        154
+      ],
+      "order": 103,
+      "socket": "north-bole-spur-seat"
+    },
+    {
+      "id": "near-maple-copper-rib",
+      "part": "near-maple-copper-rib",
+      "parent": "low-maple-foot",
+      "anchor": [
+        139,
+        837
+      ],
+      "order": 104,
+      "socket": "near-maple-copper-rib-seat"
+    },
+    {
+      "id": "near-plum-west",
+      "part": "near-plum-west",
+      "parent": "world",
+      "anchor": [
+        71,
+        881
+      ],
+      "order": 105
+    },
+    {
+      "id": "amber-underleaf",
+      "part": "amber-underleaf",
+      "parent": "world",
+      "anchor": [
+        80,
+        481
+      ],
+      "order": 106
+    },
+    {
+      "id": "east-underleaf",
+      "part": "east-underleaf",
+      "parent": "world",
+      "anchor": [
+        1396,
+        546
+      ],
+      "order": 107
+    },
+    {
+      "id": "maple-buried-rib",
+      "part": "maple-buried-rib",
+      "parent": "west-maple-bole",
+      "anchor": [
+        423,
+        113
+      ],
+      "order": 108,
+      "socket": "maple-buried-rib-seat"
+    },
+    {
+      "id": "north-fan-extended-frond",
+      "part": "north-fan-extended-frond",
+      "parent": "world",
+      "anchor": [
+        338,
+        152
+      ],
+      "order": 109
+    },
+    {
+      "id": "door-sill",
+      "part": "door-sill",
+      "parent": "world",
+      "anchor": [
+        728,
+        174
+      ],
+      "order": 110
+    },
+    {
+      "id": "inner-east-header",
+      "part": "inner-east-header",
+      "parent": "copper-lintel",
+      "anchor": [
+        794,
+        18
+      ],
+      "order": 111,
+      "socket": "inner-east-header-seat"
+    },
+    {
+      "id": "inner-west-header",
+      "part": "inner-west-header",
+      "parent": "copper-lintel",
+      "anchor": [
+        661,
+        18
+      ],
+      "order": 112,
+      "socket": "inner-west-header-seat"
+    },
+    {
+      "id": "slant-light",
+      "part": "slant-light",
+      "parent": "world",
+      "anchor": [
+        373,
+        174
+      ],
+      "order": 113
+    },
+    {
+      "id": "clay-glint",
+      "part": "clay-glint",
+      "parent": "world",
+      "anchor": [
+        284,
+        187
+      ],
+      "order": 114
+    },
+    {
+      "id": "low-light",
+      "part": "low-light",
+      "parent": "world",
+      "anchor": [
+        223,
+        218
+      ],
+      "order": 115
+    },
+    {
+      "id": "clay-shelf-west",
+      "part": "clay-shelf-west",
+      "parent": "world",
+      "anchor": [
+        207,
+        274
+      ],
+      "order": 116
+    },
+    {
+      "id": "clay-shelf-mid",
+      "part": "clay-shelf-mid",
+      "parent": "world",
+      "anchor": [
+        499,
+        408
+      ],
+      "order": 117
+    },
+    {
+      "id": "clay-shelf-east",
+      "part": "clay-shelf-east",
+      "parent": "world",
+      "anchor": [
+        823,
+        713
+      ],
+      "order": 118
+    },
+    {
+      "id": "clay-fleck-pair",
+      "part": "clay-fleck-pair",
+      "parent": "world",
+      "anchor": [
+        738,
+        273
+      ],
+      "order": 119
+    },
+    {
+      "id": "clay-fleck-west",
+      "part": "clay-fleck-west",
+      "parent": "world",
+      "anchor": [
+        291,
+        499
+      ],
+      "order": 120
+    },
+    {
+      "id": "clay-fleck-east",
+      "part": "clay-fleck-east",
+      "parent": "world",
+      "anchor": [
+        1108,
+        402
+      ],
+      "order": 121
+    },
+    {
+      "id": "west-maple-bole",
+      "part": "west-maple-bole",
+      "parent": "world",
+      "anchor": [
+        590,
+        146
+      ],
+      "order": 122
+    },
+    {
+      "id": "east-maple-bole",
+      "part": "east-maple-bole",
+      "parent": "world",
+      "anchor": [
+        855,
+        150
+      ],
+      "order": 123
+    },
+    {
+      "id": "west-reaching-bough",
+      "part": "west-reaching-bough",
+      "parent": "west-maple-bole",
+      "anchor": [
+        509,
+        62
+      ],
+      "order": 124,
+      "socket": "west-reaching-bough-seat"
+    },
+    {
+      "id": "east-reaching-bough",
+      "part": "east-reaching-bough",
+      "parent": "east-maple-bole",
+      "anchor": [
+        949,
+        51
+      ],
+      "order": 125,
+      "socket": "east-reaching-bough-seat"
+    },
+    {
+      "id": "west-moss-root",
+      "part": "west-moss-root",
+      "parent": "west-maple-bole",
+      "anchor": [
+        554,
+        93
+      ],
+      "order": 126,
+      "socket": "west-moss-root-seat"
+    },
+    {
+      "id": "west-fork-root",
+      "part": "west-fork-root",
+      "parent": "west-maple-bole",
+      "anchor": [
+        598,
+        91
+      ],
+      "order": 127,
+      "socket": "west-fork-root-seat"
+    },
+    {
+      "id": "east-fork-root",
+      "part": "east-fork-root",
+      "parent": "east-maple-bole",
+      "anchor": [
+        862,
+        99
+      ],
+      "order": 128,
+      "socket": "east-fork-root-seat"
+    },
+    {
+      "id": "east-moss-root",
+      "part": "east-moss-root",
+      "parent": "east-maple-bole",
+      "anchor": [
+        913,
+        86
+      ],
+      "order": 129,
+      "socket": "east-moss-root-seat"
+    },
+    {
+      "id": "bank-upright",
+      "part": "bank-upright",
+      "parent": "world",
+      "anchor": [
+        151,
+        354
+      ],
+      "order": 130
+    },
+    {
+      "id": "bank-sloping-limb",
+      "part": "bank-sloping-limb",
+      "parent": "world",
+      "anchor": [
+        110,
+        585
+      ],
+      "order": 131
+    },
+    {
+      "id": "bank-moss-root",
+      "part": "bank-moss-root",
+      "parent": "bank-sloping-limb",
+      "anchor": [
+        53,
+        554
+      ],
+      "order": 132,
+      "socket": "bank-moss-root-seat"
+    },
+    {
+      "id": "low-maple-foot",
+      "part": "low-maple-foot",
+      "parent": "world",
+      "anchor": [
+        107,
+        812
+      ],
+      "order": 133
+    },
+    {
+      "id": "upper-west-plum",
+      "part": "upper-west-plum",
+      "parent": "world",
+      "anchor": [
+        51,
+        100
+      ],
+      "order": 134
+    },
+    {
+      "id": "upper-west-copper",
+      "part": "upper-west-copper",
+      "parent": "world",
+      "anchor": [
+        173,
+        65
+      ],
+      "order": 135
+    },
+    {
+      "id": "maple-west-fan",
+      "part": "maple-west-fan",
+      "parent": "west-reaching-bough",
+      "anchor": [
+        412,
+        32
+      ],
+      "order": 136,
+      "socket": "maple-west-fan-seat"
+    },
+    {
+      "id": "maple-east-fan",
+      "part": "maple-east-fan",
+      "parent": "east-reaching-bough",
+      "anchor": [
+        1130,
+        53
+      ],
+      "order": 137,
+      "socket": "maple-east-fan-seat"
+    },
+    {
+      "id": "upper-east-copper",
+      "part": "upper-east-copper",
+      "parent": "world",
+      "anchor": [
+        1327,
+        64
+      ],
+      "order": 138
+    },
+    {
+      "id": "red-west-high",
+      "part": "red-west-high",
+      "parent": "world",
+      "anchor": [
+        52,
+        173
+      ],
+      "order": 139
+    },
+    {
+      "id": "red-west-low-rear-bough",
+      "part": "red-west-low-rear-bough",
+      "parent": "bank-upright",
+      "anchor": [
+        154,
+        211
+      ],
+      "order": 140,
+      "socket": "red-west-low-rear-bough-seat"
+    },
+    {
+      "id": "red-west-low",
+      "part": "red-west-low",
+      "parent": "bank-upright",
+      "anchor": [
+        154,
+        211
+      ],
+      "order": 141,
+      "socket": "red-west-low-seat"
+    },
+    {
+      "id": "west-plum-tip",
+      "part": "west-plum-tip",
+      "parent": "world",
+      "anchor": [
+        25,
+        270
+      ],
+      "order": 142
+    },
+    {
+      "id": "amber-west-upper",
+      "part": "amber-west-upper",
+      "parent": "world",
+      "anchor": [
+        47,
+        366
+      ],
+      "order": 143
+    },
+    {
+      "id": "amber-west-mid",
+      "part": "amber-west-mid",
+      "parent": "world",
+      "anchor": [
+        64,
+        426
+      ],
+      "order": 144
+    },
+    {
+      "id": "amber-west-tail",
+      "part": "amber-west-tail",
+      "parent": "bank-sloping-limb",
+      "anchor": [
+        122,
+        476
+      ],
+      "order": 145,
+      "socket": "amber-west-tail-seat"
+    },
+    {
+      "id": "plum-west-bottom",
+      "part": "plum-west-bottom",
+      "parent": "world",
+      "anchor": [
+        60,
+        696
+      ],
+      "order": 146
+    },
+    {
+      "id": "red-west-bottom",
+      "part": "red-west-bottom",
+      "parent": "low-maple-foot",
+      "anchor": [
+        114,
+        756
+      ],
+      "order": 147,
+      "socket": "red-west-bottom-seat"
+    },
+    {
+      "id": "east-rim-red",
+      "part": "east-rim-red",
+      "parent": "world",
+      "anchor": [
+        1433,
+        102
+      ],
+      "order": 148
+    },
+    {
+      "id": "east-honey-bough",
+      "part": "east-honey-bough",
+      "parent": "world",
+      "anchor": [
+        1262,
+        161
+      ],
+      "order": 149
+    },
+    {
+      "id": "east-rim-scarlet",
+      "part": "east-rim-scarlet",
+      "parent": "world",
+      "anchor": [
+        1380,
+        230
+      ],
+      "order": 150
+    },
+    {
+      "id": "east-rim-tip",
+      "part": "east-rim-tip",
+      "parent": "world",
+      "anchor": [
+        1432,
+        352
+      ],
+      "order": 151
+    },
+    {
+      "id": "east-flame-fan",
+      "part": "east-flame-fan",
+      "parent": "world",
+      "anchor": [
+        1386,
+        431
+      ],
+      "order": 152
+    },
+    {
+      "id": "east-gold-high",
+      "part": "east-gold-high",
+      "parent": "world",
+      "anchor": [
+        1328,
+        522
+      ],
+      "order": 153
+    },
+    {
+      "id": "east-gold-low-rear-bough",
+      "part": "east-gold-low-rear-bough",
+      "parent": "world",
+      "anchor": [
+        1278,
+        613
+      ],
+      "order": 154
+    },
+    {
+      "id": "east-gold-low",
+      "part": "east-gold-low",
+      "parent": "world",
+      "anchor": [
+        1278,
+        613
+      ],
+      "order": 155
+    },
+    {
+      "id": "east-copper-tip",
+      "part": "east-copper-tip",
+      "parent": "world",
+      "anchor": [
+        1426,
+        574
+      ],
+      "order": 156
+    },
+    {
+      "id": "east-crimson-low",
+      "part": "east-crimson-low",
+      "parent": "world",
+      "anchor": [
+        1230,
+        694
+      ],
+      "order": 157
+    },
+    {
+      "id": "east-honey-tip",
+      "part": "east-honey-tip",
+      "parent": "world",
+      "anchor": [
+        1393,
+        718
+      ],
+      "order": 158
+    },
+    {
+      "id": "east-red-foot",
+      "part": "east-red-foot",
+      "parent": "world",
+      "anchor": [
+        1342,
+        816
+      ],
+      "order": 159
+    },
+    {
+      "id": "south-red-west",
+      "part": "south-red-west",
+      "parent": "world",
+      "anchor": [
+        234,
+        896
+      ],
+      "order": 160
+    },
+    {
+      "id": "south-red-fork",
+      "part": "south-red-fork",
+      "parent": "world",
+      "anchor": [
+        410,
+        866
+      ],
+      "order": 161
+    },
+    {
+      "id": "south-amber-west",
+      "part": "south-amber-west",
+      "parent": "world",
+      "anchor": [
+        557,
+        887
+      ],
+      "order": 162
+    },
+    {
+      "id": "south-copper-high",
+      "part": "south-copper-high",
+      "parent": "world",
+      "anchor": [
+        647,
+        844
+      ],
+      "order": 163
+    },
+    {
+      "id": "south-copper-fork",
+      "part": "south-copper-fork",
+      "parent": "world",
+      "anchor": [
+        754,
+        892
+      ],
+      "order": 164
+    },
+    {
+      "id": "south-red-east",
+      "part": "south-red-east",
+      "parent": "world",
+      "anchor": [
+        927,
+        878
+      ],
+      "order": 165
+    },
+    {
+      "id": "south-plum-tip",
+      "part": "south-plum-tip",
+      "parent": "world",
+      "anchor": [
+        1070,
+        900
+      ],
+      "order": 166
+    },
+    {
+      "id": "south-red-terminal",
+      "part": "south-red-terminal",
+      "parent": "world",
+      "anchor": [
+        1260,
+        887
+      ],
+      "order": 167
+    },
+    {
+      "id": "moss-round",
+      "part": "moss-round",
+      "parent": "world",
+      "anchor": [
+        279,
+        173
+      ],
+      "order": 168
+    },
+    {
+      "id": "ochre-tall",
+      "part": "ochre-tall",
+      "parent": "world",
+      "anchor": [
+        1011,
+        173
+      ],
+      "order": 169
+    },
+    {
+      "id": "west-split",
+      "part": "west-split",
+      "parent": "world",
+      "anchor": [
+        199,
+        405
+      ],
+      "order": 170
+    },
+    {
+      "id": "east-low",
+      "part": "east-low",
+      "parent": "world",
+      "anchor": [
+        1248,
+        388
+      ],
+      "order": 171
+    },
+    {
+      "id": "southwest-wedge",
+      "part": "southwest-wedge",
+      "parent": "world",
+      "anchor": [
+        200,
+        701
+      ],
+      "order": 172
+    },
+    {
+      "id": "southeast-block",
+      "part": "southeast-block",
+      "parent": "world",
+      "anchor": [
+        1255,
+        808
+      ],
+      "order": 173
+    },
+    {
+      "id": "north-fan",
+      "part": "north-fan",
+      "parent": "world",
+      "anchor": [
+        333,
+        161
+      ],
+      "order": 174
+    },
+    {
+      "id": "east-fan",
+      "part": "east-fan",
+      "parent": "world",
+      "anchor": [
+        1098,
+        177
+      ],
+      "order": 175
+    },
+    {
+      "id": "west-fan",
+      "part": "west-fan",
+      "parent": "world",
+      "anchor": [
+        243,
+        440
+      ],
+      "order": 176
+    },
+    {
+      "id": "cliff-fan",
+      "part": "cliff-fan",
+      "parent": "world",
+      "anchor": [
+        1311,
+        380
+      ],
+      "order": 177
+    },
+    {
+      "id": "southwest-fan",
+      "part": "southwest-fan",
+      "parent": "world",
+      "anchor": [
+        209,
+        839
+      ],
+      "order": 178
+    },
+    {
+      "id": "southeast-fan",
+      "part": "southeast-fan",
+      "parent": "world",
+      "anchor": [
+        1149,
+        854
+      ],
+      "order": 179
+    },
+    {
+      "id": "corner-grass",
+      "part": "corner-grass",
+      "parent": "world",
+      "anchor": [
+        37,
+        886
+      ],
+      "order": 180
+    },
+    {
+      "id": "root-scarlet-sprig",
+      "part": "root-scarlet-sprig",
+      "parent": "west-reaching-bough",
+      "anchor": [
+        437,
+        165
+      ],
+      "order": 181,
+      "socket": "root-scarlet-sprig-seat"
+    },
+    {
+      "id": "copper-lintel",
+      "part": "copper-lintel",
+      "parent": "world",
+      "anchor": [
+        729,
+        26
+      ],
+      "order": 182
+    },
+    {
+      "id": "west-boss",
+      "part": "west-boss",
+      "parent": "copper-lintel",
+      "anchor": [
+        611,
+        28
+      ],
+      "order": 183,
+      "socket": "west-boss-seat"
+    },
+    {
+      "id": "east-boss",
+      "part": "east-boss",
+      "parent": "copper-lintel",
+      "anchor": [
+        844,
+        28
+      ],
+      "order": 184,
+      "socket": "east-boss-seat"
+    },
+    {
+      "id": "west-jamb",
+      "part": "west-jamb",
+      "parent": "world",
+      "anchor": [
+        650,
+        174
+      ],
+      "order": 185
+    },
+    {
+      "id": "east-jamb",
+      "part": "east-jamb",
+      "parent": "world",
+      "anchor": [
+        807,
+        174
+      ],
+      "order": 186
+    },
+    {
+      "id": "arch-west",
+      "part": "arch-west",
+      "parent": "west-jamb",
+      "anchor": [
+        651,
+        74
+      ],
+      "order": 187,
+      "socket": "arch-west-seat"
+    },
+    {
+      "id": "arch-east",
+      "part": "arch-east",
+      "parent": "east-jamb",
+      "anchor": [
+        806,
+        74
+      ],
+      "order": 188,
+      "socket": "arch-east-seat"
+    },
+    {
+      "id": "maple-keystone",
+      "part": "maple-keystone",
+      "parent": "copper-lintel",
+      "anchor": [
+        727,
+        30
+      ],
+      "order": 189,
+      "socket": "maple-keystone-seat"
+    },
+    {
+      "id": "berry-slab",
+      "part": "berry-slab",
+      "parent": "world",
+      "anchor": [
+        542,
+        353
+      ],
+      "order": 190
+    },
+    {
+      "id": "berry-cap",
+      "part": "berry-cap",
+      "parent": "berry-slab",
+      "anchor": [
+        542,
+        337
+      ],
+      "order": 191,
+      "socket": "berry-cap-seat"
+    },
+    {
+      "id": "berry-tuft-left",
+      "part": "berry-tuft-left",
+      "parent": "berry-slab",
+      "anchor": [
+        479,
+        356
+      ],
+      "order": 192,
+      "socket": "berry-tuft-left-seat"
+    },
+    {
+      "id": "berry-tuft-right",
+      "part": "berry-tuft-right",
+      "parent": "berry-slab",
+      "anchor": [
+        606,
+        356
+      ],
+      "order": 193,
+      "socket": "berry-tuft-right-seat"
+    },
+    {
+      "id": "pear-slab",
+      "part": "pear-slab",
+      "parent": "world",
+      "anchor": [
+        917,
+        353
+      ],
+      "order": 194
+    },
+    {
+      "id": "pear-cap",
+      "part": "pear-cap",
+      "parent": "pear-slab",
+      "anchor": [
+        917,
+        337
+      ],
+      "order": 195,
+      "socket": "pear-cap-seat"
+    },
+    {
+      "id": "pear-tuft-left",
+      "part": "pear-tuft-left",
+      "parent": "pear-slab",
+      "anchor": [
+        854,
+        356
+      ],
+      "order": 196,
+      "socket": "pear-tuft-left-seat"
+    },
+    {
+      "id": "apple-slab",
+      "part": "apple-slab",
+      "parent": "world",
+      "anchor": [
+        730,
+        599
+      ],
+      "order": 197
+    },
+    {
+      "id": "apple-cap",
+      "part": "apple-cap",
+      "parent": "apple-slab",
+      "anchor": [
+        730,
+        583
+      ],
+      "order": 198,
+      "socket": "apple-cap-seat"
+    },
+    {
+      "id": "apple-tuft-left",
+      "part": "apple-tuft-left",
+      "parent": "apple-slab",
+      "anchor": [
+        667,
+        602
+      ],
+      "order": 199,
+      "socket": "apple-tuft-left-seat"
+    },
+    {
+      "id": "apple-tuft-right",
+      "part": "apple-tuft-right",
+      "parent": "apple-slab",
+      "anchor": [
+        794,
+        602
+      ],
+      "order": 200,
+      "socket": "apple-tuft-right-seat"
+    },
+    {
+      "id": "fallen-maple",
+      "part": "fallen-maple",
+      "parent": "pear-slab",
+      "anchor": [
+        956,
+        356
+      ],
+      "order": 201,
+      "socket": "fallen-maple-seat"
+    },
+    {
+      "id": "passage",
+      "part": "passage",
+      "parent": "world",
+      "anchor": [
+        728,
+        168
+      ],
+      "order": 202
+    },
+    {
+      "id": "left-door",
+      "part": "left-door",
+      "parent": "world",
+      "anchor": [
+        728,
+        168
+      ],
+      "order": 203
+    },
+    {
+      "id": "right-door",
+      "part": "right-door",
+      "parent": "world",
+      "anchor": [
+        728,
+        168
+      ],
+      "order": 204
+    },
+    {
+      "id": "west-ring",
+      "part": "west-ring",
+      "parent": "left-door",
+      "anchor": [
+        713,
+        101
+      ],
+      "order": 205,
+      "socket": "west-ring-seat"
+    },
+    {
+      "id": "east-ring",
+      "part": "east-ring",
+      "parent": "right-door",
+      "anchor": [
+        742,
+        101
+      ],
+      "order": 206,
+      "socket": "east-ring-seat"
+    }
+  ],
+  "terrain": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      124,
+      0,
+      0
+    ],
+    [
+      248,
+      0,
+      1
+    ],
+    [
+      372,
+      0,
+      2
+    ],
+    [
+      496,
+      0,
+      0
+    ],
+    [
+      620,
+      0,
+      3
+    ],
+    [
+      744,
+      0,
+      4
+    ],
+    [
+      868,
+      0,
+      5
+    ],
+    [
+      992,
+      0,
+      6
+    ],
+    [
+      1116,
+      0,
+      7
+    ],
+    [
+      1240,
+      0,
+      0
+    ],
+    [
+      1364,
+      0,
+      0
+    ],
+    [
+      0,
+      124,
+      0
+    ],
+    [
+      124,
+      124,
+      8
+    ],
+    [
+      248,
+      124,
+      9
+    ],
+    [
+      372,
+      124,
+      10
+    ],
+    [
+      496,
+      124,
+      11
+    ],
+    [
+      620,
+      124,
+      12
+    ],
+    [
+      744,
+      124,
+      13
+    ],
+    [
+      868,
+      124,
+      14
+    ],
+    [
+      992,
+      124,
+      15
+    ],
+    [
+      1116,
+      124,
+      16
+    ],
+    [
+      1240,
+      124,
+      17
+    ],
+    [
+      1364,
+      124,
+      0
+    ],
+    [
+      0,
+      248,
+      0
+    ],
+    [
+      124,
+      248,
+      18
+    ],
+    [
+      248,
+      248,
+      19
+    ],
+    [
+      372,
+      248,
+      20
+    ],
+    [
+      496,
+      248,
+      21
+    ],
+    [
+      620,
+      248,
+      22
+    ],
+    [
+      744,
+      248,
+      23
+    ],
+    [
+      868,
+      248,
+      24
+    ],
+    [
+      992,
+      248,
+      25
+    ],
+    [
+      1116,
+      248,
+      26
+    ],
+    [
+      1240,
+      248,
+      27
+    ],
+    [
+      1364,
+      248,
+      0
+    ],
+    [
+      0,
+      372,
+      28
+    ],
+    [
+      124,
+      372,
+      29
+    ],
+    [
+      248,
+      372,
+      30
+    ],
+    [
+      372,
+      372,
+      31
+    ],
+    [
+      496,
+      372,
+      32
+    ],
+    [
+      620,
+      372,
+      33
+    ],
+    [
+      744,
+      372,
+      34
+    ],
+    [
+      868,
+      372,
+      35
+    ],
+    [
+      992,
+      372,
+      36
+    ],
+    [
+      1116,
+      372,
+      37
+    ],
+    [
+      1240,
+      372,
+      38
+    ],
+    [
+      1364,
+      372,
+      0
+    ],
+    [
+      0,
+      496,
+      39
+    ],
+    [
+      124,
+      496,
+      40
+    ],
+    [
+      248,
+      496,
+      41
+    ],
+    [
+      372,
+      496,
+      42
+    ],
+    [
+      496,
+      496,
+      43
+    ],
+    [
+      620,
+      496,
+      44
+    ],
+    [
+      744,
+      496,
+      45
+    ],
+    [
+      868,
+      496,
+      46
+    ],
+    [
+      992,
+      496,
+      47
+    ],
+    [
+      1116,
+      496,
+      48
+    ],
+    [
+      1240,
+      496,
+      49
+    ],
+    [
+      1364,
+      496,
+      0
+    ],
+    [
+      0,
+      620,
+      50
+    ],
+    [
+      124,
+      620,
+      51
+    ],
+    [
+      248,
+      620,
+      52
+    ],
+    [
+      372,
+      620,
+      53
+    ],
+    [
+      496,
+      620,
+      54
+    ],
+    [
+      620,
+      620,
+      55
+    ],
+    [
+      744,
+      620,
+      56
+    ],
+    [
+      868,
+      620,
+      57
+    ],
+    [
+      992,
+      620,
+      58
+    ],
+    [
+      1116,
+      620,
+      59
+    ],
+    [
+      1240,
+      620,
+      60
+    ],
+    [
+      1364,
+      620,
+      0
+    ],
+    [
+      0,
+      744,
+      0
+    ],
+    [
+      124,
+      744,
+      61
+    ],
+    [
+      248,
+      744,
+      62
+    ],
+    [
+      372,
+      744,
+      63
+    ],
+    [
+      496,
+      744,
+      64
+    ],
+    [
+      620,
+      744,
+      65
+    ],
+    [
+      744,
+      744,
+      66
+    ],
+    [
+      868,
+      744,
+      67
+    ],
+    [
+      992,
+      744,
+      68
+    ],
+    [
+      1116,
+      744,
+      69
+    ],
+    [
+      1240,
+      744,
+      70
+    ],
+    [
+      1364,
+      744,
+      0
+    ],
+    [
+      0,
+      868,
+      0
+    ],
+    [
+      124,
+      868,
+      71
+    ],
+    [
+      248,
+      868,
+      72
+    ],
+    [
+      372,
+      868,
+      73
+    ],
+    [
+      496,
+      868,
+      74
+    ],
+    [
+      620,
+      868,
+      75
+    ],
+    [
+      744,
+      868,
+      76
+    ],
+    [
+      868,
+      868,
+      77
+    ],
+    [
+      992,
+      868,
+      78
+    ],
+    [
+      1116,
+      868,
+      79
+    ],
+    [
+      1240,
+      868,
+      0
+    ],
+    [
+      1364,
+      868,
+      0
+    ]
+  ],
+  "tile_pitch": 124,
+  "atlas_columns": 12,
+  "terrain_variants": 80
+}

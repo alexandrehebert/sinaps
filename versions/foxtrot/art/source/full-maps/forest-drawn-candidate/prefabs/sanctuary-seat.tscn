@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/votive-pillar.png" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/broad-offering.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/sleeping-seal.png" id="3"]
+[ext_resource type="Script" path="res://plate.gd" id="4"]
+
+[node name="sanctuary-seat" type="Node2D"]
+texture_filter = 1
+script = ExtResource("4")
+
+[node name="votive-pillar_0" parent="." type="Sprite2D"]
+position = Vector2(-82, 0)
+z_index = 0
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-22, -80)
+metadata/motion_owner = "fixed"
+
+[node name="votive-pillar_1" parent="." type="Sprite2D"]
+position = Vector2(82, 0)
+z_index = 0
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-22, -80)
+metadata/motion_owner = "fixed"
+
+[node name="broad-offering_2" parent="." instance=ExtResource("2")]
+position = Vector2(0, 14)
+z_index = 1
+
+[node name="Trigger_3" parent="." type="Marker2D"]
+position = Vector2(0, -12)
+z_index = 0
+
+[node name="sleeping-seal_0" parent="Trigger_3" type="Sprite2D"]
+position = Vector2(0, 0)
+z_index = 5
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-24, -22)
+metadata/motion_owner = "plate state"
+
+[node name="Light_4" parent="." type="Marker2D"]
+position = Vector2(0, -12)
+z_index = 0

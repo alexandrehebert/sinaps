@@ -1,0 +1,44 @@
+{
+  "whole": {
+    "pixels": 1296480,
+    "excluded": 35097,
+    "eligible": 1261383,
+    "exact": 1261383,
+    "raw_exact": 1261383
+  },
+  "hero": {
+    "pixels": 177800,
+    "excluded": 0,
+    "eligible": 177800,
+    "exact": 177800,
+    "raw_exact": 177800
+  },
+  "west": {
+    "pixels": 191235,
+    "excluded": 0,
+    "eligible": 191235,
+    "exact": 191235,
+    "raw_exact": 191235
+  },
+  "east": {
+    "pixels": 192000,
+    "excluded": 0,
+    "eligible": 192000,
+    "exact": 192000,
+    "raw_exact": 192000
+  },
+  "foreground": {
+    "pixels": 97820,
+    "excluded": 0,
+    "eligible": 97820,
+    "exact": 97820,
+    "raw_exact": 97820
+  },
+  "board": {
+    "pixels": 449748,
+    "excluded": 33773,
+    "eligible": 415975,
+    "exact": 415975,
+    "raw_exact": 415975
+  }
+}

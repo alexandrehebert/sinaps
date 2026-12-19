@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/rear-bough.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/buttress.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/fork.tscn" id="3"]
+
+[node name="Maple" type="Node2D"]
+texture_filter = 1
+
+[node name="rear-bough-6" parent="." instance=ExtResource("1")]
+position = Vector2(574, 134)
+z_index = -34
+modulate = Color(0.91,0.91,0.91,1)
+
+[node name="buttress-7" parent="." instance=ExtResource("2")]
+position = Vector2(589, 173)
+z_index = -22
+modulate = Color(0.88,0.88,0.88,1)
+
+[node name="rear-bough-8" parent="." instance=ExtResource("1")]
+position = Vector2(871, 151)
+z_index = -35
+scale = Vector2(-1,1)
+modulate = Color(0.82,0.82,0.82,1)
+
+[node name="buttress-9" parent="." instance=ExtResource("2")]
+position = Vector2(868, 180)
+z_index = -23
+scale = Vector2(-1,1)
+modulate = Color(0.96,0.96,0.96,1)
+
+[node name="FrontFork" parent="." instance=ExtResource("3")]
+position = Vector2(622, 185)
+z_index = -17
+

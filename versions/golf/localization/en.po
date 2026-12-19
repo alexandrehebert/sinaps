@@ -78,6 +78,9 @@ msgstr "LENGTH"
 msgid "BEST"
 msgstr "BEST"
 
+msgid "Speed"
+msgstr "Speed"
+
 msgid "SPEED"
 msgstr "SPEED"
 
@@ -92,6 +95,9 @@ msgstr "%d / %d cleared"
 
 msgid "Back"
 msgstr "Back"
+
+msgid "Settings"
+msgstr "Settings"
 
 msgid "Paused"
 msgstr "Paused"
@@ -290,3 +296,81 @@ msgstr "The stone had nowhere to move."
 
 msgid "The patrol caught you."
 msgstr "The patrol caught you."
+
+msgid "Camera"
+msgstr "Camera"
+
+msgid "Full map"
+msgstr "Full map"
+
+msgid "Follow snake"
+msgstr "Follow snake"
+
+msgid "Origins"
+msgstr "Origins"
+
+msgid "Forest"
+msgstr "Forest"
+
+msgid "Finish %s to unlock"
+msgstr "Finish %s to unlock"
+
+msgid "%s unlocked"
+msgstr "%s unlocked"
+
+msgid "Clearing"
+msgstr "Clearing"
+
+msgid "Hollow"
+msgstr "Hollow"
+
+msgid "Canopy"
+msgstr "Canopy"
+
+msgid "Roots"
+msgstr "Roots"
+
+msgid "Treetops"
+msgstr "Treetops"
+
+msgid "Heartwood"
+msgstr "Heartwood"
+
+msgid "Find both keys."
+msgstr "Find both keys."
+
+msgid "Power the gate and collect the key."
+msgstr "Power the gate and collect the key."
+
+msgid "Circuit"
+msgstr "Circuit"
+
+msgid "Pulse"
+msgstr "Pulse"
+
+msgid "Relay"
+msgstr "Relay"
+
+msgid "Capacitor"
+msgstr "Capacitor"
+
+msgid "Parallel"
+msgstr "Parallel"
+
+msgid "Loopback"
+msgstr "Loopback"
+
+msgid "Overdrive"
+msgstr "Overdrive"
+
+msgid "Collect three charges and power the gate."
+msgstr "Collect three charges and power the gate."
+
+msgid "Leave a stone on each plate."
+msgstr "Leave a stone on each plate."
+
+msgid "Collect charges to grow"
+msgstr "Collect charges to grow"
+
+msgid "Charges left  %d"
+msgstr "Charges left  %d"

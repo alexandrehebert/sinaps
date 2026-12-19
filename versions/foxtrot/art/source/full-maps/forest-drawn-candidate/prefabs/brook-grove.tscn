@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/red-fork-maple.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://sprites/windfall-log.png" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/wood-aster.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/sickle-fern.png" id="4"]
+
+[node name="brook-grove" type="Node2D"]
+texture_filter = 1
+
+[node name="red-fork-maple_0" parent="." instance=ExtResource("1")]
+position = Vector2(0, -10)
+z_index = 0
+
+[node name="windfall-log_1" parent="." type="Sprite2D"]
+position = Vector2(54, 8)
+z_index = 8
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-50, -52)
+metadata/motion_owner = "fixed"
+
+[node name="wood-aster_2" parent="." type="Sprite2D"]
+position = Vector2(-38, 4)
+z_index = 9
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-30, -76)
+metadata/motion_owner = "tip breeze"
+
+[node name="sickle-fern_3" parent="." type="Sprite2D"]
+position = Vector2(82, 4)
+z_index = 9
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-30, -68)
+metadata/motion_owner = "tip breeze"

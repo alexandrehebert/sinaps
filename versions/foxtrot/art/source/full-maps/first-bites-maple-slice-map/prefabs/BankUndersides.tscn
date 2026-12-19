@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/red.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/copper.tscn" id="2"]
+
+[node name="BankUndersides" type="Node2D"]
+texture_filter = 1
+
+[node name="red-0" parent="." instance=ExtResource("1")]
+position = Vector2(15, 291)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+scale = Vector2(-1,1)
+
+[node name="red-1" parent="." instance=ExtResource("1")]
+position = Vector2(-4, 391)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+
+[node name="red-2" parent="." instance=ExtResource("1")]
+position = Vector2(-21, 540)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+scale = Vector2(-1,1)
+
+[node name="red-3" parent="." instance=ExtResource("1")]
+position = Vector2(-11, 674)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+
+[node name="red-4" parent="." instance=ExtResource("1")]
+position = Vector2(6, 796)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+scale = Vector2(-1,1)
+
+[node name="red-5" parent="." instance=ExtResource("1")]
+position = Vector2(1456, 260)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+
+[node name="red-6" parent="." instance=ExtResource("1")]
+position = Vector2(1463, 366)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+scale = Vector2(-1,1)
+
+[node name="red-7" parent="." instance=ExtResource("1")]
+position = Vector2(1459, 482)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+
+[node name="copper-8" parent="." instance=ExtResource("2")]
+position = Vector2(1463, 605)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+scale = Vector2(-1,1)
+
+[node name="red-9" parent="." instance=ExtResource("1")]
+position = Vector2(1450, 739)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+
+[node name="red-10" parent="." instance=ExtResource("1")]
+position = Vector2(1411, 853)
+z_index = -39
+modulate = Color(0.48,0.48,0.48,1)
+scale = Vector2(-1,1)
+

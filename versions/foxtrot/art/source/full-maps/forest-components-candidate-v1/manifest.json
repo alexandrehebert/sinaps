@@ -1,0 +1,10518 @@
+{
+  "south-bough-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-bough-shade.png",
+    "size": [
+      772,
+      98
+    ],
+    "pivot": [
+      0,
+      47
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        0,
+        47
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -400
+      ],
+      "first-bites": [
+        -400
+      ]
+    }
+  },
+  "east-middle-bank-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-middle-bank-shade.png",
+    "size": [
+      255,
+      278
+    ],
+    "pivot": [
+      110,
+      16
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        110,
+        16
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -399
+      ],
+      "first-bites": [
+        -399
+      ]
+    }
+  },
+  "west-lower-bank-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-lower-bank-shade.png",
+    "size": [
+      204,
+      365
+    ],
+    "pivot": [
+      -10,
+      -3
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        -10,
+        -3
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -398
+      ],
+      "first-bites": [
+        -398
+      ]
+    }
+  },
+  "north-threshold-shadow": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-threshold-shadow.png",
+    "size": [
+      214,
+      46
+    ],
+    "pivot": [
+      6,
+      0
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        6,
+        0
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -397
+      ],
+      "first-bites": [
+        -397
+      ]
+    }
+  },
+  "maple-east-hollow": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-east-hollow.png",
+    "size": [
+      211,
+      194
+    ],
+    "pivot": [
+      -2,
+      0
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        -2,
+        0
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -396
+      ],
+      "first-bites": [
+        -396
+      ]
+    }
+  },
+  "maple-east-root-bed": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-east-root-bed.png",
+    "size": [
+      262,
+      192
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -395
+      ],
+      "first-bites": [
+        -395
+      ]
+    }
+  },
+  "maple-west-root-bed": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-west-root-bed.png",
+    "size": [
+      253,
+      195
+    ],
+    "pivot": [
+      0,
+      47
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        0,
+        47
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -394
+      ],
+      "first-bites": [
+        -394
+      ]
+    }
+  },
+  "maple-west-hollow": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-west-hollow.png",
+    "size": [
+      323,
+      188
+    ],
+    "pivot": [
+      -7,
+      0
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        -7,
+        0
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -393
+      ],
+      "first-bites": [
+        -393
+      ]
+    }
+  },
+  "north-bole-spur-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-bole-spur-shade.png",
+    "size": [
+      74,
+      74
+    ],
+    "pivot": [
+      34,
+      40
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        34,
+        40
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -392
+      ],
+      "first-bites": [
+        -392
+      ]
+    }
+  },
+  "near-maple-copper-rib-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/near-maple-copper-rib-shade.png",
+    "size": [
+      120,
+      86
+    ],
+    "pivot": [
+      73,
+      53
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        73,
+        53
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -391
+      ],
+      "first-bites": [
+        -391
+      ]
+    }
+  },
+  "near-plum-west-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/near-plum-west-shade.png",
+    "size": [
+      172,
+      120
+    ],
+    "pivot": [
+      67,
+      113
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        67,
+        113
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -390
+      ],
+      "first-bites": [
+        -390
+      ]
+    }
+  },
+  "amber-underleaf-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/amber-underleaf-shade.png",
+    "size": [
+      172,
+      137
+    ],
+    "pivot": [
+      76,
+      76
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        76,
+        76
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -389
+      ],
+      "first-bites": [
+        -389
+      ]
+    }
+  },
+  "east-underleaf-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-underleaf-shade.png",
+    "size": [
+      138,
+      126
+    ],
+    "pivot": [
+      74,
+      60
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        74,
+        60
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -388
+      ],
+      "first-bites": [
+        -388
+      ]
+    }
+  },
+  "maple-buried-rib-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-buried-rib-shade.png",
+    "size": [
+      220,
+      178
+    ],
+    "pivot": [
+      95,
+      107
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        95,
+        107
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -387
+      ],
+      "first-bites": [
+        -387
+      ]
+    }
+  },
+  "north-fan-extended-frond-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-fan-extended-frond-shade.png",
+    "size": [
+      62,
+      76
+    ],
+    "pivot": [
+      6,
+      78
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        6,
+        78
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -386
+      ],
+      "first-bites": [
+        -386
+      ]
+    }
+  },
+  "west-maple-bole-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-maple-bole-shade.png",
+    "size": [
+      242,
+      166
+    ],
+    "pivot": [
+      164,
+      140
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        164,
+        140
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -385
+      ],
+      "first-bites": [
+        -385
+      ]
+    }
+  },
+  "east-maple-bole-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-maple-bole-shade.png",
+    "size": [
+      246,
+      182
+    ],
+    "pivot": [
+      59,
+      144
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        59,
+        144
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -384
+      ],
+      "first-bites": [
+        -384
+      ]
+    }
+  },
+  "west-reaching-bough-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-reaching-bough-shade.png",
+    "size": [
+      250,
+      170
+    ],
+    "pivot": [
+      171,
+      56
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        171,
+        56
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -383
+      ],
+      "first-bites": [
+        -383
+      ]
+    }
+  },
+  "east-reaching-bough-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-reaching-bough-shade.png",
+    "size": [
+      156,
+      132
+    ],
+    "pivot": [
+      29,
+      45
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        29,
+        45
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -382
+      ],
+      "first-bites": [
+        -382
+      ]
+    }
+  },
+  "west-moss-root-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-moss-root-shade.png",
+    "size": [
+      136,
+      128
+    ],
+    "pivot": [
+      90,
+      35
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        90,
+        35
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -381
+      ],
+      "first-bites": [
+        -381
+      ]
+    }
+  },
+  "west-fork-root-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-fork-root-shade.png",
+    "size": [
+      142,
+      138
+    ],
+    "pivot": [
+      82,
+      33
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        82,
+        33
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -380
+      ],
+      "first-bites": [
+        -380
+      ]
+    }
+  },
+  "east-fork-root-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-fork-root-shade.png",
+    "size": [
+      152,
+      124
+    ],
+    "pivot": [
+      62,
+      27
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        62,
+        27
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -379
+      ],
+      "first-bites": [
+        -379
+      ]
+    }
+  },
+  "east-moss-root-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-moss-root-shade.png",
+    "size": [
+      158,
+      110
+    ],
+    "pivot": [
+      43,
+      40
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        43,
+        40
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -378
+      ],
+      "first-bites": [
+        -378
+      ]
+    }
+  },
+  "bank-upright-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/bank-upright-shade.png",
+    "size": [
+      114,
+      220
+    ],
+    "pivot": [
+      65,
+      190
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        65,
+        190
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -377
+      ],
+      "first-bites": [
+        -377
+      ]
+    }
+  },
+  "bank-sloping-limb-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/bank-sloping-limb-shade.png",
+    "size": [
+      198,
+      196
+    ],
+    "pivot": [
+      106,
+      109
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        106,
+        109
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -376
+      ],
+      "first-bites": [
+        -376
+      ]
+    }
+  },
+  "bank-moss-root-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/bank-moss-root-shade.png",
+    "size": [
+      92,
+      76
+    ],
+    "pivot": [
+      49,
+      30
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        49,
+        30
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -375
+      ],
+      "first-bites": [
+        -375
+      ]
+    }
+  },
+  "low-maple-foot-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/low-maple-foot-shade.png",
+    "size": [
+      158,
+      138
+    ],
+    "pivot": [
+      79,
+      80
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        79,
+        80
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -374
+      ],
+      "first-bites": [
+        -374
+      ]
+    }
+  },
+  "upper-west-plum-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/upper-west-plum-shade.png",
+    "size": [
+      174,
+      116
+    ],
+    "pivot": [
+      47,
+      94
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        47,
+        94
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -373
+      ],
+      "first-bites": [
+        -373
+      ]
+    }
+  },
+  "upper-west-copper-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/upper-west-copper-shade.png",
+    "size": [
+      308,
+      114
+    ],
+    "pivot": [
+      163,
+      59
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        163,
+        59
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -372
+      ],
+      "first-bites": [
+        -372
+      ]
+    }
+  },
+  "maple-west-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-west-fan-shade.png",
+    "size": [
+      256,
+      84
+    ],
+    "pivot": [
+      138,
+      26
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        138,
+        26
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -371
+      ],
+      "first-bites": [
+        -371
+      ]
+    }
+  },
+  "maple-east-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-east-fan-shade.png",
+    "size": [
+      258,
+      120
+    ],
+    "pivot": [
+      150,
+      47
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        150,
+        47
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -370
+      ],
+      "first-bites": [
+        -370
+      ]
+    }
+  },
+  "upper-east-copper-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/upper-east-copper-shade.png",
+    "size": [
+      256,
+      102
+    ],
+    "pivot": [
+      123,
+      58
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        123,
+        58
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -369
+      ],
+      "first-bites": [
+        -369
+      ]
+    }
+  },
+  "red-west-high-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/red-west-high-shade.png",
+    "size": [
+      182,
+      128
+    ],
+    "pivot": [
+      48,
+      87
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        48,
+        87
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -368
+      ],
+      "first-bites": [
+        -368
+      ]
+    }
+  },
+  "red-west-low-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/red-west-low-shade.png",
+    "size": [
+      222,
+      224
+    ],
+    "pivot": [
+      114,
+      127
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        114,
+        127
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -367
+      ],
+      "first-bites": [
+        -367
+      ]
+    }
+  },
+  "west-plum-tip-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-plum-tip-shade.png",
+    "size": [
+      112,
+      136
+    ],
+    "pivot": [
+      21,
+      94
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        21,
+        94
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -366
+      ],
+      "first-bites": [
+        -366
+      ]
+    }
+  },
+  "amber-west-upper-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/amber-west-upper-shade.png",
+    "size": [
+      132,
+      138
+    ],
+    "pivot": [
+      43,
+      114
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        43,
+        114
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -365
+      ],
+      "first-bites": [
+        -365
+      ]
+    }
+  },
+  "amber-west-mid-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/amber-west-mid-shade.png",
+    "size": [
+      160,
+      154
+    ],
+    "pivot": [
+      60,
+      98
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        60,
+        98
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -364
+      ],
+      "first-bites": [
+        -364
+      ]
+    }
+  },
+  "amber-west-tail-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/amber-west-tail-shade.png",
+    "size": [
+      240,
+      222
+    ],
+    "pivot": [
+      118,
+      126
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        118,
+        126
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -363
+      ],
+      "first-bites": [
+        -363
+      ]
+    }
+  },
+  "plum-west-bottom-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/plum-west-bottom-shade.png",
+    "size": [
+      150,
+      180
+    ],
+    "pivot": [
+      56,
+      138
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        56,
+        138
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -362
+      ],
+      "first-bites": [
+        -362
+      ]
+    }
+  },
+  "red-west-bottom-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/red-west-bottom-shade.png",
+    "size": [
+      246,
+      220
+    ],
+    "pivot": [
+      110,
+      126
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        110,
+        126
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -361
+      ],
+      "first-bites": [
+        -361
+      ]
+    }
+  },
+  "east-rim-red-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-rim-red-shade.png",
+    "size": [
+      120,
+      144
+    ],
+    "pivot": [
+      93,
+      80
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        93,
+        80
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -360
+      ],
+      "first-bites": [
+        -360
+      ]
+    }
+  },
+  "east-honey-bough-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-honey-bough-shade.png",
+    "size": [
+      266,
+      230
+    ],
+    "pivot": [
+      112,
+      133
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        112,
+        133
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -359
+      ],
+      "first-bites": [
+        -359
+      ]
+    }
+  },
+  "east-rim-scarlet-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-rim-scarlet-shade.png",
+    "size": [
+      228,
+      175
+    ],
+    "pivot": [
+      148,
+      96
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        148,
+        96
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -358
+      ],
+      "first-bites": [
+        -358
+      ]
+    }
+  },
+  "east-rim-tip-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-rim-tip-shade.png",
+    "size": [
+      158,
+      144
+    ],
+    "pivot": [
+      130,
+      92
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        130,
+        92
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -357
+      ],
+      "first-bites": [
+        -357
+      ]
+    }
+  },
+  "east-flame-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-flame-fan-shade.png",
+    "size": [
+      188,
+      190
+    ],
+    "pivot": [
+      114,
+      129
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        114,
+        129
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -356
+      ],
+      "first-bites": [
+        -356
+      ]
+    }
+  },
+  "east-gold-high-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-gold-high-shade.png",
+    "size": [
+      170,
+      134
+    ],
+    "pivot": [
+      82,
+      90
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        82,
+        90
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -355
+      ],
+      "first-bites": [
+        -355
+      ]
+    }
+  },
+  "east-gold-low-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-gold-low-shade.png",
+    "size": [
+      230,
+      162
+    ],
+    "pivot": [
+      104,
+      105
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        104,
+        105
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -354
+      ],
+      "first-bites": [
+        -354
+      ]
+    }
+  },
+  "east-copper-tip-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-copper-tip-shade.png",
+    "size": [
+      116,
+      168
+    ],
+    "pivot": [
+      82,
+      124
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        82,
+        124
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -353
+      ],
+      "first-bites": [
+        -353
+      ]
+    }
+  },
+  "east-crimson-low-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-crimson-low-shade.png",
+    "size": [
+      168,
+      150
+    ],
+    "pivot": [
+      68,
+      78
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        68,
+        78
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -352
+      ],
+      "first-bites": [
+        -352
+      ]
+    }
+  },
+  "east-honey-tip-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-honey-tip-shade.png",
+    "size": [
+      160,
+      198
+    ],
+    "pivot": [
+      93,
+      128
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        93,
+        128
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -351
+      ],
+      "first-bites": [
+        -351
+      ]
+    }
+  },
+  "east-red-foot-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-red-foot-shade.png",
+    "size": [
+      210,
+      204
+    ],
+    "pivot": [
+      92,
+      132
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        92,
+        132
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -350
+      ],
+      "first-bites": [
+        -350
+      ]
+    }
+  },
+  "south-red-west-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-red-west-shade.png",
+    "size": [
+      244,
+      96
+    ],
+    "pivot": [
+      132,
+      104
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        132,
+        104
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -349
+      ],
+      "first-bites": [
+        -349
+      ]
+    }
+  },
+  "south-red-fork-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-red-fork-shade.png",
+    "size": [
+      186,
+      80
+    ],
+    "pivot": [
+      96,
+      58
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        96,
+        58
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -348
+      ],
+      "first-bites": [
+        -348
+      ]
+    }
+  },
+  "south-amber-west-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-amber-west-shade.png",
+    "size": [
+      196,
+      84
+    ],
+    "pivot": [
+      93,
+      83
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        93,
+        83
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -347
+      ],
+      "first-bites": [
+        -347
+      ]
+    }
+  },
+  "south-copper-high-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-copper-high-shade.png",
+    "size": [
+      170,
+      102
+    ],
+    "pivot": [
+      79,
+      58
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        79,
+        58
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -346
+      ],
+      "first-bites": [
+        -346
+      ]
+    }
+  },
+  "south-copper-fork-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-copper-fork-shade.png",
+    "size": [
+      184,
+      70
+    ],
+    "pivot": [
+      80,
+      74
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        80,
+        74
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -345
+      ],
+      "first-bites": [
+        -345
+      ]
+    }
+  },
+  "south-red-east-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-red-east-shade.png",
+    "size": [
+      186,
+      70
+    ],
+    "pivot": [
+      93,
+      60
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        93,
+        60
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -344
+      ],
+      "first-bites": [
+        -344
+      ]
+    }
+  },
+  "south-plum-tip-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-plum-tip-shade.png",
+    "size": [
+      194,
+      68
+    ],
+    "pivot": [
+      82,
+      80
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        82,
+        80
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -343
+      ],
+      "first-bites": [
+        -343
+      ]
+    }
+  },
+  "south-red-terminal-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-red-terminal-shade.png",
+    "size": [
+      230,
+      90
+    ],
+    "pivot": [
+      104,
+      89
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        104,
+        89
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -342
+      ],
+      "first-bites": [
+        -342
+      ]
+    }
+  },
+  "moss-round-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/moss-round-shade.png",
+    "size": [
+      106,
+      74
+    ],
+    "pivot": [
+      47,
+      55
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        47,
+        55
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -341
+      ],
+      "first-bites": [
+        -341
+      ]
+    }
+  },
+  "ochre-tall-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/ochre-tall-shade.png",
+    "size": [
+      88,
+      80
+    ],
+    "pivot": [
+      39,
+      59
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        39,
+        59
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -340
+      ],
+      "first-bites": [
+        -340
+      ]
+    }
+  },
+  "west-split-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-split-shade.png",
+    "size": [
+      88,
+      78
+    ],
+    "pivot": [
+      41,
+      51
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        41,
+        51
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -339
+      ],
+      "first-bites": [
+        -339
+      ]
+    }
+  },
+  "east-low-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-low-shade.png",
+    "size": [
+      114,
+      76
+    ],
+    "pivot": [
+      52,
+      54
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        52,
+        54
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -338
+      ],
+      "first-bites": [
+        -338
+      ]
+    }
+  },
+  "southwest-wedge-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southwest-wedge-shade.png",
+    "size": [
+      92,
+      74
+    ],
+    "pivot": [
+      46,
+      57
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        46,
+        57
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -337
+      ],
+      "first-bites": [
+        -337
+      ]
+    }
+  },
+  "southeast-block-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southeast-block-shade.png",
+    "size": [
+      110,
+      88
+    ],
+    "pivot": [
+      53,
+      66
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        53,
+        66
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -336
+      ],
+      "first-bites": [
+        -336
+      ]
+    }
+  },
+  "north-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-fan-shade.png",
+    "size": [
+      96,
+      94
+    ],
+    "pivot": [
+      43,
+      93
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        43,
+        93
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -335
+      ],
+      "first-bites": [
+        -335
+      ]
+    }
+  },
+  "east-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-fan-shade.png",
+    "size": [
+      98,
+      78
+    ],
+    "pivot": [
+      36,
+      69
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        36,
+        69
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -334
+      ],
+      "first-bites": [
+        -334
+      ]
+    }
+  },
+  "west-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-fan-shade.png",
+    "size": [
+      86,
+      72
+    ],
+    "pivot": [
+      35,
+      60
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        35,
+        60
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -333
+      ],
+      "first-bites": [
+        -333
+      ]
+    }
+  },
+  "cliff-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/cliff-fan-shade.png",
+    "size": [
+      98,
+      78
+    ],
+    "pivot": [
+      41,
+      74
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        41,
+        74
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -332
+      ],
+      "first-bites": [
+        -332
+      ]
+    }
+  },
+  "southwest-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southwest-fan-shade.png",
+    "size": [
+      118,
+      88
+    ],
+    "pivot": [
+      55,
+      81
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        55,
+        81
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -331
+      ],
+      "first-bites": [
+        -331
+      ]
+    }
+  },
+  "southeast-fan-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southeast-fan-shade.png",
+    "size": [
+      107,
+      98
+    ],
+    "pivot": [
+      55,
+      84
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        55,
+        84
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -330
+      ],
+      "first-bites": [
+        -330
+      ]
+    }
+  },
+  "corner-grass-shade": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/corner-grass-shade.png",
+    "size": [
+      74,
+      34
+    ],
+    "pivot": [
+      27,
+      32
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        27,
+        32
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -329
+      ],
+      "first-bites": [
+        -329
+      ]
+    }
+  },
+  "berry-altar-bedding": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/berry-altar-bedding.png",
+    "size": [
+      161,
+      72
+    ],
+    "pivot": [
+      82,
+      56
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        82,
+        56
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "berry-altar": [
+        -328
+      ],
+      "first-bites": [
+        -328
+      ],
+      "threefold-gate": [
+        -328
+      ],
+      "berry-offering": [
+        -328
+      ]
+    }
+  },
+  "pear-altar-bedding": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/pear-altar-bedding.png",
+    "size": [
+      161,
+      72
+    ],
+    "pivot": [
+      82,
+      56
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        82,
+        56
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "pear-altar": [
+        -327
+      ],
+      "first-bites": [
+        -327
+      ],
+      "pear-offering": [
+        -327
+      ]
+    }
+  },
+  "apple-altar-bedding": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/apple-altar-bedding.png",
+    "size": [
+      161,
+      72
+    ],
+    "pivot": [
+      82,
+      56
+    ],
+    "material": "shade",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        82,
+        56
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "apple-altar": [
+        -326
+      ],
+      "first-bites": [
+        -326
+      ],
+      "vortex-riff": [
+        -326
+      ],
+      "apple-offering": [
+        -326
+      ]
+    }
+  },
+  "north-bole-spur-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-bole-spur-contact.png",
+    "size": [
+      67,
+      21
+    ],
+    "pivot": [
+      31,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        31,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -325
+      ],
+      "first-bites": [
+        -325
+      ]
+    }
+  },
+  "near-maple-copper-rib-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/near-maple-copper-rib-contact.png",
+    "size": [
+      67,
+      21
+    ],
+    "pivot": [
+      31,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        31,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -324
+      ],
+      "first-bites": [
+        -324
+      ]
+    }
+  },
+  "north-fan-extended-frond-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-fan-extended-frond-contact.png",
+    "size": [
+      55,
+      21
+    ],
+    "pivot": [
+      25,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        25,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -323
+      ],
+      "first-bites": [
+        -323
+      ]
+    }
+  },
+  "west-maple-bole-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-maple-bole-contact.png",
+    "size": [
+      73,
+      21
+    ],
+    "pivot": [
+      34,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        34,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -322
+      ],
+      "first-bites": [
+        -322
+      ]
+    }
+  },
+  "east-maple-bole-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-maple-bole-contact.png",
+    "size": [
+      73,
+      21
+    ],
+    "pivot": [
+      34,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        34,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -321
+      ],
+      "first-bites": [
+        -321
+      ]
+    }
+  },
+  "west-moss-root-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-moss-root-contact.png",
+    "size": [
+      67,
+      21
+    ],
+    "pivot": [
+      31,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        31,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -320
+      ],
+      "first-bites": [
+        -320
+      ]
+    }
+  },
+  "west-fork-root-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-fork-root-contact.png",
+    "size": [
+      67,
+      21
+    ],
+    "pivot": [
+      31,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        31,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -319
+      ],
+      "first-bites": [
+        -319
+      ]
+    }
+  },
+  "east-fork-root-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-fork-root-contact.png",
+    "size": [
+      67,
+      21
+    ],
+    "pivot": [
+      31,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        31,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -318
+      ],
+      "first-bites": [
+        -318
+      ]
+    }
+  },
+  "east-moss-root-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-moss-root-contact.png",
+    "size": [
+      67,
+      21
+    ],
+    "pivot": [
+      31,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        31,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -317
+      ],
+      "first-bites": [
+        -317
+      ]
+    }
+  },
+  "bank-upright-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/bank-upright-contact.png",
+    "size": [
+      73,
+      21
+    ],
+    "pivot": [
+      34,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        34,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -316
+      ],
+      "first-bites": [
+        -316
+      ]
+    }
+  },
+  "bank-moss-root-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/bank-moss-root-contact.png",
+    "size": [
+      67,
+      21
+    ],
+    "pivot": [
+      31,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        31,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -315
+      ],
+      "first-bites": [
+        -315
+      ]
+    }
+  },
+  "low-maple-foot-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/low-maple-foot-contact.png",
+    "size": [
+      67,
+      21
+    ],
+    "pivot": [
+      31,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        31,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -314
+      ],
+      "first-bites": [
+        -314
+      ]
+    }
+  },
+  "moss-round-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/moss-round-contact.png",
+    "size": [
+      89,
+      21
+    ],
+    "pivot": [
+      42,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        42,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -313
+      ],
+      "first-bites": [
+        -313
+      ]
+    }
+  },
+  "ochre-tall-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/ochre-tall-contact.png",
+    "size": [
+      89,
+      21
+    ],
+    "pivot": [
+      42,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        42,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -312
+      ],
+      "first-bites": [
+        -312
+      ]
+    }
+  },
+  "west-split-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-split-contact.png",
+    "size": [
+      89,
+      21
+    ],
+    "pivot": [
+      42,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        42,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -311
+      ],
+      "first-bites": [
+        -311
+      ]
+    }
+  },
+  "east-low-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-low-contact.png",
+    "size": [
+      89,
+      21
+    ],
+    "pivot": [
+      42,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        42,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -310
+      ],
+      "first-bites": [
+        -310
+      ]
+    }
+  },
+  "southwest-wedge-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southwest-wedge-contact.png",
+    "size": [
+      89,
+      21
+    ],
+    "pivot": [
+      42,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        42,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -309
+      ],
+      "first-bites": [
+        -309
+      ]
+    }
+  },
+  "southeast-block-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southeast-block-contact.png",
+    "size": [
+      89,
+      21
+    ],
+    "pivot": [
+      42,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        42,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -308
+      ],
+      "first-bites": [
+        -308
+      ]
+    }
+  },
+  "north-fan-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-fan-contact.png",
+    "size": [
+      55,
+      21
+    ],
+    "pivot": [
+      25,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        25,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -307
+      ],
+      "first-bites": [
+        -307
+      ]
+    }
+  },
+  "east-fan-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-fan-contact.png",
+    "size": [
+      55,
+      21
+    ],
+    "pivot": [
+      25,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        25,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -306
+      ],
+      "first-bites": [
+        -306
+      ]
+    }
+  },
+  "west-fan-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-fan-contact.png",
+    "size": [
+      58,
+      21
+    ],
+    "pivot": [
+      25,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        25,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -305
+      ],
+      "first-bites": [
+        -305
+      ]
+    }
+  },
+  "cliff-fan-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/cliff-fan-contact.png",
+    "size": [
+      55,
+      21
+    ],
+    "pivot": [
+      25,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        25,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -304
+      ],
+      "first-bites": [
+        -304
+      ]
+    }
+  },
+  "southwest-fan-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southwest-fan-contact.png",
+    "size": [
+      55,
+      21
+    ],
+    "pivot": [
+      25,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        25,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -303
+      ],
+      "first-bites": [
+        -303
+      ]
+    }
+  },
+  "southeast-fan-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southeast-fan-contact.png",
+    "size": [
+      55,
+      21
+    ],
+    "pivot": [
+      25,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        25,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -302
+      ],
+      "first-bites": [
+        -302
+      ]
+    }
+  },
+  "corner-grass-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/corner-grass-contact.png",
+    "size": [
+      55,
+      11
+    ],
+    "pivot": [
+      25,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        25,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -301
+      ],
+      "first-bites": [
+        -301
+      ]
+    }
+  },
+  "berry-slab-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/berry-slab-contact.png",
+    "size": [
+      125,
+      21
+    ],
+    "pivot": [
+      60,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        60,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "berry-altar": [
+        -300
+      ],
+      "first-bites": [
+        -300
+      ],
+      "threefold-gate": [
+        -300
+      ],
+      "berry-offering": [
+        -300
+      ]
+    }
+  },
+  "pear-slab-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/pear-slab-contact.png",
+    "size": [
+      125,
+      21
+    ],
+    "pivot": [
+      60,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        60,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "pear-altar": [
+        -299
+      ],
+      "first-bites": [
+        -299
+      ],
+      "pear-offering": [
+        -299
+      ]
+    }
+  },
+  "apple-slab-contact": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/apple-slab-contact.png",
+    "size": [
+      125,
+      21
+    ],
+    "pivot": [
+      60,
+      9
+    ],
+    "material": "contact",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        60,
+        9
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "apple-altar": [
+        -298
+      ],
+      "first-bites": [
+        -298
+      ],
+      "vortex-riff": [
+        -298
+      ],
+      "apple-offering": [
+        -298
+      ]
+    }
+  },
+  "north-bole-spur": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-bole-spur.png",
+    "size": [
+      67,
+      68
+    ],
+    "pivot": [
+      34,
+      42
+    ],
+    "material": "root",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        34,
+        42
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -297
+      ],
+      "first-bites": [
+        -297
+      ]
+    }
+  },
+  "near-maple-copper-rib": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/near-maple-copper-rib.png",
+    "size": [
+      111,
+      81
+    ],
+    "pivot": [
+      72,
+      56
+    ],
+    "material": "root",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        72,
+        56
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -296
+      ],
+      "first-bites": [
+        -296
+      ]
+    }
+  },
+  "near-plum-west": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/near-plum-west.png",
+    "size": [
+      160,
+      114
+    ],
+    "pivot": [
+      71,
+      107
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        71,
+        107
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -295
+      ],
+      "first-bites": [
+        -295
+      ]
+    }
+  },
+  "amber-underleaf": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/amber-underleaf.png",
+    "size": [
+      162,
+      119
+    ],
+    "pivot": [
+      80,
+      76
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        80,
+        76
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -294
+      ],
+      "first-bites": [
+        -294
+      ]
+    }
+  },
+  "east-underleaf": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-underleaf.png",
+    "size": [
+      180,
+      114
+    ],
+    "pivot": [
+      116,
+      54
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        116,
+        54
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -293
+      ],
+      "first-bites": [
+        -293
+      ]
+    }
+  },
+  "maple-buried-rib": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-buried-rib.png",
+    "size": [
+      214,
+      174
+    ],
+    "pivot": [
+      95,
+      113
+    ],
+    "material": "branch",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        95,
+        113
+      ],
+      "canopy": [
+        107,
+        43
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -292
+      ],
+      "first-bites": [
+        -292
+      ]
+    }
+  },
+  "north-fan-extended-frond": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-fan-extended-frond.png",
+    "size": [
+      58,
+      72
+    ],
+    "pivot": [
+      8,
+      82
+    ],
+    "material": "fern",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        8,
+        82
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -291
+      ],
+      "first-bites": [
+        -291
+      ]
+    }
+  },
+  "door-sill": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/door-sill.png",
+    "size": [
+      141,
+      16
+    ],
+    "pivot": [
+      76,
+      8
+    ],
+    "material": "gate-stone",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        76,
+        8
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -290
+      ],
+      "first-bites": [
+        -290
+      ]
+    }
+  },
+  "inner-east-header": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/inner-east-header.png",
+    "size": [
+      72,
+      40
+    ],
+    "pivot": [
+      38,
+      18
+    ],
+    "material": "gate-beam",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        38,
+        18
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -289
+      ],
+      "first-bites": [
+        -289
+      ]
+    }
+  },
+  "inner-west-header": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/inner-west-header.png",
+    "size": [
+      76,
+      44
+    ],
+    "pivot": [
+      35,
+      18
+    ],
+    "material": "gate-beam",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        35,
+        18
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -288
+      ],
+      "first-bites": [
+        -288
+      ]
+    }
+  },
+  "slant-light": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/slant-light.png",
+    "size": [
+      355,
+      121
+    ],
+    "pivot": [
+      -2,
+      -1
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        -2,
+        -1
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -287
+      ],
+      "first-bites": [
+        -287
+      ]
+    }
+  },
+  "clay-glint": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/clay-glint.png",
+    "size": [
+      152,
+      50
+    ],
+    "pivot": [
+      -2,
+      3
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        -2,
+        3
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -286
+      ],
+      "first-bites": [
+        -286
+      ]
+    }
+  },
+  "low-light": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/low-light.png",
+    "size": [
+      128,
+      48
+    ],
+    "pivot": [
+      0,
+      6
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        0,
+        6
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -285
+      ],
+      "first-bites": [
+        -285
+      ]
+    }
+  },
+  "clay-shelf-west": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/clay-shelf-west.png",
+    "size": [
+      237,
+      87
+    ],
+    "pivot": [
+      9,
+      -1
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        9,
+        -1
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -284
+      ],
+      "first-bites": [
+        -284
+      ]
+    }
+  },
+  "clay-shelf-mid": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/clay-shelf-mid.png",
+    "size": [
+      290,
+      49
+    ],
+    "pivot": [
+      -9,
+      6
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        -9,
+        6
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -283
+      ],
+      "first-bites": [
+        -283
+      ]
+    }
+  },
+  "clay-shelf-east": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/clay-shelf-east.png",
+    "size": [
+      302,
+      113
+    ],
+    "pivot": [
+      75,
+      72
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        75,
+        72
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -282
+      ],
+      "first-bites": [
+        -282
+      ]
+    }
+  },
+  "clay-fleck-pair": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/clay-fleck-pair.png",
+    "size": [
+      31,
+      20
+    ],
+    "pivot": [
+      0,
+      1
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        0,
+        1
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -281
+      ],
+      "first-bites": [
+        -281
+      ]
+    }
+  },
+  "clay-fleck-west": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/clay-fleck-west.png",
+    "size": [
+      38,
+      20
+    ],
+    "pivot": [
+      0,
+      -1
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        0,
+        -1
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -280
+      ],
+      "first-bites": [
+        -280
+      ]
+    }
+  },
+  "clay-fleck-east": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/clay-fleck-east.png",
+    "size": [
+      41,
+      25
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "ground-motif",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "clearing-light": [
+        -279
+      ],
+      "first-bites": [
+        -279
+      ]
+    }
+  },
+  "west-maple-bole": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-maple-bole.png",
+    "size": [
+      231,
+      162
+    ],
+    "pivot": [
+      163,
+      146
+    ],
+    "material": "trunk",
+    "motion": "static",
+    "sockets": {
+      "maple-buried-rib-seat": [
+        -4,
+        113
+      ],
+      "west-reaching-bough-seat": [
+        82,
+        62
+      ],
+      "west-moss-root-seat": [
+        127,
+        93
+      ],
+      "west-fork-root-seat": [
+        171,
+        91
+      ],
+      "mount": [
+        163,
+        146
+      ],
+      "canopy": [
+        115,
+        40
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -278
+      ],
+      "first-bites": [
+        -278
+      ]
+    }
+  },
+  "east-maple-bole": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-maple-bole.png",
+    "size": [
+      236,
+      176
+    ],
+    "pivot": [
+      57,
+      150
+    ],
+    "material": "trunk",
+    "motion": "static",
+    "sockets": {
+      "east-reaching-bough-seat": [
+        151,
+        51
+      ],
+      "east-fork-root-seat": [
+        64,
+        99
+      ],
+      "east-moss-root-seat": [
+        115,
+        86
+      ],
+      "mount": [
+        57,
+        150
+      ],
+      "canopy": [
+        118,
+        44
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -277
+      ],
+      "first-bites": [
+        -277
+      ]
+    }
+  },
+  "west-reaching-bough": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-reaching-bough.png",
+    "size": [
+      243,
+      167
+    ],
+    "pivot": [
+      172,
+      62
+    ],
+    "material": "branch",
+    "motion": "static",
+    "sockets": {
+      "north-bole-spur-seat": [
+        19,
+        154
+      ],
+      "maple-west-fan-seat": [
+        75,
+        32
+      ],
+      "root-scarlet-sprig-seat": [
+        100,
+        165
+      ],
+      "mount": [
+        172,
+        62
+      ],
+      "canopy": [
+        121,
+        41
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -276
+      ],
+      "first-bites": [
+        -276
+      ]
+    }
+  },
+  "east-reaching-bough": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-reaching-bough.png",
+    "size": [
+      149,
+      129
+    ],
+    "pivot": [
+      29,
+      51
+    ],
+    "material": "branch",
+    "motion": "static",
+    "sockets": {
+      "maple-east-fan-seat": [
+        210,
+        53
+      ],
+      "mount": [
+        29,
+        51
+      ],
+      "canopy": [
+        74,
+        32
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -275
+      ],
+      "first-bites": [
+        -275
+      ]
+    }
+  },
+  "west-moss-root": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-moss-root.png",
+    "size": [
+      128,
+      120
+    ],
+    "pivot": [
+      90,
+      37
+    ],
+    "material": "root",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        90,
+        37
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -274
+      ],
+      "first-bites": [
+        -274
+      ]
+    }
+  },
+  "west-fork-root": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-fork-root.png",
+    "size": [
+      134,
+      129
+    ],
+    "pivot": [
+      82,
+      34
+    ],
+    "material": "root",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        82,
+        34
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -273
+      ],
+      "first-bites": [
+        -273
+      ]
+    }
+  },
+  "east-fork-root": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-fork-root.png",
+    "size": [
+      143,
+      116
+    ],
+    "pivot": [
+      61,
+      29
+    ],
+    "material": "root",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        61,
+        29
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -272
+      ],
+      "first-bites": [
+        -272
+      ]
+    }
+  },
+  "east-moss-root": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-moss-root.png",
+    "size": [
+      150,
+      108
+    ],
+    "pivot": [
+      42,
+      42
+    ],
+    "material": "root",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        42,
+        42
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -271
+      ],
+      "first-bites": [
+        -271
+      ]
+    }
+  },
+  "bank-upright": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/bank-upright.png",
+    "size": [
+      104,
+      208
+    ],
+    "pivot": [
+      63,
+      190
+    ],
+    "material": "trunk",
+    "motion": "static",
+    "sockets": {
+      "red-west-low-rear-bough-seat": [
+        66,
+        47
+      ],
+      "red-west-low-seat": [
+        66,
+        47
+      ],
+      "mount": [
+        63,
+        190
+      ],
+      "canopy": [
+        52,
+        52
+      ]
+    },
+    "scope": "socket-tested portable",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "the-key",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -270
+      ],
+      "first-bites": [
+        -270
+      ],
+      "copper-maple": [
+        0
+      ],
+      "honey-maple": [
+        0
+      ],
+      "the-key": [
+        -270,
+        0
+      ],
+      "threefold-gate": [
+        0
+      ],
+      "rooted-red-maple": [
+        -270
+      ]
+    }
+  },
+  "bank-sloping-limb": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/bank-sloping-limb.png",
+    "size": [
+      198,
+      189
+    ],
+    "pivot": [
+      110,
+      110
+    ],
+    "material": "branch",
+    "motion": "static",
+    "sockets": {
+      "bank-moss-root-seat": [
+        53,
+        79
+      ],
+      "amber-west-tail-seat": [
+        122,
+        1
+      ],
+      "mount": [
+        110,
+        110
+      ],
+      "canopy": [
+        99,
+        47
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -269
+      ],
+      "first-bites": [
+        -269
+      ]
+    }
+  },
+  "bank-moss-root": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/bank-moss-root.png",
+    "size": [
+      88,
+      69
+    ],
+    "pivot": [
+      53,
+      32
+    ],
+    "material": "root",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        53,
+        32
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -268
+      ],
+      "first-bites": [
+        -268
+      ]
+    }
+  },
+  "low-maple-foot": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/low-maple-foot.png",
+    "size": [
+      150,
+      133
+    ],
+    "pivot": [
+      79,
+      83
+    ],
+    "material": "root",
+    "motion": "static",
+    "sockets": {
+      "near-maple-copper-rib-seat": [
+        111,
+        108
+      ],
+      "red-west-bottom-seat": [
+        86,
+        27
+      ],
+      "mount": [
+        79,
+        83
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -267
+      ],
+      "first-bites": [
+        -267
+      ]
+    }
+  },
+  "upper-west-plum": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/upper-west-plum.png",
+    "size": [
+      171,
+      122
+    ],
+    "pivot": [
+      51,
+      100
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        51,
+        100
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -266
+      ],
+      "first-bites": [
+        -266
+      ]
+    }
+  },
+  "upper-west-copper": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/upper-west-copper.png",
+    "size": [
+      284,
+      103
+    ],
+    "pivot": [
+      155,
+      65
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        155,
+        65
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -265
+      ],
+      "first-bites": [
+        -265
+      ]
+    }
+  },
+  "maple-west-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-west-fan.png",
+    "size": [
+      233,
+      73
+    ],
+    "pivot": [
+      130,
+      32
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        130,
+        32
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -264
+      ],
+      "first-bites": [
+        -264
+      ]
+    }
+  },
+  "maple-east-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-east-fan.png",
+    "size": [
+      235,
+      109
+    ],
+    "pivot": [
+      142,
+      53
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        142,
+        53
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -263
+      ],
+      "first-bites": [
+        -263
+      ]
+    }
+  },
+  "upper-east-copper": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/upper-east-copper.png",
+    "size": [
+      254,
+      100
+    ],
+    "pivot": [
+      121,
+      64
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        121,
+        64
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -262
+      ],
+      "first-bites": [
+        -262
+      ]
+    }
+  },
+  "red-west-high": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/red-west-high.png",
+    "size": [
+      170,
+      104
+    ],
+    "pivot": [
+      52,
+      81
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        52,
+        81
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -261
+      ],
+      "first-bites": [
+        -261
+      ]
+    }
+  },
+  "red-west-low-rear-bough": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/red-west-low-rear-bough.png",
+    "size": [
+      199,
+      201
+    ],
+    "pivot": [
+      107,
+      121
+    ],
+    "material": "rear-bough",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        107,
+        121
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "the-key"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -260
+      ],
+      "first-bites": [
+        -260
+      ],
+      "the-key": [
+        -260
+      ],
+      "rooted-red-maple": [
+        -260
+      ]
+    }
+  },
+  "red-west-low": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/red-west-low.png",
+    "size": [
+      180,
+      106
+    ],
+    "pivot": [
+      88,
+      73
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        88,
+        73
+      ]
+    },
+    "scope": "socket-tested portable",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "the-key"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -259
+      ],
+      "first-bites": [
+        -259
+      ],
+      "copper-maple": [
+        1
+      ],
+      "the-key": [
+        -259
+      ],
+      "rooted-red-maple": [
+        -259
+      ]
+    }
+  },
+  "west-plum-tip": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-plum-tip.png",
+    "size": [
+      101,
+      114
+    ],
+    "pivot": [
+      25,
+      88
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        25,
+        88
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -258
+      ],
+      "first-bites": [
+        -258
+      ]
+    }
+  },
+  "amber-west-upper": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/amber-west-upper.png",
+    "size": [
+      120,
+      131
+    ],
+    "pivot": [
+      47,
+      107
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        47,
+        107
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -257
+      ],
+      "first-bites": [
+        -257
+      ]
+    }
+  },
+  "amber-west-mid": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/amber-west-mid.png",
+    "size": [
+      148,
+      130
+    ],
+    "pivot": [
+      64,
+      92
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        64,
+        92
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -256
+      ],
+      "first-bites": [
+        -256
+      ]
+    }
+  },
+  "amber-west-tail": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/amber-west-tail.png",
+    "size": [
+      228,
+      199
+    ],
+    "pivot": [
+      122,
+      120
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        122,
+        120
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -255
+      ],
+      "first-bites": [
+        -255
+      ]
+    }
+  },
+  "plum-west-bottom": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/plum-west-bottom.png",
+    "size": [
+      138,
+      156
+    ],
+    "pivot": [
+      60,
+      132
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        60,
+        132
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -254
+      ],
+      "first-bites": [
+        -254
+      ]
+    }
+  },
+  "red-west-bottom": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/red-west-bottom.png",
+    "size": [
+      235,
+      197
+    ],
+    "pivot": [
+      114,
+      120
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        114,
+        120
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -253
+      ],
+      "first-bites": [
+        -253
+      ]
+    }
+  },
+  "east-rim-red": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-rim-red.png",
+    "size": [
+      112,
+      130
+    ],
+    "pivot": [
+      85,
+      78
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        85,
+        78
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -252
+      ],
+      "first-bites": [
+        -252
+      ]
+    }
+  },
+  "east-honey-bough": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-honey-bough.png",
+    "size": [
+      242,
+      207
+    ],
+    "pivot": [
+      104,
+      127
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        104,
+        127
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -251
+      ],
+      "first-bites": [
+        -251
+      ]
+    }
+  },
+  "east-rim-scarlet": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-rim-scarlet.png",
+    "size": [
+      220,
+      150
+    ],
+    "pivot": [
+      140,
+      91
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        140,
+        91
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -250
+      ],
+      "first-bites": [
+        -250
+      ]
+    }
+  },
+  "east-rim-tip": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-rim-tip.png",
+    "size": [
+      151,
+      126
+    ],
+    "pivot": [
+      123,
+      86
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        123,
+        86
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -249
+      ],
+      "first-bites": [
+        -249
+      ]
+    }
+  },
+  "east-flame-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-flame-fan.png",
+    "size": [
+      180,
+      166
+    ],
+    "pivot": [
+      106,
+      123
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        106,
+        123
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -248
+      ],
+      "first-bites": [
+        -248
+      ]
+    }
+  },
+  "east-gold-high": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-gold-high.png",
+    "size": [
+      146,
+      111
+    ],
+    "pivot": [
+      74,
+      84
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        74,
+        84
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -247
+      ],
+      "first-bites": [
+        -247
+      ]
+    }
+  },
+  "east-gold-low-rear-bough": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-gold-low-rear-bough.png",
+    "size": [
+      205,
+      144
+    ],
+    "pivot": [
+      95,
+      105
+    ],
+    "material": "rear-bough",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        95,
+        105
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -246
+      ],
+      "first-bites": [
+        -246
+      ]
+    }
+  },
+  "east-gold-low": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-gold-low.png",
+    "size": [
+      200,
+      98
+    ],
+    "pivot": [
+      90,
+      69
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        90,
+        69
+      ]
+    },
+    "scope": "socket-tested portable",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "the-key",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -245
+      ],
+      "first-bites": [
+        -245
+      ],
+      "honey-maple": [
+        1
+      ],
+      "the-key": [
+        1
+      ],
+      "threefold-gate": [
+        1
+      ]
+    }
+  },
+  "east-copper-tip": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-copper-tip.png",
+    "size": [
+      107,
+      173
+    ],
+    "pivot": [
+      73,
+      117
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        73,
+        117
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -244
+      ],
+      "first-bites": [
+        -244
+      ]
+    }
+  },
+  "east-crimson-low": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-crimson-low.png",
+    "size": [
+      144,
+      128
+    ],
+    "pivot": [
+      60,
+      72
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        60,
+        72
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -243
+      ],
+      "first-bites": [
+        -243
+      ]
+    }
+  },
+  "east-honey-tip": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-honey-tip.png",
+    "size": [
+      152,
+      173
+    ],
+    "pivot": [
+      85,
+      121
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        85,
+        121
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -242
+      ],
+      "first-bites": [
+        -242
+      ]
+    }
+  },
+  "east-red-foot": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-red-foot.png",
+    "size": [
+      202,
+      197
+    ],
+    "pivot": [
+      84,
+      125
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        84,
+        125
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -241
+      ],
+      "first-bites": [
+        -241
+      ]
+    }
+  },
+  "south-red-west": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-red-west.png",
+    "size": [
+      221,
+      92
+    ],
+    "pivot": [
+      124,
+      100
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        124,
+        100
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -240
+      ],
+      "first-bites": [
+        -240
+      ]
+    }
+  },
+  "south-red-fork": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-red-fork.png",
+    "size": [
+      161,
+      74
+    ],
+    "pivot": [
+      87,
+      52
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        87,
+        52
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -239
+      ],
+      "first-bites": [
+        -239
+      ]
+    }
+  },
+  "south-amber-west": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-amber-west.png",
+    "size": [
+      172,
+      78
+    ],
+    "pivot": [
+      85,
+      77
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        85,
+        77
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -238
+      ],
+      "first-bites": [
+        -238
+      ]
+    }
+  },
+  "south-copper-high": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-copper-high.png",
+    "size": [
+      154,
+      96
+    ],
+    "pivot": [
+      71,
+      52
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        71,
+        52
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -237
+      ],
+      "first-bites": [
+        -237
+      ]
+    }
+  },
+  "south-copper-fork": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-copper-fork.png",
+    "size": [
+      162,
+      64
+    ],
+    "pivot": [
+      71,
+      68
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        71,
+        68
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -236
+      ],
+      "first-bites": [
+        -236
+      ]
+    }
+  },
+  "south-red-east": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-red-east.png",
+    "size": [
+      180,
+      64
+    ],
+    "pivot": [
+      103,
+      54
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        103,
+        54
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -235
+      ],
+      "first-bites": [
+        -235
+      ]
+    }
+  },
+  "south-plum-tip": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-plum-tip.png",
+    "size": [
+      172,
+      62
+    ],
+    "pivot": [
+      74,
+      74
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        74,
+        74
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -234
+      ],
+      "first-bites": [
+        -234
+      ]
+    }
+  },
+  "south-red-terminal": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/south-red-terminal.png",
+    "size": [
+      206,
+      84
+    ],
+    "pivot": [
+      95,
+      83
+    ],
+    "material": "crown",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        95,
+        83
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -233
+      ],
+      "first-bites": [
+        -233
+      ]
+    }
+  },
+  "moss-round": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/moss-round.png",
+    "size": [
+      99,
+      66
+    ],
+    "pivot": [
+      48,
+      57
+    ],
+    "material": "rock",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        48,
+        57
+      ],
+      "plant-west": [
+        2,
+        63
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -232
+      ],
+      "first-bites": [
+        -232
+      ]
+    }
+  },
+  "ochre-tall": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/ochre-tall.png",
+    "size": [
+      80,
+      72
+    ],
+    "pivot": [
+      39,
+      61
+    ],
+    "material": "rock",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        39,
+        61
+      ],
+      "plant-west": [
+        2,
+        69
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -231
+      ],
+      "first-bites": [
+        -231
+      ]
+    }
+  },
+  "west-split": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-split.png",
+    "size": [
+      92,
+      82
+    ],
+    "pivot": [
+      41,
+      65
+    ],
+    "material": "rock",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        41,
+        65
+      ],
+      "plant-west": [
+        2,
+        79
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -230
+      ],
+      "first-bites": [
+        -230
+      ]
+    }
+  },
+  "east-low": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-low.png",
+    "size": [
+      115,
+      82
+    ],
+    "pivot": [
+      60,
+      70
+    ],
+    "material": "rock",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        60,
+        70
+      ],
+      "plant-west": [
+        2,
+        79
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -229
+      ],
+      "first-bites": [
+        -229
+      ]
+    }
+  },
+  "southwest-wedge": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southwest-wedge.png",
+    "size": [
+      84,
+      74
+    ],
+    "pivot": [
+      46,
+      67
+    ],
+    "material": "rock",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        46,
+        67
+      ],
+      "plant-west": [
+        2,
+        71
+      ]
+    },
+    "scope": "socket-tested portable",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -228
+      ],
+      "first-bites": [
+        -228
+      ],
+      "cliff-cross-section": [
+        0
+      ]
+    }
+  },
+  "southeast-block": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southeast-block.png",
+    "size": [
+      107,
+      80
+    ],
+    "pivot": [
+      55,
+      68
+    ],
+    "material": "rock",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        55,
+        68
+      ],
+      "plant-west": [
+        2,
+        77
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -227
+      ],
+      "first-bites": [
+        -227
+      ]
+    }
+  },
+  "north-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/north-fan.png",
+    "size": [
+      95,
+      96
+    ],
+    "pivot": [
+      47,
+      103
+    ],
+    "material": "fern",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        47,
+        103
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -226
+      ],
+      "first-bites": [
+        -226
+      ]
+    }
+  },
+  "east-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-fan.png",
+    "size": [
+      95,
+      74
+    ],
+    "pivot": [
+      38,
+      73
+    ],
+    "material": "fern",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        38,
+        73
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -225
+      ],
+      "first-bites": [
+        -225
+      ]
+    }
+  },
+  "west-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-fan.png",
+    "size": [
+      84,
+      69
+    ],
+    "pivot": [
+      39,
+      65
+    ],
+    "material": "fern",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        39,
+        65
+      ]
+    },
+    "scope": "socket-tested portable",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "west-verge": [
+        -224
+      ],
+      "first-bites": [
+        -224
+      ],
+      "copper-maple": [
+        2
+      ],
+      "river-landing": [
+        0
+      ],
+      "river-interface": [
+        0
+      ],
+      "shore-cross-section": [
+        0
+      ]
+    }
+  },
+  "cliff-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/cliff-fan.png",
+    "size": [
+      96,
+      78
+    ],
+    "pivot": [
+      45,
+      82
+    ],
+    "material": "fern",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        45,
+        82
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "east-verge": [
+        -223
+      ],
+      "first-bites": [
+        -223
+      ]
+    }
+  },
+  "southwest-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southwest-fan.png",
+    "size": [
+      118,
+      86
+    ],
+    "pivot": [
+      61,
+      85
+    ],
+    "material": "fern",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        61,
+        85
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -222
+      ],
+      "first-bites": [
+        -222
+      ]
+    }
+  },
+  "southeast-fan": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/southeast-fan.png",
+    "size": [
+      110,
+      94
+    ],
+    "pivot": [
+      63,
+      88
+    ],
+    "material": "fern",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        63,
+        88
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -221
+      ],
+      "first-bites": [
+        -221
+      ]
+    }
+  },
+  "corner-grass": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/corner-grass.png",
+    "size": [
+      69,
+      38
+    ],
+    "pivot": [
+      28,
+      36
+    ],
+    "material": "fern",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        28,
+        36
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "near-verge": [
+        -220
+      ],
+      "first-bites": [
+        -220
+      ]
+    }
+  },
+  "root-scarlet-sprig": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/root-scarlet-sprig.png",
+    "size": [
+      79,
+      58
+    ],
+    "pivot": [
+      38,
+      49
+    ],
+    "material": "leaves",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        38,
+        49
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -219
+      ],
+      "first-bites": [
+        -219
+      ]
+    }
+  },
+  "copper-lintel": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/copper-lintel.png",
+    "size": [
+      392,
+      36
+    ],
+    "pivot": [
+      197,
+      18
+    ],
+    "material": "gate-beam",
+    "motion": "static",
+    "sockets": {
+      "inner-east-header-seat": [
+        262,
+        10
+      ],
+      "inner-west-header-seat": [
+        129,
+        10
+      ],
+      "west-boss-seat": [
+        79,
+        20
+      ],
+      "east-boss-seat": [
+        312,
+        20
+      ],
+      "maple-keystone-seat": [
+        195,
+        22
+      ],
+      "mount": [
+        197,
+        18
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -218
+      ],
+      "first-bites": [
+        -218
+      ]
+    }
+  },
+  "west-boss": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-boss.png",
+    "size": [
+      30,
+      32
+    ],
+    "pivot": [
+      13,
+      16
+    ],
+    "material": "gate-hardware",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        13,
+        16
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -217
+      ],
+      "first-bites": [
+        -217
+      ]
+    }
+  },
+  "east-boss": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-boss.png",
+    "size": [
+      34,
+      32
+    ],
+    "pivot": [
+      16,
+      16
+    ],
+    "material": "gate-hardware",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        16,
+        16
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -216
+      ],
+      "first-bites": [
+        -216
+      ]
+    }
+  },
+  "west-jamb": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-jamb.png",
+    "size": [
+      36,
+      114
+    ],
+    "pivot": [
+      18,
+      110
+    ],
+    "material": "gate-stone",
+    "motion": "static",
+    "sockets": {
+      "arch-west-seat": [
+        19,
+        10
+      ],
+      "mount": [
+        18,
+        110
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -215
+      ],
+      "first-bites": [
+        -215
+      ]
+    }
+  },
+  "east-jamb": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-jamb.png",
+    "size": [
+      38,
+      114
+    ],
+    "pivot": [
+      21,
+      110
+    ],
+    "material": "gate-stone",
+    "motion": "static",
+    "sockets": {
+      "arch-east-seat": [
+        20,
+        10
+      ],
+      "mount": [
+        21,
+        110
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -214
+      ],
+      "first-bites": [
+        -214
+      ]
+    }
+  },
+  "arch-west": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/arch-west.png",
+    "size": [
+      90,
+      89
+    ],
+    "pivot": [
+      17,
+      69
+    ],
+    "material": "gate-stone",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        17,
+        69
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -213
+      ],
+      "first-bites": [
+        -213
+      ]
+    }
+  },
+  "arch-east": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/arch-east.png",
+    "size": [
+      81,
+      89
+    ],
+    "pivot": [
+      65,
+      69
+    ],
+    "material": "gate-stone",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        65,
+        69
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -212
+      ],
+      "first-bites": [
+        -212
+      ]
+    }
+  },
+  "maple-keystone": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/maple-keystone.png",
+    "size": [
+      58,
+      40
+    ],
+    "pivot": [
+      27,
+      30
+    ],
+    "material": "gate-stone",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        27,
+        30
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -211
+      ],
+      "first-bites": [
+        -211
+      ]
+    }
+  },
+  "berry-slab": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/berry-slab.png",
+    "size": [
+      120,
+      47
+    ],
+    "pivot": [
+      58,
+      42
+    ],
+    "material": "altar-face",
+    "motion": "static",
+    "sockets": {
+      "berry-cap-seat": [
+        58,
+        26
+      ],
+      "berry-tuft-left-seat": [
+        -5,
+        45
+      ],
+      "berry-tuft-right-seat": [
+        122,
+        45
+      ],
+      "mount": [
+        58,
+        42
+      ],
+      "plant-west": [
+        2,
+        44
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "berry-altar": [
+        -210
+      ],
+      "first-bites": [
+        -210
+      ],
+      "threefold-gate": [
+        -210
+      ],
+      "berry-offering": [
+        -210
+      ]
+    }
+  },
+  "berry-cap": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/berry-cap.png",
+    "size": [
+      114,
+      31
+    ],
+    "pivot": [
+      58,
+      26
+    ],
+    "material": "altar-cap",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        58,
+        26
+      ],
+      "forage": [
+        57,
+        15
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "berry-altar": [
+        -209
+      ],
+      "first-bites": [
+        -209
+      ],
+      "threefold-gate": [
+        -209
+      ],
+      "berry-offering": [
+        -209
+      ]
+    }
+  },
+  "berry-tuft-left": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/berry-tuft-left.png",
+    "size": [
+      38,
+      28
+    ],
+    "pivot": [
+      13,
+      22
+    ],
+    "material": "grass",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        13,
+        22
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "berry-altar": [
+        -208
+      ],
+      "first-bites": [
+        -208
+      ],
+      "threefold-gate": [
+        -208
+      ],
+      "berry-offering": [
+        -208
+      ]
+    }
+  },
+  "berry-tuft-right": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/berry-tuft-right.png",
+    "size": [
+      20,
+      22
+    ],
+    "pivot": [
+      10,
+      22
+    ],
+    "material": "grass",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        10,
+        22
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "berry-altar": [
+        -207
+      ],
+      "first-bites": [
+        -207
+      ],
+      "threefold-gate": [
+        -207
+      ],
+      "berry-offering": [
+        -207
+      ]
+    }
+  },
+  "pear-slab": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/pear-slab.png",
+    "size": [
+      120,
+      47
+    ],
+    "pivot": [
+      61,
+      42
+    ],
+    "material": "altar-face",
+    "motion": "static",
+    "sockets": {
+      "pear-cap-seat": [
+        61,
+        26
+      ],
+      "pear-tuft-left-seat": [
+        -2,
+        45
+      ],
+      "fallen-maple-seat": [
+        100,
+        45
+      ],
+      "mount": [
+        61,
+        42
+      ],
+      "plant-west": [
+        2,
+        44
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "pear-altar": [
+        -206
+      ],
+      "first-bites": [
+        -206
+      ],
+      "pear-offering": [
+        -206
+      ]
+    }
+  },
+  "pear-cap": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/pear-cap.png",
+    "size": [
+      110,
+      33
+    ],
+    "pivot": [
+      57,
+      26
+    ],
+    "material": "altar-cap",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        57,
+        26
+      ],
+      "forage": [
+        55,
+        16
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "pear-altar": [
+        -205
+      ],
+      "first-bites": [
+        -205
+      ],
+      "pear-offering": [
+        -205
+      ]
+    }
+  },
+  "pear-tuft-left": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/pear-tuft-left.png",
+    "size": [
+      30,
+      22
+    ],
+    "pivot": [
+      14,
+      22
+    ],
+    "material": "grass",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        14,
+        22
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "pear-altar": [
+        -204
+      ],
+      "first-bites": [
+        -204
+      ],
+      "pear-offering": [
+        -204
+      ]
+    }
+  },
+  "apple-slab": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/apple-slab.png",
+    "size": [
+      120,
+      49
+    ],
+    "pivot": [
+      60,
+      44
+    ],
+    "material": "altar-face",
+    "motion": "static",
+    "sockets": {
+      "apple-cap-seat": [
+        60,
+        28
+      ],
+      "apple-tuft-left-seat": [
+        -3,
+        47
+      ],
+      "apple-tuft-right-seat": [
+        124,
+        47
+      ],
+      "mount": [
+        60,
+        44
+      ],
+      "plant-west": [
+        2,
+        46
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "apple-altar": [
+        -203
+      ],
+      "first-bites": [
+        -203
+      ],
+      "vortex-riff": [
+        -203
+      ],
+      "apple-offering": [
+        -203
+      ]
+    }
+  },
+  "apple-cap": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/apple-cap.png",
+    "size": [
+      112,
+      35
+    ],
+    "pivot": [
+      56,
+      28
+    ],
+    "material": "altar-cap",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        56,
+        28
+      ],
+      "forage": [
+        56,
+        17
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "apple-altar": [
+        -202
+      ],
+      "first-bites": [
+        -202
+      ],
+      "vortex-riff": [
+        -202
+      ],
+      "apple-offering": [
+        -202
+      ]
+    }
+  },
+  "apple-tuft-left": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/apple-tuft-left.png",
+    "size": [
+      46,
+      28
+    ],
+    "pivot": [
+      15,
+      22
+    ],
+    "material": "grass",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        15,
+        22
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "apple-altar": [
+        -201
+      ],
+      "first-bites": [
+        -201
+      ],
+      "vortex-riff": [
+        -201
+      ],
+      "apple-offering": [
+        -201
+      ]
+    }
+  },
+  "apple-tuft-right": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/apple-tuft-right.png",
+    "size": [
+      19,
+      20
+    ],
+    "pivot": [
+      9,
+      20
+    ],
+    "material": "grass",
+    "motion": "wind optional",
+    "sockets": {
+      "mount": [
+        9,
+        20
+      ]
+    },
+    "scope": "registered part; other placements unverified",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "apple-altar": [
+        -200
+      ],
+      "first-bites": [
+        -200
+      ],
+      "vortex-riff": [
+        -200
+      ],
+      "apple-offering": [
+        -200
+      ]
+    }
+  },
+  "fallen-maple": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/fallen-maple.png",
+    "size": [
+      50,
+      34
+    ],
+    "pivot": [
+      26,
+      20
+    ],
+    "material": "leaves",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        26,
+        20
+      ]
+    },
+    "scope": "socket-tested portable",
+    "region": null,
+    "maps": [
+      "first-bites",
+      "portal-crossing",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "pear-altar": [
+        -199
+      ],
+      "first-bites": [
+        -199
+      ],
+      "threefold-gate": [
+        2
+      ],
+      "bank-detail": [
+        2
+      ],
+      "pear-offering": [
+        -199
+      ],
+      "shore-cross-section": [
+        0
+      ]
+    }
+  },
+  "passage": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/passage.png",
+    "size": [
+      121,
+      131
+    ],
+    "pivot": [
+      61,
+      129
+    ],
+    "material": "gate-recess",
+    "motion": "static",
+    "sockets": {
+      "mount": [
+        61,
+        129
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -198
+      ],
+      "first-bites": [
+        -198
+      ]
+    }
+  },
+  "left-door": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/left-door.png",
+    "size": [
+      62,
+      131
+    ],
+    "pivot": [
+      61,
+      129
+    ],
+    "material": "door",
+    "motion": "gate slide",
+    "sockets": {
+      "west-ring-seat": [
+        46,
+        62
+      ],
+      "mount": [
+        61,
+        129
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -197
+      ],
+      "first-bites": [
+        -197
+      ]
+    }
+  },
+  "right-door": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/right-door.png",
+    "size": [
+      59,
+      131
+    ],
+    "pivot": [
+      -1,
+      129
+    ],
+    "material": "door",
+    "motion": "gate slide",
+    "sockets": {
+      "east-ring-seat": [
+        13,
+        62
+      ],
+      "mount": [
+        -1,
+        129
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -196
+      ],
+      "first-bites": [
+        -196
+      ]
+    }
+  },
+  "west-ring": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/west-ring.png",
+    "size": [
+      28,
+      32
+    ],
+    "pivot": [
+      13,
+      5
+    ],
+    "material": "gate-hardware",
+    "motion": "inherits panel",
+    "sockets": {
+      "mount": [
+        13,
+        5
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -195
+      ],
+      "first-bites": [
+        -195
+      ]
+    }
+  },
+  "east-ring": {
+    "source": "../first-bites-copper-maple-phase2-proof/review/revision-04/kit/east-ring.png",
+    "size": [
+      30,
+      32
+    ],
+    "pivot": [
+      16,
+      5
+    ],
+    "material": "gate-hardware",
+    "motion": "inherits panel",
+    "sockets": {
+      "mount": [
+        16,
+        5
+      ]
+    },
+    "scope": "fitted component",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "hero-maple": [
+        -194
+      ],
+      "first-bites": [
+        -194
+      ]
+    }
+  },
+  "carved-step": {
+    "source": "primitives/carved-step.png",
+    "size": [
+      78,
+      26
+    ],
+    "pivot": [
+      39,
+      24
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        39,
+        24
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "sanctuary-seat": [
+        0
+      ],
+      "threefold-gate": [
+        0
+      ],
+      "sanctuary-gate": [
+        0
+      ]
+    }
+  },
+  "cliff-east-elbow": {
+    "source": "primitives/cliff-east-elbow.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-east-elbow-section": [
+        -3
+      ],
+      "ravine-landing": [
+        -3
+      ],
+      "vortex-riff": [
+        -3
+      ],
+      "cliff-cross-section": [
+        -3
+      ]
+    }
+  },
+  "cliff-east-inlet": {
+    "source": "primitives/cliff-east-inlet.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-east-inlet-section": [
+        -3
+      ],
+      "ravine-landing": [
+        -3
+      ],
+      "vortex-riff": [
+        -3
+      ],
+      "cliff-cross-section": [
+        -3
+      ]
+    }
+  },
+  "cliff-east-spur": {
+    "source": "primitives/cliff-east-spur.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-east-spur-section": [
+        -3
+      ],
+      "cliff-cross-section": [
+        -3
+      ]
+    }
+  },
+  "cliff-west-elbow": {
+    "source": "primitives/cliff-west-elbow.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-west-elbow-section": [
+        -3
+      ],
+      "cliff-cross-section": [
+        -3
+      ]
+    }
+  },
+  "cliff-west-inlet": {
+    "source": "primitives/cliff-west-inlet.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-west-inlet-section": [
+        -3
+      ],
+      "cliff-cross-section": [
+        -3
+      ]
+    }
+  },
+  "cliff-west-spur": {
+    "source": "primitives/cliff-west-spur.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-west-spur-section": [
+        -3
+      ],
+      "cliff-cross-section": [
+        -3
+      ]
+    }
+  },
+  "far-ledge": {
+    "source": "primitives/far-ledge.png",
+    "size": [
+      58,
+      24
+    ],
+    "pivot": [
+      29,
+      22
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        29,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "ravine-landing": [
+        -2
+      ],
+      "vortex-riff": [
+        -2
+      ],
+      "cliff-cross-section": [
+        -2
+      ]
+    }
+  },
+  "plate-down": {
+    "source": "primitives/plate-down.png",
+    "size": [
+      46,
+      24
+    ],
+    "pivot": [
+      23,
+      22
+    ],
+    "material": "cut stone",
+    "motion": "plate state",
+    "sockets": {
+      "contact": [
+        23,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "pressure-plate": [
+        1
+      ],
+      "threefold-gate": [
+        1
+      ]
+    }
+  },
+  "plate-rest": {
+    "source": "primitives/plate-rest.png",
+    "size": [
+      46,
+      24
+    ],
+    "pivot": [
+      23,
+      22
+    ],
+    "material": "cut stone",
+    "motion": "plate state",
+    "sockets": {
+      "contact": [
+        23,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "pressure-plate": [
+        1
+      ],
+      "threefold-gate": [
+        1
+      ]
+    }
+  },
+  "plate-socket": {
+    "source": "primitives/plate-socket.png",
+    "size": [
+      62,
+      38
+    ],
+    "pivot": [
+      31,
+      36
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        31,
+        36
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "pressure-plate": [
+        0
+      ],
+      "threefold-gate": [
+        0
+      ]
+    }
+  },
+  "ravine-depth": {
+    "source": "primitives/ravine-depth.png",
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "deep shadow",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        0,
+        0
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-cross-section": [
+        -4
+      ]
+    }
+  },
+  "river-water": {
+    "source": "primitives/river-water.png",
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "waterline",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        0,
+        0
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-cross-section": [
+        -4
+      ]
+    }
+  },
+  "shore-east-elbow": {
+    "source": "primitives/shore-east-elbow.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "waterline",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-east-elbow-section": [
+        -3
+      ],
+      "shore-cross-section": [
+        -3
+      ]
+    }
+  },
+  "shore-east-inlet": {
+    "source": "primitives/shore-east-inlet.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "waterline",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-east-inlet-section": [
+        -3
+      ],
+      "shore-cross-section": [
+        -3
+      ]
+    }
+  },
+  "shore-east-spur": {
+    "source": "primitives/shore-east-spur.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "waterline",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-east-spur-section": [
+        -3
+      ],
+      "shore-cross-section": [
+        -3
+      ]
+    }
+  },
+  "shore-west-elbow": {
+    "source": "primitives/shore-west-elbow.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "waterline",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-west-elbow-section": [
+        -3
+      ],
+      "shore-cross-section": [
+        -3
+      ]
+    }
+  },
+  "shore-west-inlet": {
+    "source": "primitives/shore-west-inlet.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "waterline",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-west-inlet-section": [
+        -3
+      ],
+      "river-landing": [
+        -3
+      ],
+      "river-interface": [
+        -3
+      ],
+      "shore-cross-section": [
+        -3
+      ]
+    }
+  },
+  "shore-west-spur": {
+    "source": "primitives/shore-west-spur.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "waterline",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-west-spur-section": [
+        -3
+      ],
+      "river-landing": [
+        -3
+      ],
+      "river-interface": [
+        -3
+      ],
+      "shore-cross-section": [
+        -3
+      ]
+    }
+  },
+  "votive-pillar": {
+    "source": "primitives/votive-pillar.png",
+    "size": [
+      36,
+      68
+    ],
+    "pivot": [
+      18,
+      66
+    ],
+    "material": "cut stone",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        18,
+        66
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "sanctuary-seat": [
+        1
+      ],
+      "threefold-gate": [
+        1
+      ],
+      "sanctuary-gate": [
+        1
+      ]
+    }
+  },
+  "water-thread": {
+    "source": "primitives/water-thread.png",
+    "size": [
+      56,
+      18
+    ],
+    "pivot": [
+      28,
+      16
+    ],
+    "material": "waterline",
+    "motion": "stream drift",
+    "sockets": {
+      "contact": [
+        28,
+        16
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "river-landing": [
+        -2
+      ],
+      "river-interface": [
+        -2
+      ],
+      "shore-cross-section": [
+        -2
+      ]
+    }
+  },
+  "v1-fern": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/fern.png",
+    "size": [
+      122,
+      88
+    ],
+    "pivot": [
+      52,
+      79
+    ],
+    "material": "inherited fern",
+    "motion": "plant tips",
+    "sockets": {
+      "contact": [
+        52,
+        79
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "threefold-gate": [
+        1
+      ],
+      "bank-detail": [
+        1
+      ]
+    }
+  },
+  "v1-fan-fern": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/fan-fern.png",
+    "size": [
+      114,
+      70
+    ],
+    "pivot": [
+      47,
+      56
+    ],
+    "material": "inherited fan-fern",
+    "motion": "plant tips",
+    "sockets": {
+      "contact": [
+        47,
+        56
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        2
+      ],
+      "cliff-detail": [
+        2
+      ]
+    }
+  },
+  "v1-creeping-fern": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/creeping-fern.png",
+    "size": [
+      64,
+      48
+    ],
+    "pivot": [
+      30,
+      39
+    ],
+    "material": "inherited creeping-fern",
+    "motion": "plant tips",
+    "sockets": {
+      "contact": [
+        30,
+        39
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "honey-maple": [
+        2
+      ],
+      "the-key": [
+        2
+      ],
+      "threefold-gate": [
+        2
+      ],
+      "shore-cross-section": [
+        0
+      ]
+    }
+  },
+  "v1-low-moss-stone": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/low-moss-stone.png",
+    "size": [
+      58,
+      40
+    ],
+    "pivot": [
+      22,
+      32
+    ],
+    "material": "inherited low-moss-stone",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        22,
+        32
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "ravine-landing": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "v1-boulder": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/boulder.png",
+    "size": [
+      134,
+      88
+    ],
+    "pivot": [
+      64,
+      81
+    ],
+    "material": "inherited boulder",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        64,
+        81
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        0
+      ],
+      "cliff-detail": [
+        0
+      ]
+    }
+  },
+  "v1-ground-leaves": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/ground-leaves.png",
+    "size": [
+      82,
+      54
+    ],
+    "pivot": [
+      43,
+      50
+    ],
+    "material": "inherited ground-leaves",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        43,
+        50
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "river-landing": [
+        0
+      ],
+      "river-interface": [
+        0
+      ]
+    }
+  },
+  "v1-exposed-roots": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/exposed-roots.png",
+    "size": [
+      170,
+      86
+    ],
+    "pivot": [
+      97,
+      47
+    ],
+    "material": "inherited exposed-roots",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        97,
+        47
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        1
+      ],
+      "cliff-detail": [
+        1
+      ]
+    }
+  },
+  "v1-fallen-branch": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/fallen-branch.png",
+    "size": [
+      64,
+      34
+    ],
+    "pivot": [
+      26,
+      24
+    ],
+    "material": "inherited fallen-branch",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        26,
+        24
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "threefold-gate": [
+        0
+      ],
+      "bank-detail": [
+        0
+      ]
+    }
+  },
+  "v1-oak": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/oak.png",
+    "size": [
+      220,
+      185
+    ],
+    "pivot": [
+      107,
+      176
+    ],
+    "material": "inherited oak",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        107,
+        176
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [],
+    "depth_by_prefab": {}
+  },
+  "v1-forked-oak": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/forked-oak.png",
+    "size": [
+      177,
+      161
+    ],
+    "pivot": [
+      83,
+      154
+    ],
+    "material": "inherited forked-oak",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        83,
+        154
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [],
+    "depth_by_prefab": {}
+  },
+  "v1-sprig": {
+    "source": "../../../../game/sluice/art/biomes/forest-kit-v1/sprig.png",
+    "size": [
+      56,
+      42
+    ],
+    "pivot": [
+      29,
+      36
+    ],
+    "material": "inherited sprig",
+    "motion": "plant tips",
+    "sockets": {
+      "contact": [
+        29,
+        36
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "threefold-gate",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "sanctuary-seat": [
+        2
+      ],
+      "threefold-gate": [
+        2
+      ],
+      "sanctuary-gate": [
+        2
+      ],
+      "cliff-cross-section": [
+        0
+      ]
+    }
+  },
+  "key": {
+    "source": "../../../../game/sluice/art/key-exit-v2/key-pickup.png",
+    "size": [
+      44,
+      23
+    ],
+    "pivot": [
+      20,
+      11
+    ],
+    "material": "brass",
+    "motion": "pickup",
+    "sockets": {
+      "contact": [
+        20,
+        11
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      48,
+      83,
+      92,
+      106
+    ],
+    "maps": [
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "lock": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-locked.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "iron and bronze",
+    "motion": "lock state",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      26,
+      16,
+      111,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlocked": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-open.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "lock state",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      26,
+      16,
+      111,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "threefold-gate",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "threefold-gate": [
+        2
+      ],
+      "vortex-riff": [
+        0
+      ],
+      "sanctuary-gate": [
+        2
+      ]
+    }
+  },
+  "monument": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-monument.png",
+    "size": [
+      185,
+      122
+    ],
+    "pivot": [
+      92,
+      112
+    ],
+    "material": "masonry",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        92,
+        112
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      1,
+      8,
+      186,
+      130
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        -1
+      ],
+      "the-key": [
+        -1
+      ],
+      "vortex-riff": [
+        -1
+      ]
+    }
+  },
+  "paving": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-paving.png",
+    "size": [
+      186,
+      106
+    ],
+    "pivot": [
+      93,
+      82
+    ],
+    "material": "flagstone",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        93,
+        82
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      0,
+      18,
+      186,
+      124
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        -2
+      ],
+      "the-key": [
+        -2
+      ],
+      "vortex-riff": [
+        -2
+      ]
+    }
+  },
+  "key-in-lock": {
+    "source": "../../../../game/sluice/art/key-exit-v2/key-in-lock.png",
+    "size": [
+      11,
+      37
+    ],
+    "pivot": [
+      5,
+      22
+    ],
+    "material": "brass",
+    "motion": "lock state",
+    "sockets": {
+      "contact": [
+        5,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      2,
+      0,
+      13,
+      37
+    ],
+    "maps": [],
+    "depth_by_prefab": {}
+  },
+  "carving-east": {
+    "source": "../../../../debug/sluice/autumn/maple/ridge/arrow_east.png",
+    "size": [
+      42,
+      28
+    ],
+    "pivot": [
+      17,
+      16
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        17,
+        16
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      9,
+      6,
+      51,
+      34
+    ],
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "ravine-landing": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ],
+      "cliff-cross-section": [
+        0
+      ]
+    }
+  },
+  "carving-north": {
+    "source": "../../../../debug/sluice/autumn/maple/ridge/arrow_north.png",
+    "size": [
+      33,
+      31
+    ],
+    "pivot": [
+      16,
+      14
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        16,
+        14
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      8,
+      7,
+      41,
+      38
+    ],
+    "maps": [],
+    "depth_by_prefab": {}
+  },
+  "carving-south": {
+    "source": "../../../../debug/sluice/autumn/maple/ridge/arrow_south.png",
+    "size": [
+      34,
+      32
+    ],
+    "pivot": [
+      17,
+      15
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        17,
+        15
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      8,
+      6,
+      42,
+      38
+    ],
+    "maps": [],
+    "depth_by_prefab": {}
+  },
+  "riff-guide-0": {
+    "source": "../../../../game/sluice/art/biomes/forest-painted-vortex-riff-arrows.png",
+    "size": [
+      56,
+      44
+    ],
+    "pivot": [
+      28,
+      22
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        28,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      0,
+      0,
+      56,
+      44
+    ],
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "riff-guide-1": {
+    "source": "../../../../game/sluice/art/biomes/forest-painted-vortex-riff-arrows.png",
+    "size": [
+      56,
+      44
+    ],
+    "pivot": [
+      28,
+      22
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        28,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      56,
+      0,
+      112,
+      44
+    ],
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "riff-guide-2": {
+    "source": "../../../../game/sluice/art/biomes/forest-painted-vortex-riff-arrows.png",
+    "size": [
+      56,
+      44
+    ],
+    "pivot": [
+      28,
+      22
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        28,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      112,
+      0,
+      168,
+      44
+    ],
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "riff-guide-3": {
+    "source": "../../../../game/sluice/art/biomes/forest-painted-vortex-riff-arrows.png",
+    "size": [
+      56,
+      44
+    ],
+    "pivot": [
+      28,
+      22
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        28,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      168,
+      0,
+      224,
+      44
+    ],
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "riff-guide-4": {
+    "source": "../../../../game/sluice/art/biomes/forest-painted-vortex-riff-arrows.png",
+    "size": [
+      56,
+      44
+    ],
+    "pivot": [
+      28,
+      22
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        28,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      224,
+      0,
+      280,
+      44
+    ],
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "riff-guide-5": {
+    "source": "../../../../game/sluice/art/biomes/forest-painted-vortex-riff-arrows.png",
+    "size": [
+      56,
+      44
+    ],
+    "pivot": [
+      28,
+      22
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        28,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      280,
+      0,
+      336,
+      44
+    ],
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "riff-guide-6": {
+    "source": "../../../../game/sluice/art/biomes/forest-painted-vortex-riff-arrows.png",
+    "size": [
+      56,
+      44
+    ],
+    "pivot": [
+      28,
+      22
+    ],
+    "material": "carved ground",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        28,
+        22
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      336,
+      0,
+      392,
+      44
+    ],
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "inlet-0": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      8,
+      8,
+      224,
+      224
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-inlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ],
+      "river-interface": [
+        1
+      ]
+    }
+  },
+  "inlet-1": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      240,
+      8,
+      456,
+      224
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-inlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ],
+      "river-interface": [
+        1
+      ]
+    }
+  },
+  "inlet-2": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      472,
+      8,
+      688,
+      224
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-inlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ],
+      "river-interface": [
+        1
+      ]
+    }
+  },
+  "inlet-3": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      704,
+      8,
+      920,
+      224
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-inlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ],
+      "river-interface": [
+        1
+      ]
+    }
+  },
+  "inlet-4": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      936,
+      8,
+      1152,
+      224
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-inlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ],
+      "river-interface": [
+        1
+      ]
+    }
+  },
+  "inlet-5": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      1168,
+      8,
+      1384,
+      224
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-inlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ],
+      "river-interface": [
+        1
+      ]
+    }
+  },
+  "inlet-6": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      1400,
+      8,
+      1616,
+      224
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-inlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ],
+      "river-interface": [
+        1
+      ]
+    }
+  },
+  "inlet-7": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      1632,
+      8,
+      1848,
+      224
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-inlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ],
+      "river-interface": [
+        1
+      ]
+    }
+  },
+  "outlet-0": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      8,
+      240,
+      224,
+      456
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-outlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ]
+    }
+  },
+  "outlet-1": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      240,
+      240,
+      456,
+      456
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-outlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ]
+    }
+  },
+  "outlet-2": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      472,
+      240,
+      688,
+      456
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-outlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ]
+    }
+  },
+  "outlet-3": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      704,
+      240,
+      920,
+      456
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-outlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ]
+    }
+  },
+  "outlet-4": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      936,
+      240,
+      1152,
+      456
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-outlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ]
+    }
+  },
+  "outlet-5": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      1168,
+      240,
+      1384,
+      456
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-outlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ]
+    }
+  },
+  "outlet-6": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      1400,
+      240,
+      1616,
+      456
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-outlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ]
+    }
+  },
+  "outlet-7": {
+    "source": "../../../../game/sluice/art/biomes/forest-portal-seal-vortex-paint.png",
+    "size": [
+      216,
+      216
+    ],
+    "pivot": [
+      108,
+      108
+    ],
+    "material": "portal surface",
+    "motion": "vortex phase",
+    "sockets": {
+      "contact": [
+        108,
+        108
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      1632,
+      240,
+      1848,
+      456
+    ],
+    "maps": [
+      "portal-crossing",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "portal-outlet": [
+        1
+      ],
+      "vortex-riff": [
+        1
+      ]
+    }
+  },
+  "first-bites-soil": {
+    "source": "assemblies/first-bites-soil.png",
+    "size": [
+      1460,
+      888
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "soil grade",
+    "motion": "static",
+    "sockets": {
+      "contact": [
+        0,
+        0
+      ]
+    },
+    "scope": "First Bites base",
+    "region": null,
+    "maps": [
+      "first-bites"
+    ],
+    "depth_by_prefab": {
+      "first-bites": [
+        -620
+      ]
+    }
+  },
+  "shore-west-spur-bed": {
+    "source": "primitives/shore-west-spur-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "water",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-west-spur-section": [
+        -4
+      ],
+      "river-landing": [
+        -4
+      ],
+      "river-interface": [
+        -4
+      ],
+      "shore-cross-section": [
+        -4
+      ]
+    }
+  },
+  "shore-west-inlet-bed": {
+    "source": "primitives/shore-west-inlet-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "water",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-west-inlet-section": [
+        -4
+      ],
+      "river-landing": [
+        -4
+      ],
+      "river-interface": [
+        -4
+      ],
+      "shore-cross-section": [
+        -4
+      ]
+    }
+  },
+  "shore-west-elbow-bed": {
+    "source": "primitives/shore-west-elbow-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "water",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-west-elbow-section": [
+        -4
+      ],
+      "shore-cross-section": [
+        -4
+      ]
+    }
+  },
+  "shore-east-spur-bed": {
+    "source": "primitives/shore-east-spur-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "water",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-east-spur-section": [
+        -4
+      ],
+      "shore-cross-section": [
+        -4
+      ]
+    }
+  },
+  "shore-east-inlet-bed": {
+    "source": "primitives/shore-east-inlet-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "water",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-east-inlet-section": [
+        -4
+      ],
+      "shore-cross-section": [
+        -4
+      ]
+    }
+  },
+  "shore-east-elbow-bed": {
+    "source": "primitives/shore-east-elbow-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "water",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "portal-crossing"
+    ],
+    "depth_by_prefab": {
+      "shore-east-elbow-section": [
+        -4
+      ],
+      "shore-cross-section": [
+        -4
+      ]
+    }
+  },
+  "cliff-west-spur-bed": {
+    "source": "primitives/cliff-west-spur-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "ravine void",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-west-spur-section": [
+        -4
+      ],
+      "cliff-cross-section": [
+        -4
+      ]
+    }
+  },
+  "cliff-west-inlet-bed": {
+    "source": "primitives/cliff-west-inlet-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "ravine void",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-west-inlet-section": [
+        -4
+      ],
+      "cliff-cross-section": [
+        -4
+      ]
+    }
+  },
+  "cliff-west-elbow-bed": {
+    "source": "primitives/cliff-west-elbow-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "ravine void",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-west-elbow-section": [
+        -4
+      ],
+      "cliff-cross-section": [
+        -4
+      ]
+    }
+  },
+  "cliff-east-spur-bed": {
+    "source": "primitives/cliff-east-spur-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "ravine void",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-east-spur-section": [
+        -4
+      ],
+      "cliff-cross-section": [
+        -4
+      ]
+    }
+  },
+  "cliff-east-inlet-bed": {
+    "source": "primitives/cliff-east-inlet-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "ravine void",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-east-inlet-section": [
+        -4
+      ],
+      "ravine-landing": [
+        -4
+      ],
+      "vortex-riff": [
+        -4
+      ],
+      "cliff-cross-section": [
+        -4
+      ]
+    }
+  },
+  "cliff-east-elbow-bed": {
+    "source": "primitives/cliff-east-elbow-bed.png",
+    "size": [
+      80,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "ravine void",
+    "motion": "static",
+    "sockets": {
+      "north": [
+        0,
+        0
+      ],
+      "south": [
+        0,
+        62
+      ]
+    },
+    "scope": "portable",
+    "region": null,
+    "maps": [
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "cliff-east-elbow-section": [
+        -4
+      ],
+      "ravine-landing": [
+        -4
+      ],
+      "vortex-riff": [
+        -4
+      ],
+      "cliff-cross-section": [
+        -4
+      ]
+    }
+  },
+  "sanctuary-shutter": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-keyless-closed.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "plate circuit",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      26,
+      16,
+      111,
+      107
+    ],
+    "maps": [
+      "threefold-gate"
+    ],
+    "depth_by_prefab": {
+      "threefold-gate": [
+        2
+      ],
+      "sanctuary-gate": [
+        2
+      ]
+    }
+  },
+  "unlock-0": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      26,
+      16,
+      111,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-1": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      162,
+      16,
+      247,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-2": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      298,
+      16,
+      383,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-3": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      434,
+      16,
+      519,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-4": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      570,
+      16,
+      655,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-5": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      706,
+      16,
+      791,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-6": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      842,
+      16,
+      927,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-7": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      978,
+      16,
+      1063,
+      107
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-8": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      26,
+      160,
+      111,
+      251
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-9": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      162,
+      160,
+      247,
+      251
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-10": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      298,
+      160,
+      383,
+      251
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-11": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      434,
+      160,
+      519,
+      251
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-12": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      570,
+      160,
+      655,
+      251
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-13": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      706,
+      160,
+      791,
+      251
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-14": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      842,
+      160,
+      927,
+      251
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  },
+  "unlock-15": {
+    "source": "../../../../game/sluice/art/key-exit-v2/door-opening.png",
+    "size": [
+      85,
+      91
+    ],
+    "pivot": [
+      42,
+      78
+    ],
+    "material": "bronze passage",
+    "motion": "shutter progress",
+    "sockets": {
+      "contact": [
+        42,
+        78
+      ]
+    },
+    "scope": "portable",
+    "region": [
+      978,
+      160,
+      1063,
+      251
+    ],
+    "maps": [
+      "portal-crossing",
+      "the-key",
+      "vortex-riff"
+    ],
+    "depth_by_prefab": {
+      "key-shrine": [
+        0
+      ],
+      "the-key": [
+        0
+      ],
+      "vortex-riff": [
+        0
+      ]
+    }
+  }
+}

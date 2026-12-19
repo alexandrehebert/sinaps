@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/key-shrine.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://textures/key.png" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/portal-inlet.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/portal-outlet.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/ravine-landing.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://textures/riff-guide-0.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/riff-guide-1.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/riff-guide-2.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/riff-guide-3.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/riff-guide-4.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/riff-guide-5.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/riff-guide-6.png" id="12"]
+[ext_resource type="PackedScene" path="res://prefabs/apple-offering.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://prefabs/cliff-detail.tscn" id="14"]
+
+[node name="vortex-riff" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="key-shrine" instance=ExtResource("1") parent="."]
+position = Vector2(2077, 93)
+
+[node name="key" type="Sprite2D" parent="."]
+position = Vector2(1705, 341)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-20, -11)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "pickup"
+
+[node name="portal-inlet" instance=ExtResource("3") parent="."]
+position = Vector2(837, 217)
+
+[node name="portal-outlet" instance=ExtResource("4") parent="."]
+position = Vector2(1395, 217)
+
+[node name="ravine-landing" instance=ExtResource("5") parent="."]
+position = Vector2(1178, 145)
+
+[node name="route-0" type="Sprite2D" parent="."]
+position = Vector2(465, 217)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-28, -22)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="route-1" type="Sprite2D" parent="."]
+position = Vector2(651, 217)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-28, -22)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="route-2" type="Sprite2D" parent="."]
+position = Vector2(1519, 217)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-28, -22)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="route-3" type="Sprite2D" parent="."]
+position = Vector2(1705, 217)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-28, -22)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="route-4" type="Sprite2D" parent="."]
+position = Vector2(1891, 341)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-28, -22)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="route-5" type="Sprite2D" parent="."]
+position = Vector2(2077, 341)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-28, -22)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="route-6" type="Sprite2D" parent="."]
+position = Vector2(2077, 217)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-28, -22)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="apple-offering" instance=ExtResource("13") parent="."]
+position = Vector2(341, 217)
+
+[node name="cliff-detail" instance=ExtResource("14") parent="."]
+position = Vector2(1240, 340)

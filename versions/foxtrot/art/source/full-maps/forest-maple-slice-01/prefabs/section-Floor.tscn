@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/diagonal-light.tscn" id="1"]
+
+[node name="Floor" type="Node2D"]
+texture_filter = 1
+
+[node name="diagonal-light-0" parent="." instance=ExtResource("1")]
+position = Vector2(190, 154)
+z_index = -80
+

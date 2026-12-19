@@ -1,0 +1,24 @@
+{
+  "terrain_max_channel_delta": 1,
+  "join_changed_texels": {
+    "stream-spur/spur": 0,
+    "stream-spur/bend": 0,
+    "stream-spur/shelf": 0,
+    "stream-bend/spur": 0,
+    "stream-bend/bend": 0,
+    "stream-bend/shelf": 0,
+    "stream-shelf/spur": 0,
+    "stream-shelf/bend": 0,
+    "stream-shelf/shelf": 0,
+    "chasm-spur/spur": 0,
+    "chasm-spur/bend": 0,
+    "chasm-spur/shelf": 0,
+    "chasm-bend/spur": 0,
+    "chasm-bend/bend": 0,
+    "chasm-bend/shelf": 0,
+    "chasm-shelf/spur": 0,
+    "chasm-shelf/bend": 0,
+    "chasm-shelf/shelf": 0
+  },
+  "restored_ground_after_move": true
+}

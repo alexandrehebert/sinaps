@@ -82,6 +82,30 @@ async function run() {
         await snap("home")
         await compareTitle(page,title,await page.screenshot({clip}))
       }
+      if(moves && width===1100){
+        assert.equal(await page.evaluate(()=>animations.some(a=>a.effect.target.matches(".biome-sky"))),false)
+        await page.keyboard.press("Enter")
+        await page.waitForTimeout(1500)
+        await page.reload()
+        await page.waitForFunction(()=>animations.some(a=>a.effect.target.id==="status"))
+        for(const ms of [0,230,460]){
+          const [sky,snake,offset,cover] = await page.evaluate(async ms=>{
+            for(const animation of animations)animation.currentTime=ms
+            await new Promise(requestAnimationFrame)
+            const [a,b]=document.querySelectorAll(".mark")
+            const r=a.getBoundingClientRect(), s=b.getBoundingClientRect()
+            const opacity=el=>Number(getComputedStyle(el).opacity)
+            return [opacity(document.querySelector(".biome-sky")),opacity(b),
+              Math.hypot(r.x-s.x,r.y-s.y,r.width-s.width),opacity(document.querySelector("#status"))]
+          },ms)
+          assert.ok(Math.abs(sky-ms/460)<.01 && sky===snake,"Sky and snake blend during travel")
+          assert.ok(offset<.1 && cover===1,"Keep silhouettes aligned before revealing Home")
+          await snap("saved-"+ms)
+        }
+        await page.evaluate(()=>animations.forEach(a=>a.finish()))
+        await page.locator("#canvas:not([inert])").waitFor()
+        await snap("saved-home")
+      }
       if(moves && width===390){
         await page.reload()
         await page.waitForFunction(()=>animations.some(a=>a.effect.target.id==="status"))

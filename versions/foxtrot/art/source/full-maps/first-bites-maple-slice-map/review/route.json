@@ -1,0 +1,1340 @@
+{
+  "initial": {
+    "cells": [
+      [
+        3,
+        2
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        9,
+        2
+      ]
+    ],
+    "gate": 0,
+    "head": [
+      2,
+      8
+    ],
+    "id": 1,
+    "phase": "READY",
+    "score": 0
+  },
+  "final": {
+    "cells": [],
+    "gate": 1,
+    "head": [
+      6,
+      -1
+    ],
+    "id": 81,
+    "phase": "WON",
+    "score": 3
+  },
+  "opened": true,
+  "scored": true,
+  "trace": [
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        2,
+        8
+      ],
+      "id": 2,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        2,
+        8
+      ],
+      "id": 3,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        8
+      ],
+      "id": 4,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        8
+      ],
+      "id": 5,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        7
+      ],
+      "id": 6,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        7
+      ],
+      "id": 7,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        6
+      ],
+      "id": 8,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        6
+      ],
+      "id": 9,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        6
+      ],
+      "id": 10,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        5
+      ],
+      "id": 11,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        5
+      ],
+      "id": 12,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        4
+      ],
+      "id": 13,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        4
+      ],
+      "id": 14,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        3
+      ],
+      "id": 15,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        3
+      ],
+      "id": 16,
+      "phase": "RUNNING",
+      "score": 0
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        2
+      ],
+      "id": 17,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        2
+      ],
+      "id": 18,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        3,
+        2
+      ],
+      "id": 19,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        4,
+        2
+      ],
+      "id": 20,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        4,
+        2
+      ],
+      "id": 21,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        5,
+        2
+      ],
+      "id": 22,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        5,
+        2
+      ],
+      "id": 23,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        2
+      ],
+      "id": 24,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        2
+      ],
+      "id": 25,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        3
+      ],
+      "id": 26,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        3
+      ],
+      "id": 27,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        3
+      ],
+      "id": 28,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        4
+      ],
+      "id": 29,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        4
+      ],
+      "id": 30,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        5
+      ],
+      "id": 31,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          6,
+          6
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        5
+      ],
+      "id": 32,
+      "phase": "RUNNING",
+      "score": 1
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        6
+      ],
+      "id": 33,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        6
+      ],
+      "id": 34,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        6,
+        6
+      ],
+      "id": 35,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        7,
+        6
+      ],
+      "id": 36,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        7,
+        6
+      ],
+      "id": 37,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        8,
+        6
+      ],
+      "id": 38,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        8,
+        6
+      ],
+      "id": 39,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        6
+      ],
+      "id": 40,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        6
+      ],
+      "id": 41,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        5
+      ],
+      "id": 42,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        5
+      ],
+      "id": 43,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        5
+      ],
+      "id": 44,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        4
+      ],
+      "id": 45,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        4
+      ],
+      "id": 46,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        3
+      ],
+      "id": 47,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [
+        [
+          9,
+          2
+        ]
+      ],
+      "gate": 0,
+      "head": [
+        9,
+        3
+      ],
+      "id": 48,
+      "phase": "RUNNING",
+      "score": 2
+    },
+    {
+      "cells": [],
+      "gate": 0.11857707509881,
+      "head": [
+        9,
+        2
+      ],
+      "id": 49,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 0.553359683794462,
+      "head": [
+        9,
+        2
+      ],
+      "id": 50,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 0.988142292490115,
+      "head": [
+        10,
+        2
+      ],
+      "id": 51,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        10,
+        2
+      ],
+      "id": 52,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        10,
+        2
+      ],
+      "id": 53,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        11,
+        2
+      ],
+      "id": 54,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        11,
+        2
+      ],
+      "id": 55,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        12,
+        2
+      ],
+      "id": 56,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        12,
+        2
+      ],
+      "id": 57,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        12,
+        1
+      ],
+      "id": 58,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        12,
+        1
+      ],
+      "id": 59,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        12,
+        1
+      ],
+      "id": 60,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        12,
+        0
+      ],
+      "id": 61,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        12,
+        0
+      ],
+      "id": 62,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        11,
+        0
+      ],
+      "id": 63,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        11,
+        0
+      ],
+      "id": 64,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        10,
+        0
+      ],
+      "id": 65,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        10,
+        0
+      ],
+      "id": 66,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        9,
+        0
+      ],
+      "id": 67,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        9,
+        0
+      ],
+      "id": 68,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        9,
+        0
+      ],
+      "id": 69,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        8,
+        0
+      ],
+      "id": 70,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        8,
+        0
+      ],
+      "id": 71,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        7,
+        0
+      ],
+      "id": 72,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        7,
+        0
+      ],
+      "id": 73,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        6,
+        0
+      ],
+      "id": 74,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        6,
+        0
+      ],
+      "id": 75,
+      "phase": "RUNNING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        6,
+        -1
+      ],
+      "id": 76,
+      "phase": "EXITING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        6,
+        -1
+      ],
+      "id": 77,
+      "phase": "EXITING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        6,
+        -1
+      ],
+      "id": 78,
+      "phase": "EXITING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        6,
+        -1
+      ],
+      "id": 79,
+      "phase": "EXITING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        6,
+        -1
+      ],
+      "id": 80,
+      "phase": "EXITING",
+      "score": 3
+    },
+    {
+      "cells": [],
+      "gate": 1,
+      "head": [
+        6,
+        -1
+      ],
+      "id": 81,
+      "phase": "WON",
+      "score": 3
+    }
+  ]
+}

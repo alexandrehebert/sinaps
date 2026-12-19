@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/key-shrine.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://textures/key.png" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/rooted-red-maple.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/honey-maple.tscn" id="4"]
+
+[node name="the-key" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="key-shrine" instance=ExtResource("1") parent="."]
+position = Vector2(279, -31)
+
+[node name="key" type="Sprite2D" parent="."]
+position = Vector2(341, 341)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-20, -11)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "pickup"
+
+[node name="rooted-red-maple" instance=ExtResource("3") parent="."]
+position = Vector2(-63, 153)
+
+[node name="honey-maple" instance=ExtResource("4") parent="."]
+position = Vector2(622, 267)

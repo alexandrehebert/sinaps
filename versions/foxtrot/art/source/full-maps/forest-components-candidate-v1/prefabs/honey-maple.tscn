@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://foliage.gd" id="1"]
+[ext_resource type="Texture2D" path="res://textures/bank-upright.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/east-gold-low.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/v1-creeping-fern.png" id="4"]
+
+[node name="honey-maple" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="bank-upright" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-63, -190)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="canopy" type="Marker2D" parent="bank-upright"]
+position = Vector2(-11, -138)
+
+[node name="east-gold-low" type="Sprite2D" parent="bank-upright/canopy"]
+position = Vector2(0, 0)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-90, -69)
+z_as_relative = false
+z_index = 1
+metadata/motion_owner = "wind optional"
+
+[node name="v1-creeping-fern" type="Sprite2D" parent="."]
+position = Vector2(23, 2)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-30, -39)
+z_as_relative = false
+z_index = 2
+metadata/motion_owner = "plant tips"
+
+[node name="foot" type="Marker2D" parent="."]
+position = Vector2(0, 0)

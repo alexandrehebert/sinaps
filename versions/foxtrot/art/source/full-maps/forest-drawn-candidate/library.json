@@ -1,0 +1,2792 @@
+{
+  "spreading-ruby": {
+    "size": [
+      266,
+      166
+    ],
+    "pivot": [
+      134,
+      104
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        134,
+        104
+      ],
+      "mount": [
+        134,
+        104
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "red-fork-maple",
+        5
+      ],
+      [
+        "rooted-hero-maple",
+        10
+      ],
+      [
+        "rooted-hero-maple",
+        8
+      ],
+      [
+        "first-bites-gate",
+        10
+      ],
+      [
+        "first-bites-gate",
+        8
+      ],
+      [
+        "brook-grove",
+        5
+      ],
+      [
+        "first-bites",
+        35
+      ],
+      [
+        "first-bites",
+        33
+      ],
+      [
+        "first-bites",
+        9
+      ],
+      [
+        "first-bites",
+        12
+      ],
+      [
+        "first-bites",
+        14
+      ],
+      [
+        "first-bites",
+        16
+      ],
+      [
+        "first-bites",
+        18
+      ],
+      [
+        "first-bites",
+        22
+      ],
+      [
+        "first-bites",
+        42
+      ],
+      [
+        "first-bites",
+        40
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "hanging-copper": {
+    "size": [
+      216,
+      184
+    ],
+    "pivot": [
+      116,
+      118
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        116,
+        118
+      ],
+      "mount": [
+        116,
+        118
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "copper-column",
+        5
+      ],
+      [
+        "rooted-hero-maple",
+        8
+      ],
+      [
+        "first-bites-gate",
+        8
+      ],
+      [
+        "first-bites",
+        33
+      ],
+      [
+        "first-bites",
+        10
+      ],
+      [
+        "first-bites",
+        13
+      ],
+      [
+        "first-bites",
+        15
+      ],
+      [
+        "first-bites",
+        19
+      ],
+      [
+        "first-bites",
+        22
+      ],
+      [
+        "first-bites",
+        42
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "wine-shelf": {
+    "size": [
+      262,
+      138
+    ],
+    "pivot": [
+      126,
+      84
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        126,
+        84
+      ],
+      "mount": [
+        126,
+        84
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "red-fork-maple",
+        4
+      ],
+      [
+        "rooted-hero-maple",
+        7
+      ],
+      [
+        "first-bites-gate",
+        7
+      ],
+      [
+        "brook-grove",
+        4
+      ],
+      [
+        "first-bites",
+        32
+      ],
+      [
+        "first-bites",
+        1
+      ],
+      [
+        "first-bites",
+        2
+      ],
+      [
+        "first-bites",
+        8
+      ],
+      [
+        "first-bites",
+        11
+      ],
+      [
+        "first-bites",
+        13
+      ],
+      [
+        "first-bites",
+        15
+      ],
+      [
+        "first-bites",
+        17
+      ],
+      [
+        "first-bites",
+        22
+      ],
+      [
+        "first-bites",
+        41
+      ],
+      [
+        "first-bites",
+        42
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "ember-fork": {
+    "size": [
+      232,
+      154
+    ],
+    "pivot": [
+      108,
+      92
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        108,
+        92
+      ],
+      "mount": [
+        108,
+        92
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "copper-column",
+        4
+      ],
+      [
+        "leaning-ember",
+        5
+      ],
+      [
+        "rooted-hero-maple",
+        10
+      ],
+      [
+        "first-bites-gate",
+        10
+      ],
+      [
+        "upland-grove",
+        5
+      ],
+      [
+        "first-bites",
+        35
+      ],
+      [
+        "first-bites",
+        9
+      ],
+      [
+        "first-bites",
+        11
+      ],
+      [
+        "first-bites",
+        12
+      ],
+      [
+        "first-bites",
+        14
+      ],
+      [
+        "first-bites",
+        17
+      ],
+      [
+        "first-bites",
+        18
+      ],
+      [
+        "first-bites",
+        22
+      ],
+      [
+        "first-bites",
+        40
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "leaning-crimson": {
+    "size": [
+      230,
+      140
+    ],
+    "pivot": [
+      114,
+      92
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        114,
+        92
+      ],
+      "mount": [
+        114,
+        92
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "leaning-ember",
+        4
+      ],
+      [
+        "rooted-hero-maple",
+        8
+      ],
+      [
+        "first-bites-gate",
+        8
+      ],
+      [
+        "upland-grove",
+        4
+      ],
+      [
+        "first-bites",
+        33
+      ],
+      [
+        "first-bites",
+        2
+      ],
+      [
+        "first-bites",
+        10
+      ],
+      [
+        "first-bites",
+        16
+      ],
+      [
+        "first-bites",
+        22
+      ],
+      [
+        "first-bites",
+        40
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "maple-bole": {
+    "size": [
+      214,
+      356
+    ],
+    "pivot": [
+      62,
+      326
+    ],
+    "material": "standing bark",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        86,
+        6
+      ],
+      "fork": [
+        64,
+        140
+      ],
+      "mount": [
+        62,
+        326
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "copper-column",
+        2
+      ],
+      [
+        "rooted-hero-maple",
+        8
+      ],
+      [
+        "first-bites-gate",
+        8
+      ],
+      [
+        "first-bites",
+        33
+      ],
+      [
+        "first-bites",
+        7
+      ],
+      [
+        "first-bites",
+        10
+      ],
+      [
+        "first-bites",
+        12
+      ],
+      [
+        "first-bites",
+        16
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "crooked-bole": {
+    "size": [
+      148,
+      318
+    ],
+    "pivot": [
+      72,
+      292
+    ],
+    "material": "standing bark",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        70,
+        0
+      ],
+      "fork": [
+        52,
+        126
+      ],
+      "mount": [
+        72,
+        292
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "red-fork-maple",
+        2
+      ],
+      [
+        "brook-grove",
+        2
+      ],
+      [
+        "first-bites",
+        6
+      ],
+      [
+        "first-bites",
+        9
+      ],
+      [
+        "first-bites",
+        11
+      ],
+      [
+        "first-bites",
+        13
+      ],
+      [
+        "first-bites",
+        15
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "leaning-bole": {
+    "size": [
+      184,
+      282
+    ],
+    "pivot": [
+      62,
+      262
+    ],
+    "material": "standing bark",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        158,
+        2
+      ],
+      "fork": [
+        158,
+        124
+      ],
+      "mount": [
+        62,
+        262
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "leaning-ember",
+        2
+      ],
+      [
+        "upland-grove",
+        2
+      ],
+      [
+        "first-bites",
+        8
+      ],
+      [
+        "first-bites",
+        14
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "forked-limb": {
+    "size": [
+      190,
+      202
+    ],
+    "pivot": [
+      16,
+      176
+    ],
+    "material": "branch",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        186,
+        16
+      ],
+      "fork": [
+        100,
+        78
+      ],
+      "mount": [
+        16,
+        176
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "red-fork-maple",
+        1
+      ],
+      [
+        "copper-column",
+        1
+      ],
+      [
+        "leaning-ember",
+        1
+      ],
+      [
+        "rooted-hero-maple",
+        3
+      ],
+      [
+        "first-bites-gate",
+        3
+      ],
+      [
+        "brook-grove",
+        1
+      ],
+      [
+        "upland-grove",
+        1
+      ],
+      [
+        "first-bites",
+        28
+      ],
+      [
+        "first-bites",
+        5
+      ],
+      [
+        "first-bites",
+        6
+      ],
+      [
+        "first-bites",
+        7
+      ],
+      [
+        "first-bites",
+        8
+      ],
+      [
+        "first-bites",
+        9
+      ],
+      [
+        "first-bites",
+        10
+      ],
+      [
+        "first-bites",
+        11
+      ],
+      [
+        "first-bites",
+        12
+      ],
+      [
+        "first-bites",
+        13
+      ],
+      [
+        "first-bites",
+        14
+      ],
+      [
+        "first-bites",
+        15
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "sweeping-limb": {
+    "size": [
+      214,
+      116
+    ],
+    "pivot": [
+      6,
+      96
+    ],
+    "material": "branch",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        210,
+        2
+      ],
+      "fork": [
+        140,
+        28
+      ],
+      "mount": [
+        6,
+        96
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "rooted-hero-maple",
+        3
+      ],
+      [
+        "first-bites-gate",
+        3
+      ],
+      [
+        "first-bites",
+        28
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "buttress-root": {
+    "size": [
+      240,
+      194
+    ],
+    "pivot": [
+      206,
+      22
+    ],
+    "material": "root",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        0,
+        184
+      ],
+      "fork": [
+        124,
+        134
+      ],
+      "mount": [
+        206,
+        22
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "rooted-hero-maple",
+        4
+      ],
+      [
+        "first-bites-gate",
+        4
+      ],
+      [
+        "first-bites",
+        29
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "claw-root": {
+    "size": [
+      124,
+      128
+    ],
+    "pivot": [
+      64,
+      4
+    ],
+    "material": "root",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        0,
+        118
+      ],
+      "fork": [
+        46,
+        98
+      ],
+      "mount": [
+        64,
+        4
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "red-fork-maple",
+        0
+      ],
+      [
+        "copper-column",
+        0
+      ],
+      [
+        "leaning-ember",
+        0
+      ],
+      [
+        "rooted-hero-maple",
+        6
+      ],
+      [
+        "first-bites-gate",
+        6
+      ],
+      [
+        "brook-grove",
+        0
+      ],
+      [
+        "upland-grove",
+        0
+      ],
+      [
+        "first-bites",
+        31
+      ],
+      [
+        "first-bites",
+        4
+      ],
+      [
+        "first-bites",
+        5
+      ],
+      [
+        "first-bites",
+        6
+      ],
+      [
+        "first-bites",
+        7
+      ],
+      [
+        "first-bites",
+        8
+      ],
+      [
+        "first-bites",
+        9
+      ],
+      [
+        "first-bites",
+        10
+      ],
+      [
+        "first-bites",
+        11
+      ],
+      [
+        "first-bites",
+        12
+      ],
+      [
+        "first-bites",
+        13
+      ],
+      [
+        "first-bites",
+        14
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "surface-root": {
+    "size": [
+      178,
+      92
+    ],
+    "pivot": [
+      164,
+      18
+    ],
+    "material": "root",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        0,
+        88
+      ],
+      "fork": [
+        74,
+        64
+      ],
+      "mount": [
+        164,
+        18
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "red-fork-maple",
+        -1
+      ],
+      [
+        "copper-column",
+        -1
+      ],
+      [
+        "leaning-ember",
+        -1
+      ],
+      [
+        "brook-grove",
+        -1
+      ],
+      [
+        "upland-grove",
+        -1
+      ],
+      [
+        "first-bites",
+        3
+      ],
+      [
+        "first-bites",
+        4
+      ],
+      [
+        "first-bites",
+        5
+      ],
+      [
+        "first-bites",
+        6
+      ],
+      [
+        "first-bites",
+        7
+      ],
+      [
+        "first-bites",
+        8
+      ],
+      [
+        "first-bites",
+        9
+      ],
+      [
+        "first-bites",
+        10
+      ],
+      [
+        "first-bites",
+        11
+      ],
+      [
+        "first-bites",
+        12
+      ],
+      [
+        "first-bites",
+        13
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "bracken-fan": {
+    "size": [
+      98,
+      72
+    ],
+    "pivot": [
+      48,
+      70
+    ],
+    "material": "understory",
+    "owner": "tip breeze",
+    "sockets": {
+      "soil": [
+        48,
+        70
+      ],
+      "mount": [
+        48,
+        70
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "upland-grove",
+        9
+      ],
+      [
+        "first-bites",
+        32
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "sickle-fern": {
+    "size": [
+      86,
+      70
+    ],
+    "pivot": [
+      30,
+      68
+    ],
+    "material": "understory",
+    "owner": "tip breeze",
+    "sockets": {
+      "soil": [
+        30,
+        68
+      ],
+      "mount": [
+        30,
+        68
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "brook-grove",
+        9
+      ],
+      [
+        "first-bites",
+        32
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "grass-tussock": {
+    "size": [
+      54,
+      40
+    ],
+    "pivot": [
+      24,
+      38
+    ],
+    "material": "understory",
+    "owner": "tip breeze",
+    "sockets": {
+      "soil": [
+        24,
+        38
+      ],
+      "mount": [
+        24,
+        38
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "broad-offering",
+        0
+      ],
+      [
+        "low-offering",
+        0
+      ],
+      [
+        "ravine-ledge",
+        1
+      ],
+      [
+        "sanctuary-seat",
+        1
+      ],
+      [
+        "first-bites",
+        36
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "reed-tuft": {
+    "size": [
+      42,
+      60
+    ],
+    "pivot": [
+      14,
+      58
+    ],
+    "material": "understory",
+    "owner": "tip breeze",
+    "sockets": {
+      "soil": [
+        14,
+        58
+      ],
+      "mount": [
+        14,
+        58
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "river-spur",
+        1
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "sumac-shrub": {
+    "size": [
+      130,
+      90
+    ],
+    "pivot": [
+      60,
+      74
+    ],
+    "material": "shrub",
+    "owner": "tip breeze",
+    "sockets": {
+      "mount": [
+        60,
+        74
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        32
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "wood-aster": {
+    "size": [
+      62,
+      78
+    ],
+    "pivot": [
+      30,
+      76
+    ],
+    "material": "flower",
+    "owner": "tip breeze",
+    "sockets": {
+      "mount": [
+        30,
+        76
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "brook-grove",
+        9
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "maple-litter": {
+    "size": [
+      68,
+      34
+    ],
+    "pivot": [
+      34,
+      26
+    ],
+    "material": "litter",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        34,
+        26
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "low-offering",
+        3
+      ],
+      [
+        "first-bites",
+        39
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "fallen-spray": {
+    "size": [
+      58,
+      26
+    ],
+    "pivot": [
+      32,
+      22
+    ],
+    "material": "litter",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        32,
+        22
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "upland-grove",
+        9
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "ochre-boulder": {
+    "size": [
+      102,
+      82
+    ],
+    "pivot": [
+      48,
+      76
+    ],
+    "material": "rock",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        48,
+        76
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "upland-grove",
+        8
+      ],
+      [
+        "first-bites",
+        32
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "split-stone": {
+    "size": [
+      110,
+      74
+    ],
+    "pivot": [
+      58,
+      68
+    ],
+    "material": "rock",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        58,
+        68
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "ravine-ledge",
+        1
+      ],
+      [
+        "first-bites",
+        32
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "flat-skerry": {
+    "size": [
+      96,
+      38
+    ],
+    "pivot": [
+      50,
+      32
+    ],
+    "material": "rock",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        50,
+        32
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "river-spur",
+        1
+      ],
+      [
+        "first-bites",
+        32
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "windfall-log": {
+    "size": [
+      136,
+      70
+    ],
+    "pivot": [
+      50,
+      52
+    ],
+    "material": "fallen wood",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        50,
+        52
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "brook-grove",
+        8
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "plinth-bed": {
+    "size": [
+      136,
+      50
+    ],
+    "pivot": [
+      66,
+      46
+    ],
+    "material": "altar stone",
+    "owner": "fixed",
+    "sockets": {
+      "offering": [
+        66,
+        14
+      ],
+      "grass-west": [
+        6,
+        36
+      ],
+      "mount": [
+        66,
+        46
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "broad-offering",
+        1
+      ],
+      [
+        "low-offering",
+        1
+      ],
+      [
+        "sanctuary-seat",
+        2
+      ],
+      [
+        "first-bites",
+        37
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "plinth-top": {
+    "size": [
+      134,
+      44
+    ],
+    "pivot": [
+      66,
+      42
+    ],
+    "material": "altar stone",
+    "owner": "fixed",
+    "sockets": {
+      "offering": [
+        66,
+        18
+      ],
+      "grass-west": [
+        6,
+        40
+      ],
+      "mount": [
+        66,
+        42
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "broad-offering",
+        2
+      ],
+      [
+        "low-offering",
+        2
+      ],
+      [
+        "sanctuary-seat",
+        3
+      ],
+      [
+        "first-bites",
+        38
+      ]
+    ],
+    "contact": "local soil/receiver contact"
+  },
+  "arch-1": {
+    "size": [
+      38,
+      34
+    ],
+    "pivot": [
+      100,
+      32
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        100,
+        32
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "arch-2": {
+    "size": [
+      44,
+      42
+    ],
+    "pivot": [
+      94,
+      64
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        94,
+        64
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "arch-3": {
+    "size": [
+      44,
+      44
+    ],
+    "pivot": [
+      76,
+      86
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        76,
+        86
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "arch-4": {
+    "size": [
+      38,
+      40
+    ],
+    "pivot": [
+      48,
+      98
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        48,
+        98
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "arch-5": {
+    "size": [
+      34,
+      40
+    ],
+    "pivot": [
+      16,
+      106
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        16,
+        106
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "arch-6": {
+    "size": [
+      38,
+      40
+    ],
+    "pivot": [
+      -12,
+      98
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -12,
+        98
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "arch-7": {
+    "size": [
+      44,
+      44
+    ],
+    "pivot": [
+      -34,
+      86
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -34,
+        86
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "arch-8": {
+    "size": [
+      44,
+      42
+    ],
+    "pivot": [
+      -52,
+      64
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -52,
+        64
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "arch-9": {
+    "size": [
+      38,
+      34
+    ],
+    "pivot": [
+      -64,
+      32
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -64,
+        32
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "jamb-block": {
+    "size": [
+      42,
+      36
+    ],
+    "pivot": [
+      20,
+      30
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        20,
+        30
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        3
+      ],
+      [
+        "first-bites-gate",
+        15
+      ],
+      [
+        "first-bites",
+        40
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "plank-west": {
+    "size": [
+      70,
+      164
+    ],
+    "pivot": [
+      68,
+      162
+    ],
+    "material": "door wood",
+    "owner": "door travel",
+    "sockets": {
+      "mount": [
+        68,
+        162
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        1
+      ],
+      [
+        "first-bites-gate",
+        13
+      ],
+      [
+        "first-bites",
+        38
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "plank-east": {
+    "size": [
+      70,
+      164
+    ],
+    "pivot": [
+      0,
+      162
+    ],
+    "material": "door wood",
+    "owner": "door travel",
+    "sockets": {
+      "mount": [
+        0,
+        162
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        1
+      ],
+      [
+        "first-bites-gate",
+        13
+      ],
+      [
+        "first-bites",
+        38
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "door-recess": {
+    "size": [
+      142,
+      172
+    ],
+    "pivot": [
+      70,
+      170
+    ],
+    "material": "unlit passage",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        70,
+        170
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        0
+      ],
+      [
+        "first-bites-gate",
+        12
+      ],
+      [
+        "first-bites",
+        37
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "bronze-ring": {
+    "size": [
+      32,
+      40
+    ],
+    "pivot": [
+      16,
+      6
+    ],
+    "material": "bronze",
+    "owner": "follows door",
+    "sockets": {
+      "mount": [
+        16,
+        6
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        2
+      ],
+      [
+        "first-bites-gate",
+        14
+      ],
+      [
+        "first-bites",
+        39
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "crossbeam": {
+    "size": [
+      210,
+      28
+    ],
+    "pivot": [
+      104,
+      14
+    ],
+    "material": "carved wood",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        104,
+        14
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        2
+      ],
+      [
+        "first-bites-gate",
+        14
+      ],
+      [
+        "first-bites",
+        39
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "clay-0": {
+    "size": [
+      124,
+      124
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "repeatable clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "woodland-floor",
+        -100
+      ],
+      [
+        "first-bites",
+        -100
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "clay-1": {
+    "size": [
+      124,
+      124
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "repeatable clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "woodland-floor",
+        -100
+      ],
+      [
+        "first-bites",
+        -100
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "clay-2": {
+    "size": [
+      124,
+      124
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "repeatable clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "woodland-floor",
+        -100
+      ],
+      [
+        "first-bites",
+        -100
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "clay-3": {
+    "size": [
+      124,
+      124
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "repeatable clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "woodland-floor",
+        -100
+      ],
+      [
+        "first-bites",
+        -100
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "clay-edge": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "terrace edging",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "clay-convex": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "terrace edging",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "clay-concave": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "terrace edging",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "sun-break": {
+    "size": [
+      302,
+      88
+    ],
+    "pivot": [
+      -2,
+      -2
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -2,
+        -2
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        -75
+      ],
+      [
+        "first-bites",
+        -74
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "slant-glade": {
+    "size": [
+      416,
+      144
+    ],
+    "pivot": [
+      -2,
+      -2
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -2,
+        -2
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        -76
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "clay-drift": {
+    "size": [
+      232,
+      58
+    ],
+    "pivot": [
+      -2,
+      -4
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -2,
+        -4
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        -74
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "copper-flakes": {
+    "size": [
+      40,
+      12
+    ],
+    "pivot": [
+      -4,
+      -4
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -4,
+        -4
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        -70
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "stream-fill": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "stream",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "river-spur",
+        -1
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "stream-spur": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "stream bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "river-spur",
+        0
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "stream-bend": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "stream bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "river-spur",
+        0
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "stream-shelf": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "stream bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "chasm-fill": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "chasm",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "ravine-ledge",
+        -1
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "chasm-spur": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "chasm bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "ravine-ledge",
+        0
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "chasm-bend": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "chasm bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "chasm-shelf": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "chasm bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "ravine-ledge",
+        0
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "water-glint": {
+    "size": [
+      64,
+      14
+    ],
+    "pivot": [
+      28,
+      8
+    ],
+    "material": "flow",
+    "owner": "water drift",
+    "sockets": {
+      "mount": [
+        28,
+        8
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "river-spur",
+        2
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "votive-pillar": {
+    "size": [
+      44,
+      88
+    ],
+    "pivot": [
+      22,
+      80
+    ],
+    "material": "sanctuary stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        22,
+        80
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "sanctuary-seat",
+        0
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "sleeping-seal": {
+    "size": [
+      52,
+      30
+    ],
+    "pivot": [
+      24,
+      22
+    ],
+    "material": "pressure insert",
+    "owner": "plate state",
+    "sockets": {
+      "mount": [
+        24,
+        22
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "sanctuary-seat",
+        5
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "awake-seal": {
+    "size": [
+      52,
+      30
+    ],
+    "pivot": [
+      24,
+      22
+    ],
+    "material": "pressure insert",
+    "owner": "plate state",
+    "sockets": {
+      "mount": [
+        24,
+        22
+      ]
+    },
+    "depth_by_assembly": [],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "wild-berries": {
+    "size": [
+      64,
+      74
+    ],
+    "pivot": [
+      32,
+      70
+    ],
+    "material": "forage",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        32,
+        70
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        42
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "golden-pear": {
+    "size": [
+      68,
+      62
+    ],
+    "pivot": [
+      32,
+      58
+    ],
+    "material": "forage",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        32,
+        58
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        42
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "crabapple": {
+    "size": [
+      60,
+      66
+    ],
+    "pivot": [
+      28,
+      62
+    ],
+    "material": "forage",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        28,
+        62
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        42
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "charlie-scale-study": {
+    "size": [
+      146,
+      120
+    ],
+    "pivot": [
+      114,
+      66
+    ],
+    "material": "review actor",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        114,
+        66
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        50
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "flared-buttress": {
+    "size": [
+      228,
+      208
+    ],
+    "pivot": [
+      142,
+      80
+    ],
+    "material": "root flare",
+    "owner": "fixed",
+    "sockets": {
+      "toe": [
+        10,
+        192
+      ],
+      "bark": [
+        142,
+        80
+      ],
+      "mount": [
+        142,
+        80
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "rooted-hero-maple",
+        6
+      ],
+      [
+        "first-bites-gate",
+        6
+      ],
+      [
+        "first-bites",
+        31
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "running-root": {
+    "size": [
+      274,
+      172
+    ],
+    "pivot": [
+      196,
+      44
+    ],
+    "material": "root flare",
+    "owner": "fixed",
+    "sockets": {
+      "toe": [
+        8,
+        164
+      ],
+      "mount": [
+        196,
+        44
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "rooted-hero-maple",
+        5
+      ],
+      [
+        "first-bites-gate",
+        5
+      ],
+      [
+        "first-bites",
+        30
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "warm-clay-wash": {
+    "size": [
+      382,
+      190
+    ],
+    "pivot": [
+      190,
+      96
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        190,
+        96
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        -83
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "carmine-umbrella": {
+    "size": [
+      188,
+      120
+    ],
+    "pivot": [
+      94,
+      48
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "mount": [
+        94,
+        48
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        24
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "copper-cascade": {
+    "size": [
+      154,
+      118
+    ],
+    "pivot": [
+      72,
+      44
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "mount": [
+        72,
+        44
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        24
+      ],
+      [
+        "first-bites",
+        52
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "scarlet-spray": {
+    "size": [
+      156,
+      86
+    ],
+    "pivot": [
+      74,
+      40
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "mount": [
+        74,
+        40
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "first-bites",
+        24
+      ],
+      [
+        "first-bites",
+        52
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  },
+  "lintel-peg": {
+    "size": [
+      36,
+      36
+    ],
+    "pivot": [
+      16,
+      16
+    ],
+    "material": "bronze",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        16,
+        16
+      ]
+    },
+    "depth_by_assembly": [
+      [
+        "maple-door",
+        4
+      ],
+      [
+        "first-bites-gate",
+        16
+      ],
+      [
+        "first-bites",
+        41
+      ]
+    ],
+    "contact": "local mount; seat or joint supplied by assembly"
+  }
+}

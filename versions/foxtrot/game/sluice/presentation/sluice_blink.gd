@@ -165,6 +165,9 @@ func _paint_glance(source: Image, facing: String, offset: Vector2i) -> Texture2D
 		for row in range(bounds.size.y):
 			var iris := iris_rows[row]
 			var y := bounds.position.y + row
+			if iris.y <= iris.x:
+				pupils.append(Vector2i.ZERO)
+				continue
 			var pupil := Vector2i(iris.y, iris.x)
 			for x in range(iris.x + 1, iris.y - 1):
 				if not _is_amber(source.get_pixel(x, y)):
@@ -173,6 +176,8 @@ func _paint_glance(source: Image, facing: String, offset: Vector2i) -> Texture2D
 			pupils.append(pupil)
 		for row in range(bounds.size.y):
 			var iris := iris_rows[row]
+			if iris.y <= iris.x:
+				continue
 			var y := bounds.position.y + row
 			var old_pupil := pupils[row]
 			var source_row := row - offset.y

@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Copper Maple · Phase 1</title>
+<style>body{color:#f6eddf;background:#211d1d;font:16px/1.55 system-ui;margin:0 auto;max-width:1400px;padding:24px clamp(16px,4vw,56px) 60px}h1,h2{line-height:1.14}h1{font-size:clamp(32px,5vw,60px);margin-bottom:.25em}h2{font-size:27px;margin-top:1.5em}a{color:#ffce87;text-underline-offset:4px}nav,a{margin-right:.5em}article{min-width:0}img{display:block;width:100%;height:auto}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:22px}p{max-width:89ch}small{color:#d6c6b7}figure{margin:0}figcaption{padding:7px 0 15px}a img{border-radius:4px}</style>
+<h1>Copper Maple</h1><p>First Bites and Portal Crossing · Phase 1 visual review</p>
+<nav><a href="#maps">Paintings</a><a href="#frame">Framing</a><a href="#evidence">Runtime evidence</a><a href="README.md">Review notes</a><a href="evidence.md">Phase 0 appendix</a></nav>
+<section id="maps"></section>
+<h2 id="frame">Starting camera</h2><p>Compare the proposed artwork with the live camera frame at each aspect ratio. The registered views add the gameplay grid and the game’s boundary.</p><section id="frames"></section>
+<h2 id="evidence">Current game at 1×</h2><section><article><a href="style-board-1x.png"><img src="style-board-1x.png" alt="Style board"></a><a href="style-board-1x.png">Open native style board</a></article><article><a href="measurements-1x.png"><img src="measurements-1x.png" alt="Four comparison measurements"></a><a href="measurements-1x.png">Open measured details</a></article></section>
+<p><a href="runtime-atlas.html">Browse the runtime state atlas</a><a href="forage-1x.png">42 game-rendered forage samples</a><a href="files.md">Source and output inventory</a></p>
+<script>
+for (const [id,name] of [['first-bites','First Bites'],['portal-crossing','Portal Crossing']]){
+ const scene=id.replaceAll('-','_');
+ document.querySelector('#maps').insertAdjacentHTML('beforeend','<article><h2>'+name+'</h2><a href="'+id+'-clean.png"><img src="'+id+'-clean.png" alt="'+name+' clean painting"></a><p><a href="'+id+'-clean.png">Clean painting</a><a href="'+id+'-registered.png">Grid and boundary</a><a href="captures/'+scene+'-native.png">Current 1× game capture</a></p></article>');
+ let html='<article><h3>'+name+'</h3>';for(const f of ['wide','tall'])html+='<p>'+f+' · <a href="'+id+'-'+f+'.png">Painting</a><a href="'+id+'-'+f+'-registered.png">Registered</a><a href="captures/'+scene+'-'+f+'.png">Game</a></p>';document.querySelector('#frames').insertAdjacentHTML('beforeend',html+'</article>');
+}
+</script></html>

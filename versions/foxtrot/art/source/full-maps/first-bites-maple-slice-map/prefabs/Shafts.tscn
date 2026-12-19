@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/clay-drift.tscn" id="1"]
+
+[node name="Shafts" type="Node2D"]
+texture_filter = 1
+
+[node name="clay-drift-0" parent="." instance=ExtResource("1")]
+position = Vector2(806, 363)
+z_index = -77
+
+[node name="clay-drift-1" parent="." instance=ExtResource("1")]
+position = Vector2(677, 586)
+z_index = -77
+
+[node name="clay-drift-2" parent="." instance=ExtResource("1")]
+position = Vector2(235, 465)
+z_index = -77
+
+[node name="clay-drift-3" parent="." instance=ExtResource("1")]
+position = Vector2(1023, 534)
+z_index = -77
+
+[node name="clay-drift-4" parent="." instance=ExtResource("1")]
+position = Vector2(493, 230)
+z_index = -77
+

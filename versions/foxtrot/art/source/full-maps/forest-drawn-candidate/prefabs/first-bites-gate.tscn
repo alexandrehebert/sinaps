@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/rooted-hero-maple.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/maple-door.tscn" id="2"]
+
+[node name="first-bites-gate" type="Node2D"]
+texture_filter = 1
+
+[node name="rooted-hero-maple_0" parent="." instance=ExtResource("1")]
+position = Vector2(0, 0)
+z_index = 0
+
+[node name="DoorSeat_1" parent="." type="Marker2D"]
+position = Vector2(0, 0)
+z_index = 0
+
+[node name="maple-door_0" parent="DoorSeat_1" instance=ExtResource("2")]
+position = Vector2(0, 0)
+z_index = 12

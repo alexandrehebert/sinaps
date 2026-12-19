@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/leaning-ember.tscn" id="1"]
+[ext_resource type="Texture2D" path="res://sprites/ochre-boulder.png" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/bracken-fan.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/fallen-spray.png" id="4"]
+
+[node name="upland-grove" type="Node2D"]
+texture_filter = 1
+
+[node name="leaning-ember_0" parent="." instance=ExtResource("1")]
+position = Vector2(0, 0)
+z_index = 0
+
+[node name="ochre-boulder_1" parent="." type="Sprite2D"]
+position = Vector2(-40, 12)
+z_index = 8
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-48, -76)
+metadata/motion_owner = "fixed"
+
+[node name="bracken-fan_2" parent="." type="Sprite2D"]
+position = Vector2(32, 12)
+z_index = 9
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-48, -70)
+metadata/motion_owner = "tip breeze"
+
+[node name="fallen-spray_3" parent="." type="Sprite2D"]
+position = Vector2(68, 16)
+z_index = 9
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-32, -22)
+metadata/motion_owner = "fixed"

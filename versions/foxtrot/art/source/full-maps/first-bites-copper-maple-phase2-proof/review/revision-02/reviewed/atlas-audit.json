@@ -1,0 +1,47 @@
+{
+  "Crabapple": {
+    "old_bounds": [
+      24,
+      11,
+      82,
+      68
+    ],
+    "registered_bounds": [
+      19,
+      9,
+      77,
+      66
+    ],
+    "preserved_opaque_and_alpha_pixels": 2121
+  },
+  "Berries": {
+    "old_bounds": [
+      15,
+      6,
+      81,
+      72
+    ],
+    "registered_bounds": [
+      15,
+      0,
+      81,
+      66
+    ],
+    "preserved_opaque_and_alpha_pixels": 2920
+  },
+  "Pear": {
+    "old_bounds": [
+      21,
+      10,
+      74,
+      67
+    ],
+    "registered_bounds": [
+      21,
+      9,
+      74,
+      66
+    ],
+    "preserved_opaque_and_alpha_pixels": 1825
+  }
+}

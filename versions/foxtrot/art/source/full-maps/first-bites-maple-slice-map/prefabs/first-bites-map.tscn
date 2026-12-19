@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/soil.png" id="1"]
+[ext_resource type="Shader" path="res://shade.gdshader" id="2"]
+[ext_resource type="Script" path="res://forest_map.gd" id="3"]
+[ext_resource type="Shader" path="res://shutter.gdshader" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Floor.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://prefabs/section-RearCanopy.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Maple.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Gate.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Understory.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Canopy.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://prefabs/RootedBanks.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://prefabs/BankUndersides.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://prefabs/MapleBanks.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://prefabs/BankUnderstory.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://prefabs/NearMaples.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://prefabs/OuterCanopy.tscn" id="16"]
+[ext_resource type="PackedScene" path="res://prefabs/Shafts.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://prefabs/AltarParts.tscn" id="18"]
+
+[sub_resource type="ShaderMaterial" id="NorthShadow"]
+shader = ExtResource("2")
+shader_parameter/woodland = true
+
+[node name="FirstBitesMap" type="Node2D"]
+texture_filter = 1
+script = ExtResource("3")
+shutter = ExtResource("4")
+
+[node name="Soil" type="Sprite2D" parent="."]
+position = Vector2(-4096,-4096)
+z_index = -100
+texture_repeat = 2
+centered = false
+texture = ExtResource("1")
+region_enabled = true
+region_rect = Rect2(0,0,10240,10240)
+
+[node name="NorthShade" type="Polygon2D" parent="."]
+z_index = -81
+material = SubResource("NorthShadow")
+polygon = PackedVector2Array(-4096,-4096,6144,-4096,6144,266,-4096,266)
+
+[node name="Floor" parent="." instance=ExtResource("5")]
+
+[node name="RearCanopy" parent="." instance=ExtResource("6")]
+
+[node name="Maple" parent="." instance=ExtResource("7")]
+
+[node name="Gate" parent="." instance=ExtResource("8")]
+
+[node name="Understory" parent="." instance=ExtResource("9")]
+
+[node name="Canopy" parent="." instance=ExtResource("10")]
+
+[node name="RootedBanks" parent="." instance=ExtResource("11")]
+
+[node name="BankUndersides" parent="." instance=ExtResource("12")]
+
+[node name="MapleBanks" parent="." instance=ExtResource("13")]
+
+[node name="BankUnderstory" parent="." instance=ExtResource("14")]
+
+[node name="NearMaples" parent="." instance=ExtResource("15")]
+
+[node name="OuterCanopy" parent="." instance=ExtResource("16")]
+
+[node name="Shafts" parent="." instance=ExtResource("17")]
+
+[node name="BerriesAltar" parent="." instance=ExtResource("18")]
+position = Vector2(544, 328)
+z_index = -8
+
+[node name="PearAltar" parent="." instance=ExtResource("18")]
+position = Vector2(916, 328)
+z_index = -8
+
+[node name="CrabappleAltar" parent="." instance=ExtResource("18")]
+position = Vector2(730, 576)
+z_index = -8
+

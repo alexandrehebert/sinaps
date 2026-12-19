@@ -78,6 +78,9 @@ msgstr "长度"
 msgid "BEST"
 msgstr "最高纪录"
 
+msgid "Speed"
+msgstr "速度"
+
 msgid "SPEED"
 msgstr "速度"
 
@@ -92,6 +95,9 @@ msgstr "已通过 %d / %d 关"
 
 msgid "Back"
 msgstr "返回"
+
+msgid "Settings"
+msgstr "设置"
 
 msgid "Paused"
 msgstr "已暂停"
@@ -290,3 +296,81 @@ msgstr "石头推不动了。"
 
 msgid "The patrol caught you."
 msgstr "你被巡逻兵抓住了。"
+
+msgid "Camera"
+msgstr "镜头"
+
+msgid "Full map"
+msgstr "完整地图"
+
+msgid "Follow snake"
+msgstr "跟随蛇"
+
+msgid "Origins"
+msgstr "起源"
+
+msgid "Forest"
+msgstr "森林"
+
+msgid "Finish %s to unlock"
+msgstr "完成“%s”后解锁"
+
+msgid "%s unlocked"
+msgstr "已解锁“%s”"
+
+msgid "Clearing"
+msgstr "林间空地"
+
+msgid "Hollow"
+msgstr "树洞"
+
+msgid "Canopy"
+msgstr "林冠"
+
+msgid "Roots"
+msgstr "树根"
+
+msgid "Treetops"
+msgstr "树梢"
+
+msgid "Heartwood"
+msgstr "树心"
+
+msgid "Find both keys."
+msgstr "找到两把钥匙。"
+
+msgid "Power the gate and collect the key."
+msgstr "给大门通电并拿到钥匙。"
+
+msgid "Circuit"
+msgstr "电路"
+
+msgid "Pulse"
+msgstr "脉冲"
+
+msgid "Relay"
+msgstr "继电器"
+
+msgid "Capacitor"
+msgstr "电容器"
+
+msgid "Parallel"
+msgstr "并联"
+
+msgid "Loopback"
+msgstr "回路"
+
+msgid "Overdrive"
+msgstr "超载"
+
+msgid "Collect three charges and power the gate."
+msgstr "收集三个电荷并给大门通电。"
+
+msgid "Leave a stone on each plate."
+msgstr "在每块压板上各放一块石头。"
+
+msgid "Collect charges to grow"
+msgstr "收集电荷来成长"
+
+msgid "Charges left  %d"
+msgstr "剩余电荷  %d"

@@ -1,0 +1,412 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://textures/south-bough-shade.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/near-maple-copper-rib-shade.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/near-plum-west-shade.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/low-maple-foot-shade.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/east-red-foot-shade.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/south-red-west-shade.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/south-red-fork-shade.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/south-amber-west-shade.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/south-copper-high-shade.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/south-copper-fork-shade.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/south-red-east-shade.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/south-plum-tip-shade.png" id="12"]
+[ext_resource type="Texture2D" path="res://textures/south-red-terminal-shade.png" id="13"]
+[ext_resource type="Texture2D" path="res://textures/southeast-block-shade.png" id="14"]
+[ext_resource type="Texture2D" path="res://textures/southwest-fan-shade.png" id="15"]
+[ext_resource type="Texture2D" path="res://textures/southeast-fan-shade.png" id="16"]
+[ext_resource type="Texture2D" path="res://textures/corner-grass-shade.png" id="17"]
+[ext_resource type="Texture2D" path="res://textures/near-maple-copper-rib-contact.png" id="18"]
+[ext_resource type="Texture2D" path="res://textures/low-maple-foot-contact.png" id="19"]
+[ext_resource type="Texture2D" path="res://textures/southeast-block-contact.png" id="20"]
+[ext_resource type="Texture2D" path="res://textures/southwest-fan-contact.png" id="21"]
+[ext_resource type="Texture2D" path="res://textures/southeast-fan-contact.png" id="22"]
+[ext_resource type="Texture2D" path="res://textures/corner-grass-contact.png" id="23"]
+[ext_resource type="Texture2D" path="res://textures/near-plum-west.png" id="24"]
+[ext_resource type="Texture2D" path="res://textures/low-maple-foot.png" id="25"]
+[ext_resource type="Texture2D" path="res://textures/near-maple-copper-rib.png" id="26"]
+[ext_resource type="Texture2D" path="res://textures/red-west-bottom.png" id="27"]
+[ext_resource type="Texture2D" path="res://textures/east-red-foot.png" id="28"]
+[ext_resource type="Texture2D" path="res://textures/south-red-west.png" id="29"]
+[ext_resource type="Texture2D" path="res://textures/south-red-fork.png" id="30"]
+[ext_resource type="Texture2D" path="res://textures/south-amber-west.png" id="31"]
+[ext_resource type="Texture2D" path="res://textures/south-copper-high.png" id="32"]
+[ext_resource type="Texture2D" path="res://textures/south-copper-fork.png" id="33"]
+[ext_resource type="Texture2D" path="res://textures/south-red-east.png" id="34"]
+[ext_resource type="Texture2D" path="res://textures/south-plum-tip.png" id="35"]
+[ext_resource type="Texture2D" path="res://textures/south-red-terminal.png" id="36"]
+[ext_resource type="Texture2D" path="res://textures/southeast-block.png" id="37"]
+[ext_resource type="Texture2D" path="res://textures/southwest-fan.png" id="38"]
+[ext_resource type="Texture2D" path="res://textures/southeast-fan.png" id="39"]
+[ext_resource type="Texture2D" path="res://textures/corner-grass.png" id="40"]
+
+[node name="near-verge" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="south-bough-shade" type="Sprite2D" parent="."]
+position = Vector2(274, 837)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, -47)
+z_as_relative = false
+z_index = -400
+metadata/motion_owner = "static"
+
+[node name="near-maple-copper-rib-shade" type="Sprite2D" parent="."]
+position = Vector2(139, 837)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-73, -53)
+z_as_relative = false
+z_index = -391
+metadata/motion_owner = "static"
+
+[node name="near-plum-west-shade" type="Sprite2D" parent="."]
+position = Vector2(71, 881)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-67, -113)
+z_as_relative = false
+z_index = -390
+metadata/motion_owner = "static"
+
+[node name="low-maple-foot-shade" type="Sprite2D" parent="."]
+position = Vector2(107, 812)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-79, -80)
+z_as_relative = false
+z_index = -374
+metadata/motion_owner = "static"
+
+[node name="east-red-foot-shade" type="Sprite2D" parent="."]
+position = Vector2(1342, 816)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-92, -132)
+z_as_relative = false
+z_index = -350
+metadata/motion_owner = "static"
+
+[node name="south-red-west-shade" type="Sprite2D" parent="."]
+position = Vector2(234, 896)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-132, -104)
+z_as_relative = false
+z_index = -349
+metadata/motion_owner = "static"
+
+[node name="south-red-fork-shade" type="Sprite2D" parent="."]
+position = Vector2(410, 866)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-96, -58)
+z_as_relative = false
+z_index = -348
+metadata/motion_owner = "static"
+
+[node name="south-amber-west-shade" type="Sprite2D" parent="."]
+position = Vector2(557, 887)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-93, -83)
+z_as_relative = false
+z_index = -347
+metadata/motion_owner = "static"
+
+[node name="south-copper-high-shade" type="Sprite2D" parent="."]
+position = Vector2(647, 844)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-79, -58)
+z_as_relative = false
+z_index = -346
+metadata/motion_owner = "static"
+
+[node name="south-copper-fork-shade" type="Sprite2D" parent="."]
+position = Vector2(754, 892)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-80, -74)
+z_as_relative = false
+z_index = -345
+metadata/motion_owner = "static"
+
+[node name="south-red-east-shade" type="Sprite2D" parent="."]
+position = Vector2(927, 878)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-93, -60)
+z_as_relative = false
+z_index = -344
+metadata/motion_owner = "static"
+
+[node name="south-plum-tip-shade" type="Sprite2D" parent="."]
+position = Vector2(1070, 900)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-82, -80)
+z_as_relative = false
+z_index = -343
+metadata/motion_owner = "static"
+
+[node name="south-red-terminal-shade" type="Sprite2D" parent="."]
+position = Vector2(1260, 887)
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-104, -89)
+z_as_relative = false
+z_index = -342
+metadata/motion_owner = "static"
+
+[node name="southeast-block-shade" type="Sprite2D" parent="."]
+position = Vector2(1255, 808)
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-53, -66)
+z_as_relative = false
+z_index = -336
+metadata/motion_owner = "static"
+
+[node name="southwest-fan-shade" type="Sprite2D" parent="."]
+position = Vector2(209, 839)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-55, -81)
+z_as_relative = false
+z_index = -331
+metadata/motion_owner = "static"
+
+[node name="southeast-fan-shade" type="Sprite2D" parent="."]
+position = Vector2(1149, 854)
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-55, -84)
+z_as_relative = false
+z_index = -330
+metadata/motion_owner = "static"
+
+[node name="corner-grass-shade" type="Sprite2D" parent="."]
+position = Vector2(37, 886)
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-27, -32)
+z_as_relative = false
+z_index = -329
+metadata/motion_owner = "static"
+
+[node name="near-maple-copper-rib-contact" type="Sprite2D" parent="."]
+position = Vector2(139, 837)
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-31, -9)
+z_as_relative = false
+z_index = -324
+metadata/motion_owner = "static"
+
+[node name="low-maple-foot-contact" type="Sprite2D" parent="."]
+position = Vector2(107, 812)
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-31, -9)
+z_as_relative = false
+z_index = -314
+metadata/motion_owner = "static"
+
+[node name="southeast-block-contact" type="Sprite2D" parent="."]
+position = Vector2(1255, 808)
+texture = ExtResource("20")
+centered = false
+offset = Vector2(-42, -9)
+z_as_relative = false
+z_index = -308
+metadata/motion_owner = "static"
+
+[node name="southwest-fan-contact" type="Sprite2D" parent="."]
+position = Vector2(209, 839)
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-25, -9)
+z_as_relative = false
+z_index = -303
+metadata/motion_owner = "static"
+
+[node name="southeast-fan-contact" type="Sprite2D" parent="."]
+position = Vector2(1149, 854)
+texture = ExtResource("22")
+centered = false
+offset = Vector2(-25, -9)
+z_as_relative = false
+z_index = -302
+metadata/motion_owner = "static"
+
+[node name="corner-grass-contact" type="Sprite2D" parent="."]
+position = Vector2(37, 886)
+texture = ExtResource("23")
+centered = false
+offset = Vector2(-25, -9)
+z_as_relative = false
+z_index = -301
+metadata/motion_owner = "static"
+
+[node name="near-plum-west" type="Sprite2D" parent="."]
+position = Vector2(71, 881)
+texture = ExtResource("24")
+centered = false
+offset = Vector2(-71, -107)
+z_as_relative = false
+z_index = -295
+metadata/motion_owner = "wind optional"
+
+[node name="low-maple-foot" type="Sprite2D" parent="."]
+position = Vector2(107, 812)
+texture = ExtResource("25")
+centered = false
+offset = Vector2(-79, -83)
+z_as_relative = false
+z_index = -267
+metadata/motion_owner = "static"
+
+[node name="near-maple-copper-rib-seat" type="Marker2D" parent="low-maple-foot"]
+position = Vector2(32, 25)
+
+[node name="near-maple-copper-rib" type="Sprite2D" parent="low-maple-foot/near-maple-copper-rib-seat"]
+position = Vector2(0, 0)
+texture = ExtResource("26")
+centered = false
+offset = Vector2(-72, -56)
+z_as_relative = false
+z_index = -296
+metadata/motion_owner = "static"
+
+[node name="red-west-bottom-seat" type="Marker2D" parent="low-maple-foot"]
+position = Vector2(7, -56)
+
+[node name="red-west-bottom" type="Sprite2D" parent="low-maple-foot/red-west-bottom-seat"]
+position = Vector2(0, 0)
+texture = ExtResource("27")
+centered = false
+offset = Vector2(-114, -120)
+z_as_relative = false
+z_index = -253
+metadata/motion_owner = "wind optional"
+
+[node name="east-red-foot" type="Sprite2D" parent="."]
+position = Vector2(1342, 816)
+texture = ExtResource("28")
+centered = false
+offset = Vector2(-84, -125)
+z_as_relative = false
+z_index = -241
+metadata/motion_owner = "wind optional"
+
+[node name="south-red-west" type="Sprite2D" parent="."]
+position = Vector2(234, 896)
+texture = ExtResource("29")
+centered = false
+offset = Vector2(-124, -100)
+z_as_relative = false
+z_index = -240
+metadata/motion_owner = "wind optional"
+
+[node name="south-red-fork" type="Sprite2D" parent="."]
+position = Vector2(410, 866)
+texture = ExtResource("30")
+centered = false
+offset = Vector2(-87, -52)
+z_as_relative = false
+z_index = -239
+metadata/motion_owner = "wind optional"
+
+[node name="south-amber-west" type="Sprite2D" parent="."]
+position = Vector2(557, 887)
+texture = ExtResource("31")
+centered = false
+offset = Vector2(-85, -77)
+z_as_relative = false
+z_index = -238
+metadata/motion_owner = "wind optional"
+
+[node name="south-copper-high" type="Sprite2D" parent="."]
+position = Vector2(647, 844)
+texture = ExtResource("32")
+centered = false
+offset = Vector2(-71, -52)
+z_as_relative = false
+z_index = -237
+metadata/motion_owner = "wind optional"
+
+[node name="south-copper-fork" type="Sprite2D" parent="."]
+position = Vector2(754, 892)
+texture = ExtResource("33")
+centered = false
+offset = Vector2(-71, -68)
+z_as_relative = false
+z_index = -236
+metadata/motion_owner = "wind optional"
+
+[node name="south-red-east" type="Sprite2D" parent="."]
+position = Vector2(927, 878)
+texture = ExtResource("34")
+centered = false
+offset = Vector2(-103, -54)
+z_as_relative = false
+z_index = -235
+metadata/motion_owner = "wind optional"
+
+[node name="south-plum-tip" type="Sprite2D" parent="."]
+position = Vector2(1070, 900)
+texture = ExtResource("35")
+centered = false
+offset = Vector2(-74, -74)
+z_as_relative = false
+z_index = -234
+metadata/motion_owner = "wind optional"
+
+[node name="south-red-terminal" type="Sprite2D" parent="."]
+position = Vector2(1260, 887)
+texture = ExtResource("36")
+centered = false
+offset = Vector2(-95, -83)
+z_as_relative = false
+z_index = -233
+metadata/motion_owner = "wind optional"
+
+[node name="southeast-block" type="Sprite2D" parent="."]
+position = Vector2(1255, 808)
+texture = ExtResource("37")
+centered = false
+offset = Vector2(-55, -68)
+z_as_relative = false
+z_index = -227
+metadata/motion_owner = "static"
+
+[node name="southwest-fan" type="Sprite2D" parent="."]
+position = Vector2(209, 839)
+texture = ExtResource("38")
+centered = false
+offset = Vector2(-61, -85)
+z_as_relative = false
+z_index = -222
+metadata/motion_owner = "wind optional"
+
+[node name="southeast-fan" type="Sprite2D" parent="."]
+position = Vector2(1149, 854)
+texture = ExtResource("39")
+centered = false
+offset = Vector2(-63, -88)
+z_as_relative = false
+z_index = -221
+metadata/motion_owner = "wind optional"
+
+[node name="corner-grass" type="Sprite2D" parent="."]
+position = Vector2(37, 886)
+texture = ExtResource("40")
+centered = false
+offset = Vector2(-28, -36)
+z_as_relative = false
+z_index = -220
+metadata/motion_owner = "wind optional"

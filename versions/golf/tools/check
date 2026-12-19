@@ -12,6 +12,7 @@ check() {
   grep -vE '(^\[|^\x1B)' "$log" || :
 }
 python3 tools/catalogs.py
+python3 art/compose.py --check
 check --import
 for name in rules session keyboard classic campaign flow collisions framing draw; do
   check --script "res://tests/$name.gd"

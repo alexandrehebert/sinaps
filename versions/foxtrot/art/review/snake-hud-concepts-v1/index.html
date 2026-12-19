@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Snake · HUD concepts</title>
+<style>body{background:#0a1220;color:#edf7ff;font:16px system-ui;text-align:center;margin:1rem}nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:1rem auto}button{color:inherit;background:#19273a;border:0;border-radius:6px;padding:10px;cursor:pointer;font:inherit}button[aria-pressed=true]{background:#8df0cf;color:#091727}img{max-width:100%;max-height:76vh}p{color:#acc3d9}</style>
+<nav></nav><a><img alt="Snake gameplay concept"></a><p>Use 1–5 or the arrow keys to compare. Select the image to open the original PNG.</p>
+<script>
+const files=["01-river-jade","02-moon-glass","03-copper-orchard","04-sun-dial","05-ember-arcade"], names=['River Jade','Moon Glass','Copper Orchard','Sun Dial','Ember Arcade'];
+let current=0;
+const buttons=names.map((name,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' · '+name;b.onclick=()=>show(i);document.querySelector('nav').append(b);return b});
+function show(i){current=(i+5)%5;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',current===j));document.querySelector('img').src=document.querySelector('a').href=files[current]+'.png'}
+onkeydown=e=>{if(/^[1-5]$/.test(e.key))show(Number(e.key)-1);if(e.key==='ArrowLeft')show(current-1);if(e.key==='ArrowRight')show(current+1)};show(0)
+</script></html>

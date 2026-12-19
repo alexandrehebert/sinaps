@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://textures/slant-light.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/clay-glint.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/low-light.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/clay-shelf-west.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/clay-shelf-mid.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/clay-shelf-east.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/clay-fleck-pair.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/clay-fleck-west.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/clay-fleck-east.png" id="9"]
+
+[node name="clearing-light" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="slant-light" type="Sprite2D" parent="."]
+position = Vector2(373, 174)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(2, 1)
+z_as_relative = false
+z_index = -287
+metadata/motion_owner = "static"
+
+[node name="clay-glint" type="Sprite2D" parent="."]
+position = Vector2(284, 187)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(2, -3)
+z_as_relative = false
+z_index = -286
+metadata/motion_owner = "static"
+
+[node name="low-light" type="Sprite2D" parent="."]
+position = Vector2(223, 218)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, -6)
+z_as_relative = false
+z_index = -285
+metadata/motion_owner = "static"
+
+[node name="clay-shelf-west" type="Sprite2D" parent="."]
+position = Vector2(207, 274)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-9, 1)
+z_as_relative = false
+z_index = -284
+metadata/motion_owner = "static"
+
+[node name="clay-shelf-mid" type="Sprite2D" parent="."]
+position = Vector2(499, 408)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(9, -6)
+z_as_relative = false
+z_index = -283
+metadata/motion_owner = "static"
+
+[node name="clay-shelf-east" type="Sprite2D" parent="."]
+position = Vector2(823, 713)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-75, -72)
+z_as_relative = false
+z_index = -282
+metadata/motion_owner = "static"
+
+[node name="clay-fleck-pair" type="Sprite2D" parent="."]
+position = Vector2(738, 273)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(0, -1)
+z_as_relative = false
+z_index = -281
+metadata/motion_owner = "static"
+
+[node name="clay-fleck-west" type="Sprite2D" parent="."]
+position = Vector2(291, 499)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(0, 1)
+z_as_relative = false
+z_index = -280
+metadata/motion_owner = "static"
+
+[node name="clay-fleck-east" type="Sprite2D" parent="."]
+position = Vector2(1108, 402)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(0, 0)
+z_as_relative = false
+z_index = -279
+metadata/motion_owner = "static"

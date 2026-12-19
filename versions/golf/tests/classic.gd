@@ -12,7 +12,24 @@ func check(ok: bool, label: String) -> void:
 func arena(rows: Array, value := 17) -> Dictionary:
 	return {"classic":true, "seed":value, "rows":rows, "dir":Vector2i.RIGHT}
 
+func check_speeds() -> void:
+	var initial := {"default":1.0, "forest":1.15, "circuit":1.30}
+	for biome in initial:
+		var base: float = initial[biome]
+		var trial := Session.new(arena(["ooHf...."]))
+		trial.classic_biome = biome
+		check(is_equal_approx(trial.pace(),base),biome+" initial speed")
+		trial.steer(Vector2i.RIGHT)
+		trial.advance(.01)
+		var start := trial.fraction()
+		trial.advance(.05)
+		check(is_equal_approx(trial.fraction()-start,.05*(base+.02)/Session.PERIOD),biome+" clock")
+		var capped := Session.new(arena(["o".repeat(39)+"Hf"]))
+		capped.classic_biome = biome
+		check(is_equal_approx(capped.pace(),base+.60),biome+" speed cap")
+
 func _initialize() -> void:
+	check_speeds()
 	for row in ["ooH.", "ooHff", "ooHfE", "ooH#f"]:
 		check(not World.validate(arena([row])).is_empty(), "invalid arena " + row)
 	var campaign := Session.new({"rows":["ooooHfE"],"dir":Vector2i.RIGHT})

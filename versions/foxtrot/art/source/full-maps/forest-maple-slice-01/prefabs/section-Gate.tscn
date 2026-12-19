@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/crossbar.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/west-door.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/east-door.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/arch.tscn" id="4"]
+
+[node name="Gate" type="Node2D"]
+texture_filter = 1
+
+[node name="crossbar-11" parent="." instance=ExtResource("1")]
+position = Vector2(670, 22)
+z_index = -16
+
+[node name="crossbar-12" parent="." instance=ExtResource("1")]
+position = Vector2(784, 22)
+z_index = -16
+scale = Vector2(-1,1)
+
+[node name="west-door-13" parent="." instance=ExtResource("2")]
+position = Vector2(730, 179)
+z_index = -14
+
+[node name="east-door-14" parent="." instance=ExtResource("3")]
+position = Vector2(730, 179)
+z_index = -14
+
+[node name="arch-15" parent="." instance=ExtResource("4")]
+position = Vector2(730, 179)
+z_index = -12
+

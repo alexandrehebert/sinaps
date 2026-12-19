@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/chasm-shelf.png" id="1"]
+[ext_resource type="Texture2D" path="res://sprites/chasm-spur.png" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/chasm-fill.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/split-stone.png" id="4"]
+[ext_resource type="Texture2D" path="res://sprites/grass-tussock.png" id="5"]
+
+[node name="ravine-ledge" type="Node2D"]
+texture_filter = 1
+
+[node name="chasm-shelf_0" parent="." type="Sprite2D"]
+position = Vector2(0, 0)
+z_index = 0
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="chasm-spur_1" parent="." type="Sprite2D"]
+position = Vector2(0, 62)
+z_index = 0
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="chasm-fill_2" parent="." type="Sprite2D"]
+position = Vector2(70, 0)
+z_index = -1
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="chasm-fill_3" parent="." type="Sprite2D"]
+position = Vector2(70, 62)
+z_index = -1
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="split-stone_4" parent="." type="Sprite2D"]
+position = Vector2(-14, 34)
+z_index = 1
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-58, -68)
+metadata/motion_owner = "fixed"
+
+[node name="grass-tussock_5" parent="." type="Sprite2D"]
+position = Vector2(-8, 114)
+z_index = 1
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-24, -38)
+metadata/motion_owner = "tip breeze"
+
+[node name="Extend_6" parent="." type="Marker2D"]
+position = Vector2(0, 124)
+z_index = 0

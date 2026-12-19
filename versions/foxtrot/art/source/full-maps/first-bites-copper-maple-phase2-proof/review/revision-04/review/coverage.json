@@ -1,0 +1,64 @@
+{
+  "native_size": [
+    1460,
+    888
+  ],
+  "source_vs_live": {
+    "pixels": 1296480,
+    "exact": 1209660,
+    "percent": 93.30341,
+    "mismatch": 86820
+  },
+  "source_vs_static_without_actors": {
+    "pixels": 1296480,
+    "exact": 1261383,
+    "percent": 97.2929,
+    "mismatch": 35097
+  },
+  "static_vs_independent_empty_reference": {
+    "pixels": 1296480,
+    "exact": 1296480,
+    "percent": 100.0,
+    "mismatch": 0
+  },
+  "static_vs_painting_outside_intentional_actor_and_food_changes": {
+    "pixels": 1261383,
+    "exact": 1261383,
+    "percent": 100.0,
+    "mismatch": 0
+  },
+  "intended_static_changed_pixels": 35097,
+  "worst_static_channel_delta": 0,
+  "regions": {
+    "gate-tree": {
+      "pixels": 177800,
+      "exact": 177800,
+      "percent": 100.0,
+      "mismatch": 0
+    },
+    "west-bank": {
+      "pixels": 191235,
+      "exact": 191235,
+      "percent": 100.0,
+      "mismatch": 0
+    },
+    "east-bank": {
+      "pixels": 192000,
+      "exact": 192000,
+      "percent": 100.0,
+      "mismatch": 0
+    },
+    "foreground": {
+      "pixels": 97820,
+      "exact": 97820,
+      "percent": 100.0,
+      "mismatch": 0
+    },
+    "board": {
+      "pixels": 415975,
+      "exact": 415975,
+      "percent": 100.0,
+      "mismatch": 0
+    }
+  }
+}

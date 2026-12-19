@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/stream-spur.png" id="1"]
+[ext_resource type="Texture2D" path="res://sprites/stream-bend.png" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/stream-fill.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/water-glint.png" id="4"]
+[ext_resource type="Texture2D" path="res://sprites/reed-tuft.png" id="5"]
+[ext_resource type="Texture2D" path="res://sprites/flat-skerry.png" id="6"]
+
+[node name="river-spur" type="Node2D"]
+texture_filter = 1
+
+[node name="stream-spur_0" parent="." type="Sprite2D"]
+position = Vector2(0, 0)
+z_index = 0
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="stream-bend_1" parent="." type="Sprite2D"]
+position = Vector2(0, 62)
+z_index = 0
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="stream-fill_2" parent="." type="Sprite2D"]
+position = Vector2(70, 0)
+z_index = -1
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="stream-fill_3" parent="." type="Sprite2D"]
+position = Vector2(70, 62)
+z_index = -1
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="water-glint_4" parent="." type="Sprite2D"]
+position = Vector2(76, 68)
+z_index = 2
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-28, -8)
+metadata/motion_owner = "water drift"
+
+[node name="reed-tuft_5" parent="." type="Sprite2D"]
+position = Vector2(4, 56)
+z_index = 1
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-14, -58)
+metadata/motion_owner = "tip breeze"
+
+[node name="flat-skerry_6" parent="." type="Sprite2D"]
+position = Vector2(4, 116)
+z_index = 1
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-50, -32)
+metadata/motion_owner = "fixed"
+
+[node name="Extend_7" parent="." type="Marker2D"]
+position = Vector2(0, 124)
+z_index = 0

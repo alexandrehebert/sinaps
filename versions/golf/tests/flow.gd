@@ -89,6 +89,16 @@ func check_modes() -> void:
 	var w = game.session.world
 	check(w.body.size() == 4 and game.profile.values.best_length == 4,"new Classic best")
 	check(game.board.fruit_marks.keys() == w.food.keys(),"respawned fruit artwork")
+	game.action("pause")
+	check(not game.profile.values.classic_follow,"Classic defaults to full map")
+	game.refresh()
+	var fit: float = game.board.scale.x
+	game.action("classic_follow")
+	game.refresh()
+	check(game.board.scale.x > fit and game.session.paused, "Classic camera while paused")
+	game.action("classic_follow")
+	game.refresh()
+	check(game.board.scale.x == fit and game.session.world == w, "Classic overview preserves run")
 	game.action("modes")
 	game._process(.1)
 	game.action("classic")
@@ -116,9 +126,89 @@ func check_modes() -> void:
 	check(not game.session.world.classic and game.index == 6,"restore campaign level")
 	check(game.profile.values.complete == cleared,"separate campaign progression")
 
+func solve_current() -> void:
+	game.session.playback = game.levels[game.index].solution
+	for tick in game.session.playback.length():
+		game.session.step()
+		game.after_step()
+
+func check_campaign_order() -> void:
+	game.developer = false
+	game.action("home")
+	game.profile.values.complete = ["obsolete"]
+	game.profile.values.positions = {}
+	# A player can choose the final puzzle first. Its exit alone cannot unlock Forest.
+	game.load_level(game.levels.size()-1)
+	solve_current()
+	check(not game.finished and not game.unlocked("forest"),"last level alone is insufficient")
+	game.action("continue")
+	check(game.index == 0,"continue wraps to first unfinished puzzle")
+	for level in game.levels.slice(1,game.levels.size()-1):
+		game.profile.values.complete.append(level.title)
+	solve_current()
+	check(game.finished and game.unlocked("forest") and not game.unlocked("circuit"),"out-of-order final clear")
+	game.action("continue")
+	for i in game.levels.size():
+		check(game.index == i and game.campaign == "forest","forest order")
+		solve_current()
+		check(game.session.world.status == "won","forest solution")
+		game.action("continue")
+	check(game.campaign == "circuit" and game.cleared("forest") == game.campaigns["forest"].size(),"forest unlocks Circuit")
+	for i in game.levels.size():
+		check(game.index == i and game.board.biome_id == "circuit","Circuit order")
+		solve_current()
+		check(game.session.world.status == "won","Circuit solution")
+		game.action("continue")
+	check(game.at_home and game.preview.is_empty() and game.cleared("circuit") == game.campaigns["circuit"].size(),"Circuit complete returns home")
+	game.action("classic")
+	check(is_equal_approx(game.session.pace(),1.30),"Circuit Classic speed")
+	check(game.board.biome_id == "circuit" and game.board.biome.snake == game.board.Snake.MINT,"Circuit Classic")
+	game.action("home")
+	game.action("biome/forest")
+
+func check_classic_biome() -> void:
+	game.action("classic")
+	check(is_equal_approx(game.session.pace(),1.15),"Forest Classic speed")
+	check(game.board.biome_id == "forest" and game.hud.ink == game.board.biome.background,"Forest Classic palette")
+	press(KEY_RIGHT)
+	for frame in 11:
+		game._process(.09)
+		if game.session.world.body.size() > 3:
+			break
+	var run = game.session
+	var body: Array = run.world.body.duplicate()
+	var food: Dictionary = run.world.food.duplicate()
+	var best: int = game.profile.values.best_length
+	var tick: int = run.world.tick
+	var fraction: float = run.fraction()
+	check(body.size() == 4 and game.board.fruit_marks.values()[0] in game.board.biome.fruits,"Forest berry respawn")
+	game.action("home")
+	check(game.preview.is_empty(),"Classic alone leaves Home neutral")
+	press(KEY_RIGHT)
+	check(game.select_classic and game.preview == "default","biome selection keeps Classic focused")
+	press(KEY_ENTER)
+	check(is_equal_approx(run.pace(),1.02) and is_equal_approx(run.fraction(),fraction),"retime without jumping")
+	check(game.session == run and not run.paused and run.world.tick == tick,"resume the same Classic run")
+	check(body == run.world.body and food == run.world.food and best == game.profile.values.best_length,"retain Classic state")
+	check(game.board.biome_id == "default" and game.board.fruit_marks.values()[0] in game.board.biome.fruits,"restore Classic fruit")
+	game.action("home")
+	press(KEY_RIGHT)
+	press(KEY_RIGHT)
+	press(KEY_ENTER)
+	check(is_equal_approx(run.pace(),1.17),"Forest restores current growth bonus")
+	check(game.board.biome_id == "forest" and game.session == run,"restore Forest Classic")
+	game.action("retry")
+	check(game.board.biome_id == "forest" and game.session != run,"keep biome on retry")
+	game.action("modes")
+	game.action("campaign")
+	check(game.campaign == "forest" and game.index == game.levels.size()-1,"Classic preserves campaign position")
+
 func run():
 	game = Game.instantiate()
 	game.testing = true
+	game.profile.values.active_campaign = ""
+	game.profile.values.complete = []
+	game.profile.values.positions = {"default": 0}
 	root.add_child(game)
 	game.set_process(false)
 	game.profile.values.motion = true
@@ -127,14 +217,61 @@ func run():
 	press(KEY_ESCAPE)
 	press(KEY_R)
 	check(game.menu == "home" and not game.session,"no accidental launch")
+	game.select_classic = true
+	await process_frame
+	finger(1,game.hud.hits.settings.get_center()*game.hud.scale)
+	await process_frame
+	check(game.menu == "settings" and not game.session,"settings before play")
+	check(not game.hud.hits.has("retry") and game.hud.hits.has("classic_follow"),"preferences only")
+	var camera: Rect2 = game.hud.hits.classic_follow
+	check(camera.size == game.hud.hits.language.size,"camera uses a full settings row")
+	finger(1,camera.get_center()*game.hud.scale)
+	check(game.profile.values.classic_follow and game.menu == "settings","follow from Home")
+	finger(1,camera.get_center()*game.hud.scale)
+	check(not game.profile.values.classic_follow,"restore full map from Home")
+	finger(1,game.hud.hits.motion.get_center()*game.hud.scale)
+	check(not game.profile.values.motion,"change preference on Home")
+	game.action("motion")
+	press(KEY_L)
+	press(KEY_ENTER)
+	check(game.menu == "settings","language selection returns to settings")
+	await process_frame
+	finger(1,game.hud.hits.home.get_center()*game.hud.scale)
+	check(game.menu == "home" and game.select_classic and not game.session,"Back preserves mode")
 	game.select_classic = false
+	await process_frame
+	check(game.preview.is_empty() and game.hud.sky.visible,"fresh Home has no biome")
+	var landing = game.hud.landing
+	check(landing.biome_page(350,108,3,-1) == Vector2i(0,3),"three tabs fit on phone")
+	check(landing.biome_page(350,108,9,8) == Vector2i(8,2),"last partial biome page")
+	check(landing.biome_page(420,108,4,2) == Vector2i(2,2),"four biomes page on desktop")
+	check(landing.biome_page(324,126,3,1) == Vector2i(1,1),"long translated biome names")
+	press(KEY_RIGHT)
+	check(game.preview == "default","first arrow previews Origins")
+	press(KEY_RIGHT)
+	check(game.preview == "forest" and not game.unlocked("forest"),"locked preview")
+	press(KEY_ENTER)
+	check(game.at_home and not game.session,"locked Enter blocked")
+	game.action("classic")
+	check(game.at_home and not game.session and game.profile.values.active_campaign.is_empty(),"locked Classic preview is temporary")
+	press(KEY_ESCAPE)
+	check(game.preview.is_empty(),"cancel restores neutral Home")
 	press(KEY_ENTER)
 	check(not game.at_home and not game.session.started,"wait for input after selection")
 	var original = game.session
 	press(KEY_P)
-	game.action("home")
+	await process_frame
+	var home: Rect2 = game.hud.hits.home
+	var retry: Rect2 = game.hud.hits.retry
+	check(home.position.y == retry.position.y and home.end.x < retry.position.x,"Home left of Restart")
+	finger(1,home.get_center()*game.hud.scale)
 	game._process(.1)
+	check(game.preview == "default" and game.profile.values.active_campaign == "default","first puzzle persists before a clear")
 	check(game.at_home and original.paused,"home pauses active map")
+	press(KEY_P)
+	check(game.menu == "settings" and original.paused,"settings keep attempt paused")
+	press(KEY_ESCAPE)
+	check(game.menu == "home" and original.paused,"leave settings without resuming")
 	game.action("campaign")
 	check(game.session == original and not original.paused,"resume from home")
 	check_languages()
@@ -247,7 +384,28 @@ func run():
 			game.action("close")
 			check(game.menu.is_empty() and game.session.world.status=="won","back to win overlay")
 			check(game.session.world.tick == arrival_tick,"no extra winning tick")
-			press(KEY_ENTER)
+			if game.finished:
+				check(game.unlocked("forest"),"all clears unlock Forest")
+				press(KEY_ENTER)
+				check(game.campaign == "forest" and game.index == 0 and game.cleared("forest") == 0,"start next campaign")
+				check(game.board.biome.snake != game.board.Snake.MINT,"gold forest snake")
+				game.load_level(3)
+				game.action("home")
+				await process_frame
+				var tab: Rect2 = game.hud.hits["biome/default"]
+				finger(7,tab.get_center()*game.hud.scale)
+				game.action("campaign")
+				check(game.index == game.levels.size()-1 and game.campaign == "default","restore Origins position")
+				game.action("home")
+				check(game.preview == "forest","unfinished campaign survives Origins replay")
+				press(KEY_ENTER)
+				check(game.index == 3 and game.campaign == "forest","restore Forest position")
+				game.action("home")
+				press(KEY_LEFT)
+				press(KEY_ENTER)
+				game.load_level(0)
+			else:
+				press(KEY_ENTER)
 		check(game.index==0,"campaign wrap")
 		if motion:
 			baseline = trace
@@ -259,7 +417,9 @@ func run():
 		game._process(.095)
 	check(game.session.world.status=="won" and game.session.modified,"developer replay")
 	check(game.board.t == 1.0,"replay finishes the exit glide")
-	print("Player scene — %d levels twice, %d ticks per run, %d errors" % [game.levels.size(),baseline.size(),failures])
+	check_campaign_order()
+	check_classic_biome()
+	print("Player scene — Origins twice, %d ticks per run, Forest and unlocks, %d errors" % [baseline.size(),failures])
 	check(game.cues.clips.has("spikes") and not game.cues.clips.has("warning"), "only spike activation sounds")
 	for cue in game.cues.NOTES:
 		check(game.cues.clips[cue].get_length()>0, "audio "+cue)

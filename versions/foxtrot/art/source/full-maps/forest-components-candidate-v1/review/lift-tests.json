@@ -1,0 +1,2486 @@
+[
+  {
+    "part": "south-bough-shade",
+    "subtree": 1,
+    "changed": 293,
+    "opaque": true,
+    "extent": [
+      274,
+      790,
+      1046,
+      888
+    ]
+  },
+  {
+    "part": "near-maple-copper-rib-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      66,
+      784,
+      186,
+      870
+    ]
+  },
+  {
+    "part": "near-plum-west-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      4,
+      768,
+      176,
+      888
+    ]
+  },
+  {
+    "part": "low-maple-foot-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      28,
+      732,
+      186,
+      870
+    ]
+  },
+  {
+    "part": "east-red-foot-shade",
+    "subtree": 1,
+    "changed": 1421,
+    "opaque": true,
+    "extent": [
+      1250,
+      684,
+      1460,
+      888
+    ]
+  },
+  {
+    "part": "south-red-west-shade",
+    "subtree": 1,
+    "changed": 1523,
+    "opaque": true,
+    "extent": [
+      102,
+      792,
+      346,
+      888
+    ]
+  },
+  {
+    "part": "south-red-fork-shade",
+    "subtree": 1,
+    "changed": 1865,
+    "opaque": true,
+    "extent": [
+      314,
+      808,
+      500,
+      888
+    ]
+  },
+  {
+    "part": "south-amber-west-shade",
+    "subtree": 1,
+    "changed": 957,
+    "opaque": true,
+    "extent": [
+      464,
+      804,
+      660,
+      888
+    ]
+  },
+  {
+    "part": "south-copper-high-shade",
+    "subtree": 1,
+    "changed": 1718,
+    "opaque": true,
+    "extent": [
+      568,
+      786,
+      738,
+      888
+    ]
+  },
+  {
+    "part": "south-copper-fork-shade",
+    "subtree": 1,
+    "changed": 1542,
+    "opaque": true,
+    "extent": [
+      674,
+      818,
+      858,
+      888
+    ]
+  },
+  {
+    "part": "south-red-east-shade",
+    "subtree": 1,
+    "changed": 1675,
+    "opaque": true,
+    "extent": [
+      834,
+      818,
+      1020,
+      888
+    ]
+  },
+  {
+    "part": "south-plum-tip-shade",
+    "subtree": 1,
+    "changed": 1503,
+    "opaque": true,
+    "extent": [
+      988,
+      820,
+      1182,
+      888
+    ]
+  },
+  {
+    "part": "south-red-terminal-shade",
+    "subtree": 1,
+    "changed": 512,
+    "opaque": true,
+    "extent": [
+      1156,
+      798,
+      1386,
+      888
+    ]
+  },
+  {
+    "part": "southeast-block-shade",
+    "subtree": 1,
+    "changed": 235,
+    "opaque": true,
+    "extent": [
+      1202,
+      742,
+      1312,
+      830
+    ]
+  },
+  {
+    "part": "southwest-fan-shade",
+    "subtree": 1,
+    "changed": 753,
+    "opaque": true,
+    "extent": [
+      154,
+      758,
+      272,
+      846
+    ]
+  },
+  {
+    "part": "southeast-fan-shade",
+    "subtree": 1,
+    "changed": 877,
+    "opaque": true,
+    "extent": [
+      1094,
+      770,
+      1201,
+      868
+    ]
+  },
+  {
+    "part": "corner-grass-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      10,
+      854,
+      84,
+      888
+    ]
+  },
+  {
+    "part": "near-maple-copper-rib-contact",
+    "subtree": 1,
+    "changed": 7,
+    "opaque": true,
+    "extent": [
+      108,
+      828,
+      175,
+      849
+    ]
+  },
+  {
+    "part": "low-maple-foot-contact",
+    "subtree": 1,
+    "changed": 19,
+    "opaque": true,
+    "extent": [
+      76,
+      803,
+      143,
+      824
+    ]
+  },
+  {
+    "part": "southeast-block-contact",
+    "subtree": 1,
+    "changed": 92,
+    "opaque": true,
+    "extent": [
+      1213,
+      799,
+      1302,
+      820
+    ]
+  },
+  {
+    "part": "southwest-fan-contact",
+    "subtree": 1,
+    "changed": 145,
+    "opaque": true,
+    "extent": [
+      184,
+      830,
+      239,
+      851
+    ]
+  },
+  {
+    "part": "southeast-fan-contact",
+    "subtree": 1,
+    "changed": 142,
+    "opaque": true,
+    "extent": [
+      1124,
+      845,
+      1179,
+      866
+    ]
+  },
+  {
+    "part": "corner-grass-contact",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      12,
+      877,
+      67,
+      888
+    ]
+  },
+  {
+    "part": "near-plum-west",
+    "subtree": 1,
+    "changed": 6575,
+    "opaque": true,
+    "extent": [
+      0,
+      774,
+      160,
+      888
+    ]
+  },
+  {
+    "part": "low-maple-foot",
+    "subtree": 3,
+    "changed": 26425,
+    "opaque": true,
+    "extent": [
+      0,
+      636,
+      235,
+      862
+    ]
+  },
+  {
+    "part": "near-maple-copper-rib",
+    "subtree": 1,
+    "changed": 112,
+    "opaque": true,
+    "extent": [
+      67,
+      781,
+      178,
+      862
+    ]
+  },
+  {
+    "part": "red-west-bottom",
+    "subtree": 1,
+    "changed": 22013,
+    "opaque": true,
+    "extent": [
+      0,
+      636,
+      235,
+      833
+    ]
+  },
+  {
+    "part": "east-red-foot",
+    "subtree": 1,
+    "changed": 21043,
+    "opaque": true,
+    "extent": [
+      1258,
+      691,
+      1460,
+      888
+    ]
+  },
+  {
+    "part": "south-red-west",
+    "subtree": 1,
+    "changed": 10908,
+    "opaque": true,
+    "extent": [
+      110,
+      796,
+      331,
+      888
+    ]
+  },
+  {
+    "part": "south-red-fork",
+    "subtree": 1,
+    "changed": 9408,
+    "opaque": true,
+    "extent": [
+      323,
+      814,
+      484,
+      888
+    ]
+  },
+  {
+    "part": "south-amber-west",
+    "subtree": 1,
+    "changed": 4962,
+    "opaque": true,
+    "extent": [
+      472,
+      810,
+      644,
+      888
+    ]
+  },
+  {
+    "part": "south-copper-high",
+    "subtree": 1,
+    "changed": 10474,
+    "opaque": true,
+    "extent": [
+      576,
+      792,
+      730,
+      888
+    ]
+  },
+  {
+    "part": "south-copper-fork",
+    "subtree": 1,
+    "changed": 6096,
+    "opaque": true,
+    "extent": [
+      683,
+      824,
+      845,
+      888
+    ]
+  },
+  {
+    "part": "south-red-east",
+    "subtree": 1,
+    "changed": 8259,
+    "opaque": true,
+    "extent": [
+      824,
+      824,
+      1004,
+      888
+    ]
+  },
+  {
+    "part": "south-plum-tip",
+    "subtree": 1,
+    "changed": 6807,
+    "opaque": true,
+    "extent": [
+      996,
+      826,
+      1168,
+      888
+    ]
+  },
+  {
+    "part": "south-red-terminal",
+    "subtree": 1,
+    "changed": 10802,
+    "opaque": true,
+    "extent": [
+      1165,
+      804,
+      1371,
+      888
+    ]
+  },
+  {
+    "part": "southeast-block",
+    "subtree": 1,
+    "changed": 6388,
+    "opaque": true,
+    "extent": [
+      1200,
+      740,
+      1307,
+      820
+    ]
+  },
+  {
+    "part": "southwest-fan",
+    "subtree": 1,
+    "changed": 4953,
+    "opaque": true,
+    "extent": [
+      148,
+      754,
+      266,
+      840
+    ]
+  },
+  {
+    "part": "southeast-fan",
+    "subtree": 1,
+    "changed": 4772,
+    "opaque": true,
+    "extent": [
+      1086,
+      766,
+      1196,
+      860
+    ]
+  },
+  {
+    "part": "corner-grass",
+    "subtree": 1,
+    "changed": 1393,
+    "opaque": true,
+    "extent": [
+      9,
+      850,
+      78,
+      888
+    ]
+  },
+  {
+    "part": "east-middle-bank-shade",
+    "subtree": 1,
+    "changed": 564,
+    "opaque": true,
+    "extent": [
+      1205,
+      373,
+      1460,
+      651
+    ]
+  },
+  {
+    "part": "east-underleaf-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      1322,
+      486,
+      1460,
+      612
+    ]
+  },
+  {
+    "part": "east-rim-scarlet-shade",
+    "subtree": 1,
+    "changed": 1642,
+    "opaque": true,
+    "extent": [
+      1232,
+      134,
+      1460,
+      309
+    ]
+  },
+  {
+    "part": "east-rim-tip-shade",
+    "subtree": 1,
+    "changed": 378,
+    "opaque": true,
+    "extent": [
+      1302,
+      260,
+      1460,
+      404
+    ]
+  },
+  {
+    "part": "east-flame-fan-shade",
+    "subtree": 1,
+    "changed": 731,
+    "opaque": true,
+    "extent": [
+      1272,
+      302,
+      1460,
+      492
+    ]
+  },
+  {
+    "part": "east-gold-high-shade",
+    "subtree": 1,
+    "changed": 1138,
+    "opaque": true,
+    "extent": [
+      1246,
+      432,
+      1416,
+      566
+    ]
+  },
+  {
+    "part": "east-gold-low-shade",
+    "subtree": 1,
+    "changed": 1681,
+    "opaque": true,
+    "extent": [
+      1174,
+      508,
+      1404,
+      670
+    ]
+  },
+  {
+    "part": "east-copper-tip-shade",
+    "subtree": 1,
+    "changed": 2,
+    "opaque": true,
+    "extent": [
+      1344,
+      450,
+      1460,
+      618
+    ]
+  },
+  {
+    "part": "east-crimson-low-shade",
+    "subtree": 1,
+    "changed": 2706,
+    "opaque": true,
+    "extent": [
+      1162,
+      616,
+      1330,
+      766
+    ]
+  },
+  {
+    "part": "east-honey-tip-shade",
+    "subtree": 1,
+    "changed": 52,
+    "opaque": true,
+    "extent": [
+      1300,
+      590,
+      1460,
+      788
+    ]
+  },
+  {
+    "part": "east-low-shade",
+    "subtree": 1,
+    "changed": 1111,
+    "opaque": true,
+    "extent": [
+      1196,
+      334,
+      1310,
+      410
+    ]
+  },
+  {
+    "part": "cliff-fan-shade",
+    "subtree": 1,
+    "changed": 216,
+    "opaque": true,
+    "extent": [
+      1270,
+      306,
+      1368,
+      384
+    ]
+  },
+  {
+    "part": "east-low-contact",
+    "subtree": 1,
+    "changed": 34,
+    "opaque": true,
+    "extent": [
+      1206,
+      379,
+      1295,
+      400
+    ]
+  },
+  {
+    "part": "cliff-fan-contact",
+    "subtree": 1,
+    "changed": 54,
+    "opaque": true,
+    "extent": [
+      1286,
+      371,
+      1341,
+      392
+    ]
+  },
+  {
+    "part": "east-underleaf",
+    "subtree": 1,
+    "changed": 1339,
+    "opaque": true,
+    "extent": [
+      1280,
+      492,
+      1460,
+      606
+    ]
+  },
+  {
+    "part": "east-rim-scarlet",
+    "subtree": 1,
+    "changed": 24640,
+    "opaque": true,
+    "extent": [
+      1240,
+      139,
+      1460,
+      289
+    ]
+  },
+  {
+    "part": "east-rim-tip",
+    "subtree": 1,
+    "changed": 10065,
+    "opaque": true,
+    "extent": [
+      1309,
+      266,
+      1460,
+      392
+    ]
+  },
+  {
+    "part": "east-flame-fan",
+    "subtree": 1,
+    "changed": 16427,
+    "opaque": true,
+    "extent": [
+      1280,
+      308,
+      1460,
+      474
+    ]
+  },
+  {
+    "part": "east-gold-high",
+    "subtree": 1,
+    "changed": 8044,
+    "opaque": true,
+    "extent": [
+      1254,
+      438,
+      1400,
+      549
+    ]
+  },
+  {
+    "part": "east-gold-low-rear-bough",
+    "subtree": 1,
+    "changed": 4301,
+    "opaque": true,
+    "extent": [
+      1183,
+      508,
+      1388,
+      652
+    ]
+  },
+  {
+    "part": "east-gold-low",
+    "subtree": 1,
+    "changed": 11023,
+    "opaque": true,
+    "extent": [
+      1188,
+      544,
+      1388,
+      642
+    ]
+  },
+  {
+    "part": "east-copper-tip",
+    "subtree": 1,
+    "changed": 11479,
+    "opaque": true,
+    "extent": [
+      1353,
+      457,
+      1460,
+      630
+    ]
+  },
+  {
+    "part": "east-crimson-low",
+    "subtree": 1,
+    "changed": 11261,
+    "opaque": true,
+    "extent": [
+      1170,
+      622,
+      1314,
+      750
+    ]
+  },
+  {
+    "part": "east-honey-tip",
+    "subtree": 1,
+    "changed": 19264,
+    "opaque": true,
+    "extent": [
+      1308,
+      597,
+      1460,
+      770
+    ]
+  },
+  {
+    "part": "east-low",
+    "subtree": 1,
+    "changed": 5459,
+    "opaque": true,
+    "extent": [
+      1188,
+      318,
+      1303,
+      400
+    ]
+  },
+  {
+    "part": "cliff-fan",
+    "subtree": 1,
+    "changed": 3455,
+    "opaque": true,
+    "extent": [
+      1266,
+      298,
+      1362,
+      376
+    ]
+  },
+  {
+    "part": "west-lower-bank-shade",
+    "subtree": 1,
+    "changed": 83,
+    "opaque": true,
+    "extent": [
+      0,
+      523,
+      204,
+      888
+    ]
+  },
+  {
+    "part": "amber-underleaf-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      4,
+      405,
+      176,
+      542
+    ]
+  },
+  {
+    "part": "bank-upright-shade",
+    "subtree": 1,
+    "changed": 472,
+    "opaque": true,
+    "extent": [
+      86,
+      164,
+      200,
+      384
+    ]
+  },
+  {
+    "part": "bank-sloping-limb-shade",
+    "subtree": 1,
+    "changed": 480,
+    "opaque": true,
+    "extent": [
+      4,
+      476,
+      202,
+      672
+    ]
+  },
+  {
+    "part": "bank-moss-root-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      4,
+      524,
+      96,
+      600
+    ]
+  },
+  {
+    "part": "red-west-low-shade",
+    "subtree": 1,
+    "changed": 3514,
+    "opaque": true,
+    "extent": [
+      40,
+      84,
+      262,
+      308
+    ]
+  },
+  {
+    "part": "west-plum-tip-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      4,
+      176,
+      116,
+      312
+    ]
+  },
+  {
+    "part": "amber-west-upper-shade",
+    "subtree": 1,
+    "changed": 106,
+    "opaque": true,
+    "extent": [
+      4,
+      252,
+      136,
+      390
+    ]
+  },
+  {
+    "part": "amber-west-mid-shade",
+    "subtree": 1,
+    "changed": 66,
+    "opaque": true,
+    "extent": [
+      4,
+      328,
+      164,
+      482
+    ]
+  },
+  {
+    "part": "amber-west-tail-shade",
+    "subtree": 1,
+    "changed": 4018,
+    "opaque": true,
+    "extent": [
+      4,
+      350,
+      244,
+      572
+    ]
+  },
+  {
+    "part": "plum-west-bottom-shade",
+    "subtree": 1,
+    "changed": 1133,
+    "opaque": true,
+    "extent": [
+      4,
+      558,
+      154,
+      738
+    ]
+  },
+  {
+    "part": "red-west-bottom-shade",
+    "subtree": 1,
+    "changed": 2298,
+    "opaque": true,
+    "extent": [
+      4,
+      630,
+      250,
+      850
+    ]
+  },
+  {
+    "part": "west-split-shade",
+    "subtree": 1,
+    "changed": 254,
+    "opaque": true,
+    "extent": [
+      158,
+      354,
+      246,
+      432
+    ]
+  },
+  {
+    "part": "southwest-wedge-shade",
+    "subtree": 1,
+    "changed": 391,
+    "opaque": true,
+    "extent": [
+      154,
+      644,
+      246,
+      718
+    ]
+  },
+  {
+    "part": "west-fan-shade",
+    "subtree": 1,
+    "changed": 632,
+    "opaque": true,
+    "extent": [
+      208,
+      380,
+      294,
+      452
+    ]
+  },
+  {
+    "part": "bank-upright-contact",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      117,
+      345,
+      190,
+      366
+    ]
+  },
+  {
+    "part": "bank-moss-root-contact",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      22,
+      545,
+      89,
+      566
+    ]
+  },
+  {
+    "part": "west-split-contact",
+    "subtree": 1,
+    "changed": 48,
+    "opaque": true,
+    "extent": [
+      157,
+      396,
+      246,
+      417
+    ]
+  },
+  {
+    "part": "southwest-wedge-contact",
+    "subtree": 1,
+    "changed": 283,
+    "opaque": true,
+    "extent": [
+      158,
+      692,
+      247,
+      713
+    ]
+  },
+  {
+    "part": "west-fan-contact",
+    "subtree": 1,
+    "changed": 519,
+    "opaque": true,
+    "extent": [
+      218,
+      431,
+      276,
+      452
+    ]
+  },
+  {
+    "part": "amber-underleaf",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      0,
+      405,
+      162,
+      524
+    ]
+  },
+  {
+    "part": "bank-upright",
+    "subtree": 3,
+    "changed": 28147,
+    "opaque": true,
+    "extent": [
+      47,
+      90,
+      246,
+      372
+    ]
+  },
+  {
+    "part": "red-west-low-rear-bough",
+    "subtree": 1,
+    "changed": 9307,
+    "opaque": true,
+    "extent": [
+      47,
+      90,
+      246,
+      291
+    ]
+  },
+  {
+    "part": "red-west-low",
+    "subtree": 1,
+    "changed": 10771,
+    "opaque": true,
+    "extent": [
+      66,
+      138,
+      246,
+      244
+    ]
+  },
+  {
+    "part": "bank-sloping-limb",
+    "subtree": 3,
+    "changed": 31557,
+    "opaque": true,
+    "extent": [
+      0,
+      356,
+      228,
+      664
+    ]
+  },
+  {
+    "part": "bank-moss-root",
+    "subtree": 1,
+    "changed": 3414,
+    "opaque": true,
+    "extent": [
+      0,
+      522,
+      88,
+      591
+    ]
+  },
+  {
+    "part": "amber-west-tail",
+    "subtree": 1,
+    "changed": 19377,
+    "opaque": true,
+    "extent": [
+      0,
+      356,
+      228,
+      555
+    ]
+  },
+  {
+    "part": "west-plum-tip",
+    "subtree": 1,
+    "changed": 8304,
+    "opaque": true,
+    "extent": [
+      0,
+      182,
+      101,
+      296
+    ]
+  },
+  {
+    "part": "amber-west-upper",
+    "subtree": 1,
+    "changed": 8378,
+    "opaque": true,
+    "extent": [
+      0,
+      259,
+      120,
+      390
+    ]
+  },
+  {
+    "part": "amber-west-mid",
+    "subtree": 1,
+    "changed": 10949,
+    "opaque": true,
+    "extent": [
+      0,
+      334,
+      148,
+      464
+    ]
+  },
+  {
+    "part": "plum-west-bottom",
+    "subtree": 1,
+    "changed": 11582,
+    "opaque": true,
+    "extent": [
+      0,
+      564,
+      138,
+      720
+    ]
+  },
+  {
+    "part": "west-split",
+    "subtree": 1,
+    "changed": 3682,
+    "opaque": true,
+    "extent": [
+      158,
+      340,
+      250,
+      422
+    ]
+  },
+  {
+    "part": "southwest-wedge",
+    "subtree": 1,
+    "changed": 3994,
+    "opaque": true,
+    "extent": [
+      154,
+      634,
+      238,
+      708
+    ]
+  },
+  {
+    "part": "west-fan",
+    "subtree": 1,
+    "changed": 2963,
+    "opaque": true,
+    "extent": [
+      204,
+      375,
+      288,
+      444
+    ]
+  },
+  {
+    "part": "north-threshold-shadow",
+    "subtree": 1,
+    "changed": 761,
+    "opaque": true,
+    "extent": [
+      618,
+      144,
+      832,
+      190
+    ]
+  },
+  {
+    "part": "maple-east-hollow",
+    "subtree": 1,
+    "changed": 2236,
+    "opaque": true,
+    "extent": [
+      986,
+      0,
+      1197,
+      194
+    ]
+  },
+  {
+    "part": "maple-east-root-bed",
+    "subtree": 1,
+    "changed": 2403,
+    "opaque": true,
+    "extent": [
+      781,
+      0,
+      1043,
+      192
+    ]
+  },
+  {
+    "part": "maple-west-root-bed",
+    "subtree": 1,
+    "changed": 1302,
+    "opaque": true,
+    "extent": [
+      414,
+      0,
+      667,
+      195
+    ]
+  },
+  {
+    "part": "maple-west-hollow",
+    "subtree": 1,
+    "changed": 2005,
+    "opaque": true,
+    "extent": [
+      221,
+      0,
+      544,
+      188
+    ]
+  },
+  {
+    "part": "north-bole-spur-shade",
+    "subtree": 1,
+    "changed": 290,
+    "opaque": true,
+    "extent": [
+      322,
+      114,
+      396,
+      188
+    ]
+  },
+  {
+    "part": "maple-buried-rib-shade",
+    "subtree": 1,
+    "changed": 89,
+    "opaque": true,
+    "extent": [
+      328,
+      6,
+      548,
+      184
+    ]
+  },
+  {
+    "part": "north-fan-extended-frond-shade",
+    "subtree": 1,
+    "changed": 189,
+    "opaque": true,
+    "extent": [
+      332,
+      74,
+      394,
+      150
+    ]
+  },
+  {
+    "part": "west-maple-bole-shade",
+    "subtree": 1,
+    "changed": 249,
+    "opaque": true,
+    "extent": [
+      426,
+      6,
+      668,
+      172
+    ]
+  },
+  {
+    "part": "east-maple-bole-shade",
+    "subtree": 1,
+    "changed": 60,
+    "opaque": true,
+    "extent": [
+      796,
+      6,
+      1042,
+      188
+    ]
+  },
+  {
+    "part": "west-reaching-bough-shade",
+    "subtree": 1,
+    "changed": 544,
+    "opaque": true,
+    "extent": [
+      338,
+      6,
+      588,
+      176
+    ]
+  },
+  {
+    "part": "east-reaching-bough-shade",
+    "subtree": 1,
+    "changed": 243,
+    "opaque": true,
+    "extent": [
+      920,
+      6,
+      1076,
+      138
+    ]
+  },
+  {
+    "part": "west-moss-root-shade",
+    "subtree": 1,
+    "changed": 901,
+    "opaque": true,
+    "extent": [
+      464,
+      58,
+      600,
+      186
+    ]
+  },
+  {
+    "part": "west-fork-root-shade",
+    "subtree": 1,
+    "changed": 1311,
+    "opaque": true,
+    "extent": [
+      516,
+      58,
+      658,
+      196
+    ]
+  },
+  {
+    "part": "east-fork-root-shade",
+    "subtree": 1,
+    "changed": 2053,
+    "opaque": true,
+    "extent": [
+      800,
+      72,
+      952,
+      196
+    ]
+  },
+  {
+    "part": "east-moss-root-shade",
+    "subtree": 1,
+    "changed": 783,
+    "opaque": true,
+    "extent": [
+      870,
+      46,
+      1028,
+      156
+    ]
+  },
+  {
+    "part": "upper-west-plum-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      4,
+      6,
+      178,
+      122
+    ]
+  },
+  {
+    "part": "upper-west-copper-shade",
+    "subtree": 1,
+    "changed": 1231,
+    "opaque": true,
+    "extent": [
+      10,
+      6,
+      318,
+      120
+    ]
+  },
+  {
+    "part": "maple-west-fan-shade",
+    "subtree": 1,
+    "changed": 2736,
+    "opaque": true,
+    "extent": [
+      274,
+      6,
+      530,
+      90
+    ]
+  },
+  {
+    "part": "maple-east-fan-shade",
+    "subtree": 1,
+    "changed": 1663,
+    "opaque": true,
+    "extent": [
+      980,
+      6,
+      1238,
+      126
+    ]
+  },
+  {
+    "part": "upper-east-copper-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      1204,
+      6,
+      1460,
+      108
+    ]
+  },
+  {
+    "part": "red-west-high-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      4,
+      86,
+      186,
+      214
+    ]
+  },
+  {
+    "part": "east-rim-red-shade",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      1340,
+      22,
+      1460,
+      166
+    ]
+  },
+  {
+    "part": "east-honey-bough-shade",
+    "subtree": 1,
+    "changed": 3119,
+    "opaque": true,
+    "extent": [
+      1150,
+      28,
+      1416,
+      258
+    ]
+  },
+  {
+    "part": "moss-round-shade",
+    "subtree": 1,
+    "changed": 522,
+    "opaque": true,
+    "extent": [
+      232,
+      118,
+      338,
+      192
+    ]
+  },
+  {
+    "part": "ochre-tall-shade",
+    "subtree": 1,
+    "changed": 954,
+    "opaque": true,
+    "extent": [
+      972,
+      114,
+      1060,
+      194
+    ]
+  },
+  {
+    "part": "north-fan-shade",
+    "subtree": 1,
+    "changed": 469,
+    "opaque": true,
+    "extent": [
+      290,
+      68,
+      386,
+      162
+    ]
+  },
+  {
+    "part": "east-fan-shade",
+    "subtree": 1,
+    "changed": 977,
+    "opaque": true,
+    "extent": [
+      1062,
+      108,
+      1160,
+      186
+    ]
+  },
+  {
+    "part": "north-bole-spur-contact",
+    "subtree": 1,
+    "changed": 333,
+    "opaque": true,
+    "extent": [
+      325,
+      145,
+      392,
+      166
+    ]
+  },
+  {
+    "part": "north-fan-extended-frond-contact",
+    "subtree": 1,
+    "changed": 42,
+    "opaque": true,
+    "extent": [
+      313,
+      143,
+      368,
+      164
+    ]
+  },
+  {
+    "part": "west-maple-bole-contact",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      556,
+      137,
+      629,
+      158
+    ]
+  },
+  {
+    "part": "east-maple-bole-contact",
+    "subtree": 1,
+    "changed": 80,
+    "opaque": true,
+    "extent": [
+      821,
+      141,
+      894,
+      162
+    ]
+  },
+  {
+    "part": "west-moss-root-contact",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      523,
+      84,
+      590,
+      105
+    ]
+  },
+  {
+    "part": "west-fork-root-contact",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      567,
+      82,
+      634,
+      103
+    ]
+  },
+  {
+    "part": "east-fork-root-contact",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      831,
+      90,
+      898,
+      111
+    ]
+  },
+  {
+    "part": "east-moss-root-contact",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      882,
+      77,
+      949,
+      98
+    ]
+  },
+  {
+    "part": "moss-round-contact",
+    "subtree": 1,
+    "changed": 382,
+    "opaque": true,
+    "extent": [
+      237,
+      164,
+      326,
+      185
+    ]
+  },
+  {
+    "part": "ochre-tall-contact",
+    "subtree": 1,
+    "changed": 399,
+    "opaque": true,
+    "extent": [
+      969,
+      164,
+      1058,
+      185
+    ]
+  },
+  {
+    "part": "north-fan-contact",
+    "subtree": 1,
+    "changed": 36,
+    "opaque": true,
+    "extent": [
+      308,
+      152,
+      363,
+      173
+    ]
+  },
+  {
+    "part": "east-fan-contact",
+    "subtree": 1,
+    "changed": 638,
+    "opaque": true,
+    "extent": [
+      1073,
+      168,
+      1128,
+      189
+    ]
+  },
+  {
+    "part": "north-fan-extended-frond",
+    "subtree": 1,
+    "changed": 340,
+    "opaque": true,
+    "extent": [
+      330,
+      70,
+      388,
+      142
+    ]
+  },
+  {
+    "part": "door-sill",
+    "subtree": 1,
+    "changed": 1426,
+    "opaque": true,
+    "extent": [
+      652,
+      166,
+      793,
+      182
+    ]
+  },
+  {
+    "part": "west-maple-bole",
+    "subtree": 8,
+    "changed": 44561,
+    "opaque": true,
+    "extent": [
+      282,
+      0,
+      658,
+      186
+    ]
+  },
+  {
+    "part": "maple-buried-rib",
+    "subtree": 1,
+    "changed": 732,
+    "opaque": true,
+    "extent": [
+      328,
+      0,
+      542,
+      174
+    ]
+  },
+  {
+    "part": "west-reaching-bough",
+    "subtree": 4,
+    "changed": 23702,
+    "opaque": true,
+    "extent": [
+      282,
+      0,
+      580,
+      180
+    ]
+  },
+  {
+    "part": "north-bole-spur",
+    "subtree": 1,
+    "changed": 379,
+    "opaque": true,
+    "extent": [
+      322,
+      112,
+      389,
+      180
+    ]
+  },
+  {
+    "part": "maple-west-fan",
+    "subtree": 1,
+    "changed": 11684,
+    "opaque": true,
+    "extent": [
+      282,
+      0,
+      515,
+      73
+    ]
+  },
+  {
+    "part": "root-scarlet-sprig",
+    "subtree": 1,
+    "changed": 2772,
+    "opaque": true,
+    "extent": [
+      399,
+      116,
+      478,
+      174
+    ]
+  },
+  {
+    "part": "west-moss-root",
+    "subtree": 1,
+    "changed": 5897,
+    "opaque": true,
+    "extent": [
+      464,
+      56,
+      592,
+      176
+    ]
+  },
+  {
+    "part": "west-fork-root",
+    "subtree": 1,
+    "changed": 7454,
+    "opaque": true,
+    "extent": [
+      516,
+      57,
+      650,
+      186
+    ]
+  },
+  {
+    "part": "east-maple-bole",
+    "subtree": 5,
+    "changed": 46103,
+    "opaque": true,
+    "extent": [
+      798,
+      0,
+      1223,
+      186
+    ]
+  },
+  {
+    "part": "east-reaching-bough",
+    "subtree": 2,
+    "changed": 26440,
+    "opaque": true,
+    "extent": [
+      920,
+      0,
+      1223,
+      129
+    ]
+  },
+  {
+    "part": "maple-east-fan",
+    "subtree": 1,
+    "changed": 17287,
+    "opaque": true,
+    "extent": [
+      988,
+      0,
+      1223,
+      109
+    ]
+  },
+  {
+    "part": "east-fork-root",
+    "subtree": 1,
+    "changed": 6758,
+    "opaque": true,
+    "extent": [
+      801,
+      70,
+      944,
+      186
+    ]
+  },
+  {
+    "part": "east-moss-root",
+    "subtree": 1,
+    "changed": 6381,
+    "opaque": true,
+    "extent": [
+      871,
+      44,
+      1021,
+      152
+    ]
+  },
+  {
+    "part": "upper-west-plum",
+    "subtree": 1,
+    "changed": 7789,
+    "opaque": true,
+    "extent": [
+      0,
+      0,
+      171,
+      122
+    ]
+  },
+  {
+    "part": "upper-west-copper",
+    "subtree": 1,
+    "changed": 20835,
+    "opaque": true,
+    "extent": [
+      18,
+      0,
+      302,
+      103
+    ]
+  },
+  {
+    "part": "upper-east-copper",
+    "subtree": 1,
+    "changed": 14722,
+    "opaque": true,
+    "extent": [
+      1206,
+      0,
+      1460,
+      100
+    ]
+  },
+  {
+    "part": "red-west-high",
+    "subtree": 1,
+    "changed": 8629,
+    "opaque": true,
+    "extent": [
+      0,
+      92,
+      170,
+      196
+    ]
+  },
+  {
+    "part": "east-rim-red",
+    "subtree": 1,
+    "changed": 9768,
+    "opaque": true,
+    "extent": [
+      1348,
+      24,
+      1460,
+      154
+    ]
+  },
+  {
+    "part": "east-honey-bough",
+    "subtree": 1,
+    "changed": 24045,
+    "opaque": true,
+    "extent": [
+      1158,
+      34,
+      1400,
+      241
+    ]
+  },
+  {
+    "part": "moss-round",
+    "subtree": 1,
+    "changed": 4409,
+    "opaque": true,
+    "extent": [
+      231,
+      116,
+      330,
+      182
+    ]
+  },
+  {
+    "part": "ochre-tall",
+    "subtree": 1,
+    "changed": 4107,
+    "opaque": true,
+    "extent": [
+      972,
+      112,
+      1052,
+      184
+    ]
+  },
+  {
+    "part": "north-fan",
+    "subtree": 1,
+    "changed": 4084,
+    "opaque": true,
+    "extent": [
+      286,
+      58,
+      381,
+      154
+    ]
+  },
+  {
+    "part": "east-fan",
+    "subtree": 1,
+    "changed": 3157,
+    "opaque": true,
+    "extent": [
+      1060,
+      104,
+      1155,
+      178
+    ]
+  },
+  {
+    "part": "copper-lintel",
+    "subtree": 6,
+    "changed": 10295,
+    "opaque": true,
+    "extent": [
+      532,
+      0,
+      924,
+      44
+    ]
+  },
+  {
+    "part": "inner-east-header",
+    "subtree": 1,
+    "changed": 414,
+    "opaque": true,
+    "extent": [
+      756,
+      0,
+      828,
+      40
+    ]
+  },
+  {
+    "part": "inner-west-header",
+    "subtree": 1,
+    "changed": 470,
+    "opaque": true,
+    "extent": [
+      626,
+      0,
+      702,
+      44
+    ]
+  },
+  {
+    "part": "west-boss",
+    "subtree": 1,
+    "changed": 762,
+    "opaque": true,
+    "extent": [
+      598,
+      12,
+      628,
+      44
+    ]
+  },
+  {
+    "part": "east-boss",
+    "subtree": 1,
+    "changed": 820,
+    "opaque": true,
+    "extent": [
+      828,
+      12,
+      862,
+      44
+    ]
+  },
+  {
+    "part": "maple-keystone",
+    "subtree": 1,
+    "changed": 2067,
+    "opaque": true,
+    "extent": [
+      700,
+      0,
+      758,
+      40
+    ]
+  },
+  {
+    "part": "west-jamb",
+    "subtree": 2,
+    "changed": 5920,
+    "opaque": true,
+    "extent": [
+      632,
+      5,
+      724,
+      178
+    ]
+  },
+  {
+    "part": "arch-west",
+    "subtree": 1,
+    "changed": 3303,
+    "opaque": true,
+    "extent": [
+      634,
+      5,
+      724,
+      94
+    ]
+  },
+  {
+    "part": "east-jamb",
+    "subtree": 2,
+    "changed": 6376,
+    "opaque": true,
+    "extent": [
+      741,
+      5,
+      824,
+      178
+    ]
+  },
+  {
+    "part": "arch-east",
+    "subtree": 1,
+    "changed": 3541,
+    "opaque": true,
+    "extent": [
+      741,
+      5,
+      822,
+      94
+    ]
+  },
+  {
+    "part": "passage",
+    "subtree": 1,
+    "changed": 0,
+    "opaque": true,
+    "extent": [
+      667,
+      39,
+      788,
+      170
+    ]
+  },
+  {
+    "part": "left-door",
+    "subtree": 2,
+    "changed": 7344,
+    "opaque": true,
+    "extent": [
+      667,
+      39,
+      729,
+      170
+    ]
+  },
+  {
+    "part": "west-ring",
+    "subtree": 1,
+    "changed": 649,
+    "opaque": true,
+    "extent": [
+      700,
+      96,
+      728,
+      128
+    ]
+  },
+  {
+    "part": "right-door",
+    "subtree": 2,
+    "changed": 6976,
+    "opaque": true,
+    "extent": [
+      726,
+      39,
+      788,
+      170
+    ]
+  },
+  {
+    "part": "east-ring",
+    "subtree": 1,
+    "changed": 675,
+    "opaque": true,
+    "extent": [
+      726,
+      96,
+      756,
+      128
+    ]
+  },
+  {
+    "part": "berry-altar-bedding",
+    "subtree": 1,
+    "changed": 3761,
+    "opaque": true,
+    "extent": [
+      462,
+      297,
+      623,
+      369
+    ]
+  },
+  {
+    "part": "berry-slab-contact",
+    "subtree": 1,
+    "changed": 780,
+    "opaque": true,
+    "extent": [
+      482,
+      344,
+      607,
+      365
+    ]
+  },
+  {
+    "part": "berry-slab",
+    "subtree": 4,
+    "changed": 5486,
+    "opaque": true,
+    "extent": [
+      466,
+      311,
+      616,
+      362
+    ]
+  },
+  {
+    "part": "berry-cap",
+    "subtree": 1,
+    "changed": 3011,
+    "opaque": true,
+    "extent": [
+      484,
+      311,
+      598,
+      342
+    ]
+  },
+  {
+    "part": "berry-tuft-left",
+    "subtree": 1,
+    "changed": 496,
+    "opaque": true,
+    "extent": [
+      466,
+      334,
+      504,
+      362
+    ]
+  },
+  {
+    "part": "berry-tuft-right",
+    "subtree": 1,
+    "changed": 282,
+    "opaque": true,
+    "extent": [
+      596,
+      334,
+      616,
+      356
+    ]
+  },
+  {
+    "part": "pear-altar-bedding",
+    "subtree": 1,
+    "changed": 3993,
+    "opaque": true,
+    "extent": [
+      834,
+      297,
+      995,
+      369
+    ]
+  },
+  {
+    "part": "pear-slab-contact",
+    "subtree": 1,
+    "changed": 598,
+    "opaque": true,
+    "extent": [
+      857,
+      344,
+      982,
+      365
+    ]
+  },
+  {
+    "part": "pear-slab",
+    "subtree": 4,
+    "changed": 5465,
+    "opaque": true,
+    "extent": [
+      840,
+      311,
+      980,
+      370
+    ]
+  },
+  {
+    "part": "pear-cap",
+    "subtree": 1,
+    "changed": 2948,
+    "opaque": true,
+    "extent": [
+      860,
+      311,
+      970,
+      344
+    ]
+  },
+  {
+    "part": "pear-tuft-left",
+    "subtree": 1,
+    "changed": 405,
+    "opaque": true,
+    "extent": [
+      840,
+      334,
+      870,
+      356
+    ]
+  },
+  {
+    "part": "fallen-maple",
+    "subtree": 1,
+    "changed": 951,
+    "opaque": true,
+    "extent": [
+      930,
+      336,
+      980,
+      370
+    ]
+  },
+  {
+    "part": "apple-altar-bedding",
+    "subtree": 1,
+    "changed": 3694,
+    "opaque": true,
+    "extent": [
+      648,
+      545,
+      809,
+      617
+    ]
+  },
+  {
+    "part": "apple-slab-contact",
+    "subtree": 1,
+    "changed": 859,
+    "opaque": true,
+    "extent": [
+      670,
+      590,
+      795,
+      611
+    ]
+  },
+  {
+    "part": "apple-slab",
+    "subtree": 4,
+    "changed": 5458,
+    "opaque": true,
+    "extent": [
+      652,
+      555,
+      804,
+      608
+    ]
+  },
+  {
+    "part": "apple-cap",
+    "subtree": 1,
+    "changed": 3164,
+    "opaque": true,
+    "extent": [
+      674,
+      555,
+      786,
+      590
+    ]
+  },
+  {
+    "part": "apple-tuft-left",
+    "subtree": 1,
+    "changed": 451,
+    "opaque": true,
+    "extent": [
+      652,
+      580,
+      698,
+      608
+    ]
+  },
+  {
+    "part": "apple-tuft-right",
+    "subtree": 1,
+    "changed": 250,
+    "opaque": true,
+    "extent": [
+      785,
+      582,
+      804,
+      602
+    ]
+  },
+  {
+    "part": "slant-light",
+    "subtree": 1,
+    "changed": 20058,
+    "opaque": true,
+    "extent": [
+      375,
+      175,
+      730,
+      296
+    ]
+  },
+  {
+    "part": "clay-glint",
+    "subtree": 1,
+    "changed": 4020,
+    "opaque": true,
+    "extent": [
+      286,
+      184,
+      438,
+      234
+    ]
+  },
+  {
+    "part": "low-light",
+    "subtree": 1,
+    "changed": 3661,
+    "opaque": true,
+    "extent": [
+      223,
+      212,
+      351,
+      260
+    ]
+  },
+  {
+    "part": "clay-shelf-west",
+    "subtree": 1,
+    "changed": 10513,
+    "opaque": true,
+    "extent": [
+      198,
+      275,
+      435,
+      362
+    ]
+  },
+  {
+    "part": "clay-shelf-mid",
+    "subtree": 1,
+    "changed": 7488,
+    "opaque": true,
+    "extent": [
+      508,
+      402,
+      798,
+      451
+    ]
+  },
+  {
+    "part": "clay-shelf-east",
+    "subtree": 1,
+    "changed": 13053,
+    "opaque": true,
+    "extent": [
+      748,
+      641,
+      1050,
+      754
+    ]
+  },
+  {
+    "part": "clay-fleck-pair",
+    "subtree": 1,
+    "changed": 548,
+    "opaque": true,
+    "extent": [
+      738,
+      272,
+      769,
+      292
+    ]
+  },
+  {
+    "part": "clay-fleck-west",
+    "subtree": 1,
+    "changed": 727,
+    "opaque": true,
+    "extent": [
+      291,
+      500,
+      329,
+      520
+    ]
+  },
+  {
+    "part": "clay-fleck-east",
+    "subtree": 1,
+    "changed": 1013,
+    "opaque": true,
+    "extent": [
+      1108,
+      402,
+      1149,
+      427
+    ]
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "landscape": [
+    1460,
+    888
+  ],
+  "landscape_board_origin": [
+    327,
+    165
+  ],
+  "bounds_of_rendered_dash_centerlines_in_board_space": [
+    [
+      4.99999952316284,
+      4.99999952316284
+    ],
+    [
+      801.000061035156,
+      553.000061035156
+    ]
+  ],
+  "x_cell_pitch_from_dash_span": 62.00000473169178,
+  "y_cell_pitch_from_dash_span": 62.00000683466591,
+  "unmodified_landmark_pixels_matching_capture": {
+    "maple roots left": [
+      31933,
+      32704
+    ],
+    "east maple roots": [
+      26201,
+      26793
+    ],
+    "diagonal ground light": [
+      16594,
+      16776
+    ],
+    "southwest rock": [
+      5270,
+      5270
+    ]
+  },
+  "portrait_logical": [
+    1106,
+    1843
+  ],
+  "portrait_output": [
+    480,
+    800
+  ]
+}

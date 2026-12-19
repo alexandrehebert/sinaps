@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://textures/pear-altar-bedding.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/pear-slab-contact.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/pear-slab.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/pear-cap.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/pear-tuft-left.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/fallen-maple.png" id="6"]
+
+[node name="pear-offering" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="pear-altar-bedding" type="Sprite2D" parent="."]
+position = Vector2(0, 33)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-82, -56)
+z_as_relative = false
+z_index = -327
+metadata/motion_owner = "static"
+
+[node name="pear-slab-contact" type="Sprite2D" parent="."]
+position = Vector2(1, 33)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-60, -9)
+z_as_relative = false
+z_index = -299
+metadata/motion_owner = "static"
+
+[node name="pear-slab" type="Sprite2D" parent="."]
+position = Vector2(1, 33)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-61, -42)
+z_as_relative = false
+z_index = -206
+metadata/motion_owner = "static"
+
+[node name="pear-cap-seat" type="Marker2D" parent="pear-slab"]
+position = Vector2(0, -16)
+
+[node name="pear-cap" type="Sprite2D" parent="pear-slab/pear-cap-seat"]
+position = Vector2(0, 0)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-57, -26)
+z_as_relative = false
+z_index = -205
+metadata/motion_owner = "static"
+
+[node name="pear-tuft-left-seat" type="Marker2D" parent="pear-slab"]
+position = Vector2(-63, 3)
+
+[node name="pear-tuft-left" type="Sprite2D" parent="pear-slab/pear-tuft-left-seat"]
+position = Vector2(0, 0)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-14, -22)
+z_as_relative = false
+z_index = -204
+metadata/motion_owner = "wind optional"
+
+[node name="fallen-maple-seat" type="Marker2D" parent="pear-slab"]
+position = Vector2(39, 3)
+
+[node name="fallen-maple" type="Sprite2D" parent="pear-slab/fallen-maple-seat"]
+position = Vector2(0, 0)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-26, -20)
+z_as_relative = false
+z_index = -199
+metadata/motion_owner = "static"

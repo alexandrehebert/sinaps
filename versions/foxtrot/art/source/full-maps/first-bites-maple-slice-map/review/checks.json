@@ -1,0 +1,37 @@
+{
+  "native": [
+    1460,
+    888
+  ],
+  "portrait": [
+    480,
+    800
+  ],
+  "cell_pitch": 62,
+  "changed_gate_pixels": 4116,
+  "initial_pickups": [
+    [
+      3,
+      2
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      9,
+      2
+    ]
+  ],
+  "final": {
+    "cells": [],
+    "gate": 1,
+    "head": [
+      6,
+      -1
+    ],
+    "id": 81,
+    "phase": "WON",
+    "score": 3
+  }
+}

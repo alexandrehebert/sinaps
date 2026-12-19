@@ -1,0 +1,12 @@
+# Phase 0 evidence appendix
+
+All paths in this appendix are relative to `versions/foxtrot/`. The study root is `art/source/full-maps/first-bites-copper-maple-study/`. Capture names below are literal.
+
+| Finding | Direct observation | Limit |
+|---|---|---|
+| Charlie | `sprite-kit/first_bites.py` calls `build_character` before `install_painting`. In `sprite-kit/copper_paint.py` the pose set uses the turn study. In `sprite-kit/painting_kit.py`, `register_actors` subsequently replaces the left/right head and scarf from `concept.png`. Compare the starting silhouette with `sprite-kit/first-bites-turn.png`. | The source mismatch is verified. Two stills cannot establish which transition frames jump or whether every profile shows it. |
+| Canopy | `sprite-kit/painting_kit.py` partitions the populated scene using polygons, floor segmentation and horizontal upper/middle/root bands. Its generated composition advances the gate. `debug/sluice/autumn/maple/foliage.gd` and `forest_layer.gd` are the existing independent foliage implementation. | Source confirms the cutouts and different motion ownership. No wind displacement was measured from a still. |
+| HUD | `sprite-kit/first_bites.py` installs `sprite-kit/copper_hud.gdshader` and rewrites readout styles in the copied `game/sluice/play/sluice_game_shell.tscn`. The study capture shows filled readout backgrounds. | Styling is verified. No HUD interaction regression is inferred. |
+| Camera | `sprite-kit/painting_kit.py` changes the condition for applying `composition.VIEW` in the copied `debug/sluice/autumn/forest.gd`. The original requires the full-map argument. Compare `sprite-kit/first-bites-landscape.png` and `sprite-kit/first-bites-portrait.png`. | The override is verified. Different screenshot sizes by themselves do not establish a camera bug. |
+
+Reviewed study captures: `art/source/full-maps/first-bites-copper-maple-study/sprite-kit/first-bites-landscape.png`, `first-bites-turn.png`, `first-bites-portrait.png` in the same directory. Original study target: `art/source/full-maps/first-bites-copper-maple-study/concept.png`. Native indexed comparison: `art/source/full-maps/autumn-sanctuary-v1/maple-kit/review/first_bites_boundary.png`. Phase 0 also captured the existing study Web export to `/private/tmp/foxtrot-phase0-IsOiJM/first-bites-landscape.png`, `first-bites-turn.png` and `first-bites-portrait.png` there. The export is the study build, not evidence of the normal player's current state.

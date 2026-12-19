@@ -1,6 +1,7 @@
 extends RefCounted
 
 # Routes start on tick one. A dot lets the snake continue forward.
+const CAMPAIGNS := {"default": "Origins", "forest": "Forest", "circuit": "Circuit"}
 const DATA = [
 	{
 		"title": "Awakening",
@@ -148,7 +149,28 @@ const DATA = [
 		"solution": "UR..DR...."
 	},
 	{
+		"title": "Clearing",
+		"biome": "forest",
+		"hint": "Eat all three fruits, then reach the exit.",
+		"require_food": true,
+		"rows": [
+			"......#......",
+			".##...#..##..",
+			"....f........",
+			"..#..##..#...",
+			"..#...#.f#.E.",
+			".....##..#...",
+			"ooH.f........",
+			"..##..#...##.",
+			"......#......"
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "R.U...R...D...R..U.",
+	},
+	{
 		"title": "Patrol",
+		"biome": "forest",
 		"hint": "Let the patrol pass before crossing.",
 		"rows": [
 			".....#.#.....",
@@ -171,9 +193,86 @@ const DATA = [
 		"solution": "URDR......"
 	},
 	{
+		"title": "Hollow",
+		"biome": "forest",
+		"hint": "Find both keys.",
+		"rows": [
+			"......#......",
+			"...#..#..##..",
+			"..k...#....E.",
+			"...#..#.###..",
+			".#.#A.#...#..",
+			"...####.#.#..",
+			"ooH...#.B..k.",
+			"..###.#..##..",
+			"......#......"
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "U...R.D.R..U...",
+	},
+	{
+		"title": "Canopy",
+		"biome": "forest",
+		"hint": "Hit the switch. The gate stays open.",
+		"rows": [
+			".......#.....",
+			".....S.#..##.",
+			".##.#..#.....",
+			"....#..#.##..",
+			"ooH....D.....",
+			"..###..#.#.#.",
+			"....#..#.#...",
+			"..#....#..fE.",
+			".......#....."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "RU..R.D..R....D..R",
+	},
+	{
+		"title": "Roots",
+		"biome": "forest",
+		"hint": "Leave the stone on the plate.",
+		"rows": [
+			"........#....",
+			"..###...#....",
+			"......f.D....",
+			"...##.#.#.#..",
+			"..#...#.#.#..",
+			"..#.#...#.#..",
+			"ooH.b.P.#..E.",
+			"..###...#....",
+			"........#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R..U...R.....D...",
+	},
+	{
+		"title": "Treetops",
+		"biome": "forest",
+		"hint": "Eat all three fruits, then reach the exit.",
+		"require_food": true,
+		"rows": [
+			"....#...#....",
+			".#..#.#.#..E.",
+			"...A#B.f#.#..",
+			"##..###.#.#..",
+			"....#...#....",
+			".##.#.#.###..",
+			"ooHf#..C#F.f.",
+			"....#...#....",
+			"....#...#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "RU...R.D...R.U....",
+	},
+	{
 		"title": "Two Places",
-		"fruit_start": 3,
 		"growth_food": true,
+		"biome": "forest",
 		"hint": "Grow to hold the plate across the gap.",
 		"rows": [
 			"......#...#..",
@@ -191,7 +290,130 @@ const DATA = [
 		"solution": "R.U...L.D.R......D."
 	},
 	{
+		"title": "Heartwood",
+		"biome": "forest",
+		"hint": "Power the gate and collect the key.",
+		"rows": [
+			".....#....#..",
+			"..##.#.##.#..",
+			"..S.A#....D..",
+			"...###.#k.#..",
+			".#...#.#..#..",
+			".#.#.#....#..",
+			"ooH..#B.bP#E.",
+			"..##.#....#..",
+			".....#....#.."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "U...R.R.U...R..D...",
+	},
+	{
+		"title": "Pulse",
+		"biome": "circuit",
+		"hint": "Collect three charges and power the gate.",
+		"require_food": true,
+		"rows": [
+			"........#....",
+			"....S.f.#....",
+			".###.#..#.##.",
+			".....#..#....",
+			"ooH.f#..D..#.",
+			".....#..##.#.",
+			"..####..##...",
+			"........##fE.",
+			"........#...."
+		],
+		"patrol": [
+			Vector2i(7, 3), Vector2i(7, 4), Vector2i(7, 5), Vector2i(7, 6),
+			Vector2i(7, 7), Vector2i(7, 8), Vector2i(7, 7), Vector2i(7, 6),
+			Vector2i(7, 5), Vector2i(7, 4), Vector2i(7, 3), Vector2i(7, 2),
+			Vector2i(7, 1), Vector2i(7, 0), Vector2i(7, 1), Vector2i(7, 2)
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R.U..R.D..R...D..R",
+	},
+	{
+		"title": "Relay",
+		"biome": "circuit",
+		"hint": "Find both keys.",
+		"rows": [
+			".....#...#...",
+			"..kTA#.E.#...",
+			"...#.#...####",
+			".#.#.#.F.#.C.",
+			".#.#.######T.",
+			".#...#.#..#..",
+			"ooH###.#B..k.",
+			".....#.#.....",
+			".....#......."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "U....R.R..U..U.",
+	},
+	{
+		"title": "Loopback",
+		"biome": "circuit",
+		"hint": "Find the switch and bring the key back.",
+		"rows": [
+			"..#...#.#....",
+			"..#.###.#....",
+			".ED.F.#.B.S#.",
+			"..#...#....#.",
+			"##########T#.",
+			"......#....#.",
+			"ooH.A.#.C.k#.",
+			"...####.#....",
+			"......#.#...."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.LEFT,
+		"solution": "R.R.D...L.L..",
+	},
+	{
+		"title": "Parallel",
+		"biome": "circuit",
+		"hint": "Leave a stone on each plate.",
+		"rows": [
+			".........#...",
+			".###...###.E.",
+			".......bP#...",
+			"..###T#..#...",
+			"..###.#..D...",
+			"......#.####.",
+			"ooH.b.P.##...",
+			"..#####.##...",
+			".........#..."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "R..U...R.D.R...U..",
+	},
+	{
+		"title": "Capacitor",
+		"biome": "circuit",
+		"hint": "Grow to hold the plate across the gap.",
+		"growth_food": true,
+		"rows": [
+			"..........#..",
+			".##...#...#..",
+			".##.S.#.#.#E.",
+			".##.f.#.#.#..",
+			".###..#...#..",
+			"...#.P....D..",
+			"ooH.f.#.#####",
+			"......#...#..",
+			"......#...#.."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "R.U...RD..R.....U..",
+	},
+	{
 		"title": "Counterweight",
+		"biome": "circuit",
 		"hint": "Use the switch and hold both plates.",
 		"rows": [
 			"..........#..",
@@ -209,7 +431,27 @@ const DATA = [
 		"solution": "R..U.L...U.RUR....D..R..D."
 	},
 	{
+		"title": "Overdrive",
+		"biome": "circuit",
+		"hint": "Power the gate and collect the key.",
+		"rows": [
+			".......#..#..",
+			".###..##..###",
+			"...A.T##T.D..",
+			".####S##k##..",
+			".####.##.##..",
+			".......#.##..",
+			"ooH.b.P#B##E.",
+			"..####.#.##..",
+			".......#..#.."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R..U...L.U...R..D...",
+	},
+	{
 		"title": "Synapse",
+		"biome": "circuit",
 		"hint": "Find the switch and bring the key back.",
 		"rows": [
 			"......#......",
@@ -235,5 +477,8 @@ const DATA = [
 ]
 
 
-static func all() -> Array:
-	return DATA.duplicate(true)
+static func all(biome := "") -> Array:
+	var levels := DATA.duplicate(true)
+	if biome.is_empty():
+		return levels
+	return levels.filter(func(level): return level.get("biome", "default") == biome)

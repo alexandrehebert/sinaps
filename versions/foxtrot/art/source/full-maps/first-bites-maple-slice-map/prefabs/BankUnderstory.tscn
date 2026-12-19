@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/stone.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/fern.tscn" id="2"]
+
+[node name="BankUnderstory" type="Node2D"]
+texture_filter = 1
+
+[node name="stone-0" parent="." instance=ExtResource("1")]
+position = Vector2(1009, 178)
+z_index = -6
+scale = Vector2(-1,1)
+
+[node name="fern-1" parent="." instance=ExtResource("2")]
+position = Vector2(1104, 181)
+z_index = -6
+
+[node name="stone-2" parent="." instance=ExtResource("1")]
+position = Vector2(205, 413)
+z_index = -6
+scale = Vector2(-1,1)
+
+[node name="fern-3" parent="." instance=ExtResource("2")]
+position = Vector2(256, 442)
+z_index = -6
+scale = Vector2(-1,1)
+
+[node name="stone-4" parent="." instance=ExtResource("1")]
+position = Vector2(225, 704)
+z_index = -6
+
+[node name="fern-5" parent="." instance=ExtResource("2")]
+position = Vector2(217, 833)
+z_index = -6
+scale = Vector2(-1,1)
+
+[node name="stone-6" parent="." instance=ExtResource("1")]
+position = Vector2(1252, 396)
+z_index = -6
+
+[node name="fern-7" parent="." instance=ExtResource("2")]
+position = Vector2(1316, 374)
+z_index = -6
+
+[node name="stone-8" parent="." instance=ExtResource("1")]
+position = Vector2(1260, 813)
+z_index = -6
+scale = Vector2(-1,1)
+
+[node name="fern-9" parent="." instance=ExtResource("2")]
+position = Vector2(1150, 874)
+z_index = -6
+scale = Vector2(-1,1)
+

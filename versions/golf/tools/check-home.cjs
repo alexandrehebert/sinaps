@@ -2,6 +2,40 @@
 const {chromium} = require("playwright")
 const path = require("node:path")
 const assert = require("node:assert/strict")
+// Sample the rendered mascot, including its rim and reflected light. Testing
+// only the shader uniforms missed the original cyan fringe on Forest.
+async function checkPalette(page, biome) {
+  const image = await page.screenshot({clip:{x:300,y:10,width:500,height:330}})
+  const counts = await page.evaluate(async png=>{
+    const img = new Image()
+    img.src = "data:image/png;base64,"+png
+    await img.decode()
+    const canvas = document.createElement("canvas")
+    canvas.width = img.width
+    canvas.height = img.height
+    const ctx = canvas.getContext("2d")
+    ctx.drawImage(img,0,0)
+    const pixels = ctx.getImageData(0,0,img.width,img.height).data
+    let cyan=0, gold=0, pearl=0, sage=0, pink=0
+    for(let i=0;i<pixels.length;i+=4) {
+      const r=pixels[i], g=pixels[i+1], b=pixels[i+2]
+      if(g>130 && b>130 && Math.min(g,b)-r>40) cyan++
+      if(g>150 && g-r>7 && g-b>32) sage++
+      if(r>175 && b>140 && r-g>35) pink++
+      if(r>180 && g>110 && r-b>60) gold++
+      if(r>185 && Math.max(r,g,b)-Math.min(r,g,b)<20) pearl++
+    }
+    return {cyan,gold,pearl,sage,pink}
+  },image.toString("base64"))
+  console.log(biome, counts)
+  if(biome==="neutral") {
+    assert.ok(counts.sage>3000 && !counts.cyan && !counts.pink,"Expected a sage mascot")
+    return
+  }
+  assert.ok(counts[biome]>3000,"Missing mascot color "+biome)
+  if(biome!=="cyan") assert.equal(counts.cyan,0,"Unexpected cyan lighting on "+biome)
+}
+
 async function run() {
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM,headless:true,args:process.platform==="darwin"?["--use-angle=metal"]:[]})
   try {
@@ -26,6 +60,15 @@ async function run() {
       await delay(650)
       if(layout==="azerty"){
         await snap("desktop")
+        await checkPalette(page,"neutral")
+        await page.keyboard.press("ArrowRight")
+        await delay(550)
+        for(const color of ["pearl","gold","cyan"]){
+          await checkPalette(page,color)
+          await page.keyboard.press("ArrowRight")
+          await delay(550)
+        }
+        await page.keyboard.press("Escape")
         for(const [width,height] of [[390,844],[740,320],[390,390],[1100,800]]){
           await page.setViewportSize({width,height})
           await snap(width+"x"+height)
@@ -43,8 +86,13 @@ async function run() {
         await snap("up")
         await page.keyboard.press("Escape")
         await delay(200)
-        await page.mouse.click(450,245)
+        await page.mouse.click(475,498)
         await snap("return")
+        await delay(1500)
+        await page.reload()
+        await page.locator("#canvas:not([inert])").waitFor()
+        await delay(700)
+        await checkPalette(page,"pearl")
       }
       await page.close()
     }

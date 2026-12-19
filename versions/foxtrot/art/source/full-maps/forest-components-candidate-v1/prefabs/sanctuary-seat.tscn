@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://textures/carved-step.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/votive-pillar.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/v1-sprig.png" id="3"]
+
+[node name="sanctuary-seat" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="carved-step" type="Sprite2D" parent="."]
+position = Vector2(-40, 0)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-39, -24)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="carved-step-2" type="Sprite2D" parent="."]
+position = Vector2(28, -5)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-39, -24)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="votive-pillar" type="Sprite2D" parent="."]
+position = Vector2(-61, -7)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-18, -66)
+z_as_relative = false
+z_index = 1
+metadata/motion_owner = "static"
+
+[node name="votive-pillar-2" type="Sprite2D" parent="."]
+position = Vector2(55, -14)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-18, -66)
+z_as_relative = false
+z_index = 1
+metadata/motion_owner = "static"
+
+[node name="v1-sprig" type="Sprite2D" parent="."]
+position = Vector2(-71, 3)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-29, -36)
+z_as_relative = false
+z_index = 2
+metadata/motion_owner = "plant tips"
+
+[node name="shutter" type="Marker2D" parent="."]
+position = Vector2(0, -11)

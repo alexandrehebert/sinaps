@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>First Bites · Phase 2 review</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#21191c;color:#f7e8d4}body{max-width:1460px;margin:auto;padding:1.5rem}h1,h2{line-height:1.18}h2{margin-top:2rem}a{color:#ffc176}nav{display:flex;gap:1rem;flex-wrap:wrap}figure{margin:1rem 0}img{display:block;max-width:100%;height:auto;image-rendering:pixelated}figcaption{color:#dccbbc;margin:.5rem 0 1.25rem}.pair{display:flex;align-items:start;gap:1.25rem;flex-wrap:wrap}.pair figure{max-width:100%}button{font:inherit;padding:.4rem .8rem;border:1px solid #765849;background:#37282c;color:inherit;cursor:pointer}button[aria-pressed=true]{background:#fbc37e;color:#221a19}
+</style>
+<h1>First Bites · Phase 2 visual review</h1>
+<nav><a href="http://127.0.0.1:59234/">Play the isolated build</a><a href="README.md">Defects and verification</a><a href="performance.md">Frame times</a><a href="commands.md">Reproduction</a></nav>
+<h2>Composition and registration</h2>
+<div id="choices" aria-label="View"></div>
+<figure><a id="full" href="reviewed/native.png"><img id="hero" src="reviewed/native.png" alt="First Bites forest clearing with Charlie, three forage altars and the closed north gate"></a><figcaption id="description">1460 × 888 native review aperture. Open the image for the full-size PNG.</figcaption></figure>
+<h2>Movement and gate travel</h2>
+<div class="pair"><figure><img src="reviewed/shadow-on-run.webp" alt="Charlie turns behind and in front of the west stone"><figcaption>Regular physics, west stone, cast shadow enabled.</figcaption></figure>
+<figure><img src="reviewed/gate.webp" alt="Two panels opening inside the gate"><figcaption>Gate opening after the third pickup.</figcaption><img src="reviewed/altar-cleared.png" alt="The berry altar after collection"><figcaption>Berry altar after collection.</figcaption></figure></div>
+<h2>Native detail</h2>
+<figure><a href="reviewed/native-details.png"><img src="reviewed/native-details.png" alt="Native scale Charlie, berries, placeholder fruit, trees and gate"></a><figcaption>Original capture scale. Pear and crabapple use existing Foxtrot art.</figcaption></figure>
+<nav><a href="reviewed/charlie-stone.png">Unobstructed Charlie</a><a href="reviewed/left-edge.png">West edge</a><a href="reviewed/right-edge.png">East edge</a><a href="reviewed/ground.png">Exposed soil</a><a href="../depth-registered.png">Earlier shadow-off diagnostic</a></nav>
+<script>
+const views=[
+ ['Native','reviewed/native.png','1460 × 888 native review aperture. Open the image for the full-size PNG.'],
+ ['Grid and anchors','reviewed/registered.png','Gold follows the live dashed boundary. White crosses mark cell centers. Cyan rings mark the sprite origins.'],
+ ['Campaign','reviewed/campaign.png','1106 × 876 campaign aperture at 1×.'],
+ ['Wide','reviewed/wide.png','1440 × 900 at 1×.'],
+ ['Tall','reviewed/tall.png','480 × 800 with the entire 13-column board fitted to the screen.'],
+ ['Tall at 1×','reviewed/tall-logical-1x.png','1106 × 1843 logical portrait view. Open the PNG at original size to inspect pixels.'],
+ ['Approved painting','../../../first-bites-copper-maple-phase1-v2/first-bites-clean.png','Approved Phase 1 illustration.'],
+ ['Rejected proof','../ready.png','Previous Phase 2 runtime comparison.']
+];
+for(const [i,[label,url,caption]] of views.entries()){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-pressed',String(i===0));choices.append(b);
+ b.onclick=()=>{for(const other of choices.children)other.setAttribute('aria-pressed',String(other===b));hero.src=url;hero.alt=label+' First Bites view';full.href=url;description.textContent=caption};
+}
+</script></html>

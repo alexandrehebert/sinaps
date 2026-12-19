@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/red-sprig.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/stone.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/fern.tscn" id="3"]
+
+[node name="Understory" type="Node2D"]
+texture_filter = 1
+
+[node name="red-sprig-16" parent="." instance=ExtResource("1")]
+position = Vector2(437, 165)
+z_index = -13
+modulate = Color(0.94,0.94,0.94,1)
+
+[node name="stone-17" parent="." instance=ExtResource("2")]
+position = Vector2(285, 176)
+z_index = -11
+
+[node name="Fern" parent="." instance=ExtResource("3")]
+position = Vector2(339, 169)
+z_index = -9
+

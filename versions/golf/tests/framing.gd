@@ -69,7 +69,12 @@ func run() -> void:
 		var initial := {"Awakening":["fruit","fruit","fruit"], "Lock & Key":["key"],
 			"Crossroads":["key"], "Connection":["switch"], "Hold On":["plate"],
 			"Heavy Lifting":["plate"], "Two Places":["fruit","fruit"],
-			"Counterweight":["switch","plate","plate"], "Synapse":["key","switch"]}
+			"Counterweight":["switch","plate","plate"], "Synapse":["key","switch"],
+			"Clearing":["fruit","fruit","fruit"], "Hollow":["key","key"], "Canopy":["switch"],
+			"Roots":["plate"], "Treetops":["fruit","fruit","fruit"], "Heartwood":["key","switch","plate"],
+			"Pulse":["fruit","fruit","fruit","switch"], "Relay":["key","key"],
+			"Capacitor":["fruit","fruit","switch"], "Parallel":["plate","plate"],
+			"Loopback":["key","switch"], "Overdrive":["key","switch","plate"]}
 		check(hint.goals.values() == initial.get(level.title,["exit"]), "initial objectives "+level.title)
 		if level.title == "Awakening":
 			check(hint.groups.size()==1 and hint.groups[0].count==2,"two hidden fruits grouped")
@@ -121,9 +126,29 @@ func run() -> void:
 	board.position = Vector2(-unit*.24,VIEW.y*.5) - center
 	hint.sync(VIEW)
 	check(is_equal_approx(hint.get_child(0).modulate.a,.5), "fade on approach")
-	board.sync(World.new(preload("res://levels/classic.gd").arena(1)),1,false)
-	hint.sync(VIEW)
-	check(not hint.visible, "no exit in Classic")
+	var classic = World.new(preload("res://levels/classic.gd").arena(1))
+	board.sync(classic,1,false)
+	var arena := Vector2(12,10)
+	for view in [VIEW,Vector2(812,276)]:
+		var fit := Framing.cell_size(view,arena,view == VIEW,false,true)
+		var zoom := Framing.cell_size(view,arena,view == VIEW,true,true)
+		check(zoom > fit, "Classic follow zoom")
+		board.scale = Vector2.ONE * fit
+		board.position = Framing.origin(view,arena,fit,board)
+		hint.sync(view)
+		check(not hint.visible and hint.goals.values() == ["fruit"], "Classic full map")
+		board.scale = Vector2.ONE * zoom
+		board.position = Framing.origin(view,arena,zoom,board)
+		hint.sync(view)
+		if view == VIEW:
+			check(hint.visible and hint.groups[0].edge == Vector2.RIGHT, "Classic fruit to right")
+	for step in 7:
+		classic.step()
+		board.sync(classic,1,false)
+		board.scale = Vector2.ONE * unit
+		board.position = Framing.origin(VIEW,arena,unit,board)
+		check_markers(hint,board,"Classic follow")
+	check(is_equal_approx(board.position.x+12.5*unit,VIEW.x), "Classic wall margin")
 	hint.free()
 	board.free()
 	print("Portrait camera — %d errors" % failures)

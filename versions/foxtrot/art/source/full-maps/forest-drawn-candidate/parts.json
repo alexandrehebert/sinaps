@@ -1,0 +1,1522 @@
+{
+  "spreading-ruby": {
+    "size": [
+      266,
+      166
+    ],
+    "pivot": [
+      134,
+      104
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        134,
+        104
+      ],
+      "mount": [
+        134,
+        104
+      ]
+    }
+  },
+  "hanging-copper": {
+    "size": [
+      216,
+      184
+    ],
+    "pivot": [
+      116,
+      118
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        116,
+        118
+      ],
+      "mount": [
+        116,
+        118
+      ]
+    }
+  },
+  "wine-shelf": {
+    "size": [
+      262,
+      138
+    ],
+    "pivot": [
+      126,
+      84
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        126,
+        84
+      ],
+      "mount": [
+        126,
+        84
+      ]
+    }
+  },
+  "ember-fork": {
+    "size": [
+      232,
+      154
+    ],
+    "pivot": [
+      108,
+      92
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        108,
+        92
+      ],
+      "mount": [
+        108,
+        92
+      ]
+    }
+  },
+  "leaning-crimson": {
+    "size": [
+      230,
+      140
+    ],
+    "pivot": [
+      114,
+      92
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "branch": [
+        114,
+        92
+      ],
+      "mount": [
+        114,
+        92
+      ]
+    }
+  },
+  "maple-bole": {
+    "size": [
+      214,
+      356
+    ],
+    "pivot": [
+      62,
+      326
+    ],
+    "material": "standing bark",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        86,
+        6
+      ],
+      "fork": [
+        64,
+        140
+      ],
+      "mount": [
+        62,
+        326
+      ]
+    }
+  },
+  "crooked-bole": {
+    "size": [
+      148,
+      318
+    ],
+    "pivot": [
+      72,
+      292
+    ],
+    "material": "standing bark",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        70,
+        0
+      ],
+      "fork": [
+        52,
+        126
+      ],
+      "mount": [
+        72,
+        292
+      ]
+    }
+  },
+  "leaning-bole": {
+    "size": [
+      184,
+      282
+    ],
+    "pivot": [
+      62,
+      262
+    ],
+    "material": "standing bark",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        158,
+        2
+      ],
+      "fork": [
+        158,
+        124
+      ],
+      "mount": [
+        62,
+        262
+      ]
+    }
+  },
+  "forked-limb": {
+    "size": [
+      190,
+      202
+    ],
+    "pivot": [
+      16,
+      176
+    ],
+    "material": "branch",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        186,
+        16
+      ],
+      "fork": [
+        100,
+        78
+      ],
+      "mount": [
+        16,
+        176
+      ]
+    }
+  },
+  "sweeping-limb": {
+    "size": [
+      214,
+      116
+    ],
+    "pivot": [
+      6,
+      96
+    ],
+    "material": "branch",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        210,
+        2
+      ],
+      "fork": [
+        140,
+        28
+      ],
+      "mount": [
+        6,
+        96
+      ]
+    }
+  },
+  "buttress-root": {
+    "size": [
+      240,
+      194
+    ],
+    "pivot": [
+      206,
+      22
+    ],
+    "material": "root",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        0,
+        184
+      ],
+      "fork": [
+        124,
+        134
+      ],
+      "mount": [
+        206,
+        22
+      ]
+    }
+  },
+  "claw-root": {
+    "size": [
+      124,
+      128
+    ],
+    "pivot": [
+      64,
+      4
+    ],
+    "material": "root",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        0,
+        118
+      ],
+      "fork": [
+        46,
+        98
+      ],
+      "mount": [
+        64,
+        4
+      ]
+    }
+  },
+  "surface-root": {
+    "size": [
+      178,
+      92
+    ],
+    "pivot": [
+      164,
+      18
+    ],
+    "material": "root",
+    "owner": "fixed",
+    "sockets": {
+      "tip": [
+        0,
+        88
+      ],
+      "fork": [
+        74,
+        64
+      ],
+      "mount": [
+        164,
+        18
+      ]
+    }
+  },
+  "bracken-fan": {
+    "size": [
+      98,
+      72
+    ],
+    "pivot": [
+      48,
+      70
+    ],
+    "material": "understory",
+    "owner": "tip breeze",
+    "sockets": {
+      "soil": [
+        48,
+        70
+      ],
+      "mount": [
+        48,
+        70
+      ]
+    }
+  },
+  "sickle-fern": {
+    "size": [
+      86,
+      70
+    ],
+    "pivot": [
+      30,
+      68
+    ],
+    "material": "understory",
+    "owner": "tip breeze",
+    "sockets": {
+      "soil": [
+        30,
+        68
+      ],
+      "mount": [
+        30,
+        68
+      ]
+    }
+  },
+  "grass-tussock": {
+    "size": [
+      54,
+      40
+    ],
+    "pivot": [
+      24,
+      38
+    ],
+    "material": "understory",
+    "owner": "tip breeze",
+    "sockets": {
+      "soil": [
+        24,
+        38
+      ],
+      "mount": [
+        24,
+        38
+      ]
+    }
+  },
+  "reed-tuft": {
+    "size": [
+      42,
+      60
+    ],
+    "pivot": [
+      14,
+      58
+    ],
+    "material": "understory",
+    "owner": "tip breeze",
+    "sockets": {
+      "soil": [
+        14,
+        58
+      ],
+      "mount": [
+        14,
+        58
+      ]
+    }
+  },
+  "sumac-shrub": {
+    "size": [
+      130,
+      90
+    ],
+    "pivot": [
+      60,
+      74
+    ],
+    "material": "shrub",
+    "owner": "tip breeze",
+    "sockets": {
+      "mount": [
+        60,
+        74
+      ]
+    }
+  },
+  "wood-aster": {
+    "size": [
+      62,
+      78
+    ],
+    "pivot": [
+      30,
+      76
+    ],
+    "material": "flower",
+    "owner": "tip breeze",
+    "sockets": {
+      "mount": [
+        30,
+        76
+      ]
+    }
+  },
+  "maple-litter": {
+    "size": [
+      68,
+      34
+    ],
+    "pivot": [
+      34,
+      26
+    ],
+    "material": "litter",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        34,
+        26
+      ]
+    }
+  },
+  "fallen-spray": {
+    "size": [
+      58,
+      26
+    ],
+    "pivot": [
+      32,
+      22
+    ],
+    "material": "litter",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        32,
+        22
+      ]
+    }
+  },
+  "ochre-boulder": {
+    "size": [
+      102,
+      82
+    ],
+    "pivot": [
+      48,
+      76
+    ],
+    "material": "rock",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        48,
+        76
+      ]
+    }
+  },
+  "split-stone": {
+    "size": [
+      110,
+      74
+    ],
+    "pivot": [
+      58,
+      68
+    ],
+    "material": "rock",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        58,
+        68
+      ]
+    }
+  },
+  "flat-skerry": {
+    "size": [
+      96,
+      38
+    ],
+    "pivot": [
+      50,
+      32
+    ],
+    "material": "rock",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        50,
+        32
+      ]
+    }
+  },
+  "windfall-log": {
+    "size": [
+      136,
+      70
+    ],
+    "pivot": [
+      50,
+      52
+    ],
+    "material": "fallen wood",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        50,
+        52
+      ]
+    }
+  },
+  "plinth-bed": {
+    "size": [
+      136,
+      50
+    ],
+    "pivot": [
+      66,
+      46
+    ],
+    "material": "altar stone",
+    "owner": "fixed",
+    "sockets": {
+      "offering": [
+        66,
+        14
+      ],
+      "grass-west": [
+        6,
+        36
+      ],
+      "mount": [
+        66,
+        46
+      ]
+    }
+  },
+  "plinth-top": {
+    "size": [
+      134,
+      44
+    ],
+    "pivot": [
+      66,
+      42
+    ],
+    "material": "altar stone",
+    "owner": "fixed",
+    "sockets": {
+      "offering": [
+        66,
+        18
+      ],
+      "grass-west": [
+        6,
+        40
+      ],
+      "mount": [
+        66,
+        42
+      ]
+    }
+  },
+  "arch-1": {
+    "size": [
+      38,
+      34
+    ],
+    "pivot": [
+      100,
+      32
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        100,
+        32
+      ]
+    }
+  },
+  "arch-2": {
+    "size": [
+      44,
+      42
+    ],
+    "pivot": [
+      94,
+      64
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        94,
+        64
+      ]
+    }
+  },
+  "arch-3": {
+    "size": [
+      44,
+      44
+    ],
+    "pivot": [
+      76,
+      86
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        76,
+        86
+      ]
+    }
+  },
+  "arch-4": {
+    "size": [
+      38,
+      40
+    ],
+    "pivot": [
+      48,
+      98
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        48,
+        98
+      ]
+    }
+  },
+  "arch-5": {
+    "size": [
+      34,
+      40
+    ],
+    "pivot": [
+      16,
+      106
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        16,
+        106
+      ]
+    }
+  },
+  "arch-6": {
+    "size": [
+      38,
+      40
+    ],
+    "pivot": [
+      -12,
+      98
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -12,
+        98
+      ]
+    }
+  },
+  "arch-7": {
+    "size": [
+      44,
+      44
+    ],
+    "pivot": [
+      -34,
+      86
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -34,
+        86
+      ]
+    }
+  },
+  "arch-8": {
+    "size": [
+      44,
+      42
+    ],
+    "pivot": [
+      -52,
+      64
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -52,
+        64
+      ]
+    }
+  },
+  "arch-9": {
+    "size": [
+      38,
+      34
+    ],
+    "pivot": [
+      -64,
+      32
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -64,
+        32
+      ]
+    }
+  },
+  "jamb-block": {
+    "size": [
+      42,
+      36
+    ],
+    "pivot": [
+      20,
+      30
+    ],
+    "material": "arch stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        20,
+        30
+      ]
+    }
+  },
+  "plank-west": {
+    "size": [
+      70,
+      164
+    ],
+    "pivot": [
+      68,
+      162
+    ],
+    "material": "door wood",
+    "owner": "door travel",
+    "sockets": {
+      "mount": [
+        68,
+        162
+      ]
+    }
+  },
+  "plank-east": {
+    "size": [
+      70,
+      164
+    ],
+    "pivot": [
+      0,
+      162
+    ],
+    "material": "door wood",
+    "owner": "door travel",
+    "sockets": {
+      "mount": [
+        0,
+        162
+      ]
+    }
+  },
+  "door-recess": {
+    "size": [
+      142,
+      172
+    ],
+    "pivot": [
+      70,
+      170
+    ],
+    "material": "unlit passage",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        70,
+        170
+      ]
+    }
+  },
+  "bronze-ring": {
+    "size": [
+      32,
+      40
+    ],
+    "pivot": [
+      16,
+      6
+    ],
+    "material": "bronze",
+    "owner": "follows door",
+    "sockets": {
+      "mount": [
+        16,
+        6
+      ]
+    }
+  },
+  "crossbeam": {
+    "size": [
+      210,
+      28
+    ],
+    "pivot": [
+      104,
+      14
+    ],
+    "material": "carved wood",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        104,
+        14
+      ]
+    }
+  },
+  "clay-0": {
+    "size": [
+      124,
+      124
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "repeatable clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "clay-1": {
+    "size": [
+      124,
+      124
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "repeatable clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "clay-2": {
+    "size": [
+      124,
+      124
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "repeatable clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "clay-3": {
+    "size": [
+      124,
+      124
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "repeatable clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "clay-edge": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "terrace edging",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "clay-convex": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "terrace edging",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "clay-concave": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "terrace edging",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "sun-break": {
+    "size": [
+      302,
+      88
+    ],
+    "pivot": [
+      -2,
+      -2
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -2,
+        -2
+      ]
+    }
+  },
+  "slant-glade": {
+    "size": [
+      416,
+      144
+    ],
+    "pivot": [
+      -2,
+      -2
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -2,
+        -2
+      ]
+    }
+  },
+  "clay-drift": {
+    "size": [
+      232,
+      58
+    ],
+    "pivot": [
+      -2,
+      -4
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -2,
+        -4
+      ]
+    }
+  },
+  "copper-flakes": {
+    "size": [
+      40,
+      12
+    ],
+    "pivot": [
+      -4,
+      -4
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        -4,
+        -4
+      ]
+    }
+  },
+  "stream-fill": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "stream",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "stream-spur": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "stream bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "stream-bend": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "stream bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "stream-shelf": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "stream bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "chasm-fill": {
+    "size": [
+      62,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "chasm",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "chasm-spur": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "chasm bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "chasm-bend": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "chasm bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "chasm-shelf": {
+    "size": [
+      70,
+      62
+    ],
+    "pivot": [
+      0,
+      0
+    ],
+    "material": "chasm bank",
+    "owner": "fixed",
+    "sockets": {
+      "next": [
+        0,
+        62
+      ],
+      "mount": [
+        0,
+        0
+      ]
+    }
+  },
+  "water-glint": {
+    "size": [
+      64,
+      14
+    ],
+    "pivot": [
+      28,
+      8
+    ],
+    "material": "flow",
+    "owner": "water drift",
+    "sockets": {
+      "mount": [
+        28,
+        8
+      ]
+    }
+  },
+  "votive-pillar": {
+    "size": [
+      44,
+      88
+    ],
+    "pivot": [
+      22,
+      80
+    ],
+    "material": "sanctuary stone",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        22,
+        80
+      ]
+    }
+  },
+  "sleeping-seal": {
+    "size": [
+      52,
+      30
+    ],
+    "pivot": [
+      24,
+      22
+    ],
+    "material": "pressure insert",
+    "owner": "plate state",
+    "sockets": {
+      "mount": [
+        24,
+        22
+      ]
+    }
+  },
+  "awake-seal": {
+    "size": [
+      52,
+      30
+    ],
+    "pivot": [
+      24,
+      22
+    ],
+    "material": "pressure insert",
+    "owner": "plate state",
+    "sockets": {
+      "mount": [
+        24,
+        22
+      ]
+    }
+  },
+  "wild-berries": {
+    "size": [
+      64,
+      74
+    ],
+    "pivot": [
+      32,
+      70
+    ],
+    "material": "forage",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        32,
+        70
+      ]
+    }
+  },
+  "golden-pear": {
+    "size": [
+      68,
+      62
+    ],
+    "pivot": [
+      32,
+      58
+    ],
+    "material": "forage",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        32,
+        58
+      ]
+    }
+  },
+  "crabapple": {
+    "size": [
+      60,
+      66
+    ],
+    "pivot": [
+      28,
+      62
+    ],
+    "material": "forage",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        28,
+        62
+      ]
+    }
+  },
+  "charlie-scale-study": {
+    "size": [
+      146,
+      120
+    ],
+    "pivot": [
+      114,
+      66
+    ],
+    "material": "review actor",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        114,
+        66
+      ]
+    }
+  },
+  "flared-buttress": {
+    "size": [
+      228,
+      208
+    ],
+    "pivot": [
+      142,
+      80
+    ],
+    "material": "root flare",
+    "owner": "fixed",
+    "sockets": {
+      "toe": [
+        10,
+        192
+      ],
+      "bark": [
+        142,
+        80
+      ],
+      "mount": [
+        142,
+        80
+      ]
+    }
+  },
+  "running-root": {
+    "size": [
+      274,
+      172
+    ],
+    "pivot": [
+      196,
+      44
+    ],
+    "material": "root flare",
+    "owner": "fixed",
+    "sockets": {
+      "toe": [
+        8,
+        164
+      ],
+      "mount": [
+        196,
+        44
+      ]
+    }
+  },
+  "warm-clay-wash": {
+    "size": [
+      382,
+      190
+    ],
+    "pivot": [
+      190,
+      96
+    ],
+    "material": "light on clay",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        190,
+        96
+      ]
+    }
+  },
+  "carmine-umbrella": {
+    "size": [
+      188,
+      120
+    ],
+    "pivot": [
+      94,
+      48
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "mount": [
+        94,
+        48
+      ]
+    }
+  },
+  "copper-cascade": {
+    "size": [
+      154,
+      118
+    ],
+    "pivot": [
+      72,
+      44
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "mount": [
+        72,
+        44
+      ]
+    }
+  },
+  "scarlet-spray": {
+    "size": [
+      156,
+      86
+    ],
+    "pivot": [
+      74,
+      40
+    ],
+    "material": "maple foliage",
+    "owner": "canopy breeze",
+    "sockets": {
+      "mount": [
+        74,
+        40
+      ]
+    }
+  },
+  "lintel-peg": {
+    "size": [
+      36,
+      36
+    ],
+    "pivot": [
+      16,
+      16
+    ],
+    "material": "bronze",
+    "owner": "fixed",
+    "sockets": {
+      "mount": [
+        16,
+        16
+      ]
+    }
+  }
+}

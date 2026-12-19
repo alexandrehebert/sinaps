@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/river-landing.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/portal-inlet.tscn" id="2"]
+
+[node name="river-interface" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="river-landing" instance=ExtResource("1") parent="."]
+position = Vector2(0, 0)
+
+[node name="channel-extension" type="Marker2D" parent="."]
+position = Vector2(80, 0)
+
+[node name="portal-inlet" instance=ExtResource("2") parent="."]
+position = Vector2(-141, 53)

@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://prefabs/sanctuary-gate.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/pressure-plate.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/berry-offering.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/bank-detail.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/honey-maple.tscn" id="5"]
+
+[node name="threefold-gate" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="sanctuary-gate" instance=ExtResource("1") parent="."]
+position = Vector2(527, 93)
+
+[node name="plate-1" instance=ExtResource("2") parent="."]
+position = Vector2(217, 233)
+
+[node name="plate-2" instance=ExtResource("2") parent="."]
+position = Vector2(713, 295)
+
+[node name="plate-3" instance=ExtResource("2") parent="."]
+position = Vector2(465, 543)
+
+[node name="berry-offering" instance=ExtResource("3") parent="."]
+position = Vector2(341, 589)
+
+[node name="bank-detail" instance=ExtResource("4") parent="."]
+position = Vector2(-35, 400)
+
+[node name="honey-maple" instance=ExtResource("5") parent="."]
+position = Vector2(970, 366)

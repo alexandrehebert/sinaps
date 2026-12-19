@@ -1,11 +1,17 @@
 # SINAPS Golf
 
-Every launch opens Home. Choose Campaign or Classic by tapping a card or using the arrow keys and Enter. Home highlights your last mode and shows campaign progress and your Classic best. Use **Pause → Home** to leave an attempt and select the same mode to resume it during this session.
+Every launch opens Home. Home shows a sage green snake with no biome selected unless you have started an unfinished campaign. Tap a biome above the mode cards or use ← and → to preview it. When the row fills up, use the side arrows to browse more biomes. Dimmed biomes with a padlock show their unlock requirement when tapped. Esc cancels the preview. With no selection, Campaign opens the first unfinished campaign, or Origins after all campaigns are complete. Choose Campaign or Classic by tapping a card or using ↑ and ↓, then Enter. Home highlights your last mode and shows campaign progress and your Classic best. Use **Pause → Home** to leave an attempt and select the same mode to resume it during this session.
+
+Open **Settings** beside the language on Home or press **P** to change sound, reduced motion, haptics, language or the Classic camera. Back or Esc returns to Home with your selection intact.
 
 Use the mode button at the top of the board or press **M** to switch games. The picker pauses the current attempt. Choosing the current mode resumes play. Switching starts a fresh attempt and remembers your choice on this device.
 
-- **Campaign** is highlighted on first launch. Solve twelve puzzles at a steady pace. Returning to Campaign restores the last puzzle and keeps the list of completed levels.
-- **Classic** challenges you to grow as long as possible. Each fruit adds one segment and 2% of the starting speed, up to 1.60×. Watch your length, best length and speed. Avoid the edges and your body. Filling all 120 cells wins.
+- **Origins** has a pearl snake and eight slate puzzles. Clear all eight in any order to unlock Forest.
+- **Forest** has a golden snake, berries and mossy stumps. Clear its eight puzzles to unlock Circuit.
+- **Circuit** has an electric mint snake, blue light, etched walls and eight puzzles. Collect the hexagonal charges to grow.
+- **Classic** challenges you to grow as long as possible. Start at 1.00× in Origins, 1.15× in Forest or 1.30× in Circuit. Each pickup adds one segment and 0.02× speed until length 33. Home shows the speed you’ll play at. Watch your length, best length and speed. Avoid the edges and your body. Filling all 120 cells wins. To change the speed, snake, fruit and colors mid-run, use **Pause → Home**, select an unlocked biome and resume Classic. Your length, position and best score carry over.
+
+Each campaign remembers its own last puzzle and cleared levels. Previewing a locked biome keeps the current attempt paused. Choose an unlocked biome to play either mode. Starting another campaign replaces the paused run.
 
 ## Languages
 
@@ -15,7 +21,7 @@ Select the language below the cards on Home, open **Pause → Language** or pres
 
 From the repository root, launch the game with `versions/golf/tools/golf`. The launcher uses `GODOT_BIN` if set, then Godot on PATH, then the local engine installed alongside Epsilon if available. Golf has no dependency on Epsilon's project or artwork. For a fresh checkout, run `versions/golf/tools/golf --headless --import` once first, or open [project.godot](project.godot) in Godot 4.6.3 and press F5.
 
-For a browser build, install matching Web export templates and run `versions/golf/tools/web --serve`. Open [the local game](http://127.0.0.1:8147/) and stop the server with Ctrl+C. Without `--serve` the command only builds into `versions/golf/build/web`. The build is single-threaded and needs an HTTP server and WebGL 2.
+For a browser build, install matching Web export templates and run `versions/golf/tools/web --serve`. Open [the local game](http://127.0.0.1:8147/) once. Saving game files automatically rebuilds the preview and reloads connected tabs when the release changes. A reload restarts play at Home. Stop the server with Ctrl+C. Without `--serve` the command only builds into `versions/golf/build/web`. The build is single-threaded and needs an HTTP server and WebGL 2.
 
 | Action | Keyboard | Touch or mouse |
 | --- | --- | --- |
@@ -32,11 +38,13 @@ Steering follows the same four physical keys across layouts. The game reads thei
 
 The joystick measures movement from the press. Roll your thumb from one direction to another without lifting. Releasing hides the active stick and the snake continues forward.
 
-Classic keeps the full arena visible. In Campaign, tall portrait screens follow the snake at the same scale across puzzles. Edge markers point to required keys, fruit, switches and pressure plates outside the camera. A number counts similar targets offscreen on that side. Once the prerequisites are met, a mint arrow points toward the exit. Markers show locations, so you may need to go around a wall or use a portal. To see the full puzzle, rotate to landscape or enable Reduced Motion in Pause.
+In Classic, tap **Camera** in **Pause** or **Home → Settings** to switch between **Full map** (the default) and **Follow snake**. Your choice is saved on this device. Follow snake zooms in on the head in either orientation and points to offscreen pickups. This Classic camera choice is independent of Reduced Motion.
+
+In Campaign, tall portrait screens follow the snake at the same scale across puzzles. Edge markers point to required keys, fruit, switches and pressure plates outside the camera. A number counts similar targets offscreen on that side. Once the prerequisites are met, a mint arrow points toward the exit. Markers show locations, so you may need to go around a wall or use a portal. To see the full puzzle, rotate to landscape or enable Reduced Motion in Pause.
 
 After a win or loss, the last move stays visible briefly. The result shows the next action and lets you go Home or choose another level or mode.
 
-The board waits for your first valid direction. Then the snake moves continuously. You can buffer two turns. Losing focus pauses the game. In the pause menu you can turn off sound, reduce motion or enable vibration on supported devices. The level picker marks cleared puzzles with a green check and unfinished puzzles with an empty circle. A mint outline identifies the current puzzle. All puzzles are available from the start.
+The board waits for your first valid direction. Then the snake moves continuously. You can buffer two turns. Losing focus pauses the game. In the pause menu you can turn off sound, reduce motion or enable vibration on supported devices. The level picker marks cleared puzzles with a green check and unfinished puzzles with an empty circle. An outline in the snake’s color identifies the current puzzle. All puzzles in an unlocked campaign are available immediately. Next level skips puzzles you have already cleared until the campaign is complete.
 
 Eat fruit to grow. Collect keys to turn the lock into an exit arrow. The first exit requires all three fruits. Fruit varieties rotate between attempts and each adds one segment. Rings preserve your heading. A power switch stays on, while a pressure plate needs a segment or a stone on it. Push a stone straight onto floor or a plate. Gates check power just before entry. Amber rails let the body finish leaving. Avoid the patrol and solid spikes with every segment. Four dots count down to the spike strike. The red ring and sound mark activation, then two red dots count down to retraction.
 
@@ -44,9 +52,9 @@ Eat fruit to grow. Collect keys to turn the lock into an exit arrow. The first e
 
 [Play SINAPS on GitHub Pages](https://alexandrehebert.github.io/sinaps/). The Pages workflow on `master` runs the Golf checks and exports from `versions/golf` on that branch. It publishes only `versions/golf/build/web` at the site root. Earlier releases stay in Git and are excluded from the Pages build.
 
-The Web loader previously used a separate navy to hide the edges of the mascot image, causing a color change at startup. Set the background once in Godot under **Application → Boot Splash → BG Color** (currently `#0b1424`). The Web shell uses `$GODOT_SPLASH_COLOR` and the game reads the same setting. Rebuild with `tools/web` and compare the corners before and after loading.
+The Web loader uses neutral Home colors before the player profile loads. The splash base and browser theme color come from **Application → Boot Splash → BG Color** (`#222320`). Keep the loader’s mascot and background in [the Web shell](tools/web-shell/index.html) aligned with the neutral colors in [the mascot shader](ui/brand/mascot.gdshader) and [sky shader](ui/brand/sky.gdshader). Rebuild with `tools/web` and check the handoff with `node tools/check-transition.cjs` against the local server.
 
-Golf is the development name. Players see SINAPS. The [snake mark](ui/brand/snake.svg) supplies the favicon and touch icon. After editing it, run `tools/golf --headless --script res://tools/icon.gd` from this folder to regenerate the splash and HUD image, then rebuild.
+Golf is the development name. Players see SINAPS. The [snake mark](ui/brand/snake.svg) supplies the favicon, touch icon and header. After editing it, run `tools/golf --headless --script res://tools/icon.gd` from this folder to regenerate the splash. Run `python3 art/compose.py --atlas` for the biome header icons, then rebuild.
 
 Use `tools/web` with Python 3 for releases. Publish the packaged `build/web` directory together. The raw editor export skips versioning. Configure the host to revalidate `/`, `index.html` and `index.release.json` on every request with `Cache-Control: no-cache`. Allow long-lived caching for content-hashed files. Publish assets first and the release manifest last if updates cannot be atomic. Keep previous assets available for in-flight requests.
 

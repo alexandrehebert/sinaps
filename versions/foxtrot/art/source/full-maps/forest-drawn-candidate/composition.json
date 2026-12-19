@@ -1,0 +1,3638 @@
+{
+  "red-fork-maple": [
+    {
+      "contact": [
+        75,
+        53
+      ],
+      "at": [
+        4,
+        -28
+      ],
+      "z": -71,
+      "alpha": 8
+    },
+    {
+      "contact": [
+        69,
+        50
+      ],
+      "at": [
+        5,
+        -27
+      ],
+      "z": -71,
+      "alpha": 9
+    },
+    {
+      "contact": [
+        63,
+        47
+      ],
+      "at": [
+        6,
+        -26
+      ],
+      "z": -71,
+      "alpha": 10
+    },
+    {
+      "contact": [
+        57,
+        44
+      ],
+      "at": [
+        7,
+        -25
+      ],
+      "z": -71,
+      "alpha": 11
+    },
+    {
+      "contact": [
+        51,
+        41
+      ],
+      "at": [
+        8,
+        -24
+      ],
+      "z": -71,
+      "alpha": 12
+    },
+    {
+      "contact": [
+        45,
+        38
+      ],
+      "at": [
+        9,
+        -23
+      ],
+      "z": -71,
+      "alpha": 13
+    },
+    {
+      "contact": [
+        35,
+        8
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": -2,
+      "alpha": 85
+    },
+    {
+      "sprite": "surface-root",
+      "at": [
+        -1,
+        -32
+      ],
+      "z": -1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "crooked-bole",
+      "at": [
+        0,
+        -8
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "claw-root",
+      "at": [
+        0,
+        -55
+      ],
+      "z": 0,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "forked-limb",
+      "at": [
+        -2,
+        -76
+      ],
+      "z": 1,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "socket": "CrownSeat",
+      "at": [
+        -1,
+        -112
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "spreading-ruby",
+          "at": [
+            0,
+            0
+          ],
+          "z": 5,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "SideBough",
+      "at": [
+        -37,
+        -81
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "wine-shelf",
+          "at": [
+            0,
+            0
+          ],
+          "z": 4,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "Soil",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "children": []
+    }
+  ],
+  "copper-column": [
+    {
+      "contact": [
+        75,
+        53
+      ],
+      "at": [
+        4,
+        -28
+      ],
+      "z": -71,
+      "alpha": 8
+    },
+    {
+      "contact": [
+        69,
+        50
+      ],
+      "at": [
+        5,
+        -27
+      ],
+      "z": -71,
+      "alpha": 9
+    },
+    {
+      "contact": [
+        63,
+        47
+      ],
+      "at": [
+        6,
+        -26
+      ],
+      "z": -71,
+      "alpha": 10
+    },
+    {
+      "contact": [
+        57,
+        44
+      ],
+      "at": [
+        7,
+        -25
+      ],
+      "z": -71,
+      "alpha": 11
+    },
+    {
+      "contact": [
+        51,
+        41
+      ],
+      "at": [
+        8,
+        -24
+      ],
+      "z": -71,
+      "alpha": 12
+    },
+    {
+      "contact": [
+        45,
+        38
+      ],
+      "at": [
+        9,
+        -23
+      ],
+      "z": -71,
+      "alpha": 13
+    },
+    {
+      "contact": [
+        35,
+        8
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": -2,
+      "alpha": 85
+    },
+    {
+      "sprite": "surface-root",
+      "at": [
+        -1,
+        -32
+      ],
+      "z": -1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "maple-bole",
+      "at": [
+        0,
+        -8
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "claw-root",
+      "at": [
+        0,
+        -55
+      ],
+      "z": 0,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "forked-limb",
+      "at": [
+        -2,
+        -76
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "socket": "CrownSeat",
+      "at": [
+        4,
+        -139
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "hanging-copper",
+          "at": [
+            0,
+            0
+          ],
+          "z": 5,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "SideBough",
+      "at": [
+        43,
+        -109
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "ember-fork",
+          "at": [
+            0,
+            0
+          ],
+          "z": 4,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "Soil",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "children": []
+    }
+  ],
+  "leaning-ember": [
+    {
+      "contact": [
+        75,
+        53
+      ],
+      "at": [
+        4,
+        -28
+      ],
+      "z": -71,
+      "alpha": 8
+    },
+    {
+      "contact": [
+        69,
+        50
+      ],
+      "at": [
+        5,
+        -27
+      ],
+      "z": -71,
+      "alpha": 9
+    },
+    {
+      "contact": [
+        63,
+        47
+      ],
+      "at": [
+        6,
+        -26
+      ],
+      "z": -71,
+      "alpha": 10
+    },
+    {
+      "contact": [
+        57,
+        44
+      ],
+      "at": [
+        7,
+        -25
+      ],
+      "z": -71,
+      "alpha": 11
+    },
+    {
+      "contact": [
+        51,
+        41
+      ],
+      "at": [
+        8,
+        -24
+      ],
+      "z": -71,
+      "alpha": 12
+    },
+    {
+      "contact": [
+        45,
+        38
+      ],
+      "at": [
+        9,
+        -23
+      ],
+      "z": -71,
+      "alpha": 13
+    },
+    {
+      "contact": [
+        35,
+        8
+      ],
+      "at": [
+        0,
+        0
+      ],
+      "z": -2,
+      "alpha": 85
+    },
+    {
+      "sprite": "surface-root",
+      "at": [
+        -1,
+        -32
+      ],
+      "z": -1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "leaning-bole",
+      "at": [
+        0,
+        -8
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "claw-root",
+      "at": [
+        0,
+        -55
+      ],
+      "z": 0,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "forked-limb",
+      "at": [
+        41,
+        -76
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "socket": "CrownSeat",
+      "at": [
+        46,
+        -124
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "ember-fork",
+          "at": [
+            0,
+            0
+          ],
+          "z": 5,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "SideBough",
+      "at": [
+        67,
+        -81
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "leaning-crimson",
+          "at": [
+            0,
+            0
+          ],
+          "z": 4,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "Soil",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "children": []
+    }
+  ],
+  "rooted-hero-maple": [
+    {
+      "contact": [
+        147,
+        62
+      ],
+      "at": [
+        0,
+        -29
+      ],
+      "z": -71,
+      "alpha": 8
+    },
+    {
+      "contact": [
+        141,
+        59
+      ],
+      "at": [
+        1,
+        -28
+      ],
+      "z": -71,
+      "alpha": 9
+    },
+    {
+      "contact": [
+        135,
+        56
+      ],
+      "at": [
+        2,
+        -27
+      ],
+      "z": -71,
+      "alpha": 10
+    },
+    {
+      "contact": [
+        129,
+        53
+      ],
+      "at": [
+        3,
+        -26
+      ],
+      "z": -71,
+      "alpha": 11
+    },
+    {
+      "contact": [
+        123,
+        50
+      ],
+      "at": [
+        4,
+        -25
+      ],
+      "z": -71,
+      "alpha": 12
+    },
+    {
+      "contact": [
+        117,
+        47
+      ],
+      "at": [
+        5,
+        -24
+      ],
+      "z": -71,
+      "alpha": 13
+    },
+    {
+      "contact": [
+        121,
+        11
+      ],
+      "at": [
+        0,
+        -4
+      ],
+      "z": -2,
+      "alpha": 85
+    },
+    {
+      "sprite": "buttress-root",
+      "at": [
+        -44,
+        -78
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "buttress-root",
+      "at": [
+        47,
+        -76
+      ],
+      "z": 4,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "maple-bole",
+      "at": [
+        -47,
+        -34
+      ],
+      "z": 8,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "maple-bole",
+      "at": [
+        47,
+        -34
+      ],
+      "z": 8,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "sweeping-limb",
+      "at": [
+        -69,
+        -68
+      ],
+      "z": 3,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "forked-limb",
+      "at": [
+        59,
+        -59
+      ],
+      "z": 3,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "running-root",
+      "at": [
+        -66,
+        -68
+      ],
+      "z": 5,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "running-root",
+      "at": [
+        76,
+        -71
+      ],
+      "z": 5,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "flared-buttress",
+      "at": [
+        -45,
+        -52
+      ],
+      "z": 6,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "flared-buttress",
+      "at": [
+        48,
+        -54
+      ],
+      "z": 6,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "claw-root",
+      "at": [
+        -40,
+        -57
+      ],
+      "z": 6,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "claw-root",
+      "at": [
+        39,
+        -55
+      ],
+      "z": 6,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "socket": "WesternBough",
+      "at": [
+        -91,
+        -115
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "wine-shelf",
+          "at": [
+            -13,
+            8
+          ],
+          "z": 7,
+          "flip": false,
+          "turn": 0
+        },
+        {
+          "sprite": "spreading-ruby",
+          "at": [
+            -41,
+            4
+          ],
+          "z": 10,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "EasternBough",
+      "at": [
+        97,
+        -117
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "leaning-crimson",
+          "at": [
+            11,
+            1
+          ],
+          "z": 8,
+          "flip": false,
+          "turn": 0
+        },
+        {
+          "sprite": "ember-fork",
+          "at": [
+            58,
+            -2
+          ],
+          "z": 10,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "CrownFork",
+      "at": [
+        0,
+        -170
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "hanging-copper",
+          "at": [
+            -44,
+            0
+          ],
+          "z": 8,
+          "flip": false,
+          "turn": 0
+        },
+        {
+          "sprite": "spreading-ruby",
+          "at": [
+            27,
+            10
+          ],
+          "z": 8,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "DoorSeat",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "children": []
+    },
+    {
+      "socket": "Soil",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "children": []
+    }
+  ],
+  "maple-door": [
+    {
+      "sprite": "door-recess",
+      "at": [
+        0,
+        1
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "socket": "WestHinge",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "plank-west",
+          "at": [
+            0,
+            0
+          ],
+          "z": 1,
+          "flip": false,
+          "turn": 0
+        },
+        {
+          "sprite": "bronze-ring",
+          "at": [
+            -9,
+            -34
+          ],
+          "z": 2,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "EastHinge",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "plank-east",
+          "at": [
+            0,
+            0
+          ],
+          "z": 1,
+          "flip": false,
+          "turn": 0
+        },
+        {
+          "sprite": "bronze-ring",
+          "at": [
+            9,
+            -34
+          ],
+          "z": 2,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "sprite": "crossbeam",
+      "at": [
+        -40,
+        -77
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "crossbeam",
+      "at": [
+        40,
+        -77
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "lintel-peg",
+      "at": [
+        -57,
+        -76
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "lintel-peg",
+      "at": [
+        57,
+        -76
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "jamb-block",
+      "at": [
+        -43,
+        -2
+      ],
+      "z": 3,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "jamb-block",
+      "at": [
+        -43,
+        -17
+      ],
+      "z": 3,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "jamb-block",
+      "at": [
+        -43,
+        -32
+      ],
+      "z": 3,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "jamb-block",
+      "at": [
+        43,
+        -2
+      ],
+      "z": 3,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "jamb-block",
+      "at": [
+        43,
+        -17
+      ],
+      "z": 3,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "jamb-block",
+      "at": [
+        43,
+        -32
+      ],
+      "z": 3,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-1",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-2",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-3",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-4",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-5",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-6",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-7",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-8",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "arch-9",
+      "at": [
+        0,
+        -32
+      ],
+      "z": 4,
+      "flip": false,
+      "turn": 0
+    }
+  ],
+  "first-bites-gate": [
+    {
+      "prefab": "rooted-hero-maple",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "flip": false
+    },
+    {
+      "socket": "DoorSeat",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "children": [
+        {
+          "prefab": "maple-door",
+          "at": [
+            0,
+            0
+          ],
+          "z": 12,
+          "flip": false
+        }
+      ]
+    }
+  ],
+  "broad-offering": [
+    {
+      "contact": [
+        36,
+        5
+      ],
+      "at": [
+        1,
+        2
+      ],
+      "z": -2,
+      "alpha": 85
+    },
+    {
+      "sprite": "grass-tussock",
+      "at": [
+        -34,
+        1
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "grass-tussock",
+      "at": [
+        34,
+        -1
+      ],
+      "z": 0,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "plinth-bed",
+      "at": [
+        0,
+        0
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "plinth-top",
+      "at": [
+        0,
+        -3
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "socket": "ForageSeat",
+      "at": [
+        0,
+        -9
+      ],
+      "z": 0,
+      "children": []
+    }
+  ],
+  "low-offering": [
+    {
+      "contact": [
+        36,
+        5
+      ],
+      "at": [
+        1,
+        2
+      ],
+      "z": -2,
+      "alpha": 85
+    },
+    {
+      "sprite": "grass-tussock",
+      "at": [
+        -31,
+        1
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "grass-tussock",
+      "at": [
+        32,
+        -1
+      ],
+      "z": 0,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "plinth-bed",
+      "at": [
+        0,
+        0
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "plinth-top",
+      "at": [
+        0,
+        -3
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "socket": "ForageSeat",
+      "at": [
+        0,
+        -9
+      ],
+      "z": 0,
+      "children": []
+    },
+    {
+      "sprite": "maple-litter",
+      "at": [
+        31,
+        2
+      ],
+      "z": 3,
+      "flip": false,
+      "turn": 0
+    }
+  ],
+  "river-spur": [
+    {
+      "sprite": "stream-spur",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "stream-bend",
+      "at": [
+        0,
+        31
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "stream-fill",
+      "at": [
+        35,
+        0
+      ],
+      "z": -1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "stream-fill",
+      "at": [
+        35,
+        31
+      ],
+      "z": -1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "water-glint",
+      "at": [
+        38,
+        34
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "reed-tuft",
+      "at": [
+        2,
+        28
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "flat-skerry",
+      "at": [
+        2,
+        58
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "socket": "Extend",
+      "at": [
+        0,
+        62
+      ],
+      "z": 0,
+      "children": []
+    }
+  ],
+  "ravine-ledge": [
+    {
+      "sprite": "chasm-shelf",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "chasm-spur",
+      "at": [
+        0,
+        31
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "chasm-fill",
+      "at": [
+        35,
+        0
+      ],
+      "z": -1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "chasm-fill",
+      "at": [
+        35,
+        31
+      ],
+      "z": -1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "split-stone",
+      "at": [
+        -7,
+        17
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "grass-tussock",
+      "at": [
+        -4,
+        57
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "socket": "Extend",
+      "at": [
+        0,
+        62
+      ],
+      "z": 0,
+      "children": []
+    }
+  ],
+  "sanctuary-seat": [
+    {
+      "sprite": "votive-pillar",
+      "at": [
+        -41,
+        0
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "votive-pillar",
+      "at": [
+        41,
+        0
+      ],
+      "z": 0,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "prefab": "broad-offering",
+      "at": [
+        0,
+        7
+      ],
+      "z": 1,
+      "flip": false
+    },
+    {
+      "socket": "Trigger",
+      "at": [
+        0,
+        -6
+      ],
+      "z": 0,
+      "children": [
+        {
+          "sprite": "sleeping-seal",
+          "at": [
+            0,
+            0
+          ],
+          "z": 5,
+          "flip": false,
+          "turn": 0
+        }
+      ]
+    },
+    {
+      "socket": "Light",
+      "at": [
+        0,
+        -6
+      ],
+      "z": 0,
+      "children": []
+    }
+  ],
+  "brook-grove": [
+    {
+      "prefab": "red-fork-maple",
+      "at": [
+        0,
+        -5
+      ],
+      "z": 0,
+      "flip": false
+    },
+    {
+      "sprite": "windfall-log",
+      "at": [
+        27,
+        4
+      ],
+      "z": 8,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wood-aster",
+      "at": [
+        -19,
+        2
+      ],
+      "z": 9,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "sickle-fern",
+      "at": [
+        41,
+        2
+      ],
+      "z": 9,
+      "flip": false,
+      "turn": 0
+    }
+  ],
+  "upland-grove": [
+    {
+      "prefab": "leaning-ember",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "flip": false
+    },
+    {
+      "sprite": "ochre-boulder",
+      "at": [
+        -20,
+        6
+      ],
+      "z": 8,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "bracken-fan",
+      "at": [
+        16,
+        6
+      ],
+      "z": 9,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "fallen-spray",
+      "at": [
+        34,
+        8
+      ],
+      "z": 9,
+      "flip": false,
+      "turn": 0
+    }
+  ],
+  "woodland-floor": [
+    {
+      "sprite": "clay-0",
+      "at": [
+        0,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        62,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        124,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        186,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        248,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        310,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        372,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        434,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        496,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        558,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        620,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        682,
+        0
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        0,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        62,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        124,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        186,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        248,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        310,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        372,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        434,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        496,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        558,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        620,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        682,
+        62
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        0,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        62,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        124,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        186,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        248,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        310,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        372,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        434,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        496,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        558,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        620,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        682,
+        124
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        0,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        62,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        124,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        186,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        248,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        310,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        372,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        434,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        496,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        558,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        620,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        682,
+        186
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        0,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        62,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        124,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        186,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        248,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        310,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        372,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        434,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        496,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        558,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        620,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        682,
+        248
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        0,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        62,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        124,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        186,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        248,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        310,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        372,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        434,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        496,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        558,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        620,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        682,
+        310
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        0,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        62,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        124,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        186,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        248,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        310,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        372,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        434,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-2",
+      "at": [
+        496,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        558,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-0",
+      "at": [
+        620,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        682,
+        372
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        0,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        62,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        124,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        186,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        248,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        310,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        372,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        434,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        496,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        558,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-1",
+      "at": [
+        620,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-3",
+      "at": [
+        682,
+        434
+      ],
+      "z": -100,
+      "flip": false,
+      "turn": 0
+    }
+  ],
+  "first-bites": [
+    {
+      "prefab": "woodland-floor",
+      "at": [
+        0,
+        0
+      ],
+      "z": 0,
+      "flip": false
+    },
+    {
+      "sprite": "sun-break",
+      "at": [
+        114,
+        94
+      ],
+      "z": -75,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "slant-glade",
+      "at": [
+        96,
+        129
+      ],
+      "z": -76,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "slant-glade",
+      "at": [
+        -41,
+        179
+      ],
+      "z": -76,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-drift",
+      "at": [
+        370,
+        219
+      ],
+      "z": -74,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-drift",
+      "at": [
+        433,
+        303
+      ],
+      "z": -74,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "clay-drift",
+      "at": [
+        260,
+        273
+      ],
+      "z": -74,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "copper-flakes",
+      "at": [
+        366,
+        138
+      ],
+      "z": -70,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "copper-flakes",
+      "at": [
+        556,
+        209
+      ],
+      "z": -70,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "prefab": "first-bites-gate",
+      "at": [
+        365,
+        86
+      ],
+      "z": 25,
+      "flip": false
+    },
+    {
+      "sprite": "sun-break",
+      "at": [
+        119,
+        108
+      ],
+      "z": -74,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "warm-clay-wash",
+      "at": [
+        181,
+        137
+      ],
+      "z": -83,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "warm-clay-wash",
+      "at": [
+        280,
+        183
+      ],
+      "z": -83,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "warm-clay-wash",
+      "at": [
+        384,
+        224
+      ],
+      "z": -83,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "warm-clay-wash",
+      "at": [
+        474,
+        279
+      ],
+      "z": -83,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "warm-clay-wash",
+      "at": [
+        303,
+        309
+      ],
+      "z": -83,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "warm-clay-wash",
+      "at": [
+        169,
+        247
+      ],
+      "z": -83,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        68,
+        42
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "leaning-crimson",
+      "at": [
+        133,
+        20
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        206,
+        26
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        259,
+        -2
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        462,
+        -8
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        527,
+        24
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "leaning-crimson",
+      "at": [
+        554,
+        6
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        620,
+        31
+      ],
+      "z": 2,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        35,
+        152
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        716,
+        152
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        30,
+        244
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        700,
+        247
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        13,
+        322
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        698,
+        339
+      ],
+      "z": 1,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "prefab": "red-fork-maple",
+      "at": [
+        3,
+        164
+      ],
+      "z": 4,
+      "flip": false
+    },
+    {
+      "prefab": "copper-column",
+      "at": [
+        80,
+        115
+      ],
+      "z": 5,
+      "flip": true
+    },
+    {
+      "prefab": "leaning-ember",
+      "at": [
+        -20,
+        246
+      ],
+      "z": 6,
+      "flip": true
+    },
+    {
+      "prefab": "red-fork-maple",
+      "at": [
+        25,
+        324
+      ],
+      "z": 7,
+      "flip": true
+    },
+    {
+      "prefab": "copper-column",
+      "at": [
+        -19,
+        357
+      ],
+      "z": 8,
+      "flip": false
+    },
+    {
+      "prefab": "red-fork-maple",
+      "at": [
+        5,
+        428
+      ],
+      "z": 9,
+      "flip": false
+    },
+    {
+      "prefab": "copper-column",
+      "at": [
+        705,
+        113
+      ],
+      "z": 10,
+      "flip": false
+    },
+    {
+      "prefab": "red-fork-maple",
+      "at": [
+        747,
+        212
+      ],
+      "z": 11,
+      "flip": true
+    },
+    {
+      "prefab": "leaning-ember",
+      "at": [
+        728,
+        279
+      ],
+      "z": 12,
+      "flip": false
+    },
+    {
+      "prefab": "red-fork-maple",
+      "at": [
+        739,
+        368
+      ],
+      "z": 13,
+      "flip": true
+    },
+    {
+      "prefab": "copper-column",
+      "at": [
+        717,
+        428
+      ],
+      "z": 14,
+      "flip": true
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        15,
+        66
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "leaning-crimson",
+      "at": [
+        54,
+        102
+      ],
+      "z": 22,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "hanging-copper",
+      "at": [
+        8,
+        212
+      ],
+      "z": 22,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        12,
+        263
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        4,
+        354
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        14,
+        399
+      ],
+      "z": 22,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        215,
+        -7
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "hanging-copper",
+      "at": [
+        90,
+        -1
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        14,
+        18
+      ],
+      "z": 22,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        558,
+        -3
+      ],
+      "z": 22,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "hanging-copper",
+      "at": [
+        659,
+        5
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "ember-fork",
+      "at": [
+        667,
+        83
+      ],
+      "z": 22,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "leaning-crimson",
+      "at": [
+        715,
+        120
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        714,
+        219
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "hanging-copper",
+      "at": [
+        699,
+        278
+      ],
+      "z": 22,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "ember-fork",
+      "at": [
+        655,
+        313
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        658,
+        352
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "hanging-copper",
+      "at": [
+        723,
+        368
+      ],
+      "z": 22,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        698,
+        418
+      ],
+      "z": 22,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "copper-cascade",
+      "at": [
+        85,
+        4
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "carmine-umbrella",
+      "at": [
+        211,
+        -4
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "scarlet-spray",
+      "at": [
+        8,
+        68
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "carmine-umbrella",
+      "at": [
+        71,
+        100
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "copper-cascade",
+      "at": [
+        26,
+        204
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "scarlet-spray",
+      "at": [
+        40,
+        353
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "carmine-umbrella",
+      "at": [
+        560,
+        2
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "copper-cascade",
+      "at": [
+        672,
+        7
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "copper-cascade",
+      "at": [
+        639,
+        76
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "carmine-umbrella",
+      "at": [
+        697,
+        117
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "carmine-umbrella",
+      "at": [
+        692,
+        218
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "copper-cascade",
+      "at": [
+        661,
+        294
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "scarlet-spray",
+      "at": [
+        711,
+        397
+      ],
+      "z": 24,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "copper-cascade",
+      "at": [
+        320,
+        442
+      ],
+      "z": 52,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "scarlet-spray",
+      "at": [
+        195,
+        441
+      ],
+      "z": 52,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "ochre-boulder",
+      "at": [
+        142,
+        89
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "split-stone",
+      "at": [
+        502,
+        90
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "bracken-fan",
+      "at": [
+        167,
+        81
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "sickle-fern",
+      "at": [
+        545,
+        90
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "sumac-shrub",
+      "at": [
+        224,
+        86
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "flat-skerry",
+      "at": [
+        91,
+        196
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "sickle-fern",
+      "at": [
+        121,
+        219
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "ochre-boulder",
+      "at": [
+        101,
+        349
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "bracken-fan",
+      "at": [
+        104,
+        415
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "flat-skerry",
+      "at": [
+        626,
+        191
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "sickle-fern",
+      "at": [
+        652,
+        186
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "ochre-boulder",
+      "at": [
+        629,
+        398
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "bracken-fan",
+      "at": [
+        576,
+        432
+      ],
+      "z": 32,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "ember-fork",
+      "at": [
+        13,
+        463
+      ],
+      "z": 40,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        83,
+        476
+      ],
+      "z": 41,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        122,
+        459
+      ],
+      "z": 42,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "leaning-crimson",
+      "at": [
+        205,
+        452
+      ],
+      "z": 40,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "ember-fork",
+      "at": [
+        281,
+        468
+      ],
+      "z": 41,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "hanging-copper",
+      "at": [
+        320,
+        447
+      ],
+      "z": 42,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        385,
+        466
+      ],
+      "z": 40,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "leaning-crimson",
+      "at": [
+        461,
+        454
+      ],
+      "z": 41,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        518,
+        470
+      ],
+      "z": 42,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "sprite": "spreading-ruby",
+      "at": [
+        618,
+        452
+      ],
+      "z": 40,
+      "flip": false,
+      "turn": 0
+    },
+    {
+      "sprite": "wine-shelf",
+      "at": [
+        681,
+        461
+      ],
+      "z": 41,
+      "flip": true,
+      "turn": 0
+    },
+    {
+      "socket": "wild-berriesStand",
+      "at": [
+        272,
+        160
+      ],
+      "z": 0,
+      "children": [
+        {
+          "prefab": "broad-offering",
+          "at": [
+            0,
+            14
+          ],
+          "z": 36,
+          "flip": false
+        },
+        {
+          "sprite": "wild-berries",
+          "at": [
+            0,
+            5
+          ],
+          "z": 42,
+          "flip": false,
+          "turn": 0
+        },
+        {
+          "socket": "CellCenter",
+          "at": [
+            0,
+            0
+          ],
+          "z": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "socket": "golden-pearStand",
+      "at": [
+        458,
+        160
+      ],
+      "z": 0,
+      "children": [
+        {
+          "prefab": "low-offering",
+          "at": [
+            0,
+            14
+          ],
+          "z": 36,
+          "flip": false
+        },
+        {
+          "sprite": "golden-pear",
+          "at": [
+            0,
+            5
+          ],
+          "z": 42,
+          "flip": false,
+          "turn": 0
+        },
+        {
+          "socket": "CellCenter",
+          "at": [
+            0,
+            0
+          ],
+          "z": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "socket": "crabappleStand",
+      "at": [
+        365,
+        284
+      ],
+      "z": 0,
+      "children": [
+        {
+          "prefab": "broad-offering",
+          "at": [
+            0,
+            14
+          ],
+          "z": 36,
+          "flip": false
+        },
+        {
+          "sprite": "crabapple",
+          "at": [
+            0,
+            5
+          ],
+          "z": 42,
+          "flip": false,
+          "turn": 0
+        },
+        {
+          "socket": "CellCenter",
+          "at": [
+            0,
+            0
+          ],
+          "z": 0,
+          "children": []
+        }
+      ]
+    },
+    {
+      "sprite": "charlie-scale-study",
+      "at": [
+        241,
+        346
+      ],
+      "z": 50,
+      "flip": false,
+      "turn": 0
+    }
+  ]
+}

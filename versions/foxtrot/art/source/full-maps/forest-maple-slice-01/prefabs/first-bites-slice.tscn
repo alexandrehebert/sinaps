@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/soil.png" id="1"]
+[ext_resource type="Shader" path="res://shade.gdshader" id="2"]
+[ext_resource type="Script" path="res://study.gd" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Floor.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/section-RearCanopy.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Maple.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Gate.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Understory.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://prefabs/section-Canopy.tscn" id="9"]
+
+[sub_resource type="ShaderMaterial" id="Woodland"]
+shader = ExtResource("2")
+shader_parameter/woodland = true
+
+[node name="FirstBitesSlice" type="Node2D"]
+texture_filter = 1
+script = ExtResource("3")
+
+[node name="SceneOrigin" type="Node2D" parent="."]
+position = Vector2(-54,0)
+
+[node name="Clay" type="Sprite2D" parent="SceneOrigin"]
+z_index = -100
+texture = ExtResource("1")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0,0,896,384)
+
+[node name="RearTreeShade" type="Polygon2D" parent="SceneOrigin"]
+z_index = -81
+material = SubResource("Woodland")
+polygon = PackedVector2Array(0,0,900,0,900,266,0,266)
+uv = PackedVector2Array(0,0,1,0,1,1,0,1)
+
+[node name="Floor" parent="SceneOrigin" instance=ExtResource("4")]
+
+[node name="RearCanopy" parent="SceneOrigin" instance=ExtResource("5")]
+
+[node name="Maple" parent="SceneOrigin" instance=ExtResource("6")]
+
+[node name="Gate" parent="SceneOrigin" instance=ExtResource("7")]
+
+[node name="Understory" parent="SceneOrigin" instance=ExtResource("8")]
+
+[node name="Canopy" parent="SceneOrigin" instance=ExtResource("9")]
+

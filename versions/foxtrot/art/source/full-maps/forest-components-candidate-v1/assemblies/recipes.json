@@ -1,0 +1,4744 @@
+{
+  "near-verge": {
+    "name": "near-verge",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "south-bough-shade",
+        "xy": [
+          274,
+          837
+        ],
+        "children": [],
+        "asset": "south-bough-shade",
+        "z": -400
+      },
+      {
+        "name": "near-maple-copper-rib-shade",
+        "xy": [
+          139,
+          837
+        ],
+        "children": [],
+        "asset": "near-maple-copper-rib-shade",
+        "z": -391
+      },
+      {
+        "name": "near-plum-west-shade",
+        "xy": [
+          71,
+          881
+        ],
+        "children": [],
+        "asset": "near-plum-west-shade",
+        "z": -390
+      },
+      {
+        "name": "low-maple-foot-shade",
+        "xy": [
+          107,
+          812
+        ],
+        "children": [],
+        "asset": "low-maple-foot-shade",
+        "z": -374
+      },
+      {
+        "name": "east-red-foot-shade",
+        "xy": [
+          1342,
+          816
+        ],
+        "children": [],
+        "asset": "east-red-foot-shade",
+        "z": -350
+      },
+      {
+        "name": "south-red-west-shade",
+        "xy": [
+          234,
+          896
+        ],
+        "children": [],
+        "asset": "south-red-west-shade",
+        "z": -349
+      },
+      {
+        "name": "south-red-fork-shade",
+        "xy": [
+          410,
+          866
+        ],
+        "children": [],
+        "asset": "south-red-fork-shade",
+        "z": -348
+      },
+      {
+        "name": "south-amber-west-shade",
+        "xy": [
+          557,
+          887
+        ],
+        "children": [],
+        "asset": "south-amber-west-shade",
+        "z": -347
+      },
+      {
+        "name": "south-copper-high-shade",
+        "xy": [
+          647,
+          844
+        ],
+        "children": [],
+        "asset": "south-copper-high-shade",
+        "z": -346
+      },
+      {
+        "name": "south-copper-fork-shade",
+        "xy": [
+          754,
+          892
+        ],
+        "children": [],
+        "asset": "south-copper-fork-shade",
+        "z": -345
+      },
+      {
+        "name": "south-red-east-shade",
+        "xy": [
+          927,
+          878
+        ],
+        "children": [],
+        "asset": "south-red-east-shade",
+        "z": -344
+      },
+      {
+        "name": "south-plum-tip-shade",
+        "xy": [
+          1070,
+          900
+        ],
+        "children": [],
+        "asset": "south-plum-tip-shade",
+        "z": -343
+      },
+      {
+        "name": "south-red-terminal-shade",
+        "xy": [
+          1260,
+          887
+        ],
+        "children": [],
+        "asset": "south-red-terminal-shade",
+        "z": -342
+      },
+      {
+        "name": "southeast-block-shade",
+        "xy": [
+          1255,
+          808
+        ],
+        "children": [],
+        "asset": "southeast-block-shade",
+        "z": -336
+      },
+      {
+        "name": "southwest-fan-shade",
+        "xy": [
+          209,
+          839
+        ],
+        "children": [],
+        "asset": "southwest-fan-shade",
+        "z": -331
+      },
+      {
+        "name": "southeast-fan-shade",
+        "xy": [
+          1149,
+          854
+        ],
+        "children": [],
+        "asset": "southeast-fan-shade",
+        "z": -330
+      },
+      {
+        "name": "corner-grass-shade",
+        "xy": [
+          37,
+          886
+        ],
+        "children": [],
+        "asset": "corner-grass-shade",
+        "z": -329
+      },
+      {
+        "name": "near-maple-copper-rib-contact",
+        "xy": [
+          139,
+          837
+        ],
+        "children": [],
+        "asset": "near-maple-copper-rib-contact",
+        "z": -324
+      },
+      {
+        "name": "low-maple-foot-contact",
+        "xy": [
+          107,
+          812
+        ],
+        "children": [],
+        "asset": "low-maple-foot-contact",
+        "z": -314
+      },
+      {
+        "name": "southeast-block-contact",
+        "xy": [
+          1255,
+          808
+        ],
+        "children": [],
+        "asset": "southeast-block-contact",
+        "z": -308
+      },
+      {
+        "name": "southwest-fan-contact",
+        "xy": [
+          209,
+          839
+        ],
+        "children": [],
+        "asset": "southwest-fan-contact",
+        "z": -303
+      },
+      {
+        "name": "southeast-fan-contact",
+        "xy": [
+          1149,
+          854
+        ],
+        "children": [],
+        "asset": "southeast-fan-contact",
+        "z": -302
+      },
+      {
+        "name": "corner-grass-contact",
+        "xy": [
+          37,
+          886
+        ],
+        "children": [],
+        "asset": "corner-grass-contact",
+        "z": -301
+      },
+      {
+        "name": "near-plum-west",
+        "xy": [
+          71,
+          881
+        ],
+        "children": [],
+        "asset": "near-plum-west",
+        "z": -295
+      },
+      {
+        "name": "low-maple-foot",
+        "xy": [
+          107,
+          812
+        ],
+        "children": [
+          {
+            "name": "near-maple-copper-rib-seat",
+            "xy": [
+              32,
+              25
+            ],
+            "children": [
+              {
+                "name": "near-maple-copper-rib",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "near-maple-copper-rib",
+                "z": -296
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "red-west-bottom-seat",
+            "xy": [
+              7,
+              -56
+            ],
+            "children": [
+              {
+                "name": "red-west-bottom",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "red-west-bottom",
+                "z": -253
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "low-maple-foot",
+        "z": -267
+      },
+      {
+        "name": "east-red-foot",
+        "xy": [
+          1342,
+          816
+        ],
+        "children": [],
+        "asset": "east-red-foot",
+        "z": -241
+      },
+      {
+        "name": "south-red-west",
+        "xy": [
+          234,
+          896
+        ],
+        "children": [],
+        "asset": "south-red-west",
+        "z": -240
+      },
+      {
+        "name": "south-red-fork",
+        "xy": [
+          410,
+          866
+        ],
+        "children": [],
+        "asset": "south-red-fork",
+        "z": -239
+      },
+      {
+        "name": "south-amber-west",
+        "xy": [
+          557,
+          887
+        ],
+        "children": [],
+        "asset": "south-amber-west",
+        "z": -238
+      },
+      {
+        "name": "south-copper-high",
+        "xy": [
+          647,
+          844
+        ],
+        "children": [],
+        "asset": "south-copper-high",
+        "z": -237
+      },
+      {
+        "name": "south-copper-fork",
+        "xy": [
+          754,
+          892
+        ],
+        "children": [],
+        "asset": "south-copper-fork",
+        "z": -236
+      },
+      {
+        "name": "south-red-east",
+        "xy": [
+          927,
+          878
+        ],
+        "children": [],
+        "asset": "south-red-east",
+        "z": -235
+      },
+      {
+        "name": "south-plum-tip",
+        "xy": [
+          1070,
+          900
+        ],
+        "children": [],
+        "asset": "south-plum-tip",
+        "z": -234
+      },
+      {
+        "name": "south-red-terminal",
+        "xy": [
+          1260,
+          887
+        ],
+        "children": [],
+        "asset": "south-red-terminal",
+        "z": -233
+      },
+      {
+        "name": "southeast-block",
+        "xy": [
+          1255,
+          808
+        ],
+        "children": [],
+        "asset": "southeast-block",
+        "z": -227
+      },
+      {
+        "name": "southwest-fan",
+        "xy": [
+          209,
+          839
+        ],
+        "children": [],
+        "asset": "southwest-fan",
+        "z": -222
+      },
+      {
+        "name": "southeast-fan",
+        "xy": [
+          1149,
+          854
+        ],
+        "children": [],
+        "asset": "southeast-fan",
+        "z": -221
+      },
+      {
+        "name": "corner-grass",
+        "xy": [
+          37,
+          886
+        ],
+        "children": [],
+        "asset": "corner-grass",
+        "z": -220
+      }
+    ]
+  },
+  "east-verge": {
+    "name": "east-verge",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "east-middle-bank-shade",
+        "xy": [
+          1315,
+          389
+        ],
+        "children": [],
+        "asset": "east-middle-bank-shade",
+        "z": -399
+      },
+      {
+        "name": "east-underleaf-shade",
+        "xy": [
+          1396,
+          546
+        ],
+        "children": [],
+        "asset": "east-underleaf-shade",
+        "z": -388
+      },
+      {
+        "name": "east-rim-scarlet-shade",
+        "xy": [
+          1380,
+          230
+        ],
+        "children": [],
+        "asset": "east-rim-scarlet-shade",
+        "z": -358
+      },
+      {
+        "name": "east-rim-tip-shade",
+        "xy": [
+          1432,
+          352
+        ],
+        "children": [],
+        "asset": "east-rim-tip-shade",
+        "z": -357
+      },
+      {
+        "name": "east-flame-fan-shade",
+        "xy": [
+          1386,
+          431
+        ],
+        "children": [],
+        "asset": "east-flame-fan-shade",
+        "z": -356
+      },
+      {
+        "name": "east-gold-high-shade",
+        "xy": [
+          1328,
+          522
+        ],
+        "children": [],
+        "asset": "east-gold-high-shade",
+        "z": -355
+      },
+      {
+        "name": "east-gold-low-shade",
+        "xy": [
+          1278,
+          613
+        ],
+        "children": [],
+        "asset": "east-gold-low-shade",
+        "z": -354
+      },
+      {
+        "name": "east-copper-tip-shade",
+        "xy": [
+          1426,
+          574
+        ],
+        "children": [],
+        "asset": "east-copper-tip-shade",
+        "z": -353
+      },
+      {
+        "name": "east-crimson-low-shade",
+        "xy": [
+          1230,
+          694
+        ],
+        "children": [],
+        "asset": "east-crimson-low-shade",
+        "z": -352
+      },
+      {
+        "name": "east-honey-tip-shade",
+        "xy": [
+          1393,
+          718
+        ],
+        "children": [],
+        "asset": "east-honey-tip-shade",
+        "z": -351
+      },
+      {
+        "name": "east-low-shade",
+        "xy": [
+          1248,
+          388
+        ],
+        "children": [],
+        "asset": "east-low-shade",
+        "z": -338
+      },
+      {
+        "name": "cliff-fan-shade",
+        "xy": [
+          1311,
+          380
+        ],
+        "children": [],
+        "asset": "cliff-fan-shade",
+        "z": -332
+      },
+      {
+        "name": "east-low-contact",
+        "xy": [
+          1248,
+          388
+        ],
+        "children": [],
+        "asset": "east-low-contact",
+        "z": -310
+      },
+      {
+        "name": "cliff-fan-contact",
+        "xy": [
+          1311,
+          380
+        ],
+        "children": [],
+        "asset": "cliff-fan-contact",
+        "z": -304
+      },
+      {
+        "name": "east-underleaf",
+        "xy": [
+          1396,
+          546
+        ],
+        "children": [],
+        "asset": "east-underleaf",
+        "z": -293
+      },
+      {
+        "name": "east-rim-scarlet",
+        "xy": [
+          1380,
+          230
+        ],
+        "children": [],
+        "asset": "east-rim-scarlet",
+        "z": -250
+      },
+      {
+        "name": "east-rim-tip",
+        "xy": [
+          1432,
+          352
+        ],
+        "children": [],
+        "asset": "east-rim-tip",
+        "z": -249
+      },
+      {
+        "name": "east-flame-fan",
+        "xy": [
+          1386,
+          431
+        ],
+        "children": [],
+        "asset": "east-flame-fan",
+        "z": -248
+      },
+      {
+        "name": "east-gold-high",
+        "xy": [
+          1328,
+          522
+        ],
+        "children": [],
+        "asset": "east-gold-high",
+        "z": -247
+      },
+      {
+        "name": "east-gold-low-rear-bough",
+        "xy": [
+          1278,
+          613
+        ],
+        "children": [],
+        "asset": "east-gold-low-rear-bough",
+        "z": -246
+      },
+      {
+        "name": "east-gold-low",
+        "xy": [
+          1278,
+          613
+        ],
+        "children": [],
+        "asset": "east-gold-low",
+        "z": -245
+      },
+      {
+        "name": "east-copper-tip",
+        "xy": [
+          1426,
+          574
+        ],
+        "children": [],
+        "asset": "east-copper-tip",
+        "z": -244
+      },
+      {
+        "name": "east-crimson-low",
+        "xy": [
+          1230,
+          694
+        ],
+        "children": [],
+        "asset": "east-crimson-low",
+        "z": -243
+      },
+      {
+        "name": "east-honey-tip",
+        "xy": [
+          1393,
+          718
+        ],
+        "children": [],
+        "asset": "east-honey-tip",
+        "z": -242
+      },
+      {
+        "name": "east-low",
+        "xy": [
+          1248,
+          388
+        ],
+        "children": [],
+        "asset": "east-low",
+        "z": -229
+      },
+      {
+        "name": "cliff-fan",
+        "xy": [
+          1311,
+          380
+        ],
+        "children": [],
+        "asset": "cliff-fan",
+        "z": -223
+      }
+    ]
+  },
+  "west-verge": {
+    "name": "west-verge",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "west-lower-bank-shade",
+        "xy": [
+          -10,
+          520
+        ],
+        "children": [],
+        "asset": "west-lower-bank-shade",
+        "z": -398
+      },
+      {
+        "name": "amber-underleaf-shade",
+        "xy": [
+          80,
+          481
+        ],
+        "children": [],
+        "asset": "amber-underleaf-shade",
+        "z": -389
+      },
+      {
+        "name": "bank-upright-shade",
+        "xy": [
+          151,
+          354
+        ],
+        "children": [],
+        "asset": "bank-upright-shade",
+        "z": -377
+      },
+      {
+        "name": "bank-sloping-limb-shade",
+        "xy": [
+          110,
+          585
+        ],
+        "children": [],
+        "asset": "bank-sloping-limb-shade",
+        "z": -376
+      },
+      {
+        "name": "bank-moss-root-shade",
+        "xy": [
+          53,
+          554
+        ],
+        "children": [],
+        "asset": "bank-moss-root-shade",
+        "z": -375
+      },
+      {
+        "name": "red-west-low-shade",
+        "xy": [
+          154,
+          211
+        ],
+        "children": [],
+        "asset": "red-west-low-shade",
+        "z": -367
+      },
+      {
+        "name": "west-plum-tip-shade",
+        "xy": [
+          25,
+          270
+        ],
+        "children": [],
+        "asset": "west-plum-tip-shade",
+        "z": -366
+      },
+      {
+        "name": "amber-west-upper-shade",
+        "xy": [
+          47,
+          366
+        ],
+        "children": [],
+        "asset": "amber-west-upper-shade",
+        "z": -365
+      },
+      {
+        "name": "amber-west-mid-shade",
+        "xy": [
+          64,
+          426
+        ],
+        "children": [],
+        "asset": "amber-west-mid-shade",
+        "z": -364
+      },
+      {
+        "name": "amber-west-tail-shade",
+        "xy": [
+          122,
+          476
+        ],
+        "children": [],
+        "asset": "amber-west-tail-shade",
+        "z": -363
+      },
+      {
+        "name": "plum-west-bottom-shade",
+        "xy": [
+          60,
+          696
+        ],
+        "children": [],
+        "asset": "plum-west-bottom-shade",
+        "z": -362
+      },
+      {
+        "name": "red-west-bottom-shade",
+        "xy": [
+          114,
+          756
+        ],
+        "children": [],
+        "asset": "red-west-bottom-shade",
+        "z": -361
+      },
+      {
+        "name": "west-split-shade",
+        "xy": [
+          199,
+          405
+        ],
+        "children": [],
+        "asset": "west-split-shade",
+        "z": -339
+      },
+      {
+        "name": "southwest-wedge-shade",
+        "xy": [
+          200,
+          701
+        ],
+        "children": [],
+        "asset": "southwest-wedge-shade",
+        "z": -337
+      },
+      {
+        "name": "west-fan-shade",
+        "xy": [
+          243,
+          440
+        ],
+        "children": [],
+        "asset": "west-fan-shade",
+        "z": -333
+      },
+      {
+        "name": "bank-upright-contact",
+        "xy": [
+          151,
+          354
+        ],
+        "children": [],
+        "asset": "bank-upright-contact",
+        "z": -316
+      },
+      {
+        "name": "bank-moss-root-contact",
+        "xy": [
+          53,
+          554
+        ],
+        "children": [],
+        "asset": "bank-moss-root-contact",
+        "z": -315
+      },
+      {
+        "name": "west-split-contact",
+        "xy": [
+          199,
+          405
+        ],
+        "children": [],
+        "asset": "west-split-contact",
+        "z": -311
+      },
+      {
+        "name": "southwest-wedge-contact",
+        "xy": [
+          200,
+          701
+        ],
+        "children": [],
+        "asset": "southwest-wedge-contact",
+        "z": -309
+      },
+      {
+        "name": "west-fan-contact",
+        "xy": [
+          243,
+          440
+        ],
+        "children": [],
+        "asset": "west-fan-contact",
+        "z": -305
+      },
+      {
+        "name": "amber-underleaf",
+        "xy": [
+          80,
+          481
+        ],
+        "children": [],
+        "asset": "amber-underleaf",
+        "z": -294
+      },
+      {
+        "name": "rooted-red-maple",
+        "xy": [
+          151,
+          354
+        ],
+        "children": [],
+        "prefab": "rooted-red-maple"
+      },
+      {
+        "name": "bank-sloping-limb",
+        "xy": [
+          110,
+          585
+        ],
+        "children": [
+          {
+            "name": "bank-moss-root-seat",
+            "xy": [
+              -57,
+              -31
+            ],
+            "children": [
+              {
+                "name": "bank-moss-root",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "bank-moss-root",
+                "z": -268
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "amber-west-tail-seat",
+            "xy": [
+              12,
+              -109
+            ],
+            "children": [
+              {
+                "name": "amber-west-tail",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "amber-west-tail",
+                "z": -255
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "bank-sloping-limb",
+        "z": -269
+      },
+      {
+        "name": "west-plum-tip",
+        "xy": [
+          25,
+          270
+        ],
+        "children": [],
+        "asset": "west-plum-tip",
+        "z": -258
+      },
+      {
+        "name": "amber-west-upper",
+        "xy": [
+          47,
+          366
+        ],
+        "children": [],
+        "asset": "amber-west-upper",
+        "z": -257
+      },
+      {
+        "name": "amber-west-mid",
+        "xy": [
+          64,
+          426
+        ],
+        "children": [],
+        "asset": "amber-west-mid",
+        "z": -256
+      },
+      {
+        "name": "plum-west-bottom",
+        "xy": [
+          60,
+          696
+        ],
+        "children": [],
+        "asset": "plum-west-bottom",
+        "z": -254
+      },
+      {
+        "name": "west-split",
+        "xy": [
+          199,
+          405
+        ],
+        "children": [],
+        "asset": "west-split",
+        "z": -230
+      },
+      {
+        "name": "southwest-wedge",
+        "xy": [
+          200,
+          701
+        ],
+        "children": [],
+        "asset": "southwest-wedge",
+        "z": -228
+      },
+      {
+        "name": "west-fan",
+        "xy": [
+          243,
+          440
+        ],
+        "children": [],
+        "asset": "west-fan",
+        "z": -224
+      }
+    ]
+  },
+  "hero-maple": {
+    "name": "hero-maple",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "north-threshold-shadow",
+        "xy": [
+          624,
+          144
+        ],
+        "children": [],
+        "asset": "north-threshold-shadow",
+        "z": -397
+      },
+      {
+        "name": "maple-east-hollow",
+        "xy": [
+          984,
+          0
+        ],
+        "children": [],
+        "asset": "maple-east-hollow",
+        "z": -396
+      },
+      {
+        "name": "maple-east-root-bed",
+        "xy": [
+          781,
+          0
+        ],
+        "children": [],
+        "asset": "maple-east-root-bed",
+        "z": -395
+      },
+      {
+        "name": "maple-west-root-bed",
+        "xy": [
+          414,
+          47
+        ],
+        "children": [],
+        "asset": "maple-west-root-bed",
+        "z": -394
+      },
+      {
+        "name": "maple-west-hollow",
+        "xy": [
+          214,
+          0
+        ],
+        "children": [],
+        "asset": "maple-west-hollow",
+        "z": -393
+      },
+      {
+        "name": "north-bole-spur-shade",
+        "xy": [
+          356,
+          154
+        ],
+        "children": [],
+        "asset": "north-bole-spur-shade",
+        "z": -392
+      },
+      {
+        "name": "maple-buried-rib-shade",
+        "xy": [
+          423,
+          113
+        ],
+        "children": [],
+        "asset": "maple-buried-rib-shade",
+        "z": -387
+      },
+      {
+        "name": "north-fan-extended-frond-shade",
+        "xy": [
+          338,
+          152
+        ],
+        "children": [],
+        "asset": "north-fan-extended-frond-shade",
+        "z": -386
+      },
+      {
+        "name": "west-maple-bole-shade",
+        "xy": [
+          590,
+          146
+        ],
+        "children": [],
+        "asset": "west-maple-bole-shade",
+        "z": -385
+      },
+      {
+        "name": "east-maple-bole-shade",
+        "xy": [
+          855,
+          150
+        ],
+        "children": [],
+        "asset": "east-maple-bole-shade",
+        "z": -384
+      },
+      {
+        "name": "west-reaching-bough-shade",
+        "xy": [
+          509,
+          62
+        ],
+        "children": [],
+        "asset": "west-reaching-bough-shade",
+        "z": -383
+      },
+      {
+        "name": "east-reaching-bough-shade",
+        "xy": [
+          949,
+          51
+        ],
+        "children": [],
+        "asset": "east-reaching-bough-shade",
+        "z": -382
+      },
+      {
+        "name": "west-moss-root-shade",
+        "xy": [
+          554,
+          93
+        ],
+        "children": [],
+        "asset": "west-moss-root-shade",
+        "z": -381
+      },
+      {
+        "name": "west-fork-root-shade",
+        "xy": [
+          598,
+          91
+        ],
+        "children": [],
+        "asset": "west-fork-root-shade",
+        "z": -380
+      },
+      {
+        "name": "east-fork-root-shade",
+        "xy": [
+          862,
+          99
+        ],
+        "children": [],
+        "asset": "east-fork-root-shade",
+        "z": -379
+      },
+      {
+        "name": "east-moss-root-shade",
+        "xy": [
+          913,
+          86
+        ],
+        "children": [],
+        "asset": "east-moss-root-shade",
+        "z": -378
+      },
+      {
+        "name": "upper-west-plum-shade",
+        "xy": [
+          51,
+          100
+        ],
+        "children": [],
+        "asset": "upper-west-plum-shade",
+        "z": -373
+      },
+      {
+        "name": "upper-west-copper-shade",
+        "xy": [
+          173,
+          65
+        ],
+        "children": [],
+        "asset": "upper-west-copper-shade",
+        "z": -372
+      },
+      {
+        "name": "maple-west-fan-shade",
+        "xy": [
+          412,
+          32
+        ],
+        "children": [],
+        "asset": "maple-west-fan-shade",
+        "z": -371
+      },
+      {
+        "name": "maple-east-fan-shade",
+        "xy": [
+          1130,
+          53
+        ],
+        "children": [],
+        "asset": "maple-east-fan-shade",
+        "z": -370
+      },
+      {
+        "name": "upper-east-copper-shade",
+        "xy": [
+          1327,
+          64
+        ],
+        "children": [],
+        "asset": "upper-east-copper-shade",
+        "z": -369
+      },
+      {
+        "name": "red-west-high-shade",
+        "xy": [
+          52,
+          173
+        ],
+        "children": [],
+        "asset": "red-west-high-shade",
+        "z": -368
+      },
+      {
+        "name": "east-rim-red-shade",
+        "xy": [
+          1433,
+          102
+        ],
+        "children": [],
+        "asset": "east-rim-red-shade",
+        "z": -360
+      },
+      {
+        "name": "east-honey-bough-shade",
+        "xy": [
+          1262,
+          161
+        ],
+        "children": [],
+        "asset": "east-honey-bough-shade",
+        "z": -359
+      },
+      {
+        "name": "moss-round-shade",
+        "xy": [
+          279,
+          173
+        ],
+        "children": [],
+        "asset": "moss-round-shade",
+        "z": -341
+      },
+      {
+        "name": "ochre-tall-shade",
+        "xy": [
+          1011,
+          173
+        ],
+        "children": [],
+        "asset": "ochre-tall-shade",
+        "z": -340
+      },
+      {
+        "name": "north-fan-shade",
+        "xy": [
+          333,
+          161
+        ],
+        "children": [],
+        "asset": "north-fan-shade",
+        "z": -335
+      },
+      {
+        "name": "east-fan-shade",
+        "xy": [
+          1098,
+          177
+        ],
+        "children": [],
+        "asset": "east-fan-shade",
+        "z": -334
+      },
+      {
+        "name": "north-bole-spur-contact",
+        "xy": [
+          356,
+          154
+        ],
+        "children": [],
+        "asset": "north-bole-spur-contact",
+        "z": -325
+      },
+      {
+        "name": "north-fan-extended-frond-contact",
+        "xy": [
+          338,
+          152
+        ],
+        "children": [],
+        "asset": "north-fan-extended-frond-contact",
+        "z": -323
+      },
+      {
+        "name": "west-maple-bole-contact",
+        "xy": [
+          590,
+          146
+        ],
+        "children": [],
+        "asset": "west-maple-bole-contact",
+        "z": -322
+      },
+      {
+        "name": "east-maple-bole-contact",
+        "xy": [
+          855,
+          150
+        ],
+        "children": [],
+        "asset": "east-maple-bole-contact",
+        "z": -321
+      },
+      {
+        "name": "west-moss-root-contact",
+        "xy": [
+          554,
+          93
+        ],
+        "children": [],
+        "asset": "west-moss-root-contact",
+        "z": -320
+      },
+      {
+        "name": "west-fork-root-contact",
+        "xy": [
+          598,
+          91
+        ],
+        "children": [],
+        "asset": "west-fork-root-contact",
+        "z": -319
+      },
+      {
+        "name": "east-fork-root-contact",
+        "xy": [
+          862,
+          99
+        ],
+        "children": [],
+        "asset": "east-fork-root-contact",
+        "z": -318
+      },
+      {
+        "name": "east-moss-root-contact",
+        "xy": [
+          913,
+          86
+        ],
+        "children": [],
+        "asset": "east-moss-root-contact",
+        "z": -317
+      },
+      {
+        "name": "moss-round-contact",
+        "xy": [
+          279,
+          173
+        ],
+        "children": [],
+        "asset": "moss-round-contact",
+        "z": -313
+      },
+      {
+        "name": "ochre-tall-contact",
+        "xy": [
+          1011,
+          173
+        ],
+        "children": [],
+        "asset": "ochre-tall-contact",
+        "z": -312
+      },
+      {
+        "name": "north-fan-contact",
+        "xy": [
+          333,
+          161
+        ],
+        "children": [],
+        "asset": "north-fan-contact",
+        "z": -307
+      },
+      {
+        "name": "east-fan-contact",
+        "xy": [
+          1098,
+          177
+        ],
+        "children": [],
+        "asset": "east-fan-contact",
+        "z": -306
+      },
+      {
+        "name": "north-fan-extended-frond",
+        "xy": [
+          338,
+          152
+        ],
+        "children": [],
+        "asset": "north-fan-extended-frond",
+        "z": -291
+      },
+      {
+        "name": "door-sill",
+        "xy": [
+          728,
+          174
+        ],
+        "children": [],
+        "asset": "door-sill",
+        "z": -290
+      },
+      {
+        "name": "west-maple-bole",
+        "xy": [
+          590,
+          146
+        ],
+        "children": [
+          {
+            "name": "maple-buried-rib-seat",
+            "xy": [
+              -167,
+              -33
+            ],
+            "children": [
+              {
+                "name": "maple-buried-rib",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "maple-buried-rib",
+                "z": -292
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "west-reaching-bough-seat",
+            "xy": [
+              -81,
+              -84
+            ],
+            "children": [
+              {
+                "name": "west-reaching-bough",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [
+                  {
+                    "name": "north-bole-spur-seat",
+                    "xy": [
+                      -153,
+                      92
+                    ],
+                    "children": [
+                      {
+                        "name": "north-bole-spur",
+                        "xy": [
+                          0,
+                          0
+                        ],
+                        "children": [],
+                        "asset": "north-bole-spur",
+                        "z": -297
+                      }
+                    ],
+                    "socket": true
+                  },
+                  {
+                    "name": "maple-west-fan-seat",
+                    "xy": [
+                      -97,
+                      -30
+                    ],
+                    "children": [
+                      {
+                        "name": "maple-west-fan",
+                        "xy": [
+                          0,
+                          0
+                        ],
+                        "children": [],
+                        "asset": "maple-west-fan",
+                        "z": -264
+                      }
+                    ],
+                    "socket": true
+                  },
+                  {
+                    "name": "root-scarlet-sprig-seat",
+                    "xy": [
+                      -72,
+                      103
+                    ],
+                    "children": [
+                      {
+                        "name": "root-scarlet-sprig",
+                        "xy": [
+                          0,
+                          0
+                        ],
+                        "children": [],
+                        "asset": "root-scarlet-sprig",
+                        "z": -219
+                      }
+                    ],
+                    "socket": true
+                  }
+                ],
+                "asset": "west-reaching-bough",
+                "z": -276
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "west-moss-root-seat",
+            "xy": [
+              -36,
+              -53
+            ],
+            "children": [
+              {
+                "name": "west-moss-root",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "west-moss-root",
+                "z": -274
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "west-fork-root-seat",
+            "xy": [
+              8,
+              -55
+            ],
+            "children": [
+              {
+                "name": "west-fork-root",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "west-fork-root",
+                "z": -273
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "west-maple-bole",
+        "z": -278
+      },
+      {
+        "name": "east-maple-bole",
+        "xy": [
+          855,
+          150
+        ],
+        "children": [
+          {
+            "name": "east-reaching-bough-seat",
+            "xy": [
+              94,
+              -99
+            ],
+            "children": [
+              {
+                "name": "east-reaching-bough",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [
+                  {
+                    "name": "maple-east-fan-seat",
+                    "xy": [
+                      181,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "name": "maple-east-fan",
+                        "xy": [
+                          0,
+                          0
+                        ],
+                        "children": [],
+                        "asset": "maple-east-fan",
+                        "z": -263
+                      }
+                    ],
+                    "socket": true
+                  }
+                ],
+                "asset": "east-reaching-bough",
+                "z": -275
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "east-fork-root-seat",
+            "xy": [
+              7,
+              -51
+            ],
+            "children": [
+              {
+                "name": "east-fork-root",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "east-fork-root",
+                "z": -272
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "east-moss-root-seat",
+            "xy": [
+              58,
+              -64
+            ],
+            "children": [
+              {
+                "name": "east-moss-root",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "east-moss-root",
+                "z": -271
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "east-maple-bole",
+        "z": -277
+      },
+      {
+        "name": "upper-west-plum",
+        "xy": [
+          51,
+          100
+        ],
+        "children": [],
+        "asset": "upper-west-plum",
+        "z": -266
+      },
+      {
+        "name": "upper-west-copper",
+        "xy": [
+          173,
+          65
+        ],
+        "children": [],
+        "asset": "upper-west-copper",
+        "z": -265
+      },
+      {
+        "name": "upper-east-copper",
+        "xy": [
+          1327,
+          64
+        ],
+        "children": [],
+        "asset": "upper-east-copper",
+        "z": -262
+      },
+      {
+        "name": "red-west-high",
+        "xy": [
+          52,
+          173
+        ],
+        "children": [],
+        "asset": "red-west-high",
+        "z": -261
+      },
+      {
+        "name": "east-rim-red",
+        "xy": [
+          1433,
+          102
+        ],
+        "children": [],
+        "asset": "east-rim-red",
+        "z": -252
+      },
+      {
+        "name": "east-honey-bough",
+        "xy": [
+          1262,
+          161
+        ],
+        "children": [],
+        "asset": "east-honey-bough",
+        "z": -251
+      },
+      {
+        "name": "moss-round",
+        "xy": [
+          279,
+          173
+        ],
+        "children": [],
+        "asset": "moss-round",
+        "z": -232
+      },
+      {
+        "name": "ochre-tall",
+        "xy": [
+          1011,
+          173
+        ],
+        "children": [],
+        "asset": "ochre-tall",
+        "z": -231
+      },
+      {
+        "name": "north-fan",
+        "xy": [
+          333,
+          161
+        ],
+        "children": [],
+        "asset": "north-fan",
+        "z": -226
+      },
+      {
+        "name": "east-fan",
+        "xy": [
+          1098,
+          177
+        ],
+        "children": [],
+        "asset": "east-fan",
+        "z": -225
+      },
+      {
+        "name": "copper-lintel",
+        "xy": [
+          729,
+          26
+        ],
+        "children": [
+          {
+            "name": "inner-east-header-seat",
+            "xy": [
+              65,
+              -8
+            ],
+            "children": [
+              {
+                "name": "inner-east-header",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "inner-east-header",
+                "z": -289
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "inner-west-header-seat",
+            "xy": [
+              -68,
+              -8
+            ],
+            "children": [
+              {
+                "name": "inner-west-header",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "inner-west-header",
+                "z": -288
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "west-boss-seat",
+            "xy": [
+              -118,
+              2
+            ],
+            "children": [
+              {
+                "name": "west-boss",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "west-boss",
+                "z": -217
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "east-boss-seat",
+            "xy": [
+              115,
+              2
+            ],
+            "children": [
+              {
+                "name": "east-boss",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "east-boss",
+                "z": -216
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "maple-keystone-seat",
+            "xy": [
+              -2,
+              4
+            ],
+            "children": [
+              {
+                "name": "maple-keystone",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "maple-keystone",
+                "z": -211
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "copper-lintel",
+        "z": -218
+      },
+      {
+        "name": "west-jamb",
+        "xy": [
+          650,
+          174
+        ],
+        "children": [
+          {
+            "name": "arch-west-seat",
+            "xy": [
+              1,
+              -100
+            ],
+            "children": [
+              {
+                "name": "arch-west",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "arch-west",
+                "z": -213
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "west-jamb",
+        "z": -215
+      },
+      {
+        "name": "east-jamb",
+        "xy": [
+          807,
+          174
+        ],
+        "children": [
+          {
+            "name": "arch-east-seat",
+            "xy": [
+              -1,
+              -100
+            ],
+            "children": [
+              {
+                "name": "arch-east",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "arch-east",
+                "z": -212
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "east-jamb",
+        "z": -214
+      },
+      {
+        "name": "passage",
+        "xy": [
+          728,
+          168
+        ],
+        "children": [],
+        "asset": "passage",
+        "z": -198
+      },
+      {
+        "name": "left-door",
+        "xy": [
+          728,
+          168
+        ],
+        "children": [
+          {
+            "name": "west-ring-seat",
+            "xy": [
+              -15,
+              -67
+            ],
+            "children": [
+              {
+                "name": "west-ring",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "west-ring",
+                "z": -195
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "left-door",
+        "z": -197
+      },
+      {
+        "name": "right-door",
+        "xy": [
+          728,
+          168
+        ],
+        "children": [
+          {
+            "name": "east-ring-seat",
+            "xy": [
+              14,
+              -67
+            ],
+            "children": [
+              {
+                "name": "east-ring",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "east-ring",
+                "z": -194
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "right-door",
+        "z": -196
+      }
+    ]
+  },
+  "berry-altar": {
+    "name": "berry-altar",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "berry-offering",
+        "xy": [
+          544,
+          320
+        ],
+        "children": [],
+        "prefab": "berry-offering"
+      }
+    ]
+  },
+  "pear-altar": {
+    "name": "pear-altar",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "pear-offering",
+        "xy": [
+          916,
+          320
+        ],
+        "children": [],
+        "prefab": "pear-offering"
+      }
+    ]
+  },
+  "apple-altar": {
+    "name": "apple-altar",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "apple-offering",
+        "xy": [
+          730,
+          568
+        ],
+        "children": [],
+        "prefab": "apple-offering"
+      }
+    ]
+  },
+  "clearing-light": {
+    "name": "clearing-light",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "slant-light",
+        "xy": [
+          373,
+          174
+        ],
+        "children": [],
+        "asset": "slant-light",
+        "z": -287
+      },
+      {
+        "name": "clay-glint",
+        "xy": [
+          284,
+          187
+        ],
+        "children": [],
+        "asset": "clay-glint",
+        "z": -286
+      },
+      {
+        "name": "low-light",
+        "xy": [
+          223,
+          218
+        ],
+        "children": [],
+        "asset": "low-light",
+        "z": -285
+      },
+      {
+        "name": "clay-shelf-west",
+        "xy": [
+          207,
+          274
+        ],
+        "children": [],
+        "asset": "clay-shelf-west",
+        "z": -284
+      },
+      {
+        "name": "clay-shelf-mid",
+        "xy": [
+          499,
+          408
+        ],
+        "children": [],
+        "asset": "clay-shelf-mid",
+        "z": -283
+      },
+      {
+        "name": "clay-shelf-east",
+        "xy": [
+          823,
+          713
+        ],
+        "children": [],
+        "asset": "clay-shelf-east",
+        "z": -282
+      },
+      {
+        "name": "clay-fleck-pair",
+        "xy": [
+          738,
+          273
+        ],
+        "children": [],
+        "asset": "clay-fleck-pair",
+        "z": -281
+      },
+      {
+        "name": "clay-fleck-west",
+        "xy": [
+          291,
+          499
+        ],
+        "children": [],
+        "asset": "clay-fleck-west",
+        "z": -280
+      },
+      {
+        "name": "clay-fleck-east",
+        "xy": [
+          1108,
+          402
+        ],
+        "children": [],
+        "asset": "clay-fleck-east",
+        "z": -279
+      }
+    ]
+  },
+  "first-bites": {
+    "name": "first-bites",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "first-bites-soil",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "first-bites-soil",
+        "z": -620
+      },
+      {
+        "name": "near-verge",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "near-verge"
+      },
+      {
+        "name": "east-verge",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "east-verge"
+      },
+      {
+        "name": "west-verge",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "west-verge"
+      },
+      {
+        "name": "hero-maple",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "hero-maple"
+      },
+      {
+        "name": "berry-altar",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "berry-altar"
+      },
+      {
+        "name": "pear-altar",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "pear-altar"
+      },
+      {
+        "name": "apple-altar",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "apple-altar"
+      },
+      {
+        "name": "clearing-light",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "clearing-light"
+      }
+    ]
+  },
+  "copper-maple": {
+    "name": "copper-maple",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "bank-upright",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [
+          {
+            "name": "canopy",
+            "xy": [
+              -11,
+              -138
+            ],
+            "children": [
+              {
+                "name": "red-west-low",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "red-west-low",
+                "z": 1
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "bank-upright",
+        "z": 0
+      },
+      {
+        "name": "west-fan",
+        "xy": [
+          23,
+          2
+        ],
+        "children": [],
+        "asset": "west-fan",
+        "z": 2
+      },
+      {
+        "name": "foot",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "honey-maple": {
+    "name": "honey-maple",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "bank-upright",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [
+          {
+            "name": "canopy",
+            "xy": [
+              -11,
+              -138
+            ],
+            "children": [
+              {
+                "name": "east-gold-low",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "east-gold-low",
+                "z": 1
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "bank-upright",
+        "z": 0
+      },
+      {
+        "name": "v1-creeping-fern",
+        "xy": [
+          23,
+          2
+        ],
+        "children": [],
+        "asset": "v1-creeping-fern",
+        "z": 2
+      },
+      {
+        "name": "foot",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "key-shrine": {
+    "name": "key-shrine",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "paving",
+        "xy": [
+          0,
+          12
+        ],
+        "children": [],
+        "asset": "paving",
+        "z": -2
+      },
+      {
+        "name": "monument",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "monument",
+        "z": -1
+      },
+      {
+        "name": "lock",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "lock",
+        "z": 0,
+        "state": "closed"
+      },
+      {
+        "name": "unlocked",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlocked",
+        "z": 0,
+        "state": "open"
+      },
+      {
+        "name": "lock-cylinder",
+        "xy": [
+          0,
+          -33
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "key-offering",
+        "xy": [
+          0,
+          36
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "unlock-0",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-0",
+        "z": 0,
+        "state": "unlock-0"
+      },
+      {
+        "name": "unlock-1",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-1",
+        "z": 0,
+        "state": "unlock-1"
+      },
+      {
+        "name": "unlock-2",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-2",
+        "z": 0,
+        "state": "unlock-2"
+      },
+      {
+        "name": "unlock-3",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-3",
+        "z": 0,
+        "state": "unlock-3"
+      },
+      {
+        "name": "unlock-4",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-4",
+        "z": 0,
+        "state": "unlock-4"
+      },
+      {
+        "name": "unlock-5",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-5",
+        "z": 0,
+        "state": "unlock-5"
+      },
+      {
+        "name": "unlock-6",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-6",
+        "z": 0,
+        "state": "unlock-6"
+      },
+      {
+        "name": "unlock-7",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-7",
+        "z": 0,
+        "state": "unlock-7"
+      },
+      {
+        "name": "unlock-8",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-8",
+        "z": 0,
+        "state": "unlock-8"
+      },
+      {
+        "name": "unlock-9",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-9",
+        "z": 0,
+        "state": "unlock-9"
+      },
+      {
+        "name": "unlock-10",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-10",
+        "z": 0,
+        "state": "unlock-10"
+      },
+      {
+        "name": "unlock-11",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-11",
+        "z": 0,
+        "state": "unlock-11"
+      },
+      {
+        "name": "unlock-12",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-12",
+        "z": 0,
+        "state": "unlock-12"
+      },
+      {
+        "name": "unlock-13",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-13",
+        "z": 0,
+        "state": "unlock-13"
+      },
+      {
+        "name": "unlock-14",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-14",
+        "z": 0,
+        "state": "unlock-14"
+      },
+      {
+        "name": "unlock-15",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "unlock-15",
+        "z": 0,
+        "state": "unlock-15"
+      }
+    ]
+  },
+  "pressure-plate": {
+    "name": "pressure-plate",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "plate-socket",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "plate-socket",
+        "z": 0
+      },
+      {
+        "name": "plate-rest",
+        "xy": [
+          0,
+          -5
+        ],
+        "children": [],
+        "asset": "plate-rest",
+        "z": 1,
+        "state": "closed"
+      },
+      {
+        "name": "plate-down",
+        "xy": [
+          0,
+          -2
+        ],
+        "children": [],
+        "asset": "plate-down",
+        "z": 1,
+        "state": "open"
+      },
+      {
+        "name": "trigger",
+        "xy": [
+          0,
+          -16
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "sanctuary-seat": {
+    "name": "sanctuary-seat",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "carved-step",
+        "xy": [
+          -40,
+          0
+        ],
+        "children": [],
+        "asset": "carved-step",
+        "z": 0
+      },
+      {
+        "name": "carved-step-2",
+        "xy": [
+          28,
+          -5
+        ],
+        "children": [],
+        "asset": "carved-step",
+        "z": 0
+      },
+      {
+        "name": "votive-pillar",
+        "xy": [
+          -61,
+          -7
+        ],
+        "children": [],
+        "asset": "votive-pillar",
+        "z": 1
+      },
+      {
+        "name": "votive-pillar-2",
+        "xy": [
+          55,
+          -14
+        ],
+        "children": [],
+        "asset": "votive-pillar",
+        "z": 1
+      },
+      {
+        "name": "v1-sprig",
+        "xy": [
+          -71,
+          3
+        ],
+        "children": [],
+        "asset": "v1-sprig",
+        "z": 2
+      },
+      {
+        "name": "shutter",
+        "xy": [
+          0,
+          -11
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "portal-inlet": {
+    "name": "portal-inlet",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "inlet-0",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "inlet-0",
+        "z": 1,
+        "state": "phase-0"
+      },
+      {
+        "name": "inlet-1",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "inlet-1",
+        "z": 1,
+        "state": "phase-1"
+      },
+      {
+        "name": "inlet-2",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "inlet-2",
+        "z": 1,
+        "state": "phase-2"
+      },
+      {
+        "name": "inlet-3",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "inlet-3",
+        "z": 1,
+        "state": "phase-3"
+      },
+      {
+        "name": "inlet-4",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "inlet-4",
+        "z": 1,
+        "state": "phase-4"
+      },
+      {
+        "name": "inlet-5",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "inlet-5",
+        "z": 1,
+        "state": "phase-5"
+      },
+      {
+        "name": "inlet-6",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "inlet-6",
+        "z": 1,
+        "state": "phase-6"
+      },
+      {
+        "name": "inlet-7",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "inlet-7",
+        "z": 1,
+        "state": "phase-7"
+      },
+      {
+        "name": "traveler",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "portal-outlet": {
+    "name": "portal-outlet",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "outlet-0",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "outlet-0",
+        "z": 1,
+        "state": "phase-0"
+      },
+      {
+        "name": "outlet-1",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "outlet-1",
+        "z": 1,
+        "state": "phase-1"
+      },
+      {
+        "name": "outlet-2",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "outlet-2",
+        "z": 1,
+        "state": "phase-2"
+      },
+      {
+        "name": "outlet-3",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "outlet-3",
+        "z": 1,
+        "state": "phase-3"
+      },
+      {
+        "name": "outlet-4",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "outlet-4",
+        "z": 1,
+        "state": "phase-4"
+      },
+      {
+        "name": "outlet-5",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "outlet-5",
+        "z": 1,
+        "state": "phase-5"
+      },
+      {
+        "name": "outlet-6",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "outlet-6",
+        "z": 1,
+        "state": "phase-6"
+      },
+      {
+        "name": "outlet-7",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "outlet-7",
+        "z": 1,
+        "state": "phase-7"
+      },
+      {
+        "name": "traveler",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "shore-west-spur-section": {
+    "name": "shore-west-spur-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "shore-west-spur-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-west-spur-bed",
+        "z": -4
+      },
+      {
+        "name": "shore-west-spur",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-west-spur",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "shore-west-inlet-section": {
+    "name": "shore-west-inlet-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "shore-west-inlet-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-west-inlet-bed",
+        "z": -4
+      },
+      {
+        "name": "shore-west-inlet",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-west-inlet",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "shore-west-elbow-section": {
+    "name": "shore-west-elbow-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "shore-west-elbow-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-west-elbow-bed",
+        "z": -4
+      },
+      {
+        "name": "shore-west-elbow",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-west-elbow",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "shore-east-spur-section": {
+    "name": "shore-east-spur-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "shore-east-spur-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-east-spur-bed",
+        "z": -4
+      },
+      {
+        "name": "shore-east-spur",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-east-spur",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "shore-east-inlet-section": {
+    "name": "shore-east-inlet-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "shore-east-inlet-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-east-inlet-bed",
+        "z": -4
+      },
+      {
+        "name": "shore-east-inlet",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-east-inlet",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "shore-east-elbow-section": {
+    "name": "shore-east-elbow-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "shore-east-elbow-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-east-elbow-bed",
+        "z": -4
+      },
+      {
+        "name": "shore-east-elbow",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "shore-east-elbow",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "cliff-west-spur-section": {
+    "name": "cliff-west-spur-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "cliff-west-spur-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-west-spur-bed",
+        "z": -4
+      },
+      {
+        "name": "cliff-west-spur",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-west-spur",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "cliff-west-inlet-section": {
+    "name": "cliff-west-inlet-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "cliff-west-inlet-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-west-inlet-bed",
+        "z": -4
+      },
+      {
+        "name": "cliff-west-inlet",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-west-inlet",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "cliff-west-elbow-section": {
+    "name": "cliff-west-elbow-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "cliff-west-elbow-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-west-elbow-bed",
+        "z": -4
+      },
+      {
+        "name": "cliff-west-elbow",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-west-elbow",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "cliff-east-spur-section": {
+    "name": "cliff-east-spur-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "cliff-east-spur-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-east-spur-bed",
+        "z": -4
+      },
+      {
+        "name": "cliff-east-spur",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-east-spur",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "cliff-east-inlet-section": {
+    "name": "cliff-east-inlet-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "cliff-east-inlet-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-east-inlet-bed",
+        "z": -4
+      },
+      {
+        "name": "cliff-east-inlet",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-east-inlet",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "cliff-east-elbow-section": {
+    "name": "cliff-east-elbow-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "cliff-east-elbow-bed",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-east-elbow-bed",
+        "z": -4
+      },
+      {
+        "name": "cliff-east-elbow",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "cliff-east-elbow",
+        "z": -3
+      },
+      {
+        "name": "north",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "south",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "socket": true
+      }
+    ]
+  },
+  "river-landing": {
+    "name": "river-landing",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "shore-west-inlet-section",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "shore-west-inlet-section"
+      },
+      {
+        "name": "shore-west-spur-section",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "prefab": "shore-west-spur-section"
+      },
+      {
+        "name": "water-thread",
+        "xy": [
+          58,
+          79
+        ],
+        "children": [],
+        "asset": "water-thread",
+        "z": -2
+      },
+      {
+        "name": "west-fan",
+        "xy": [
+          -13,
+          40
+        ],
+        "children": [],
+        "asset": "west-fan",
+        "z": 0
+      },
+      {
+        "name": "v1-ground-leaves",
+        "xy": [
+          -28,
+          108
+        ],
+        "children": [],
+        "asset": "v1-ground-leaves",
+        "z": 0
+      }
+    ]
+  },
+  "ravine-landing": {
+    "name": "ravine-landing",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "cliff-east-elbow-section",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "cliff-east-elbow-section"
+      },
+      {
+        "name": "cliff-east-inlet-section",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "prefab": "cliff-east-inlet-section"
+      },
+      {
+        "name": "far-ledge",
+        "xy": [
+          0,
+          81
+        ],
+        "children": [],
+        "asset": "far-ledge",
+        "z": -2
+      },
+      {
+        "name": "v1-low-moss-stone",
+        "xy": [
+          84,
+          117
+        ],
+        "children": [],
+        "asset": "v1-low-moss-stone",
+        "z": 0
+      },
+      {
+        "name": "carving-east",
+        "xy": [
+          107,
+          53
+        ],
+        "children": [],
+        "asset": "carving-east",
+        "z": 0
+      }
+    ]
+  },
+  "the-key": {
+    "name": "the-key",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "key-shrine",
+        "xy": [
+          279,
+          -31
+        ],
+        "children": [],
+        "prefab": "key-shrine"
+      },
+      {
+        "name": "key",
+        "xy": [
+          341,
+          341
+        ],
+        "children": [],
+        "asset": "key",
+        "z": 0
+      },
+      {
+        "name": "rooted-red-maple",
+        "xy": [
+          -63,
+          153
+        ],
+        "children": [],
+        "prefab": "rooted-red-maple"
+      },
+      {
+        "name": "honey-maple",
+        "xy": [
+          622,
+          267
+        ],
+        "children": [],
+        "prefab": "honey-maple"
+      }
+    ]
+  },
+  "threefold-gate": {
+    "name": "threefold-gate",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "sanctuary-gate",
+        "xy": [
+          527,
+          93
+        ],
+        "children": [],
+        "prefab": "sanctuary-gate"
+      },
+      {
+        "name": "plate-1",
+        "xy": [
+          217,
+          233
+        ],
+        "children": [],
+        "prefab": "pressure-plate"
+      },
+      {
+        "name": "plate-2",
+        "xy": [
+          713,
+          295
+        ],
+        "children": [],
+        "prefab": "pressure-plate"
+      },
+      {
+        "name": "plate-3",
+        "xy": [
+          465,
+          543
+        ],
+        "children": [],
+        "prefab": "pressure-plate"
+      },
+      {
+        "name": "berry-offering",
+        "xy": [
+          341,
+          589
+        ],
+        "children": [],
+        "prefab": "berry-offering"
+      },
+      {
+        "name": "bank-detail",
+        "xy": [
+          -35,
+          400
+        ],
+        "children": [],
+        "prefab": "bank-detail"
+      },
+      {
+        "name": "honey-maple",
+        "xy": [
+          970,
+          366
+        ],
+        "children": [],
+        "prefab": "honey-maple"
+      }
+    ]
+  },
+  "vortex-riff": {
+    "name": "vortex-riff",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "key-shrine",
+        "xy": [
+          2077,
+          93
+        ],
+        "children": [],
+        "prefab": "key-shrine"
+      },
+      {
+        "name": "key",
+        "xy": [
+          1705,
+          341
+        ],
+        "children": [],
+        "asset": "key",
+        "z": 0
+      },
+      {
+        "name": "portal-inlet",
+        "xy": [
+          837,
+          217
+        ],
+        "children": [],
+        "prefab": "portal-inlet"
+      },
+      {
+        "name": "portal-outlet",
+        "xy": [
+          1395,
+          217
+        ],
+        "children": [],
+        "prefab": "portal-outlet"
+      },
+      {
+        "name": "ravine-landing",
+        "xy": [
+          1178,
+          145
+        ],
+        "children": [],
+        "prefab": "ravine-landing"
+      },
+      {
+        "name": "route-0",
+        "xy": [
+          465,
+          217
+        ],
+        "children": [],
+        "asset": "riff-guide-0",
+        "z": 0
+      },
+      {
+        "name": "route-1",
+        "xy": [
+          651,
+          217
+        ],
+        "children": [],
+        "asset": "riff-guide-1",
+        "z": 0
+      },
+      {
+        "name": "route-2",
+        "xy": [
+          1519,
+          217
+        ],
+        "children": [],
+        "asset": "riff-guide-2",
+        "z": 0
+      },
+      {
+        "name": "route-3",
+        "xy": [
+          1705,
+          217
+        ],
+        "children": [],
+        "asset": "riff-guide-3",
+        "z": 0
+      },
+      {
+        "name": "route-4",
+        "xy": [
+          1891,
+          341
+        ],
+        "children": [],
+        "asset": "riff-guide-4",
+        "z": 0
+      },
+      {
+        "name": "route-5",
+        "xy": [
+          2077,
+          341
+        ],
+        "children": [],
+        "asset": "riff-guide-5",
+        "z": 0
+      },
+      {
+        "name": "route-6",
+        "xy": [
+          2077,
+          217
+        ],
+        "children": [],
+        "asset": "riff-guide-6",
+        "z": 0
+      },
+      {
+        "name": "apple-offering",
+        "xy": [
+          341,
+          217
+        ],
+        "children": [],
+        "prefab": "apple-offering"
+      },
+      {
+        "name": "cliff-detail",
+        "xy": [
+          1240,
+          340
+        ],
+        "children": [],
+        "prefab": "cliff-detail"
+      }
+    ]
+  },
+  "river-interface": {
+    "name": "river-interface",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "river-landing",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "river-landing"
+      },
+      {
+        "name": "channel-extension",
+        "xy": [
+          80,
+          0
+        ],
+        "children": [],
+        "socket": true
+      },
+      {
+        "name": "portal-inlet",
+        "xy": [
+          -141,
+          53
+        ],
+        "children": [],
+        "prefab": "portal-inlet"
+      }
+    ]
+  },
+  "sanctuary-gate": {
+    "name": "sanctuary-gate",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "sanctuary-seat",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "sanctuary-seat"
+      },
+      {
+        "name": "sanctuary-shutter",
+        "xy": [
+          0,
+          -10
+        ],
+        "children": [],
+        "asset": "sanctuary-shutter",
+        "z": 2,
+        "state": "closed"
+      },
+      {
+        "name": "unlocked",
+        "xy": [
+          0,
+          -10
+        ],
+        "children": [],
+        "asset": "unlocked",
+        "z": 2,
+        "state": "open"
+      }
+    ]
+  },
+  "bank-detail": {
+    "name": "bank-detail",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "v1-fallen-branch",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "v1-fallen-branch",
+        "z": 0
+      },
+      {
+        "name": "v1-fern",
+        "xy": [
+          -42,
+          5
+        ],
+        "children": [],
+        "asset": "v1-fern",
+        "z": 1
+      },
+      {
+        "name": "fallen-maple",
+        "xy": [
+          31,
+          7
+        ],
+        "children": [],
+        "asset": "fallen-maple",
+        "z": 2
+      }
+    ]
+  },
+  "cliff-detail": {
+    "name": "cliff-detail",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "v1-boulder",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "asset": "v1-boulder",
+        "z": 0
+      },
+      {
+        "name": "v1-exposed-roots",
+        "xy": [
+          -54,
+          7
+        ],
+        "children": [],
+        "asset": "v1-exposed-roots",
+        "z": 1
+      },
+      {
+        "name": "v1-fan-fern",
+        "xy": [
+          23,
+          6
+        ],
+        "children": [],
+        "asset": "v1-fan-fern",
+        "z": 2
+      }
+    ]
+  },
+  "berry-offering": {
+    "name": "berry-offering",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "berry-altar-bedding",
+        "xy": [
+          0,
+          33
+        ],
+        "children": [],
+        "asset": "berry-altar-bedding",
+        "z": -328
+      },
+      {
+        "name": "berry-slab-contact",
+        "xy": [
+          -2,
+          33
+        ],
+        "children": [],
+        "asset": "berry-slab-contact",
+        "z": -300
+      },
+      {
+        "name": "berry-slab",
+        "xy": [
+          -2,
+          33
+        ],
+        "children": [
+          {
+            "name": "berry-cap-seat",
+            "xy": [
+              0,
+              -16
+            ],
+            "children": [
+              {
+                "name": "berry-cap",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "berry-cap",
+                "z": -209
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "berry-tuft-left-seat",
+            "xy": [
+              -63,
+              3
+            ],
+            "children": [
+              {
+                "name": "berry-tuft-left",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "berry-tuft-left",
+                "z": -208
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "berry-tuft-right-seat",
+            "xy": [
+              64,
+              3
+            ],
+            "children": [
+              {
+                "name": "berry-tuft-right",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "berry-tuft-right",
+                "z": -207
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "berry-slab",
+        "z": -210
+      }
+    ]
+  },
+  "apple-offering": {
+    "name": "apple-offering",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "apple-altar-bedding",
+        "xy": [
+          0,
+          33
+        ],
+        "children": [],
+        "asset": "apple-altar-bedding",
+        "z": -326
+      },
+      {
+        "name": "apple-slab-contact",
+        "xy": [
+          0,
+          31
+        ],
+        "children": [],
+        "asset": "apple-slab-contact",
+        "z": -298
+      },
+      {
+        "name": "apple-slab",
+        "xy": [
+          0,
+          31
+        ],
+        "children": [
+          {
+            "name": "apple-cap-seat",
+            "xy": [
+              0,
+              -16
+            ],
+            "children": [
+              {
+                "name": "apple-cap",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "apple-cap",
+                "z": -202
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "apple-tuft-left-seat",
+            "xy": [
+              -63,
+              3
+            ],
+            "children": [
+              {
+                "name": "apple-tuft-left",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "apple-tuft-left",
+                "z": -201
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "apple-tuft-right-seat",
+            "xy": [
+              64,
+              3
+            ],
+            "children": [
+              {
+                "name": "apple-tuft-right",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "apple-tuft-right",
+                "z": -200
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "apple-slab",
+        "z": -203
+      }
+    ]
+  },
+  "pear-offering": {
+    "name": "pear-offering",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "pear-altar-bedding",
+        "xy": [
+          0,
+          33
+        ],
+        "children": [],
+        "asset": "pear-altar-bedding",
+        "z": -327
+      },
+      {
+        "name": "pear-slab-contact",
+        "xy": [
+          1,
+          33
+        ],
+        "children": [],
+        "asset": "pear-slab-contact",
+        "z": -299
+      },
+      {
+        "name": "pear-slab",
+        "xy": [
+          1,
+          33
+        ],
+        "children": [
+          {
+            "name": "pear-cap-seat",
+            "xy": [
+              0,
+              -16
+            ],
+            "children": [
+              {
+                "name": "pear-cap",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "pear-cap",
+                "z": -205
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "pear-tuft-left-seat",
+            "xy": [
+              -63,
+              3
+            ],
+            "children": [
+              {
+                "name": "pear-tuft-left",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "pear-tuft-left",
+                "z": -204
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "fallen-maple-seat",
+            "xy": [
+              39,
+              3
+            ],
+            "children": [
+              {
+                "name": "fallen-maple",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "fallen-maple",
+                "z": -199
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "pear-slab",
+        "z": -206
+      }
+    ]
+  },
+  "rooted-red-maple": {
+    "name": "rooted-red-maple",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "bank-upright",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [
+          {
+            "name": "red-west-low-rear-bough-seat",
+            "xy": [
+              3,
+              -143
+            ],
+            "children": [
+              {
+                "name": "red-west-low-rear-bough",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "red-west-low-rear-bough",
+                "z": -260
+              }
+            ],
+            "socket": true
+          },
+          {
+            "name": "red-west-low-seat",
+            "xy": [
+              3,
+              -143
+            ],
+            "children": [
+              {
+                "name": "red-west-low",
+                "xy": [
+                  0,
+                  0
+                ],
+                "children": [],
+                "asset": "red-west-low",
+                "z": -259
+              }
+            ],
+            "socket": true
+          }
+        ],
+        "asset": "bank-upright",
+        "z": -270
+      }
+    ]
+  },
+  "shore-cross-section": {
+    "name": "shore-cross-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "shore-west-spur-section",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "shore-west-spur-section"
+      },
+      {
+        "name": "middle-0",
+        "xy": [
+          80,
+          0
+        ],
+        "children": [],
+        "asset": "river-water",
+        "z": -4
+      },
+      {
+        "name": "shore-east-inlet-section",
+        "xy": [
+          142,
+          0
+        ],
+        "children": [],
+        "prefab": "shore-east-inlet-section"
+      },
+      {
+        "name": "shore-west-elbow-section",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "prefab": "shore-west-elbow-section"
+      },
+      {
+        "name": "middle-1",
+        "xy": [
+          80,
+          62
+        ],
+        "children": [],
+        "asset": "river-water",
+        "z": -4
+      },
+      {
+        "name": "shore-east-spur-section",
+        "xy": [
+          142,
+          62
+        ],
+        "children": [],
+        "prefab": "shore-east-spur-section"
+      },
+      {
+        "name": "shore-west-inlet-section",
+        "xy": [
+          0,
+          124
+        ],
+        "children": [],
+        "prefab": "shore-west-inlet-section"
+      },
+      {
+        "name": "middle-2",
+        "xy": [
+          80,
+          124
+        ],
+        "children": [],
+        "asset": "river-water",
+        "z": -4
+      },
+      {
+        "name": "shore-east-elbow-section",
+        "xy": [
+          142,
+          124
+        ],
+        "children": [],
+        "prefab": "shore-east-elbow-section"
+      },
+      {
+        "name": "water-thread",
+        "xy": [
+          99,
+          49
+        ],
+        "children": [],
+        "asset": "water-thread",
+        "z": -2
+      },
+      {
+        "name": "water-thread-2",
+        "xy": [
+          142,
+          135
+        ],
+        "children": [],
+        "asset": "water-thread",
+        "z": -2
+      },
+      {
+        "name": "west-fan",
+        "xy": [
+          8,
+          47
+        ],
+        "children": [],
+        "asset": "west-fan",
+        "z": 0
+      },
+      {
+        "name": "v1-creeping-fern",
+        "xy": [
+          212,
+          143
+        ],
+        "children": [],
+        "asset": "v1-creeping-fern",
+        "z": 0
+      },
+      {
+        "name": "fallen-maple",
+        "xy": [
+          -7,
+          113
+        ],
+        "children": [],
+        "asset": "fallen-maple",
+        "z": 0
+      }
+    ]
+  },
+  "cliff-cross-section": {
+    "name": "cliff-cross-section",
+    "xy": [
+      0,
+      0
+    ],
+    "children": [
+      {
+        "name": "cliff-west-spur-section",
+        "xy": [
+          0,
+          0
+        ],
+        "children": [],
+        "prefab": "cliff-west-spur-section"
+      },
+      {
+        "name": "middle-0",
+        "xy": [
+          80,
+          0
+        ],
+        "children": [],
+        "asset": "ravine-depth",
+        "z": -4
+      },
+      {
+        "name": "cliff-east-inlet-section",
+        "xy": [
+          142,
+          0
+        ],
+        "children": [],
+        "prefab": "cliff-east-inlet-section"
+      },
+      {
+        "name": "cliff-west-elbow-section",
+        "xy": [
+          0,
+          62
+        ],
+        "children": [],
+        "prefab": "cliff-west-elbow-section"
+      },
+      {
+        "name": "middle-1",
+        "xy": [
+          80,
+          62
+        ],
+        "children": [],
+        "asset": "ravine-depth",
+        "z": -4
+      },
+      {
+        "name": "cliff-east-spur-section",
+        "xy": [
+          142,
+          62
+        ],
+        "children": [],
+        "prefab": "cliff-east-spur-section"
+      },
+      {
+        "name": "cliff-west-inlet-section",
+        "xy": [
+          0,
+          124
+        ],
+        "children": [],
+        "prefab": "cliff-west-inlet-section"
+      },
+      {
+        "name": "middle-2",
+        "xy": [
+          80,
+          124
+        ],
+        "children": [],
+        "asset": "ravine-depth",
+        "z": -4
+      },
+      {
+        "name": "cliff-east-elbow-section",
+        "xy": [
+          142,
+          124
+        ],
+        "children": [],
+        "prefab": "cliff-east-elbow-section"
+      },
+      {
+        "name": "far-ledge",
+        "xy": [
+          84,
+          101
+        ],
+        "children": [],
+        "asset": "far-ledge",
+        "z": -2
+      },
+      {
+        "name": "far-ledge-2",
+        "xy": [
+          164,
+          152
+        ],
+        "children": [],
+        "asset": "far-ledge",
+        "z": -2
+      },
+      {
+        "name": "southwest-wedge",
+        "xy": [
+          10,
+          70
+        ],
+        "children": [],
+        "asset": "southwest-wedge",
+        "z": 0
+      },
+      {
+        "name": "carving-east",
+        "xy": [
+          -9,
+          139
+        ],
+        "children": [],
+        "asset": "carving-east",
+        "z": 0
+      },
+      {
+        "name": "v1-sprig",
+        "xy": [
+          218,
+          155
+        ],
+        "children": [],
+        "asset": "v1-sprig",
+        "z": 0
+      }
+    ]
+  }
+}

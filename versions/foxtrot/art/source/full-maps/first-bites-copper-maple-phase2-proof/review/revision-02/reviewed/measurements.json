@@ -1,0 +1,178 @@
+{
+  "boundary": {
+    "original_strokes": [
+      331.5,
+      1127.5
+    ],
+    "new_strokes": [
+      331.5,
+      1127.5
+    ],
+    "native_pitch": 62.0
+  },
+  "viewports": {
+    "native": {
+      "frame": [
+        1460,
+        888
+      ],
+      "logical": [
+        1460,
+        888
+      ],
+      "board": [
+        327,
+        165
+      ],
+      "screen_scale": [
+        1.0,
+        1.0
+      ],
+      "solid_sprite_clips": [],
+      "hud_intersections": []
+    },
+    "campaign": {
+      "frame": [
+        1106,
+        876
+      ],
+      "logical": [
+        1106,
+        876
+      ],
+      "board": [
+        150,
+        159
+      ],
+      "screen_scale": [
+        1.0,
+        1.0
+      ],
+      "solid_sprite_clips": [],
+      "hud_intersections": []
+    },
+    "wide": {
+      "frame": [
+        1440,
+        900
+      ],
+      "logical": [
+        1440,
+        900
+      ],
+      "board": [
+        317,
+        171
+      ],
+      "screen_scale": [
+        1.0,
+        1.0
+      ],
+      "solid_sprite_clips": [],
+      "hud_intersections": []
+    },
+    "tall": {
+      "frame": [
+        480,
+        800
+      ],
+      "logical": [
+        1106,
+        1843
+      ],
+      "board": [
+        150,
+        642
+      ],
+      "screen_scale": [
+        0.43399638336347196,
+        0.43407487791644056
+      ],
+      "solid_sprite_clips": [],
+      "hud_intersections": []
+    }
+  },
+  "arch_opaque_texels_equal": 10584,
+  "anchors": {
+    "Berries": {
+      "cell": [
+        3,
+        2
+      ],
+      "cell_center": [
+        544,
+        320
+      ],
+      "sprite_origin": [
+        544,
+        312
+      ],
+      "alpha_foot_y": 329
+    },
+    "Crabapple": {
+      "cell": [
+        6,
+        6
+      ],
+      "cell_center": [
+        730,
+        568
+      ],
+      "sprite_origin": [
+        730,
+        560
+      ],
+      "alpha_foot_y": 577
+    },
+    "Pear": {
+      "cell": [
+        9,
+        2
+      ],
+      "cell_center": [
+        916,
+        320
+      ],
+      "sprite_origin": [
+        916,
+        312
+      ],
+      "alpha_foot_y": 329
+    }
+  },
+  "fps": {
+    "bench-metal": {
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1 Pro, Unspecified Version)",
+      "frames": 1920,
+      "seconds": 32.0,
+      "fps": 60.0,
+      "p99_ms": 18.52,
+      "over_18ms": 90,
+      "moving_frames": 1869
+    },
+    "bench-no-scenery-swiftshader": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "frames": 630,
+      "seconds": 32.01,
+      "fps": 19.68,
+      "p99_ms": 63.18,
+      "over_18ms": 630,
+      "moving_frames": 608
+    },
+    "bench-swiftshader": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+      "frames": 560,
+      "seconds": 32.51,
+      "fps": 17.23,
+      "p99_ms": 66.42,
+      "over_18ms": 560,
+      "moving_frames": 540
+    }
+  },
+  "unobstructed_Charlie_visible_bounds_xyxy": [
+    341,
+    597,
+    500,
+    726
+  ]
+}

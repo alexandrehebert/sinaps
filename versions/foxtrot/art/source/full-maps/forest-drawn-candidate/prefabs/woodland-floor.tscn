@@ -1,0 +1,777 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://sprites/clay-0.png" id="1"]
+[ext_resource type="Texture2D" path="res://sprites/clay-3.png" id="2"]
+[ext_resource type="Texture2D" path="res://sprites/clay-2.png" id="3"]
+[ext_resource type="Texture2D" path="res://sprites/clay-1.png" id="4"]
+
+[node name="woodland-floor" type="Node2D"]
+texture_filter = 1
+
+[node name="clay-0_0" parent="." type="Sprite2D"]
+position = Vector2(0, 0)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_1" parent="." type="Sprite2D"]
+position = Vector2(124, 0)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_2" parent="." type="Sprite2D"]
+position = Vector2(248, 0)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_3" parent="." type="Sprite2D"]
+position = Vector2(372, 0)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_4" parent="." type="Sprite2D"]
+position = Vector2(496, 0)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_5" parent="." type="Sprite2D"]
+position = Vector2(620, 0)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_6" parent="." type="Sprite2D"]
+position = Vector2(744, 0)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_7" parent="." type="Sprite2D"]
+position = Vector2(868, 0)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_8" parent="." type="Sprite2D"]
+position = Vector2(992, 0)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_9" parent="." type="Sprite2D"]
+position = Vector2(1116, 0)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_10" parent="." type="Sprite2D"]
+position = Vector2(1240, 0)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_11" parent="." type="Sprite2D"]
+position = Vector2(1364, 0)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_12" parent="." type="Sprite2D"]
+position = Vector2(0, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_13" parent="." type="Sprite2D"]
+position = Vector2(124, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_14" parent="." type="Sprite2D"]
+position = Vector2(248, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_15" parent="." type="Sprite2D"]
+position = Vector2(372, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_16" parent="." type="Sprite2D"]
+position = Vector2(496, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_17" parent="." type="Sprite2D"]
+position = Vector2(620, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_18" parent="." type="Sprite2D"]
+position = Vector2(744, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_19" parent="." type="Sprite2D"]
+position = Vector2(868, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_20" parent="." type="Sprite2D"]
+position = Vector2(992, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_21" parent="." type="Sprite2D"]
+position = Vector2(1116, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_22" parent="." type="Sprite2D"]
+position = Vector2(1240, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_23" parent="." type="Sprite2D"]
+position = Vector2(1364, 124)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_24" parent="." type="Sprite2D"]
+position = Vector2(0, 248)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_25" parent="." type="Sprite2D"]
+position = Vector2(124, 248)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_26" parent="." type="Sprite2D"]
+position = Vector2(248, 248)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_27" parent="." type="Sprite2D"]
+position = Vector2(372, 248)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_28" parent="." type="Sprite2D"]
+position = Vector2(496, 248)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_29" parent="." type="Sprite2D"]
+position = Vector2(620, 248)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_30" parent="." type="Sprite2D"]
+position = Vector2(744, 248)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_31" parent="." type="Sprite2D"]
+position = Vector2(868, 248)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_32" parent="." type="Sprite2D"]
+position = Vector2(992, 248)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_33" parent="." type="Sprite2D"]
+position = Vector2(1116, 248)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_34" parent="." type="Sprite2D"]
+position = Vector2(1240, 248)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_35" parent="." type="Sprite2D"]
+position = Vector2(1364, 248)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_36" parent="." type="Sprite2D"]
+position = Vector2(0, 372)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_37" parent="." type="Sprite2D"]
+position = Vector2(124, 372)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_38" parent="." type="Sprite2D"]
+position = Vector2(248, 372)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_39" parent="." type="Sprite2D"]
+position = Vector2(372, 372)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_40" parent="." type="Sprite2D"]
+position = Vector2(496, 372)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_41" parent="." type="Sprite2D"]
+position = Vector2(620, 372)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_42" parent="." type="Sprite2D"]
+position = Vector2(744, 372)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_43" parent="." type="Sprite2D"]
+position = Vector2(868, 372)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_44" parent="." type="Sprite2D"]
+position = Vector2(992, 372)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_45" parent="." type="Sprite2D"]
+position = Vector2(1116, 372)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_46" parent="." type="Sprite2D"]
+position = Vector2(1240, 372)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_47" parent="." type="Sprite2D"]
+position = Vector2(1364, 372)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_48" parent="." type="Sprite2D"]
+position = Vector2(0, 496)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_49" parent="." type="Sprite2D"]
+position = Vector2(124, 496)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_50" parent="." type="Sprite2D"]
+position = Vector2(248, 496)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_51" parent="." type="Sprite2D"]
+position = Vector2(372, 496)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_52" parent="." type="Sprite2D"]
+position = Vector2(496, 496)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_53" parent="." type="Sprite2D"]
+position = Vector2(620, 496)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_54" parent="." type="Sprite2D"]
+position = Vector2(744, 496)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_55" parent="." type="Sprite2D"]
+position = Vector2(868, 496)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_56" parent="." type="Sprite2D"]
+position = Vector2(992, 496)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_57" parent="." type="Sprite2D"]
+position = Vector2(1116, 496)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_58" parent="." type="Sprite2D"]
+position = Vector2(1240, 496)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_59" parent="." type="Sprite2D"]
+position = Vector2(1364, 496)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_60" parent="." type="Sprite2D"]
+position = Vector2(0, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_61" parent="." type="Sprite2D"]
+position = Vector2(124, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_62" parent="." type="Sprite2D"]
+position = Vector2(248, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_63" parent="." type="Sprite2D"]
+position = Vector2(372, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_64" parent="." type="Sprite2D"]
+position = Vector2(496, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_65" parent="." type="Sprite2D"]
+position = Vector2(620, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_66" parent="." type="Sprite2D"]
+position = Vector2(744, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_67" parent="." type="Sprite2D"]
+position = Vector2(868, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_68" parent="." type="Sprite2D"]
+position = Vector2(992, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_69" parent="." type="Sprite2D"]
+position = Vector2(1116, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_70" parent="." type="Sprite2D"]
+position = Vector2(1240, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_71" parent="." type="Sprite2D"]
+position = Vector2(1364, 620)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_72" parent="." type="Sprite2D"]
+position = Vector2(0, 744)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_73" parent="." type="Sprite2D"]
+position = Vector2(124, 744)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_74" parent="." type="Sprite2D"]
+position = Vector2(248, 744)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_75" parent="." type="Sprite2D"]
+position = Vector2(372, 744)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_76" parent="." type="Sprite2D"]
+position = Vector2(496, 744)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_77" parent="." type="Sprite2D"]
+position = Vector2(620, 744)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_78" parent="." type="Sprite2D"]
+position = Vector2(744, 744)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_79" parent="." type="Sprite2D"]
+position = Vector2(868, 744)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-2_80" parent="." type="Sprite2D"]
+position = Vector2(992, 744)
+z_index = -100
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_81" parent="." type="Sprite2D"]
+position = Vector2(1116, 744)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-0_82" parent="." type="Sprite2D"]
+position = Vector2(1240, 744)
+z_index = -100
+texture = ExtResource("1")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_83" parent="." type="Sprite2D"]
+position = Vector2(1364, 744)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_84" parent="." type="Sprite2D"]
+position = Vector2(0, 868)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_85" parent="." type="Sprite2D"]
+position = Vector2(124, 868)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_86" parent="." type="Sprite2D"]
+position = Vector2(248, 868)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_87" parent="." type="Sprite2D"]
+position = Vector2(372, 868)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_88" parent="." type="Sprite2D"]
+position = Vector2(496, 868)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_89" parent="." type="Sprite2D"]
+position = Vector2(620, 868)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_90" parent="." type="Sprite2D"]
+position = Vector2(744, 868)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_91" parent="." type="Sprite2D"]
+position = Vector2(868, 868)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_92" parent="." type="Sprite2D"]
+position = Vector2(992, 868)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_93" parent="." type="Sprite2D"]
+position = Vector2(1116, 868)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-1_94" parent="." type="Sprite2D"]
+position = Vector2(1240, 868)
+z_index = -100
+texture = ExtResource("4")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"
+
+[node name="clay-3_95" parent="." type="Sprite2D"]
+position = Vector2(1364, 868)
+z_index = -100
+texture = ExtResource("2")
+centered = false
+offset = Vector2(0, 0)
+metadata/motion_owner = "fixed"

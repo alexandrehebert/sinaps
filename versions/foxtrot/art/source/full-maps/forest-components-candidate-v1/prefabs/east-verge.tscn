@@ -1,0 +1,266 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://textures/east-middle-bank-shade.png" id="1"]
+[ext_resource type="Texture2D" path="res://textures/east-underleaf-shade.png" id="2"]
+[ext_resource type="Texture2D" path="res://textures/east-rim-scarlet-shade.png" id="3"]
+[ext_resource type="Texture2D" path="res://textures/east-rim-tip-shade.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/east-flame-fan-shade.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/east-gold-high-shade.png" id="6"]
+[ext_resource type="Texture2D" path="res://textures/east-gold-low-shade.png" id="7"]
+[ext_resource type="Texture2D" path="res://textures/east-copper-tip-shade.png" id="8"]
+[ext_resource type="Texture2D" path="res://textures/east-crimson-low-shade.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/east-honey-tip-shade.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/east-low-shade.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/cliff-fan-shade.png" id="12"]
+[ext_resource type="Texture2D" path="res://textures/east-low-contact.png" id="13"]
+[ext_resource type="Texture2D" path="res://textures/cliff-fan-contact.png" id="14"]
+[ext_resource type="Texture2D" path="res://textures/east-underleaf.png" id="15"]
+[ext_resource type="Texture2D" path="res://textures/east-rim-scarlet.png" id="16"]
+[ext_resource type="Texture2D" path="res://textures/east-rim-tip.png" id="17"]
+[ext_resource type="Texture2D" path="res://textures/east-flame-fan.png" id="18"]
+[ext_resource type="Texture2D" path="res://textures/east-gold-high.png" id="19"]
+[ext_resource type="Texture2D" path="res://textures/east-gold-low-rear-bough.png" id="20"]
+[ext_resource type="Texture2D" path="res://textures/east-gold-low.png" id="21"]
+[ext_resource type="Texture2D" path="res://textures/east-copper-tip.png" id="22"]
+[ext_resource type="Texture2D" path="res://textures/east-crimson-low.png" id="23"]
+[ext_resource type="Texture2D" path="res://textures/east-honey-tip.png" id="24"]
+[ext_resource type="Texture2D" path="res://textures/east-low.png" id="25"]
+[ext_resource type="Texture2D" path="res://textures/cliff-fan.png" id="26"]
+
+[node name="east-verge" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+
+[node name="east-middle-bank-shade" type="Sprite2D" parent="."]
+position = Vector2(1315, 389)
+texture = ExtResource("1")
+centered = false
+offset = Vector2(-110, -16)
+z_as_relative = false
+z_index = -399
+metadata/motion_owner = "static"
+
+[node name="east-underleaf-shade" type="Sprite2D" parent="."]
+position = Vector2(1396, 546)
+texture = ExtResource("2")
+centered = false
+offset = Vector2(-74, -60)
+z_as_relative = false
+z_index = -388
+metadata/motion_owner = "static"
+
+[node name="east-rim-scarlet-shade" type="Sprite2D" parent="."]
+position = Vector2(1380, 230)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(-148, -96)
+z_as_relative = false
+z_index = -358
+metadata/motion_owner = "static"
+
+[node name="east-rim-tip-shade" type="Sprite2D" parent="."]
+position = Vector2(1432, 352)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-130, -92)
+z_as_relative = false
+z_index = -357
+metadata/motion_owner = "static"
+
+[node name="east-flame-fan-shade" type="Sprite2D" parent="."]
+position = Vector2(1386, 431)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-114, -129)
+z_as_relative = false
+z_index = -356
+metadata/motion_owner = "static"
+
+[node name="east-gold-high-shade" type="Sprite2D" parent="."]
+position = Vector2(1328, 522)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-82, -90)
+z_as_relative = false
+z_index = -355
+metadata/motion_owner = "static"
+
+[node name="east-gold-low-shade" type="Sprite2D" parent="."]
+position = Vector2(1278, 613)
+texture = ExtResource("7")
+centered = false
+offset = Vector2(-104, -105)
+z_as_relative = false
+z_index = -354
+metadata/motion_owner = "static"
+
+[node name="east-copper-tip-shade" type="Sprite2D" parent="."]
+position = Vector2(1426, 574)
+texture = ExtResource("8")
+centered = false
+offset = Vector2(-82, -124)
+z_as_relative = false
+z_index = -353
+metadata/motion_owner = "static"
+
+[node name="east-crimson-low-shade" type="Sprite2D" parent="."]
+position = Vector2(1230, 694)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-68, -78)
+z_as_relative = false
+z_index = -352
+metadata/motion_owner = "static"
+
+[node name="east-honey-tip-shade" type="Sprite2D" parent="."]
+position = Vector2(1393, 718)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-93, -128)
+z_as_relative = false
+z_index = -351
+metadata/motion_owner = "static"
+
+[node name="east-low-shade" type="Sprite2D" parent="."]
+position = Vector2(1248, 388)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-52, -54)
+z_as_relative = false
+z_index = -338
+metadata/motion_owner = "static"
+
+[node name="cliff-fan-shade" type="Sprite2D" parent="."]
+position = Vector2(1311, 380)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-41, -74)
+z_as_relative = false
+z_index = -332
+metadata/motion_owner = "static"
+
+[node name="east-low-contact" type="Sprite2D" parent="."]
+position = Vector2(1248, 388)
+texture = ExtResource("13")
+centered = false
+offset = Vector2(-42, -9)
+z_as_relative = false
+z_index = -310
+metadata/motion_owner = "static"
+
+[node name="cliff-fan-contact" type="Sprite2D" parent="."]
+position = Vector2(1311, 380)
+texture = ExtResource("14")
+centered = false
+offset = Vector2(-25, -9)
+z_as_relative = false
+z_index = -304
+metadata/motion_owner = "static"
+
+[node name="east-underleaf" type="Sprite2D" parent="."]
+position = Vector2(1396, 546)
+texture = ExtResource("15")
+centered = false
+offset = Vector2(-116, -54)
+z_as_relative = false
+z_index = -293
+metadata/motion_owner = "wind optional"
+
+[node name="east-rim-scarlet" type="Sprite2D" parent="."]
+position = Vector2(1380, 230)
+texture = ExtResource("16")
+centered = false
+offset = Vector2(-140, -91)
+z_as_relative = false
+z_index = -250
+metadata/motion_owner = "wind optional"
+
+[node name="east-rim-tip" type="Sprite2D" parent="."]
+position = Vector2(1432, 352)
+texture = ExtResource("17")
+centered = false
+offset = Vector2(-123, -86)
+z_as_relative = false
+z_index = -249
+metadata/motion_owner = "wind optional"
+
+[node name="east-flame-fan" type="Sprite2D" parent="."]
+position = Vector2(1386, 431)
+texture = ExtResource("18")
+centered = false
+offset = Vector2(-106, -123)
+z_as_relative = false
+z_index = -248
+metadata/motion_owner = "wind optional"
+
+[node name="east-gold-high" type="Sprite2D" parent="."]
+position = Vector2(1328, 522)
+texture = ExtResource("19")
+centered = false
+offset = Vector2(-74, -84)
+z_as_relative = false
+z_index = -247
+metadata/motion_owner = "wind optional"
+
+[node name="east-gold-low-rear-bough" type="Sprite2D" parent="."]
+position = Vector2(1278, 613)
+texture = ExtResource("20")
+centered = false
+offset = Vector2(-95, -105)
+z_as_relative = false
+z_index = -246
+metadata/motion_owner = "static"
+
+[node name="east-gold-low" type="Sprite2D" parent="."]
+position = Vector2(1278, 613)
+texture = ExtResource("21")
+centered = false
+offset = Vector2(-90, -69)
+z_as_relative = false
+z_index = -245
+metadata/motion_owner = "wind optional"
+
+[node name="east-copper-tip" type="Sprite2D" parent="."]
+position = Vector2(1426, 574)
+texture = ExtResource("22")
+centered = false
+offset = Vector2(-73, -117)
+z_as_relative = false
+z_index = -244
+metadata/motion_owner = "wind optional"
+
+[node name="east-crimson-low" type="Sprite2D" parent="."]
+position = Vector2(1230, 694)
+texture = ExtResource("23")
+centered = false
+offset = Vector2(-60, -72)
+z_as_relative = false
+z_index = -243
+metadata/motion_owner = "wind optional"
+
+[node name="east-honey-tip" type="Sprite2D" parent="."]
+position = Vector2(1393, 718)
+texture = ExtResource("24")
+centered = false
+offset = Vector2(-85, -121)
+z_as_relative = false
+z_index = -242
+metadata/motion_owner = "wind optional"
+
+[node name="east-low" type="Sprite2D" parent="."]
+position = Vector2(1248, 388)
+texture = ExtResource("25")
+centered = false
+offset = Vector2(-60, -70)
+z_as_relative = false
+z_index = -229
+metadata/motion_owner = "static"
+
+[node name="cliff-fan" type="Sprite2D" parent="."]
+position = Vector2(1311, 380)
+texture = ExtResource("26")
+centered = false
+offset = Vector2(-45, -82)
+z_as_relative = false
+z_index = -223
+metadata/motion_owner = "wind optional"

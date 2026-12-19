@@ -23,7 +23,7 @@ def package(source, destination):
     html = html.replace("const catalogs = {};", f"const catalogs = {labels};")
     # Embed the same letter outlines as Home without another network request.
     wordmark = Path(__file__).resolve().parents[1] / "ui/brand/wordmark.svg"
-    image = base64.b64encode(wordmark.read_bytes()).decode("ascii")
+    image = base64.b64encode(wordmark.read_bytes().replace(b"#ffffff", b"#fff3dd")).decode("ascii")
     html = html.replace("/* wordmark */", f"color: transparent; background: url(data:image/svg+xml;base64,{image}) center/100% auto no-repeat;")
     match = re.search(r"const config = (\{.*\});", html)
     if not match or "const release = '';" not in html:

@@ -2,7 +2,7 @@ extends RefCounted
 
 const PATH = "user://golf.cfg"
 var values := {"sound":true, "motion":true, "haptics":false, "complete":[], "last":0,
-	"classic":false, "best_length":0, "language":""}
+	"active_campaign":"", "positions":{}, "classic":false, "classic_follow":false, "best_length":0, "language":""}
 
 func _init() -> void:
 	var cfg := ConfigFile.new()
@@ -11,6 +11,33 @@ func _init() -> void:
 			var saved = cfg.get_value("player", key, values[key])
 			if typeof(saved) == typeof(values[key]):
 				values[key] = saved
+
+	# Earlier profiles stored a single puzzle index for the original campaign.
+	if not values.positions.has("default"):
+		values.positions["default"] = values.last
+
+# Profiles from the 12/6/6 catalog used offsets. Keep the old order only
+# for reading those saves. New positions use the same stable titles as clears.
+const OLD_ORDER := {
+	"default": ["Awakening", "Lock & Key", "Elsewhere", "Crossroads", "Connection", "Hold On",
+		"Heavy Lifting", "Borrowed Time", "Patrol", "Two Places", "Counterweight", "Synapse"],
+	"forest": ["Clearing", "Hollow", "Canopy", "Roots", "Treetops", "Heartwood"],
+	"circuit": ["Pulse", "Relay", "Capacitor", "Parallel", "Loopback", "Overdrive"],
+}
+
+func level_index(id: String, levels: Array) -> int:
+	var saved = values.positions.get(id)
+	if saved is int:
+		var old: Array = OLD_ORDER.get(id, [])
+		saved = old[saved] if saved >= 0 and saved < old.size() else null
+	# If the old puzzle moved to another biome, stay in the chosen biome.
+	var first_open := -1
+	for i in levels.size():
+		if levels[i].title == saved:
+			return i
+		if first_open < 0 and levels[i].title not in values.complete:
+			first_open = i
+	return maxi(first_open, 0)
 
 func save() -> void:
 	var cfg := ConfigFile.new()

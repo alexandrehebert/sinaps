@@ -11,6 +11,15 @@ else
     printf '%s\n' 'Godot 4.6 is required. Set GODOT_BIN or put godot on PATH.' >&2
     exit 1
 fi
+# The running First Bites supervisor calls this entry point on every restart.
+kit="$project_dir/art/source/full-maps/first-bites-copper-maple-study/sprite-kit"
+case " $* " in
+    *" --debug "*"res://game/sluice/play/sluice_first_bites.tscn "*)
+        if [ -f "$kit/debug_build.py" ]; then
+            target=$(PYTHONDONTWRITEBYTECODE=1 "$project_dir/.venv/bin/python" "$kit/debug_build.py")
+            GODOT_BIN="$engine" exec "$target/tools/Launch-foxtrot.command" "$@"
+        fi ;;
+esac
 if [ "${FOXTROT_EXPORTED_APP:-0}" = 1 ] && [ -z "${GODOT_BIN:-}" ]; then
     printf '%s\n' 'Set GODOT_BIN to the exported application executable.' >&2
     exit 1

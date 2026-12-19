@@ -1,0 +1,74 @@
+{
+  "whole": {
+    "bounds": [
+      0,
+      0,
+      1460,
+      888
+    ],
+    "pixels": 1296480,
+    "exact": 0,
+    "mean_absolute_channel_error": 20.27,
+    "within_16_each_channel_pct": 49.08
+  },
+  "gate-maple": {
+    "bounds": [
+      275,
+      0,
+      1175,
+      203
+    ],
+    "pixels": 182700,
+    "exact": 0,
+    "mean_absolute_channel_error": 30.15,
+    "within_16_each_channel_pct": 15.53
+  },
+  "board": {
+    "bounds": [
+      327,
+      165,
+      1133,
+      723
+    ],
+    "pixels": 449748,
+    "exact": 0,
+    "mean_absolute_channel_error": 10.6,
+    "within_16_each_channel_pct": 82.42
+  },
+  "west-bank": {
+    "bounds": [
+      0,
+      194,
+      305,
+      821
+    ],
+    "pixels": 191235,
+    "exact": 0,
+    "mean_absolute_channel_error": 23.55,
+    "within_16_each_channel_pct": 32.84
+  },
+  "east-bank": {
+    "bounds": [
+      1160,
+      192,
+      1460,
+      832
+    ],
+    "pixels": 192000,
+    "exact": 0,
+    "mean_absolute_channel_error": 27.23,
+    "within_16_each_channel_pct": 27.93
+  },
+  "near-verge": {
+    "bounds": [
+      0,
+      821,
+      1460,
+      888
+    ],
+    "pixels": 97820,
+    "exact": 0,
+    "mean_absolute_channel_error": 31.51,
+    "within_16_each_channel_pct": 17.32
+  }
+}

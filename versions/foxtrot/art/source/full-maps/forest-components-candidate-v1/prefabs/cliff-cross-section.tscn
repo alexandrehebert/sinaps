@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://foliage.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/cliff-west-spur-section.tscn" id="2"]
+[ext_resource type="Texture2D" path="res://textures/ravine-depth.png" id="3"]
+[ext_resource type="PackedScene" path="res://prefabs/cliff-east-inlet-section.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://prefabs/cliff-west-elbow-section.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://prefabs/cliff-east-spur-section.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://prefabs/cliff-west-inlet-section.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://prefabs/cliff-east-elbow-section.tscn" id="8"]
+[ext_resource type="Texture2D" path="res://textures/far-ledge.png" id="9"]
+[ext_resource type="Texture2D" path="res://textures/southwest-wedge.png" id="10"]
+[ext_resource type="Texture2D" path="res://textures/carving-east.png" id="11"]
+[ext_resource type="Texture2D" path="res://textures/v1-sprig.png" id="12"]
+
+[node name="cliff-cross-section" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="cliff-west-spur-section" instance=ExtResource("2") parent="."]
+position = Vector2(0, 0)
+
+[node name="middle-0" type="Sprite2D" parent="."]
+position = Vector2(80, 0)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+z_as_relative = false
+z_index = -4
+metadata/motion_owner = "static"
+
+[node name="cliff-east-inlet-section" instance=ExtResource("4") parent="."]
+position = Vector2(142, 0)
+
+[node name="cliff-west-elbow-section" instance=ExtResource("5") parent="."]
+position = Vector2(0, 62)
+
+[node name="middle-1" type="Sprite2D" parent="."]
+position = Vector2(80, 62)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+z_as_relative = false
+z_index = -4
+metadata/motion_owner = "static"
+
+[node name="cliff-east-spur-section" instance=ExtResource("6") parent="."]
+position = Vector2(142, 62)
+
+[node name="cliff-west-inlet-section" instance=ExtResource("7") parent="."]
+position = Vector2(0, 124)
+
+[node name="middle-2" type="Sprite2D" parent="."]
+position = Vector2(80, 124)
+texture = ExtResource("3")
+centered = false
+offset = Vector2(0, 0)
+z_as_relative = false
+z_index = -4
+metadata/motion_owner = "static"
+
+[node name="cliff-east-elbow-section" instance=ExtResource("8") parent="."]
+position = Vector2(142, 124)
+
+[node name="far-ledge" type="Sprite2D" parent="."]
+position = Vector2(84, 101)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-29, -22)
+z_as_relative = false
+z_index = -2
+metadata/motion_owner = "static"
+
+[node name="far-ledge-2" type="Sprite2D" parent="."]
+position = Vector2(164, 152)
+texture = ExtResource("9")
+centered = false
+offset = Vector2(-29, -22)
+z_as_relative = false
+z_index = -2
+metadata/motion_owner = "static"
+
+[node name="southwest-wedge" type="Sprite2D" parent="."]
+position = Vector2(10, 70)
+texture = ExtResource("10")
+centered = false
+offset = Vector2(-46, -67)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="carving-east" type="Sprite2D" parent="."]
+position = Vector2(-9, 139)
+texture = ExtResource("11")
+centered = false
+offset = Vector2(-17, -16)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
+
+[node name="v1-sprig" type="Sprite2D" parent="."]
+position = Vector2(218, 155)
+texture = ExtResource("12")
+centered = false
+offset = Vector2(-29, -36)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "plant tips"

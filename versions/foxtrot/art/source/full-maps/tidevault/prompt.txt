@@ -1,0 +1,158 @@
+Generate an original, production-quality pixel-art gameplay screenshot and matching game design kit for a mature, atmospheric 2D Snake game.
+
+ART DIRECTION
+
+Take artistic inspiration from Sea of Stars and Octopath Traveler. Rich environmental storytelling, atmospheric lighting, carefully crafted pixel art, deep shadows and restrained color palettes.
+
+The game is designed for adults. Dark, mysterious, elegant and immersive. Avoid childish, cartoonish or excessively cute aesthetics.
+
+Create an original visual identity. Explore a unique environment, snake design, architecture and color palette with each generation.
+
+VISUAL STYLE
+
+- Authentic retro 2D pixel art.
+- Clearly visible, chunky, individually placed pixels.
+- Consistent pixel resolution across every asset.
+- Strictly top-down camera pointing directly at the ground.
+- Orthographic projection.
+- No perspective, isometric projection or 3D rendering.
+- No smooth gradients, anti-aliasing or painterly textures.
+- Atmospheric lighting rendered through pixel clusters and dithering.
+
+GAMEPLAY COMPOSITION
+
+Show an actual in-game screenshot, with the entire playable arena visible.
+
+Use a 25 × 13 square-cell gameplay grid, with a consistent 16 × 16 pixel base tile resolution.
+
+The environment should feel organic, detailed and atmospheric while maintaining excellent gameplay readability.
+
+The floor should feature weathered stone, subtle cracks, moisture, reflections, moss and environmental details appropriate to the chosen biome.
+
+The grid should be naturally integrated into the floor artwork, without looking like a spreadsheet.
+
+STRICT GRID ALIGNMENT
+
+Every gameplay element must follow the exact same underlying grid.
+
+- Every snake segment occupies one cell.
+- Every snake turn is centered on a cell.
+- Every collectible is centered on a cell.
+- Every obstacle occupies complete cells.
+- Every portal is centered on exactly one cell.
+- The exit opening is centered on exactly one cell.
+- No gameplay element is positioned between two cells.
+- Maintain identical horizontal and vertical cell dimensions.
+
+THE SNAKE
+
+Design a distinctive, mature and charismatic snake.
+
+- Intelligent, alert and slightly intimidating expression.
+- Subtle personality without exaggerated cartoon features.
+- Small expressive eyes.
+- Detailed pixelated scales and recognizable markings.
+- Clearly identifiable head, body, corners and tapered tail.
+- Approximately 14–18 segments long.
+- Body thickness approximately 80% of one cell.
+- Smooth-looking 90-degree turns constructed from pixel art.
+- Strong visual contrast against the environment.
+- The snake follows the grid perfectly.
+
+VORTEX PORTALS
+
+Include exactly two linked vortex portals.
+
+One electric blue and one fiery orange.
+
+- Perfectly circular shape.
+- Each vortex is precisely centered on its own individual grid cell.
+- Outer diameter approximately 1.4 times the width of a cell.
+- A dark, mysterious gravitational center.
+- Spiraling pixelated energy.
+- Visible gravitational lensing that bends and distorts the surrounding floor tiles toward the center.
+- Pixelated light reflections on nearby surfaces.
+- Localized particle effects.
+- The distortion must remain entirely consistent with the retro pixel-art aesthetic.
+- No smooth digital post-processing.
+- No oversized portal structures.
+
+EXIT DOOR
+
+Include one distinctive exit integrated into the environment.
+
+- The actual door opening occupies approximately one grid cell in width.
+- The opening is centered precisely on one cell.
+- The decorative housing may extend across three cells.
+- The entrance must be accessible directly from the gameplay grid.
+- Architectural details should match the environment.
+- Clearly communicate that the door is currently locked.
+
+GAMEPLAY ELEMENTS
+
+Include several collectible fruits, carefully positioned obstacles and environmental boundaries.
+
+Maintain generous negative space for movement.
+
+Every interactive element must be immediately recognizable and visually distinct from decorative scenery.
+
+HUD
+
+Design a complete, polished retro pixel-art HUD integrated into the visual identity.
+
+Include:
+- Snake portrait
+- Health
+- Score
+- Fruit collection progress
+- Level indicator
+- Ability or energy meter
+- Timer
+- Pause button
+
+Keep the interface compact, elegant, readable and consistent with the environment.
+
+DESIGN KIT
+
+Alongside the gameplay screenshot, include a dedicated, neatly organized pixel-art asset sheet using the EXACT SAME assets visible in the game.
+
+Include:
+
+- Snake head in four directions
+- Straight horizontal and vertical body segments
+- Four corner segments
+- Tail in four directions
+- Floor tile variations
+- Wall and obstacle tiles
+- Environmental decorations
+- Fruit sprites
+- Blue vortex animation frames
+- Orange vortex animation frames
+- Closed and open exit doors
+- HUD icons and interface components
+
+Display the assets individually on a neutral, dark background with consistent spacing, uniform scale and clear separation.
+
+All assets must be modular, reusable and easy to extract into a professional game development design kit.
+
+The design kit must faithfully match the gameplay screenshot, with no alternative designs or inconsistent sprite styles.
+
+FINAL PRESENTATION
+
+Landscape composition.
+The gameplay screenshot occupies approximately 75% of the artwork.
+The matching design kit occupies the remaining 25%.
+
+Present a believable, cohesive, production-ready indie game visual design board.
+
+Prioritize artistic quality, atmosphere, strict grid alignment, gameplay readability and modular asset construction.
+
+No mockup devices.
+No promotional poster.
+No concept-art perspective.
+No photorealism.
+No vector graphics.
+No excessive visual effects.
+No additional characters.
+No watermark.
+Art direction for this specific board: TIDEVAULT, an ancient flooded cloister under moonlight. Wide 3:2 landscape image with gameplay on top and dark sprite strip across bottom quarter. Symmetric framed arena of midnight indigo weathered flagstones, faint turquoise reflected caustics, ornate antique gilded masonry with dark teal fern and lotus foliage overhanging outside edges, inset warm amber lanterns, exquisitely detailed ancient central gilded padlocked gate top center. Blue vortex at column 5 row 5, orange column 21 row 9. A gorgeous luminous ivory white serpent with amber gold diamond markings and small black details across center in winding stepped S path head facing right, tempting ruby-red fruit ahead. A handful of square carved bronze diamond pillars. Elegant narrow black and gold pixel HUD along top. Beautiful pixel craftsmanship, striking value separation and rich chiaroscuro, exact straight orthogonal grid.

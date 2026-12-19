@@ -1,5 +1,9 @@
 # Foxtrot full-map artwork
 
+[Current Phase 1 review · First Bites only](first-bites-copper-maple-phase1-v2/README.md). The earlier Copper Maple Portal Crossing paintings are exploratory and unapproved. [Archived review status](copper-maple-phase1-review/STATUS.md)
+
+[First Bites · Copper Maple concept](first-bites-copper-maple-study/concept.png) · [Sprite kit and migration plan](first-bites-copper-maple-study/sprite-kit/README.md) · [Extracted runtime kit](first-bites-copper-maple-study/sprite-kit/source-registered-kit.zip) · [Rendered map](first-bites-copper-maple-study/sprite-kit/first-bites-landscape.png)
+
 [Portal Crossing · river geology painting](autumn-sanctuary-v1/portal-crossing-study/river-geology/composition.png) · [Registered playable shores](autumn-sanctuary-v1/portal-crossing-study/river-geology/painted-shores/README.md) · [Midstream stone registration](autumn-sanctuary-v1/portal-crossing-study/river-geology/midstream/README.md) · [Earlier stone sheet](autumn-sanctuary-v1/portal-crossing-study/river-geology/stone-sheet.png)
 
 [Portal Crossing · sandstone falls and downstream banks](autumn-sanctuary-v1/portal-crossing-study/sandstone-falls/clean.webp) · [Registered grid](autumn-sanctuary-v1/portal-crossing-study/sandstone-falls/grid.webp)
@@ -259,3 +263,5 @@ The [shared foliage study](autumn-sanctuary-v1/maple-kit/foliage-style/populated
 The [southern tree-line comparison](autumn-sanctuary-v1/vortex-riff-study/golden-ridge/review/southern-depth.webp) records the portrait overlap between individual red crowns and rooted trees.
 
 The [orange grove and roots](autumn-sanctuary-v1/maple-kit/foliage-style/orange-grove.webp) use the layered First Bites canopies and rooted trunk sprites at the Golden Ridge placements.
+
+[Tidevault · standalone 16 px study](tidevault/board.png) · [Populated source](tidevault/concept.png) · [Brief](tidevault/brief.txt). Independent from the 62 px campaign.

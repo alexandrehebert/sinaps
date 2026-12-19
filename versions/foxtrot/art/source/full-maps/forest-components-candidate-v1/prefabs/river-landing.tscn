@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://foliage.gd" id="1"]
+[ext_resource type="PackedScene" path="res://prefabs/shore-west-inlet-section.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://prefabs/shore-west-spur-section.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://textures/water-thread.png" id="4"]
+[ext_resource type="Texture2D" path="res://textures/west-fan.png" id="5"]
+[ext_resource type="Texture2D" path="res://textures/v1-ground-leaves.png" id="6"]
+
+[node name="river-landing" type="Node2D"]
+position = Vector2(0, 0)
+texture_filter = 1
+script = ExtResource("1")
+
+[node name="shore-west-inlet-section" instance=ExtResource("2") parent="."]
+position = Vector2(0, 0)
+
+[node name="shore-west-spur-section" instance=ExtResource("3") parent="."]
+position = Vector2(0, 62)
+
+[node name="water-thread" type="Sprite2D" parent="."]
+position = Vector2(58, 79)
+texture = ExtResource("4")
+centered = false
+offset = Vector2(-28, -16)
+z_as_relative = false
+z_index = -2
+metadata/motion_owner = "stream drift"
+
+[node name="west-fan" type="Sprite2D" parent="."]
+position = Vector2(-13, 40)
+texture = ExtResource("5")
+centered = false
+offset = Vector2(-39, -65)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "wind optional"
+
+[node name="v1-ground-leaves" type="Sprite2D" parent="."]
+position = Vector2(-28, 108)
+texture = ExtResource("6")
+centered = false
+offset = Vector2(-43, -50)
+z_as_relative = false
+z_index = 0
+metadata/motion_owner = "static"
