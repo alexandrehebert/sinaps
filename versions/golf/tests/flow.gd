@@ -97,7 +97,7 @@ func check_modes() -> void:
 	check(game.menu == "settings" and not game.hud.hits.has("retry"),"open paused settings")
 	game.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	check(game.navigation_path() == "home/run/settings","switching apps keeps settings open")
-	game._web_traverse(["home/run/settings/language"])
+	game.navigate_to("home/run/settings/language")
 	check(game.navigation_path() == "home/run/settings/language","Forward preserves language parent")
 	press(KEY_ESCAPE)
 	check(game.menu == "settings" and game.session.paused,"language returns to paused settings")
@@ -217,6 +217,16 @@ func check_classic_biome() -> void:
 	game.action("campaign")
 	check(game.campaign == "forest" and game.index == game.levels.size()-1,"Classic preserves campaign position")
 
+func check_native_back() -> void:
+	check(not ProjectSettings.get_setting("application/config/quit_on_go_back"),"Godot delegates Back")
+	check(not game.go_back(),"Home permits exit")
+	game.action("settings")
+	game.action("language")
+	game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	check(game.menu == "settings" and game.at_home,"Back from Home language")
+	game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	check(game.menu == "home" and not game.session,"Back from Home settings")
+
 func run():
 	game = Game.instantiate()
 	game.testing = true
@@ -227,6 +237,7 @@ func run():
 	game.set_process(false)
 	game.profile.values.motion = true
 	check(game.at_home and not game.session and not game.window_area.visible,"launch at home")
+	check_native_back()
 	press(KEY_L)
 	press(KEY_ESCAPE)
 	press(KEY_R)
@@ -334,6 +345,16 @@ func run():
 	game._process(5)
 	check(game.menu=="pause" and game.session.turns.pending.is_empty() and game.session.world.tick==0,"focus loss")
 	press(KEY_ESCAPE)
+	var attempt = game.session
+	game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	check(game.menu == "pause" and attempt.paused,"Back pauses live play")
+	game.action("levels")
+	game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	check(game.menu == "pause" and attempt.paused,"Back from levels keeps play paused")
+	game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
+	check(game.at_home and attempt.paused,"Back from pause returns Home")
+	game.action("campaign")
+	check(game.session == attempt and not attempt.paused,"Back preserves the same attempt")
 	for i in 34:
 		game._process(.095)
 	check(game.session.world.status=="lost","wall loss")
@@ -344,9 +365,9 @@ func run():
 	game.action("close")
 	check(game.menu.is_empty() and game.session.world.status == "lost","level picker back to loss")
 	check(game.navigation_path() == "home/run","results replace play")
-	game._web_traverse(["home"])
+	game.notification(Node.NOTIFICATION_WM_GO_BACK_REQUEST)
 	check(game.at_home and game.menu == "home","Back leaves results")
-	game._web_traverse(["home/run"])
+	game.navigate_to("home/run")
 	check(not game.at_home and game.menu.is_empty() and game.session.world.status == "lost","Forward restores results")
 	press(KEY_ESCAPE)
 	check(game.at_home,"escape goes home on loss")

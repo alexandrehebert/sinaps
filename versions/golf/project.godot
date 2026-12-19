@@ -2,6 +2,7 @@ config_version=5
 
 [application]
 config/name="SINAPS"
+config/quit_on_go_back=false
 config/icon="res://ui/brand/snake.svg"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/SINAPS Golf"

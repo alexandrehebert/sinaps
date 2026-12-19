@@ -37,8 +37,7 @@ var developer := false
 var touch := false
 var testing := false
 var last_view := Vector2.ZERO
-var web_navigation: JavaScriptObject
-var web_callback: JavaScriptObject
+var history := preload("res://input/web_history.gd").new()
 
 func _ready() -> void:
 	language = Languages.apply(profile.values.language, not testing)
@@ -58,11 +57,8 @@ func _ready() -> void:
 	for id in CAMPAIGNS:
 		campaigns[id] = Catalog.all(id)
 	_select_campaign(home_target())
-	if OS.has_feature("web"):
-		web_navigation = JavaScriptBridge.get_interface("sinapsNavigation")
-		if web_navigation:
-			web_callback = JavaScriptBridge.create_callback(_web_traverse)
-			web_navigation.connectGame(web_callback)
+	history.traversed.connect(navigate_to)
+	history.start()
 	show_menu("home")
 	refresh()
 
@@ -138,7 +134,7 @@ func _start(definition: Dictionary, custom := false) -> void:
 	hud.hits.clear()
 	steering.reset()
 	session = Session.new(definition)
-	_sync_navigation()
+	history.sync(navigation_path())
 	session.classic_biome = campaign
 	hud.update_grip(hud.GRIP_TIME)
 	session.modified = custom or developer
@@ -178,7 +174,7 @@ func after_step() -> void:
 	var w = session.world
 	if w.status != "playing":
 		steering.reset()
-		_sync_navigation()
+		history.sync(navigation_path())
 	if developer and not testing and w.status != "playing":
 		meter.report(w,get_viewport_rect().size)
 	cues.play(w.events,profile.values.sound,profile.values.haptics)
@@ -246,7 +242,7 @@ func show_menu(page: String, language_parent := "") -> void:
 	steering.reset()
 	if session:
 		session.pause(not page.is_empty())
-	_sync_navigation()
+	history.sync(navigation_path())
 
 # "run" is the safe return point for both the pause and result overlays.
 func navigation_path() -> String:
@@ -261,12 +257,13 @@ func navigation_path() -> String:
 		return path + "/play"
 	return path
 
-func _sync_navigation() -> void:
-	if web_navigation:
-		web_navigation.sync(navigation_path())
+func go_back() -> bool:
+	if menu == "home":
+		return false
+	navigate_to(navigation_path().get_base_dir())
+	return true
 
-func _web_traverse(args: Array) -> void:
-	var path: String = args[0]
+func navigate_to(path: String) -> void:
 	var in_run := path.begins_with("home/run")
 	if path == "home" or (in_run and not session):
 		show_menu("home")
@@ -285,7 +282,13 @@ func _web_traverse(args: Array) -> void:
 			show_menu(path.get_file())
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_IN and is_node_ready():
+	if not is_node_ready():
+		return
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		if not go_back():
+			get_tree().quit()
+		return
+	if what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		keyboard.refresh()
 	if session and session.world.status == "playing" and menu.is_empty() and not at_home and what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
 		show_menu("pause")

@@ -162,3 +162,9 @@ The Classic camera used two separate buttons, so it lacked the label and current
 With the Web build running and Playwright on NODE_PATH, run `node tools/check-navigation.cjs http://127.0.0.1:8147/`. The mobile Chromium check covers Back and Forward, nested settings, the level picker, bounded history through pause and resume, and leaving Home for the previous site.
 
 On Android Chrome and iOS Safari, enter from another page and try the system Back button or edge gesture. Check that a cancelled gesture leaves the current screen intact. Complete the gesture during play, then verify that the board stays paused. Open Settings → Language, switch apps, and return. Back should walk through Settings, Pause and Home before leaving the game. Also check that Back from a win or loss returns directly to Home.
+
+## Native Back
+
+The game owns the screen hierarchy in `app/main.gd`. Browser history connects through `input/web_history.gd`. Godot delegates Android Back to the scene because `application/config/quit_on_go_back` is disabled. The flow suite sends `NOTIFICATION_WM_GO_BACK_REQUEST` to the player scene and checks the paused attempt survives a trip through Home.
+
+The current export preset is Web only. When an Android package is available, check both button and gesture navigation on a device. Only Back at Home should exit. Check that switching apps during a run pauses it, and that switching apps in Settings keeps that screen open. Native iOS relies on the on-screen controls.
