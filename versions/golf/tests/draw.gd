@@ -169,6 +169,34 @@ func run() -> void:
 					quit(1)
 					return
 				await process_frame
+	# Current particles only recycle when invisible. Internal tile seams
+	# must stay at full opacity in either direction.
+	for span in [100.0, 200.0, 300.0]:
+		for distance in [0.0, span]:
+			if board.flow_alpha(distance,span) != 0.0:
+				printerr("FAIL visible current reset")
+				quit(1)
+				return
+		for distance in range(50,int(span),50):
+			if board.flow_alpha(distance,span) != 1.0:
+				printerr("FAIL current faded inside run")
+				quit(1)
+				return
+	board.reduced = false
+	var last_blink: float = board.blink_amount(4.5)
+	for frame in range(1,25):
+		var blink: float = board.blink_amount(4.5+frame/60.0)
+		if absf(blink-last_blink) > .27:
+			printerr("FAIL abrupt blink at frame ",frame)
+			quit(1)
+			return
+		last_blink = blink
+	board.reduced = true
+	if board.blink_amount(4.67) != 0.0:
+		printerr("FAIL reduced motion blink")
+		quit(1)
+		return
+	board.reduced = false
 	# Check continuous rim rotation through a full revolution.
 	for index in board.PORTAL_PAIRS.length():
 		var prev := board.rim_angle(index, 0.0)

@@ -65,7 +65,7 @@ static func _body(canvas: CanvasItem, points: PackedVector2Array, tail: bool, st
 	_stroke(canvas, path, 28, style.snake, tail, width)
 
 
-static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float, eyes: Eyes, style: Dictionary):
+static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float, eyes: Eyes, style: Dictionary, blink: float):
 	if scale <= 0.01:
 		return
 	canvas.draw_circle(p, 39 * scale, style.shade, true, -1, true)
@@ -80,15 +80,17 @@ static func _face(canvas: CanvasItem, p: Vector2, heading: Vector2, scale: float
 				canvas.draw_line(mark - arm, mark + arm, INK, 5 * scale, true)
 			continue
 		var eye := p + heading.rotated(side * 0.87) * 20.0 * scale
-		if eyes == Eyes.BLINK:
-			var delta := heading.orthogonal() * 8 * scale
-			canvas.draw_line(eye - delta, eye + delta, INK, 5 * scale, true)
-		else:
-			canvas.draw_circle(eye, 10 * scale, INK, true, -1, true)
-			canvas.draw_circle(eye + Vector2(3, -3) * scale, 3.4 * scale, Color.WHITE, true, -1, true)
+		var delta := heading.orthogonal() * (8.0 * blink * scale)
+		var radius := lerpf(10.0, 2.5, blink) * scale
+		canvas.draw_circle(eye-delta, radius, INK, true, -1, true)
+		if blink > 0.0:
+			canvas.draw_line(eye-delta, eye+delta, INK, radius*2.0, true)
+			canvas.draw_circle(eye+delta, radius, INK, true, -1, true)
+		if blink < 1.0:
+			canvas.draw_circle(eye + Vector2(3,-3)*scale*(1.0-blink), 3.4*scale*(1.0-blink), Color.WHITE, true, -1, true)
 
 
-static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eyes: Eyes, style: Dictionary):
+static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eyes: Eyes, style: Dictionary, blink: float):
 	var body: Array = world.body
 	var head := center(body[0])
 	var old_head := center(previous.head)
@@ -120,7 +122,7 @@ static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eye
 	if size > 0.01:
 		canvas.draw_circle(face + Biomes.DROP * size, 39 * size, shadow, true, -1, true)
 	if body.size() == 1:
-		_face(canvas, face, direction, size, eyes, style)
+		_face(canvas, face, direction, size, eyes, style, blink)
 		return
 	var strip := PackedVector2Array([head if crossing else face])
 	for i in range(1, body.size()):
@@ -145,4 +147,4 @@ static func paint(canvas: CanvasItem, world, previous: Dictionary, t: float, eye
 		if trail.distance_squared_to(strip[-1]) > 0.01:
 			strip.append(trail)
 	_body(canvas, strip, true, style, shadow, tail_width)
-	_face(canvas, face, direction, size, eyes, style)
+	_face(canvas, face, direction, size, eyes, style, blink)

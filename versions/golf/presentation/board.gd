@@ -315,10 +315,16 @@ func seated_fraction(cell: Vector2i) -> float:
 	return maxf(leaving, arriving)
 
 
+func blink_amount(time: float) -> float:
+	if reduced:
+		return 0.0
+	return 1.0 - smoothstep(.025,.12,abs(fmod(time,4.8)-4.67))
+
+
 func eye_state() -> Snake.Eyes:
 	if world.status == "lost" and t >= contact_fraction:
 		return Snake.Eyes.CROSSED
-	if not reduced and fmod(clock, 4.8) > 4.68:
+	if blink_amount(clock) > 0.0:
 		return Snake.Eyes.BLINK
 	return Snake.Eyes.OPEN
 
@@ -366,6 +372,35 @@ func _stone_position() -> Vector2:
 	return Snake.center(path[i]).lerp(Snake.center(path[i+1]),phase-i)
 
 
+# A stream spans a whole straight run. Its particles enter and leave at
+# zero opacity, including on single tiles and either side of a bend.
+static func flow_alpha(distance: float, span: float) -> float:
+	return smoothstep(5.0, 24.0, minf(distance, span-distance))
+
+
+func _current_stream(cell: Vector2i, time: float) -> void:
+	var direction: Vector2i = world.flows[cell]
+	if world.flows.get(cell-direction) == direction:
+		return
+	var count := 1
+	while world.flows.get(cell+direction*count) == direction:
+		count += 1
+	var span := 100.0 * count
+	var axis := Vector2(direction)
+	var start := Snake.center(cell) - axis * 50.0
+	var seed := cell.x * 37 + cell.y * 61
+	for side in [1, -1]:
+		var lead: bool = side == 1
+		var spacing := 103.0 if lead else 137.0
+		var speed := 52.0 if lead else 41.0
+		var lane: Vector2 = start + axis.orthogonal() * (33.0 * side)
+		var distance := fposmod(time*speed + seed*side, spacing)
+		while distance < span:
+			var alpha := flow_alpha(distance,span) * (1.0 if lead else .65)
+			draw_circle(lane + axis*distance, 4.0 if lead else 2.8, Color(MINT,alpha), true, -1, true)
+			distance += spacing
+
+
 func _devices(time: float) -> void:
 	for cell in world.basalt:
 		var arriving: bool = not reduced and world.cooling == cell
@@ -378,7 +413,9 @@ func _devices(time: float) -> void:
 	for p in world.flows:
 		var flow := Vector2(world.flows[p])
 		_mark(Biomes.FLOW, Snake.center(p), 100, flow.angle())
-		draw_circle(Snake.center(p) + flow * (fmod(time*52,80)-40) + flow.orthogonal()*34, 4, MINT)
+	if not reduced:
+		for p in world.flows:
+			_current_stream(p,time)
 	for p in world.berries:
 		_mark(Biomes.SHRINK, Snake.center(p), 100 + 4*sin(3*time))
 	for p in world.timer_pads:
@@ -465,10 +502,13 @@ func _rockfalls() -> void:
 		var y := float(row)
 		if not reduced and world.tick > 0:
 			y -= 1.0 - t
-		if y < 0:
-			_countdown(source, -row if row < 0 else 1, DANGER)
+		if row < 0:
+			_countdown(source, -row, DANGER)
 		elif y < world.height:
-			_mark(Biomes.ROLLER, Snake.center(source)+Vector2.DOWN*y*100, 100, y*1.8)
+			var alpha := smoothstep(-1.0,0.0,y) * (1.0-smoothstep(world.height-1.0,world.height,y))
+			if y < -.5:
+				_countdown(source, 1, DANGER)
+			_mark(Biomes.ROLLER, Snake.center(source)+Vector2.DOWN*y*100, 100, y*1.8, Color(Color.WHITE,alpha))
 
 
 func _draw():
@@ -537,7 +577,7 @@ func _draw():
 	if not world.classic:
 		var exit_mark: int = EXIT_MARKS[world.level.get("exit_dir", Vector2i.RIGHT)] if world.exit_open() else LOCK
 		_mark(exit_mark, Snake.center(world.exit_cell))
-	Snake.paint(self, world, previous, t, eye_state(), biome)
+	Snake.paint(self, world, previous, t, eye_state(), biome, blink_amount(clock))
 	# A tail or seated stone covers the plate, so mark its exposed corner last.
 	if colorblind:
 		for p in world.plates:

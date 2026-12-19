@@ -10,9 +10,12 @@ var _weights := PackedFloat32Array()
 var _target := -1
 var _fade: Tween
 var _loader
+var _reduced_motion
+var _idle_time := 0.0
 
 func _init() -> void:
 	if OS.has_feature("web"):
+		_reduced_motion = JavaScriptBridge.get_interface("window").matchMedia("(prefers-reduced-motion: reduce)")
 		_loader = JavaScriptBridge.get_interface("sinapsLanding")
 	texture = preload("res://ui/brand/mascot.jpg")
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -24,6 +27,24 @@ func _init() -> void:
 	material = fade
 	show_behind_parent = true
 	visible = false
+
+func _process(delta: float) -> void:
+	if not visible or not get_parent().game.profile.values.motion or (_reduced_motion and _reduced_motion.matches):
+		if _idle_time > 0.0:
+			_idle_time = 0.0
+			material.set_shader_parameter("pose",Vector4.ZERO)
+		return
+	_idle_time += delta
+	# Let the web loader settle before the first breath.
+	var t := _idle_time - .8
+	if t <= 0.0:
+		return
+	var phase := TAU * fmod(t, 8.0) / 8.0
+	var breath := sin(phase * 2.0)
+	var sway := sin(phase)
+	var blink := 1.0 - smoothstep(.025,.135,abs(fmod(t,4.0)-1.9))
+	var pose := Vector4(12.0*sway, -8.0*breath, .045*sway, blink)
+	material.set_shader_parameter("pose",pose*smoothstep(0.0,.6,t))
 
 func _blend(amount: float, start: PackedFloat32Array, sky: ShaderMaterial) -> void:
 	var base := Color.BLACK
@@ -100,6 +121,7 @@ func paint(hud) -> void:
 					"shade": style.shade.to_html(false), "snake": style.snake.to_html(false)})
 		_loader.ready(position.x/size.x,position.y/size.y,art_height/size.y,
 				title.get_center().y/size.y,title.size.x/size.x,visible and hud.game.profile.values.motion, palette, title.get_center().x / size.x)
+		_reduced_motion = JavaScriptBridge.get_interface("window").matchMedia("(prefers-reduced-motion: reduce)")
 		_loader = null
 	var left := menu_x-width*.5
 	studio_tabs(hud,Rect2(left,card_top,width,46))
