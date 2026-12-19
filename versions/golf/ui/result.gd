@@ -84,8 +84,8 @@ func paint(hud) -> void:
 	var width: float = hud.menu_width(340)
 	var x := mid-width*.5
 	var extra := 28 if suggest else 0
-	var top: float = hud.bounds.y*.5-140-extra*.5
-	hud.menu_surface(Rect2(x,top,width,280+extra))
+	var top: float = hud.bounds.y*.5-136-extra*.5
+	hud.menu_surface(Rect2(x,top,width,272+extra))
 	badge(hud,Vector2(mid,top+24),won)
 	hud.overlay_title(title,Rect2(x,top+60,width,38))
 	hud.label(detail,Rect2(x,top+100,width,26),16,hud.soft)
