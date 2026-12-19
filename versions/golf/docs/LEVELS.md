@@ -36,6 +36,9 @@ Omit `biome` for the plum Origins board. For other campaigns, add `"biome": "for
 | `A` and `B` | Enter either end of the pair to arrive at the other on that tick. Use C and F for an optional second pair. |
 | `S`, `P`, `D` | One shared circuit per level. Latch every switch and hold every plate to power all gates. |
 | `b` | Boulder. Provide space behind it to push and space to turn away after positioning it. |
+| `>`, `<`, `^`, `v` | Only enter while moving in the arrow direction. Departure is unrestricted. |
+| `~` | Bridge that collapses when the tail leaves. A head following its own tail cannot reuse the bridge on that tick. Keep patrols off bridges and stones off both types of crossing. |
+| `!` | Shield fruit. Counts as food, holds the tail and disables all spikes for this attempt before checking body hazards. Requires a spike tile. |
 | `T` | Spikes. Safe at ticks 0–1, warning at 2–3, active at 4–5, repeating every six ticks. |
 
 For a moving enemy, add a `"patrol"` array of `Vector2i(x, y)` cells. Start at index zero and advance one index per tick. Adjacent positions including the wrap must be identical or one cardinal step apart. Repeat cells to slow the enemy. See Patrol for a route that doubles back.

@@ -17,6 +17,11 @@ var boundary_hit := false
 var patrol_hit := false
 var events: Array[Dictionary] = []
 
+var arrows := {}
+var bridges: Dictionary
+var collapsed := {}
+var shields: Dictionary
+var disarmed := false
 var food: Dictionary
 var keys: Dictionary
 var walls: Dictionary
@@ -58,7 +63,13 @@ func _init(definition: Dictionary) -> void:
 	dir = level.dir
 	var cells := layout.cells
 	walls = cells["#"]
+	bridges = cells["~"]
+	for symbol in Layout.ARROWS:
+		for cell in cells[symbol]:
+			arrows[cell] = Layout.ARROWS[symbol]
+	shields = cells["!"]
 	food = cells.f
+	food.merge(shields)
 	keys = cells.k
 	plates = cells.P
 	doors = cells.D
@@ -86,10 +97,14 @@ func pressed(cell: Vector2i) -> bool:
 
 
 func trap_phase() -> String:
+	if disarmed:
+		return "disabled"
 	return ["safe", "safe", "warning", "warning", "active", "active"][tick % 6]
 
 
 func trap_countdown() -> int:
+	if disarmed:
+		return 0
 	var beat := tick % 6
 	return 4 - beat if beat < 4 else 6 - beat
 
@@ -100,7 +115,7 @@ func step(intent: Vector2i = Vector2i.ZERO) -> void:
 	events.clear()
 	tick += 1
 	# Even blocked moves advance the spike clock. Notify before any early return.
-	if tick % 6 == 4:
+	if not disarmed and tick % 6 == 4:
 		for trap in traps:
 			_emit("spikes", trap)
 	if intent in Layout.CARDINAL and intent != -dir:
@@ -112,6 +127,13 @@ func step(intent: Vector2i = Vector2i.ZERO) -> void:
 	# Only a released tail is safe. Check both endpoints even on reciprocal use.
 	if _solid(entry):
 		_block("Wall", entry)
+		return
+	if arrows.has(entry) and arrows[entry] != dir:
+		_block("Wrong way", entry)
+		return
+	# A bridge drops as the tail leaves, even when the head follows it.
+	if collapsed.has(entry) or (bridges.has(entry) and body.has(entry)):
+		_block("Broken bridge", entry)
 		return
 	if doors.has(entry) and not door_open:
 		_block("Closed gate", entry)
@@ -142,6 +164,15 @@ func step(intent: Vector2i = Vector2i.ZERO) -> void:
 		boulders[entry + dir] = true
 		_emit("push", entry + dir)
 	_advance(target, entry, growing)
+	var tail: Vector2i = old_body.back()
+	if not growing and bridges.erase(tail):
+		collapsed[tail] = true
+		_emit("collapse", tail)
+	if shields.erase(target):
+		disarmed = true
+		# The pickup cancels this tick's strike before it reaches the body.
+		events = events.filter(func(event): return event.type != "spikes")
+		_emit("shield", target)
 	if food.erase(target):
 		_emit("eat", target)
 	if classic:
@@ -188,6 +219,7 @@ func _can_push(cell: Vector2i, growing: bool) -> bool:
 	return not (_solid(cell) or _retained(cell, growing) or cell == exit_cell \
 			or boulders.has(cell) or portals.has(cell) or doors.has(cell) \
 			or switches.has(cell) or traps.has(cell) or keys.has(cell) \
+			or bridges.has(cell) or collapsed.has(cell) or arrows.has(cell) \
 			or food.has(cell) or _patrol.has(cell))
 
 

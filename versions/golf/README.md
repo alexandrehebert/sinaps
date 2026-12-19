@@ -57,6 +57,8 @@ After a win or loss, the last move stays visible briefly. The result shows the n
 
 The board waits for your first valid direction. Then the snake moves continuously. You can buffer two turns. Losing focus pauses the game. In **Pause → Settings** you can turn off sound, reduce motion or enable vibration on supported devices. The level picker marks cleared puzzles with a green check and unfinished puzzles with an empty circle. An outline in the snake’s color identifies the current puzzle. All puzzles in an unlocked campaign are available immediately. Next level skips puzzles you have already cleared until the campaign is complete.
 
+Enter blue chevrons in the direction they point. You can turn as soon as you land. Cracked bridges drop behind your tail and leave a red X. A green shield fruit grows your snake and switches off all spikes in that puzzle. A mint check replaces each countdown.
+
 Eat fruit to grow. Collect keys to turn the lock into an exit arrow. The first exit requires all three fruits. Fruit varieties rotate between attempts and each adds one segment. Rings preserve your heading. A power switch stays on, while a pressure plate needs a segment or a stone on it. Push a stone straight onto floor or a plate. Gates check power just before entry. Amber rails let the body finish leaving. Avoid the patrol and solid spikes with every segment. Four dots count down to the spike strike. The red ring and sound mark activation, then two red dots count down to retraction.
 
 ## Web releases

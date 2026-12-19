@@ -63,6 +63,8 @@ func run() -> void:
 	collision(["ooH.E"],"U","Wall",Vector2(250,0))
 	collision(["ooH.E"],"D","Wall",Vector2(250,100))
 	collision(["ooH.#E"],"R.","Wall",Vector2(400,50))
+	collision(["ooH.<E"],"R.","Wrong way",Vector2(400,50))
+	collision(["H~.E","...."],"RDLUR","Broken bridge",Vector2(100,50))
 	collision(["ooH.DEkP"],"R.","Closed gate",Vector2(400,50))
 	collision(["oooHP...D.E","..........."],"R.....DLU","Closed gate",Vector2(850,100))
 	collision(["ooH.Ek"],"R.","Collect the key",Vector2(400,50))

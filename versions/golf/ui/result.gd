@@ -18,6 +18,8 @@ func advance(hud, delta: float) -> void:
 
 func explanation(hud, reason: String) -> String:
 	match reason:
+		"Wrong way": return hud.tr("Enter in the arrow’s direction.")
+		"Broken bridge": return hud.tr("The bridge only holds once.")
 		"Wall": return hud.tr("You hit a wall.")
 		"Closed gate": return hud.tr("You hit a closed gate.")
 		"Spikes": return hud.tr("The spikes caught you.")

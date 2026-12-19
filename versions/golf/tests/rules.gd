@@ -13,6 +13,7 @@ func _initialize() -> void:
 	_portals()
 	_mechanisms()
 	_hazards()
+	_crossings()
 	print("Rules: %d checks, %d failed" % [checks, failures])
 	quit(int(failures > 0))
 
@@ -162,3 +163,27 @@ func _hazards() -> void:
 	_check(w.reason == "Patrol" and w.impact == w.body.back(), "new tail hit")
 	w = _run(["ooH.E", "....."], ".", {"patrol": [Vector2i.DOWN, Vector2i.ZERO]})
 	_check(w.status == "playing", "patrol may enter released tail")
+
+
+func _crossings() -> void:
+	_check(not World.validate({"rows":["H!E"],"dir":Vector2i.RIGHT}).is_empty(), "shield without spikes")
+	var w = _run(["H>E"], "R.")
+	_check(w.status == "won", "enter with the arrow")
+	_check(_run(["H<E"], "R").reason == "Wrong way", "against arrow")
+	_check(_run(["H^E"], "R").reason == "Wrong way", "sideways entry")
+	w = _run(["ooH~f..E"], "R...")
+	_check(w.collapsed.is_empty(), "growth keeps the bridge under the tail")
+	w.step()
+	_check(w.collapsed.has(Vector2i(3,0)), "bridge drops on tail release")
+	w = _run(["H~.E","...."], "RDLUR")
+	_check(w.reason == "Broken bridge", "cannot reuse bridge")
+	_check(World.new(w.level).collapsed.is_empty(), "bridges restored on restart")
+	w = _run(["ooH!T..E"], "R....", {"require_food":true})
+	_check(w.status == "won" and w.body.size() == 4 and w.disarmed, "shield feeds and disarms")
+	_check(w.trap_countdown() == 0 and w.trap_phase() == "disabled", "no false countdown")
+	w = _run(["ooH.T.!E"], "R...")
+	_check(w.status == "playing" and w.disarmed, "shield saves tail on strike tick")
+	_check(not w.events.any(func(event): return event.type == "spikes"), "cancel strike cue")
+	_check(not World.new(w.level).disarmed, "spikes restored on restart")
+	for obstacle in ["~",">"]:
+		_check(_run(["Hb"+obstacle+"E"], "R").reason == "Blocked boulder", "no stone on crossing")

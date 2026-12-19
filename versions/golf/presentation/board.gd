@@ -56,6 +56,9 @@ func _assign_fruit(state) -> void:
 	var index: int = _next_fruit.get(rotation, state.level.get("fruit_start", 0))
 	# Assign once in layout order so eating one fruit never changes another.
 	for cell in state.food:
+		if state.shields.has(cell):
+			fruit_marks[cell] = Biomes.SHIELD
+			continue
 		fruit_marks[cell] = fruits[index % fruits.size()]
 		index += 1
 	_next_fruit[rotation] = index % fruits.size()
@@ -188,7 +191,8 @@ func _draw_terrain():
 
 
 func _region(id: int) -> Rect2:
-	return Rect2(Vector2(id % 5, floori(id / 5.0)) * 128 + Vector2(14,14), Vector2.ONE * 100)
+	id = biome.devices.get(id,id)
+	return Rect2(Vector2(id % Biomes.COLUMNS, floori(float(id) / Biomes.COLUMNS)) * 128 + Vector2(14,14), Vector2.ONE * 100)
 
 
 func _mark(id: int, p: Vector2, extent := 100.0, angle := 0.0, tint := Color.WHITE):
@@ -275,6 +279,12 @@ func _draw():
 		return
 	draw_set_transform(Vector2.ZERO, 0, UNIT)
 	var time := 0.0 if reduced else clock
+	for p in world.arrows:
+		_mark(Biomes.CURRENT, Snake.center(p), 100, Vector2(world.arrows[p]).angle())
+	for p in world.bridges:
+		_mark(Biomes.BRIDGE, Snake.center(p))
+	for p in world.collapsed:
+		_mark(Biomes.PIT, Snake.center(p))
 	for p in world.portals:
 		_portal(p, time)
 	for p in world.plates:
@@ -303,9 +313,9 @@ func _draw():
 			_mark(GATE_VERTICAL if axis == Vector2.DOWN else GATE, pos, 100 * (1-open))
 	for p in world.traps:
 		var phase: String = world.trap_phase()
-		var glyph: int = {"safe": SAFE, "warning": WARNING, "active": ACTIVE}[phase]
+		var glyph: int = {"safe": SAFE, "warning": WARNING, "active": ACTIVE, "disabled": Biomes.DISABLED}[phase]
 		_mark(glyph, Snake.center(p))
-		var color: Color = {"safe": MINT, "warning": GOLDEN, "active": DANGER}[phase]
+		var color: Color = {"safe": MINT, "warning": GOLDEN, "active": DANGER, "disabled": MINT}[phase]
 		var remaining: int = world.trap_countdown()
 		for i in remaining:
 			var offset := Vector2(16 * i - 8 * (remaining - 1), -34)
@@ -346,7 +356,7 @@ func _effect(kind: String, pos: Vector2, phase: float):
 	match kind:
 		"eat", "key": tint = GOLDEN
 		"switch", "plate", "door": tint = LILAC
-		"spikes", "loss": tint = DANGER
+		"spikes", "loss", "collapse": tint = DANGER
 		"portal": tint = Color("73dbff")
 	var radius := 25 + 47 * phase
 	if kind == "spikes":
@@ -359,7 +369,10 @@ func _effect(kind: String, pos: Vector2, phase: float):
 		for i in 8:
 			var dest := pos + Vector2.from_angle(TAU*i/8 + phase) * (24 + 64 * phase)
 			draw_circle(dest, 5 * (1-phase), tint)
-	if kind == "key":
+	if kind == "shield":
+		for p in world.traps:
+			_pulse(pos, Snake.center(p), phase, tint)
+	elif kind == "key":
 		_pulse(pos, Snake.center(world.exit_cell), phase, tint)
 	elif kind in ["switch", "plate"]:
 		for p in world.doors:

@@ -2,6 +2,7 @@ extends SceneTree
 ## Exercise draw callbacks between ticks. This can catch script errors without
 ## a GPU, but cannot detect incorrect pixels or provide performance evidence.
 const World = preload("res://simulation/world.gd")
+const Biomes = preload("res://presentation/biomes.gd")
 const Turns = preload("res://input/turns.gd")
 
 func _initialize() -> void:
@@ -10,6 +11,24 @@ func _initialize() -> void:
 func run() -> void:
 	var board = preload("res://presentation/board.gd").new()
 	root.add_child(board)
+	var regions := {}
+	for id in Biomes.DATA:
+		var sample = World.new({"biome":id,"rows":["H!T>~E"],"dir":Vector2i.RIGHT})
+		board.sync(sample,1,false)
+		for slot in board.biome.devices:
+			var region: Rect2 = board._region(slot)
+			if regions.has(region) or not Rect2(Vector2.ZERO,board.Marks.get_size()).encloses(region):
+				printerr("FAIL duplicate or missing device ",id," ",slot)
+				quit(1)
+				return
+			regions[region] = true
+		if board.fruit_marks[Vector2i.RIGHT] != Biomes.SHIELD:
+			printerr("FAIL shield rotation ",id)
+			quit(1)
+			return
+		sample.step()
+		board.sync(sample,1,true)
+		await process_frame
 	var first = preload("res://levels/catalog.gd").all()[0]
 	var seen := {}
 	for attempt in 4:
@@ -51,7 +70,7 @@ func run() -> void:
 			berries[glyph] = true
 		await process_frame
 	board.sync(World.new(first), 1, false)
-	if berries.size() != 3 or board.biome != original:
+	if berries.size() != Biomes.DATA.forest.fruits.size() or board.biome != original:
 		printerr("FAIL berry rotation or default biome restoration")
 		quit(1)
 		return

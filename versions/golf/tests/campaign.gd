@@ -74,6 +74,10 @@ func replay(level: Dictionary, route: String, expected_loss := "") -> void:
 		check(letter == "." or Turns.decode(letter) == w.dir, "%s rejected %s on tick %d" % [level.title, letter, w.tick])
 		for event in w.events:
 			seen[event.type] = seen.get(event.type, 0) + 1
+		if w.arrows.has(w.body[0]):
+			seen.arrow = seen.get("arrow", 0) + 1
+		if w.bridges.has(w.body[0]):
+			seen.bridge = seen.get("bridge", 0) + 1
 		if w.doors.has(w.body[0]):
 			seen.gate = seen.get("gate", 0) + 1
 		if w.traps.has(w.body[0]):
@@ -87,7 +91,8 @@ func replay(level: Dictionary, route: String, expected_loss := "") -> void:
 	print(note)
 	check(w.tick == route.length() and w.status == "won", note)
 	check(level.get("exit_dir") == w.dir, level.title + " exit arrow must match final heading " + str(w.dir))
-	var interactions = {"f":"eat", "k":"key", "S":"switch", "P":"plate", "A":"portal", "b":"push", "D":"gate", "T":"trap"}
+	var interactions = {"f":"eat", "k":"key", "S":"switch", "P":"plate", "A":"portal", "b":"push", "D":"gate", "T":"trap", "!":"shield", "~":"bridge"}
+	check(seen.get("arrow",0) >= w.arrows.size(), note + " missed one-way tile")
 	for symbol in interactions:
 		var event: String = interactions[symbol]
 		check(seen.get(event, 0) >= "\n".join(level.rows).count(symbol), note + " missing " + event)

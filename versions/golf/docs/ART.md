@@ -12,7 +12,7 @@ Keep the rows of [controls.svg](../ui/icons/controls.svg) in the same order as t
 
 From `versions/golf`, adjust the authoritative rows or patrol in [levels/catalog.gd](../levels/catalog.gd) and the vector shapes in [art/compose.py](../art/compose.py). Run `python3 art/compose.py` and inspect the affected populated compositions before deriving the runtime marks. Keep the catalogue’s quoted keys, plain row arrays and explicit Vector2i patrol coordinates for the composition reader.
 
-When a glyph changes, run `python3 art/compose.py --atlas` and then `tools/golf --headless --import`. The atlas uses the composition’s glyph order, five columns, 128-unit pitch and 14-unit padding. Keep the enum and region helper in [board.gd](../presentation/board.gd) in sync. At phone scale, ordinary bilinear sampling aliased narrow rings and key outlines. Keep the padding and mipmaps enabled and inspect a 390-pixel portrait capture after editing the sheet.
+When a glyph changes, run `python3 art/compose.py --atlas` and then `tools/golf --headless --import`. The atlas uses the composition’s glyph order, sixteen columns, 128-unit pitch and 14-unit padding. Keep the enum and region helper in [board.gd](../presentation/board.gd) in sync. At phone scale, ordinary bilinear sampling aliased narrow rings and key outlines. Keep the padding and mipmaps enabled and inspect a 390-pixel portrait capture after editing the sheet.
 
 The SVG files are design sources. The game uses the derived [marks.svg](../presentation/marks.svg) and [biome table](../presentation/biomes.gd). The renderer draws the inset floor, frame and dot pattern once per level. The app fits both axes at a single uniform scale. One cell measures 100 design units. Animations, eye direction, tail shaping, trap counters, lock transitions and pulse effects are runtime details. Keep review captures at their original aspect ratio.
 
@@ -40,6 +40,10 @@ Change the snake palette in [compose.py](../art/compose.py) and regenerate the b
 
 ### Biomes
 
+The [device and food study](../art/review/biome-kit.png) compares Origins, Forest, Circuit, Reef and Glacier from top to bottom. Read across each row to compare key bows, locks, exits, controls, gates, rocks, patrols, spike states, crossings and shield fruit. The lower row shows the terrain and food rotation. Each kit uses its own frame and ornament. A power symbol means a permanent switch and a diamond means pressure. Keep the white plus on shield fruit distinct from the mint check on disarmed spikes.
+
+The board and offscreen hints use the same logical glyph IDs. The generated `devices` map resolves those IDs to local artwork. Define the new material and device shapes in `art/compose.py` before exporting. Reef uses bubble rims, Glacier uses rotating ice shards, and both retain the existing pair colors.
+
 [Clearing](../art/maps/forest-01.svg) uses forest terrain, two mossy stump tiles and a rotation of raspberries, blueberries and cloudberries. The [original forest study](../art/archive/forest-study/maps/10.svg) used Two Places, now the seventh Forest puzzle. Mechanism colors stay consistent across biomes. Set the snake’s `snake` and `shade` colors in the same biome entry as the floor. The populated map, Home and gameplay share that palette.
 
 To add a biome, set its Classic starting multiplier in [BASE_PACE](../levels/classic.gd), append new glyphs to `marks` in [compose.py](../art/compose.py) and add a `biomes` entry with terrain colors, snake colors, interface colors and nonempty lists of wall and fruit names. Set `background` for the full canvas and surrounding artwork, `panel` for controls and `soft` for secondary text. The snake color also supplies the interface accent. Compare [Origins Classic](../art/classic.svg) with [Forest Classic](../art/classic-forest.svg). The wall index cycles by column plus row. Assign the biome to a level and inspect the populated SVG and fruit studies first. Then run `python3 art/compose.py --atlas` to generate both the texture and the matching runtime table. Keep the previous compositions in the archive. Run `tools/check` and compare the level in landscape and portrait, including the offscreen food markers.
@@ -60,11 +64,11 @@ The closed icon previously used a single pair of vertical bars even after the ra
 
 ## Fruit rotation
 
-The [original red apple](../art/archive/apple-only/maps/01.svg) sets the style for all ten pickups. Keep its mint foliage, short cream glint, darker lower rim and shared shadow. Draw the shadow beneath the whole bunch of grapes to avoid dark bands between grapes. The old banana’s long highlight followed the lower edge almost to its pointed tip. Keep both ends distinct and leave enough yellow around the short highlight to read the curve at phone size.
+The [original red apple](../art/archive/apple-only/maps/01.svg) sets the style for the Origins pickups. Keep its mint foliage, short cream glint, darker lower rim and shared shadow. Draw the shadow beneath the whole bunch of grapes to avoid dark bands between grapes. The old banana’s long highlight followed the lower edge almost to its pointed tip. Keep both ends distinct and leave enough yellow around the short highlight to read the curve at phone size.
 
 The [fruit comparison](../art/review/fruit-comparison.png) shows the previous set, the revised set and the revised set at 39 units per cell. Check all four Awakening compositions at 390 pixels wide before exporting the atlas.
 
-Awakening has three pickups, including one at the first upward turn (9, 5). The [first board](../art/maps/01.svg) and [alternate compositions](../art/fruit/) show the ten varieties. Assign artwork once in row order on level load and keep the assignment while fruit disappears. Each level advances its own selection between attempts during the session. The optional `fruit_start` index selects a starting point within the biome’s rotation. The draw test verifies rotation, stable artwork and the opening exit requirement.
+Awakening has three pickups, including one at the first upward turn (9, 5). The [first board](../art/maps/01.svg) and [alternate compositions](../art/fruit/) show the twelve varieties. Assign artwork once in row order on level load and keep the assignment while fruit disappears. Each level advances its own selection between attempts during the session. The optional `fruit_start` index selects a starting point within the biome’s rotation. The draw test verifies rotation, stable artwork and the opening exit requirement.
 
 ## Eyes at impact
 

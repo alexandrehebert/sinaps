@@ -56,7 +56,7 @@ func _select(w) -> void:
 	if not w.classic and goals.is_empty() and w.exit_open():
 		goals[w.exit_cell] = "exit"
 	# Reserve gameplay cells, including both ends of moving objects.
-	for items in [w.keys,w.food,w.switches,w.plates,w.doors,w.boulders,w.traps,w.portals,board.previous.rocks]:
+	for items in [w.arrows,w.bridges,w.collapsed,w.keys,w.food,w.switches,w.plates,w.doors,w.boulders,w.traps,w.portals,board.previous.rocks]:
 		_occupied.merge(items)
 	for cell in w.body:
 		_occupied[cell] = true

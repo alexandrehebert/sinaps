@@ -2,7 +2,8 @@ extends RefCounted
 ## Parse a Golf board once. The world takes ownership of the parsed cell sets.
 
 const PAIRS := ["AB", "CF"]
-const SYMBOLS := "#.HoEfkABCFSPDbT"
+const SYMBOLS := "#.HoEfkABCFSPDbT<>^v~!"
+const ARROWS := {"<": Vector2i.LEFT, ">": Vector2i.RIGHT, "^": Vector2i.UP, "v": Vector2i.DOWN}
 const CARDINAL := [Vector2i.LEFT, Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN]
 
 var width := 0
@@ -62,9 +63,11 @@ func _init(level: Dictionary) -> void:
 			portals[b] = a
 	if cells.D.is_empty() != (cells.P.is_empty() and cells.S.is_empty()):
 		_error("the circuit needs doors D and controls S or P")
+	if not cells["!"].is_empty() and cells.T.is_empty():
+		_error("shield fruit needs spikes")
 	if not level.get("require_food", false) is bool:
 		_error("require_food must be a boolean")
-	elif level.get("require_food", false) and cells.f.is_empty():
+	elif level.get("require_food", false) and cells.f.is_empty() and cells["!"].is_empty():
 		_error("require_food needs at least one food f")
 
 	_read_spawn(level.get("dir"))
@@ -111,7 +114,7 @@ func _check_patrol(path) -> void:
 			_error("patrol step %d must be a Vector2i" % i)
 			return
 		if not Rect2i(0, 0, width, height).has_point(p) or cells["#"].has(p) \
-				or cells.D.has(p) or cells.b.has(p) or cells.S.has(p) or cells.P.has(p):
+				or cells.D.has(p) or cells.b.has(p) or cells.S.has(p) or cells.P.has(p) or cells["~"].has(p):
 			_error("patrol step %d blocked at %s" % [i, p])
 		if i == 0 and p in chain:
 			_error("patrol starts on snake at %s" % p)
