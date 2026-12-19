@@ -81,7 +81,7 @@ func paint(hud) -> void:
 		detail = explanation(hud,w.reason)
 
 	var mid: float = hud.bounds.x*.5
-	var width: float = minf(hud.bounds.x-40,340)
+	var width: float = hud.menu_width(340)
 	var x := mid-width*.5
 	var extra := 28 if suggest else 0
 	var top: float = hud.bounds.y*.5-140-extra*.5

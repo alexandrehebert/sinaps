@@ -15,6 +15,8 @@ const DETAIL := 14
 const CONTROL_RADIUS := 14
 const SURFACE_RADIUS := 24
 const MENU_WIDTH := 400.0
+const MODAL_MARGIN := 18.0
+const MODAL_PADDING := 14.0
 const ROSE := Color("#ff8c91")
 const WHITE := Color("#f6f7ed")
 const Languages = preload("res://localization/languages.gd")
@@ -212,9 +214,13 @@ const ACTION_ICONS := {
 func divider(from: Vector2, width: float, tint: Color = soft) -> void:
 	draw_line(from, from + Vector2(width,0), Color(tint,.18), 1.0)
 
+func menu_width(limit := MENU_WIDTH, cell_inset := 0.0) -> float:
+	return minf(limit,bounds.x-2*(MODAL_MARGIN+MODAL_PADDING-cell_inset))
+
 func menu_surface(rect: Rect2) -> void:
-	var pad := clampf(minf(rect.position.x,rect.position.y)-5,0,26)
-	var surface := rect.grow(pad)
+	var vertical := clampf(rect.position.y-5,0,26)
+	var side := clampf(rect.position.x-MODAL_MARGIN,0,26)
+	var surface := rect.grow_individual(side,vertical,side,vertical)
 	box(surface.grow(1),Color(soft,.16),SURFACE_RADIUS+1)
 	box(surface,ink.lerp(panel,.38),SURFACE_RADIUS)
 
@@ -484,7 +490,7 @@ func briefing_card() -> void:
 	var b = game.board
 	var w = run.world
 	var narrow := bounds.x < 620
-	var width := minf(bounds.x-28,680)
+	var width := minf(bounds.x-2*MODAL_MARGIN,680)
 	var picker: bool = game.offer_pace() and game.tips.is_empty()
 	var height := (196 if picker else 170) if narrow else (88 if compact else 106)
 	var card := Rect2((bounds.x-width)*.5,area.end.y+(bounds.y-area.end.y-height)*.5,width,height)
@@ -592,7 +598,7 @@ func header(left: float, span: float, y: float, run) -> void:
 
 func modes(mid: float) -> void:
 	var top := (bounds.y - 310)*.5
-	var width := minf(bounds.x-44,MENU_WIDTH)
+	var width := menu_width()
 	var x := mid-width*.5
 	menu_surface(Rect2(x,top,width,310))
 	overlay_title(tr("Game mode"),Rect2(x,top,width,40))
@@ -665,7 +671,7 @@ func chevron(tip: Vector2, dir: Vector2, tint: Color) -> void:
 	Icons.draw(self,Icons.DIRECTIONS[dir],tip - dir * 3,24,tint)
 
 func pause_menu(mid: float) -> void:
-	var width := minf(bounds.x-48,MENU_WIDTH)
+	var width := menu_width()
 	var left := mid-width*.5
 	var step := minf(51,bounds.y/4.3)
 	var y := (bounds.y-step*4)*.5
@@ -784,7 +790,7 @@ func settings(mid: float) -> void:
 	var content := groups.size()*heading
 	for group in groups:
 		content += group[1].size()*step
-	var width := minf(bounds.x-48,MENU_WIDTH)
+	var width := menu_width()
 	var height := minf(content+116,bounds.y-38)
 	var frame := Rect2(mid-width*.5,(bounds.y-height)*.5,width,height)
 	var x := frame.position.x
@@ -824,7 +830,7 @@ func language_picker(mid: float) -> void:
 	var cols := language_columns()
 	var rows := ceili(float(codes.size()) / cols)
 	var step := minf(54,(bounds.y - 54)/(rows+2))
-	var width := minf(186,(bounds.x-24)/cols)
+	var width := menu_width(186.0*cols,4)/cols
 	var y := (bounds.y - step*(rows+2) - 44)*.5
 	menu_surface(Rect2(mid-width*cols*.5,y,width*cols,step*(rows+2)+44))
 	overlay_title(tr("Language"),Rect2(mid-150,y,300,40))
@@ -858,7 +864,7 @@ func selector(mid: float) -> void:
 	var cols := 4 if compact and bounds.x > 570 else 2
 	var rows := ceili(float(game.levels.size())/cols)
 	var h := minf(61,(bounds.y-126)/rows)
-	var width := minf(230,(bounds.x-24)/cols)
+	var width := menu_width(230.0*cols,5)/cols
 	var start := (bounds.y-rows*h-116)*.5
 	menu_surface(Rect2(mid-width*cols*.5,start,width*cols,rows*h+116))
 	overlay_title(tr("Choose a level"),Rect2(mid-170,start,340,34))
