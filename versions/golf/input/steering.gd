@@ -61,6 +61,9 @@ func drag(id: int, position: Vector2) -> Vector2i:
 			next.x = int(signf(_offset.x))
 		else:
 			next.y = int(signf(_offset.y))
+	return select_direction(next)
+
+func select_direction(next: Vector2i) -> Vector2i:
 	if direction == next:
 		return Vector2i.ZERO
 	direction = next

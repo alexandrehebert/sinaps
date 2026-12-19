@@ -354,7 +354,9 @@ func action(id: String) -> void:
 					load_level(target)
 			else:
 				restart()
-		"sound","motion","haptics","classic_follow":
+		"sound","motion","haptics","classic_follow","arrows":
+			if id == "arrows":
+				last_view = Vector2.ZERO
 			profile.values[id] = not profile.values[id]
 			if id == "sound" and not profile.values.sound:
 				cues.silence()
@@ -467,14 +469,17 @@ func pointer(id: int, point: Vector2, pressed: bool) -> void:
 		if not target.is_empty():
 			action(target)
 		elif menu.is_empty() and session.world.status == "playing":
-			if id != Steering.MOUSE_POINTER and not hud.can_start_stick(point):
-				return
-			steering.begin(id, point, hud.stick_center() * hud.scale, hud.RADIUS * hud.scale.x)
+			if profile.values.arrows:
+				if hud.arrow_at(point) != Vector2i.ZERO:
+					steering.begin(id, point)
+					drag(id, point)
+			elif id == Steering.MOUSE_POINTER or hud.can_start_stick(point):
+				steering.begin(id, point, hud.stick_center() * hud.scale, hud.RADIUS * hud.scale.x)
 
 func drag(id: int, point: Vector2) -> void:
 	if steering.owner != id:
 		return
 	hud.queue_redraw()
-	var turn := steering.drag(id, point)
+	var turn := steering.select_direction(hud.arrow_at(point)) if profile.values.arrows else steering.drag(id, point)
 	if turn != Vector2i.ZERO:
 		session.steer(turn)

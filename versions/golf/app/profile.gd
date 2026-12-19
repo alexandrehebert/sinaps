@@ -1,7 +1,7 @@
 extends RefCounted
 
 const PATH = "user://golf.cfg"
-var values := {"sound":true, "motion":true, "haptics":false, "complete":[], "last":0,
+var values := {"sound":true, "motion":true, "haptics":false, "arrows":false, "complete":[], "last":0,
 	"active_campaign":"", "positions":{}, "classic":false, "classic_follow":false, "best_length":0, "language":""}
 
 func _init() -> void:

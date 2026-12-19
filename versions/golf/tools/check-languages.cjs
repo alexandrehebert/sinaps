@@ -34,13 +34,13 @@ async function run() {
     await snap("pause")
     await tap(190,393)
     await snap("settings")
-    await tap(190,495)
+    await tap(190,520)
     await snap("picker")
     for(const [i,code] of ["en","fr","it","de","es","pt_BR","pl","ru","tr","ja","ko","zh_CN"].entries()){
       if(i) { await page.keyboard.press("l"); await delay(180) }
       await tap(i%2?285:105,306+54*Math.floor(i/2))
       assert.equal(await page.evaluate(()=>localStorage.getItem("sinaps.locale")),code)
-      if(!i) await tap(195,546)
+      if(!i) await tap(195,572)
       await tap(195,495)
       await snap(code)
     }
