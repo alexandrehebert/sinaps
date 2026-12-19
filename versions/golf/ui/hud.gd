@@ -21,6 +21,7 @@ var bold := FontVariation.new()
 var game
 var result := preload("res://ui/result.gd").new()
 var sky := ColorRect.new()
+var backdrop := ColorRect.new()
 var landing := preload("res://ui/landing.gd").new()
 var hits := {}
 var bounds := Vector2.ZERO
@@ -58,6 +59,12 @@ func _ready() -> void:
 	sky.material.shader = preload("res://ui/brand/sky.gdshader")
 	add_child(sky)
 	add_child(landing)
+	backdrop.hide()
+	backdrop.show_behind_parent = true
+	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	backdrop.material = ShaderMaterial.new()
+	backdrop.material.shader = preload("res://ui/overlay.gdshader")
+	add_child(backdrop)
 	update_fonts()
 
 func update_fonts() -> void:
@@ -159,10 +166,6 @@ func format_pace(value: float) -> String:
 func overlay_title(title: String, rect: Rect2) -> void:
 	label(title,rect,26,WHITE,true)
 
-func overlay_backdrop() -> void:
-	hits.clear()
-	draw_rect(Rect2(Vector2.ZERO,bounds),Color(ink,.85))
-
 func _draw() -> void:
 	if not game:
 		return
@@ -170,9 +173,13 @@ func _draw() -> void:
 	sky.visible = game.menu == "home"
 	sky.size = bounds
 	landing.visible = game.menu == "home"
+	var overlay: bool = not game.at_home and (game.menu != "" or (
+		game.session.world.status != "playing" and result.elapsed >= result.DELAY))
+	backdrop.visible = overlay
+	backdrop.size = bounds
+	backdrop.color = ink
 	if game.at_home:
 		if game.menu == "language":
-			overlay_backdrop()
 			language_picker(bounds.x*.5)
 		elif game.menu == "settings":
 			settings(bounds.x*.5)
@@ -185,9 +192,9 @@ func _draw() -> void:
 	var left := (bounds.x-span)/2
 	var mid := bounds.x/2
 	var y := 8 if compact else 16
-	header(left,span,y,run)
+	if not overlay:
+		header(left,span,y,run)
 	if game.menu != "":
-		overlay_backdrop()
 		if game.menu == "language":
 			language_picker(mid)
 		elif game.menu == "modes":
@@ -202,7 +209,6 @@ func _draw() -> void:
 	if w.status != "playing":
 		hits.clear()
 		if result.elapsed >= result.DELAY:
-			overlay_backdrop()
 			result.paint(self)
 		return
 	var foot := bounds.y - (196 if portrait else (50 if compact else 78))
@@ -249,7 +255,7 @@ func header(left: float, span: float, y: float, run) -> void:
 			label("S I N A P S",Rect2(left+34,y,104,42),17,WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
 			mode_x = left + span - (218 if classic else 268)
 	var picker := Rect2(mode_x,y,118,42)
-	# The dimmed header remains visible, but only the foreground receives input.
+	# During the final move the toolbar is visible but no longer interactive.
 	var interactive: bool = game.menu.is_empty() and w.status == "playing"
 	button_face("modes",picker,panel,interactive)
 	label(tr("Classic") if classic else tr("Campaign"),Rect2(mode_x+4,y,86,42),15,WHITE,true)

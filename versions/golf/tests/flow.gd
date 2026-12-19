@@ -91,6 +91,7 @@ func check_modes() -> void:
 	check(game.board.fruit_marks.keys() == w.food.keys(),"respawned fruit artwork")
 	game.action("pause")
 	await process_frame
+	check(game.hud.backdrop.visible and not game.hud.hits.has("pause"),"pause covers board and hides toolbar")
 	check(game.hud.hits.has("close") and not game.hud.hits.has("sound"),"Pause shows game actions")
 	finger(1,game.hud.hits.settings.get_center()*game.hud.scale)
 	await process_frame
@@ -117,6 +118,8 @@ func check_modes() -> void:
 	game._process(.1)
 	game.action("classic")
 	check(w == game.session.world and not game.session.paused,"current mode resumes")
+	await process_frame
+	check(not game.hud.backdrop.visible and game.hud.hits.has("pause"),"resume restores board and toolbar")
 	for frame in 20:
 		game._process(.09)
 	check(w.status == "lost", "classic wall")
@@ -372,6 +375,8 @@ func run():
 	game._process(.1)
 	game._process(.1)
 	check(game.hud.result.elapsed == game.hud.result.DELAY, "Campaign result ready")
+	await process_frame
+	check(game.hud.backdrop.visible, "result backdrop")
 	game.action("levels")
 	game.action("close")
 	check(game.menu.is_empty() and game.session.world.status == "lost","level picker back to loss")
