@@ -381,7 +381,7 @@ func check_home_tabs() -> void:
 	scene.action("biome/forest")
 	await process_frame
 	landing._fade.pause()
-	landing._fade.custom_step(.18)
+	landing._fade.custom_step(.10)
 	await process_frame
 	var middle: Color = landing._accent
 	check(not middle.is_equal_approx(start_color) and not middle.is_equal_approx(scene.hud.accent_color), "intermediate menu color")
@@ -392,7 +392,7 @@ func check_home_tabs() -> void:
 	await process_frame
 	var progress: float = landing._weights[landing.PALETTES.find("reef")]
 	check(landing._accent.is_equal_approx(middle.lerp(scene.hud.accent_color,progress)), "interrupted fade starts from current color")
-	landing._fade.custom_step(.5)
+	landing._fade.custom_step(.25)
 	await process_frame
 	check(landing._accent.is_equal_approx(scene.hud.accent_color) and not landing.blending(), "settled menu color")
 	# Interrupt the first transition before it settles, then reverse.
@@ -439,6 +439,11 @@ func check_preview_back() -> void:
 		scene.action(mode)
 		await process_frame
 		check(scene.briefing and scene.hud.hits.has("home") and not scene.hud.hits.has("pause"), mode+" Ready toolbar")
+		check(not scene.hud.hits.has("modes"),mode+" no toolbar mode picker")
+		scene.pointer(1,scene.hud.hits.brand.get_center()*scene.hud.scale,true)
+		check(scene.at_home and scene.session.paused, mode+" Ready logo returns Home")
+		scene.action(mode)
+		await process_frame
 		scene.pointer(1,scene.hud.hits.home.get_center()*scene.hud.scale,true)
 		check(scene.at_home and scene.session.paused, mode+" Home icon")
 		scene.action(mode)
@@ -448,6 +453,11 @@ func check_preview_back() -> void:
 		scene.advance_briefing()
 		await process_frame
 		check(scene.navigation_path() == "home/run/play" and scene.hud.hits.has("pause") and not scene.hud.hits.has("home"), mode+" Play restores Pause")
+		scene.pointer(1,scene.hud.hits.brand.get_center()*scene.hud.scale,true)
+		await process_frame
+		check(scene.menu == "pause" and scene.session.paused, mode+" logo pauses play")
+		check(scene.hud.hits.has("modes") and scene.hud.hits.has("levels") == (mode == "campaign"),mode+" Pause pickers")
+		scene.action("close")
 		scene.go_back()
 		check(scene.menu == "pause", mode+" Back after Play pauses")
 		scene.go_back()

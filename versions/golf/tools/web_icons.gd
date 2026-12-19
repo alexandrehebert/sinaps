@@ -1,21 +1,37 @@
 extends SceneTree
-## Render the original vector at launcher resolution, including opaque backgrounds.
+## Full-bleed portrait for installed apps. Godot exports the vector favicon.
 
 func _initialize() -> void:
-	var svg := FileAccess.get_file_as_string("res://ui/brand/snake.svg")
+	var portrait := Image.load_from_file("res://tools/web-shell/portrait.png")
+	if not portrait or portrait.get_width() != portrait.get_height() or portrait.is_empty():
+		printerr("Expected a square launcher portrait")
+		quit(1)
+		return
+	portrait.convert(Image.FORMAT_RGB8)
 	for size in [180, 192, 512]:
 		var name := "index.apple-touch-icon" if size == 180 else "index.app-%d" % size
-		if not render(svg, name, size, size):
+		var icon := portrait.duplicate() as Image
+		icon.resize(size, size, Image.INTERPOLATE_LANCZOS)
+		if icon.save_png("res://build/export/%s.png" % name) != OK:
 			quit(1)
 			return
-	# Keep the entire snake inside the central 80% circle for adaptive masks.
-	quit(0 if render(svg, "index.maskable", 512, 384) else 1)
+	quit(maskable(portrait).save_png("res://build/export/index.maskable.png"))
 
-func render(svg: String, name: String, size: int, mark_size: int) -> bool:
-	var mark := Image.new()
-	if mark.load_svg_from_string(svg, mark_size / 256.0) != OK:
-		return false
-	var icon := Image.create_empty(size, size, false, Image.FORMAT_RGBA8)
-	icon.fill(Color("#222320"))
-	icon.blend_rect(mark, Rect2i(Vector2i.ZERO,mark.get_size()),Vector2i.ONE * ((size-mark_size) >> 1))
-	return icon.save_png("res://build/export/%s.png" % name) == OK
+func maskable(portrait: Image) -> Image:
+	# Anchor the neck at bottom left and extend the olive backdrop above
+	# and to the right, keeping both eyes inside Android's 80% safe circle.
+	const SIZE := 512
+	const SIDE := 428
+	const PAD := SIZE - SIDE
+	portrait.resize(SIDE, SIDE, Image.INTERPOLATE_LANCZOS)
+	var icon := Image.create_empty(SIZE,SIZE,false,Image.FORMAT_RGB8)
+	icon.blit_rect(portrait,Rect2i(0,0,SIDE,SIDE),Vector2i(0,PAD))
+	var right := portrait.get_region(Rect2i(SIDE-8,0,8,SIDE))
+	right.flip_x()
+	right.resize(PAD,SIDE,Image.INTERPOLATE_BILINEAR)
+	icon.blit_rect(right,Rect2i(0,0,PAD,SIDE),Vector2i(SIDE,PAD))
+	var top := icon.get_region(Rect2i(0,PAD,SIZE,8))
+	top.flip_y()
+	top.resize(SIZE,PAD,Image.INTERPOLATE_BILINEAR)
+	icon.blit_rect(top,Rect2i(0,0,SIZE,PAD),Vector2i.ZERO)
+	return icon

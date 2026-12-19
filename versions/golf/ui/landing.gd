@@ -95,7 +95,7 @@ func _preview(hud) -> void:
 		blend.call(1.0)
 		return
 	_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_fade.tween_method(blend, 0.0, 1.0, 0.42)
+	_fade.tween_method(blend, 0.0, 1.0, 0.24)
 
 func paint(hud) -> void:
 	var game = hud.game

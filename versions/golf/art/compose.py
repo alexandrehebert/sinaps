@@ -225,7 +225,7 @@ for name in marks.keys() - overlays:
 # Reuse the brand paths at the same scale in every HUD. The boot image stays fixed.
 brand = (ROOT/"ui/brand/snake.svg").read_text().split("</defs>", 1)[1].split("</svg>")[0]
 for biome, style in biomes.items():
-    logo = brand.replace("#222320", style["background"]).replace("url(#scales)", style["snake"])
+    logo = brand.replace("#191f15", style["background"]).replace("url(#scales)", style["snake"])
     logo = logo.replace("url(#shade)", style["shade"])
     marks["logo_" + biome] = f'<g transform="scale({100/256})">{logo}</g>'
 

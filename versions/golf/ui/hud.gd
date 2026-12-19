@@ -491,20 +491,16 @@ func briefing_card() -> void:
 func header(left: float, span: float, y: float, run) -> void:
 	var w = run.world
 	var classic: bool = w.classic
-	var wide := span >= 440
-	var mode_x := left
-	if not compact:
-		draw_texture_rect_region(game.board.Marks,Rect2(left-3,y+6,30,30),logo)
-		mode_x += 36
-		if wide:
-			label("S I N A P S",Rect2(left+34,y,104,42),17,WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
-			mode_x = left + span - (218 if classic else 268)
-	var picker := Rect2(mode_x,y,118,42)
 	# During the final move the toolbar is visible but no longer interactive.
 	var interactive: bool = game.menu.is_empty() and w.status == "playing"
-	button_face("modes",picker,panel,interactive)
-	label(tr("Classic") if classic else tr("Campaign"),Rect2(mode_x+4,y,86,42),15,WHITE,true)
-	chevron(Vector2(mode_x+98,y+24),Vector2.DOWN,accent_color)
+	var brand := Rect2(left-6,y,42,42)
+	if not compact and span >= 440:
+		brand.size.x = 144
+		label("S I N A P S",Rect2(left+34,y,104,42),17,WHITE,true,HORIZONTAL_ALIGNMENT_LEFT)
+	if interactive:
+		hits["brand"] = brand
+		action_surface(brand,false)
+	draw_texture_rect_region(game.board.Marks,Rect2(left,y+6,30,30),logo)
 	var right := left + span
 	for id in ["home" if game.briefing else "pause","retry","levels"]:
 		if classic and id == "levels":
@@ -515,10 +511,11 @@ func header(left: float, span: float, y: float, run) -> void:
 		right -= 50
 	var title := "%02d   /   %s" % [game.index+1,tr(w.level.title)]
 	if compact:
+		var caption := Rect2(left+44,y,right-left-44,42)
 		if classic:
-			label(tr("Best  %d") % game.profile.values.best_length,Rect2(left+124,y,span-222,42),16,accent_color,true)
+			label(tr("Best  %d") % game.profile.values.best_length,caption,16,accent_color,true)
 		else:
-			label(title,Rect2(left+124,y,span-272,42),17,accent_color,true)
+			label(title,caption,17,accent_color,true)
 		return
 	if classic:
 		var step := minf(140,span/3)
@@ -612,8 +609,9 @@ func pause_menu(mid: float) -> void:
 	var y := (bounds.y-step*4)*.5
 	var side := step-8
 	menu_surface(Rect2(left,y,width,step*4))
-	var picker := "modes" if game.session.world.classic else "levels"
-	button(picker,"",Rect2(left,y+2,side,side))
+	button("modes","",Rect2(left,y+2,side,side))
+	if not game.session.world.classic:
+		button("levels","",Rect2(left+width-side,y+2,side,side))
 	overlay_title(tr("Paused"),Rect2(mid-92,y,184,step))
 	y += step
 	var height := step-7

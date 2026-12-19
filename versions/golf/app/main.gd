@@ -390,6 +390,8 @@ func action(id: String) -> void:
 		_preview(id.trim_prefix("biome/"))
 		return
 	match id:
+		"brand":
+			show_menu("home" if briefing else "pause")
 		"home","settings","pause","levels","modes","language":
 			show_menu(id)
 		"language_back":

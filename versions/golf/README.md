@@ -2,7 +2,7 @@
 
 Every launch opens Home. Home shows a sage green snake with no biome selected unless you have started an unfinished campaign. Tap an unlocked biome above the mode cards or use ← and → to preview it. All six biomes share one row. The name appears beside the current biome. Dimmed biomes with a padlock are disabled. Esc cancels the preview. With no selection, Campaign opens the first unfinished campaign, or Origins after all campaigns are complete. Choose Campaign or Classic by tapping a card or using ↑ and ↓, then Enter. Home highlights your last mode and shows campaign progress and your Classic best. Use **Pause → Home** to leave an attempt and select the same mode to resume it during this session.
 
-During tutorials and **Ready?**, use Back, Esc or the Home icon to return directly to Home. After you select **Play** or **Resume**, the icon changes to Pause. Browser Back or Android’s system Back now pauses the game. Go back again to reach Home. Back closes one submenu at a time and takes you from a result to Home. At Home, Back leaves the page normally in a browser and exits the native Android app. During play, desktop Esc toggles pause. On iOS, use the on-screen buttons in the native app. You can resume the same attempt by selecting its mode before leaving the page.
+During tutorials and **Ready?**, use Back, Esc, the snake logo or the Home icon to return directly to Home. After you select **Play** or **Resume**, the Home icon changes to Pause and tapping the snake logo also pauses play. Browser Back or Android’s system Back now pauses the game. Go back again to reach Home. Back closes one submenu at a time and takes you from a result to Home. At Home, Back leaves the page normally in a browser and exits the native Android app. During play, desktop Esc toggles pause. On iOS, use the on-screen buttons in the native app. You can resume the same attempt by selecting its mode before leaving the page.
 
 Open **Settings** beside the language on Home or press **P** to change sound, reduced motion, haptics, language or the Classic camera. Back or Esc returns to Home with your selection intact.
 
@@ -12,7 +12,7 @@ Every new map and retry opens with a full-board preview. After any new tips, **R
 
 **Tutorial** is on by default. Each unfamiliar mechanic gets its own card and a pointer on the full map. Select **Next** to continue through the tips to **Ready?**. The game remembers each tip you acknowledge on this device. Disable tips in **Home → Settings** or **Pause → Settings** to keep just the start preview.
 
-Use the mode button at the top of the board or press **M** to switch games. The picker pauses the current attempt. Choosing the current mode resumes play. Switching starts a fresh attempt and remembers your choice on this device.
+Use the gamepad button in Pause or press **M** to switch games. The picker pauses the current attempt. Choosing the current mode resumes play. Switching starts a fresh attempt and remembers your choice on this device.
 
 - **Origins** has a peach snake and eight sunset puzzles with layered sandstone walls. Step on the stopwatch to open a timed gate. The number on the open gate counts moves, including the last move into the gate. Revisit the stopwatch to restart it. Clear all eight in any order to unlock Forest.
 - **Forest** has a golden snake, berries and mossy stumps. Pink minus berries remove up to two tail segments, leaving at least two. Clear its eight puzzles to unlock Circuit.
@@ -84,7 +84,7 @@ On phones and desktop, [the horizon shader](presentation/horizon.gdshader) draws
 
 The Web loader uses neutral Home colors before the player profile loads. The splash base and browser theme color come from **Application → Boot Splash → BG Color** (`#222320`). Keep the loader’s mascot and background in [the Web shell](tools/web-shell/index.html) aligned with the neutral colors in [the mascot shader](ui/brand/mascot.gdshader) and [sky shader](ui/brand/sky.gdshader). Rebuild with `tools/web` and check the handoff with `node tools/check-transition.cjs` against the local server.
 
-Golf is the development name. Players see SINAPS. The [snake mark](ui/brand/snake.svg) supplies the favicon, touch icon and header. After editing it, run `tools/golf --headless --script res://tools/icon.gd` from this folder to regenerate the splash. Run `python3 art/compose.py --atlas` for the biome header icons, then rebuild.
+Golf is the development name. Players see SINAPS. The [portrait](tools/web-shell/portrait.png) supplies the installed app and Apple touch icons. The [snake mark](ui/brand/snake.svg) supplies the favicon, splash and biome headers. After editing it, run `tools/golf --headless --script res://tools/icon.gd` from this folder to regenerate the splash. Run `python3 art/compose.py --atlas` for the biome header icons, then rebuild.
 
 Use `tools/web` with Python 3 for releases. Publish the packaged `build/web` directory together. The raw editor export skips versioning. Configure the host to revalidate `/`, `index.html` and `index.release.json` on every request with `Cache-Control: no-cache`. Allow long-lived caching for content-hashed files. Publish assets first and the release manifest last if updates cannot be atomic. Keep previous assets available for in-flight requests.
 

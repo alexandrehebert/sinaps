@@ -31,7 +31,8 @@ async function run(){
   try {
     server.listen(0,"127.0.0.1")
     await once(server,"listening")
-    const page = await browser.newPage({viewport:{width:1100,height:800}})
+    // Count page downloads separately from offline precaching, covered by check-pwa.cjs.
+    const page = await browser.newPage({serviceWorkers:"block",viewport:{width:1100,height:800}})
     page.on("pageerror",console.error)
     await page.goto("http://127.0.0.1:"+server.address().port+"/")
     await page.locator(".mark:visible").waitFor()
@@ -57,15 +58,22 @@ async function run(){
         const ctx = document.createElement("canvas").getContext("2d")
         ctx.drawImage(img,0,0,32,32)
         const pixels = ctx.getImageData(0,0,32,32).data
-        let sage=0, charcoal=0
+        let sage=0, olive=0, transparent=0
         for(let i=0;i<pixels.length;i+=4){
           const [r,g,b] = pixels.subarray(i,i+3)
           if(g>160 && g-r>7 && g-b>32) sage++
-          if(r===34 && g===35 && b===32) charcoal++
+          if(r===25 && g===31 && b===21) olive++
+          if(pixels[i+3]===0) transparent++
         }
-        return {sage,charcoal}
+        return {sage,olive,transparent,width:img.naturalWidth}
       },href)
-      assert.ok(colors.sage>100 && colors.charcoal>100,rel+" should use the sage mark")
+      assert.ok(colors.sage>100,rel+" should feature the sage snake")
+      if(rel==="icon"){
+        assert.ok(colors.olive>100 && colors.transparent>0,"Rounded S favicon")
+      } else {
+        assert.equal(colors.width,180)
+        assert.equal(colors.transparent,0,"Full-bleed launcher portrait")
+      }
     }
     console.log("Updated after stale HTML. Network requests:",requests)
   } finally {
