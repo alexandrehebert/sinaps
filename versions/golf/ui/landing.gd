@@ -1,6 +1,7 @@
 extends Sprite2D
 ## The mascot is behind the HUD. Cards share its font, hit areas and colors.
 
+const WORDMARK := preload("res://ui/brand/wordmark.svg")
 var _loader
 
 func _init() -> void:
@@ -31,13 +32,13 @@ func paint(hud) -> void:
 	visible = height > 24
 	scale = Vector2.ONE * maxf(art_height,1) / texture.get_height()
 	position = Vector2(hero_x, hero_top + art_height * .422)
-	var title := Rect2(hero_x-144,hero_top+height+12,288,56)
-	hud.label("S I N A P S",title,38,hud.WHITE,true)
+	var title_size := WORDMARK.get_size() * .5
+	var title := Rect2(Vector2(hero_x,hero_top+height+40) - title_size * .5, title_size)
+	hud.draw_texture_rect(WORDMARK,title,false)
 	if _loader:
 		# Send the actual Home layout in viewport fractions, independent of device DPI.
-		var word_width: float = hud.bold.get_string_size("S I N A P S",HORIZONTAL_ALIGNMENT_LEFT,-1,38).x
 		_loader.ready(position.x/size.x,position.y/size.y,art_height/size.y,
-				title.get_center().y/size.y,word_width/size.x,visible and hud.game.profile.values.motion)
+				title.get_center().y/size.y,title.size.x/size.x,visible and hud.game.profile.values.motion)
 		_loader = null
 	for i in 2:
 		var rect := Rect2(menu_x-width*.5,card_top+100*i,width,86)

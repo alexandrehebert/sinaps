@@ -14,7 +14,7 @@
     .brand { position: relative; width: min(70vw, 264px) }
     .mascot { mix-blend-mode: lighten; display: flex; justify-content: center; align-items: center; height: min(42vh, 78vw, 390px) }
     .mascot .mark { filter: url(#snake-mint); flex: none; width: auto; pointer-events: none; height: min(63vh, 117vw, 585px); position: relative; top: 18%; mask-image: radial-gradient(ellipse 50% 49% at 50% 41%, black 65%, transparent 100%) }
-    h1 { width: max-content; font-size: clamp(26px,6vmin,40px); letter-spacing: .22em; padding-left: .22em; position: relative; margin: clamp(10px,3vh,32px) auto clamp(15px,4vh,32px) }
+    h1 { width: clamp(132px,30vmin,200px); font-size: clamp(26px,6vmin,40px); position: relative; margin: clamp(10px,3vh,32px) auto clamp(15px,4vh,32px); /* wordmark */ }
     progress, p, button { position: relative }
     progress { display: block; appearance: none; width: 100%; height: 7px; border: none; background: #233850; border-radius: 8px; overflow: hidden; color: #7df6cd }
     progress::-webkit-progress-bar { background: #233850 }
@@ -126,12 +126,7 @@
       }
       const title = overlay.querySelector('h1');
       move(mark, destination.y, destination.height * view.height / mark.getBoundingClientRect().height);
-      // Exclude the trailing letter spacing and matching left padding.
-      const style = getComputedStyle(title);
-      const wordWidth = title.getBoundingClientRect().width - parseFloat(style.paddingLeft) - parseFloat(style.letterSpacing);
-      const wordScale = destination.titleWidth * view.width / wordWidth;
-      const baselineOffset = parseFloat(style.fontSize) * wordScale * .045;
-      move(title, destination.titleY + baselineOffset / view.height, wordScale);
+      move(title, destination.titleY, destination.titleWidth * view.width / title.getBoundingClientRect().width);
       for (const element of [bar, notice]) {
         element.animate({opacity:[1,0]}, {duration:150,fill:'forwards'});
       }

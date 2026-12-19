@@ -81,6 +81,8 @@ From the Golf directory, keep a copy of an earlier packaged build in `build/prev
 
 The loader used to disappear two frames after engine startup, making the mascot jump to a different size and position. Home now sends its first layout to the Web shell in viewport fractions. The shell scales the artwork uniformly and moves it into place before revealing the cards. Keep the destination tied to [Home](../ui/landing.gd) when changing the layout.
 
+The title still shifted at the end of the fade because the browser and Godot used different fonts. Matching the outer width left individual letters misaligned. The packaged loader and Home now use the same [SINAPS outlines](../ui/brand/wordmark.svg). Keep both centered on the same rectangle. The transition test compares the title pixels at 540 ms with the unobscured Home screen, allowing small differences in edge smoothing.
+
 With `tools/web --serve` running, run `node tools/check-transition.cjs` from Golf. Compare the 540 ms, 630 ms and Home captures in `build/review` for phone, landscape and desktop. Check that the eyes stay aligned and the title stays centered as the cards appear. Reduced motion and layouts without a mascot should skip the move. Rotate during the transition to check that the canvas takes over with the new layout.
 
 ## Keyboard feedback on the joystick
