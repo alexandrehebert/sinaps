@@ -15,10 +15,14 @@ func run() -> void:
 	for id in Biomes.DATA:
 		var sample = World.new({"biome":id,"rows":["H!T>~E"],"dir":Vector2i.RIGHT})
 		board.sync(sample,1,false)
-		for slot in board.biome.devices:
+		if board.biome.fruits.size() != 12 or board.biome.walls.size() != 3:
+			printerr("FAIL biome variety ", id)
+			quit(1)
+			return
+		for slot in board.biome.devices.keys() + board.biome.fruits + board.biome.walls:
 			var region: Rect2 = board._region(slot)
 			if regions.has(region) or not Rect2(Vector2.ZERO,board.Marks.get_size()).encloses(region):
-				printerr("FAIL duplicate or missing device ",id," ",slot)
+				printerr("FAIL duplicate or missing glyph ",id," ",slot)
 				quit(1)
 				return
 			regions[region] = true
@@ -55,7 +59,7 @@ func run() -> void:
 	var original: Dictionary = board.biome
 	var forest = preload("res://levels/catalog.gd").all("forest")[0]
 	var berries := {}
-	for attempt in 2:
+	for attempt in 4:
 		var puzzle = World.new(forest)
 		board.sync(puzzle, 1, attempt == 1)
 		if board.biome.snake == original.snake or board.biome.floor == original.floor or board.biome.walls == original.walls:
@@ -151,6 +155,19 @@ func run() -> void:
 	for level in layouts:
 		var w = World.new(level)
 		board.sync(w,1,false)
+		if level.has("title") and not w.walls.is_empty():
+			if not board.wall_texture:
+				printerr("FAIL missing terrain ", level.title)
+				quit(1)
+				return
+			var pixels: Image = board.wall_texture.get_image()
+			for y in w.height:
+				for x in w.width:
+					var center := Vector2(x + 0.5, y + 0.5) * Vector2(pixels.get_size()) / Vector2(w.width, w.height)
+					if (pixels.get_pixelv(Vector2i(center)).a > 0.5) != w.walls.has(Vector2i(x,y)):
+						printerr("FAIL terrain footprint ", level.title, " ", x, ",", y)
+						quit(1)
+						return
 		await process_frame
 		for c in level.solution:
 			w.step(Turns.decode(c))

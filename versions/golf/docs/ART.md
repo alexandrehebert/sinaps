@@ -22,7 +22,7 @@ Hand-drawn shadows used different colors and shapes, and some berry clusters cas
 
 The [old mechanism artwork](../art/archive/before-mechanism-shadows/) omitted traps and patrols from the raised list. Pressure plates cast from the moving cap over an opaque navy socket, so their edge changed with depth and ignored the Forest floor. Keep one shadow on the stationary housing. Use the wall footprint for plates, gates and all spike phases. Rotate only the patrol arrow. Check [Borrowed Time](../art/maps/08.svg) through a full cycle, [Counterweight](../art/maps/circuit-06.svg) beside its walls and [Roots](../art/maps/forest-04.svg) beside its stumps. The lower strip should match the nearby wall on each floor and stay still as the button sinks.
 
-Edit `SHADOW_INK`, `SHADOW_OPACITY` and `SHADOW_DROP` at the top of the file. The drop is measured in hundredths of a cell, with seven units available below the wall. Both wall materials share `wall_base` and `WALL_RADIUS`. The generated table passes the same light settings to the frame and animated snake. The snake blends the ink with the floor once to keep overlapping tail circles from darkening.
+Edit `SHADOW_INK`, `SHADOW_OPACITY` and `SHADOW_DROP` in [shapes.py](../art/shapes.py). The drop is measured in hundredths of a cell, with seven units available below the wall. All five materials share `WALL_RADIUS`. The generated table passes the same light settings to the frame and animated snake. The snake blends the ink with the floor once to keep overlapping tail circles from darkening.
 
 Follow the board workflow above. `tools/check` compares the atlas and runtime table against the source without rewriting files. Compare [default](../art/review/shadows-default.png), [forest](../art/review/shadows-forest.png) and [portrait](../art/review/shadows-portrait.png) for a single lower edge under each cluster and the same drop under walls, gates and the snake. The [earlier compositions](../art/archive/before-shared-shadows/) preserve the previous lighting.
 
@@ -44,7 +44,7 @@ The [device and food study](../art/review/biome-kit.png) compares Origins, Fores
 
 The board and offscreen hints use the same logical glyph IDs. The generated `devices` map resolves those IDs to local artwork. Define the new material and device shapes in `art/compose.py` before exporting. Check the small markers and the full-size board together after changing the atlas.
 
-[Clearing](../art/maps/forest-01.svg) uses forest terrain, two mossy stump tiles and a rotation of raspberries, blueberries and cloudberries. The [original forest study](../art/archive/forest-study/maps/10.svg) used Two Places, now the seventh Forest puzzle. Mechanism colors stay consistent across biomes. Set the snake’s `snake` and `shade` colors in the same biome entry as the floor. The populated map, Home and gameplay share that palette.
+[Clearing](../art/maps/forest-01.svg) uses forest terrain, continuous timber and a rotation that starts with raspberries, blueberries and cloudberries. The [original forest study](../art/archive/forest-study/maps/10.svg) used Two Places, now the seventh Forest puzzle. Mechanism colors stay consistent across biomes. Set the snake’s `snake` and `shade` colors in the same biome entry as the floor. The populated map, Home and gameplay share that palette.
 
 To add a biome, set its Classic starting multiplier in [BASE_PACE](../levels/classic.gd), append new glyphs to `marks` in [compose.py](../art/compose.py) and add a `biomes` entry with terrain colors, snake colors, interface colors and nonempty lists of wall and fruit names. Set `background` for the full canvas and surrounding artwork, `panel` for controls and `soft` for secondary text. The snake color also supplies the interface accent. Compare [Origins Classic](../art/classic.svg) with [Forest Classic](../art/classic-forest.svg). The wall index cycles by column plus row. Assign the biome to a level and inspect the populated SVG and fruit studies first. Then run `python3 art/compose.py --atlas` to generate both the texture and the matching runtime table. Keep the previous compositions in the archive. Run `tools/check` and compare the level in landscape and portrait, including the offscreen food markers.
 
@@ -62,7 +62,15 @@ The renderer used horizontal rails for every gate, placing them across the verti
 
 The closed icon previously used a single pair of vertical bars even after the rails followed the passage. Select the horizontal or vertical glyph using the same axis as the rails. Keep the diamond centered and the shadow beneath both tiles. Compare [Connection](../art/maps/05.svg) and [Synapse](../art/maps/circuit-08.svg) before and during opening. Their bars should line up with the emerging rails. Rails drawn behind a fully closed gate leaked mint through the translucent lower shadow. Draw them only after opening begins and check the closed edge against the neighboring wall.
 
+## Connected walls
+
+[terrain.py](../art/terrain.py) groups walls that share an edge, removes internal edges and rounds the remaining outline. A single clipping path keeps the material continuous through bends and branches. Diagonal neighbors stay separate. Each biome has three designs for isolated blocks.
+
+Run `python3 art/compose.py --atlas` after changing walls. It generates both the populated maps and transparent [terrain layers](../presentation/terrain/) from the same rows. Import new layers at SVG scale 0.64 with mipmaps enabled. The board loads one layer on entry using the biome, dimensions and wall locations. Uncatalogued layouts fall back to individual atlas blocks. The draw test checks the alpha at every cell center against the collision map.
+
 ## Fruit rotation
+
+Each biome has twelve ordinary pickups. Shield fruit keeps its own symbol and does not advance the rotation.
 
 The [original red apple](../art/archive/apple-only/maps/01.svg) sets the style for the Origins pickups. Keep its mint foliage, short cream glint, darker lower rim and shared shadow. Draw the shadow beneath the whole bunch of grapes to avoid dark bands between grapes. The old banana’s long highlight followed the lower edge almost to its pointed tip. Keep both ends distinct and leave enough yellow around the short highlight to read the curve at phone size.
 
@@ -88,6 +96,6 @@ The previous shader shifted only pixels with more green than blue. Cyan studio h
 
 Check [Origins](../art/review/palette-origins.png), [Forest](../art/review/palette-forest.png) and [Circuit](../art/review/palette-circuit.png) side by side. The [Web loader](../tools/web-shell/index.html) uses the same luminance stops as the sage mascot shader before the profile is available. Compare the loading screen to the first frame on a fresh profile. Run `tools/check-home.cjs` against the Web build to check the rendered colors, including cyan leakage.
 
-Circuit uses the same wall footprint and shadow rule as the other biomes. The [previous mirrored traces](../art/archive/before-single-trace/maps/circuit-01.svg) repeated bright contacts across the board, making walls compete with pickups. Keep one muted trace in the same orientation on every wall. Check that all three charges stand out on [Pulse](../art/maps/circuit-01.svg) and the gate stays distinct on [Synapse](../art/maps/circuit-08.svg) at phone size. [Classic](../art/classic-circuit.svg) rotates through the same pickups. The [previous boards](../art/archive/before-circuit/) preserve the original palette.
+Circuit uses the same wall footprint and shadow rule as the other biomes. The [previous mirrored traces](../art/archive/before-single-trace/maps/circuit-01.svg) repeated bright contacts across the board, making walls compete with pickups. Run muted traces along the connected walls, following bends and terminating at junctions. Check that all three charges stand out on [Pulse](../art/maps/circuit-01.svg) and the gate stays distinct on [Synapse](../art/maps/circuit-08.svg) at phone size. [Classic](../art/classic-circuit.svg) rotates through the same pickups. The [previous boards](../art/archive/before-circuit/) preserve the original palette.
 
 In Pause, the house button returns to Home. Keep a shared middle dot separator for Sound, Reduced motion, Haptics and Language. The result overlay retains the localized Home label.

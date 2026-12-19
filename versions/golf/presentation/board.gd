@@ -32,6 +32,7 @@ var contact_point := Vector2.ZERO
 var boxes := {}
 var biome_id := "default"
 var biome: Dictionary = Biomes.DATA.default
+var wall_texture: Texture2D
 var fruit_marks := {}
 var _next_fruit := {}
 var terrain := Node2D.new()
@@ -69,6 +70,7 @@ func sync(state, fraction: float, low_motion: bool, classic_biome := "default"):
 	if fresh or id != biome_id:
 		biome_id = id
 		biome = Biomes.DATA.get(id, Biomes.DATA.default)
+		wall_texture = _wall_layer(state)
 		_assign_fruit(state)
 		terrain.queue_redraw()
 	if fresh:
@@ -164,6 +166,18 @@ func _panel(rect: Rect2, color: Color, radius: int):
 	terrain.draw_style_box(boxes[color], rect)
 
 
+# Layout inserts walls in row order. Match the exact footprint so that edited
+# levels and custom boards never inherit a different puzzle's baked artwork.
+func _wall_layer(state) -> Texture2D:
+	if state.walls.is_empty():
+		return null
+	var cells := PackedStringArray()
+	for p in state.walls:
+		cells.append(str(p.y * state.width + p.x))
+	var key := "%s/%d/%d/%s" % [biome_id, state.width, state.height, ",".join(cells)]
+	return load(Biomes.TERRAIN[key]) if Biomes.TERRAIN.has(key) else null
+
+
 func _draw_terrain():
 	if not world:
 		return
@@ -176,10 +190,13 @@ func _draw_terrain():
 	for x in range(1, world.width):
 		for y in range(1, world.height):
 			terrain.draw_circle(Vector2(x, y) * 100, 3, biome.grid, true, -1, true)
-	var walls: Array = biome.walls
-	for p in world.walls:
-		var wall: int = walls[(p.x + p.y) % walls.size()]
-		terrain.draw_texture_rect_region(Marks, Rect2(Vector2(p)*100, Vector2(100,100)), _region(wall))
+	if wall_texture:
+		terrain.draw_texture_rect(wall_texture, rect, false)
+	else:
+		var walls: Array = biome.walls
+		for p in world.walls:
+			var wall: int = walls[(p.x * 7 + p.y * 11) % walls.size()]
+			terrain.draw_texture_rect_region(Marks, Rect2(Vector2(p)*100, Vector2(100,100)), _region(wall))
 	var patrol: Array = world.level.get("patrol", [])
 	for i in patrol.size():
 		var a := Snake.center(patrol[i])

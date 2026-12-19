@@ -5,45 +5,12 @@ import re
 import sys
 from pathlib import Path
 
+from shapes import (SHADOW_INK, SHADOW_OPACITY, SHADOW_DROP, WALL_RADIUS, MINT, DARK,
+                    box, dot, ring, stroke, fill, move, image, oval, moss, coral)
+from terrain import terrain, single
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-# One light for all biomes. Units are hundredths of a cell.
-SHADOW_INK = "#020914"
-SHADOW_OPACITY = 0.42
-SHADOW_DROP = 6
-WALL_RADIUS = 19
-MINT = "#7df6cd"
-DARK = "#0b1424"
-
-
-def box(x, y, w, h, r, color):
-    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{color}"/>'
-
-
-def dot(x, y, r, color):
-    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{color}"/>'
-
-
-def ring(x, y, r, color, w):
-    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="none" stroke="{color}" stroke-width="{w}"/>'
-
-
-def stroke(d, color, width):
-    return f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linejoin="round" stroke-linecap="round"/>'
-
-
-def fill(d, color):
-    return f'<path d="{d}" fill="{color}"/>'
-
-
-def move(x, y, group):
-    return f'<g transform="translate({x} {y})">{group}</g>'
-
-
-def image(w, h, content):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">\n{content}\n</svg>\n'
-
-
 # Each glyph occupies a square 100 units wide. The board sits in a shallow inset.
 cream = "#fff4cf"
 apricot = "#ffaf43"
@@ -164,8 +131,6 @@ marks.update(varieties)
 # A cut log fills the same rounded footprint as a stone wall.
 log = wall("#603f32", "#ad744b", "#d5a06d")
 log += stroke("M29 64 Q7 30 44 21 C82 13 93 62 58 67 C29 70 26 37 49 37 Q67 37 57 52", "#875338", 6)
-moss = fill("M4 28 Q4 3 24 3 H49 Q44 16 32 15 Q26 28 14 23Z", "#8eb960")
-moss += stroke("M14 13 L23 9", "#c6df79", 4)
 marks["stump"] = log + moss
 marks["mossy_stump"] = log + '<g transform="translate(100 90) rotate(180)">' + moss + '</g>'
 
@@ -195,7 +160,6 @@ for name, face, edge in [("ion", "#56eeff", "#1580bc"), ("plasma", "#ff68d9", "#
 
 # Branching coral on a submerged rock and a faceted sheet of ice.
 reef = wall("#14435a", "#206378", "#3891a1")
-coral = "M49 71 V26 M49 51 Q25 51 25 33 V28 M49 59 Q73 59 73 42 V36"
 marks["coral"] = reef + stroke(coral, "#4eada9", 9)
 iceberg = wall("#394d8b", "#6084c5", "#99c8f3")
 iceberg += fill("M5 29 L37 8 L75 11 L95 34 L54 43Z", "#8db9eb")
@@ -215,17 +179,21 @@ biomes = {
                     grid="#80506a", walls=["wall"], fruits=["food", *varieties, "fig", "cactus"]),
     "forest": dict(background="#081e19", panel="#16372f", soft="#b2cfc0",
                    snake="#ffda78", shade="#df9344", rim="#76a86b", inset="#10352d", floor="#194436",
-                   grid="#48745a", walls=["stump", "mossy_stump"],
-                   fruits=["raspberry", "blueberries", "cloudberry", "acorn", "mushroom", "plum"]),
+                   grid="#48745a", walls=["stump"],
+                   fruits=["raspberry", "blueberries", "cloudberry", "acorn", "mushroom", "plum",
+                    "hazel", "apple", "fern", "honey", "blossom", "mulberry"]),
     "circuit": dict(background=DARK, panel="#1b2447", soft="#b1c3ef",
                     snake=MINT, shade="#41bbab", rim="#52d5ff", inset="#202555", floor="#101934",
-                    grid="#475295", walls=["chip"], fruits=["ion", "plasma", "spark", "capacitor", "atom", "diode"]),
+                    grid="#475295", walls=["chip"], fruits=["ion", "plasma", "spark", "capacitor", "atom", "diode",
+                    "coil", "cpu", "pulse", "fuse", "bit", "sun"]),
     "reef": dict(background="#071e32", panel="#103c50", soft="#accecf", snake="#ff93ac",
                  shade="#db446d", rim="#38b7b5", inset="#083a50", floor="#0b465e", grid="#27768a",
-                 walls=["coral"], fruits=["guava", "mango", "lime", "starfish", "pearl", "kelp"]),
+                 walls=["coral"], fruits=["guava", "mango", "lime", "starfish", "pearl", "kelp",
+                    "shell", "nautilus", "bubble", "anemone", "sea_grapes", "fin"]),
     "glacier": dict(background="#191936", panel="#30335b", soft="#c5cef9", snake="#e0f9ff",
                     shade="#72bdf7", rim="#7898eb", inset="#222b56", floor="#303e75", grid="#5769a4",
-                    walls=["ice"], fruits=["frostberry", "snowberry", "sunberry", "flake", "prism", "lantern"]),
+                    walls=["ice"], fruits=["frostberry", "snowberry", "sunberry", "flake", "prism", "lantern",
+                    "pine", "aurora", "icepop", "crystal", "snowcap", "moon"]),
 }
 
 # Extra harvests. Keep each silhouette legible at a 30-pixel cell size.
@@ -435,6 +403,204 @@ legend = {"~":"bridge", "!":"shield", **dict.fromkeys(directions,"current"),
           "C": "violet", "F": "pink", "S": "switch", "D": "door", "P": "plate", "b": "rock", "T": "safe"}
 
 
+# Six additional pickups per biome. These inherit the game's original shadow treatment.
+def add(name, code):
+    marks[name] = shadow_of(code) + code
+
+
+def turn(a, g):
+    return f'<g transform="rotate({a} 50 50)">{g}</g>'
+
+
+def jewel(c, s):
+    return layered("M50 9 L79 33 L68 68 L50 83 L32 68 L21 33Z", c, s) + fill("M50 9 L50 80 L31 35Z", cream)
+
+
+add(
+    "hazel",
+    layered("M49 8 Q28 22 23 46 Q16 74 50 81 Q84 74 77 46 Q70 22 49 8Z", "#ffa657", "#9d452b")
+    + stroke("M44 27 Q32 47 42 64 M59 39 L58 53", cream, 5)
+    + fill("M50 78 Q17 85 10 54 Q37 54 50 78 M50 78 Q64 54 90 52 Q79 84 50 78", "#c1ea63"),
+)
+add(
+    "apple",
+    layered("M50 31 C5 2 13 82 41 78 Q50 74 59 78 C86 82 94 3 50 31Z", "#ff536c", "#b22b4e")
+    + stroke("M50 33 L47 16", "#edba80", 5)
+    + leaf
+    + glint(30, 48),
+)
+add(
+    "fern",
+    stroke("M26 78 L69 20", "#d4fa6f", 7)
+    + fill(
+        "M36 61 Q8 60 15 33 Q36 34 36 61 M51 40 Q28 36 36 12 Q56 18 51 40 M54 40 Q51 9 81 9 Q80 34 54 40 M35 62 Q62 47 76 69 Q55 86 35 62 M49 44 Q70 25 90 46 Q72 62 49 44",
+        "#70e69a",
+    )
+    + dot(30, 73, 7, cream),
+)
+add(
+    "honey",
+    layered("M50 6 C41 24 20 40 23 56 C26 91 74 91 77 56 Q78 40 50 6Z", "#ffb321", "#d8672b")
+    + stroke("M35 52 L43 38", cream, 7)
+    + dot(57, 67, 6, "#ffeb66"),
+)
+add(
+    "blossom",
+    radial(oval(50, 29, 12, 20, "#ff91cc"), 5)
+    + dot(50, 50, 17, "#ed5a8c")
+    + dot(50, 49, 12, "#ffeb78")
+    + dot(46, 45, 4, "#fffbdc"),
+)
+add(
+    "mulberry",
+    stroke("M49 20 Q65 6 76 20", "#a7ef6c", 7)
+    + "".join(
+        round_fruit(x, y, 12, "#bf8cfb", "#7746cb") + dot(x - 3, y - 3, 3, cream)
+        for x, y in [(50, 68), (39, 50), (61, 50), (29, 32), (50, 30), (71, 32)]
+    )
+    + leaf,
+)
+add(
+    "coil",
+    stroke("M11 50 H22 C22 14 43 14 43 50 C43 83 57 83 57 50 C57 14 78 14 78 50 H89", "#f475ae", 11)
+    + dot(11, 50, 7, cream)
+    + dot(89, 50, 7, cream),
+)
+add(
+    "cpu",
+    radial(stroke("M39 13 V23 M61 13 V23", "#ffcf62", 7), 4)
+    + box(21, 21, 58, 58, 11, "#ffa554")
+    + box(30, 30, 40, 40, 6, "#432553")
+    + box(40, 40, 20, 20, 4, cream),
+)
+add("pulse", ring(50, 49, 34, "#6a79f4", 8) + stroke("M14 48 H34 L44 30 L55 66 L66 48 H86", "#76fff1", 7))
+add(
+    "fuse",
+    turn(
+        -40,
+        box(10, 34, 80, 33, 6, "#c7f5ff")
+        + box(22, 30, 56, 40, 8, "#e45275")
+        + box(29, 36, 42, 28, 5, "#512e61")
+        + stroke("M29 50 H39 L45 43 L55 57 L61 50 H71", "#ffda60", 5),
+    ),
+)
+add(
+    "bit",
+    layered("M50 9 L83 27 V64 L50 83 L17 64 V27Z", "#b69bff", "#6e4eb5")
+    + fill("M17 27 L50 45 L83 27 L50 9Z", "#f1d9ff")
+    + fill("M50 45 L83 27 V64 L50 83Z", "#8f6bea")
+    + stroke("M34 28 L50 37 L66 28 L50 19Z", "#543a9a", 5),
+)
+add(
+    "sun",
+    radial(stroke("M50 14 V21", "#ffbf47", 7), 8)
+    + dot(50, 50, 24, "#ffed6d")
+    + fill("M50 28 L63 51 L50 71 L37 51Z", "#ff9731")
+    + dot(50, 47, 6, cream),
+)
+add(
+    "shell",
+    layered(
+        "M50 77 Q12 66 12 39 Q14 24 26 26 Q30 12 42 16 Q50 4 61 15 Q77 12 78 26 Q93 27 88 42 Q82 65 50 77Z",
+        "#ff979e",
+        "#ce4761",
+    )
+    + stroke("M27 36 L44 65 M50 23 V65 M72 35 L56 65", "#ffdfba", 5)
+    + box(33, 68, 34, 10, 5, "#ffd795"),
+)
+add(
+    "nautilus",
+    round_fruit(49, 47, 35, "#ffad4c", "#d55a30")
+    + stroke("M74 65 Q86 24 51 24 C13 24 23 72 49 64 C73 56 59 31 45 42 Q38 48 48 52", cream, 7),
+)
+add(
+    "bubble",
+    dot(46, 53, 30, "#46cce8")
+    + dot(46, 53, 23, "#338dd8")
+    + glint(31, 50)
+    + dot(58, 64, 4, "#90f7ff")
+    + dot(74, 19, 11, "#9bfaff")
+    + dot(72, 16, 4, "#fff"),
+)
+add(
+    "anemone",
+    radial(stroke("M50 48 Q66 26 50 15", "#ff75b6", 10) + dot(50, 14, 5, cream), 7)
+    + dot(50, 50, 16, "#fb4b7d")
+    + dot(50, 50, 10, "#ffdf7b"),
+)
+add(
+    "sea_grapes",
+    stroke("M39 79 Q68 54 55 14", "#78ddba", 7)
+    + "".join(
+        round_fruit(x, y, 11, "#c395ff", "#8a4fcb") + dot(x - 3, y - 4, 3, cream)
+        for x, y in [(59, 16), (39, 29), (68, 37), (32, 52), (58, 61)]
+    ),
+)
+add(
+    "fin",
+    layered("M13 45 Q33 9 69 41 L89 25 V70 L69 55 Q33 82 13 45Z", "#ff9549", "#db4742")
+    + stroke("M42 34 Q51 46 42 62 M60 38 Q67 46 60 56", cream, 7)
+    + dot(28, 45, 5, DARK),
+)
+add(
+    "pine",
+    box(44, 58, 12, 25, 4, "#f3be8e")
+    + layered("M50 7 L74 39 H65 L83 68 H17 L35 39 H26Z", "#58e3b3", "#188995")
+    + fill("M50 7 L70 34 L53 30 L46 37 L31 33Z", "#eefaff")
+    + stroke("M35 52 L50 48 L67 52", "#aeffec", 5),
+)
+add(
+    "aurora",
+    stroke("M14 57 Q31 19 50 43 Q66 64 86 25", "#62f0c9", 10)
+    + stroke("M17 75 Q32 42 48 60 Q66 81 84 48", "#f092f9", 8)
+    + dot(30, 16, 6, cream),
+)
+add(
+    "icepop",
+    turn(
+        24,
+        box(44, 56, 12, 36, 5, "#ffcb8c")
+        + box(26, 11, 48, 59, 15, "#b83674")
+        + box(26, 7, 48, 57, 15, "#ff7598")
+        + box(26, 38, 48, 10, 0, "#ffc39a")
+        + stroke("M38 28 Q38 18 47 18", cream, 6),
+    ),
+)
+add(
+    "crystal",
+    jewel("#79efff", "#3b92e6")
+    + fill("M50 9 L79 33 L50 43Z", "#b7fbff")
+    + fill("M50 43 L79 33 L50 83Z", "#4fbdec"),
+)
+add(
+    "snowcap",
+    layered("M26 44 H74 L65 78 H35Z", "#ed9c51", "#ae4b4f")
+    + stroke("M37 60 L52 72 M63 60 L48 72", "#ffdc93", 5)
+    + layered(
+        "M16 45 Q15 31 26 30 Q29 10 49 13 Q71 9 76 31 Q87 31 84 46 Q79 57 61 50 Q54 63 41 50 Q23 56 16 45Z",
+        "#eaffff",
+        "#85cdf2",
+    )
+    + dot(52, 14, 9, "#ff658e"),
+)
+add(
+    "moon",
+    layered("M65 15 C38 25 39 68 81 60 C56 100 9 72 17 38 Q26 8 65 15Z", "#ffdc66", "#ee8652")
+    + fill("M71 14 L76 29 L90 34 L76 39 L71 54 L66 39 L52 34 L66 29Z", "#defeff"),
+)
+
+for biome, style in biomes.items():
+    for variant in (1, 2):
+        name = f"{biome}_wall_{variant}"
+        marks[name] = single(biome, variant, name)
+        style["walls"].append(name)
+
+
+def wall_layer(rows, biome):
+    cells = [(x, y) for y, row in enumerate(rows) for x, c in enumerate(row) if c == "#"]
+    return terrain(biome, cells, marks[biomes[biome]["walls"][0]])
+
+
 def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wall_hit=False, biome="default", disarmed=False):
     style = biomes[biome]
 
@@ -442,7 +608,6 @@ def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wal
         return marks[style["devices"].get(key,key)]
 
     fruits = style["fruits"]
-    walls = style["walls"]
     w, h = 100 * len(rows[0]), 100 * len(rows)
     hx, hy = next((row.index("H"), i) for i,row in enumerate(rows) if "H" in row)
     distances = {c: math.hypot(x-hx, y-hy) for y,row in enumerate(rows)
@@ -457,7 +622,7 @@ def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wal
             name = ("lock" if locked_exit else "exit") if c == "E" else legend.get(c)
             if name:
                 if name == "wall":
-                    name = walls[(x + y) % len(walls)]
+                    continue
                 glyph = "" if name in portal_colors else glyph_for(name)
                 if c in directions:
                     glyph = f'<g transform="rotate({directions[c]} 50 50)">{glyph}</g>'
@@ -489,6 +654,7 @@ def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wal
                 canvas.append(move(x*100, y*100, glyph))
             if c == "H":
                 head = (x, y)
+    canvas.append(wall_layer(rows, biome))
     if route:
         path = "M" + " L".join(f"{x*100+50} {y*100+50}" for x,y in route)
         canvas.append(stroke(path, "#824458", 4))
@@ -528,7 +694,7 @@ def atlas():
                                      for i,glyph in enumerate(marks.values())))
 
 
-def biome_script():
+def biome_script(layers):
     names = list(marks)
     lines = ["# Generated by art/compose.py --atlas alongside marks.svg.", "extends RefCounted", "",
              f"const COLUMNS := {COLUMNS}", f"const RIM := {RIM}",
@@ -550,6 +716,9 @@ def biome_script():
                 literal = f'Color("{value}")'
             lines.append(f'\t\t"{key}": {literal},')
         lines.append("\t},")
+    lines.extend(["}", "", "const TERRAIN := {"])
+    for key, stem in layers.items():
+        lines.append(f'\t"{key}": "res://presentation/terrain/{stem}.svg",')
     return "\n".join([*lines, "}", ""])
 
 
@@ -558,16 +727,23 @@ if __name__ == "__main__":
         sys.exit("Shadow drop must fit the wall's 7-unit clearance and opacity must be 0–1.")
     if not all(marks.values()):
         sys.exit("Unfilled atlas slot")
-    if "--check" in sys.argv:
-        for filename, expected in (("marks.svg", atlas()), ("biomes.gd", biome_script())):
-            if (ROOT/"presentation"/filename).read_text() != expected:
+    checking = "--check" in sys.argv
+    layers = {}
+    def publish(filename, expected):
+        path = ROOT/"presentation"/filename
+        if checking:
+            if not path.exists() or path.read_text() != expected:
                 sys.exit(f"Stale {filename}. Inspect the maps, then run python3 art/compose.py --atlas")
-        sys.exit(0)
-    classic = (ROOT/"levels/classic.gd").read_text()
-    arena = ast.literal_eval(re.search(r"const ROWS := (\[.*?\])", classic, re.S)[1])
-    for biome in biomes:
-        filename = "classic.svg" if biome == "default" else f"classic-{biome}.svg"
-        (HERE/filename).write_text(compose(arena, [], False, None, biome=biome))
+        elif "--atlas" in sys.argv:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(expected)
+
+    if not checking:
+        classic = (ROOT/"levels/classic.gd").read_text()
+        arena = ast.literal_eval(re.search(r"const ROWS := (\[.*?\])", classic, re.S)[1])
+        for biome in biomes:
+            filename = "classic.svg" if biome == "default" else f"classic-{biome}.svg"
+            (HERE/filename).write_text(compose(arena, [], False, None, biome=biome))
     source = (ROOT/"levels/catalog.gd").read_text()
     boards = re.split(r'"title"\s*:', source)[1:]
     counts = {}
@@ -583,6 +759,14 @@ if __name__ == "__main__":
         biome = selection[1] if selection else "default"
         counts[biome] = counts.get(biome, 0) + 1
         stem = ("" if biome == "default" else biome + "-") + f"{counts[biome]:02}"
+        width = len(rows[0])
+        cells = [str(j) for j,c in enumerate("".join(rows)) if c == "#"]
+        if cells:
+            key = f"{biome}/{width}/{len(rows)}/" + ",".join(cells)
+            layers[key] = stem
+            publish(f"terrain/{stem}.svg", image(width*100, len(rows)*100, wall_layer(rows, biome)))
+        if checking:
+            continue
         fruits = biomes[biome]["fruits"]
         svg = compose(rows, path, locked_exit, direction, fruit_start=start, biome=biome)
         count = "".join(rows).count("f")
@@ -611,7 +795,6 @@ if __name__ == "__main__":
             # Show the second supported portal pair in the same crossing study.
             alternate = [line.translate(str.maketrans("AB", "CF")) for line in rows]
             (HERE/"portal-pair-study.svg").write_text(compose(alternate, path, False, direction, biome=biome))
-    print("Composed", len(boards), "maps")
-    if "--atlas" in sys.argv and boards:
-        (ROOT/"presentation/marks.svg").write_text(atlas())
-        (ROOT/"presentation/biomes.gd").write_text(biome_script())
+    publish("marks.svg", atlas())
+    publish("biomes.gd", biome_script(layers))
+    print("Checked" if checking else "Composed", len(boards), "maps")
