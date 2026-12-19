@@ -32,7 +32,7 @@ A solid lilac stone fits inside a hollow round plate. Both carry the gate’s di
 
 ## Restyling the game
 
-Across all five biomes, A/B use round frames and six vanes. C/F use diamond frames and four vanes. The silhouette identifies the pair even without color. Only the vane shapes and the dark interior material change by biome. Keep A/B and C/F in that order in the atlas table. Check both pairs together on [Treetops](../art/maps/forest-06.svg) and [Relay](../art/maps/circuit-02.svg).
+Both portal pairs use a single circular frame and six vanes. A/B are cyan and C/F are orange. Each pair shares its artwork across both ends. Only the vane shapes and the dark interior material change by biome. Keep A/B and C/F in that order in the atlas table. Check both pairs together on [Treetops](../art/maps/forest-06.svg) and [Relay](../art/maps/circuit-02.svg).
 
 Both ends begin opening 2.6 cells from the head and are fully open one cell away. Keep them open while either mouth is occupied, then ease them shut as the tail leaves. Rotate the vanes continuously in opposite directions on the paired ends, keeping them still in reduced motion. Check both directions through a full rotation and verify paired opening and release in the draw test. Watch Elsewhere through the last tail segment as well. A full-width cap used to vanish when the segment reached zero length. The cap, shading and taper should shrink together as the tail clears the entrance.
 

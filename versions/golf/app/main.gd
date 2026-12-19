@@ -276,6 +276,7 @@ func refresh() -> void:
 		window_area.size = rect.size
 	if at_home:
 		return
+	board.colorblind = profile.values.colorblind
 	board.sync(session.world,session.fraction(),not profile.values.motion,campaign)
 	var cells := Vector2(session.world.width,session.world.height)
 	var classic: bool = session.world.classic
@@ -442,7 +443,7 @@ func action(id: String) -> void:
 				restart()
 		"advance_briefing":
 			advance_briefing()
-		"sound","tutorial","motion","haptics","classic_follow","arrows":
+		"sound","tutorial","colorblind","motion","haptics","classic_follow","arrows":
 			if id == "arrows":
 				last_view = Vector2.ZERO
 			profile.values[id] = not profile.values[id]

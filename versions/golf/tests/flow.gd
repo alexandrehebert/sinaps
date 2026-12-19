@@ -287,12 +287,16 @@ func check_native_back() -> void:
 
 func check_tutorial() -> void:
 	game.load_level(3)
+	check(game.board.colorblind,"portal markers applied to campaign")
 	check(game.tips == ["keys","rings"],"skipping ahead introduces both mechanics")
 	press(KEY_P)
 	game.action("settings")
 	await process_frame
 	finger(1,game.hud.hits.tutorial.get_center()*game.hud.scale)
 	check(game.tips.is_empty() and game.session.paused,"disable tutorial while paused")
+	finger(1,game.hud.hits.colorblind.get_center()*game.hud.scale)
+	game.refresh()
+	check(not game.board.colorblind and game.session.paused,"disable portal markers while paused")
 	press(KEY_ESCAPE)
 	press(KEY_ESCAPE)
 	await process_frame
@@ -431,6 +435,9 @@ func run():
 	finger(1,game.hud.hits.settings.get_center()*game.hud.scale)
 	await process_frame
 	check(game.menu == "settings" and not game.session,"settings before play")
+	check(not game.profile.values.colorblind,"portal markers default off")
+	finger(1,game.hud.hits.colorblind.get_center()*game.hud.scale)
+	check(game.profile.values.colorblind,"enable portal markers from Home")
 	check(not game.hud.hits.has("retry") and game.hud.hits.has("classic_follow"),"preferences only")
 	check(game.hud.hits.has("arrows") and not game.profile.values.arrows,"Home defaults to joystick")
 

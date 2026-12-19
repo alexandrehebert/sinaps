@@ -571,14 +571,16 @@ func pause_menu(mid: float) -> void:
 	button("close",tr("Resume"),Rect2(mid-145,y+step,290,height),true,Icons.PLAY)
 
 func settings(mid: float) -> void:
-	var rows := 10 if game.at_home else (9 if game.session.world.classic else 8)
+	var toggles := {"sound":tr("Sound"), "motion":tr("Reduced motion"), "haptics":tr("Haptics"),
+		"tutorial":tr("Tutorial"), "colorblind":tr("Colorblind mode")}
+	var rows := toggles.size() + (6 if game.at_home else (5 if game.session.world.classic else 4))
 	var step := minf(51,bounds.y/(rows+.3))
 	var y := (bounds.y-step*rows)*.5
 	overlay_title(tr("Settings"),Rect2(mid-145,y,290,step))
 	y += step
 	var height := step-7
-	for key in ["sound","motion","haptics","tutorial"]:
-		var title: String = {"sound":tr("Sound"),"motion":tr("Reduced motion"),"haptics":tr("Haptics"),"tutorial":tr("Tutorial")}[key]
+	for key in toggles:
+		var title: String = toggles[key]
 		var enabled: bool = game.profile.values[key]
 		if key == "motion":
 			enabled = not enabled

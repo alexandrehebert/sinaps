@@ -101,7 +101,7 @@ SAFE = "#c397a5"
 arrow = stroke("M30 47 H68 M52 30 L69 47 L52 64", MINT, SIGN)
 
 
-portal_colors = {"aqua": ice, "gold": apricot, "violet": lilac, "pink": "#ff92ce"}
+portal_colors = {"cyan": "#42f5ff", "orange": apricot}
 
 
 # Share the diamond between the puck, socket and gate.
@@ -343,8 +343,7 @@ for name, style in biomes.items():
         style["devices"][symbol] = slot
 
 
-# Shared ring and blade clearance. The first link has six vanes, the
-# second four and a diamond rim, so pairing works without color alone.
+# Both portal pairs share a single rim and six biome-specific vanes.
 vanes = {
     "default": "M37 23 Q48 14 62 20 L54 36 L44 37Z",
     "forest": "M37 20 Q59 13 59 35 Q39 44 37 20Z",
@@ -355,46 +354,32 @@ vanes = {
 }
 
 
-def portal_layers(biome, color, alternate):
-    base, _ = materials[biome]
-    if alternate:
-        edge = "M43 7 Q50 0 57 7 L93 43 Q100 50 93 57 L57 93 Q50 100 43 93 L7 57 Q0 50 7 43Z"
-        frame = fill(edge, base) + stroke(edge, color, RIM)
-    else:
-        frame = dot(50, 50, 43, base) + ring(50, 50, 43, color, RIM)
-    blade = fill(vanes[biome], color)
-    if alternate:
-        blade = f'<g transform="translate(6 6) scale(.88)">{blade}</g>'
-    return frame, blade, 4 if alternate else 6
-
-
 for biome, style in biomes.items():
-    frames, blades, counts = [], [], []
+    frames, blades = [], []
+    base, _ = materials[biome]
     for name, color in portal_colors.items():
-        frame, blade, count = portal_layers(biome, color, name in ("violet", "pink"))
         key = biome + "_" + name
-        marks[key], marks[key + "_blade"] = frame, blade
-        frames.append(key)
-        blades.append(key + "_blade")
-        counts.append(count)
-    style.update(portals=frames, blades=blades, blade_counts=counts)
+        marks[key] = dot(50, 50, 43, base) + ring(50, 50, 43, color, RIM)
+        marks[key + "_blade"] = fill(vanes[biome], color)
+        # Match the runtime's A, B, C, F order. Each pair shares its artwork.
+        frames.extend([key, key])
+        blades.extend([key + "_blade"] * 2)
+    style.update(portals=frames, blades=blades)
 
 
 def portal(style, name, opening):
-    index = list(portal_colors).index(name)
+    index = 2 * list(portal_colors).index(name)
     frame = marks[style["portals"][index]]
     blade = marks[style["blades"][index]]
-    count = style["blade_counts"][index]
     scale = 1 - 0.74 * opening
-    travel = 19 if count == 4 else 24
-    part = f'<g transform="translate(50 {50-travel*opening}) scale({scale}) translate(-50 -50)">{blade}</g>'
-    return frame + radial(part, count)
+    part = f'<g transform="translate(50 {50-24*opening}) scale({scale}) translate(-50 -50)">{blade}</g>'
+    return frame + radial(part, 6)
 
 
 directions = {">":0, "v":90, "<":180, "^":270}
 legend = {"~":"bridge", "!":"shield", **dict.fromkeys(directions,"current"),
-          "#": "wall", "f": "food", "k": "key", "A": "aqua", "B": "gold",
-          "C": "violet", "F": "pink", "S": "switch", "D": "door", "P": "plate", "b": "rock", "T": "safe"}
+          "#": "wall", "f": "food", "k": "key", "A": "cyan", "B": "cyan",
+          "C": "orange", "F": "orange", "S": "switch", "D": "door", "P": "plate", "b": "rock", "T": "safe"}
 
 
 # Six additional pickups per biome. These inherit the game's original shadow treatment.
@@ -738,8 +723,6 @@ def biome_script(layers):
             if key == "devices":
                 remap = {names.index(k):names.index(v) for k,v in value.items()}
                 literal = str(remap)
-            elif key == "blade_counts":
-                literal = value
             elif isinstance(value, list):
                 literal = [names.index(mark) for mark in value]
             else:

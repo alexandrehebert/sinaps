@@ -61,7 +61,7 @@ async function run() {
     const length = await page.evaluate(() => history.length)
     await back("home/run")
     await tap(195,356,"home/run/settings")
-    await tap(195,509,"home/run/settings/language")
+    await tap(195,535,"home/run/settings/language")
     await back("home/run/settings")
     await back("home/run")
     await back("home")

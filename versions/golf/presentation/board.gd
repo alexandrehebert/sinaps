@@ -23,6 +23,7 @@ var snapshot := {}
 var previous := {}
 var t := 1.0
 var reduced := false
+var colorblind := false
 var clock := 0.0
 var effects: Array[Dictionary] = []
 var pending_win := false
@@ -279,12 +280,18 @@ func _portal(p: Vector2i, time: float) -> void:
 	var opening := aperture(p)
 	var angle := rim_angle(index, time)
 	_mark(biome.portals[index], pos)
-	var count: int = biome.blade_counts[index]
-	var travel := 19.0 if count == 4 else 24.0
+	const count := 6
 	for i in count:
 		var turn := angle + TAU * i / count
-		var offset := Vector2.UP.rotated(turn) * (travel * opening)
+		var offset := Vector2.UP.rotated(turn) * (24.0 * opening)
 		_mark(biome.blades[index], pos + offset, 100.0 - 74.0 * opening, turn)
+	# Keep the aperture clear while the snake passes through.
+	if colorblind and world.portals.size() > 2:
+		var dots := 1 if index < 2 else 2
+		for i in dots:
+			var center := pos + Vector2((i - (dots - 1) * .5) * 23, -42)
+			draw_circle(center, 11, Color("141326"), true, -1, true)
+			draw_circle(center, 7, Color.WHITE, true, -1, true)
 
 
 func plate_depth(cell: Vector2i) -> float:

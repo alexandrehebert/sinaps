@@ -8,6 +8,8 @@ Open **Settings** beside the language on Home or press **P** to change sound, re
 
 Every new map and retry opens with a full-board preview. After any new tips, **Ready?** appears. Tap **Play** or press Enter or Space, then steer to begin. An attempt already in motion stays paused until you choose **Resume**.
 
+**Colorblind mode** in Settings adds one white dot to each cyan portal and two to each orange portal on maps with two pairs. The setting is off by default.
+
 **Tutorial** is on by default. Each unfamiliar mechanic gets its own card and a pointer on the full map. Select **Next** to continue through the tips to **Ready?**. The game remembers each tip you acknowledge on this device. Disable tips in **Home → Settings** or **Pause → Settings** to keep just the start preview.
 
 Use the mode button at the top of the board or press **M** to switch games. The picker pauses the current attempt. Choosing the current mode resumes play. Switching starts a fresh attempt and remembers your choice on this device.
