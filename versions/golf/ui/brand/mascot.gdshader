@@ -1,8 +1,8 @@
 shader_type canvas_item;
 render_mode blend_premul_alpha;
 
-// Neutral, Origins, Forest and Circuit, shared with the sky.
-uniform vec4 weights;
+// Order matches PALETTES in landing.gd.
+uniform float weights[6];
 uniform vec4 default_background : source_color;
 uniform vec4 default_snake : source_color;
 uniform vec4 default_shade : source_color;
@@ -11,6 +11,13 @@ uniform vec4 forest_snake : source_color;
 uniform vec4 forest_shade : source_color;
 uniform vec4 circuit_background : source_color;
 uniform vec4 circuit_snake : source_color;
+
+uniform vec4 reef_background : source_color;
+uniform vec4 reef_snake : source_color;
+uniform vec4 reef_shade : source_color;
+uniform vec4 glacier_background : source_color;
+uniform vec4 glacier_snake : source_color;
+uniform vec4 glacier_shade : source_color;
 
 vec3 recolor(float light, vec3 backdrop, vec3 shade, vec3 snake) {
 	vec3 art = mix(backdrop, shade, 0.06 * smoothstep(0.08, 0.125, light));
@@ -31,11 +38,13 @@ void fragment() {
 	float green = max(source.g - source.b, 0.0) / (studio.g - studio.b);
 	vec3 electric = max(circuit_background.rgb, source + (circuit_snake.rgb - studio) * green);
 
-	float alpha = weights.x * smoothstep(0.08, 0.23, light);
+	float alpha = weights[0] * smoothstep(0.08, 0.23, light);
 	vec3 art = alpha * neutral
-		+ weights.y * recolor(light, default_background.rgb, default_shade.rgb, default_snake.rgb)
-		+ weights.z * recolor(light, forest_background.rgb, forest_shade.rgb, forest_snake.rgb)
-		+ weights.w * electric;
+		+ weights[1] * recolor(light, default_background.rgb, default_shade.rgb, default_snake.rgb)
+		+ weights[2] * recolor(light, forest_background.rgb, forest_shade.rgb, forest_snake.rgb)
+		+ weights[3] * electric
+		+ weights[4] * recolor(light, reef_background.rgb, reef_shade.rgb, reef_snake.rgb)
+		+ weights[5] * recolor(light, glacier_background.rgb, glacier_shade.rgb, glacier_snake.rgb);
 	float r = length((UV - vec2(0.5, 0.41)) / vec2(0.5, 0.49));
-	COLOR = vec4(art, alpha + weights.y + weights.z + weights.w) * (1.0 - smoothstep(0.65, 1.0, r)) * smoothstep(0.0, 0.075, UV.y);
+	COLOR = vec4(art, alpha + 1.0 - weights[0]) * (1.0 - smoothstep(0.65, 1.0, r)) * smoothstep(0.0, 0.075, UV.y);
 }

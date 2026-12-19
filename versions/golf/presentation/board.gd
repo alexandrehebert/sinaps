@@ -142,7 +142,9 @@ func _set_contact() -> void:
 
 
 func gate_axis(cell: Vector2i) -> Vector2:
-	if world.walls.has(cell + Vector2i.LEFT) and world.walls.has(cell + Vector2i.RIGHT):
+	var left_blocked: bool = cell.x == 0 or world.walls.has(cell + Vector2i.LEFT)
+	var right_blocked: bool = cell.x == world.width - 1 or world.walls.has(cell + Vector2i.RIGHT)
+	if left_blocked and right_blocked:
 		return Vector2.DOWN
 	return Vector2.RIGHT
 

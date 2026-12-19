@@ -73,7 +73,7 @@ async function run(){
     await context.setOffline(true)
     await page.reload()
     await ready()
-    await page.touchscreen.tap(195,513)
+    await page.touchscreen.tap(195,465)
     await page.waitForFunction(()=>history.state.sinaps === "home/run/play")
     await page.goBack()
     await page.waitForFunction(()=>history.state.sinaps === "home/run")

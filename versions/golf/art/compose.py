@@ -254,6 +254,27 @@ for name, face, edge in [("ion", "#56eeff", "#1580bc"), ("plasma", "#ff68d9", "#
     marks[name] = layered(cell, face, edge) + fill("M52 19 L75 33 V61 L50 75 L25 61 V33 Z", "#272058")
     marks[name] += fill("M56 23 L32 51 H47 L42 71 L68 42 H53 Z", face)
 
+# Branching coral on a submerged rock and a faceted sheet of ice.
+reef = wall_base("#14435a") + box(3, 2, 94, 82, WALL_RADIUS, "#27758a")
+reef += box(6, 8, 88, 73, 16, "#206378")
+coral = "M49 71 V34 M49 51 Q25 51 25 33 V24 M49 59 Q73 59 73 42 V36 M49 42 Q61 42 61 25"
+reef += stroke(coral, "#103f59", 14) + stroke(coral, "#60caba", 9)
+reef += dot(25, 23, 5, "#b7f1d5") + dot(61, 24, 5, "#b7f1d5")
+marks["coral"] = reef
+iceberg = wall_base("#455799") + box(3, 2, 94, 82, WALL_RADIUS, "#a3defb")
+iceberg += fill("M4 31 L33 10 L73 14 L96 35 V65 L73 83 H23 L4 64Z", "#738fdb")
+iceberg += fill("M4 31 L33 10 L73 14 L55 43Z", "#c2edff")
+iceberg += fill("M4 31 L55 43 L23 83 L4 64Z", "#90bef1")
+iceberg += fill("M55 43 L96 35 L73 83 L23 83Z", "#6084c5")
+iceberg += stroke("M16 34 L55 43 L77 39 M55 43 L40 61", "#d6faff", 3)
+marks["ice"] = iceberg
+for name, tint, base in [("guava", "#ff7884", "#be365e"), ("mango", "#ffbe52", "#d55e26"),
+                         ("lime", "#b0ed61", "#5d982d")]:
+    marks[name] = round_fruit(50, 54, 28, tint, base) + leaf + glint(34, 51)
+for name, tint, base in [("frostberry", "#f993e8", "#a733a4"), ("snowberry", "#8df8ef", "#1f979b"),
+                         ("sunberry", "#ffde6b", "#de8226")]:
+    marks[name] = bramble(tint, base) + stroke("M28 33 L50 26 L72 33", "#edfaff", 5)
+
 biomes = {
     "default": dict(background="#23152e", panel="#412443", soft="#e4bed0",
                     snake="#ffb998", shade="#e66c62", rim="#b96569", inset="#341c39", floor="#482744",
@@ -265,6 +286,12 @@ biomes = {
     "circuit": dict(background=DARK, panel="#1b2447", soft="#b1c3ef",
                     snake=MINT, shade="#41bbab", rim="#52d5ff", inset="#202555", floor="#101934",
                     grid="#475295", walls=["chip"], fruits=["ion", "plasma", "spark"]),
+    "reef": dict(background="#071e32", panel="#103c50", soft="#accecf", snake="#ff93ac",
+                 shade="#db446d", rim="#38b7b5", inset="#083a50", floor="#0b465e", grid="#27768a",
+                 walls=["coral"], fruits=["guava", "mango", "lime"]),
+    "glacier": dict(background="#191936", panel="#30335b", soft="#c5cef9", snake="#e0f9ff",
+                    shade="#72bdf7", rim="#7898eb", inset="#222b56", floor="#303e75", grid="#5769a4",
+                    walls=["ice"], fruits=["frostberry", "snowberry", "sunberry"]),
 }
 
 # Only recessed portals and parts drawn on top of a housing are flat.
@@ -371,7 +398,7 @@ def compose(rows, route, locked_exit, exit_dir, loaded=False, fruit_start=0, wal
                 if c == "S" and loaded:
                     glyph = marks["latched"]
                 if c == "D":
-                    vertical = line[x-1:x+2] == "#D#"
+                    vertical = ("#" + line + "#")[x:x+3] == "#D#"
                     glyph = marks["vertical_door" if vertical else "door"]
                     if loaded:
                         glyph = stroke("M8 14 V86 M92 14 V86" if vertical else "M14 8 H86 M14 92 H86", MINT, 8)

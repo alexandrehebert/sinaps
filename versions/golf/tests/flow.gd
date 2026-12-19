@@ -165,18 +165,15 @@ func check_campaign_order() -> void:
 	solve_current()
 	check(game.finished and game.unlocked("forest") and not game.unlocked("circuit"),"out-of-order final clear")
 	game.action("continue")
-	for i in game.levels.size():
-		check(game.index == i and game.campaign == "forest","forest order")
-		solve_current()
-		check(game.session.world.status == "won","forest solution")
-		game.action("continue")
-	check(game.campaign == "circuit" and game.cleared("forest") == game.campaigns["forest"].size(),"forest unlocks Circuit")
-	for i in game.levels.size():
-		check(game.index == i and game.board.biome_id == "circuit","Circuit order")
-		solve_current()
-		check(game.session.world.status == "won","Circuit solution")
-		game.action("continue")
-	check(game.at_home and game.preview.is_empty() and game.cleared("circuit") == game.campaigns["circuit"].size(),"Circuit complete returns home")
+	for id in game.CAMPAIGNS.keys().slice(1):
+		for i in game.campaigns[id].size():
+			check(game.index == i and game.campaign == id and game.board.biome_id == id,id+" order")
+			solve_current()
+			check(game.session.world.status == "won",id+" solution")
+			game.action("continue")
+		check(game.cleared(id) == game.campaigns[id].size(),id+" cleared")
+	check(game.at_home and game.preview.is_empty(),"last campaign returns home")
+	game.action("biome/circuit")
 	game.action("classic")
 	check(is_equal_approx(game.session.pace(),1.30),"Circuit Classic speed")
 	check(game.board.biome_id == "circuit" and game.board.biome.snake == game.board.Snake.MINT,"Circuit Classic")
@@ -247,6 +244,10 @@ func run():
 	check(game.menu == "home" and not game.session,"no accidental launch")
 	game.select_classic = true
 	await process_frame
+	var classic_card: Rect2 = game.hud.hits.classic
+	var battle := Vector2(classic_card.get_center().x,classic_card.end.y+36)
+	finger(1,battle*game.hud.scale)
+	check(game.menu == "home" and not game.session and not game.hud.hits.has("battle"),"Battle stays disabled")
 	finger(1,game.hud.hits.settings.get_center()*game.hud.scale)
 	await process_frame
 	check(game.menu == "settings" and not game.session,"settings before play")

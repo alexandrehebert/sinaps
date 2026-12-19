@@ -17,24 +17,31 @@ func _initialize() -> void:
 
 func check_markers(hint, board, title: String) -> void:
 	hint.sync(VIEW)
-	var expected := 0
+	# Each edge shows the first two kinds in goal priority order.
+	var expected := {}
 	for cell in hint.goals:
 		var target: Vector2 = board.position + (Vector2(cell)+Vector2(.5,.5))*board.scale.x
-		if target != target.clamp(Vector2.ZERO,VIEW):
-			expected += 1
-	var shown := 0
+		var delta := target - target.clamp(Vector2.ZERO,VIEW)
+		if delta == Vector2.ZERO:
+			continue
+		var edge := Vector2(signf(delta.x),0) if absf(delta.x) >= absf(delta.y) else Vector2(0,signf(delta.y))
+		var kinds: Dictionary = expected.get_or_add(edge,{})
+		var kind: String = hint.goals[cell]
+		if kinds.has(kind) or kinds.size() < 2:
+			kinds[kind] = kinds.get(kind,0)+1
+	var shown := {}
 	var edges := {}
 	for i in hint.groups.size():
 		var group: Dictionary = hint.groups[i]
 		var marker = hint.get_child(i)
-		shown += int(group.count)
+		shown.get_or_add(group.edge,{})[group.kind] = group.count
 		edges[group.edge] = edges.get(group.edge,0)+1
 		check(edges[group.edge] <= 2, "edge limit "+title)
 		check(marker.direction.is_equal_approx(marker.position.direction_to(group.target)), "bearing "+title)
 		check(Rect2(Vector2.ZERO,VIEW).grow(-board.scale.x*.55).has_point(marker.position), "inset "+title)
 		for j in i:
 			check(marker.position.distance_to(hint.get_child(j).position) >= board.scale.x, "spacing "+title)
-	check(expected == shown and hint.visible == (shown > 0), "offscreen goals "+title)
+	check(expected == shown and hint.visible == (not shown.is_empty()), "offscreen goals "+title)
 	if board.world.status == "playing":
 		check(not hint.goals.is_empty(), "no objective "+title)
 	else:
@@ -74,7 +81,23 @@ func run() -> void:
 			"Roots":["plate"], "Treetops":["fruit","fruit","fruit"], "Heartwood":["key","switch","plate"],
 			"Pulse":["fruit","fruit","fruit","switch"], "Relay":["key","key"],
 			"Capacitor":["fruit","fruit","switch"], "Parallel":["plate","plate"],
-			"Loopback":["key","switch"], "Overdrive":["key","switch","plate"]}
+			"Loopback":["key","switch"], "Overdrive":["key","switch","plate"],
+			"Lagoon":["key","fruit","fruit","fruit","switch"],
+			"Current":["key","key","switch"],
+			"Coral":["key","fruit","switch","plate"],
+			"Atoll":["key","key","fruit","switch"],
+			"Undertow":["key","fruit","fruit","switch","plate"],
+			"Tidepool":["key","switch","plate","plate"],
+			"Breaker":["key","switch"],
+			"Maelstrom":["key","fruit","switch","plate","plate"],
+			"Snowfall":["key","fruit","fruit","fruit","switch"],
+			"Fissure":["key","key","fruit","switch"],
+			"Iceberg":["key","fruit","switch","plate","plate"],
+			"Drift":["key","fruit","fruit","switch","plate"],
+			"Aurora":["key","fruit","switch","plate"],
+			"Crevasse":["key","fruit","switch","plate"],
+			"Summit":["key","fruit","switch","plate","plate"],
+			"Whiteout":["key","fruit","switch","plate"]}
 		check(hint.goals.values() == initial.get(level.title,["exit"]), "initial objectives "+level.title)
 		if level.title == "Awakening":
 			check(hint.groups.size()==1 and hint.groups[0].count==2,"two hidden fruits grouped")

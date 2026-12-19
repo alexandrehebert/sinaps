@@ -10,8 +10,11 @@ Use the mode button at the top of the board or press **M** to switch games. The 
 
 - **Origins** has a peach snake and eight sunset puzzles with layered sandstone walls. Clear all eight in any order to unlock Forest.
 - **Forest** has a golden snake, berries and mossy stumps. Clear its eight puzzles to unlock Circuit.
-- **Circuit** has an electric mint snake, blue light, etched walls and eight puzzles. Collect the hexagonal charges to grow.
-- **Classic** challenges you to grow as long as possible. Start at 1.00× in Origins, 1.15× in Forest or 1.30× in Circuit. Each pickup adds one segment and 0.02× speed until length 33. Home shows the speed you’ll play at. Watch your length, best length and speed. Avoid the edges and your body. Filling all 120 cells wins. To change the speed, snake, fruit and colors mid-run, use **Pause → Home**, select an unlocked biome and resume Classic. Your length, position and best score carry over.
+- **Circuit** has an electric mint snake, blue light, etched walls and eight puzzles. Collect the hexagonal charges to grow. Clear Circuit to unlock Reef.
+- **Reef** pairs a pink snake with branching coral walls. Solve all eight puzzles to unlock Glacier.
+- **Glacier** has eight ice mazes with a frost-blue snake, berries and faceted walls.
+- **Battle** is coming soon. The disabled Home card previews online and offline multiplayer.
+- **Classic** challenges you to grow as long as possible. Start at 1.00× in Origins, 1.15× in Forest, 1.30× in Circuit, 1.45× in Reef or 1.60× in Glacier. Each pickup adds one segment and 0.02× speed until length 33. Home shows the speed you’ll play at. Watch your length, best length and speed. Avoid the edges and your body. Filling all 120 cells wins. To change the speed, snake, fruit and colors mid-run, use **Pause → Home**, select an unlocked biome and resume Classic. Your length, position and best score carry over.
 
 Each campaign remembers its own last puzzle and cleared levels. Previewing a locked biome keeps the current attempt paused. Choose an unlocked biome to play either mode. Starting another campaign replaces the paused run.
 

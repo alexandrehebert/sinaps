@@ -11,7 +11,7 @@ func check_progression() -> void:
 	var profile = preload("res://app/profile.gd").new()
 	profile.values.complete = ["Awakening", "Patrol", "Synapse"]
 	profile.values.positions = {"default": 9, "forest": 1, "circuit": 2}
-	var expected := {"default":"Lock & Key", "forest":"Hollow", "circuit":"Capacitor"}
+	var expected := {"default":"Lock & Key", "forest":"Hollow", "circuit":"Capacitor", "reef":"Lagoon", "glacier":"Snowfall"}
 	var previous_complexity := 0
 	var previous_steps := 0
 	for id in Catalog.CAMPAIGNS:

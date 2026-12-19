@@ -1,7 +1,7 @@
 extends RefCounted
 
 # Routes start on tick one. A dot lets the snake continue forward.
-const CAMPAIGNS := {"default": "Origins", "forest": "Forest", "circuit": "Circuit"}
+const CAMPAIGNS := {"default": "Origins", "forest": "Forest", "circuit": "Circuit", "reef": "Reef", "glacier": "Glacier"}
 const DATA = [
 	{
 		"title": "Awakening",
@@ -473,6 +473,323 @@ const DATA = [
 		"dir": Vector2i.RIGHT,
 		"exit_dir": Vector2i.LEFT,
 		"solution": "R.....D..L...U..LU....L."
+	},
+	{
+		"title": "Lagoon",
+		"biome": "reef",
+		"hint": "Eat all three fruits, then reach the exit.",
+		"rows": [
+			".....#.......",
+			".f...#..B..f.",
+			"...#.#.###...",
+			"##.#.#...#...",
+			"...#A###.#S##",
+			"...#.....#...",
+			"ooH###f..##D#",
+			".....#..k#...",
+			".....#...#.E."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "U...LUR..D..L.D.R.D...L.U.L.UR..D.LD.RD.."
+	},
+	{
+		"title": "Current",
+		"biome": "reef",
+		"hint": "Mind your tail as the spikes rise.",
+		"rows": [
+			".....#...#...",
+			".k...#B..D.E.",
+			".##..#...####",
+			"....S##.#####",
+			"##T###..#....",
+			".....#.##..#.",
+			"ooH..#...#..k",
+			"..##.###.#...",
+			".....A......."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R.UL.U.R.U..L...DR..D.LD..R.D.R.DLUR......U.L.D.L....DR.UR.."
+	},
+	{
+		"title": "Coral",
+		"biome": "reef",
+		"hint": "Leave the stone on the plate.",
+		"rows": [
+			".....#.....#.",
+			".ooH.#.B.S.DE",
+			".....#.....#.",
+			"##.##########",
+			"...b.P#......",
+			"...#..#.###..",
+			"...#..#...#..",
+			".k.#A.#.f....",
+			"...#........."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "DLD....LU..R..D.RD.R..ULDL..UR...."
+	},
+	{
+		"title": "Atoll",
+		"biome": "reef",
+		"hint": "Find both keys.",
+		"rows": [
+			".........#...",
+			".k.#..f....k.",
+			"...A.....B...",
+			"########.####",
+			"....#..#....S",
+			".E..D..#..#..",
+			"....#..#....C",
+			"#####..######",
+			"ooH...F......"
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.LEFT,
+		"solution": "R...U.L...U..R..DL...U.R....D.R.D...R...U..L...."
+	},
+	{
+		"title": "Undertow",
+		"biome": "reef",
+		"hint": "Grow to hold the plate across the gap.",
+		"rows": [
+			".......#.....",
+			".f###..#.k.E.",
+			"..#....###D##",
+			"..#.##.#.....",
+			"..#..f.#..B..",
+			"..##.#.######",
+			"ooH..#...P.A.",
+			".##..#...#...",
+			".....#.S.#..."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "R.DLUL..U....RD....R..U.R.D...R.U.R..U..LUR.D"
+	},
+	{
+		"title": "Tidepool",
+		"biome": "reef",
+		"hint": "Leave a stone on each plate.",
+		"rows": [
+			"......#......",
+			".k.#..#.A..S.",
+			"...#..#..##..",
+			"##.#..##.####",
+			"...b.P#..###E",
+			"...#..#.####D",
+			"ooH#B.#.b.P..",
+			"...#..#..#...",
+			"......#..#..."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "U....LDRD.R.D.R..UL...D.RD.LD.R..DR.ULDRU.."
+	},
+	{
+		"title": "Breaker",
+		"biome": "reef",
+		"hint": "Find the switch and bring the key back.",
+		"rows": [
+			".....#.......",
+			".E...#...S.#k",
+			".....#.###...",
+			"###D##..B....",
+			".....#####.##",
+			".###.#.......",
+			"...#.#.T...C.",
+			"ooH#A#.##..#.",
+			".....#F....#."
+		],
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.LEFT,
+		"solution": "DR.UR...U..L..DRD....RU.R...U..L.U..LU..L."
+	},
+	{
+		"title": "Maelstrom",
+		"biome": "reef",
+		"hint": "Use the switch and hold both plates.",
+		"rows": [
+			"....#....#...",
+			".S..#B.k.#.E.",
+			".##.#....##D#",
+			"..#A###.##...",
+			"..#.#...#..F.",
+			"..#.#.b.P.###",
+			"ooH.#.#......",
+			".b..#.#.##.C.",
+			".P..#...#..f."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "RDLULDLU.....R..D.R.D..L.DR.DR..D.RU..."
+	},
+	{
+		"title": "Snowfall",
+		"biome": "glacier",
+		"hint": "Eat all three fruits, then reach the exit.",
+		"rows": [
+			"....#...#....",
+			".f..A.S.#..E.",
+			".##.#...###D#",
+			"....#####...#",
+			"###T#B..#.#.#",
+			"....#..f..#..",
+			"ooH.#.#####..",
+			"....#k..#..f.",
+			"....#...#...."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "RDLU.RU....L.DR..D...RULU..R.DLULDR...U.R.D...RU.LU..."
+	},
+	{
+		"title": "Fissure",
+		"biome": "glacier",
+		"hint": "Find both keys.",
+		"rows": [
+			"....#.....#..",
+			".k..#..B..#.E",
+			"..#.#.###.#D#",
+			"..#.#...#..f.",
+			"..#A#.#.#.###",
+			"..#...#.##...",
+			"ooH...#.#.S.k",
+			".##...#C#..##",
+			"......#.#..F."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "R..U..R.D...LU..R.DL.D.RU...L.U.R.U...L.DR.D..R.D.R.U.R"
+	},
+	{
+		"title": "Iceberg",
+		"biome": "glacier",
+		"hint": "Leave a stone on each plate.",
+		"rows": [
+			".....#...#...",
+			"..S..#.B.#.k.",
+			".....#...#...",
+			"..b.P#...#..A",
+			"..#..#.f.##.#",
+			"ooH......#...",
+			".b#..###D#.##",
+			".P#...##.#...",
+			"..#..##.E#..."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.DOWN,
+		"solution": "RU...L.D....LU..R..D.R...U.....LD.R.D......"
+	},
+	{
+		"title": "Drift",
+		"biome": "glacier",
+		"hint": "Grow to hold the plate across the gap.",
+		"rows": [
+			"....#..#.....",
+			".S..#..#..k.E",
+			".##.#..###D##",
+			"..#.#..#.....",
+			"..#.#.C#..F..",
+			"ooH.#..######",
+			".##.#..P.A...",
+			".f..B..#....f",
+			"....#..#....."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.RIGHT,
+		"solution": "RU...L..D.....R......DL...UL.U....R."
+	},
+	{
+		"title": "Aurora",
+		"biome": "glacier",
+		"hint": "Power the gate and collect the key.",
+		"rows": [
+			".....#..#....",
+			".S...#B.#C.k.",
+			".###.#..#..#.",
+			"....A##.##...",
+			"##T###...#...",
+			".....#.b.P.#.",
+			"ooH..#.#...#.",
+			"###D##.#..F.f",
+			".E...#.....#."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.LEFT,
+		"solution": "R.UL.U.R..D..RD...R.UR.UL.DR.U..L.DL.UL.DR.ULU..LU.L...D.R.D..RD.L."
+	},
+	{
+		"title": "Crevasse",
+		"biome": "glacier",
+		"hint": "Mind your tail as the spikes rise.",
+		"rows": [
+			"....#.#......",
+			".E..D.#..S..k",
+			"....#.#.####.",
+			"#####F#..f.#.",
+			"...A###.##.#.",
+			".##.#B..#..#.",
+			"ooH.#.#.#.b.P",
+			"..#...#.#.#..",
+			"..T..C#...#.."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.LEFT,
+		"solution": "RU.R.D..R.U.R.D.RULULU..L..U..R....DL....D...L.D.L.D.R...U.L..."
+	},
+	{
+		"title": "Summit",
+		"biome": "glacier",
+		"hint": "Use the switch and hold both plates.",
+		"rows": [
+			".....#.......",
+			".S...#B.....k",
+			"....##..b.P#.",
+			"#T#.A#.##..#.",
+			"....##.#C....",
+			"ooH#.#.###.##",
+			".b#..#...#.#E",
+			".P...#.f.F.#D",
+			"..#..#......."
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "UL.DRDLUR.ULU..R.D.R.DR.UR..D..L.....DR....U."
+	},
+	{
+		"title": "Whiteout",
+		"biome": "glacier",
+		"hint": "Find the switch and bring the key back.",
+		"rows": [
+			".....#...#...",
+			".E...#B..#f.S",
+			"#D####.#.#.#.",
+			"...#A#.#...#.",
+			".#.#T###.###C",
+			".#.#.#...#...",
+			"ooH..#.b.P.#.",
+			"..#..#.#...#k",
+			".....#.#...#F"
+		],
+		"require_food": true,
+		"dir": Vector2i.RIGHT,
+		"exit_dir": Vector2i.UP,
+		"solution": "RDRU....R.D......R.U.R.D...L.DL.UL.DR.U..R.U..R.DL.D.L.U.L.D..L.U..LU."
 	},
 ]
 

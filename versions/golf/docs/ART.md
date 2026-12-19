@@ -74,6 +74,8 @@ The idle blink used to keep running after a loss because the face read only the 
 
 Origins uses a deep plum floor, terracotta sandstone walls and a peach snake with coral shading. Keep the wall bands darker than the snake and the orange keys. The selected Home preview and loader share the sunset lighting.
 
+Reef uses a pink snake against teal water and branching coral walls. Glacier pairs a pale blue snake with faceted ice walls and berries. Compare [Lagoon](../art/maps/reef-01.svg) and [Snowfall](../art/maps/glacier-01.svg) at phone size.
+
 The shared app mark, touch icon, splash and Web loader use the sage green and warm charcoal palette of neutral Home. The mascot uses olive shadows and ivory highlights. Keep this palette confined to the unselected state so biome previews retain their own lighting and colors. The previous [multicolor icon](../art/brand/snake-multicolor.svg) and [splash](../art/brand/splash-multicolor.png) are archived. The loader previously hardcoded Origins pearl, so a fresh launch changed colors during the handoff. Check the loading frame and Home together on desktop and phone. The release test samples both browser icons after startup. The earlier [pearl mark](../art/brand/snake-pearl.svg) and [splash](../art/brand/splash-pearl.png) remain archived.
 
 The fixed boot PNG previously left a navy square behind a mint icon in Forest. The atlas now derives a header mark for each biome from [the original vector](../ui/brand/snake.svg). When the vector changes, refresh both the splash and the atlas, then check the logo against the board surround at phone size.

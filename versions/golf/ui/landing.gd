@@ -5,14 +5,10 @@ const Icons = preload("res://ui/icons/icons.gd")
 const Biomes = preload("res://presentation/biomes.gd")
 const WORDMARK := preload("res://ui/brand/wordmark.svg")
 const IVORY := Color("#fff3dd")
-const PALETTES := {
-	"": Vector4(1,0,0,0),
-	"default": Vector4(0,1,0,0),
-	"forest": Vector4(0,0,1,0),
-	"circuit": Vector4(0,0,0,1),
-}
-var _weights := Vector4.ZERO
-var _target := Vector4.ZERO
+# The sky and mascot share these weights, including during interrupted fades.
+const PALETTES := ["", "default", "forest", "circuit", "reef", "glacier"]
+var _weights := PackedFloat32Array()
+var _target := -1
 var _fade: Tween
 var _loader
 
@@ -30,27 +26,31 @@ func _init() -> void:
 	show_behind_parent = true
 	visible = false
 
-func _blend(weights: Vector4, sky: ShaderMaterial) -> void:
-	_weights = weights
-	material.set_shader_parameter("weights", weights)
-	sky.set_shader_parameter("weights", weights)
-	sky.set_shader_parameter("base", Biomes.DATA.default.background * weights.y
-			+ Biomes.DATA.forest.background * weights.z + Biomes.DATA.circuit.background * weights.w)
+func _blend(amount: float, start: PackedFloat32Array, sky: ShaderMaterial) -> void:
+	var base := Color.BLACK
+	for i in PALETTES.size():
+		_weights[i] = lerpf(start[i], 1.0 if i == _target else 0.0, amount)
+		if i > 0:
+			base += Biomes.DATA[PALETTES[i]].background * _weights[i]
+	material.set_shader_parameter("weights", _weights)
+	sky.set_shader_parameter("weights", _weights)
+	sky.set_shader_parameter("base", base)
 
 func _preview(hud) -> void:
-	var next: Vector4 = PALETTES[hud.game.preview]
-	var animate: bool = hud.game.profile.values.motion and _weights != Vector4.ZERO
-	if next == _target and (animate or _weights == next):
+	var next := PALETTES.find(hud.game.preview)
+	var animate: bool = hud.game.profile.values.motion and not _weights.is_empty()
+	if next == _target and (animate or _weights[next] == 1.0):
 		return
 	_target = next
 	if _fade:
 		_fade.kill()
+	_weights.resize(PALETTES.size())
+	var blend := _blend.bind(_weights.duplicate(), hud.sky.material)
 	if not animate:
-		_blend(next, hud.sky.material)
+		blend.call(1.0)
 		return
-	# Retarget from the visible mix even when a third tab interrupts the fade.
 	_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_fade.tween_method(_blend.bind(hud.sky.material), _weights, next, 0.42)
+	_fade.tween_method(blend, 0.0, 1.0, 0.42)
 
 func paint(hud) -> void:
 	var game = hud.game
@@ -61,9 +61,12 @@ func paint(hud) -> void:
 	var hero_x := size.x * .247 if wide else center
 	var menu_x := size.x * .727 if wide else center
 	var width := minf(420, size.x * .49 if wide else size.x - 40)
-	var height := clampf(size.y * .53 if wide else size.y - 480, 0, 290)
-	var hero_top := (size.y-height-74)*.5 if wide else (size.y-height-436)*.5
-	var card_top := size.y*.5-154 if wide else minf(hero_top+height+94, size.y-312)
+	var compact := size.y < 560
+	var height := clampf(size.y * .53 if wide else size.y - 528, 0, 280)
+	var hero_top := (size.y-height-74)*.5 if wide else (size.y-height-474)*.5
+	var card_top := (size.y-324)*.5 if wide else minf(hero_top+height+94, size.y-368)
+	if compact and not wide:
+		card_top = size.y - 334
 	# The snake fills the upper 59% of its source image.
 	var art_height := height / .59
 	visible = height > 24
@@ -84,18 +87,44 @@ func paint(hud) -> void:
 				title.get_center().y/size.y,title.size.x/size.x,visible and hud.game.profile.values.motion, palette)
 		_loader = null
 	var left := menu_x-width*.5
-	footer(hud,menu_x,card_top+273,width)
 	biome_tabs(hud, Rect2(left,card_top,width,46))
 	var locked: bool = not game.unlocked(game.home_target())
 	if locked:
 		var ids: Array = game.CAMPAIGNS.keys()
 		var required: String = game.CAMPAIGNS[ids[ids.find(game.preview)-1]]
 		hud.label(tr("Finish %s to unlock") % tr(required), Rect2(left,card_top+49,width,32),15,hud.accent_color,true)
+	var gap := 8.0 if compact else 10.0
+	var card_height := 66.0 if compact else 80.0
+	var top := card_top + (82 if locked else (54 if compact else 62))
 	for i in 2:
-		var top := card_top + (84 if locked else 64) + 100*i
-		mode_card(hud, Rect2(left,top,width,86), i == 1, locked)
-	if not wide and not hud.game.touch and size.y > 690 and not locked:
-		hud.label(tr("Enter to play"),Rect2(20,card_top+317,size.x-40,28),14,hud.soft)
+		mode_card(hud, Rect2(left,top,width,card_height), i == 1, locked)
+		top += card_height + gap
+	var battle_height := 56.0 if compact else 68.0
+	battle_card(hud, Rect2(left,top,width,battle_height))
+	var bottom := top + battle_height + 4
+	footer(hud,menu_x,bottom,width)
+	if not wide and not game.touch and bottom+66 < size.y:
+		hud.label(tr("Enter to play"),Rect2(20,bottom+42,size.x-40,24),14,hud.soft)
+
+# Preview only. No hit target, selection outline or launch action.
+func battle_card(hud, rect: Rect2) -> void:
+	var tint := Color(hud.soft, .82)
+	hud.box(rect,hud.panel.lerp(hud.ink,.30),16)
+	var center := rect.get_center()
+	var icon := Vector2(rect.position.x+43,center.y)
+	hud.box(Rect2(icon-Vector2(23,23),Vector2(46,46)),hud.ink,13)
+	for side in [-1,1]:
+		var point := icon + Vector2(side*7,0)
+		hud.draw_circle(point+Vector2(0,-5),5,tint,true,-1,true)
+		hud.draw_arc(point+Vector2(0,9),6,PI,TAU,16,tint,2.5,true)
+	var soon := tr("Coming soon")
+	var badge_width := minf(116,hud.bold.get_string_size(soon,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+20)
+	var badge := Rect2(rect.end.x-badge_width-14,center.y-13,badge_width,26)
+	hud.box(badge,hud.panel.lightened(.07),13)
+	hud.label(soon,badge.grow(-4),12,hud.soft,true)
+	var width := badge.position.x-rect.position.x-90
+	hud.label(tr("Battle"),Rect2(rect.position.x+84,center.y-25,width,28),20,tint,true,HORIZONTAL_ALIGNMENT_LEFT)
+	hud.label(tr("Online or offline"),Rect2(rect.position.x+84,center.y+2,width,21),14,tint,false,HORIZONTAL_ALIGNMENT_LEFT)
 
 func footer(hud, menu_x: float, top: float, width: float) -> void:
 	var language: String = hud.Languages.NAMES[hud.game.language]
@@ -125,7 +154,7 @@ func mode_card(hud, rect: Rect2, classic: bool, locked: bool) -> void:
 	var fill: Color = hud.panel.lerp(accent,.09) if selected else hud.panel
 	hud.box(rect,fill.lightened(.06) if not locked and rect.has_point(hud.hover) else fill,16)
 	var x := rect.position.x
-	var y := rect.position.y
+	var y := rect.get_center().y - 43
 	var icon := Vector2(x+43,y+43)
 	hud.box(Rect2(icon-Vector2(25,25),Vector2(50,50)),hud.ink,14)
 	Icons.draw(hud,Icons.APPLE if classic else Icons.LEVELS,icon,30,hud.soft if locked else (apple if classic else accent))

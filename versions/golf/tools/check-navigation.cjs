@@ -28,9 +28,10 @@ async function run() {
     await page.goto(game)
     await page.locator("#canvas:not([inert])").waitFor({timeout:60000})
     await expect("home")
+    await tap(195,650,"home") // Battle is a preview only.
     await tap(280,700,"home/settings")
     await back("home")
-    await tap(195,513,"home/run/play")
+    await tap(195,465,"home/run/play")
     // An OS Back swipe sends a press and possibly a drag before cancellation.
     // The idle ring must stay in place through both, even as the finger moves in.
     const cdp = await page.context().newCDPSession(page)
