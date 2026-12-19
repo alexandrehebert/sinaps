@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="376" height="64" viewBox="0 0 188 32">
-  <g fill="#ffffff" fill-rule="evenodd">
+  <g transform="translate(3 0)" fill="#ffffff" fill-rule="evenodd">
     <path id="s" d="M20 4V9C17 7.6 14.5 7 12 7C9 7 7.8 8 7.8 9.7C7.8 14 21.5 13.2 21.5 22C21.5 27.2 17.5 30.5 11 30.5C7 30.5 4 29.5 2 28.4V23C5 24.6 8 25.5 11 25.5C14.2 25.5 15.6 24.4 15.6 22.6C15.6 18 2 18.9 2 10C2 5 6 1.5 12 1.5C15.3 1.5 18 2.4 20 4Z"/>
     <path d="M34 2H40V30H34Z M54 30V2H60L73 20.5V2H79V30H73L60 11.5V30Z"/>
     <path d="M90 30L100.5 2H107.5L118 30H111.5L109.3 23.5H98.7L96.5 30ZM100.3 18.7H107.7L104 8Z"/>
     <path d="M129 30V2H139C146 2 150.5 5 150.5 11.3C150.5 17.6 146 21 139 21H135V30ZM135 16H139C142.5 16 144.5 14.4 144.5 11.5C144.5 8.5 142.5 7 139 7H135Z"/>
-    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#s" x="164.5"/>
+    <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#s" x="158.5"/>
   </g>
 </svg>

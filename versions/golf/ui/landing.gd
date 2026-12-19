@@ -108,10 +108,23 @@ func paint(hud) -> void:
 	var menu_x := size.x * .727 if wide else center
 	var width := minf(420, size.x * .49 if wide else size.x - 40)
 	var compact := size.y < 560
+	var portrait: bool = hud.portrait
+	var tab_height := 56.0 if portrait else 46.0
+	var gap := 16.0 if portrait else (8.0 if compact else 10.0)
+	var card_height := 86.0 if portrait else (66.0 if compact else 80.0)
+	var battle_height := 56.0 if compact else 68.0
+	var first_card := 74.0 if portrait else (54.0 if compact else 62.0)
+	var footer_gap := 12.0 if portrait else 4.0
 	var height := clampf(size.y * .53 if wide else size.y - 528, 0, 280)
 	var hero_top := (size.y-height-74)*.5 if wide else (size.y-height-474)*.5
 	var card_top := (size.y-324)*.5 if wide else minf(hero_top+height+94, size.y-368)
-	if compact and not wide:
+	if portrait:
+		# Center the complete stack. The loader receives this same final pose below.
+		var controls_height := first_card + 2*(card_height+gap) + battle_height + footer_gap + 42
+		height = minf(228,size.y*.28)
+		hero_top = (size.y-height-94-controls_height)*.5
+		card_top = hero_top+height+94
+	elif compact and not wide:
 		card_top = size.y - 334
 	# The desktop composition keeps the mascot and controls in a centered pair.
 	var studio: bool = hud.studio()
@@ -135,6 +148,8 @@ func paint(hud) -> void:
 		title = Rect2(menu_x-width*.5-7,card_top-101,320,320*WORDMARK.get_height()/WORDMARK.get_width())
 	var sky: ShaderMaterial = hud.sky.material
 	sky.set_shader_parameter("show_mascot",visible)
+	sky.set_shader_parameter("side_by_side",wide or studio)
+	sky.set_shader_parameter("home_world",PALETTES.find(_neutral_tab)-1)
 	sky.set_shader_parameter("anchor",position / size)
 	sky.set_shader_parameter("extent",Vector2.ONE * (art_height if visible else size.y*.5) / size)
 	hud.draw_texture_rect(WORDMARK,title,false,hud.WHITE)
@@ -149,22 +164,19 @@ func paint(hud) -> void:
 				title.get_center().y/size.y,title.size.x/size.x,visible and game.motion_enabled(), palette, title.get_center().x / size.x)
 		_loader = null
 	var left := menu_x-width*.5
-	studio_tabs(hud,Rect2(left,card_top,width,46))
+	studio_tabs(hud,Rect2(left,card_top,width,tab_height))
 	if studio:
 		mode_card(hud,Rect2(left,card_top+70,width,94),false)
 		mode_card(hud,Rect2(left,card_top+177,width,86),true)
 		battle_card(hud,Rect2(left,card_top+275,width,76))
 		footer(hud,menu_x,card_top+371,width)
 		return
-	var gap := 8.0 if compact else 10.0
-	var card_height := 66.0 if compact else 80.0
-	var top := card_top + (54 if compact else 62)
+	var top := card_top + first_card
 	for i in 2:
 		mode_card(hud, Rect2(left,top,width,card_height), i == 1)
 		top += card_height + gap
-	var battle_height := 56.0 if compact else 68.0
 	battle_card(hud, Rect2(left,top,width,battle_height))
-	var bottom := top + battle_height + 4
+	var bottom := top + battle_height + footer_gap
 	footer(hud,menu_x,bottom,width)
 	if not wide and not game.touch and bottom+66 < size.y:
 		hud.label(tr("Enter to play"),Rect2(20,bottom+42,size.x-40,24),14,_soft)
@@ -249,6 +261,7 @@ func studio_tabs(hud, area: Rect2) -> void:
 	var step := clampf((area.size.x-146)/(ids.size()-1),44,54) if named else area.size.x/ids.size()
 	var active_width := area.size.x-step*(ids.size()-1)
 	var x := area.position.x
+	var tile_size := Vector2.ONE * (34 if hud.portrait else 28)
 	var marker := 0.0
 	# Share the space for the label between tabs as they slide. The same
 	# weights drive the artwork, even when a new tap interrupts the tween.
@@ -271,7 +284,7 @@ func studio_tabs(hud, area: Rect2) -> void:
 			if opacity > 0.0:
 				var name_rect := Rect2(center.x+23,tab.position.y,active_width-49,area.size.y)
 				hud.label(tr(game.CAMPAIGNS[id]),name_rect,18,Color(hud.WHITE,opacity),true,HORIZONTAL_ALIGNMENT_LEFT)
-		var tile := Rect2(center-Vector2(14,14),Vector2(28,28))
+		var tile := Rect2(center-tile_size*.5,tile_size)
 		hud.draw_texture_rect_region(game.board.Marks,tile,game.board._region(Biomes.DATA[id].walls[0]),
 				Color(Color.WHITE,.43 if locked else 1.0))
 		if locked:

@@ -80,7 +80,7 @@ Eat fruit to grow. A key unlocks the exit arrow. Gates use separate controls. Ea
 
 ## Menu design and map edges
 
-[HUD](ui/hud.gd) owns the type scale, control radii, menu width and palette. Home starts with sage on charcoal. Choosing a biome carries its snake color through the selected mode, active switches, primary buttons and current level. Use `menu_surface` for dialogs, `action_surface` for the selected mode, `button` for commands and `preference` for settings. A switch shows a binary state. A value and chevron indicate another choice.
+[HUD](ui/hud.gd) owns the type scale, control radii, menu width and palette. Home starts with a sage snake in a muted miniature of the next campaign. The six scenes in [worlds.png](ui/brand/worlds.png) follow the palette order in [landing.gd](ui/landing.gd), left to right across two rows. The environment, mascot and tabs share the same transition weights. Choosing a biome carries its snake color through the selected mode, active switches, primary buttons and current level. Use `menu_surface` for dialogs, `action_surface` for the selected mode, `button` for commands and `preference` for settings. A switch shows a binary state. A value and chevron indicate another choice.
 
 [Home](ui/landing.gd) positions the mascot and wordmark independently on wide screens. The web loader receives both positions from the game. Keep the compact layout usable with touch and check long translations when changing button sizes.
 

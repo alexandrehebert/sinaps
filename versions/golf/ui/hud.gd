@@ -82,6 +82,7 @@ func _ready() -> void:
 	sky.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sky.material = ShaderMaterial.new()
 	sky.material.shader = preload("res://ui/brand/sky.gdshader")
+	sky.material.set_shader_parameter("worlds",preload("res://ui/brand/worlds.png"))
 	add_child(sky)
 	add_child(landing)
 	add_child(minimap)

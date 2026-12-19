@@ -80,5 +80,8 @@ void fragment() {
 		+ weights[5] * recolor(light, glacier_background.rgb, glacier_shade.rgb, glacier_snake.rgb)
 		+ weights[6] * recolor(light, volcano_background.rgb, volcano_shade.rgb, volcano_snake.rgb);
 	float r = length((UV - vec2(0.5, 0.41)) / vec2(0.5, 0.49));
-	COLOR = vec4(art, alpha + 1.0 - weights[0]) * (1.0 - smoothstep(0.65, 1.0, r)) * smoothstep(0.0, 0.075, UV.y);
+	// Remove the studio backdrop while keeping the dark eyes opaque through blinks.
+	float eye = min(distance(p,vec2(825.,224.)),distance(p,vec2(942.,184.)));
+	float silhouette = max(1.-smoothstep(41.,51.,eye),smoothstep(.145,.245,light));
+	COLOR = silhouette * vec4(art, alpha + 1.0 - weights[0]) * (1.0 - smoothstep(0.65, 1.0, r)) * smoothstep(0.0, 0.075, UV.y);
 }

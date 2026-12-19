@@ -16,17 +16,24 @@ async function checkPalette(page, biome) {
     const ctx = canvas.getContext("2d")
     ctx.drawImage(img,0,0)
     const pixels = ctx.getImageData(0,0,img.width,img.height).data
-    let cyan=0, gold=0, peach=0, sage=0, pink=0, ice=0
+    let cyan=0, coilCyan=0, gold=0, peach=0, sage=0, pink=0, ice=0
     for(let i=0;i<pixels.length;i+=4) {
       const r=pixels[i], g=pixels[i+1], b=pixels[i+2]
-      if(g>130 && b>130 && Math.min(g,b)-r>40) cyan++
+      if(g>130 && b>130 && Math.min(g,b)-r>40) {
+        cyan++
+        // Reef water is cyan. Check the snake separately from the gaps between coils.
+        const x=(i/4)%canvas.width, y=Math.floor(i/4/canvas.width)
+        if((x>=80 && x<260 && y>=204 && y<236) ||
+           (x>=70 && x<275 && y>=330 && y<376) ||
+           (x>=235 && x<330 && y>=42 && y<115)) coilCyan++
+      }
       if(b>215 && b-r>45 && b-g>15) ice++
       if(g>150 && g-r>7 && g-b>32) sage++
       if(r>175 && b>140 && r-g>35) pink++
       if(r>180 && g>110 && r-b>60) gold++
       if(r>190 && r-g>45 && g-b>10 && g-b<45) peach++
     }
-    return {cyan,gold,peach,sage,pink,ice}
+    return {cyan,coilCyan,gold,peach,sage,pink,ice}
   },image.toString("base64"))
   console.log(biome, counts)
   if(biome==="neutral") {
@@ -34,7 +41,10 @@ async function checkPalette(page, biome) {
     return
   }
   assert.ok(counts[biome]>3000,"Missing mascot color "+biome)
-  if(biome!=="cyan" && biome!=="ice") assert.equal(counts.cyan,0,"Unexpected cyan lighting on "+biome)
+  if(biome==="pink"){
+    assert.ok(counts.cyan>0,"Missing cyan reef water")
+    assert.equal(counts.coilCyan,0,"Unexpected cyan lighting on the reef snake")
+  } else if(biome!=="cyan" && biome!=="ice") assert.equal(counts.cyan,0,"Unexpected cyan lighting on "+biome)
 }
 
 // Use an isolated browser save to exercise the palettes behind progression.
